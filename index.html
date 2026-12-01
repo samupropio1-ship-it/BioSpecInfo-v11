@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v279';
+window.BSI_APP_VERSION='bsi-v280';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -18068,7 +18068,12 @@ document.addEventListener('DOMContentLoaded',function(){
 (function(){
 'use strict';
 
-var ANIMATED_MECHANISMS = [
+/* (v279) RESO GLOBALE: era `var` dentro questa IIFE, quindi i blocchi di
+   espansione più in basso (che fanno ANIMATED_MECHANISMS.push con la guardia
+   `typeof ... === 'undefined'`) non lo vedevano e NON aggiungevano nulla — la
+   griglia mostrava solo i 6 meccanismi originali. Esposto su window, tutte le
+   espansioni ora popolano davvero l'elenco. */
+window.ANIMATED_MECHANISMS = [
   {
     id:'sn2', name:'Sostituzione Nucleofila SN2', cat:'Meccanismi Base',
     desc:'Meccanismo concertato in un solo step: il nucleofilo attacca da dietro mentre il gruppo uscente se ne va. Inversione di Walden.',
@@ -18150,7 +18155,9 @@ window.initAnimMech = function(){
 
 function renderMechHome(){
   var sec=document.getElementById('sanimmech');
-  var cats=[...new Set(ANIMATED_MECHANISMS.map(function(m){return m.cat;}))];
+  /* (v279) de-duplica per id: i primi blocchi contengono doppioni (es. sn1/e2) */
+  var MECHS=ANIMATED_MECHANISMS.filter(function(m,i){return ANIMATED_MECHANISMS.findIndex(function(x){return x.id===m.id;})===i;});
+  var cats=[...new Set(MECHS.map(function(m){return m.cat;}))];
 
   sec.innerHTML='<div style="max-width:900px;margin:0 auto;padding:20px">'
     +'<div style="text-align:center;margin-bottom:24px">'
@@ -18159,7 +18166,7 @@ function renderMechHome(){
     +'<p style="color:#c9d3df;font-size:14px;margin:0">Esplora i meccanismi di reazione passo per passo con visualizzazione interattiva</p>'
     +'</div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">'
-    +ANIMATED_MECHANISMS.map(function(m){
+    +MECHS.map(function(m){
       var catColors={'Meccanismi Base':'#0d1522','Addizioni':'#1565C0','Cicloaddizioni':'#7C3AED','Condensazioni':'#D97706'};
       var col=bsiAccentoLeggibile(catColors[m.cat]||'#374151','#16273e');
       return '<div onclick="showMechanism(\''+m.id+'\')" style="background:#16273e;border:1px solid #e5e7eb;border-radius:14px;padding:16px;cursor:pointer;transition:all .2s" '
@@ -21999,6 +22006,243 @@ NEW_RETRO.forEach(function(s){
 
 console.log('Meccanismi totali: ' + ANIMATED_MECHANISMS.length);
 console.log('Retrosintesi strategie totali: ' + RETRO_STRATEGIES.length);
+})();
+
+// ═══════════════════════════════════════════════════════════════════
+// v279 — COPERTURA MECCANISMI: archetipi mancanti per coprire TUTTE le
+// sintesi/retrosintesi del catalogo. Batch 1. Dedup per id.
+// ═══════════════════════════════════════════════════════════════════
+(function(){
+'use strict';
+if(typeof ANIMATED_MECHANISMS === 'undefined') return;
+var B1 = [
+{id:'e1',name:'Eliminazione E1 — Unimolecolare',cat:'Meccanismi Base',
+desc:'Due stadi: ionizzazione a carbocatione (lento, limitante), poi una base debole strappa un Hβ. Compete con SN1.',
+steps:[
+{label:'Ionizzazione — stadio limitante',desc:'Il gruppo uscente parte da solo e forma il carbocatione. È lo stesso primo stadio dell\'SN1: la velocità non dipende dalla base.',color:'#DC2626',reagent:'(CH₃)₃C–Br → (CH₃)₃C⁺ + Br⁻',arrow:'Rottura eterolitica C–X → carbocatione planare sp²'},
+{label:'Perdita dell\'Hβ',desc:'Una base debole (spesso il solvente) strappa un protone dal carbonio adiacente; la coppia C–H diventa il legame π.',color:'#D97706',reagent:'(CH₃)₃C⁺ + :B → alchene + BH⁺',arrow:'Hβ se ne va → si forma il doppio legame C=C'},
+{label:'Alchene (Zaitsev)',desc:'Prevale l\'alchene più sostituito (più stabile). Possibile miscela di regioisomeri e riarrangiamenti del carbocatione.',color:'#1565C0',reagent:'(CH₃)₂C=CH₂ + HBr',arrow:'Prodotto termodinamico: alchene più sostituito'},
+],
+keypoints:['v = k[substrato] — ordine 1, indipendente dalla base','Carbocatione intermedio: possibili riarrangiamenti 1,2','Zaitsev: alchene più sostituito','Favorito: C terziario, base debole, solvente protico, caldo','Compete sempre con SN1 (stesso intermedio)']},
+{id:'hydration_alkene',name:'Idratazione acido-catalizzata',cat:'Addizioni ad alcheni',
+desc:'Addizione di H₂O a un alchene con catalisi acida. Regola di Markovnikov (OH sul C più sostituito). Via carbocatione.',
+steps:[
+{label:'Protonazione dell\'alchene',desc:'Il π dell\'alchene attacca H⁺; si forma il carbocatione più stabile (Markovnikov).',color:'#DC2626',reagent:'C=C + H₃O⁺ → C⁺–C–H',arrow:'H⁺ si lega al C meno sostituito → carbocatione sul più sostituito'},
+{label:'Attacco dell\'acqua',desc:'L\'acqua attacca il carbocatione dando un ossonio (alcol protonato).',color:'#D97706',reagent:'C⁺ + H₂O → C–OH₂⁺',arrow:'Nu (H₂O) attacca il carbocatione'},
+{label:'Deprotonazione → alcol',desc:'Un\'altra molecola d\'acqua strappa il protone: si libera l\'alcol e si rigenera il catalizzatore.',color:'#1565C0',reagent:'C–OH₂⁺ + H₂O → C–OH + H₃O⁺',arrow:'Deprotonazione: alcol Markovnikov'},
+],
+keypoints:['Markovnikov: OH sul carbonio più sostituito','Via carbocatione → possibili riarrangiamenti','Acido catalitico (rigenerato)','Reversibile (equilibrio con la disidratazione)','Alternative senza riarrangiamento: oxymercuration (Markov.), idroborazione (anti-Markov.)']},
+{id:'halogenation_alkene',name:'Alogenazione di alcheni (anti)',cat:'Addizioni ad alcheni',
+desc:'X₂ si addiziona al doppio legame via ione alonio ciclico: addizione anti stereospecifica.',
+steps:[
+{label:'Formazione dello ione alonio',desc:'Il π attacca Br₂, spiazzando Br⁻; si forma lo ione bromonio ciclico a ponte (blocca una faccia).',color:'#DC2626',reagent:'C=C + Br₂ → [bromonio]⁺ + Br⁻',arrow:'Ponte ciclico: nessun carbocatione aperto'},
+{label:'Apertura anti da Br⁻',desc:'Il Br⁻ attacca dal lato opposto al ponte (SN2 sul C), aprendo l\'anello con inversione.',color:'#D97706',reagent:'[bromonio]⁺ + Br⁻ → trans-1,2-dibromuro',arrow:'Attacco anti (dal retro) → stereochimica trans'},
+{label:'Dibromuro vicinale (anti)',desc:'Prodotto di addizione anti. In acqua/alcol il nucleofilo esterno dà l\'aloidrina (Markovnikov sull\'OH).',color:'#1565C0',reagent:'Br–C–C–Br (anti)',arrow:'Addizione anti stereospecifica'},
+],
+keypoints:['Ione alonio ciclico (no carbocatione libero)','Addizione anti stereospecifica','Con H₂O: aloidrina, OH sul C più sostituito','Test di insaturazione (decolora Br₂)','Analogo con Cl₂']},
+{id:'hydroboration',name:'Idroborazione-ossidazione',cat:'Addizioni ad alcheni',
+desc:'BH₃ si addiziona syn e anti-Markovnikov; H₂O₂/OH⁻ ossida il legame C–B ad alcol con ritenzione.',
+steps:[
+{label:'Addizione syn di B–H',desc:'Il boro (elettrofilo) si lega al C meno ingombrato e l\'H allo stesso lato (stato di transizione a 4 centri concertato).',color:'#0d1522',reagent:'C=C + BH₃ → C–C(–H)(–BH₂)',arrow:'Syn: B sul C meno sostituito, H sull\'altro'},
+{label:'Ossidazione del C–B',desc:'H₂O₂ in base converte C–B in C–O con migrazione del carbonio sull\'ossigeno (ritenzione di configurazione).',color:'#D97706',reagent:'R–BH₂ + H₂O₂/OH⁻ → R–OH',arrow:'Migrazione C→O con ritenzione'},
+{label:'Alcol anti-Markovnikov',desc:'OH finisce sul carbonio MENO sostituito, syn rispetto all\'H aggiunto.',color:'#1565C0',reagent:'anti-Markovnikov, syn',arrow:'OH sul C meno sostituito'},
+],
+keypoints:['Anti-Markovnikov (OH sul C meno sostituito)','Addizione syn stereospecifica','Nessun carbocatione → nessun riarrangiamento','Complementare all\'idratazione acida','Regio e stereo-selettiva']},
+{id:'ozonolysis',name:'Ozonolisi',cat:'Ossidazioni',
+desc:'O₃ taglia il doppio legame C=C a due composti carbonilici (via molozonide → ozonide).',
+steps:[
+{label:'Cicloaddizione dell\'ozono',desc:'O₃ fa una [3+2] sul C=C formando il molozonide (1,2,3-triossolano), instabile.',color:'#DC2626',reagent:'C=C + O₃ → molozonide',arrow:'[3+2] sul doppio legame'},
+{label:'Riarrangiamento a ozonide',desc:'Il molozonide si frammenta e ricombina nell\'ozonide (1,2,4-triossolano) più stabile.',color:'#D97706',reagent:'molozonide → ozonide',arrow:'Retro-[3+2] e nuova [3+2]'},
+{label:'Workup → carbonili',desc:'Zn/AcOH (riduttivo) dà aldeidi/chetoni; H₂O₂ (ossidativo) porta le aldeidi ad acidi.',color:'#1565C0',reagent:'ozonide + Zn/AcOH → 2 C=O',arrow:'Taglio: ogni C del vecchio C=C diventa un carbonile'},
+],
+keypoints:['Taglia C=C in due carbonili','Workup riduttivo (Zn): aldeidi/chetoni','Workup ossidativo (H₂O₂): acidi carbossilici','Utile per determinare la posizione del doppio legame','=CH₂ → formaldeide/CO₂']},
+{id:'dihydroxylation',name:'Diidrossilazione syn (OsO₄)',cat:'Ossidazioni',
+desc:'OsO₄ (o KMnO₄ a freddo) dà un diolo vicinale cis per addizione syn via estere ciclico.',
+steps:[
+{label:'Estere osmato ciclico',desc:'OsO₄ fa una cicloaddizione [3+2] sul C=C: entrambi gli ossigeni si legano dalla stessa faccia (syn).',color:'#DC2626',reagent:'C=C + OsO₄ → osmato ciclico',arrow:'Addizione syn, estere a 5 membri'},
+{label:'Idrolisi dell\'estere',desc:'NaHSO₃/H₂O rompe i legami C–O–Os liberando il diolo e rigenerando Os.',color:'#D97706',reagent:'osmato + H₂O → diolo + Os',arrow:'Idrolisi riduttiva'},
+{label:'cis-1,2-diolo',desc:'I due OH stanno sulla stessa faccia (syn/cis).',color:'#1565C0',reagent:'HO–C–C–OH (cis)',arrow:'Diolo vicinale syn'},
+],
+keypoints:['Diolo vicinale CIS (addizione syn)','OsO₄ catalitico con NMO co-ossidante','KMnO₄ freddo/diluito: stesso esito (syn)','Complementare: epossidazione + apertura → diolo anti (trans)','Sharpless: versione asimmetrica (AD-mix)']},
+{id:'fc_acylation',name:'Friedel-Crafts — Acilazione',cat:'Aromatica',
+desc:'Acilazione del benzene con RCOCl/AlCl₃ via ione acilio. Nessun riarrangiamento, nessuna poliacilazione.',
+steps:[
+{label:'Formazione dello ione acilio',desc:'AlCl₃ (acido di Lewis) strappa Cl⁻ dall\'acilcloruro: nasce lo ione acilio R–C≡O⁺ stabilizzato per risonanza.',color:'#DC2626',reagent:'RCOCl + AlCl₃ → RCO⁺ + AlCl₄⁻',arrow:'Generazione elettrofilo acilio (non riarrangia)'},
+{label:'Attacco → complesso σ',desc:'L\'anello attacca l\'acilio formando l\'arenio (aromaticità persa temporaneamente).',color:'#D97706',reagent:'ArH + RCO⁺ → [arenio]⁺',arrow:'SEAr: C attaccato diventa sp³'},
+{label:'Deprotonazione → chetone',desc:'Si perde H⁺ e si recupera l\'aromaticità: aril-chetone. Il prodotto (disattivato) non reagisce oltre.',color:'#1565C0',reagent:'[arenio]⁺ → Ar–CO–R + H⁺',arrow:'Riaromatizzazione: nessuna poliacilazione'},
+],
+keypoints:['Elettrofilo = ione acilio (risonanza, non riarrangia)','Il chetone prodotto disattiva l\'anello → mono-sostituzione','Non funziona su areni fortemente disattivati','Clemmensen/Wolff-Kishner dopo → alchil-areni senza riarrangiamento','Regola: meglio dell\'alchilazione per introdurre catene']},
+{id:'fc_alkylation',name:'Friedel-Crafts — Alchilazione',cat:'Aromatica',
+desc:'Alchilazione con RX/AlCl₃ via carbocatione. Soffre di riarrangiamenti e polialchilazione.',
+steps:[
+{label:'Formazione del carbocatione',desc:'AlCl₃ ionizza R–X dando il carbocatione (che può riarrangiare verso il più stabile).',color:'#DC2626',reagent:'R–Cl + AlCl₃ → R⁺ + AlCl₄⁻',arrow:'Carbocatione: può riarrangiare (1,2-shift)'},
+{label:'Attacco → complesso σ',desc:'L\'anello attacca il carbocatione formando l\'arenio.',color:'#D97706',reagent:'ArH + R⁺ → [arenio]⁺',arrow:'SEAr'},
+{label:'Deprotonazione → alchilarene',desc:'Riaromatizzazione. Il prodotto è attivato → tende alla polialchilazione.',color:'#1565C0',reagent:'[arenio]⁺ → Ar–R + H⁺',arrow:'Prodotto attivato: rischio polialchilazione'},
+],
+keypoints:['Elettrofilo = carbocatione (riarrangia!)','Polialchilazione (prodotto più reattivo del reagente)','Non su anelli disattivati o con NH₂/OH liberi','Per catene n-alchiliche: usare acilazione + riduzione','Limite classico rispetto all\'acilazione']},
+{id:'snar',name:'Sostituzione Nucleofila Aromatica (SNAr)',cat:'Aromatica',
+desc:'Addizione-eliminazione su areni poveri di elettroni: il Nu si addiziona, forma il complesso di Meisenheimer, poi esce il gruppo uscente.',
+steps:[
+{label:'Addizione del nucleofilo',desc:'Il Nu attacca il C che porta il gruppo uscente; serve un forte attrattore (es. NO₂) in orto/para per stabilizzare.',color:'#0d1522',reagent:'Ar–X + Nu⁻ → complesso',arrow:'Nu attacca il C ipso (ricco di EWG)'},
+{label:'Complesso di Meisenheimer',desc:'Intermedio anionico delocalizzato (sp³ sul C ipso): la carica negativa è stabilizzata sui gruppi nitro.',color:'#D97706',reagent:'[Meisenheimer]⁻',arrow:'Carica delocalizzata sugli EWG (orto/para)'},
+{label:'Eliminazione del gruppo uscente',desc:'Il legame C–X si rompe, si riacquista l\'aromaticità: prodotto sostituito.',color:'#1565C0',reagent:'→ Ar–Nu + X⁻',arrow:'Uscita di X⁻ → riaromatizzazione'},
+],
+keypoints:['Serve EWG in orto/para al gruppo uscente','F è il miglior gruppo uscente (addizione limitante)','Intermedio di Meisenheimer (non carbocatione!)','Opposto della SEAr (anello povero di elettroni)','Alternative: via benzyne (basi forti, anelli non attivati)']},
+{id:'diazonium_sandmeyer',name:'Sali di diazonio e Sandmeyer',cat:'Aromatica',
+desc:'L\'ammina aromatica → sale di diazonio (0-5°C); poi sostituzione di N₂ con vari gruppi.',
+steps:[
+{label:'Diazotazione',desc:'ArNH₂ + HNO₂ (da NaNO₂/HCl) a 0-5°C forma lo ione arendiazonio Ar–N₂⁺.',color:'#DC2626',reagent:'ArNH₂ + NaNO₂/HCl → Ar–N₂⁺',arrow:'Formazione sale di diazonio (freddo!)'},
+{label:'Perdita di N₂',desc:'N₂ è un ottimo gruppo uscente; con CuX (Sandmeyer) si sostituisce con Cl, Br, CN; con H₂O → fenolo; con H₃PO₂ → H.',color:'#D97706',reagent:'Ar–N₂⁺ + CuCN → Ar–CN + N₂',arrow:'Sostituzione di N₂ (radicalica con Cu)'},
+{label:'Arene funzionalizzato',desc:'Si introduce un gruppo altrimenti difficile (–OH, –CN, –F via Balz-Schiemann, –I).',color:'#1565C0',reagent:'Ar–Nu',arrow:'Accesso a fenoli, arilnitrili, arilalogenuri'},
+],
+keypoints:['Diazotazione a 0-5°C (sopra: decompone)','Sandmeyer: CuCl/CuBr/CuCN','–OH (H₂O, Δ), –H (H₃PO₂), –F (HBF₄, Balz-Schiemann), –I (KI)','Accoppiamento azoico con fenoli/ammine → coloranti azo','Permette pattern di sostituzione altrimenti impossibili']},
+{id:'ester_hydrolysis',name:'Idrolisi/Saponificazione degli esteri',cat:'Acidi e Derivati',
+desc:'Idrolisi basica (BAC2) irreversibile: OH⁻ attacca il carbonile, intermedio tetraedrico, espulsione dell\'alcossido.',
+steps:[
+{label:'Attacco di OH⁻',desc:'L\'idrossido attacca il carbonio carbonilico dell\'estere formando l\'intermedio tetraedrico.',color:'#0d1522',reagent:'RCOOR\' + OH⁻ → RC(O⁻)(OH)(OR\')',arrow:'Nu (OH⁻) → intermedio tetraedrico'},
+{label:'Espulsione dell\'alcossido',desc:'Il doppio legame C=O si riforma espellendo R\'O⁻ (il gruppo uscente).',color:'#D97706',reagent:'→ RCOOH + R\'O⁻',arrow:'Collasso del tetraedrico, esce OR\''},
+{label:'Deprotonazione (irreversibile)',desc:'L\'alcossido deprotona l\'acido: si forma il carbossilato, stabile. Questo stadio rende la saponificazione irreversibile.',color:'#1565C0',reagent:'RCOOH + R\'O⁻ → RCOO⁻ + R\'OH',arrow:'Carbossilato stabile → reazione completa'},
+],
+keypoints:['Meccanismo addizione-eliminazione (BAC2)','Saponificazione = irreversibile (carbossilato stabile)','1 equivalente di base consumato','Idrolisi acida: reversibile (inverso della Fischer)','I grassi + NaOH → sapone + glicerolo']},
+{id:'imine_enamine',name:'Formazione di immine ed enammine',cat:'Carbonile',
+desc:'Ammina + carbonile → carbinolammina → immina (ammina 1ª) o enammina (ammina 2ª). pH ~4-5 ottimale.',
+steps:[
+{label:'Addizione dell\'ammina',desc:'L\'azoto nucleofilo attacca il carbonile → emiamminale (carbinolammina).',color:'#0d1522',reagent:'R₂C=O + R\'NH₂ → R₂C(OH)(NHR\')',arrow:'Nu (N) attacca C=O → carbinolammina'},
+{label:'Disidratazione',desc:'In catalisi acida blanda (pH 4-5) si perde H₂O formando lo ione imminio.',color:'#D97706',reagent:'carbinolammina → [R₂C=NR\']⁺ + H₂O',arrow:'Perdita di H₂O → ione imminio'},
+{label:'Deprotonazione',desc:'Ammina 1ª: si perde H dall\'N → immina (base di Schiff). Ammina 2ª: non c\'è H sull\'N, si perde Hα → enammina.',color:'#1565C0',reagent:'→ R₂C=NR\' (immina) / enammina',arrow:'1ª→immina C=N; 2ª→enammina C=C–N'},
+],
+keypoints:['pH ottimale ~4-5 (acido blando)','Ammina 1ª → immina (C=N); 2ª → enammina (C=C–N)','Reversibile (immine idrolizzano in acido/acqua)','Enammine e immine: nucleofili al Cα (chimica di Stork)','Riduzione dell\'immina → amminazione riduttiva']},
+{id:'claisen_condensation',name:'Condensazione di Claisen',cat:'Enolati',
+desc:'Due esteri + base (alcossido) → β-chetoestere. Enolato di un estere attacca il carbonile dell\'altro.',
+steps:[
+{label:'Formazione dell\'enolato',desc:'L\'alcossido strappa l\'Hα di un estere (pKa ~25) formando l\'enolato dell\'estere.',color:'#0d1522',reagent:'CH₃COOEt + EtO⁻ → ⁻CH₂COOEt',arrow:'Deprotonazione Cα → enolato nucleofilo'},
+{label:'Attacco acilico',desc:'L\'enolato attacca il carbonile di una seconda molecola di estere → intermedio tetraedrico.',color:'#D97706',reagent:'⁻CH₂COOEt + CH₃COOEt → tetraedrico',arrow:'Addizione al C=O del secondo estere'},
+{label:'Espulsione di EtO⁻ → β-chetoestere',desc:'Si espelle l\'etossido; infine la base deprotona l\'Hα molto acido del β-chetoestere (pKa ~11): forza motrice.',color:'#1565C0',reagent:'→ CH₃COCH₂COOEt + EtO⁻',arrow:'β-chetoestere; deprotonazione finale guida l\'equilibrio'},
+],
+keypoints:['Richiede ≥2 Hα e base = alcossido dell\'estere','Prodotto: β-chetoestere (1,3-dicarbonile)','Forza motrice: deprotonazione finale dell\'Hα acido','Intramolecolare = Dieckmann (anelli)','Workup acido per isolare il β-chetoestere neutro']},
+{id:'knoevenagel',name:'Condensazione di Knoevenagel',cat:'Enolati',
+desc:'Composto con metilene attivo (malonato, cianoacetato) + aldeide, base amminica → alchene coniugato.',
+steps:[
+{label:'Enolato del metilene attivo',desc:'Un\'ammina base deprotona il CH₂ tra due EWG (pKa basso) → carbanione stabilizzato.',color:'#0d1522',reagent:'CH₂(COOEt)₂ + base → ⁻CH(COOEt)₂',arrow:'Deprotonazione del metilene attivo'},
+{label:'Addizione aldolica',desc:'Il carbanione attacca l\'aldeide → alcossido β-idrossi.',color:'#D97706',reagent:'+ RCHO → RCH(OH)–C(COOEt)₂',arrow:'Attacco al carbonile dell\'aldeide'},
+{label:'Disidratazione E1cb',desc:'Perdita di H₂O (favorita dalla coniugazione con gli EWG) → alchene elettron-povero.',color:'#1565C0',reagent:'→ RCH=C(COOEt)₂ + H₂O',arrow:'Eliminazione → alchene coniugato (accettore di Michael)'},
+],
+keypoints:['Metilene attivo tra due EWG (malonato, cianoacetato, 1,3-dichetoni)','Catalisi con ammine (piperidina) — condizioni di Doebner con piridina/decarbossilazione','Prodotto: alchene coniugato (buon accettore di Michael)','Versione dell\'aldolica con nucleofili molto acidi','Base per sintesi di cumarine, cinnamati']},
+{id:'hwe',name:'Horner-Wadsworth-Emmons (HWE)',cat:'Carbonile',
+desc:'Fosfonato stabilizzato + aldeide → alchene E coniugato. Variante Wittig con sottoprodotto idrosolubile.',
+steps:[
+{label:'Carbanione fosfonato',desc:'Una base (NaH, n-BuLi) deprotona l\'Hα del fosfonato (stabilizzato da P=O ed EWG).',color:'#0d1522',reagent:'(EtO)₂P(O)CH₂COOEt + NaH → carbanione',arrow:'Deprotonazione Cα stabilizzato'},
+{label:'Addizione e ossafosfetano',desc:'Il carbanione attacca l\'aldeide; si forma l\'alcossido → ossafosfetano a 4 membri.',color:'#D97706',reagent:'+ RCHO → ossafosfetano',arrow:'Addizione al carbonile → anello a 4'},
+{label:'Eliminazione → alchene E',desc:'L\'ossafosfetano collassa liberando l\'alchene (prevalentemente E) e il fosfato dialchilico (idrosolubile).',color:'#1565C0',reagent:'→ RCH=CH–COOEt (E) + (EtO)₂PO₂⁻',arrow:'Retro-[2+2] → alchene E; fosfato via acqua'},
+],
+keypoints:['Fosfonati stabilizzati → alcheni E selettivi','Sottoprodotto fosfato idrosolubile (facile separazione) vs ossido di fosfina del Wittig','Ideale per enoni/esteri α,β-insaturi','Still-Gennari: variante Z-selettiva','Base forte necessaria (NaH, LiHMDS)']},
+{id:'cannizzaro',name:'Reazione di Cannizzaro',cat:'Carbonile',
+desc:'Aldeidi senza Hα + base concentrata → disproporzione: una si ossida ad acido, l\'altra si riduce ad alcol.',
+steps:[
+{label:'Addizione di OH⁻',desc:'L\'idrossido attacca il carbonile di un\'aldeide (senza Hα, es. HCHO, PhCHO) → alcossido geminale.',color:'#0d1522',reagent:'PhCHO + OH⁻ → PhCH(O⁻)OH',arrow:'Addizione al carbonile'},
+{label:'Trasferimento di idruro',desc:'L\'intermedio cede un idruro (H⁻) a una seconda molecola di aldeide: ossidoriduzione intermolecolare.',color:'#D97706',reagent:'→ PhCOOH + PhCH₂O⁻',arrow:'H⁻ trasferito: una si ossida, l\'altra si riduce'},
+{label:'Scambio protonico',desc:'L\'acido e l\'alcossido si scambiano un protone → carbossilato + alcol.',color:'#1565C0',reagent:'→ PhCOO⁻ + PhCH₂OH',arrow:'Prodotti: acido (carbossilato) + alcol'},
+],
+keypoints:['Solo aldeidi SENZA Hα (altrimenti aldolica)','Disproporzione: 50% acido, 50% alcol','Crossed-Cannizzaro con HCHO: HCHO si ossida, l\'altra si riduce','Base concentrata (NaOH 50%)','Meccanismo chiave: trasferimento di idruro']},
+{id:'pinacol',name:'Riarrangiamento pinacolico',cat:'Riarrangiamenti',
+desc:'1,2-diolo + acido → chetone, via carbocatione e migrazione 1,2 di un gruppo.',
+steps:[
+{label:'Protonazione e perdita di H₂O',desc:'Un OH si protona ed esce come acqua, dando il carbocatione più stabile.',color:'#DC2626',reagent:'diolo + H⁺ → carbocatione + H₂O',arrow:'Formazione del carbocatione più stabile'},
+{label:'Migrazione 1,2',desc:'Un gruppo (alchile/arile/H) migra dal C adiacente al carbocatione, portando con sé la coppia di legame.',color:'#D97706',reagent:'shift 1,2 → catione ossocarbenio',arrow:'Migrazione → catione stabilizzato dall\'O (ossonio)'},
+{label:'Deprotonazione → chetone',desc:'L\'ossigeno forma il C=O e si perde H⁺: chetone (pinacolone).',color:'#1565C0',reagent:'→ (CH₃)₃C–CO–CH₃',arrow:'Formazione del carbonile'},
+],
+keypoints:['Diolo vicinale → chetone (contrazione/espansione possibili)','Driving force: catione stabilizzato dall\'ossigeno','Migra il gruppo che dà il catione più stabile','Aptitudine migratoria: arile > H > alchile (dipende dal caso)','Semipinacolico: varianti con altri gruppi uscenti']},
+{id:'hofmann_rearr',name:'Riarrangiamento di Hofmann',cat:'Riarrangiamenti',
+desc:'Ammide primaria + Br₂/NaOH → ammina con un carbonio in meno, via nitrene/isocianato con migrazione.',
+steps:[
+{label:'N-bromurazione e deprotonazione',desc:'Br₂/OH⁻ bromura l\'azoto e lo deprotona → N-bromoammide anionica.',color:'#0d1522',reagent:'RCONH₂ + Br₂/OH⁻ → RCONBr⁻',arrow:'N-alogenazione e deprotonazione'},
+{label:'Migrazione concertata → isocianato',desc:'Br⁻ esce mentre R migra dal carbonile all\'azoto (nessun nitrene libero): si forma l\'isocianato.',color:'#D97706',reagent:'→ R–N=C=O',arrow:'Migrazione 1,2 di R da C a N (concertata)'},
+{label:'Idrolisi → ammina',desc:'L\'isocianato idrolizza a carbammato che decarbossila: ammina primaria con un C in meno.',color:'#1565C0',reagent:'R–N=C=O + H₂O → RNH₂ + CO₂',arrow:'Idrolisi e perdita di CO₂'},
+],
+keypoints:['Ammide → ammina con UN carbonio in meno','Migrazione con ritenzione di configurazione sul C migrante','Imparentati: Curtius (azide→isocianato), Lossen, Schmidt','Intermedio isocianato (isolabile in condizioni anidre)','Degradazione classica per accorciare catene']},
+{id:'hydrogenation',name:'Idrogenazione catalitica',cat:'Riduzioni',
+desc:'H₂ + catalizzatore metallico (Pd, Pt, Ni) → addizione syn di H₂ al doppio/triplo legame sulla superficie.',
+steps:[
+{label:'Adsorbimento',desc:'H₂ e l\'alchene si adsorbono sulla superficie del metallo; H₂ si dissocia in H atomici.',color:'#0d1522',reagent:'C=C + H₂ / Pd-C',arrow:'Adsorbimento sulla superficie metallica'},
+{label:'Trasferimento syn degli H',desc:'I due idrogeni si trasferiscono dalla stessa faccia (syn) in due passaggi sequenziali.',color:'#D97706',reagent:'superficie: C–C con 2 H syn',arrow:'Addizione syn dei due H dalla stessa faccia'},
+{label:'Desorbimento → alcano',desc:'L\'alcano saturo lascia la superficie. Con Lindlar gli alchini si fermano ad alchene Z.',color:'#1565C0',reagent:'→ alcano (o cis-alchene con Lindlar)',arrow:'Prodotto saturo; selettività syn'},
+],
+keypoints:['Addizione syn (stessa faccia)','Catalizzatori: Pd/C, PtO₂, Raney-Ni','Lindlar (Pd/CaCO₃ avvelenato): alchino → cis-alchene','Na/NH₃ liq.: alchino → trans-alchene (opposto)','Riduce C=C, C≡C, NO₂, C≡N; non esteri/acidi in condizioni blande']},
+{id:'birch',name:'Riduzione di Birch',cat:'Riduzioni',
+desc:'Na (o Li) in NH₃ liquida + alcol → 1,4-cicloesadiene non coniugato da un arene.',
+steps:[
+{label:'Primo elettrone → radicale anione',desc:'Il metallo cede un elettrone all\'anello aromatico formando un radicale-anione delocalizzato.',color:'#DC2626',reagent:'ArH + e⁻ → [ArH]•⁻',arrow:'Trasferimento monoelettronico dal metallo'},
+{label:'Protonazione e secondo elettrone',desc:'L\'alcol protona il radicale-anione; un secondo elettrone dà un carbanione.',color:'#D97706',reagent:'+ ROH, + e⁻ → carbanione',arrow:'Protonazione + secondo e⁻'},
+{label:'Seconda protonazione → 1,4-diene',desc:'Un\'altra protonazione dà il 1,4-cicloesadiene non coniugato (regiochimica guidata dai sostituenti).',color:'#1565C0',reagent:'→ 1,4-cicloesadiene',arrow:'Prodotto non coniugato (1,4)'},
+],
+keypoints:['Arene → 1,4-cicloesadiene (NON coniugato)','EWG: il C sostituito resta sp² (sul doppio legame); EDG: diventa sp³','Condizioni: Na/Li in NH₃(l) con ROH come fonte di H','Riduzione dissolving-metal (via radicale-anione)','Complementare all\'idrogenazione (che darebbe il cicloesano)']},
+{id:'wolff_kishner',name:'Wolff-Kishner e Clemmensen',cat:'Riduzioni',
+desc:'Riduzione completa di un carbonile a CH₂. Wolff-Kishner (basica, via idrazone); Clemmensen (acida, Zn(Hg)/HCl).',
+steps:[
+{label:'Formazione dell\'idrazone',desc:'Il carbonile reagisce con idrazina H₂N–NH₂ formando l\'idrazone C=N–NH₂.',color:'#0d1522',reagent:'R₂C=O + H₂N–NH₂ → R₂C=N–NH₂',arrow:'Condensazione con idrazina'},
+{label:'Deprotonazione e perdita di N₂',desc:'Base forte (KOH/etilenglicole, Δ) deprotona; si perde N₂ formando un carbanione.',color:'#D97706',reagent:'→ R₂C⁻ + N₂↑',arrow:'Perdita di N₂ (forza motrice) → carbanione'},
+{label:'Protonazione → metilene',desc:'Il carbanione è protonato: il carbonile è ridotto a CH₂.',color:'#1565C0',reagent:'→ R₂CH₂',arrow:'C=O → CH₂ (riduzione completa)'},
+],
+keypoints:['C=O → CH₂ (riduzione totale)','Wolff-Kishner: basico (KOH, Δ) — per substrati sensibili agli acidi','Clemmensen: acido (Zn(Hg)/HCl) — per substrati sensibili alle basi','Complementare: coppia con Friedel-Crafts acilazione per catene n-alchiliche','Forza motrice: liberazione di N₂']},
+{id:'swern',name:'Ossidazione di Swern',cat:'Ossidazioni',
+desc:'DMSO attivato (oxalil cloruro) ossida alcoli 1ª→aldeide, 2ª→chetone, senza sovra-ossidazione. −78°C.',
+steps:[
+{label:'Attivazione del DMSO',desc:'L\'oxalil cloruro attiva il DMSO formando lo ione clorosolfonio elettrofilo.',color:'#DC2626',reagent:'DMSO + (COCl)₂ → [Me₂SCl]⁺',arrow:'Attivazione del DMSO (−78°C)'},
+{label:'Addizione dell\'alcol e ilide',desc:'L\'alcol forma l\'alcossisolfonio; Et₃N lo deprotona generando un\'ilide allo zolfo.',color:'#D97706',reagent:'R₂CHOH → R₂CH–O–S⁺Me₂ → ilide',arrow:'Formazione alcossisolfonio, poi ilide'},
+{label:'Eliminazione intramolecolare',desc:'L\'ilide strappa l\'Hα via stato a 5 membri: si forma il carbonile e dimetilsolfuro.',color:'#1565C0',reagent:'→ R₂C=O + Me₂S',arrow:'Eliminazione syn → carbonile'},
+],
+keypoints:['1ª → aldeide (si ferma, no acido); 2ª → chetone','Condizioni anidre, −78°C','Odore di Me₂S (sottoprodotto)','Alternative blande: PCC, Dess-Martin (DMP), TEMPO','Niente sovra-ossidazione dell\'aldeide']},
+{id:'cross_coupling',name:'Cross-coupling al Pd (ciclo generale)',cat:'Organometallica',
+desc:'Ciclo catalitico Pd(0)/Pd(II): addizione ossidativa, transmetallazione, eliminazione riduttiva. Suzuki, Negishi, Stille, Sonogashira, Heck.',
+steps:[
+{label:'Addizione ossidativa',desc:'Il Pd(0) si inserisce nel legame C–X dell\'alogenuro (Ar–X): Pd passa a Pd(II).',color:'#DC2626',reagent:'Pd(0) + Ar–X → Ar–Pd(II)–X',arrow:'Pd(0) → Pd(II): inserzione nel C–X'},
+{label:'Transmetallazione',desc:'Il partner organometallico (Ar\'–B(OH)₂ con base in Suzuki; Ar\'–ZnX in Negishi) trasferisce il suo gruppo al Pd.',color:'#D97706',reagent:'+ Ar\'–[M] → Ar–Pd(II)–Ar\'',arrow:'Scambio: il secondo R passa al Pd'},
+{label:'Eliminazione riduttiva',desc:'Pd(II) espelle il nuovo legame C–C e torna Pd(0), chiudendo il ciclo.',color:'#1565C0',reagent:'→ Ar–Ar\' + Pd(0)',arrow:'Formazione C–C; Pd rigenerato'},
+],
+keypoints:['3 stadi: addizione ossidativa → transmetallazione → eliminazione riduttiva','Suzuki (boro), Negishi (Zn), Stille (Sn), Kumada (Mg)','Sonogashira: co-catalisi Cu per l\'alchino terminale','Heck: inserzione migratoria + β-idruro eliminazione (no transmetallazione)','Nobel 2010 (Heck, Negishi, Suzuki)']},
+{id:'metathesis',name:'Metatesi olefinica (Grubbs)',cat:'Organometallica',
+desc:'Catalizzatore carbenico Ru/Mo scambia i frammenti dei doppi legami via metallaciclobutano. RCM, CM, ROMP.',
+steps:[
+{label:'[2+2] con il carbene',desc:'L\'alchene fa una [2+2] con il carbene metallico (Ru=CHR) formando un metallaciclobutano.',color:'#0d1522',reagent:'Ru=CHR + alchene → metallaciclobutano',arrow:'Cicloaddizione [2+2] → anello a 4 con Ru'},
+{label:'Retro-[2+2]',desc:'L\'anello si apre nell\'altro senso liberando un nuovo alchene e un nuovo carbene.',color:'#D97706',reagent:'→ nuovo alchene + nuovo Ru=CHR\'',arrow:'Apertura: scambio dei frammenti'},
+{label:'Ripetizione → prodotto',desc:'Il ciclo si ripete: in RCM si forma un anello liberando etilene (reazione guidata).',color:'#1565C0',reagent:'RCM: diene → cicloalchene + CH₂=CH₂',arrow:'Perdita di etilene guida la RCM'},
+],
+keypoints:['Scambio dei frammenti olefinici via metallaciclobutano','RCM (anelli), CM (incrociata), ROMP (polimeri)','Catalizzatori di Grubbs (Ru, tolleranti) e Schrock (Mo)','RCM guidata dalla perdita di etilene','Nobel 2005 (Chauvin, Grubbs, Schrock)']},
+{id:'click_cuaac',name:'Click — CuAAC (Huisgen)',cat:'Organometallica',
+desc:'Cicloaddizione azide-alchino Cu(I)-catalizzata → 1,2,3-triazolo 1,4-disostituito, regioselettiva.',
+steps:[
+{label:'Acetiluro di rame',desc:'Cu(I) coordina l\'alchino terminale e lo deprotona formando l\'acetiluro di rame.',color:'#0d1522',reagent:'RC≡CH + Cu(I) → RC≡C–Cu',arrow:'Formazione acetiluro di Cu'},
+{label:'Attivazione dell\'azide e ciclo',desc:'L\'azide si coordina al Cu e si forma un metallaciclo a 6 membri (non una [3+2] concertata).',color:'#D97706',reagent:'+ R\'N₃ → metallaciclo',arrow:'Legame C–N e anello con Cu'},
+{label:'Contrazione → 1,4-triazolo',desc:'Contrazione dell\'anello e protonolisi danno il 1,2,3-triazolo 1,4-disostituito, rigenerando Cu(I).',color:'#1565C0',reagent:'→ 1,4-triazolo + Cu(I)',arrow:'Regioselettivo 1,4 (termico: miscela 1,4/1,5)'},
+],
+keypoints:['Azide + alchino → 1,2,3-triazolo','Cu(I): regioselettivo 1,4 (termico Huisgen: 1,4+1,5)','Robusta, bioortogonale, in acqua','Ru (RuAAC): dà il regioisomero 1,5','Nobel 2022 (Bertozzi, Meldal, Sharpless)']},
+{id:'williamson',name:'Sintesi di Williamson (eteri)',cat:'Meccanismi Base',
+desc:'Alcossido + alogenuro alchilico 1ª → etere, via SN2. Il metodo generale per gli eteri.',
+steps:[
+{label:'Formazione dell\'alcossido',desc:'Una base (Na, NaH) deprotona l\'alcol → alcossido nucleofilo.',color:'#0d1522',reagent:'ROH + NaH → RO⁻ Na⁺ + H₂',arrow:'Deprotonazione → alcossido'},
+{label:'Attacco SN2',desc:'L\'alcossido attacca il carbonio dell\'alogenuro (meglio 1ª) spiazzando l\'alogenuro da dietro.',color:'#D97706',reagent:'RO⁻ + R\'–X → R–O–R\' + X⁻',arrow:'SN2: inversione, alogenuro uscente'},
+{label:'Etere',desc:'Si forma l\'etere. Usare il partner alogenuro meno ingombrato per evitare l\'eliminazione E2.',color:'#1565C0',reagent:'R–O–R\'',arrow:'Scegliere bene quale metà è l\'alogenuro'},
+],
+keypoints:['Meccanismo SN2: alogenuro 1ª (3ª dà E2)','Accoppiare: alcossito + alogenuro meno ingombrato','Fenossidi ottimi (fenoli acidi, facile deprotonare)','Intramolecolare: sintesi di epossidi/eteri ciclici','Compete con E2 se il substrato è ingombrato']},
+{id:'mitsunobu',name:'Reazione di Mitsunobu',cat:'Meccanismi Base',
+desc:'Alcol + nucleofilo acido (fenolo, acido, imide) con PPh₃/DEAD → sostituzione SN2 con inversione, condizioni blande.',
+steps:[
+{label:'Attivazione DEAD-PPh₃',desc:'PPh₃ attacca il DEAD; il nucleofilo acido (Nu–H) viene deprotonato dall\'addotto.',color:'#0d1522',reagent:'PPh₃ + DEAD + NuH → betaina + Nu⁻',arrow:'Formazione dell\'addotto betainico'},
+{label:'Attivazione dell\'alcol',desc:'L\'alcol reagisce con il fosfonio formando l\'ossifosfonio R–O–PPh₃⁺ (ottimo gruppo uscente).',color:'#D97706',reagent:'ROH → R–O–P⁺Ph₃',arrow:'OH trasformato in buon gruppo uscente'},
+{label:'SN2 con inversione',desc:'Il nucleofilo attacca il C spiazzando O=PPh₃ (ossido di fosfina, forza motrice): inversione netta.',color:'#1565C0',reagent:'Nu⁻ + R–OPPh₃⁺ → R–Nu + O=PPh₃',arrow:'SN2: inversione di configurazione'},
+],
+keypoints:['Alcol → sostituzione con INVERSIONE, senza fare l\'alogenuro','Nu deve essere acido (pKa < ~13): fenoli, acidi, imidi, N₃H','Forza motrice: formazione di O=PPh₃','Ottima per invertire alcoli secondari chirali','Sottoprodotti: O=PPh₃ e diidrazide (da separare)']},
+{id:'robinson',name:'Annulazione di Robinson',cat:'Enolati',
+desc:'Addizione di Michael + condensazione aldolica intramolecolare → cicloesenone. Costruisce anelli a 6.',
+steps:[
+{label:'Addizione di Michael',desc:'L\'enolato di un chetone attacca in 1,4 un enone (accettore di Michael, es. MVK) → 1,5-dichetone.',color:'#0d1522',reagent:'enolato + CH₂=CH–COCH₃ → 1,5-dichetone',arrow:'Addizione coniugata 1,4 (Michael)'},
+{label:'Aldolica intramolecolare',desc:'Un nuovo enolato attacca l\'altro carbonile della stessa molecola → β-idrossichetone ciclico.',color:'#D97706',reagent:'1,5-dichetone → β-idrossichetone ciclico',arrow:'Aldolica intramolecolare → anello a 6'},
+{label:'Disidratazione → cicloesenone',desc:'Eliminazione di H₂O dà il cicloesenone α,β-insaturo coniugato.',color:'#1565C0',reagent:'→ 2-cicloesenone sostituito + H₂O',arrow:'Condensazione → enone ciclico'},
+],
+keypoints:['Michael + aldolica intramolecolare + disidratazione','Costruisce un anello a 6 con un enone','Chiave nella sintesi degli steroidi (anelli A/B)','Richiede un donatore (enolato) e un accettore (enone)','Spesso in un solo pot (base)']},
+];
+B1.forEach(function(m){ if(!ANIMATED_MECHANISMS.find(function(e){return e.id===m.id;})) ANIMATED_MECHANISMS.push(m); });
+try{ console.log('Meccanismi animati dopo batch 1: ' + ANIMATED_MECHANISMS.length); }catch(e){}
 })();
 
 
