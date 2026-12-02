@@ -13,10 +13,10 @@
 
 | | |
 |---|---|
-| **Banchi superati** | 127 |
-| **Banchi falliti** | 1 |
-| **Durata totale** | 7510 s |
-| **Esito** | ⚠️ **NON CONFORME** — vedere §3 |
+| **Banchi superati** | 128 |
+| **Banchi falliti** | 0 |
+| **Durata totale** | 7474 s |
+| **Esito** | ✅ **CONFORME** |
 
 ---
 
@@ -24,9 +24,9 @@
 
 | Campo | Valore |
 |---|---|
-| Istante (UTC) | `2026-12-02T00:50:45.979Z` |
-| Commit | `a30314eadb999b678c72b21483539c7fcd9ac03a` |
-| Ripresa | 84 banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l'albero pulito; gli altri eseguiti in questa corsa |
+| Istante (UTC) | `2026-12-02T01:20:53.810Z` |
+| Commit | `e8c3d0c9eb0a1023eb16389098948054142c0579` |
+| Ripresa | 123 banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l'albero pulito; gli altri eseguiti in questa corsa |
 | Ramo | `claude/app-layout-synthesis-features-97UCN` |
 | Albero di lavoro pulito | sì (nessuna modifica non registrata) |
 | Versione applicazione | `bsi-v280` |
@@ -209,21 +209,21 @@ _Nessuna credenziale pubblicata; le pagine restano usabili con una tecnologia as
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `@verifica-sicurezza` | ✅ SUPERATO | 3.7 s | 10 controlli passati |
-| `audit_storia` | ✅ SUPERATO | 48.8 s | 7 controlli passati |
+| `@verifica-sicurezza` | ✅ SUPERATO | 0.5 s | 10 controlli passati |
+| `audit_storia` | ✅ SUPERATO | 15.5 s | 7 controlli passati |
 | `audit_rete` | ✅ SUPERATO | 76.5 s | 5 controlli passati |
 | `@verifica-accessibilita` | ✅ SUPERATO | 225.9 s | 6 controlli passati |
 | `audit_mobile` | ✅ SUPERATO | 84.9 s | 4 controlli passati |
 
-### Coerenza documentazione/codice  ⚠️
+### Coerenza documentazione/codice
 
 _Cio che la documentazione promette esiste davvero nel codice._
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `verifica_guida` | ✅ SUPERATO | 0.2 s | 71 controlli passati |
+| `verifica_guida` | ✅ SUPERATO | 0.3 s | 71 controlli passati |
 | `@verifica-documenti` | ✅ SUPERATO | 0.1 s | 18 controlli passati |
-| `@verifica-affermazioni` | ❌ FALLITO | 10.6 s | ✗ 1 FALLITI, 9 controlli passati |
+| `@verifica-affermazioni` | ✅ SUPERATO | 10.6 s | 10 controlli passati |
 | `audit_copertura` | ✅ SUPERATO | 98.6 s | 4 controlli passati |
 
 ### Una sola casa per funzione
@@ -8151,11 +8151,11 @@ Storia del repository — nessuna credenziale in nessuna versione
   ✓ il clone NON è superficiale (altrimenti la storia è parziale)  → false
   ✓ i commit esaminati sono molti  → true
   ✓ le versioni di file di testo sono molte  → true
-      (740 commit · 8327 versioni distinte di file di testo)
+      (741 commit · 8331 versioni distinte di file di testo)
 
 ── La ricerca ──
   ✓ nessuna credenziale in nessuna versione di nessun file  → 
-      (8327 versioni esaminate con 9 schemi)
+      (8331 versioni esaminate con 9 schemi)
   ✓ le eccezioni dichiarate sono tutte ancora nella storia, nessuna di più  → 1
       · cc1a0ba00 — tools/banchi/audit_storia.js al commit 825ef66 — la prima stesura di QUESTO banco, che scriveva …
 
@@ -8396,7 +8396,7 @@ Versione del codice (sw.js): bsi-v280
 </details>
 
 <details>
-<summary><code>@verifica-affermazioni</code> — FALLITO (codice di uscita 1)</summary>
+<summary><code>@verifica-affermazioni</code> — SUPERATO (codice di uscita 0)</summary>
 
 ```
 Verifica delle affermazioni numeriche
@@ -8408,9 +8408,7 @@ misurato nell'applicazione in esecuzione.
   ✓ malattie nell'atlante 3D  → 63
   ✓ malattie oncologiche  → 23
   ✓ strumenti dell'agente  → 60
-  ✗ strategie di retrosintesi
-      dichiarato:  46
-      misurato:    55
+  ✓ strategie di retrosintesi  → 55
   ✓ moduli di chimica organica  → 25
 
 ── Badge del README ──
@@ -8421,7 +8419,7 @@ misurato nell'applicazione in esecuzione.
 ── Riepilogo ──
   affermazioni confrontate con la misura: 7
 
-✗ 1 FALLITI, 9 controlli passati
+10 controlli passati
 ```
 
 </details>
@@ -8653,7 +8651,7 @@ Lo stack React + FastAPI — lo stesso motore, un altro guscio
 
 ```bash
 # 1. dalla radice del repository, al commit indicato al §2
-git checkout a30314eadb99
+git checkout e8c3d0c9eb0a
 
 # 2. dipendenze di prova (solo Playwright, nessuna dipendenza di runtime)
 npm install
@@ -8684,4 +8682,4 @@ I limiti noti e dichiarati dei predittori scientifici sono documentati in
 `docs/06-Scientific-Accuracy-Data-Provenance.md` e non sono trattati come
 difetti da questo rapporto.
 
-_Generato il 2026-12-02T00:50:45.979Z._
+_Generato il 2026-12-02T01:20:53.810Z._
