@@ -134,7 +134,7 @@ analisi completa:
 - **Modelli 3D** (ball&stick, spacefill, wireframe) da PubChem; export SVG/PNG/MOL.
 
 ### 4.2 Sintesi & Retrosintesi
-46 strategie di disconnessione con **player animato del meccanismo** in **2D e
+55 strategie di disconnessione con **player animato del meccanismo** in **2D e
 3D**: frecce curve di *electron pushing*, intermedi di reazione, e modalità
 retrosintesi con **formazione dei sintoni**.
 

@@ -42,7 +42,7 @@ server zero** e **100% offline-ready**.
 | Client-side / Local-First (nessun backend) | Motore chemioinformatico **RDKit** (WebAssembly) |
 | Single-file HTML5 / ES6, installabile come **PWA** | **Centro Spettri**: IR, ¹H/¹³C-NMR, MS + pattern isotopico, UV-Vis, Raman |
 | Rendering **2D** (SVG/Canvas) e **3D** (three.js, 3Dmol.js) | **Chimica Organica**: 25 moduli interattivi |
-| **Service Worker** offline-first, versionato | **Retrosintesi**: 46 strategie + meccanismi animati 2D/3D |
+| **Service Worker** offline-first, versionato | **Retrosintesi**: 55 strategie + meccanismi animati 2D/3D |
 | Terze parti permissive; unica eccezione la voce integrata (meSpeak/eSpeak, GPL-3.0, libreria separata) | **Atlante Farmaci 3D**: 63 malattie (23 tumori), organi 3D, PubMed |
 | Storage locale (localStorage, SQLite via sql.js) | Astrochimica 3D, Lab Quantistico, Accademia (quiz SM-2) |
 
@@ -68,7 +68,7 @@ periodica completa, template, drag-to-bond) o caricamento via SMILES/libreria �
 - Similarità di **Tanimoto** (fingerprint Morgan ECFP4), analisi elementare,
   ricerca per sottostruttura SMARTS, export SVG/PNG/MOL.
 
-**Sintesi & Retrosintesi** — 46 strategie con **player animato del meccanismo**
+**Sintesi & Retrosintesi** — 55 strategie con **player animato del meccanismo**
 in **2D e 3D**: frecce di *electron pushing*, intermedi di reazione, e modalità
 retrosintesi con **formazione dei sintoni**.
 

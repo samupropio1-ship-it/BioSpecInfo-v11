@@ -42,7 +42,7 @@ cost** and **100% offline-ready**.
 | Client-side / Local-First (no backend) | **RDKit** cheminformatics engine (WebAssembly) |
 | Single-file HTML5 / ES6, installable as **PWA** | **Spectra Centre**: IR, ¹H/¹³C-NMR, MS + isotope pattern, UV-Vis, Raman |
 | **2D** (SVG/Canvas) and **3D** (three.js, 3Dmol.js) rendering | **Organic Chemistry**: 25 interactive modules |
-| **Service Worker** offline-first, versioned | **Retrosynthesis**: 46 strategies + animated 2D/3D mechanisms |
+| **Service Worker** offline-first, versioned | **Retrosynthesis**: 55 strategies + animated 2D/3D mechanisms |
 | Permissive third parties; the only exception is the built-in voice (meSpeak/eSpeak, GPL-3.0, separate library) | **3D Drug Atlas**: 63 diseases (23 tumours), 3D organs, PubMed |
 | Local storage (localStorage, SQLite via sql.js) | 3D astrochemistry, Quantum Lab, Academy (SM-2 quizzes) |
 
@@ -68,7 +68,7 @@ periodic table, templates, drag-to-bond) or load via SMILES/library →
 - **Tanimoto** similarity (Morgan ECFP4 fingerprint), elemental analysis, SMARTS
   substructure search, SVG/PNG/MOL export.
 
-**Synthesis & Retrosynthesis** — 46 strategies with an **animated mechanism
+**Synthesis & Retrosynthesis** — 55 strategies with an **animated mechanism
 player** in **2D and 3D**: *electron-pushing* arrows, reaction intermediates, and
 a retrosynthesis mode showing **synthon formation**.
 
