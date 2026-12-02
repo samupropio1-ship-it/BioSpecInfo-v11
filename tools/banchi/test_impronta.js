@@ -132,9 +132,20 @@ function vero(d, c) { att(d, true, !!c); }
   console.log('\n── La voce che parte tardi non si annulla ──');
   const v = await pg.evaluate(async () => {
     const pausa = ms => new Promise(r => setTimeout(r, ms)), o = {};
+    /* (v282) Questo blocco verifica la RESILIENZA della sintesi del browser (speechSynthesis):
+       frase lenta che non va annullata, frase che non parte mai portata avanti dal labiale. È
+       logica della via 'sistema'. Da v282 la qualità predefinita è 'integrata' (meSpeak, che non
+       passa da speechSynthesis), quindi qui attiviamo la voce del telefono e diamo una voce di
+       sistema ai finti, così parla() esercita davvero la via speechSynthesis che stiamo provando. */
+    try { localStorage.setItem('bsiVoceTelefono', '1'); } catch (e) {}
+    /* su desktop parla() assegna u.voice = (voce scelta); con una voce di sistema finta il vero
+       SpeechSynthesisUtterance rifiuta l'oggetto. Usiamo un enunciato finto (come agenda/risveglio)
+       e lo ripristiniamo a fine blocco. */
+    const veroU = window.SpeechSynthesisUtterance;
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; this.pitch = 1; this.rate = 1; this.volume = 1; this.voice = null; this.lang = ''; };
     /* una sintesi finta e LENTA: ogni frase parte dopo 2,5 s, SENZA «onstart», dura 0,6 s, poi «onend» */
     const S = { speaking: false, pending: false, coda: [], annullate: 0, finite: 0, _t: 0,
-      getVoices() { return []; }, resume() {}, addEventListener() {},
+      getVoices() { return [{ name: 'Luca', lang: 'it-IT' }]; }, resume() {}, addEventListener() {},
       cancel() { if (this.speaking || this.pending) this.annullate++; this.coda = []; this.speaking = this.pending = false; clearTimeout(this._t); },
       speak(u) { this.pending = true; this.coda.push(u); const me = this;
         if (u.volume === 0) { me.pending = false; me.coda.shift(); return; }
@@ -144,12 +155,13 @@ function vero(d, c) { att(d, true, !!c); }
     for (let k = 0; k < 120 && !fine; k++) await pausa(100);
     o.finito = fine; o.annullate = S.annullate; o.finite = S.finite;
     /* una sintesi che non parte mai: dopo l'attesa il labiale porta avanti il discorso */
-    const M = { speaking: false, pending: false, getVoices() { return []; }, resume() {}, cancel() {}, speak() {}, addEventListener() {} };
+    const M = { speaking: false, pending: false, getVoices() { return [{ name: 'Luca', lang: 'it-IT' }]; }, resume() {}, cancel() {}, speak() {}, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: M });
     let fine2 = false; BSISpectraLive.parla('Una frase sola.', () => { fine2 = true; });
     for (let k = 0; k < 80 && !fine2; k++) await pausa(100);
     o.muta = fine2;
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: vero0 });
+    window.SpeechSynthesisUtterance = veroU;
     return o;
   });
   vero('una sintesi lenta (parte dopo 2,5 s, senza «onstart») NON viene annullata: ' + v.annullate + ' annullate', v.annullate === 0);

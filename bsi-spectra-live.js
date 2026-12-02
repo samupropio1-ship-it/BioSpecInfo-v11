@@ -297,8 +297,12 @@
       primaDiParlare();
       var detto = perLaVoce(testo).slice(0, 3800); voce.giro = (voce.giro || 0) + 1; voce.inCorso = true; stato('parla');
       if (hud.volto) hud.volto.dici(detto);
+      /* (v282) la voce non deve restare «bloccata»: se la voce integrata finisce, è annullata O
+         fallisce (decodifica/AudioContext), voce.inCorso va SEMPRE azzerato, altrimenti la frase
+         successiva (promemoria, risposta) non parte più. Il ramo d'errore chiude come la fine. */
+      var chiudiVoce = function () { voce.inCorso = false; if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); };
       VQ.parla(detto, { suBocca: function (b) { hud.energia = Math.max(0.35, b.energia); if (hud.volto && hud.volto.allinea && b.frazione != null) hud.volto.allinea(Math.floor(b.frazione * detto.length)); } })
-        .then(function (r) { if (r && r.annullato) return; voce.inCorso = false; if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); });
+        .then(function (r) { if (r && r.annullato) return; chiudiVoce(); }, chiudiVoce);
       return true;
     }
     if (!('speechSynthesis' in globale) || !voce.attiva) { if (hud.volto && testo) { hud.volto.dici(perLaVoce(testo).slice(0, 220)); setTimeout(function () { if (hud.volto) hud.volto.taci(); }, Math.min(9000, 300 + perLaVoce(testo).length * 70)); } if (fatto) setTimeout(fatto, 0); return false; }

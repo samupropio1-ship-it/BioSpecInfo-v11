@@ -51,6 +51,13 @@ function sintesiFinta() {
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
   window.SpeechSynthesisUtterance = function (t) { this.text = t; this.pitch = 1; this.rate = 1; this.volume = 1; this.voice = null; this.lang = ''; };
   try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {}
+  /* (v282) Da v282 la qualità predefinita 'integrata' (meSpeak via Web Audio) NON passa più da
+     speechSynthesis: sui telefoni con voci di sistema mute si sentiva solo il bip, ora parla davvero.
+     Questo banco verifica i PARAMETRI della voce di sistema (tono/velocità 0.58/0.88) e che il
+     promemoria sia detto a voce: è la via 'sistema', che l'utente sceglie col pannello voce. La si
+     attiva qui (voce del telefono) così il finto speechSynthesis cattura in modo deterministico.
+     La via 'integrata' è coperta da test_voce_integrata. */
+  try { localStorage.setItem('bsiVoceTelefono', '1'); } catch (e) {}
 }
 
 (async () => {

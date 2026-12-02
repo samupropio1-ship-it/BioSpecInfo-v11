@@ -41,6 +41,12 @@ function sintesiFinta() {
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
   window.SpeechSynthesisUtterance = function (t) { this.text = t; this.pitch = 1; this.rate = 1; this.volume = 1; this.voice = null; this.lang = ''; };
   try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {}
+  /* (v282) Da v282 la qualità predefinita 'integrata' (meSpeak via Web Audio) NON passa più da
+     speechSynthesis. Questo banco verifica che il punto della situazione (meteo + impegni) sia
+     DETTO a voce con la voce di Spectra: è la via 'sistema', selezionabile dall'utente, che usa
+     davvero quei parametri. La si attiva qui così il finto speechSynthesis cattura in modo
+     deterministico. La via 'integrata' è coperta da test_voce_integrata. */
+  try { localStorage.setItem('bsiVoceTelefono', '1'); } catch (e) {}
 }
 
 const CITTA = { milano: { name: 'Milano', latitude: 45.46, longitude: 9.19, country: 'Italia' }, roma: { name: 'Roma', latitude: 41.89, longitude: 12.48, country: 'Italia' } };
