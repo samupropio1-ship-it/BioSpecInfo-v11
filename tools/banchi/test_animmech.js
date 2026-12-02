@@ -62,6 +62,41 @@ function vero(d, c) { att(d, true, !!c); }
   vero('il meccanismo si apre e mostra i passi', M.haPassi);
   vero('ha più passi (≥ 3) e punti chiave (≥ 3)', M.nPassi >= 3 && M.nKey >= 3);
 
+  console.log('\n── Ponte: OGNI sintesi e retrosintesi apre il suo meccanismo (v280) ──');
+  const P = await pg.evaluate(() => {
+    var ids = {}; window.ANIMATED_MECHANISMS.forEach(function (m) { ids[m.id] = 1; });
+    var dangling = 0, tot = 0;
+    (typeof window.RXN !== 'undefined' ? window.RXN : []).forEach(function (r) {
+      tot++; var mid = window.bsiMeccPerReazione((r.t || r.n || '') + ' ' + (r.it || r.en || '') + ' ' + (r.d || ''), r.c);
+      if (!ids[mid]) dangling++;
+    });
+    var ex = { suzuki: window.bsiMeccPerReazione('Accoppiamento di Suzuki', 'org'), aldol: window.bsiMeccPerReazione('Condensazione Aldolica', 'cc'), wittig: window.bsiMeccPerReazione('Reazione di Wittig', 'cc'), ozon: window.bsiMeccPerReazione('Ozonolisi', 'ox') };
+    return { helper: typeof window.bsiMeccPerReazione, tot: tot, dangling: dangling, ex: ex };
+  });
+  vero('esiste la mappa reazione→meccanismo', P.helper === 'function');
+  att('OGNI reazione mappa su un meccanismo reale (0 mancanti su ' + P.tot + ')', 0, P.dangling);
+  vero('mappe esemplari corrette (Suzuki→cross_coupling, Aldol→aldol, Wittig→wittig, Ozonolisi→ozonolysis)',
+    P.ex.suzuki === 'cross_coupling' && P.ex.aldol === 'aldol' && P.ex.wittig === 'wittig' && P.ex.ozon === 'ozonolysis');
+
+  const Bsyn = await pg.evaluate(async () => {
+    var nav = document.querySelector('.nav-btn[data-s="ssyn"]'); if (nav) nav.click();
+    await new Promise(function (r) { setTimeout(r, 700); });
+    var btns = document.querySelectorAll('.rxn-mech-btn');
+    var first = btns[0]; if (first) first.click();
+    await new Promise(function (r) { setTimeout(r, 300); });
+    var s = document.getElementById('sanimmech');
+    return { buttons: btns.length, aperto: s ? s.classList.contains('on') : false };
+  });
+  vero('ogni carta di SINTESI ha il pulsante 📽 Meccanismo (' + Bsyn.buttons + ')', Bsyn.buttons >= 100);
+  vero('toccandolo si apre la sezione meccanismi', Bsyn.aperto);
+
+  const Bretro = await pg.evaluate(async () => {
+    var nav = document.querySelector('.nav-btn[data-s="sretro"]'); if (nav) nav.click();
+    await new Promise(function (r) { setTimeout(r, 800); });
+    return { cards: document.querySelectorAll('.rv16-card').length, buttons: document.querySelectorAll('.rv16-mech2').length };
+  });
+  vero('ogni carta di RETROSINTESI ha il pulsante 📽 Meccanismo (' + Bretro.buttons + '/' + Bretro.cards + ')', Bretro.buttons > 0 && Bretro.buttons === Bretro.cards);
+
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();
   console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati');

@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v280';
+window.BSI_APP_VERSION='bsi-v281';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -5415,7 +5415,10 @@ function showRxns(cat,q){
     var svgHtml="";
     try{svgHtml='<div class="rxn-sw">'+(r.fn?r.fn():"")+'</div>';}catch(e){}
     var d=document.createElement("div");d.className="rxn-card";
-    d.innerHTML='<div class="rxn-tt">'+r.t+'</div>'+svgHtml+'<div class="rxn-desc">'+r.d+'</div>'+(r.cond?'<div class="rxn-cond">⚗ '+r.cond+'</div>':'');
+    /* (v280) ponte al meccanismo passo-per-passo: ogni reazione apre il suo archetipo */
+    var _mid=''; try{ _mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione(r.t+' '+(r.it||'')+' '+r.d,r.c):''; }catch(e){}
+    var _mbtn=_mid?'<button type="button" class="rxn-mech-btn" style="margin-top:8px;background:#0e7490;color:#eafcff;border:1px solid #22d3ee;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer" onclick="window.bsiMostraMecc(\''+_mid+'\')">📽 Meccanismo passo-per-passo</button>':'';
+    d.innerHTML='<div class="rxn-tt">'+r.t+'</div>'+svgHtml+'<div class="rxn-desc">'+r.d+'</div>'+(r.cond?'<div class="rxn-cond">⚗ '+r.cond+'</div>':'')+_mbtn;
     try{window.bsiAddMolLinks(d,r.t);}catch(e){}
     el.appendChild(d);
   });
@@ -22245,6 +22248,93 @@ B1.forEach(function(m){ if(!ANIMATED_MECHANISMS.find(function(e){return e.id===m
 try{ console.log('Meccanismi animati dopo batch 1: ' + ANIMATED_MECHANISMS.length); }catch(e){}
 })();
 
+// ═══════════════════════════════════════════════════════════════════
+// v280 — PONTE reazione → meccanismo: ogni sintesi/retrosintesi apre il
+// suo meccanismo passo-per-passo (archetipo). Mappa per parole chiave,
+// con ripiego per categoria così OGNI reazione ha un meccanismo.
+// ═══════════════════════════════════════════════════════════════════
+(function(){
+'use strict';
+var MAP = [
+  [/suzuki|negishi|stille|sonogashira|kumada|cross.?coupl|accoppiamento incrociato|accoppiamento di suzuki/, 'cross_coupling'],
+  [/\bheck\b/, 'heck_reaction'],
+  [/metatesi|metathesis|grubbs|schrock|\brcm\b|\bromp\b|ring.?clos.*metat|cross.?metat/, 'metathesis'],
+  [/\bclick\b|cuaac|huisgen|triazolo|azide.?alchino|azide.?alkyne/, 'click_cuaac'],
+  [/grignard|organolit|organomagnes|\brmgx\b|\brmgbr\b/, 'grignard'],
+  [/horner|wadsworth|emmons|\bhwe\b/, 'hwe'],
+  [/\bwittig\b/, 'wittig'],
+  [/knoevenagel|doebner/, 'knoevenagel'],
+  [/dieckmann|claisen.*condens|condens.*claisen/, 'claisen_condensation'],
+  [/claisen.*(traspos|rearr|sigmatrop|\[3,3\])|allil.?vinil|allyl.?vinyl|\bcope\b/, 'claisen'],
+  [/\bclaisen\b/, 'claisen_condensation'],
+  [/michael|addizione coniugata|1,4.?addiz|coniugat/, 'michael_addition'],
+  [/robinson|annulaz|anellaz/, 'robinson'],
+  [/mannich/, 'mannich'],
+  [/\baldol/, 'aldol'],
+  [/diels|\[4\+2\]|cicloaddiz.*dien/, 'diels_alder'],
+  [/pauson|\[2\+2\+1\]/, 'pauson_khand'],
+  [/cannizzaro/, 'cannizzaro'],
+  [/beckmann/, 'beckmann'],
+  [/baeyer|villiger/, 'baeyer_villiger'],
+  [/pinacol/, 'pinacol'],
+  [/hofmann/, 'hofmann_rearr'],
+  [/gabriel/, 'gabriel'],
+  [/mitsunobu/, 'mitsunobu'],
+  [/\bswern\b/, 'swern'],
+  [/\bbirch\b/, 'birch'],
+  [/wolff.?kishner|clemmensen/, 'wolff_kishner'],
+  [/fischer.*ester|esterific/, 'fischer_ester'],
+  [/sandmeyer|diazoni|balz|schiemann/, 'diazonium_sandmeyer'],
+  [/friedel.*(acil|acyl)|acilazione.*aromat/, 'fc_acylation'],
+  [/friedel.*(alchil|alkyl)|alchilazione.*aromat/, 'fc_alkylation'],
+  [/friedel/, 'fc_acylation'],
+  [/nitrazione|nitration/, 'sear_nitration'],
+  [/sostituzione nucleofila aromatica|\bsnar\b|nucleophilic aromatic|benzino/, 'snar'],
+  [/williamson/, 'williamson'],
+  [/sharpless|jacobsen|epossidaz|epoxidat|m-?cpba|\bshi\b.*epox/, 'epoxidation'],
+  [/apertura.*epossid|epossido.*apertura|epoxide.*open|ring.?opening.*epox/, 'ring_opening_epoxide'],
+  [/idroboraz|hydroborat/, 'hydroboration'],
+  [/ozonolisi|ozonolysis|\bozono/, 'ozonolysis'],
+  [/diidrossil|dihydroxyl|\boso4\b|osmio|osmium|tetrossido di osmio|upjohn/, 'dihydroxylation'],
+  [/markovnikov|idratazione|hydration|oximercur|ossimercur/, 'hydration_alkene'],
+  [/aloidrina|alogenaz.*(alchen|olefin)|halogenation.*alkene|bromuraz.*alchen|anti.?addiz/, 'halogenation_alkene'],
+  [/radical.*(alogen|halogen)|alogenazione radicalica|\bnbs\b|wohl.?ziegler|radicalica/, 'radical_halogen'],
+  [/idrogenazione|hydrogenation|lindlar|raney|\bh2\b.*(pd|pt|ni)/, 'hydrogenation'],
+  [/\bpcc\b|dess.?martin|\bdmp\b|\bpdc\b|collins|\bjones\b|\btempo\b|\bswern\b|ossidazione.*alcol/, 'pcc_oxidation'],
+  [/nabh4|lialh4|dibal|idruro|l.?selectride|borano|riduzione.*(carbonil|aldeid|cheton|estere|acido)/, 'nabh4'],
+  [/immin|\bimine\b|enammin|enamine|schiff/, 'imine_enamine'],
+  [/acetale|acetal|chetale|ketale|diossolano|ditiano/, 'acetal_protection'],
+  [/\btbs\b|\btips\b|\btbdps\b|silil|protezione.*(alcol|idrossil)|protect.*alcohol|\bmom\b|\bthp\b/, 'protection_tbs'],
+  [/amminazione riduttiva|reductive aminat/, 'reductive_amination'],
+  [/ammid|\bamide\b|peptid|\bdcc\b|\bedc\b|\bhatu\b|\bhbtu\b|\bbop\b|\bpybop\b/, 'amide_bond'],
+  [/idrolisi.*ester|saponificaz|ester.*hydrolysis|hydrolysis.*ester|lattone/, 'ester_hydrolysis'],
+  [/cianidrina|cyanohydrin|addizione nucleofila.*carbonil|nucleophilic.*carbonyl/, 'nucl_carb'],
+  [/prolina|\bproline\b|organocatal|\blist\b|macmillan/, 'organocatalysis'],
+  [/mevalonat|colesterol|steroid.*biosint|terpen.*biosint|isoprenoid|biosintesi/, 'mevalonate'],
+  [/finkelstein|williamson|\bsn2\b|sostituzione nucleofila bimolec/, 'sn2'],
+  [/solvolisi|\bsn1\b|sostituzione nucleofila unimolec/, 'sn1'],
+  [/\be2\b|eliminazione bimolec/, 'e2'],
+  [/\be1\b|eliminazione unimolec|disidratazione|dehydrat/, 'e1']
+];
+var FB = { cc:'aldol', red:'nabh4', ox:'pcc_oxidation', sub:'sn2', aro:'sear_nitration', rar:'beckmann', per:'diels_alder', pg:'protection_tbs', bio:'mevalonate', pep:'amide_bond', asy:'organocatalysis', org:'cross_coupling', het:'diels_alder' };
+window.bsiMeccPerReazione = function(testo, cat){
+  var t = String(testo || '').toLowerCase();
+  for(var i=0;i<MAP.length;i++){ if(MAP[i][0].test(t)) return MAP[i][1]; }
+  return FB[cat] || 'aldol';
+};
+window.bsiMostraMecc = function(id){
+  try{
+    var btn = document.querySelector('.nav-btn[data-s="sanimmech"]');
+    if(btn){ btn.click(); }                                   /* passa alla sezione Meccanismi (+ initAnimMech) */
+    else if(typeof window.initAnimMech==='function'){ window.initAnimMech(); }
+    setTimeout(function(){
+      try{ if(window.showMechanism) window.showMechanism(id); }catch(e){}
+      try{ var s=document.getElementById('sanimmech'); if(s&&s.scrollIntoView) s.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+    }, 90);
+  }catch(e){}
+};
+})();
+
 
 // ═══════════════════════════════════════════════════════════════════
 // RETROSINTESI COMPLETA — copre tutte le classi di sintesi e meccanismi
@@ -36016,10 +36106,14 @@ buildScrollTop();
         var d = document.createElement('div');
         d.className = 'rxn-card';
         d.style.animationDelay = Math.min(ri * 0.035, 0.55) + 's';
+        /* (v280) ponte al meccanismo passo-per-passo: ogni reazione apre il suo archetipo */
+        var _mid=''; try{ _mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione(title+' '+(r.it||r.en||'')+' '+(r.d||''),r.c):''; }catch(e){}
+        var _mbtn=_mid?'<button type="button" class="rxn-mech-btn" style="margin-top:8px;background:#0e7490;color:#eafcff;border:1px solid #22d3ee;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer" onclick="window.bsiMostraMecc(\''+_mid+'\')">📽 Meccanismo passo-per-passo</button>':'';
         d.innerHTML = '<div class="rxn-tt">' + title + '</div>'
           + '<div class="rxn-sw"></div>'
           + '<div class="rxn-desc">' + (r.d||'') + '</div>'
-          + '<div class="rxn-cond">⚗ ' + (r.cond||'') + '</div>';
+          + '<div class="rxn-cond">⚗ ' + (r.cond||'') + '</div>'
+          + _mbtn;
         d._renderFig = renderFn;
         try{window.bsiAddMolLinks(d,title);}catch(e){} el.appendChild(d);
       });
@@ -40017,7 +40111,14 @@ function _mkRetroCard(s){
     +'<div class="rv16-reagents">⚗ '+s.reagents+'</div>'
     +'<div class="rv16-example">'+s.example+'</div>'
     +'<button class="rv16-mech" data-mech="'+encodeURIComponent(s.name)+'" style="margin-top:10px;width:100%;padding:8px;border:none;border-radius:9px;background:linear-gradient(135deg,'+bsiAccentoLeggibile(col,'#04121e',4.5)+',#00c9b7);color:#04121e;font-weight:800;cursor:pointer;font-size:.82rem">▶ Anima meccanismo · elettroni · sintoni</button>'
+    +_retroMeccBtn(s)
     +'</div></div>';
+}
+/* (v280) ponte al meccanismo passo-per-passo (sezione 🎬) per OGNI retrosintesi */
+function _retroMeccBtn(s){
+  var mid=''; try{ mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione((s.name||'')+' '+(s.disconnection||'')+' '+(s.target||'')+' '+(s.cat||''),''):''; }catch(e){}
+  if(!mid) return '';
+  return '<button type="button" class="rv16-mech2" onclick="window.bsiMostraMecc(\''+mid+'\')" style="margin-top:8px;width:100%;padding:8px;border:1px solid #22d3ee;border-radius:9px;background:#0e7490;color:#eafcff;font-weight:800;cursor:pointer;font-size:.82rem">📽 Meccanismo passo-per-passo</button>';
 }
 window._newStrats = _newStrats;
 
