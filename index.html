@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v283';
+window.BSI_APP_VERSION='bsi-v284';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -945,18 +945,19 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="ssyn">🧪 Sintesi Org.</button>
     <button class="nav-btn" data-s="sretro">🔄 Retrosintesi</button>
     <button class="nav-btn" data-s="sanimmech">🎬 Meccanismi</button>
-    <button class="nav-btn" data-s="smecc3d" style="border:1px solid #ff8fa3;background:linear-gradient(135deg,rgba(255,143,163,.14),rgba(124,111,255,.08))">🧪 Meccanismi 3D</button>
     <button class="nav-btn" data-s="shammett" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">σ Hammett e sostituenti</button>
     <button class="nav-btn" data-s="smolprop">🧮 Proprietà Mol.</button>
     <button class="nav-btn" data-s="sform">📐 Formule</button>
     <button class="nav-btn" data-s="sconst">⚛️ Costanti</button>
     <button class="nav-btn" data-s="sinorg">⚗️ Inorganica</button>
-    <button class="nav-btn" data-s="scft" style="border:1px solid #b388ff;background:linear-gradient(135deg,rgba(179,136,255,.16),rgba(94,234,212,.08))">🔶 Campo Cristallino</button>
     <button class="nav-btn" data-s="sdistrib" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">📊 Distribuzioni & Statistica</button>
-    <button class="nav-btn" data-s="sqm" style="border:1px solid #7c6fff;background:linear-gradient(135deg,rgba(124,111,255,.18),rgba(94,234,212,.08))">🌌 Meccanica Quantistica</button>
     <button class="nav-btn" data-s="srxnbal">⚖️ Bilancia Rz.</button>
-  <button class="nav-btn" data-s="sdbe">📐 Insaturazioni (DBE)</button>
-  <button class="nav-btn" data-s="schiesame" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">🎓 Esame di Chimica (UniBA)</button></div>
+    <button class="nav-btn" data-s="sdbe">📐 Insaturazioni (DBE)</button>
+    <button class="nav-btn" data-s="smecc3d" style="border:1px solid #ff8fa3;background:linear-gradient(135deg,rgba(255,143,163,.14),rgba(124,111,255,.08))">🧪 Meccanismi 3D</button>
+    <button class="nav-btn" data-s="sarrowlab" style="border:1px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(56,189,248,.1))">✏️ Arrow Lab</button>
+    <button class="nav-btn" data-s="schiris">📚 Bibliografia e citazioni di chimica</button>
+    <button class="nav-btn" data-s="schiesame" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">🎓 Esame di Chimica (UniBA)</button>
+  </div>
   <div id="navGroup1" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sspec">📊 Spettri Ref.</button>
     <button class="nav-btn" data-s="sirvis">📈 IR Visivi</button>
@@ -964,20 +965,35 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="snoe">🔗 NMR 2D/NOE</button>
     <button class="nav-btn" data-s="suvvis">🌈 UV-Vis</button>
     <button class="nav-btn" data-s="snmrpred">📡 NMR Pred.</button>
-  <button class="nav-btn" data-s="squizspec">🎯 Quiz Spettri</button><button class="nav-btn" data-s="selucid" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">🧩 Elucidazione Strutturale</button><button class="nav-btn" data-s="sdeconv" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">📈 Deconvoluzione</button></div>
+    <button class="nav-btn" data-s="selucid" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">🧩 Elucidazione Strutturale</button>
+    <button class="nav-btn" data-s="sdeconv" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">📈 Deconvoluzione</button>
+    <button class="nav-btn" data-s="squizspec">🎯 Quiz Spettri</button>
+  </div>
   <div id="navGroup2" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="saa">🧬 Amminoacidi</button>
     <button class="nav-btn" data-s="sbio">🧫 Biomolecole</button>
     <button class="nav-btn" data-s="sbiosyn">🔬 Biosintesi</button>
+    <button class="nav-btn" data-s="sglyc">⚡ Metabolismo</button>
+    <button class="nav-btn" data-s="sguidabio">📚 Guida Biochimica</button>
+    <button class="nav-btn" data-s="sglic" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔄 Glicolisi Animata</button>
+    <button class="nav-btn" data-s="skrebs" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">♻️ Ciclo di Krebs</button>
+    <button class="nav-btn" data-s="setc" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">⚡ Catena Respiratoria</button>
+    <button class="nav-btn" data-s="sbeta" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔥 β-ossidazione</button>
+    <button class="nav-btn" data-s="sppp" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔀 Pentosi Fosfati</button>
+    <button class="nav-btn" data-s="surea" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">💧 Ciclo dell'Urea</button>
+    <button class="nav-btn" data-s="sgluco" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔄 Gluconeogenesi</button>
     <button class="nav-btn" data-s="sstruct">🧬 Strutture 3D</button>
     <button class="nav-btn" data-s="scostruttore" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧪 Costruttore molecolare 3D e AR</button>
     <button class="nav-btn" data-s="s3dpro">🧬 Viewer 3D PRO</button>
-    <button class="nav-btn" data-s="sglyc">⚡ Metabolismo</button>
-  <button class="nav-btn" data-s="squizmet">🧬 Quiz Vie Metab.</button><button class="nav-btn" data-s="smacro3d">🧬 Macromolecole 3D</button><button class="nav-btn" data-s="sguidabio">📚 Guida Biochimica</button><button class="nav-btn" data-s="sglic" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔄 Glicolisi Animata</button><button class="nav-btn" data-s="skrebs" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">♻️ Ciclo di Krebs</button><button class="nav-btn" data-s="setc" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">⚡ Catena Respiratoria</button><button class="nav-btn" data-s="sbeta" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔥 β-ossidazione</button><button class="nav-btn" data-s="sppp" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔀 Pentosi Fosfati</button><button class="nav-btn" data-s="surea" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">💧 Ciclo dell'Urea</button><button class="nav-btn" data-s="sgluco" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(255,120,89,.1))">🔄 Gluconeogenesi</button><button class="nav-btn" data-s="sbiolab3d" style="border:1px solid #63e6be;background:linear-gradient(135deg,rgba(99,230,190,.16),rgba(124,111,255,.1))">🧬 Biochimica 3D Lab</button><button class="nav-btn" data-s="squantum" style="border:1px solid #38bdf8;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(124,111,255,.12))">🌌 Quantum Studio</button><button class="nav-btn" data-s="svocelive" style="border:1px solid #a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(56,189,248,.12))">🎙️ Spectra Prime</button><button class="nav-btn" data-s="sinorganica" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.18),rgba(255,120,89,.1))">⚗️ Inorganica quantistica</button><button class="nav-btn" data-s="sarrowlab" style="border:1px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(56,189,248,.1))">✏️ Arrow Lab</button><button class="nav-btn" data-s="smetodi" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.18),rgba(56,189,248,.1))">📐 Metodi Fisici</button></div>
+    <button class="nav-btn" data-s="smacro3d">🧬 Macromolecole 3D</button>
+    <button class="nav-btn" data-s="sbiolab3d" style="border:1px solid #63e6be;background:linear-gradient(135deg,rgba(99,230,190,.16),rgba(124,111,255,.1))">🧬 Biochimica 3D Lab</button>
+    <button class="nav-btn" data-s="squizmet">🧬 Quiz Vie Metab.</button>
+  </div>
   <div id="navGroup3" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sfarm">💊 Farmaci</button>
     <button class="nav-btn" data-s="sdint">⚠️ Interazioni</button>
-    <button class="nav-btn" data-s="spkcalc">📐 Farmacocin.</button><button class="nav-btn" data-s="spkcurve" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">📉 Curve PK</button>
+    <button class="nav-btn" data-s="spkcalc">📐 Farmacocin.</button>
+    <button class="nav-btn" data-s="spkcurve" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">📉 Curve PK</button>
     <button class="nav-btn" data-s="sfarmquant" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">💉 Farmacologia quantitativa</button>
     <button class="nav-btn" data-s="sclinical">🏥 Casi Clinici</button>
     <button class="nav-btn" data-s="smedfisio" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🫀 Fisiologia come sistema</button>
@@ -985,7 +1001,6 @@ window.BSI_TELEMETRY_URL='';</script>
   </div>
   <div id="navGroup4" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="smo">🔵 Orbitali MO</button>
-    <button class="nav-btn" data-s="sorbitali" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔮 Laboratorio degli orbitali</button>
     <button class="nav-btn" data-s="spka">🧪 pKa/Tamponi</button>
     <button class="nav-btn" data-s="smm">⚗️ Cinetica Enz.</button>
     <button class="nav-btn" data-s="snernst">⚡ Elettrochimica</button>
@@ -1006,52 +1021,64 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="sphase">📊 Fasi</button>
     <button class="nav-btn" data-s="senergia">⚡ Diagrammi E.</button>
     <button class="nav-btn" data-s="ssteich">⚗️ Stechiometria</button>
+    <button class="nav-btn" data-s="sdistr">📊 Diagrammi Distribuz.</button>
+    <button class="nav-btn" data-s="sbuffer">📉 Henderson & Tamponi</button>
+    <button class="nav-btn" data-s="sinorganica" style="border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.18),rgba(255,120,89,.1))">⚗️ Inorganica quantistica</button>
+    <button class="nav-btn" data-s="sqm" style="border:1px solid #7c6fff;background:linear-gradient(135deg,rgba(124,111,255,.18),rgba(94,234,212,.08))">🌌 Meccanica Quantistica</button>
+    <button class="nav-btn" data-s="scft" style="border:1px solid #b388ff;background:linear-gradient(135deg,rgba(179,136,255,.16),rgba(94,234,212,.08))">🔶 Campo Cristallino</button>
+    <button class="nav-btn" data-s="sthermoadv">🌡️ Termodinamica Avanz.</button>
+    <button class="nav-btn" data-s="sorbitali" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔮 Laboratorio degli orbitali</button>
+    <button class="nav-btn" data-s="scfgraf" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">📈 Grafici Interattivi</button>
+    <button class="nav-btn" data-s="squantum" style="border:1px solid #38bdf8;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(124,111,255,.12))">🌌 Quantum Studio</button>
     <button class="nav-btn" data-s="scalcav">🧮 Calc. Avanz.</button>
     <button class="nav-btn" data-s="scalc">🔢 Calcolatore</button>
-  <button class="nav-btn" data-s="sdistr">📊 Diagrammi Distribuz.</button><button class="nav-btn" data-s="sbuffer">📉 Henderson & Tamponi</button><button class="nav-btn" data-s="sthermoadv">🌡️ Termodinamica Avanz.</button><button class="nav-btn" data-s="scfgraf" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">📈 Grafici Interattivi</button></div>
+  </div>
   <div id="navGroup5" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="spercorsi" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,111,255,.1))">🧭 Dalle superiori al dottorato</button>
-    <button class="nav-btn" data-s="serrori">🗺️ Riassunti</button>
-    <button class="nav-btn" data-s="squiz">❓ Quiz</button>
-    <button class="nav-btn" data-s="sexam">🎓 Esame UniBA</button>
     <button class="nav-btn" data-s="sstudypath">📚 Percorsi</button>
     <button class="nav-btn" data-s="stheory">📖 Teoria</button>
+    <button class="nav-btn" data-s="sguida">📖 Guida all'uso</button>
+    <button class="nav-btn" data-s="serrori">🗺️ Riassunti</button>
     <button class="nav-btn" data-s="scustomflash">🃏 Flashcard</button>
-  <button class="nav-btn" data-s="sguida">📖 Guida all'uso</button><button class="nav-btn" data-s="sbiochimx">🎓 Biochimica d'esame</button><button class="nav-btn" data-s="sinorgx">⚗️ Inorganica d'esame</button></div>
+    <button class="nav-btn" data-s="squiz">❓ Quiz</button>
+    <button class="nav-btn" data-s="sexam">🎓 Esame UniBA</button>
+    <button class="nav-btn" data-s="sbiochimx">🎓 Biochimica d'esame</button>
+    <button class="nav-btn" data-s="sinorgx">⚗️ Inorganica d'esame</button>
+  </div>
   <div id="navGroup6" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sai"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:middle;flex-shrink:0" aria-hidden="true"><defs><linearGradient id="spGradNav" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#00c9b7"/></linearGradient></defs><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(120 24 24)"/><path d="M24 16.5 L26.6 21.4 L31.5 24 L26.6 26.6 L24 31.5 L21.4 26.6 L16.5 24 L21.4 21.4 Z" fill="url(#spGradNav)"/><circle cx="42.5" cy="24" r="2.6" fill="#5eead4"/></svg> Spectra</button>
-    <button class="nav-btn" data-s="slab">🔬 Laboratorio</button>
     <button class="nav-btn" data-s="sghs">⚠️ GHS</button>
     <button class="nav-btn" data-s="smap">🗺️ Mappa Concett.</button>
     <button class="nav-btn" data-s="scompare">⚖️ Confronto Mol.</button>
     <button class="nav-btn" data-s="spubchem">🔬 Cerca Molecole</button>
-     <button class="nav-btn" data-s="sdiagrammi">📖 Atlante Studio</button>
-    <button class="nav-btn" data-s="srisorse">🌐 Risorse Web</button>
     <button class="nav-btn" data-s="smateriali">📁 Materiali</button>
-    <button class="nav-btn" data-s="snotes">📝 Note</button><button class="nav-btn" data-s="sfilemanager">📁 File Manager</button>
-    
+    <button class="nav-btn" data-s="snotes">📝 Note</button>
+    <button class="nav-btn" data-s="sfilemanager">📁 File Manager</button>
     <button class="nav-btn" data-s="sstats">📊 Statistiche</button>
+    <button class="nav-btn" data-s="sdatasci">✨ Data Science</button>
+    <button class="nav-btn" data-s="spomo">🍅 Pomodoro</button>
+    <button class="nav-btn" data-s="slingua">🌍 Lingua</button>
+    <button class="nav-btn" data-s="slinguaggi">🔤 Linguaggi molecole</button>
+    <button class="nav-btn" data-s="sspettrolettore">📉 Lettore spettri</button>
+    <button class="nav-btn" data-s="svocelive" style="border:1px solid #a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(56,189,248,.12))">🎙️ Spectra Prime</button>
+    <button class="nav-btn" data-s="slab">🔬 Laboratorio</button>
+    <button class="nav-btn" data-s="sdiagrammi">📖 Atlante Studio</button>
+    <button class="nav-btn" data-s="slabcalc">🧪 Calc. Laboratorio</button>
+    <button class="nav-btn" data-s="srisorse">🌐 Risorse Web</button>
     <!-- La sezione Data Science esisteva da sempre nel documento e NON aveva un
          pulsante: zero agganci in tutta l'applicazione, 383 nodi che nessuno
          poteva raggiungere. Non compariva nemmeno nelle misure, perché i banchi
          percorrono i PULSANTI (88) e non le sezioni (90). -->
-    <button class="nav-btn" data-s="sdatasci">✨ Data Science</button>
-    <button class="nav-btn" data-s="spomo">🍅 Pomodoro</button>
-    <button class="nav-btn" data-s="slabcalc">🧪 Calc. Laboratorio</button>
     <!-- Lingua e linguaggi molecolari: erano solo voci del menu ✨, che su
          telefono è nascosto e sostituito dal pannello a scomparsa — quindi
          erano irraggiungibili proprio dove si usa di più l'applicazione.
          Sono sezioni come tutte le altre. -->
-    <button class="nav-btn" data-s="slingua">🌍 Lingua</button>
-    <button class="nav-btn" data-s="slinguaggi">🔤 Linguaggi molecole</button>
-    <button class="nav-btn" data-s="sspettrolettore">📉 Lettore spettri</button></div>
+  </div>
   <!-- ⚛️ FISICA (v227): otto sezioni calcolate, nei moduli bsi-fis-*.js -->
   <div id="navGroup7" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sareafis" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(124,111,255,.12));font-weight:700">⚛️ Area Fisica · assistente</button>
     <button class="nav-btn" data-s="sesplfis" style="border:1px solid #00c9b7;background:linear-gradient(135deg,rgba(14,116,144,.32),rgba(29,78,216,.18));font-weight:800">⚡ Esplora la fisica con Spectra</button>
     <button class="nav-btn" data-s="scosmo" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎞️ Simulazioni cosmiche</button>
-    <button class="nav-btn" data-s="sfisscene" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎬 Scene fisiche 3D</button>
-    <button class="nav-btn" data-s="slab3d" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧊 Laboratorio 3D</button>
     <button class="nav-btn" data-s="sfismecc" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎯 Meccanica in movimento</button>
     <button class="nav-btn" data-s="sfisonde" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">〰️ Onde e ottica</button>
     <button class="nav-btn" data-s="sfiscirc" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔌 Circuiti</button>
@@ -1073,47 +1100,38 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="srotovib" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎻 Rotovibrazionale</button>
     <button class="nav-btn" data-s="stermostat" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎲 Termodinamica statistica</button>
     <button class="nav-btn" data-s="sdinmol" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎱 Dinamica molecolare</button>
-    <button class="nav-btn" data-s="smatchim" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">∑ Matematica per la chimica</button>
     <button class="nav-btn" data-s="scristalli" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">💎 Cristallografia</button>
     <button class="nav-btn" data-s="snucleare" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">☢️ Radiochimica</button>
     <button class="nav-btn" data-s="selettrodi" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">⚡ Elettrodi e stato di transizione</button>
     <button class="nav-btn" data-s="sfotosup" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌟 Fotochimica, superfici e polimeri</button>
-    <button class="nav-btn" data-s="sfisesame" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎓 Esame di Fisica (UniBA)</button>
-    <button class="nav-btn" data-s="sfisriass">🗺️ Riassunti di fisica</button>
-    <button class="nav-btn" data-s="sfisquiz">❓ Quiz di fisica</button>
-    <button class="nav-btn" data-s="sfisflash">🃏 Flashcard di fisica</button>
-    <button class="nav-btn" data-s="sfisform">📐 Formulario di fisica</button>
-    <button class="nav-btn" data-s="sfisgloss">📖 Glossario di fisica</button>
-    <button class="nav-btn" data-s="smatriass">🗺️ Riassunti di matematica</button>
-    <button class="nav-btn" data-s="smatquiz">❓ Quiz di matematica</button>
-    <button class="nav-btn" data-s="smatflash">🃏 Flashcard di matematica</button>
-    <button class="nav-btn" data-s="smatform">📐 Formulario di matematica</button>
-    <button class="nav-btn" data-s="smatgloss">📖 Glossario di matematica</button>
-    <button class="nav-btn" data-s="sfisris">🌐 Risorse e bibliografia di fisica</button>
     <button class="nav-btn" data-s="sfiscost">🔢 Costanti e unità</button>
-    <button class="nav-btn" data-s="smatris">🌐 Risorse e bibliografia di matematica</button>
-    <button class="nav-btn" data-s="smattavole">📚 Tavole matematiche</button>
-    <button class="nav-btn" data-s="schiris">📚 Bibliografia e citazioni di chimica</button>
     <button class="nav-btn" data-s="sfisspin" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌀 Spin, qubit ed entanglement</button>
     <button class="nav-btn" data-s="sfisstat" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎲 Meccanica statistica</button>
     <button class="nav-btn" data-s="sfisnuclei" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">☢️ Nuclei e reazioni</button>
     <button class="nav-btn" data-s="sfismateriali" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧱 Elasticità e materiali</button>
     <button class="nav-btn" data-s="sfiselettronica" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔌 Elettronica</button>
+    <button class="nav-btn" data-s="smetodi" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.18),rgba(56,189,248,.1))">📐 Metodi Fisici</button>
+    <button class="nav-btn" data-s="sfisscene" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎬 Scene fisiche 3D</button>
+    <button class="nav-btn" data-s="slab3d" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧊 Laboratorio 3D</button>
+    <button class="nav-btn" data-s="sfisriass">🗺️ Riassunti di fisica</button>
+    <button class="nav-btn" data-s="sfisflash">🃏 Flashcard di fisica</button>
+    <button class="nav-btn" data-s="sfisquiz">❓ Quiz di fisica</button>
+    <button class="nav-btn" data-s="sfisform">📐 Formulario di fisica</button>
+    <button class="nav-btn" data-s="sfisgloss">📖 Glossario di fisica</button>
+    <button class="nav-btn" data-s="sfisris">🌐 Risorse e bibliografia di fisica</button>
+    <button class="nav-btn" data-s="sfisesame" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎓 Esame di Fisica (UniBA)</button>
   </div>
   <!-- 📐 MATEMATICA (v228): otto sezioni sul motore simbolico bsi-mat-cas.js -->
   <div id="navGroup8" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sareamat" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(124,111,255,.12));font-weight:700">📐 Area Matematica · assistente</button>
     <button class="nav-btn" data-s="sesplmat" style="border:1px solid #00c9b7;background:linear-gradient(135deg,rgba(14,116,144,.32),rgba(29,78,216,.18));font-weight:800">⚡ Esplora la matematica con Spectra</button>
-    <button class="nav-btn" data-s="smatmappa" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧭 Mappa dei prerequisiti</button>
     <button class="nav-btn" data-s="smatbasi" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🔢 Basi di matematica</button>
-    <button class="nav-btn" data-s="smatfunz" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📈 Studio di funzione</button>
+    <button class="nav-btn" data-s="smatmappa" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧭 Mappa dei prerequisiti</button>
     <button class="nav-btn" data-s="smatcalc" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">∫ Derivate, integrali e serie</button>
     <button class="nav-btn" data-s="smatlin" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🔲 Algebra lineare</button>
     <button class="nav-btn" data-s="smatode" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🌀 Equazioni differenziali</button>
     <button class="nav-btn" data-s="smatmulti" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🗻 Funzioni di più variabili</button>
     <button class="nav-btn" data-s="smatcompl" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">ℂ Complessi e Fourier</button>
-    <button class="nav-btn" data-s="smatstat" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📏 Statistica di laboratorio</button>
-    <button class="nav-btn" data-s="smatnum" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🧮 Metodi numerici</button>
     <button class="nav-btn" data-s="smatgeo" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📐 Geometria analitica e vettori</button>
     <button class="nav-btn" data-s="smatvett" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">∇ Calcolo vettoriale</button>
     <button class="nav-btn" data-s="smatfrenet" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🌀 Curve nello spazio</button>
@@ -1135,27 +1153,38 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="smatmarkov" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🔗 Catene di Markov e processi stocastici</button>
     <button class="nav-btn" data-s="smatsvd" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🧩 SVD e algebra lineare applicata</button>
     <button class="nav-btn" data-s="smatcodici" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📡 Codici e curve ellittiche</button>
+    <button class="nav-btn" data-s="smatchim" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">∑ Matematica per la chimica</button>
+    <button class="nav-btn" data-s="smatfunz" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📈 Studio di funzione</button>
+    <button class="nav-btn" data-s="smatstat" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">📏 Statistica di laboratorio</button>
+    <button class="nav-btn" data-s="smatnum" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🧮 Metodi numerici</button>
+    <button class="nav-btn" data-s="smatriass">🗺️ Riassunti di matematica</button>
+    <button class="nav-btn" data-s="smatflash">🃏 Flashcard di matematica</button>
+    <button class="nav-btn" data-s="smatquiz">❓ Quiz di matematica</button>
+    <button class="nav-btn" data-s="smatform">📐 Formulario di matematica</button>
+    <button class="nav-btn" data-s="smatgloss">📖 Glossario di matematica</button>
+    <button class="nav-btn" data-s="smattavole">📚 Tavole matematiche</button>
+    <button class="nav-btn" data-s="smatris">🌐 Risorse e bibliografia di matematica</button>
     <button class="nav-btn" data-s="smatesame" style="border:1px solid #f5a623;background:linear-gradient(135deg,rgba(245,166,35,.14),rgba(124,111,255,.08))">🎓 Esame di Matematica (UniBA)</button>
   </div>
   <div id="navGroup9" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sfisastro" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔭 Astrofisica</button>
     <button class="nav-btn" data-s="sfisgrav" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🪐 Gravitazione</button>
-    <button class="nav-btn" data-s="sastrosole" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🪐 Sistema solare 3D</button>
-    <button class="nav-btn" data-s="sastroorbite" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🛰️ Meccanica orbitale 3D</button>
     <button class="nav-btn" data-s="sastromat" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">📐 Matematica celeste</button>
-    <button class="nav-btn" data-s="sastrostelle" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">⭐ Vita delle stelle 3D</button>
     <button class="nav-btn" data-s="sastrospaccato" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌟 Spaccati stellari</button>
     <button class="nav-btn" data-s="sastrobh" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🕳️ Buchi neri e relatività generale</button>
     <button class="nav-btn" data-s="sastroelio" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌞 L'eliosfera</button>
     <button class="nav-btn" data-s="sastrowh" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌀 Spaziotempo e wormhole</button>
     <button class="nav-btn" data-s="sastrogw" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">〰️ Onde gravitazionali</button>
-    <button class="nav-btn" data-s="sastrogal" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌌 Galassie 3D</button>
     <button class="nav-btn" data-s="sastrooscura" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌑 Materia oscura e lenti</button>
+    <button class="nav-btn" data-s="snubeism" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">☁️ Nube interstellare</button>
+    <button class="nav-btn" data-s="ssaha" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌡️ Saha e classi spettrali</button>
+    <button class="nav-btn" data-s="sastrosole" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🪐 Sistema solare 3D</button>
+    <button class="nav-btn" data-s="sastroorbite" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🛰️ Meccanica orbitale 3D</button>
+    <button class="nav-btn" data-s="sastrostelle" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">⭐ Vita delle stelle 3D</button>
+    <button class="nav-btn" data-s="sastrogal" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌌 Galassie 3D</button>
     <button class="nav-btn" data-s="sastrocosmo" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌠 Cosmologia 3D</button>
     <button class="nav-btn" data-s="sastrocielo" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔭 Planetario 3D</button>
     <button class="nav-btn" data-s="sastroeso" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌍 Esopianeti 3D</button>
-    <button class="nav-btn" data-s="snubeism" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">☁️ Nube interstellare</button>
-    <button class="nav-btn" data-s="ssaha" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌡️ Saha e classi spettrali</button>
   </div>
 </div>
 

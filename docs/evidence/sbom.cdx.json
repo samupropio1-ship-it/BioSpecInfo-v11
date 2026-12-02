@@ -7,7 +7,7 @@
     "component": {
       "type": "application",
       "name": "BioSpecInfo",
-      "version": "bsi-v283",
+      "version": "bsi-v284",
       "description": "Piattaforma di chemioinformatica interattiva client-side",
       "licenses": [
         {
