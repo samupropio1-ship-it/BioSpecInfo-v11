@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v283` |
-| Commit | `46099a8bf73ec748d5f457fd79f6f8e4856eb1a0` |
-| Generated (UTC) | `2026-12-02T17:37:37.986Z` |
+| Application version | `bsi-v284` |
+| Commit | `ff0db8a5d09feec0258f03323028f92d9084122b` |
+| Generated (UTC) | `2026-12-02T23:33:15.062Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -266,7 +266,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `a91f02acc8ec5dd1dc3117ae716f7d004f02c6db02ef7f9408a48ee44b383a7f` |
+| `index.html` | `4124afd5606759621e691c46cb3896086e23eaf17590298b796aae2fde35bfb0` |
 | `bsi-ai-hub.js` | `4f65d5412e044740e136a281c27d0bfee5c7636ee249de24b7f19e5802a67a90` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -458,7 +458,7 @@ availability.
 | `bsi-lingue.js` | `ed2f111eecd8a6e40a7d178c9e2cb299fa84e3d3986ba45925b7aa56fe3d6a0b` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `43073699a654d3432654ff98066a4d6ae20813305aad58cdf8fdb8b502000ad8` |
+| `sw.js` | `b83298235a64a7c454e5c69f4f5b8f573e8059bf04da48e3f52aa149873b8cd2` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -518,4 +518,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-02T17:37:37.986Z._
+_Generated on 2026-12-02T23:33:15.062Z._
