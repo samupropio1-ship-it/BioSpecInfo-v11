@@ -6050,7 +6050,10 @@ var CSS = [
 '.bsi-suggest-chip:hover{border-color:#00c9b7;color:#5eead4;}',
 '#bsi-hub-threadsel{background:rgba(13,27,46,.85);color:#cdd9e6;border:1px solid rgba(94,234,212,.16);',
 'border-radius:9px;padding:6px 8px;font-size:.78rem;flex:1 1 110px;min-width:0;max-width:170px;}',
-'.bsi-hub-mic{background:#0f1e2e;border:1px solid #1a3550;color:#9fb8d0;border-radius:10px;padding:9px 12px;cursor:pointer;}',
+/* (v283) tasto 🎤: non deve schiacciarsi nel flexbox della riga Esame (textarea flex:1 +
+   «Rispondi →»), dove restava largo pochi pixel e non si riusciva a toccarlo. flex:0 0 auto e
+   una dimensione minima da bersaglio-tocco (≥44px) lo tengono comodo su schermo stretto. */
+'.bsi-hub-mic{flex:0 0 auto;min-width:46px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:#0f1e2e;border:1px solid #1a3550;color:#9fb8d0;border-radius:10px;padding:9px 12px;font-size:1.05rem;cursor:pointer;}',
 '.bsi-hub-mic.rec{background:#3a1e1e;border-color:#ff6b6b;color:#ff6b6b;}',
 '#bsi-hub-keybox{margin:12px;padding:14px;background:#0f1e2e;border:1px solid #1a3550;border-radius:12px;}',
 '#bsi-hub-proxybadge{margin:12px 12px 0;padding:9px 12px;background:#08251f;border:1px solid #14614f;border-radius:10px;color:#5eead4;font-size:.78rem;font-weight:600;}',
@@ -6615,14 +6618,17 @@ function messaggioErroreMic(err){
     default: return '🎤 Riconoscimento vocale non riuscito' + (err ? ' (' + err + ')' : '') + '. Puoi scrivere qui sotto.';
   }
 }
-function notaMic(msg){ try{ var inp = document.getElementById('bsi-hub-input'); if(inp){ inp.placeholder = msg; } }catch(e){} }
-function makeMicButton(onResult){
+/* (v283) il feedback del microfono va scritto nel SUO campo: la Chat usa 'bsi-hub-input',
+   l'Esame (pannello a destra) usa 'bsi-exam-answer'. Prima tutto finiva sul segnaposto della
+   Chat, così a destra non si vedeva nulla ("il microfono non dà risposta"). */
+function notaMic(msg, idInput){ try{ var inp = document.getElementById(idInput || 'bsi-hub-input'); if(inp){ inp.placeholder = msg; } }catch(e){} }
+function makeMicButton(onResult, segnaInput){
   var btn = el('button', { class: 'bsi-hub-mic', type: 'button', title: 'Parla' }, '🎤');
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!Rec){
     /* (v278) niente pulsante morto e silenzioso: resta cliccabile e spiega la situazione */
     btn.title = 'Riconoscimento vocale non disponibile su questo browser/app — scrivi pure qui sotto';
-    btn.onclick = function(){ notaMic('🎤 Il riconoscimento vocale non è disponibile qui (prova con Chrome): scrivi pure il messaggio.'); };
+    btn.onclick = function(){ notaMic('🎤 Il riconoscimento vocale non è disponibile qui (prova con Chrome): scrivi pure il messaggio.', segnaInput); };
     return btn;
   }
   var rec = new Rec();
@@ -6636,12 +6642,12 @@ function makeMicButton(onResult){
   rec.lang = (window.BSILingue && window.BSILingue.corrente && window.BSILingue.corrente() === 'en') ? 'en-US' : 'it-IT';
   rec.interimResults = false; rec.maxAlternatives = 1;
   rec.onresult = function(e){ ebbeRisultato = true; onResult(e.results[0][0].transcript); };
-  rec.onend = function(){ btn.classList.remove('rec'); listening = false; untrack(); if(!ebbeRisultato) notaMic('🎤 Non ho colto nulla: riprova, oppure scrivi qui sotto.'); };
-  rec.onerror = function(ev){ btn.classList.remove('rec'); listening = false; untrack(); notaMic(messaggioErroreMic(ev && ev.error)); };
+  rec.onend = function(){ btn.classList.remove('rec'); listening = false; untrack(); if(!ebbeRisultato) notaMic('🎤 Non ho colto nulla: riprova, oppure scrivi qui sotto.', segnaInput); };
+  rec.onerror = function(ev){ btn.classList.remove('rec'); listening = false; untrack(); notaMic(messaggioErroreMic(ev && ev.error), segnaInput); };
   function avvia(){
-    try{ var inp = document.getElementById('bsi-hub-input'); segnaposto = inp ? inp.placeholder : ''; }catch(e){}
-    try{ rec.start(); listening = true; ebbeRisultato = false; btn.classList.add('rec'); STATE.activeRecognitions.push(rec); notaMic('🎤 Parla pure…'); }
-    catch(e){ notaMic('🎤 Non riesco ad avviare il microfono. Riprova, o scrivi qui sotto.'); }
+    try{ var inp = document.getElementById(segnaInput || 'bsi-hub-input'); segnaposto = inp ? inp.placeholder : ''; }catch(e){}
+    try{ rec.start(); listening = true; ebbeRisultato = false; btn.classList.add('rec'); STATE.activeRecognitions.push(rec); notaMic('🎤 Parla pure…', segnaInput); }
+    catch(e){ notaMic('🎤 Non riesco ad avviare il microfono. Riprova, o scrivi qui sotto.', segnaInput); }
   }
   btn.onclick = function(){
     if(listening){ rec.stop(); return; }
@@ -6651,7 +6657,7 @@ function makeMicButton(onResult){
     if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
       navigator.mediaDevices.getUserMedia({ audio: true })
         .then(function(st){ try{ st.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} avvia(); })
-        .catch(function(){ notaMic(messaggioErroreMic('not-allowed')); });
+        .catch(function(){ notaMic(messaggioErroreMic('not-allowed'), segnaInput); });
     } else avvia();
   };
   return btn;
@@ -8055,7 +8061,7 @@ function buildExamPane(){
     wrap.innerHTML = '<textarea id="bsi-exam-answer" rows="1" placeholder="Scrivi (o detta) la tua risposta…" style="flex:1;resize:none;padding:10px;background:#0d1b2e;border:1px solid #1a3550;border-radius:10px;color:#e8f4ff;font-size:.9rem"></textarea>';
     wrap.appendChild(makeMicButton(function(text){
       var a = document.getElementById('bsi-exam-answer'); a.value = (a.value ? a.value + ' ' : '') + text;
-    }));
+    }, 'bsi-exam-answer'));
     var send = el('button', { class: 'bsi-hub-btn primary' }, 'Rispondi →');
     send.onclick = function(){
       var a = document.getElementById('bsi-exam-answer');

@@ -88,6 +88,14 @@ function vero(d, c) { att(d, true, !!c); }
   console.log('\n── Senza sentinella non si aspetta ──');
   const s = await pg.evaluate(async () => { const P = ms => new Promise(r => setTimeout(r, ms)); BSISpectraLive.sentinella.ferma(); await P(100); window.__reg.length = 0; const t0 = performance.now(); BSISpectraLive.parla('Una frase sola.'); for (let i = 0; i < 30; i++) { await P(20); if (window.__reg.length) break; } const v = window.__reg.find(x => x[0] === 'voce'); return v ? v[1] - t0 : -1; });
   vero('con la sentinella spenta la voce parte subito (' + Math.round(s) + ' ms)', s >= 0 && s < 200);
+  console.log('\n── Il feedback va nel campo giusto e il tasto è cliccabile (v283) ──');
+  { const fs = require('fs'), path = require('path');
+    const src = fs.readFileSync(path.join(__dirname, '..', '..', 'bsi-ai-hub.js'), 'utf8');
+    vero('makeMicButton riceve il campo-feedback (2° argomento)', /function makeMicButton\(onResult,\s*segnaInput\)/.test(src));
+    vero('notaMic instrada il messaggio verso il campo indicato', /function notaMic\(msg,\s*idInput\)[\s\S]{0,140}getElementById\(idInput \|\| 'bsi-hub-input'\)/.test(src));
+    vero('il microfono dell\'Esame scrive il feedback in «bsi-exam-answer», non nella Chat', /\},\s*'bsi-exam-answer'\)\)/.test(src));
+    vero('il tasto 🎤 non si schiaccia nel flexbox (flex:0 0 auto, bersaglio-tocco ≥44px)', /\.bsi-hub-mic\{[^}]*flex:0 0 auto[^}]*min-height:44px/.test(src));
+  }
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();
   console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati');

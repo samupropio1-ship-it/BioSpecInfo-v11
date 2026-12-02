@@ -4,7 +4,7 @@
 |-------|--------|
 | **Software** | BioSpecInfo |
 | **Author** | Samuele Pio Provenzano |
-| **Version described** | `bsi-v282` |
+| **Version described** | `bsi-v283` |
 | **Purpose** | Connect every declared requirement to the implementation that realises it and to the bench that verifies it. |
 
 > **How to read this matrix.** Every row is a closed chain: a requirement, the
@@ -300,4 +300,4 @@ that therefore cannot be asserted.
 
 ---
 
-_Document updated to version `bsi-v282`._
+_Document updated to version `bsi-v283`._
