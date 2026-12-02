@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v280` |
-| Commit | `e8c3d0c9eb0a1023eb16389098948054142c0579` |
-| Generated (UTC) | `2026-12-02T01:21:26.010Z` |
+| Application version | `bsi-v281` |
+| Commit | `2d3f4c3f5856fdf292abf09e68a64f1b22d2157d` |
+| Generated (UTC) | `2026-12-02T09:07:28.497Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4762 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4769 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 461 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -266,7 +266,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `7a55a2a3246a094dc2f8b1e09aea8871b1a334e79e5221579891143fa0ba1646` |
+| `index.html` | `77602f5cce08294c845d36ef72693b21711a2a9fbd06c7a3ccd9458b744e9697` |
 | `bsi-ai-hub.js` | `5b41a5cb103e89dfb9bf532f170f09bbd278649243865abd5e4719397762f06f` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -458,7 +458,7 @@ availability.
 | `bsi-lingue.js` | `ed2f111eecd8a6e40a7d178c9e2cb299fa84e3d3986ba45925b7aa56fe3d6a0b` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `f61b5d041aa92591616dd176d3284faf1960fe406ebcd776001ad11799ad03a5` |
+| `sw.js` | `25282a4ba54e4f9a1e7088174f0bf51db44e918ad5affaa51957d966cb5a50fb` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -518,4 +518,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-02T01:21:26.010Z._
+_Generated on 2026-12-02T09:07:28.497Z._
