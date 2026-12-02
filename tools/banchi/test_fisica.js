@@ -168,7 +168,12 @@ function carica() {
   /* ── nel browser ─────────────────────────────────────────────────────── */
   console.log('\n── Nel browser ──');
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--use-gl=swiftshader'] });
-  const SEZ = ['sschrod', 'shf', 'srotovib', 'stermostat', 'sdinmol', 'smatchim', 'scristalli', 'snucleare'];
+  /* (v284) «Matematica per la chimica» (smatchim) è stata spostata dal gruppo
+     ⚛️ Fisica al gruppo 📐 Matematica, dove la cerca uno studente. Le sette
+     sezioni qui sotto sono quelle che RESTANO membri di Fisica; smatchim viene
+     comunque aperta e validata (disegno + numeri) nella sua nuova casa. */
+  const SEZ = ['sschrod', 'shf', 'srotovib', 'stermostat', 'sdinmol', 'scristalli', 'snucleare'];
+  const SEZ_DIS = SEZ.concat(['smatchim']);
   for (const [nome, vp] of [['schermo grande', { width: 1280, height: 900 }], ['telefono', { width: 390, height: 844 }]]) {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: vp });
     const pg = await ctx.newPage(), err = [];
@@ -176,15 +181,20 @@ function carica() {
     pg.on('console', m => { if (m.type() === 'error') err.push('console: ' + m.text()); });
     await pg.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 });
     await pg.waitForTimeout(5000);
-    const r = await pg.evaluate(async (SEZ) => {
+    const r = await pg.evaluate(async (P) => {
+      const SEZ = P.SEZ, SEZ_DIS = P.SEZ_DIS;
       const g = document.getElementById('bsi-guide'); if (g) g.remove();
       const out = { categoria: !!document.querySelector('.nav-group-tab[data-group="7"]'), pulsanti: 0, sezioni: {} };
       document.querySelector('.nav-group-tab[data-group="7"]').click();
       out.pannello = getComputedStyle(document.getElementById('navGroup7')).display;
-      for (const s of SEZ) {
-        const b = document.querySelector('#navGroup7 .nav-btn[data-s="' + s + '"]');
+      /* quante delle sezioni di Fisica sono davvero membri del pannello ⚛️ */
+      for (const s of SEZ) { if (document.querySelector('#navGroup7 .nav-btn[data-s="' + s + '"]')) out.pulsanti++; }
+      /* disegno/overflow: le 7 di Fisica + smatchim (si apre il gruppo del pulsante) */
+      for (const s of SEZ_DIS) {
+        const b = document.querySelector('.nav-btn[data-s="' + s + '"]');
         if (!b) { out.sezioni[s] = { manca: true }; continue; }
-        out.pulsanti++;
+        const pan = b.closest ? b.closest('.nav-group-panel') : null;
+        if (pan && pan.id) { const n = pan.id.replace('navGroup', ''); const tab = document.querySelector('.nav-group-tab[data-group="' + n + '"]'); if (tab) tab.click(); }
         b.click(); await new Promise(r => setTimeout(r, 1500));
         const sec = document.getElementById(s), schede = sec.querySelectorAll('.bsiFX-schede button');
         let disegnate = 0, tele = 0;
@@ -209,14 +219,14 @@ function carica() {
       const p2 = +(document.querySelector('#sdinmol .bsiFX-nota').textContent.match(/\d+/) || [0])[0];
       out.mdFerma = p2 === p1 && p1 >= p0;
       return out;
-    }, SEZ);
+    }, { SEZ, SEZ_DIS });
     console.log('── ' + nome + ' ──');
     if (nome === 'schermo grande') {
       att('la categoria ⚛️ Fisica c’è', true, r.categoria);
       att('  · e il suo pannello si apre', 'flex', r.pannello);
-      att('  · con le otto sezioni', 8, r.pulsanti);
+      att('  · con le sette sezioni di Fisica', 7, r.pulsanti);
     }
-    for (const s of SEZ) {
+    for (const s of SEZ_DIS) {
       const x = r.sezioni[s];
       att(s + ': si apre, ogni scheda disegna', true, !!x && x.visibile && x.tele > 0 && x.disegnate === x.tele);
       if (nome === 'telefono') att('  · a 390 px niente sborda', 0, x.sborda);
