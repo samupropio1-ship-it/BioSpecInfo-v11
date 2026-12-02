@@ -50,6 +50,15 @@ function vero(d, c) { att(d, true, !!c); }
   vero('l\'auto-lettura (speakRobotic) usa la catena per la voce integrata', /q === 'integrata'/.test(hub) && /usaMotore/.test(hub));
   const ttsSrc = fs.readFileSync(path.join(RADICE, 'bsi-spectra-tts-integrata.js'), 'utf8');
   vero('la voce integrata suona sul contesto Web Audio condiviso (come il bip)', /BSISpectraLive\s*&&[^]*ctxAudio/.test(ttsSrc));
+  /* (v282) IL BUG DEL SILENZIO SUL HUD LIVE: parla() usava la voce di qualità solo per
+     'audio' e per 'integrata' cadeva su speechSynthesis (voci di sistema, mute su molti
+     telefoni) → si sentiva solo il bip. Qui si pretende che il HUD instradi 'integrata'
+     sulla catena vocale, e che la voce integrata abbia il ripiego <audio> per Android. */
+  const liveSrc = fs.readFileSync(path.join(RADICE, 'bsi-spectra-live.js'), 'utf8');
+  vero('il HUD Live usa la voce di qualità ANCHE per «integrata», non solo «audio»',
+    /_vq\s*===\s*'audio'\s*\|\|\s*_vq\s*===\s*'integrata'/.test(liveSrc));
+  vero('la voce integrata ha il ripiego <audio>+Blob per Android (se Web Audio è muto)',
+    /riproduciConAudio/.test(ttsSrc) && /new Audio\(\)/.test(ttsSrc) && /audio\/wav/.test(ttsSrc));
 
   console.log('\n── Nel browser SENZA voci di sistema (come il dispositivo dell\'autore) ──');
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });

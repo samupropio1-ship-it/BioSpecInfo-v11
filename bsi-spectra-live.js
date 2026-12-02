@@ -286,7 +286,14 @@
     /* LA VOCE DI QUALITA' (v239): con una chiave OpenAI, la voce profonda e metallica di bsi-spectra-voce.js
        (audio vero, catena di effetti, labiale sull'audio); altrimenti la sintesi del browser, qui sotto */
     var VQ = globale.BSISpectraVoce;
-    if (VQ && voce.attiva && VQ.qualita() === 'audio' && testo) {
+    /* (v282) IL BUG DEL SILENZIO: il HUD Live usava la voce di qualità SOLO per 'audio' (chiave
+       OpenAI) e per ogni altro caso cadeva su speechSynthesis = le voci DI SISTEMA del telefono.
+       Ma la qualità predefinita è 'integrata' (meSpeak, offline), che qui non veniva MAI invocata:
+       sui telefoni con voci di sistema mute si sentiva solo il bip. Ora instradiamo su VQ.parla
+       anche per 'integrata' (gestisce il labiale come per 'audio'); resta speechSynthesis solo per
+       'sistema'/'testo', dove le voci del telefono funzionano davvero. */
+    var _vq = (VQ && VQ.qualita) ? VQ.qualita() : 'sistema';
+    if (VQ && voce.attiva && (_vq === 'audio' || _vq === 'integrata') && testo) {
       primaDiParlare();
       var detto = perLaVoce(testo).slice(0, 3800); voce.giro = (voce.giro || 0) + 1; voce.inCorso = true; stato('parla');
       if (hud.volto) hud.volto.dici(detto);

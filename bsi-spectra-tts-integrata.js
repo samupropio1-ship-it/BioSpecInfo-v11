@@ -130,7 +130,54 @@
     if (corrente) {
       corrente.annullato = true;
       try { if (corrente.src) corrente.src.stop(); } catch (e) {}
+      try { if (corrente.audioEl) { corrente.audioEl.pause(); corrente.audioEl.src = ''; } } catch (e) {}
       corrente = null;
+    }
+  }
+
+  /* (v282) RIPIEGO ROBUSTO PER ANDROID.
+     Su alcuni telefoni Web Audio "decodifica" il WAV ma esce muto, oppure
+     decodeAudioData fallisce del tutto. In quei casi suoniamo lo stesso WAV con un
+     elemento <audio> + Blob: usa la pipeline media del browser (quella di un file audio
+     normale), molto più affidabile su mobile. meSpeak, con rawdata:'array', restituisce
+     già un file WAV completo, quindi basta imbustarlo in un Blob. L'animazione della
+     bocca segue currentTime/duration. */
+  function riproduciConAudio(wav, mio, opz, fine, erroreDecode) {
+    try {
+      var blob = new Blob([new Uint8Array(wav)], { type: 'audio/wav' });
+      var url = URL.createObjectURL(blob);
+      var a = new Audio(); a.src = url; a.preload = 'auto';
+      mio.audioEl = a;
+      var raf = 0;
+      function fermaGiro() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+      a.onplay = function () {
+        (function giro() {
+          if (mio.annullato || (mio.token && mio.token.annullato)) { try { a.pause(); } catch (e) {} return; }
+          var dur = a.duration || 1, fr = Math.min(1, (a.currentTime || 0) / Math.max(0.001, dur));
+          if (opz.suBocca) try { opz.suBocca({ energia: 0.6 + 0.2 * Math.sin((a.currentTime || 0) * 22), apertura: 0.55, rotondo: 0, largo: 0, frazione: fr }); } catch (e) {}
+          if (fr < 1 && !a.ended) raf = requestAnimationFrame(giro);
+        })();
+      };
+      a.onended = function () {
+        fermaGiro();
+        if (opz.suBocca) try { opz.suBocca({ energia: 0, apertura: 0, rotondo: 0, largo: 0, frazione: 1 }); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        if (corrente === mio) corrente = null;
+        fine({ ok: true, motore: 'integrata-audio' });
+      };
+      a.onerror = function () {
+        fermaGiro();
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        fine({ ok: false, motore: 'integrata', errore: erroreDecode || 'audio element error' });
+      };
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {
+        fermaGiro();
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        fine({ ok: false, motore: 'integrata', errore: 'play bloccato: ' + (erroreDecode || '') });
+      });
+    } catch (e) {
+      fine({ ok: false, motore: 'integrata', errore: 'ripiego audio: ' + (e && e.message || e) });
     }
   }
 
@@ -184,8 +231,8 @@
             if (corrente === mio) corrente = null;
             fine({ ok: true, motore: 'integrata', durata: dur });
           };
-          try { src.start(); } catch (e) { fine({ ok: false, motore: 'integrata', errore: String(e) }); }
-        }, function (e) { fine({ ok: false, motore: 'integrata', errore: 'decode: ' + e }); });
+          try { src.start(); } catch (e) { riproduciConAudio(wav, mio, opz, fine, 'start: ' + e); }
+        }, function (e) { riproduciConAudio(wav, mio, opz, fine, 'decode: ' + e); });
       });
     }).catch(function (e) {
       return (mio.annullato) ? { annullato: true } : { ok: false, motore: 'integrata', errore: String(e && e.message || e) };

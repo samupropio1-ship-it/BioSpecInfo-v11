@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v281` |
+| Versione applicazione | `bsi-v282` |
 | Commit | `2d3f4c3f5856fdf292abf09e68a64f1b22d2157d` |
 | Generato (UTC) | `2026-12-02T09:07:28.497Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
