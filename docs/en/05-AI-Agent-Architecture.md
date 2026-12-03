@@ -23,7 +23,7 @@ answering.
 The architecture addresses three problems that separate a usable agent from a
 demo:
 
-1. **Grounding** — a fabricated chemical value can be dangerous. 60 tools cover
+1. **Grounding** — a fabricated chemical value can be dangerous. 61 tools cover
    computation, public databases and the application's own datasets; the system
    prompt explicitly forbids quoting numeric values from memory.
 2. **Transparency** — the model's reasoning is streamed live and stored
@@ -52,7 +52,7 @@ demo:
 │        │      · Anthropic (Fable 5.1 · Opus 5 · Sonnet 5 · Haiku)   │
 │        │      · Gemini                                              │
 │        │                                                            │
-│        └── tool executor (60 tools, all local except 2 network)     │
+│        └── tool executor (61 tools, all local except 2 network)     │
 │               ├── expression engine (custom parser, no eval)        │
 │               ├── domain solvers (13 scientific areas)              │
 │               ├── in-app datasets (9 databases)                     │
@@ -68,7 +68,7 @@ which do not exist.
 ### 2.2 Agentic loop
 
 Each round: send the conversation history (last 40 turns) plus the system
-prompt and the schema of all 60 tools → receive the streamed response → if it
+prompt and the schema of all 61 tools → receive the streamed response → if it
 contains tool calls, execute **all** of them → rebuild the assistant turn in the
 provider's native format → repeat.
 
@@ -454,7 +454,7 @@ web-search blocks, or a server-paused turn cannot be resumed.
 
 ---
 
-## 3. The 60 tools
+## 3. The 61 tools
 
 The list is the one **measured** in `window.BSI_AI_TOOLS` on the running
 application, not transcribed from memory: this document declared 32 when there
@@ -473,7 +473,7 @@ were already 35, and three — `analizza_molecola`, `disegna_molecola`,
 | **Internal data** | `cerca_nel_database` (9 datasets), `cerca_molecola` |
 | **Macro-areas** | `risolvi_matematica`, `risolvi_fisica`, `risolvi_chimica` — the same engine as the three areas' assistant: a natural-language question, or an explicit model and data; working, data with their origin, inverse problem |
 | **App control** | `naviga_sezione` (194 sections), `apri_strumento` (12 labs), `stato_app` |
-| **Memory** | `ricorda`, `ricordi` |
+| **Memory** | `ricorda`, `ricordi`, `appunti` (notebook shared with the user, v285) |
 | **Animations** | `apri_animazione` (6 reaction mechanisms) |
 | **Simulations** (v260) | `spaccato_stellare` — opens one of the nine stellar cutaways (supernova, Sun, black hole, Ia, kilonova, Big Bang, Earth, Jupiter, Galaxy) only when the user asks |
 | **Screen and page** (Spectra Live) | `leggi_schermo` (subject, section, tab, controls with their values, buttons, note text), `imposta_controllo`, `scegli_scheda`, `premi_pulsante`, `cambia_materia` |
