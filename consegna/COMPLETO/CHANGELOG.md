@@ -7,6 +7,27 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v286] — 2026-12-03
+
+**Tutte le reazioni di «Meccanismi animati» in 3D reale**
+
+### Cambiato
+- **Fine del segnaposto** (`bsi-reazioni3d.js`): nella sezione «🎬 Meccanismi animati» ogni passo mostrava un riquadro
+  2D disegnato solo per due o tre reazioni; tutte le altre (incl. la CuAAC) cadevano su un box nero col testo
+  «NOME · Step N». Ora ognuna delle **59 reazioni** riceve una **scena 3D vera**: la molecola principale del passo,
+  costruita con RDKit (`BSIGeom3D`) e resa dal visore 3D dell'app (`BSIMol3D`), rotabile col dito/mouse. Non si
+  inventano geometrie di stato di transizione: per i passi astratti (TS, carbocationi generici) si mostra la specie
+  concreta più vicina — reagente o prodotto — così la geometria è sempre reale.
+- **Ponte al meccanismo completo**: per le otto reazioni presenti anche nel motore ricco `BSIMeccanismi3D`
+  (frecce degli elettroni + profilo energetico: SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione, alogenazione
+  radicalica, Friedel-Crafts acilazione) un pulsante «▶ Meccanismo 3D completo» apre quella versione.
+
+### Note
+- 128 banchi superati, 0 difetti di contrasto, 815 file tracciati. `test_animmech` esteso: verifica che ogni reazione
+  della griglia abbia una scena 3D, che tutte le 177 SMILES dei passi diano una geometria reale e che aprendo una
+  reazione compaia il canvas 3D (non più il segnaposto).
+
+---
 ## [bsi-v285] — 2026-12-03
 
 **Taccuino di Spectra e tenuta dell'app**
