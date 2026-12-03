@@ -7,6 +7,33 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v289] — 2026-12-03
+
+**🧲 Esame di Fisica — scanner della traccia: scansione, classificazione, svolgimento passo per passo e grafici**
+
+### Aggiunto
+- **«Esame di Fisica» acquista una scheda «📷 Scansiona la traccia»** (`bsi-fis-esame-scan.js`): si porta la traccia di
+  un appello di Fisica Generale con **quattro metodi di scansione** — scrittura, **PDF** (testo estratto con pdf.js),
+  **foto** e **fotocamera dal vivo** — e lo strumento la **segmenta** nei singoli problemi, ne **riconosce il tipo**
+  (cinematica, dinamica, energia, urti, oscillazioni, gravitazione, fluidi, termodinamica, elettrostatica, circuiti,
+  magnetismo, induzione, onde/ottica, fisica moderna, nucleare, astrofisica) e li **risolve passo per passo** riusando
+  il **motore esatto `esameFisica`** già presente nell'app (gli ~85 modelli). Quando la scelta del modello è incerta
+  mostra le **alternative** (per cambiare con un clic) e i **dati letti**.
+- **Grafici giusti per ogni tipo**: velocità–tempo del moto accelerato, caduta, traiettoria del proiettile, moto
+  circolare, oscillazione di molla e pendolo, onda stazionaria, onda e.m., piano P–V (isoterma, adiabatica, gas
+  perfetto), ciclo di Carnot sul piano T–S, forza di Coulomb F(r), traiettoria nel campo magnetico, retta del
+  fotoelettrico K = hν − W, decadimento radioattivo e **orbita in 3D**, disegnati con i valori davvero estratti.
+- **Strumento di Spectra `esame_fisica_scan`** (64° strumento): apre «Esame di Fisica» sulla scheda scanner e analizza
+  una traccia passata in linguaggio naturale, restituendo per ogni problema il tipo, i risultati e lo svolgimento.
+
+### Note
+- Lo scanner **riusa** il motore di fisica esistente invece di duplicarlo: la stessa sezione «Esame di Fisica» resta il
+  risolutore per argomento e acquista, accanto, lo scanner della traccia. Il motore è validato su **24 tracce d'esame
+  realistiche** (24/24 risolte); i generatori di curve sono verificati contro la fisica da manuale.
+- La trascrizione da foto resta affidata a Spectra online (l'OCR matematico affidabile offline non esiste): i metodi di
+  scansione catturano l'input, la textarea modificabile alimenta il motore esatto.
+
+---
 ## [bsi-v288] — 2026-12-03
 
 **📐 Esame di Analisi — scansione, classificazione, svolgimento e grafici 3D delle tracce di Analisi Matematica**
