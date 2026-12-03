@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v285` |
-| Commit | `c714b2d60ddd2693952f8f38d04c9040e257c191` |
-| Generato (UTC) | `2026-12-03T01:05:29.538Z` |
+| Commit | `542821c80578638bc8d0382cd51447cdfe4a4c35` |
+| Generato (UTC) | `2026-12-03T07:19:07.678Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -518,4 +518,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-03T01:05:29.538Z._
+_Generato il 2026-12-03T07:19:07.678Z._
