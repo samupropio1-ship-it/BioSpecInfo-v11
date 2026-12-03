@@ -461,6 +461,43 @@
     collegamenti: ['ssteich', 'snernst', 'smatlin', 'senergia']
   };
 
+  T['slabreaz'] = {
+    titolo: 'Il metodo delle semireazioni e lo stechiometrico: dagli elettroni scambiati alle masse',
+    sintesi: 'Il metodo delle semireazioni, o ione-elettrone, bilancia una reazione di ossidoriduzione separando l’ossidazione dalla riduzione, bilanciando ciascuna per atomi, ossigeno con acqua, idrogeno con ioni H⁺ e carica con elettroni, e pareggiando infine gli elettroni scambiati. Dalla reazione bilanciata il laboratorio calcola massa molare, moli e massa di ogni specie, individuando anche il reagente limitante.',
+    paragrafi: [
+      { titolo: 'Perché separare le due semireazioni', testo: 'Una reazione redox si può pensare come la somma di due processi che avvengono insieme: una specie cede elettroni e si ossida, un’altra li acquista e si riduce. Il metodo delle semireazioni, detto anche ione-elettrone, scrive separatamente questi due processi, li bilancia uno per uno e li ricompone solo alla fine. Separare conviene perché rende esplicito lo scambio di elettroni, che è la vera grandezza da conservare, e perché ogni semireazione è anche una coppia redox con un suo potenziale.' },
+      { titolo: 'I quattro passi di ogni semireazione', testo: 'Ogni semireazione si bilancia in quattro passi, nell’ordine. Prima gli atomi dell’elemento che cambia numero di ossidazione; poi l’ossigeno, aggiungendo molecole di H₂O dal lato che ne ha di meno; poi l’idrogeno, aggiungendo ioni H⁺; infine la carica, aggiungendo elettroni dal lato più positivo. A questo punto la semireazione è bilanciata negli atomi e nella carica, e il numero di elettroni dice quanti ne vengono scambiati in quel processo.' },
+      { titolo: 'Fondere le semireazioni e passare all’ambiente basico', testo: 'Quando le due semireazioni sono pronte, si moltiplicano per i fattori più piccoli che rendono uguale il numero di elettroni ceduti e acquistati, poi si sommano membro a membro e si elidono le specie comuni. In ambiente acido il risultato contiene H⁺ e H₂O. Se la reazione avviene in ambiente basico, si aggiungono a entrambi i lati tanti ioni OH⁻ quanti sono gli H⁺; gli H⁺ e gli OH⁻ sullo stesso lato si combinano in acqua, che poi si semplifica.' },
+      { titolo: 'Dalla reazione bilanciata alle masse', testo: 'Una volta bilanciata l’equazione, i coefficienti sono rapporti di moli e aprono il calcolo stechiometrico. Dalla massa di una specie si ricavano le moli dividendo per la massa molare, le moli delle altre specie si ottengono con i rapporti dei coefficienti e si riconvertono in massa moltiplicando per la rispettiva massa molare. Se sono dati più reagenti, quello che produce meno prodotto è il reagente limitante e fissa la resa, mentre gli altri restano in eccesso. Il laboratorio svolge questi passaggi mostrando massa molare, moli e massa per ciascuna specie.' }
+    ],
+    formule: [
+      ['ossidazione: n.o. che aumenta, perdita di elettroni; riduzione: n.o. che diminuisce, acquisto di elettroni', 'definizione operativa delle due semireazioni'],
+      ['n(e⁻ ceduti) = n(e⁻ acquistati)', 'gli elettroni persi nell’ossidazione eguagliano quelli acquistati nella riduzione'],
+      ['in ambiente basico: a entrambi i lati tanti OH⁻ quanti gli H⁺, che diventano H₂O', 'conversione dall’ambiente acido a quello basico'],
+      ['n = m / M', 'moli come rapporto tra massa in grammi e massa molare in g/mol']
+    ],
+    ipotesi: [
+      'Il metodo presuppone che si conoscano le specie effettivamente presenti e la loro carica in soluzione acquosa.',
+      'Vale per reazioni in soluzione acquosa, dove l’ossigeno si bilancia con acqua e l’idrogeno con ioni H⁺ oppure OH⁻.',
+      'I numeri di ossidazione sono una contabilità formale degli elettroni, non cariche reali localizzate sugli atomi.'
+    ],
+    errori: [
+      'Dimenticare di pareggiare gli elettroni delle due semireazioni prima di sommarle.',
+      'Bilanciare gli atomi ma lasciare la carica totale diversa ai due lati dell’equazione.',
+      'Usare H⁺ in un ambiente dichiarato basico, invece di convertirli in OH⁻ e H₂O.'
+    ],
+    esempio: {
+      testo: 'In ambiente acido, MnO₄⁻ con Fe²⁺. Riduzione: MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O. Ossidazione: Fe²⁺ → Fe³⁺ + e⁻. Si moltiplica l’ossidazione per 5 così gli elettroni si pareggiano, poi si sommano le due semireazioni.',
+      risultato: 'MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O'
+    },
+    fonti: [
+      'Petrucci R. H., Herring F. G., Madura J. D., Bissonnette C., General Chemistry: Principles and Modern Applications, Pearson, 11ª ed., cap. 5 (reazioni redox e metodo delle semireazioni).',
+      'Atkins P., Jones L., Laverman L., Chemical Principles: The Quest for Insight, Freeman, 7ª ed., Fundamentals K e cap. 6.',
+      'Harris D. C., Quantitative Chemical Analysis, Freeman, 9ª ed., cap. 14 e appendice sul bilanciamento redox.'
+    ],
+    collegamenti: ['srxnbal', 'snernst', 'ssteich', 'smatlin']
+  };
+
   T['sdbe'] = {
     titolo: 'Gradi di insaturazione (DBE) dalla formula molecolare',
     sintesi: 'Il numero di insaturazioni, detto anche DBE (double bond equivalents) o indice di deficienza di idrogeno, si ricava dalla sola formula molecolare e conta quanti anelli e legami π contiene la molecola. È il primo passo di ogni elucidazione strutturale: restringe le strutture possibili prima ancora di guardare uno spettro.',
