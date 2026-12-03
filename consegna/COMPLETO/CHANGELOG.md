@@ -7,6 +7,33 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v288] — 2026-12-03
+
+**📐 Esame di Analisi — scansione, classificazione, svolgimento e grafici 3D delle tracce di Analisi Matematica**
+
+### Aggiunto
+- **Nuova sezione «📐 Esame di Analisi»** (`bsi-analisi-esame.js`): si porta la traccia di un appello di Analisi
+  Matematica con **quattro metodi di scansione** — scrittura, caricamento del **PDF** (testo estratto con pdf.js),
+  **foto** e **fotocamera dal vivo** — e lo strumento la **segmenta** nei singoli problemi, li **classifica** (serie
+  numeriche e di funzioni, massimi e minimi liberi o vincolati, integrali doppi, forme differenziali, equazioni
+  differenziali, sistemi lineari) e li **risolve passo per passo**. Motore **ibrido**: gli estremi di f(x, y) sono
+  risolti dal risolutore dell'app e, per i vincolati, dal **metodo dei moltiplicatori di Lagrange** (nuovo); serie,
+  limiti, integrali, studi ed EDO passano per l'assistente matematico; il resto lo narra Spectra. Dove ha senso disegna
+  il **grafico 3D**: la superficie z = f(x, y) con i punti critici (minimi, massimi, selle) e il campo vettoriale delle
+  forme differenziali, riusando il motore 3D dell'app.
+- **Strumento di Spectra `esame_analisi`** (63° strumento): apre la sezione e analizza una traccia passata in linguaggio
+  naturale, restituendo per ogni problema il tipo, il metodo e lo svolgimento.
+
+### Note
+- Il classificatore è validato sui **dieci appelli reali** di «Istituzioni di Matematiche – II Modulo» (UniBA, Chimica):
+  670 problemi segmentati, meno dell'1 % non classificato. Il Lagrange è verificato contro le risposte dei testi
+  (xy e x+y sul cerchio, xy sull'ellisse, x²+y² sulla retta).
+- 130 banchi superati (nuovo `test_analisi_esame`: 48 controlli — classificatore sui fraseggi reali, segmentatore,
+  moltiplicatori di Lagrange, parsing di vincolo/funzione/campo, e sul telefono: i quattro metodi di scansione, lo
+  svolgimento degli estremi, il grafico 3D, nessun errore), 0 difetti di contrasto, 819 file tracciati, 63 strumenti.
+
+---
+
 ## [bsi-v287] — 2026-12-03
 
 **⚗️ Laboratorio reazioni — bilancio redox a semireazioni + stechiometria**

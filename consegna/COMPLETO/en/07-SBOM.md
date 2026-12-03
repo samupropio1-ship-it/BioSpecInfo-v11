@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v287` |
-| Commit | `5c2990b44fc974242229517007e311d0e7fe64e9` |
-| Generated (UTC) | `2026-12-03T14:50:06.624Z` |
+| Application version | `bsi-v288` |
+| Commit | `4edaee54ae8d22b7005ab76cdc57790bb799756d` |
+| Generated (UTC) | `2026-12-03T19:42:37.646Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4769 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4770 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 462 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -89,6 +89,7 @@ availability.
 | `bsi-mat-multi.js` | 38 kB | Functions of several variables: surfaces, critical points from the Hessian, Maxwell relations, exact differentials. |
 | `bsi-mat-complessi.js` | 37 kB | Complex numbers (Argand plane, roots, Euler) and Fourier series. |
 | `bsi-mat-risolutore.js` | 110 kB | Mathematics exam solver: step-by-step working for 16 exercise types. |
+| `bsi-analisi-esame.js` | 44 kB | Calculus exam: trace scanning (typing, PDF, photo, camera), problem classification (series, extrema, double integrals, differential forms, ODEs, systems), step-by-step solving reusing the solver, Lagrange multipliers and 3D graphs; esame_analisi tool. Offline for typing/PDF. |
 | `bsi-mat-esame.js` | 56 kB | Istituzioni di Matematiche I and II exam: syllabus, solver, solved papers, simulation. |
 | `bsi-fis-esame.js` | 135 kB | General Physics I and II exam: syllabus, 48 problem models, solved papers. |
 | `bsi-percorsi.js` | 9 kB | Study paths from high school to PhD for chemistry, physics and mathematics. |
@@ -182,16 +183,17 @@ availability.
 | `bsi-inorganica-quantum-dati.js` | 23 kB | Quantum inorganic chemistry solvers: Slater rules, Hückel method (secular determinant, Jacobi), SALC with an energy threshold, triple-theory VBT+CFT+LFT complexes. |
 | `bsi-inorganica-quantum.js` | 31 kB | Quantum inorganic chemistry 3D page: four tabs (Slater, Hückel, SALC, complexes) with 3D model and computed report; inorganica_quantica tool. |
 | `bsi-arrowlab.js` | 44 kB | Arrow Lab & RetroSynth: SVG board for mechanism curved arrows (propanone+NaBH₄, SN2) with step-by-step checking, and a retrosynthesis planner with routes, green chemistry and inventory; arrow_lab tool. Offline. |
+| `bsi-lab-reazioni.js` | 33 kB | Reaction lab: redox balancing by the half-reaction method (acidic/basic) or general, molar mass, moles and mass of each species; laboratorio_reazioni tool. Offline. |
 | `bsi-astro-spaccato.js` | 113 kB | Stellar cutaway engine: wedge-cut body, onion layers, composition donut, clock, final event; Spectra tool. |
 | `bsi-cosmo-sezione.js` | 1 kB | The «Cosmic simulations» section with preview cards. |
 | `bsi-costruttore.js` | 45 kB | 3D and AR molecule builder: atoms bonded by tapping, valences and charges, VSEPR, force field with Cordero covalent radii, aromatic rings, MOL/XYZ export and augmented reality. |
 | `bsi-fis-motore.js` | 17 kB | The engine in cutaway: air-standard Otto cycle with slider-crank, proportional flows, balance and p–V detail. |
 | `bsi-fis-spaccati.js` | 38 kB | The physics technical cutaways: two-loop circuit with Kirchhoff and drift in copper, Nd:YAG laser with power balance and four levels, p–n junction with the field integrated from Poisson. |
-| `bsi-teoria-a.js` | 191 kB | Per-section theory data: chimica, spettroscopia, farmacologia. |
+| `bsi-teoria-a.js` | 195 kB | Per-section theory data: chimica, spettroscopia, farmacologia. |
 | `bsi-teoria-b.js` | 138 kB | Per-section theory data: biochimica e chimica fisica. |
 | `bsi-teoria-c.js` | 174 kB | Per-section theory data: fisica. |
 | `bsi-teoria-d.js` | 188 kB | Per-section theory data: fisica moderna e astrofisica. |
-| `bsi-teoria-e.js` | 206 kB | Per-section theory data: matematica. |
+| `bsi-teoria-e.js` | 212 kB | Per-section theory data: matematica. |
 | `bsi-teoria-f.js` | 134 kB | Per-section theory data: chimica fisica e analitica. |
 | `bsi-teoria-g.js` | 12 kB | Per-section theory data: spaziotempo e wormhole. |
 | `bsi-teoria-h.js` | 96 kB | Per-section theory data: orbitals, heliosphere, dark matter, physiology, quantitative pharmacology, prerequisite map. |
@@ -253,7 +255,7 @@ availability.
 | `bsi-quesito.js` | 19 kB | Recognition of spectroscopic data in a problem's text, with each datum's provenance, and step-by-step working through bsi-elucida.js. |
 | `bsi-spettrolettore.js` | 104 kB | Spectrum reader: JCAMP-DX with ASDF compression, prominence-based peak finding, IR band assignment, neutral losses. |
 | `bsi-mol3d.js` | 42 kB | 3D molecule viewer: formation animation, atom selection, measurement of angles, lengths and dihedrals. |
-| `bsi-lingue.js` | 281 kB | Internationalisation engine: fourteen languages, writing direction included. |
+| `bsi-lingue.js` | 282 kB | Internationalisation engine: fourteen languages, writing direction included. |
 | `bsi-molingue.js` | 54 kB | Chemical languages: twenty-five outputs from SMILES, with IUPAC naming over a declared class. |
 | `bsi-pannelli-lingua.js` | 66 kB | Panels for languages and chemical languages. |
 | `sw.js` | 11 kB | Service Worker: offline operation and network strategy. |
@@ -266,8 +268,8 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `a6cd4324c2bfbd76e2bd2095fa40ff5c0431317e6c1bbf91f3ea74b263472810` |
-| `bsi-ai-hub.js` | `cb8711a803e4c746a9f40310d74c48a7b8c63da614ee08140193b6251f3388c8` |
+| `index.html` | `e1641b357eec36d8756a204a945312924820ff7995f89fb3f2b267712e400df0` |
+| `bsi-ai-hub.js` | `86c06ee119ba3bb0af0dd9d0656d293fb31da68c59956653ae5ac90f8ef5387d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `27f727240363579fba3dba50ab3b567fbcdb26a8a9a06c0e43968b195c479db3` |
@@ -291,6 +293,7 @@ availability.
 | `bsi-mat-multi.js` | `5a025543a12c66994e8ac08a2705da5761eac8bbcc5a5be471536372762b2e37` |
 | `bsi-mat-complessi.js` | `8ad8fff97934e7224d97523decec29bb3b4bc4631dc20cc6ea78a0caec69320b` |
 | `bsi-mat-risolutore.js` | `709349e1d81f03506c02b9b05a060d8d3801dc37183c0e3894cc93c0aafe9f0c` |
+| `bsi-analisi-esame.js` | `1f2bfcae253038aa3ea85f4221436f0b9c701590bb7db753db41faaa0d540e3c` |
 | `bsi-mat-esame.js` | `de4af253244bd7d610b1a3607297d1678a529504afa23d7123aebe042e1f2c27` |
 | `bsi-fis-esame.js` | `c9ffb883e94a07b7cda3777b34d6141bd4c47bb3c9857218a9a37f65f8728947` |
 | `bsi-percorsi.js` | `950c686202f2934009827bc300c787063b325528b7d5ab5385a8ab3b6706345c` |
@@ -384,16 +387,17 @@ availability.
 | `bsi-inorganica-quantum-dati.js` | `5b2dc4e8eec36c63e93c27af1d9bab71f1765a3ceafca17166d5f96229353f1b` |
 | `bsi-inorganica-quantum.js` | `6841a0dd90fb24d8b4c83ace2d23114e966696741285bfa82cc89723cfb4ec0a` |
 | `bsi-arrowlab.js` | `a0bd203a9c827db5e22ef379530744f6835184c91d60d74595cbf65ae43f0bee` |
+| `bsi-lab-reazioni.js` | `6c08a6fd0c283f1cf69c96f15302f1f1ad83894a8d35bebd5a370faf9fa938d6` |
 | `bsi-astro-spaccato.js` | `84996d27c77c0aaf2cf2774914d62787b318467a1ce543f0be877046ffdff88e` |
 | `bsi-cosmo-sezione.js` | `41ff5ee439c53082972eb3ddf8cce1aa0cec6eff84ea909a922fedcce0c5021a` |
 | `bsi-costruttore.js` | `69425b32b8041e94e4d031bde46b648a163b2258894083892fcbd9d6dad251e3` |
 | `bsi-fis-motore.js` | `ea1fc78972b6bb1fe95c784b3876cdc45bce32d43f5765bb6de6114fa7342ac3` |
 | `bsi-fis-spaccati.js` | `d844ebe26d182fa193e1c6cf7f531241ee4d0d6038ac11bae570ea75d0c758b3` |
-| `bsi-teoria-a.js` | `4c2e5851838d17cd7e98fed319353726b0f50ff7b87093a35b2173419a828a08` |
+| `bsi-teoria-a.js` | `f40efa28da38d45367b01f5b2d65446be624972a9f3c92b5709e499b3d36076d` |
 | `bsi-teoria-b.js` | `90d286234ee20a7196d12716bab1b33d636af950051dfbf93ee859285124396e` |
 | `bsi-teoria-c.js` | `727e6d0c7df27adc70a0230a9f9d8fe24c576ebcccf359aea06572ec166259c6` |
 | `bsi-teoria-d.js` | `a073487caee19010fb362621d14124caa63e66f04a4f89e5d29057657752abc4` |
-| `bsi-teoria-e.js` | `cbdd56af03008bb1b14d25693e924dcc5fd3d4d8b2d866ce80ca9ce02bf89735` |
+| `bsi-teoria-e.js` | `8ed9010dc8c1befd17e5c650cf608674f0242d28191701e7bbd1eb5726d3ed6a` |
 | `bsi-teoria-f.js` | `82de383a52f65b6f897139e36c26e4df0aac9ef7e73180e9192cafdb63fc0678` |
 | `bsi-teoria-g.js` | `e1a573f57fdaac6fdfedb8b1ee4d5059a11f0178a75317b4d50c6b220231d2cd` |
 | `bsi-teoria-h.js` | `6df2923d89011550a4be1fadc27530351a2d450e06c79439293cfe16e3568195` |
@@ -455,10 +459,10 @@ availability.
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `14daf41305b0a7271c6ff5f7c9078a4e5f0e0149f32460a9608ed1996f810256` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
-| `bsi-lingue.js` | `ed2f111eecd8a6e40a7d178c9e2cb299fa84e3d3986ba45925b7aa56fe3d6a0b` |
+| `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `07769b21e7835ebc007eb84634e20b7c7f21b9ca6781efb884d35a896cc73c20` |
+| `sw.js` | `cba422b39a641d12efa23fa2b6cee3e8895bec0e83db7f604b0e8e56831c0037` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -518,4 +522,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-03T14:50:06.624Z._
+_Generated on 2026-12-03T19:42:37.646Z._
