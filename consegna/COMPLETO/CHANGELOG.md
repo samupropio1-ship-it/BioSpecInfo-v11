@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v285] — 2026-12-03
+
+**Taccuino di Spectra e tenuta dell'app**
+
+### Aggiunto
+- **Appunti di Spectra** (`bsi-spectra-appunti.js`): un taccuino condiviso fra l'utente e Spectra, nella stessa
+  sezione. L'utente scrive, cerca, modifica e cancella note per categoria (Chimica Generale, Organica, Fisica,
+  Analitica, Biochimica, Spettroscopia, Fisica, Matematica, Altro); ogni nota porta un badge d'origine (🧑 utente,
+  ✨ Spectra). Le note confluiscono nella memoria a cinque livelli di Spectra come `fatto` (`BSIMemoria.scrivi`),
+  così l'assistente le ritrova nelle risposte. Nuovo strumento dell'agente **`appunti`** (azioni `cerca`, `scrivi`,
+  `elenca`): Spectra può consultare e annotare il taccuino da sé. Strumenti dell'agente: **da 60 a 61**.
+
+### Cambiato
+- **Tenuta e fluidità**: il taccuino ora **neutralizza l'HTML** di titoli e testo prima di mostrarli (le note non
+  possono più iniettare markup), scrive in `localStorage` con guardia sulla quota e rende le carte con
+  `content-visibility:auto` per liste lunghe. Migrazione non distruttiva delle note esistenti (aggiunta di `id`,
+  origine e data mancanti).
+
+### Note
+- 128 banchi superati, 0 difetti di contrasto, 814 file tracciati. L'elenco strumenti nei documenti 05 e 13 (IT/EN)
+  è allineato ai 61 misurati su `window.BSI_AI_TOOLS`.
+
+---
 ## [bsi-v276] — 2026-11-26
 
 **«Sento il bip ma non la voce»: diagnosi chiara invece del silenzio**
