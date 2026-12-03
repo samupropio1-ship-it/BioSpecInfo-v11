@@ -62,6 +62,51 @@ function vero(d, c) { att(d, true, !!c); }
   vero('il meccanismo si apre e mostra i passi', M.haPassi);
   vero('ha più passi (≥ 3) e punti chiave (≥ 3)', M.nPassi >= 3 && M.nKey >= 3);
 
+  console.log('\n── (v286) Ogni reazione ha una SCENA 3D reale, non più il segnaposto ──');
+  await pg.waitForFunction(() => window.BSIReazioni3D && window.BSIGeom3D && window.BSIMol3D, null, { timeout: 60000 });
+  /* RDKit è a caricamento pigro: `perVisore` restituisce null finché non è
+     pronto. Si innesca il caricamento e si aspetta. */
+  await pg.evaluate(() => { try { window.bsiLoadRDKit && window.bsiLoadRDKit(function () {}); } catch (e) {} });
+  await pg.waitForFunction(() => !!window.__rdkit, null, { timeout: 60000 });
+  const T = await pg.evaluate(() => {
+    var R = window.BSIReazioni3D;
+    window.initAnimMech();
+    var gridIds = (document.getElementById('sanimmech').innerHTML.match(/showMechanism\('([^']+)'\)/g) || []).map(function (s) { return s.replace(/showMechanism\('|'\)/g, ''); });
+    var senzaScena = gridIds.filter(function (id) { return !R.REAZ[id]; });
+    var smiNull = 0, nSmi = 0;
+    Object.keys(R.REAZ).forEach(function (id) {
+      (R.REAZ[id].s || []).forEach(function (smi) {
+        if (!smi) return; nSmi++;
+        try { var m = window.BSIGeom3D.perVisore(smi); if (!(m && m.atoms && m.atoms.length)) smiNull++; } catch (e) { smiNull++; }
+      });
+    });
+    return { nReaz: Object.keys(R.REAZ).length, nGrid: gridIds.length, senzaScena: senzaScena, nSmi: nSmi, smiNull: smiNull };
+  });
+  vero('il motore BSIReazioni3D copre molte reazioni (≥ 55)', T.nReaz >= 55);
+  att('OGNI reazione della griglia ha una scena 3D — 0 senza (su ' + T.nGrid + ')', '', T.senzaScena.join(','));
+  att('OGNI SMILES dei passi dà una geometria 3D reale (0 vuote su ' + T.nSmi + ')', 0, T.smiNull);
+
+  async function provaReaz(id) {
+    return await pg.evaluate(async (mid) => {
+      window.showMechanism(mid);
+      await new Promise(function (r) { setTimeout(r, 650); });
+      var cv = document.getElementById('bsiRx3d-cv');
+      var nonblank = false;
+      if (cv) { try { var c = cv.getContext('2d'); var d = c.getImageData(0, 0, cv.width, cv.height).data; for (var i = 0; i < d.length; i += 40) { if (d[i] > 20 || d[i + 1] > 20 || d[i + 2] > 30) { nonblank = true; break; } } } catch (e) {} }
+      var html = document.getElementById('sanimmech').innerHTML;
+      return { canvas: !!cv, nonblank: nonblank, placeholder: /· Step \d/.test(html) && !cv, full: /Meccanismo 3D completo|Full 3D mechanism/.test(html) };
+    }, id);
+  }
+  var cuaac = await provaReaz('click_cuaac');
+  vero('CuAAC: canvas 3D reale e non vuoto (prima era un segnaposto nero)', cuaac.canvas && cuaac.nonblank);
+  vero('CuAAC: nessun segnaposto «· Step N»', !cuaac.placeholder);
+  var sn2b = await provaReaz('sn2');
+  vero('SN2: scena 3D + pulsante «Meccanismo 3D completo» (mappata su meccanismi3d)', sn2b.canvas && sn2b.nonblank && sn2b.full);
+  var fca = await provaReaz('fc_acylation');
+  vero('Friedel-Crafts acilazione: scena 3D + pulsante completo (→ acilica)', fca.canvas && fca.full);
+  var grig = await provaReaz('grignard');
+  vero('Grignard (non mappata): scena 3D senza pulsante completo', grig.canvas && grig.nonblank && !grig.full);
+
   console.log('\n── Ponte: OGNI sintesi e retrosintesi apre il suo meccanismo (v280) ──');
   const P = await pg.evaluate(() => {
     var ids = {}; window.ANIMATED_MECHANISMS.forEach(function (m) { ids[m.id] = 1; });
