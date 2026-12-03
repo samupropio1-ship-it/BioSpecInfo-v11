@@ -645,8 +645,8 @@ conversation is not saved.
 
 **Every section in the hologram.** In the «🧠 Spiega» tab open the
 **«🗂️ Tutte le sezioni nell'ologramma»** card (in English «Every section in the
-hologram»): it lists every section of the app (214: 83 chemistry, 69 physics,
-33 mathematics and 29 shared), grouped as in the bar. Search for one in the box
+hologram»): it lists every section of the app (215: 83 chemistry, 69 physics,
+34 mathematics and 29 shared), grouped as in the bar. Search for one in the box
 (for example «titration», «Schrödinger», «integrals») or filter by subject;
 tap it and Spectra opens it behind the window, shows it live in the hologram
 and checks «📺 Includi lo schermo», so the explanation uses its data (if you
@@ -871,4 +871,4 @@ The data go through automatic checks, but no check finds everything.
 
 ---
 
-_Guide updated to version `bsi-v287`._
+_Guide updated to version `bsi-v288`._

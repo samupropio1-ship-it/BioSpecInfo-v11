@@ -1932,6 +1932,7 @@ var NAV_SECTIONS = {
   'sqm': '🌌 Meccanica Quantistica',
   'srxnbal': '⚖️ Bilancia Rz.',
   'slabreaz': '⚗️ Laboratorio reazioni',
+  'sanalesame': '📐 Esame di Analisi',
   'sdbe': '📐 Insaturazioni (DBE)',
   'sspec': '📊 Spettri Ref.',
   'sirvis': '📈 IR Visivi',

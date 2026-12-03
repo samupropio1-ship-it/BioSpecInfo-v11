@@ -647,7 +647,7 @@ ricomincia; la conversazione non si salva.
 
 **Tutte le sezioni nell'ologramma.** Nella scheda «🧠 Spiega» apri il riquadro
 **«🗂️ Tutte le sezioni nell'ologramma»**: ci sono tutte le sezioni dell'app
-(214: 83 di chimica, 69 di fisica, 33 di matematica e 29 comuni), divise per
+(215: 83 di chimica, 69 di fisica, 34 di matematica e 29 comuni), divise per
 gruppo come nella barra. Cercane una nella casella (per esempio «titolazione»,
 «Schrödinger», «integrali») o filtra per materia; toccala e Spectra la apre
 dietro la finestra, la mostra dal vivo nell'ologramma e spunta «📺 Includi lo
@@ -873,4 +873,4 @@ I dati sono sottoposti a controlli automatici, ma nessun controllo trova tutto.
 
 ---
 
-_Guida aggiornata alla versione `bsi-v287`._
+_Guida aggiornata alla versione `bsi-v288`._
