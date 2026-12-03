@@ -211,9 +211,11 @@
     var n = 0, iv = setInterval(function () { if (installa() || ++n > 40) clearInterval(iv); }, 300);
   }
 
-  /* precarica RDKit poco dopo l'avvio, così la prima reazione aperta trova
-     già la libreria pronta e non mostra l'attesa. */
-  setTimeout(function () { try { conRDKit(function () { }); } catch (e) { } }, 3000);
+  /* NON si precarica RDKit all'avvio: lo scaldarlo da soli spetta solo alla
+     Chimica da fermi (bsi-spettri.js), mai con l'app in uso, in Fisica o con
+     «Risparmio dati» — contratto di test_avvio. La libreria si carica alla
+     prima reazione aperta (montaScena → conRDKit), che in Chimica la trova
+     già calda e altrove la carica a richiesta, mostrando l'attesa. */
 
   g.BSIReazioni3D = { REAZ: REAZ, perVisore: perVisore, aggiorna: function () { aggiorna3D(0); } };
 })(window);
