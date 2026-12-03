@@ -1931,6 +1931,7 @@ var NAV_SECTIONS = {
   'sdistrib': '📊 Distribuzioni & Statistica',
   'sqm': '🌌 Meccanica Quantistica',
   'srxnbal': '⚖️ Bilancia Rz.',
+  'slabreaz': '⚗️ Laboratorio reazioni',
   'sdbe': '📐 Insaturazioni (DBE)',
   'sspec': '📊 Spettri Ref.',
   'sirvis': '📈 IR Visivi',

@@ -7,6 +7,28 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v287] — 2026-12-03
+
+**⚗️ Laboratorio reazioni — bilancio redox a semireazioni + stechiometria**
+
+### Aggiunto
+- **Nuova sezione «⚗️ Laboratorio reazioni»** (`bsi-lab-reazioni.js`): si scrivono le specie di una reazione e il
+  laboratorio fa tutto da sé. Riconosce se è **redox** e la bilancia col **metodo delle semireazioni** (ione-elettrone)
+  in ambiente **acido o basico**, mostrando le due semireazioni passo per passo (elemento → O con H₂O → H con H⁺/OH⁻ →
+  carica con e⁻ → pareggio degli elettroni → somma e semplificazione); se non è redox usa il **bilanciamento generale**
+  (algebra lineare con vincolo di carica). Per ogni specie calcola la **massa molare**; dato un valore noto (massa in g
+  o moli) di una specie, ricava **moli e massa** di tutte le altre dai coefficienti stechiometrici. I numeri di
+  ossidazione sono assegnati con le regole IUPAC (perossidi, idruri, ossianioni) e ogni equazione bilanciata è
+  **verificata** chiudendo il conto su ogni elemento e sulla carica.
+- **Strumento di Spectra `laboratorio_reazioni`** (62° strumento): apre il laboratorio e bilancia una reazione passata
+  in linguaggio naturale, restituendo equazione bilanciata, semireazioni e masse molari.
+
+### Note
+- 129 banchi superati (nuovo `test_lab_reazioni`: 45 controlli — numeri di ossidazione, bilancio redox acido/basico
+  confrontato coi coefficienti dei testi, invariante «chiude su elementi e carica» su 12 reazioni, massa molare,
+  stechiometria, interfaccia sul telefono), 0 difetti di contrasto, 817 file tracciati, 62 strumenti.
+
+---
 ## [bsi-v286] — 2026-12-03
 
 **Tutte le reazioni di «Meccanismi animati» in 3D reale**

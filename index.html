@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v286';
+window.BSI_APP_VERSION='bsi-v287';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -952,6 +952,7 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="sinorg">⚗️ Inorganica</button>
     <button class="nav-btn" data-s="sdistrib" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">📊 Distribuzioni & Statistica</button>
     <button class="nav-btn" data-s="srxnbal">⚖️ Bilancia Rz.</button>
+    <button class="nav-btn" data-s="slabreaz" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.18),rgba(124,111,255,.1))">⚗️ Laboratorio reazioni</button>
     <button class="nav-btn" data-s="sdbe">📐 Insaturazioni (DBE)</button>
     <button class="nav-btn" data-s="smecc3d" style="border:1px solid #ff8fa3;background:linear-gradient(135deg,rgba(255,143,163,.14),rgba(124,111,255,.08))">🧪 Meccanismi 3D</button>
     <button class="nav-btn" data-s="sarrowlab" style="border:1px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(56,189,248,.1))">✏️ Arrow Lab</button>
@@ -23448,6 +23449,7 @@ document.addEventListener('click',function(e){
 <div id="svocelive" class="section"></div>
 <div id="sinorganica" class="section"></div>
 <div id="sarrowlab" class="section"></div>
+<div id="slabreaz" class="section"></div>
 <div id="smetodi" class="section"></div>
 <div id="sanimmat" class="section"></div>
 <div id="sanimmech" class="section">
@@ -32610,6 +32612,8 @@ window.addEventListener('load', init);
 <script src="./bsi-chim-meccanismi3d.js" defer></script>
 <!-- bsi-reazioni3d.js: ogni reazione di «Meccanismi animati» in 3D reale (usa BSIGeom3D + BSIMol3D). -->
 <script src="./bsi-reazioni3d.js" defer></script>
+<!-- bsi-lab-reazioni.js: ⚗️ Laboratorio reazioni — bilancio redox a semireazioni + stechiometria (MM/moli/massa). -->
+<script src="./bsi-lab-reazioni.js" defer></script>
 <script src="./bsi-mat-animazioni.js" defer></script>
 <script src="./bsi-bio-lab3d-dati.js" defer></script>
 <script src="./bsi-bio-lab3d.js" defer></script>
