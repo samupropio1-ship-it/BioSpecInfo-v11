@@ -7,6 +7,36 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v290] — 2026-12-04
+
+**🧪 Esame di Chimica — scanner della traccia: scansione, classificazione, svolgimento passo per passo e grafici**
+
+### Aggiunto
+- **«Esame di Chimica» acquista una scheda «🧪 Scansiona la traccia»** (`bsi-chi-esame-scan.js`): si porta la traccia di
+  un appello di Chimica — Generale e Inorganica, Analitica, Fisica, Organica, Spettroscopia, Biochimica — con **quattro
+  metodi di scansione** (scrittura, **PDF** con testo estratto da pdf.js, **foto**, **fotocamera dal vivo**) e lo
+  strumento la **segmenta** nei singoli problemi (riconosce anche le reazioni scritte con la freccia), ne **riconosce
+  l'area** (mole e formula, stechiometria e reagente limitante, soluzioni e solubilità, gas, termochimica, cinetica,
+  equilibrio, acidi e basi, elettrochimica, struttura atomica, chimica analitica, chimica fisica, organica,
+  spettroscopia, biochimica, e fino all'avanzatissimo) e li **risolve passo per passo** riusando il **motore esatto
+  `esameChimica`** già presente nell'app (i ~50 modelli, con **reazioni bilanciate da sole** e **masse molari IUPAC**).
+  Quando la scelta del modello è incerta mostra le **alternative** (per cambiare con un clic) e i **dati letti**.
+- **Grafici giusti per ogni tipo**: curva di **titolazione** pH–volume (pH esatto dal bilancio di carica: acido debole
+  all'inizio, pH = pK_a a metà equivalenza), **cinetica** della concentrazione nel tempo di ordine 0/1/2, diagramma di **Arrhenius** (ln k contro
+  1/T), **van 't Hoff** e **Clausius-Clapeyron**, retta di **Lambert-Beer**, iperbole di **Michaelis-Menten**,
+  **distribuzione delle specie** col pH, **Nernst** (E contro log Q) e **livelli di Bohr** dell'idrogeno, disegnati con i
+  valori davvero estratti.
+- **Strumento di Spectra `esame_chimica_scan`** (65° strumento): apre «Esame di Chimica» sulla scheda scanner e analizza
+  una traccia passata in linguaggio naturale, restituendo per ogni problema l'area, i risultati e lo svolgimento.
+
+### Note
+- Lo scanner **riusa** il motore di chimica esistente invece di duplicarlo: la stessa sezione «Esame di Chimica» resta il
+  risolutore per argomento con le prove svolte e acquista, accanto, lo scanner della traccia. I generatori di curve sono
+  verificati contro la chimica da manuale (titolazione, cinetica, Beer, Michaelis-Menten, Arrhenius, Bohr).
+- La trascrizione da foto resta affidata a Spectra online (l'OCR chimico affidabile offline non esiste): i metodi di
+  scansione catturano l'input, la textarea modificabile alimenta il motore esatto.
+
+---
 ## [bsi-v289] — 2026-12-03
 
 **🧲 Esame di Fisica — scanner della traccia: scansione, classificazione, svolgimento passo per passo e grafici**
