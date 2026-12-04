@@ -8,7 +8,7 @@
 | **Component** | `bsi-ai-hub.js` — 6,254 lines, zero runtime dependencies |
 | **Type** | Multi-provider conversational agent with client-side tool execution |
 | **Repository** | `samupropio1-ship-it/BioSpecInfo-v11` |
-| **Documented version** | Service Worker `bsi-v291` |
+| **Documented version** | Service Worker `bsi-v292` |
 
 ---
 
@@ -23,7 +23,7 @@ answering.
 The architecture addresses three problems that separate a usable agent from a
 demo:
 
-1. **Grounding** — a fabricated chemical value can be dangerous. 65 tools cover
+1. **Grounding** — a fabricated chemical value can be dangerous. 66 tools cover
    computation, public databases and the application's own datasets; the system
    prompt explicitly forbids quoting numeric values from memory.
 2. **Transparency** — the model's reasoning is streamed live and stored
@@ -52,7 +52,7 @@ demo:
 │        │      · Anthropic (Fable 5.1 · Opus 5 · Sonnet 5 · Haiku)   │
 │        │      · Gemini                                              │
 │        │                                                            │
-│        └── tool executor (65 tools, all local except 2 network)     │
+│        └── tool executor (66 tools, all local except 2 network)     │
 │               ├── expression engine (custom parser, no eval)        │
 │               ├── domain solvers (13 scientific areas)              │
 │               ├── in-app datasets (9 databases)                     │
@@ -68,7 +68,7 @@ which do not exist.
 ### 2.2 Agentic loop
 
 Each round: send the conversation history (last 40 turns) plus the system
-prompt and the schema of all 65 tools → receive the streamed response → if it
+prompt and the schema of all 66 tools → receive the streamed response → if it
 contains tool calls, execute **all** of them → rebuild the assistant turn in the
 provider's native format → repeat.
 
@@ -454,7 +454,7 @@ web-search blocks, or a server-paused turn cannot be resumed.
 
 ---
 
-## 3. The 65 tools
+## 3. The 66 tools
 
 The list is the one **measured** in `window.BSI_AI_TOOLS` on the running
 application, not transcribed from memory: this document declared 32 when there
@@ -475,6 +475,7 @@ were already 35, and three — `analizza_molecola`, `disegna_molecola`,
 | **Calculus exams** | `esame_analisi` (v288) — analyses a Calculus exam trace (typing, PDF, photo, camera), splits it into problems, classifies them (series, extrema including constrained ones via Lagrange, double integrals, differential forms, ODEs, systems) and solves them step by step with 3D graphs |
 | **Physics exams** | `esame_fisica_scan` (v289) — opens the “Physics exam” on the “Scan the paper” tab and analyses a General Physics exam trace (typing, PDF, photo, camera), splits it into problems, recognises the type (kinematics, dynamics, energy, collisions, oscillations, gravitation, fluids, thermodynamics, electrostatics, circuits, magnetism, induction, waves/optics, modern, nuclear, astrophysics) and solves them step by step reusing the `esameFisica` engine, with the right graph (velocity–time, trajectory, P–V, wave, decay, 3D orbit) |
 | **Chemistry exams** | `esame_chimica_scan` (v290) — opens the “Chemistry exam” on the “Scan the paper” tab and analyses a Chemistry exam trace (typing, PDF, photo, camera), splits it into problems, recognises the area (mole and formula, stoichiometry, solutions and solubility, gases, thermochemistry, kinetics, equilibrium, acids and bases, electrochemistry, atomic structure, analytical, physical chemistry, organic, spectroscopy, biochemistry) and solves them step by step reusing the `esameChimica` engine (self-balancing reactions, IUPAC molar masses), with the right graph (titration curve, kinetics, Arrhenius, van 't Hoff, Clausius-Clapeyron, Beer-Lambert, Michaelis-Menten, species distribution versus pH, Nernst, Bohr levels) |
+| **Deep reasoning** | `spectra_ragiona` (v292, idea from jarvis-base, MIT) — makes Spectra reason in depth on a complex problem: a deep reasoning pass that returns a short summary (spoken aloud) and the full written working, in a dedicated panel. Uses the user's already-active model and key (`bsiLLM` + `bsiStreamChat`, no data leaves the device); without a model it reasons with the app's local solver |
 | **App control** | `naviga_sezione` (194 sections), `apri_strumento` (12 labs), `stato_app` |
 | **Memory** | `ricorda`, `ricordi`, `appunti` (notebook shared with the user, v285) |
 | **Animations** | `apri_animazione` (6 reaction mechanisms) |

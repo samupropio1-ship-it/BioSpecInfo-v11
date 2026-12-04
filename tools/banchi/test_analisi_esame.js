@@ -139,7 +139,7 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
   await pg.waitForFunction(() => !!(window.BSIAnalisiEsame && window.BSIFisica && window.BSI_AI_TOOLS), null, { timeout: 60000 });
   vero('il pulsante «Esame di Analisi» è nella barra', await pg.evaluate(() => !!document.querySelector('.nav-btn[data-s="sanalesame"]')));
   vero('Spectra ha lo strumento esame_analisi', await pg.evaluate(() => (window.BSI_AI_TOOLS || []).some(t => t.name === 'esame_analisi')));
-  att('Spectra ha 65 strumenti in tutto', 65, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
+  att('Spectra ha 66 strumenti in tutto', 66, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
 
   const R = await pg.evaluate(async () => {
     const P = ms => new Promise(r => setTimeout(r, ms)), o = {};

@@ -15,7 +15,7 @@
      a zero allo stop, ciclo di Carnot fra le due temperature, decadimento a
      N/N₀=½ dopo un tempo di dimezzamento, forza di Coulomb nel punto, K del
      fotoelettrico = hν−W, orbita in 3D).
-   Poi, sul telefono: lo strumento di Spectra c'è (65 in tutto), «Esame di
+   Poi, sul telefono: lo strumento di Spectra c'è (66 in tutto), «Esame di
    Fisica» ha la scheda «Scansiona la traccia», la si apre con i quattro
    metodi, analizza la traccia, risolve passo per passo, disegna il grafico
    2D e quello 3D dell'orbita, non sborda, nessun errore JavaScript.
@@ -117,7 +117,7 @@ function vicino(d, a, v, tol) { if (typeof v === 'number' && Math.abs(a - v) <= 
   await pg.waitForFunction(() => !!(window.BSIFisEsameScan && window.BSIFisica && window.BSI_AI_TOOLS && window.BSIAssistente && window.BSIFisica.calcolo.esameFisica), null, { timeout: 60000 });
   vero('il pulsante «Esame di Fisica» è nella barra', await pg.evaluate(() => !!document.querySelector('.nav-btn[data-s="sfisesame"]')));
   vero('Spectra ha lo strumento esame_fisica_scan', await pg.evaluate(() => (window.BSI_AI_TOOLS || []).some(t => t.name === 'esame_fisica_scan')));
-  att('Spectra ha 65 strumenti in tutto', 65, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
+  att('Spectra ha 66 strumenti in tutto', 66, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
 
   const R = await pg.evaluate(async () => {
     const P = ms => new Promise(r => setTimeout(r, ms)), o = {};

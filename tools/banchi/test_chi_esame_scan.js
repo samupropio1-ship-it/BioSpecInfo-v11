@@ -17,7 +17,7 @@
      60 s, curva di titolazione con pH = pKa a metà equivalenza e pH acido
      all'inizio, retta di Beer nel punto misurato, iperbole di Michaelis a
      metà di V_max per [S]=K_M, livelli di Bohr dell'idrogeno).
-   Poi, sul telefono: lo strumento di Spectra c'è (65 in tutto), «Esame di
+   Poi, sul telefono: lo strumento di Spectra c'è (66 in tutto), «Esame di
    Chimica» ha la scheda «Scansiona la traccia», la si apre con i quattro
    metodi, analizza la traccia, risolve passo per passo, disegna il grafico
    2D, non sborda, nessun errore JavaScript.
@@ -117,7 +117,7 @@ function vicino(d, a, v, tol) { if (typeof v === 'number' && Math.abs(a - v) <= 
   await pg.waitForFunction(() => !!(window.BSIChiEsameScan && window.BSIFisica && window.BSI_AI_TOOLS && window.BSIAssistente && window.BSIFisica.calcolo.esameChimica), null, { timeout: 60000 });
   vero('il pulsante «Esame di Chimica» è nella barra', await pg.evaluate(() => !!document.querySelector('.nav-btn[data-s="schiesame"]')));
   vero('Spectra ha lo strumento esame_chimica_scan', await pg.evaluate(() => (window.BSI_AI_TOOLS || []).some(t => t.name === 'esame_chimica_scan')));
-  att('Spectra ha 65 strumenti in tutto', 65, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
+  att('Spectra ha 66 strumenti in tutto', 66, await pg.evaluate(() => (window.BSI_AI_TOOLS || []).length));
 
   const R = await pg.evaluate(async () => {
     const P = ms => new Promise(r => setTimeout(r, ms)), o = {};
