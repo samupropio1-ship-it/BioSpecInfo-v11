@@ -31,6 +31,11 @@
   /* L'ordine conta: le più specifiche prima (serie di funzioni prima di serie
      numerica; forma/sistema/edo prima dell'integrale generico). */
   var CLASSI = [
+    { id: 'fourier', et: ['Serie di Fourier', 'Fourier series'],
+      re: /serie\s+di\s+Fourier|coefficient[ei]\s+di\s+Fourier|sviluppo\s+in\s+serie\s+di\s+Fourier|\bFourier\b/i,
+      metodo: ['Si riconosce la parità del prolungamento periodico (pari → soli coseni, dispari → soli seni), si calcolano i coefficienti a₀, aₙ, bₙ con gli integrali su un periodo e si scrive la somma; la convergenza si discute col teorema di Dirichlet (nei punti di salto la serie vale la media dei due limiti).',
+               'Recognise the parity of the periodic extension (even → cosines only, odd → sines only), compute the coefficients a₀, aₙ, bₙ with the integrals over one period and write the sum; convergence follows from Dirichlet’s theorem (at jump points the series equals the mean of the two limits).'],
+      grafico: 'nessuno' },
     { id: 'serie-funzioni', et: ['Serie di funzioni', 'Series of functions'],
       re: /serie\s+di\s+funzioni|convergenza\s+(puntuale|uniforme|totale)/i,
       metodo: ['Dominio di convergenza puntuale, poi convergenza totale/uniforme (M-test di Weierstrass); se è geometrica o telescopica se ne calcola la somma.',
@@ -41,11 +46,31 @@
       metodo: ['Criterio della radice o del rapporto nel parametro, disuguaglianze sull’esponente, studio dei casi di bordo (Leibniz per quelle a segni alterni).',
                'Root or ratio test in the parameter, inequalities on the exponent, boundary cases (Leibniz for alternating ones).'],
       grafico: 'nessuno' },
+    { id: 'successione', et: ['Successione', 'Sequence'],
+      re: /limite\s+della\s+success|carattere\s+della\s+success|\bsuccessione\b|termine\s+generale\s+a_?n|studiare\s+la\s+success/i,
+      metodo: ['Si studia il comportamento del termine generale aₙ per n→∞: limiti notevoli, gerarchia degli infiniti, criterio del rapporto aₙ₊₁/aₙ o della radice ⁿ√aₙ; per le ricorsive si cerca il limite come punto fisso dopo averne provato monotonia e limitatezza.',
+               'Study the behaviour of the general term aₙ as n→∞: standard limits, hierarchy of infinities, ratio aₙ₊₁/aₙ or root ⁿ√aₙ criteria; for recursive ones find the limit as a fixed point after proving monotonicity and boundedness.'],
+      grafico: 'nessuno' },
+    { id: 'taylor', et: ['Sviluppo di Taylor', 'Taylor expansion'],
+      re: /sviluppo\s+(di\s+Taylor|di\s+Maclaurin|in\s+serie\s+di\s+Taylor|di\s+MacLaurin)|polinomio\s+di\s+(Taylor|Maclaurin)|formula\s+di\s+Taylor|resto\s+di\s+(Peano|Lagrange)|arrestat[oa]\s+al\s+\S+\s+ordine/i,
+      metodo: ['Si sviluppa la funzione nel punto con la formula di Taylor usando gli sviluppi notevoli e l’algebra degli «o piccoli», fino all’ordine richiesto; il resto si scrive nella forma di Peano (o di Lagrange) e, se serve, lo sviluppo si usa per calcolare un limite.',
+               'Expand the function at the point with Taylor’s formula using the standard expansions and the algebra of little-o terms, up to the required order; the remainder is written in Peano (or Lagrange) form and, if needed, the expansion is used to compute a limit.'],
+      grafico: 'nessuno' },
+    { id: 'complessi', et: ['Numeri complessi', 'Complex numbers'],
+      re: /numer[oi]\s+compless|campo\s+compless|\bin\s+ℂ\b|\bℂ\b|radic[ei]\s+n-?esim|forma\s+(trigonometrica|esponenziale)\s+di|modulo\s+e\s+argomento|parte\s+(reale|immaginaria)|equazione\s+in\s+campo\s+compless/i,
+      metodo: ['Si scrive il numero in forma algebrica z = x + iy e in forma trigonometrica/esponenziale ρ(cos θ + i sin θ) = ρe^{iθ}; prodotti e potenze con de Moivre, le radici n-esime come n punti equispaziati sulla circonferenza di raggio ⁿ√ρ, le equazioni risolte separando parte reale e immaginaria.',
+               'Write the number in algebraic form z = x + iy and in trigonometric/exponential form ρ(cos θ + i sin θ) = ρe^{iθ}; products and powers via de Moivre, the n-th roots as n equally spaced points on the circle of radius ⁿ√ρ, equations solved by separating real and imaginary parts.'],
+      grafico: 'nessuno' },
     { id: 'estremi', et: ['Massimi e minimi', 'Maxima and minima'],
       re: /massimi\s+e\s+minimi|estremi\s+(relativi|assoluti|liberi|vincolati)|punti\s+critici|massimo\s+e\s+minimo/i,
       metodo: ['∇f = 0 per i punti critici, matrice hessiana per classificarli; sul bordo o con un vincolo g = 0 si usano i moltiplicatori di Lagrange, poi il confronto dei valori (Weierstrass) per gli assoluti.',
                '∇f = 0 for critical points, Hessian to classify them; on the boundary or with a constraint g = 0, Lagrange multipliers, then comparison of values (Weierstrass) for the absolute ones.'],
       grafico: 'superficie' },
+    { id: 'integrale-triplo', et: ['Integrale triplo', 'Triple integral'],
+      re: /integrale\s+triplo|∫∫∫|∭|\bdx\s*dy\s*dz\b|\bdxdydz\b|triplo\s+integrale|integrale\s+di\s+volume|volume\s+del\s+solido/i,
+      metodo: ['Si descrive il solido come dominio normale rispetto a un piano (o in coordinate cilindriche/sferiche, con lo Jacobiano ρ e ρ²sin φ) e si riduce a tre integrali semplici annidati; per il volume la funzione integranda è 1.',
+               'Describe the solid as a domain normal to a plane (or in cylindrical/spherical coordinates, with Jacobian ρ and ρ²sin φ) and reduce to three nested single integrals; for a volume the integrand is 1.'],
+      grafico: 'nessuno' },
     { id: 'integrale-doppio', et: ['Integrale doppio', 'Double integral'],
       re: /integrale\s+doppio|∫∫|∬|\bdx\s*dy\b|\bdxdy\b|doppio\s+integrale|in\s+forma\s+polare/i,
       metodo: ['Si descrive il dominio come normale (o in coordinate polari, con dx dy = ρ dρ dθ) e si riduce a due integrali semplici annidati (formule di riduzione).',
@@ -61,11 +86,16 @@
       metodo: ['Teorema di Rouché–Capelli: si confronta il rango della matrice dei coefficienti con quello della completa al variare del parametro (determinante, riduzione di Gauss) per decidere se e quante soluzioni.',
                'Rouché–Capelli theorem: compare the rank of the coefficient matrix with the augmented one as the parameter varies (determinant, Gaussian elimination) to decide existence and number of solutions.'],
       grafico: 'nessuno' },
+    { id: 'curva', et: ['Curva parametrica', 'Parametric curve'],
+      re: /curva\s+(parametr|regolar|in\s+forma\s+parametr)|lunghezza\s+(dell.?arco|d.?arco|della\s+curva)|ascissa\s+curvilinea|versore\s+tangente|retta\s+tangente\s+alla\s+curva|\br\s*\(\s*t\s*\)\s*=|γ\s*\(\s*t\s*\)\s*=/i,
+      metodo: ['Si parametrizza la curva r(t) = (x(t), y(t), z(t)); il versore tangente è r′/|r′|, la lunghezza d’arco è l’integrale di |r′(t)| sull’intervallo del parametro, la retta tangente passa per r(t₀) con direzione r′(t₀).',
+               'Parametrise the curve r(t) = (x(t), y(t), z(t)); the unit tangent is r′/|r′|, the arc length is the integral of |r′(t)| over the parameter interval, the tangent line passes through r(t₀) with direction r′(t₀).'],
+      grafico: 'curva3d' },
     { id: 'edo', et: ['Equazione differenziale', 'Differential equation'],
       re: /equazion[ei]\s+differenzial|problema\s+di\s+Cauchy|soluzioni\s+dell.?equazione|\bEDO\b|y\s*['′’]/i,
       metodo: ['Si riconosce il tipo (variabili separabili, lineare, Bernoulli, omogenea; a ordine superiore per abbassamento o polinomio caratteristico al variare di α) e si integra; con la condizione di Cauchy si fissano le costanti.',
                'Recognise the type (separable, linear, Bernoulli, homogeneous; higher order by order reduction or characteristic polynomial in α) and integrate; the Cauchy condition fixes the constants.'],
-      grafico: 'nessuno' },
+      grafico: 'direzioni' },
     { id: 'limite', et: ['Limite', 'Limit'],
       re: /calcolare\s+il\s+limite|\blim\b|limite\s+di|forma\s+indeterminata/i,
       metodo: ['Si riconosce la forma indeterminata e si risolve con sviluppi di Taylor, limiti notevoli o il teorema di de l’Hôpital.',
@@ -75,6 +105,11 @@
       re: /studi(are|o)\s+(la\s+funzione|di\s+funzione|il\s+grafico)|grafico\s+della\s+funzione|tracciare\s+il\s+grafico/i,
       metodo: ['Dominio, simmetrie, limiti e asintoti, derivata prima per monotonia ed estremi, derivata seconda per concavità e flessi, poi il grafico.',
                'Domain, symmetries, limits and asymptotes, first derivative for monotonicity and extrema, second derivative for concavity and inflections, then the graph.'],
+      grafico: 'nessuno' },
+    { id: 'dominio', et: ['Dominio', 'Domain'],
+      re: /\bdominio\b|insieme\s+di\s+definizione|campo\s+di\s+esistenza|insieme\s+di\s+esistenza/i,
+      metodo: ['Si impone l’esistenza di ogni pezzo: argomento ≥ 0 sotto radice di indice pari, argomento > 0 nel logaritmo, denominatore ≠ 0, argomento in [−1, 1] per arcoseno/arcocoseno; l’intersezione delle condizioni è il dominio, che si scrive come unione di intervalli.',
+               'Impose the existence of each piece: argument ≥ 0 under an even-index root, argument > 0 in a logarithm, denominator ≠ 0, argument in [−1, 1] for arcsine/arccosine; the intersection of the conditions is the domain, written as a union of intervals.'],
       grafico: 'nessuno' },
     { id: 'integrale', et: ['Integrale', 'Integral'],
       re: /calcolare[^]*integrale|integrale\s+(indefinito|definito|improprio|generalizzato)|primitiva\s+di/i,
@@ -92,7 +127,7 @@
     return ALTRO;
   }
 
-  var APRE = /^\s*(\d+)[.)]\s+(Studiare|Calcolare|Determinare|Risolvere|Data|Dato|Dati|Dire|Stabilire|Trovare|Discutere|Verificare|Scrivere|Sia|Siano|Si\s|Classificare|Esaminare)/;
+  var APRE = /^\s*(\d+)[.)]\s+(Studiare|Calcolare|Determinare|Risolvere|Data|Dato|Dati|Dire|Stabilire|Trovare|Discutere|Verificare|Scrivere|Sviluppare|Sia|Siano|Si\s|Classificare|Esaminare)/;
   function segmenta(testo) {
     var righe = String(testo || '').split(/\r?\n/), problemi = [], cur = null;
     for (var k = 0; k < righe.length; k++) {
@@ -317,6 +352,79 @@
     });
   }
 
+  /* Campo di direzioni di una EDO del primo ordine y' = f(x,y): in ogni punto
+     della griglia un trattino con pendenza f(x,y) (versore (1,f)/|(1,f)|), nel
+     piano z = 0. Fa vedere «da dove passano» le soluzioni senza risolverle. */
+  function disegnaDirezioni(div, fTxt, R) {
+    var L3 = g.BSILab3D, C = g.BSIMatCAS || (F.calcolo && F.calcolo.cas);
+    if (!L3 || !C) { div.innerHTML = '<div class="anEs-nota">' + t('grafica 3D non disponibile', '3D graphics unavailable') + '</div>'; return; }
+    R = R || 2.4;
+    return L3.caricaThree().then(function () {
+      var T = g.THREE, S = new L3.Scena(div, 0.72), f;
+      try { f = C.compila(C.leggi(fTxt)); } catch (e) { div.innerHTML = '<div class="anEs-nota">⚠ ' + e.message + '</div>'; return; }
+      var n = 13, sc = 3 / R, campione = [], mx = 0, i, j;
+      for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+        var x = -R + 2 * R * i / (n - 1), y = -R + 2 * R * j / (n - 1), p;
+        try { p = f({ x: x, y: y }); } catch (e) { continue; }
+        if (typeof p !== 'number' || !isFinite(p)) continue;
+        var ap = Math.abs(p); mx = Math.max(mx, ap); campione.push([x, y, p]);
+      }
+      var passo = (2 * R / (n - 1)) * 0.42;
+      campione.forEach(function (c) {
+        var inv = 1 / Math.hypot(1, c[2]), ux = inv, uy = c[2] * inv;
+        var cc = scala(mx > 0 ? Math.abs(c[2]) / mx : 0), col = (Math.round(cc[0] * 255) << 16) | (Math.round(cc[1] * 255) << 8) | Math.round(cc[2] * 255);
+        var da = [(c[0] - ux * passo) * sc, (c[1] - uy * passo) * sc, 0], a = [(c[0] + ux * passo) * sc, (c[1] + uy * passo) * sc, 0];
+        S.aggiungi(L3.freccia(T, da, a, col, true));
+      });
+      S.aggiungi(L3.assi(T, 3.2, ['x', 'y', ''], 0.3));
+      S.didascalia.textContent = "y' = " + fTxt;
+      S.inquadra(9, -0.2, 1.45);
+      return S;
+    });
+  }
+
+  /* Curva parametrica r(t) = (x(t), y(t), z(t)) disegnata in 3D come polilinea,
+     con una pallina all'inizio e una alla fine dell'intervallo del parametro. */
+  function disegnaCurva(div, info, t0, t1) {
+    var L3 = g.BSILab3D, C = g.BSIMatCAS || (F.calcolo && F.calcolo.cas);
+    if (!L3 || !C) { div.innerHTML = '<div class="anEs-nota">' + t('grafica 3D non disponibile', '3D graphics unavailable') + '</div>'; return; }
+    var comps = (info && info.comps) || ['cos(t)', 'sin(t)', 't'];
+    return L3.caricaThree().then(function () {
+      var T = g.THREE, S = new L3.Scena(div, 0.72), fx, fy, fz;
+      try { fx = C.compila(C.leggi(comps[0])); fy = C.compila(C.leggi(comps[1])); fz = C.compila(C.leggi(comps[2] || '0')); }
+      catch (e) { div.innerHTML = '<div class="anEs-nota">⚠ ' + e.message + '</div>'; return; }
+      var N = 220, pts = [], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], k;
+      for (k = 0; k <= N; k++) {
+        var tt = t0 + (t1 - t0) * k / N, X, Y, Z;
+        try { X = fx({ t: tt }); Y = fy({ t: tt }); Z = fz({ t: tt }); } catch (e) { continue; }
+        if (![X, Y, Z].every(function (v) { return typeof v === 'number' && isFinite(v); })) continue;
+        pts.push([X, Y, Z]);
+        lo[0] = Math.min(lo[0], X); lo[1] = Math.min(lo[1], Y); lo[2] = Math.min(lo[2], Z);
+        hi[0] = Math.max(hi[0], X); hi[1] = Math.max(hi[1], Y); hi[2] = Math.max(hi[2], Z);
+      }
+      if (pts.length < 2) { div.innerHTML = '<div class="anEs-nota">' + t('curva non interpretabile: correggi r(t).', 'curve not interpretable: fix r(t).') + '</div>'; return; }
+      var cx = (lo[0] + hi[0]) / 2, cy = (lo[1] + hi[1]) / 2, cz = (lo[2] + hi[2]) / 2;
+      var span = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) || 1, sc = 6.4 / span;
+      var P = pts.map(function (p) { return [(p[0] - cx) * sc, (p[1] - cy) * sc, (p[2] - cz) * sc]; });
+      /* la curva come TUBO 3D pieno (una linea WebGL è spessa un pixel e si
+         vede appena): così ha corpo, luce e profondità. */
+      if (T.TubeGeometry && T.CatmullRomCurve3) {
+        var via = new T.CatmullRomCurve3(P.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }));
+        var tubo = new T.Mesh(new T.TubeGeometry(via, Math.min(600, P.length * 2), 0.16, 14, false),
+          new T.MeshStandardMaterial({ color: 0x5eead4, roughness: 0.5, metalness: 0.1 }));
+        S.aggiungi(tubo);
+      } else {
+        S.aggiungi(L3.linea(T, P, 0x5eead4));
+      }
+      S.aggiungi(L3.sfera(T, 0.14, 0x6bcfff, P[0][0], P[0][1], P[0][2], true));
+      S.aggiungi(L3.sfera(T, 0.12, 0xff8a80, P[P.length - 1][0], P[P.length - 1][1], P[P.length - 1][2], true));
+      S.aggiungi(L3.assi(T, 3.4, ['x', 'y', 'z'], 0.3));
+      S.didascalia.textContent = 'r(t) = (' + comps.join(', ') + ')';
+      S.inquadra(11, -0.8, 0.9);
+      return S;
+    });
+  }
+
   /* ════════════════════════════════════════════════════════════════════
      5. INTERFACCIA
      ════════════════════════════════════════════════════════════════════ */
@@ -384,13 +492,18 @@
     riga.appendChild(bSolve);
     if (cl.grafico !== 'nessuno') {
       var g3dDiv = F.el('div', { style: 'width:100%;margin-top:8px' });
-      var bG = F.el('button', { 'class': 'anEs-g3d', type: 'button', testo: '📊 ' + t('Grafico 3D', '3D graph') });
+      var etG = cl.grafico === 'direzioni' ? t('Campo di direzioni', 'Direction field') : cl.grafico === 'curva3d' ? t('Curva 3D', '3D curve') : t('Grafico 3D', '3D graph');
+      var bG = F.el('button', { 'class': 'anEs-g3d', type: 'button', testo: '📊 ' + etG });
       bG.addEventListener('click', function () {
         g3dDiv.innerHTML = '<div class="anEs-nota">' + t('disegno…', 'drawing…') + '</div>';
         if (cl.grafico === 'superficie') {
           var fx = estraiFunzione(espr.value); disegnaSuperficie(g3dDiv, fx || 'x^2 + y^2', 2);
         } else if (cl.grafico === 'campo') {
           var mn = estraiCampo(espr.value); disegnaCampo(g3dDiv, mn[0], mn[1], 2.2);
+        } else if (cl.grafico === 'direzioni') {
+          var fe = estraiEDO(espr.value); disegnaDirezioni(g3dDiv, fe || 'x - y', 2.4);
+        } else if (cl.grafico === 'curva3d') {
+          var cu = estraiCurva(espr.value); disegnaCurva(g3dDiv, cu, cu.t0, cu.t1);
         }
       });
       riga.appendChild(bG);
@@ -410,6 +523,50 @@
     var m = String(s).match(/([^,()]+)\s*dx\s*\+\s*([^,()]+)\s*dy/i);
     if (m) return [m[1].trim(), m[2].trim()];
     return ['-y', 'x'];
+  }
+  /* EDO del primo ordine: prende il secondo membro di y' = f(x,y). */
+  function estraiEDO(s) {
+    var m = String(s).match(/y\s*['′’]\s*=\s*([^;,\n.]+)/i); if (m) return m[1].trim();
+    m = String(s).match(/dy\s*\/\s*dx\s*=\s*([^;,\n.]+)/i); if (m) return m[1].trim();
+    return null;
+  }
+  /* Curva parametrica: r(t)=(x,y,z) o γ(t)=(x,y) + intervallo t∈[a,b]. */
+  function estraiCurva(s) {
+    var txt = String(s), comps = null;
+    var m = txt.match(/(?:r|γ|gamma)\s*\(\s*t\s*\)\s*=\s*\(([^)]*)\)/i);
+    if (m) { var parti = m[1].split(/\s*,\s*/).map(function (x) { return x.trim(); }).filter(Boolean); if (parti.length >= 2) comps = [parti[0], parti[1], parti[2] || '0']; }
+    var t0 = 0, t1 = 2 * Math.PI, r = txt.match(/t\s*(?:∈|in|appartiene a)?\s*\[\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*\]/i);
+    if (!r) r = txt.match(/t\s+(?:da|from)\s+(-?[0-9.]+)\s+(?:a|to)\s+(-?[0-9.]+)/i);
+    if (r) { var a = parseFloat(r[1]), b = parseFloat(r[2]); if (isFinite(a) && isFinite(b) && b > a) { t0 = a; t1 = b; } }
+    return { comps: comps || ['cos(t)', 'sin(t)', 't'], t0: t0, t1: comps ? t1 : 4 * Math.PI };
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     5-bis. OCR MATEMATICO — trascrizione della foto col modello di Spectra
+     ════════════════════════════════════════════════════════════════════
+     Riusa il ponte multimodale già presente (bsiLLM per il modello/chiave
+     attivi, bsiStreamChat che accetta un'immagine fra i «files»): quando c'è
+     un modello con la sua chiave, la foto della traccia viene trascritta DAVVERO
+     (il modello di visione legge anche la matematica); senza modello o offline
+     resta la via onesta — si ricopia a mano nella scheda Scrittura. La chiave
+     non lascia il dispositivo: è la stessa della chat di Spectra. */
+  var SISTEMA_OCR = 'Sei un trascrittore OCR specializzato in matematica. Ti arriva la FOTO di una traccia di un compito di Analisi Matematica. Trascrivi ESATTAMENTE il testo che vedi, nient\'altro: NON risolvere, NON spiegare, NON commentare. Conserva la numerazione dei problemi (1. 2. 3. …) e gli a capo. Rendi la matematica in testo lineare leggibile: potenze con ^, pedici con _, frazioni con /, radici con sqrt( ), e i simboli ∫ ∑ √ π ≤ ≥ ≠ ∞ ∈ → e le lettere greche dove compaiono. Se una parte è illeggibile scrivi [illeggibile]. Rispondi solo con la trascrizione.';
+  function modelloAttivo() {
+    var L = g.bsiLLM; if (!L || !g.bsiStreamChat) return null;
+    try { var p = L.provider(), k = p ? L.chiave(p) : null; return (p && k) ? { p: p, k: k } : null; } catch (e) { return null; }
+  }
+  function ocrDisponibile() { return !!modelloAttivo() && (typeof navigator === 'undefined' || navigator.onLine !== false); }
+  function ocrImmagine(dataURL) {
+    var M = modelloAttivo();
+    if (!M) return Promise.reject(new Error('nessun-modello'));
+    var b64 = String(dataURL || '').split(',')[1] || '';
+    if (!b64) return Promise.reject(new Error('immagine-vuota'));
+    var mime = (String(dataURL).match(/^data:([^;]+);/) || [])[1] || 'image/jpeg';
+    var storia = [{ role: 'user', content: 'Trascrivi la traccia d\'esame in questa immagine.',
+      files: [{ kind: 'image', mime: mime, name: 'traccia.jpg', data: b64 }] }];
+    var acc = '';
+    return g.bsiStreamChat(M.p, M.k, storia, SISTEMA_OCR, { onToken: function (tok, full) { acc = full; }, onDone: function () {} })
+      .then(function () { return String(acc || '').trim(); });
   }
 
   function costruisci(div) {
@@ -460,17 +617,44 @@
       p.appendChild(inp); p.appendChild(stato);
     })();
 
+    /* trascrizione della foto col modello di Spectra (OCR matematico), onesta:
+       se c'è un modello con chiave trascrive davvero, altrimenti lo dice. */
+    function trascriviFoto(dataURL, stato, bt) {
+      if (!dataURL) { stato.textContent = t('prima carica o scatta la foto.', 'load or capture the photo first.'); return; }
+      if (!ocrDisponibile()) {
+        stato.innerHTML = modelloAttivo()
+          ? t('Sei offline: la trascrizione col modello ha bisogno della rete. Ricopia la traccia nella scheda ✍️ Scrittura.', 'You are offline: model transcription needs the network. Copy the trace into the ✍️ Typing tab.')
+          : t('Per trascrivere la foto da sola serve un modello di Spectra (scheda 💬 Chat → fornitore e chiave). Intanto ricopia la traccia nella scheda ✍️ Scrittura.', 'To transcribe the photo automatically you need a Spectra model (💬 Chat tab → provider and key). Meanwhile copy the trace into the ✍️ Typing tab.');
+        return;
+      }
+      if (bt) bt.disabled = true; stato.textContent = '📝 ' + t('Spectra sta leggendo la foto…', 'Spectra is reading the photo…');
+      ocrImmagine(dataURL).then(function (testo) {
+        if (bt) bt.disabled = false;
+        if (!testo) { stato.textContent = t('Spectra non ha letto testo: riprova con una foto più nitida o ricopia a mano.', 'Spectra read no text: try a sharper photo or copy by hand.'); return; }
+        area.value = normalizza(testo); mostra('scrivi');
+        stato.textContent = t('✓ trascritta: rivedila nella scheda ✍️ Scrittura, poi «Analizza».', '✓ transcribed: review it in the ✍️ Typing tab, then “Analyse”.');
+      }).catch(function (e) {
+        if (bt) bt.disabled = false;
+        stato.textContent = '⚠ ' + t('trascrizione non riuscita: ', 'transcription failed: ') + ((e && e.message) || e) + '. ' + t('Ricopia la traccia a mano nella scheda ✍️ Scrittura.', 'Copy the trace by hand into the ✍️ Typing tab.');
+      });
+    }
+
     /* Immagine */
     (function () {
-      var p = panes.img.pane;
-      p.appendChild(F.el('div', { 'class': 'anEs-nota', testo: t('Carica una foto della traccia. L’app mostra l’immagine: ricopia la traccia qui sotto (nella scheda Scrittura) oppure, se sei online, mandala a Spectra dalla chat per la trascrizione. L’OCR matematico affidabile richiede Spectra.', 'Upload a photo of the trace. The app shows the image: copy the trace below (in the Typing tab) or, if online, send it to Spectra in the chat for transcription. Reliable math OCR needs Spectra.') }));
+      var p = panes.img.pane, imgData = null;
+      p.appendChild(F.el('div', { 'class': 'anEs-nota', testo: t('Carica una foto della traccia. Con un modello di Spectra attivo (scheda 💬 Chat) la trascrivo io con «📝 Trascrivi»; altrimenti ricopia la traccia nella scheda ✍️ Scrittura. La chiave non lascia il dispositivo.', 'Upload a photo of the trace. With an active Spectra model (💬 Chat tab) I transcribe it with “📝 Transcribe”; otherwise copy the trace into the ✍️ Typing tab. The key never leaves the device.') }));
       var inp = F.el('input', { type: 'file', accept: 'image/*', 'class': 'anEs-file' });
       var prev = F.el('img', { 'class': 'anEs-prev', alt: t('anteprima della traccia', 'trace preview'), style: 'display:none' });
+      var riga = F.el('div', { 'class': 'anEs-row', style: 'margin-top:8px' });
+      var bOcr = F.el('button', { 'class': 'anEs-solve', type: 'button', testo: '📝 ' + t('Trascrivi con Spectra', 'Transcribe with Spectra') });
+      var stato = F.el('div', { 'class': 'anEs-nota' });
       inp.addEventListener('change', function () {
         var f = inp.files && inp.files[0]; if (!f) return;
-        var rd = new FileReader(); rd.onload = function () { prev.src = rd.result; prev.style.display = 'block'; }; rd.readAsDataURL(f);
+        var rd = new FileReader(); rd.onload = function () { imgData = rd.result; prev.src = rd.result; prev.style.display = 'block'; stato.textContent = ''; }; rd.readAsDataURL(f);
       });
-      p.appendChild(inp); p.appendChild(prev);
+      bOcr.addEventListener('click', function () { trascriviFoto(imgData, stato, bOcr); });
+      riga.appendChild(bOcr);
+      p.appendChild(inp); p.appendChild(prev); p.appendChild(riga); p.appendChild(stato);
     })();
 
     /* Fotocamera dal vivo */
@@ -484,7 +668,9 @@
       var prev = F.el('img', { 'class': 'anEs-prev', alt: t('fotogramma catturato', 'captured frame'), style: 'display:none' });
       var bAvvia = F.el('button', { 'class': 'anEs-solve', type: 'button', testo: '📷 ' + t('Attiva fotocamera', 'Start camera') });
       var bScatta = F.el('button', { 'class': 'anEs-g3d', type: 'button', testo: '◉ ' + t('Scatta', 'Capture'), style: 'display:none' });
+      var bOcr = F.el('button', { 'class': 'anEs-solve', type: 'button', testo: '📝 ' + t('Trascrivi con Spectra', 'Transcribe with Spectra'), style: 'display:none' });
       var stato = F.el('div', { 'class': 'anEs-nota' });
+      var camData = null;
       bAvvia.addEventListener('click', function () {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { stato.textContent = t('Questo dispositivo/browser non dà la fotocamera dal vivo: usa «Immagine» per caricare una foto.', 'This device/browser has no live camera: use “Image” to upload a photo.'); return; }
         navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (st) {
@@ -494,10 +680,11 @@
       bScatta.addEventListener('click', function () {
         if (!camStream) return;
         var c = D.createElement('canvas'), w = video.videoWidth || 640, h = video.videoHeight || 480; c.width = w; c.height = h;
-        try { c.getContext('2d').drawImage(video, 0, 0, w, h); prev.src = c.toDataURL('image/jpeg', 0.9); prev.style.display = 'block'; } catch (e) { }
+        try { c.getContext('2d').drawImage(video, 0, 0, w, h); camData = c.toDataURL('image/jpeg', 0.9); prev.src = camData; prev.style.display = 'block'; bOcr.style.display = ''; } catch (e) { }
         fermaCamera(); bScatta.style.display = 'none';
       });
-      riga.appendChild(bAvvia); riga.appendChild(bScatta);
+      bOcr.addEventListener('click', function () { trascriviFoto(camData, stato, bOcr); });
+      riga.appendChild(bAvvia); riga.appendChild(bScatta); riga.appendChild(bOcr);
       p.appendChild(riga); p.appendChild(video); p.appendChild(prev); p.appendChild(stato);
     })();
 
@@ -529,14 +716,14 @@
      ════════════════════════════════════════════════════════════════════ */
   F.sezione('sanalesame', {
     titolo: ['📐 Esame di Analisi', '📐 Calculus exam'],
-    sotto: ['Porta la traccia di un appello di Analisi (scritta, da PDF, da foto o dalla fotocamera): la divido nei problemi, li classifico, li risolvo passo per passo e ne disegno il grafico 3D dove ha senso.',
-      'Bring a Calculus exam trace (typed, from PDF, photo or camera): I split it into problems, classify them, solve them step by step and draw the 3D graph where it makes sense.'],
+    sotto: ['Porta la traccia di un appello di Analisi (scritta, da PDF, da foto o dalla fotocamera — e con un modello di Spectra attivo la foto la trascrivo io): la divido nei problemi, li classifico fra diciassette tipi (serie, Fourier, successioni, sviluppi di Taylor, numeri complessi, massimi e minimi anche vincolati, integrali doppi e tripli, forme differenziali, sistemi lineari, curve parametriche, equazioni differenziali, dominio, limiti, studi di funzione, integrali), li risolvo passo per passo e ne disegno il grafico 3D dove ha senso — superficie e punti critici, campo vettoriale, campo di direzioni di una EDO, curva parametrica nello spazio.',
+      'Bring a Calculus exam trace (typed, from PDF, photo or camera — with an active Spectra model I transcribe the photo myself): I split it into problems, classify them among seventeen types (series, Fourier, sequences, Taylor expansions, complex numbers, maxima and minima including constrained, double and triple integrals, differential forms, linear systems, parametric curves, differential equations, domain, limits, function studies, integrals), solve them step by step and draw the 3D graph where it makes sense — surface with critical points, vector field, direction field of an ODE, parametric space curve.'],
     schede: [{ nome: ['Esame', 'Exam'], costruisci: function (div) { costruisci(div); } }]
   });
 
   var STRUMENTO = {
     name: 'esame_analisi',
-    description: 'Apre «Esame di Analisi» e analizza una traccia di Analisi Matematica: la divide nei singoli problemi, li classifica (serie numeriche e di funzioni, massimi/minimi anche vincolati con Lagrange, integrali doppi, forme differenziali, equazioni differenziali, sistemi lineari, limiti, studi di funzione, integrali) e li risolve passo per passo riusando il risolutore matematico dell\'app, con grafici 3D dove ha senso. Usalo quando l\'utente porta una traccia d\'esame di Analisi da svolgere o da capire.',
+    description: 'Apre «Esame di Analisi» e analizza una traccia di Analisi Matematica: la divide nei singoli problemi, li classifica (serie numeriche e di funzioni, serie di Fourier, successioni, sviluppi di Taylor, numeri complessi, massimi/minimi anche vincolati con Lagrange, integrali doppi e tripli, forme differenziali, curve parametriche, equazioni differenziali, sistemi lineari, dominio, limiti, studi di funzione, integrali) e li risolve passo per passo riusando il risolutore matematico dell\'app, con grafici 3D dove ha senso (superficie, campo vettoriale, campo di direzioni, curva parametrica). Usalo quando l\'utente porta una traccia d\'esame di Analisi da svolgere o da capire.',
     parameters: {
       type: 'object',
       properties: {
@@ -571,6 +758,7 @@
   g.BSIAnalisiEsame = {
     CLASSI: CLASSI, ALTRO: ALTRO, classifica: classifica, segmenta: segmenta, normalizza: normalizza,
     lagrangeNum: lagrangeNum, parametrizza: parametrizza, parseVincolo: parseVincolo, risolviTesto: risolviTesto,
-    estraiFunzione: estraiFunzione, estraiCampo: estraiCampo
+    estraiFunzione: estraiFunzione, estraiCampo: estraiCampo, estraiEDO: estraiEDO, estraiCurva: estraiCurva,
+    modelloAttivo: modelloAttivo, ocrDisponibile: ocrDisponibile, ocrImmagine: ocrImmagine
   };
 })(typeof window !== 'undefined' ? window : globalThis);

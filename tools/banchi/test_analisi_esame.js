@@ -100,6 +100,35 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
   const seg = A.segmenta(blocco), classi = seg.map(p => A.classifica(p.testo).id), altro = classi.filter(c => c === 'altro').length;
   att('la maggior parte dei problemi è classificata (≤1 «altro»)', true, altro <= 1);
 
+  /* (v291) i sette nuovi tipi, e la garanzia che non spostano i vecchi */
+  console.log('\n── Nuovi tipi di problema (v291) ──');
+  const nuovi = [
+    ['Sviluppare in serie di Fourier la funzione periodica f(x) = x su (−π, π)', 'fourier'],
+    ['Studiare il carattere della successione a_n = (2n+1)/(n−3)', 'successione'],
+    ['Scrivere lo sviluppo di Taylor di ordine 4 di f(x) = cos x in x₀ = 0', 'taylor'],
+    ['Determinare le radici n-esime del numero complesso z = 1 + i', 'complessi'],
+    ['Calcolare l’integrale triplo di 1 sul solido T, cioè il volume del solido', 'integrale-triplo'],
+    ['Data la curva parametrica r(t) = (cos t, sin t, t), calcolarne la lunghezza d’arco', 'curva'],
+    ['Determinare il dominio della funzione f(x) = log(x − 1)', 'dominio']
+  ];
+  nuovi.forEach(c => att('«' + c[0].slice(0, 42) + '…» → ' + c[1], c[1], A.classifica(c[0]).id));
+  att('i nuovi tipi non intaccano i vecchi (18 fraseggi, 0 errori)', 0, cas.concat(nuovi).filter(c => A.classifica(c[0]).id !== c[1]).length);
+  att('la tassonomia ora copre 17 tipi (+ «altro»)', 17, A.CLASSI.length);
+
+  console.log('\n── Estrazioni per i nuovi grafici 3D (v291) ──');
+  att('estraiEDO da «y’ = x*y − 2»', 'x*y - 2', A.estraiEDO('Risolvere y’ = x*y - 2'));
+  att('estraiEDO da «dy/dx = x + y»', 'x + y', A.estraiEDO('dy/dx = x + y'));
+  const cu = A.estraiCurva('r(t) = (cos t, sin t, t), t ∈ [0, 6.28]');
+  att('estraiCurva: tre componenti', 'cos t|sin t|t', cu.comps.join('|'));
+  att('estraiCurva: intervallo [0, 6.28]', '0|6.28', cu.t0 + '|' + cu.t1);
+  att('estraiCurva senza r(t): elica di riserva', 'cos(t)|sin(t)|t', A.estraiCurva('curva parametrica generica').comps.join('|'));
+
+  console.log('\n── OCR della foto: via onesta senza modello (v291) ──');
+  vero('senza modello attivo, modelloAttivo() è nullo', A.modelloAttivo() === null);
+  vero('senza modello, l’OCR si dichiara non disponibile', A.ocrDisponibile() === false);
+  let ocrErr = null; await A.ocrImmagine('data:image/jpeg;base64,AAAA').then(() => {}, e => { ocrErr = e && e.message; });
+  att('senza modello, ocrImmagine rifiuta con «nessun-modello»', 'nessun-modello', ocrErr);
+
   /* ── La pagina, su telefono ── */
   console.log('\n── La pagina, telefono ──');
   const br = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-webgl'] });
@@ -152,6 +181,34 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
     try { return mie[mie.length - 1].campiona(); } catch (e) { return -1; }
   });
   vero('il grafico 3D della superficie disegna qualcosa (pixel > 1000)', pix > 1000);
+
+  /* (v291) i nuovi grafici: campo di direzioni di una EDO e curva parametrica 3D,
+     e il pulsante di trascrizione della foto con la via onesta senza modello */
+  const R2 = await pg.evaluate(async () => {
+    const P = ms => new Promise(r => setTimeout(r, ms)), o = {};
+    const inp = document.getElementById('anEsIn');
+    inp.value = "1. Risolvere l'equazione differenziale y' = x - y\n2. Data la curva parametrica r(t) = (cos t, sin t, t), tracciarla nello spazio";
+    document.getElementById('anEsGo').click(); await P(400);
+    const sec = document.getElementById('sanalesame');
+    o.badges = [].map.call(sec.querySelectorAll('.anEs-prob .anEs-badge'), b => b.textContent).join(',');
+    o.etich = [].map.call(sec.querySelectorAll('.anEs-prob .anEs-g3d'), b => b.textContent.replace(/^📊\s*/, '')).join(' | ');
+    o.haTrascrivi = [].some.call(sec.querySelectorAll('button'), b => /Trascriv/i.test(b.textContent));
+    o.ocrOff = window.BSIAnalisiEsame.ocrDisponibile() === false;
+    [].forEach.call(sec.querySelectorAll('.anEs-prob .anEs-g3d'), b => b.click());
+    return o;
+  });
+  await pg.waitForTimeout(5500);
+  const pix2 = await pg.evaluate(() => {
+    const sc = (window.BSILab3D && window.BSILab3D.scene()) || [];
+    const mie = sc.filter(s => s.box && s.box.closest && s.box.closest('#sanalesame'));
+    let buone = 0; mie.forEach(s => { try { if (s.campiona() > 1000) buone++; } catch (e) {} });
+    return buone;
+  });
+  att('i due nuovi problemi sono EDO e curva', 'Equazione differenziale,Curva parametrica', R2.badges);
+  vero('i pulsanti dei grafici dicono «Campo di direzioni» e «Curva 3D»', /Campo di direzioni/.test(R2.etich) && /Curva 3D/.test(R2.etich));
+  vero('la scheda foto ha il pulsante «Trascrivi con Spectra»', R2.haTrascrivi);
+  vero('senza modello l’OCR si dichiara non disponibile (via onesta)', R2.ocrOff);
+  vero('campo di direzioni e curva 3D disegnano entrambi (≥2 scene con pixel > 1000)', pix2 >= 2);
 
   att('nessun errore JavaScript', 0, errs.length);
   errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
