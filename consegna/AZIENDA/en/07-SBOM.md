@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v293` |
-| Commit | `523362294ca234eda99b61199954a8a236243e10` |
-| Generated (UTC) | `2026-12-04T11:30:11.838Z` |
+| Application version | `bsi-v294` |
+| Commit | `3f9e89966894c3f482acd08325bfd67738aecdc6` |
+| Generated (UTC) | `2026-12-04T16:43:10.875Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -170,7 +170,7 @@ availability.
 | `bsi-cosmo-sole.js` | 14 kB | Cosmic simulation 1: heliospheric current sheet, Dungey and Shue magnetosphere, computed auroral oval, auroral curtains. |
 | `bsi-astro-spaccato-scenari.js` | 36 kB | Stellar cutaway data: stages, compositions, balanced reactions, sources (WHW02, Sackmann 1993, Nadyozhin 1994, Kasen 2017, PDG). |
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Fourteen more cosmic events for the stellar cutaways (star birth, brown and red dwarfs, Cepheids, novae, X-ray bursts, pulsars and magnetars, tidal disruptions, gamma-ray bursts, pair instability, GW150914, quasars, white-dwarf crystallisation, recombination) with computed numbers and sources. |
-| `bsi-chim-meccanismi3d.js` | 53 kB | 3D mechanisms: eight organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile). |
+| `bsi-chim-meccanismi3d.js` | 66 kB | 3D mechanisms: twelve organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts. |
 | `bsi-mat-animazioni.js` | 37 kB | Maths animations: Fourier, Riemann, Taylor, derivative, Euler, Galton, Buffon, Fibonacci, e, with computed numbers. |
 | `bsi-spectra-elevenlabs.js` | 30 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochemistry 3D Lab data: seven pathways step by step with tracked carbons, the 12 exam-notes chapters, Michaelis–Menten and inhibitors, oxygraph and ATP synthase rotor. |
@@ -271,7 +271,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `53c2db7e97c455aa023347c8dc4be9d5a168ae2fdee4e036c014b8dd9a1f472f` |
+| `index.html` | `b0214b29c29e1d64e80de6ba5376c752af438464263c293a68560952e7084e64` |
 | `bsi-ai-hub.js` | `99e2d09eaef4d668323030931833bcf1f367fd1c6c68d009dfb4dc0a8c03c4a1` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -377,7 +377,7 @@ availability.
 | `bsi-cosmo-sole.js` | `914cd12a6b11a5fa65a1f77ba1e3e2de0f788d04d9bc3f7198940b1db186fce9` |
 | `bsi-astro-spaccato-scenari.js` | `a4022dcc6b6ea9aaec48c0438757ea918399acf2e6c7bb833567342d0471e18b` |
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
-| `bsi-chim-meccanismi3d.js` | `1fdbfcff7e3bd69446c3ef91b0c316a79d3f497eb3b54a817a4988669a708eb0` |
+| `bsi-chim-meccanismi3d.js` | `db6135e77a8c714192094ea4f94bde705da94cd3513d51c4eecda67d8d3ef607` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
 | `bsi-spectra-elevenlabs.js` | `8f2ea8d10773f33ca514c2fc3831639e21efa039f1d9ba9d9e2e7aa26f27ca54` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
@@ -468,7 +468,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `82d1bac8cddf8adf7ee54b0b7933db78229ad33235b611a5db64bf9ca500241d` |
+| `sw.js` | `783ab1e4371b7e9665c23aaa214578c9f448fea6ea4efc1a07aee5250c5497b1` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +528,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-04T11:30:11.838Z._
+_Generated on 2026-12-04T16:43:10.875Z._

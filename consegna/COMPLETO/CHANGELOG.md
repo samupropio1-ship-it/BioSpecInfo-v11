@@ -7,6 +7,28 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v294] — 2026-12-04
+
+**🎬 Meccanismi animati: da 8 a 12 reazioni, tutte come film 3D (c'è l'aldolica)**
+
+Su richiesta: nei «Meccanismi animati» c'erano solo otto reazioni. Ora sono **dodici**, tutte nello
+stesso stile — atomi che si muovono davvero in 3D, legami che si formano e si rompono, frecce degli
+elettroni, cariche e il profilo energetico vivo che segue il punto della reazione.
+
+- **Quattro nuovi meccanismi**, ciascuno scritto a mano e verificato dal banco (carica totale costante,
+  lunghezze di legame tipiche agli estremi, nessuna compenetrazione fra atomi, stati di transizione):
+  - **Condensazione aldolica** (quella chiesta): la base strappa l'α-idrogeno → enolato; il carbonio
+    nucleofilo attacca il carbonile di una seconda molecola → nuovo legame C–C e alcossido; protonazione
+    → la β-idrossialdeide (l'aldolo).
+  - **Riduzione del carbonile con idruro** (NaBH₄/LiAlH₄): H⁻ attacca il carbonile lungo l'angolo di
+    Bürgi–Dunitz → alcossido.
+  - **Emiacetale**: un alcossido (o un alcol con una base) attacca il carbonile → emiacetale, primo passo
+    degli acetali e della chiusura ciclica degli zuccheri.
+  - **Acilazione di Friedel–Crafts**: lo ione acilio CH₃CO⁺ sull'anello aromatico → complesso σ →
+    riaromatizzazione, con un chetone aromatico.
+- Il banco `test_meccanismi3d` copre ora tutti e dodici i meccanismi (33 controlli).
+
+---
 ## [bsi-v293] — 2026-12-04
 
 **🔊 Voce di Spectra: naturale e robusta (TTS) su Android e desktop**
