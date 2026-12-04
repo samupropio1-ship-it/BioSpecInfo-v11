@@ -271,6 +271,125 @@
     fonti: ['Luo07', 'Clayden']
   });
 
+  /* 9 · Riduzione del carbonile con idruro (NaBH₄/LiAlH₄): H⁻ + H₂C=O → H₃C–O⁻ */
+  reg({
+    id: 'idruro', titolo: ['Riduzione del carbonile: l\'idruro attacca', 'Carbonyl reduction: hydride attacks'], eq: 'H⁻ + H₂C=O → H₃C–O⁻', N: 1,
+    atomi: { C: 'C', O: 'O', H1: 'H', H2: 'H', Hn: 'H' },
+    legami: [['C', 'O'], ['C', 'H1'], ['C', 'H2'], ['C', 'Hn']],
+    geom: function (x) {
+      var u = N(x, [[0, 0], [1, 1]]), dCO = N(x, [[0, 1.22], [1, 1.43]]), O = [dCO, 0, 0];
+      var k1 = [Math.cos(120 * DEG), Math.sin(120 * DEG), 0], k2 = [Math.cos(120 * DEG), -Math.sin(120 * DEG), 0];
+      var sp = ombrello([1, 0, 0], 109.5 * DEG, 3, 0);   /* sp[0] verso +z (l'idruro), sp[1]/sp[2] gli H */
+      var H1 = mul(nrm(lerp(k1, sp[1], u)), 1.09), H2 = mul(nrm(lerp(k2, sp[2], u)), 1.09);
+      var dN = N(x, [[0, 3.0], [1, 1.10]]), Hn = mul(sp[0], dN);
+      return { pos: { C: [0, 0, 0], O: O, H1: H1, H2: H2, Hn: Hn },
+        ord: { 'C-O': N(x, [[0, 2], [1, 1]]), 'C-H1': 1, 'C-H2': 1, 'C-Hn': N(x, [[0, 0], [1, 1]]) },
+        car: { Hn: N(x, [[0, -1], [1, 0]]), O: N(x, [[0, 0], [1, -1]]) } };
+    },
+    frecce: [{ da: 'Hn', a: ['C', 'Hn'], x: [0.1, 0.9] }, { da: ['C', 'O'], a: 'O', x: [0.2, 1.0] }],
+    energia: [[0, 0, 'reagenti'], [0.55, 28, 'ET‡'], [1, -58, 'alcossido']],
+    stadi: [[0, 1, ['L\'idruro H⁻ (da NaBH₄ o LiAlH₄) porta i suoi due elettroni al carbonio del carbonile, attaccando lungo l\'angolo di Bürgi–Dunitz (~107° rispetto al C=O). Il doppio legame C=O diventa semplice e l\'ossigeno prende la carica negativa: lo ione alcossido. Una protonazione successiva (acqua o un acido) dà l\'alcol.',
+      'The hydride H⁻ (from NaBH₄ or LiAlH₄) brings its two electrons to the carbonyl carbon, attacking along the Bürgi–Dunitz angle (~107° to the C=O). The C=O double bond becomes single and oxygen takes the negative charge: the alkoxide ion. A later protonation (water or an acid) gives the alcohol.']]],
+    fonti: ['Clayden', 'BurgiDunitz']
+  });
+
+  /* 12 · Condensazione aldolica: enolato + carbonile → β-idrossi-carbonile (base) */
+  reg({
+    id: 'aldolica', titolo: ['Condensazione aldolica: l\'enolato attacca', 'Aldol reaction: the enolate attacks'], eq: '2 CH₃CHO + OH⁻ → CH₃CH(O⁻)CH₂CHO', N: 3,
+    atomi: { Ca: 'C', Cc: 'C', Oa: 'O', Hc: 'H', Ha1: 'H', Ha2: 'H', Hx: 'H', Ob: 'O', Hb: 'H', Cd: 'C', Od: 'O', Hd: 'H', Me: 'Me' },
+    legami: [['Ca', 'Cc'], ['Cc', 'Oa'], ['Cc', 'Hc'], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Ca', 'Hx'], ['Ob', 'Hb'], ['Ob', 'Hx'], ['Ca', 'Cd'], ['Cd', 'Od'], ['Cd', 'Hd'], ['Cd', 'Me'], ['Od', 'Hx']],
+    geom: function (x) {
+      var dCaCc = N(x, [[0, 1.50], [1, 1.40], [2, 1.50], [3, 1.50]]), Cc = [dCaCc, 0, 0];
+      var dCcOa = N(x, [[0, 1.22], [1, 1.31], [2, 1.22], [3, 1.22]]), Oa = add(Cc, mul(nrm([0.5, 1.0, 0]), dCcOa));
+      var Hc = add(Cc, mul(nrm([0.6, -1.0, 0]), 1.09));
+      var thA = N(x, [[0, 109.5], [1, 90], [2, 109.5], [3, 109.5]]) * DEG, D = ombrello([1, 0, 0], thA, 3, 0);
+      var Ha1 = mul(D[1], 1.09), Ha2 = mul(D[2], 1.09);
+      /* la base (acqua) sta in alto (+y,+z); in fase 3 si allontana portando via OH⁻ */
+      var Ob = N(x, [[0, [-0.3, 1.2, 3.5]], [2, [-0.3, 1.2, 3.5]], [3, [-1.1, 2.7, 4.9]]]), Hb = add(Ob, mul(nrm([0.7, 0.5, 0.5]), 0.97));
+      /* l'elettrofilo attacca l'altra faccia dell'enolato: arriva da +z spostato in −y */
+      var appB = nrm([-0.2, -0.7, 0.9]);
+      var dCaCd = N(x, [[0, 3.5], [1, 3.3], [2, 1.54], [3, 1.54]]), Cd = mul(appB, dCaCd);
+      var dCdOd = N(x, [[0, 1.22], [1, 1.22], [2, 1.33], [3, 1.43]]);
+      /* l'aldeide B è sp² (Od, Hd, Me a ~120°); Od guarda verso la base (+y), per la protonazione finale */
+      var Od = add(Cd, mul(nrm([0.1, 0.95, 0.3]), dCdOd));
+      var Hd = add(Cd, mul(nrm([1.0, -0.4, 0.2]), 1.09)), Me = add(Cd, mul(nrm([-0.95, -0.4, -0.3]), 1.50));
+      var HxOnCa = mul(D[0], 1.09), HxOnOb = add(Ob, mul(nrm(sub([0, 0, 0], Ob)), 0.98)), HxOnOd = add(Od, mul(nrm([0.1, 0.9, 0.3]), 0.97));
+      var Hx = x <= 1 ? lerp(HxOnCa, HxOnOb, ss(x)) : x <= 2 ? HxOnOb : lerp(HxOnOb, HxOnOd, ss(x - 2));
+      return { pos: { Ca: [0, 0, 0], Cc: Cc, Oa: Oa, Hc: Hc, Ha1: Ha1, Ha2: Ha2, Hx: Hx, Ob: Ob, Hb: Hb, Cd: Cd, Od: Od, Hd: Hd, Me: Me },
+        ord: { 'Ca-Cc': N(x, [[0, 1], [1, 2], [2, 1], [3, 1]]), 'Cc-Oa': N(x, [[0, 2], [1, 1], [2, 2], [3, 2]]), 'Cc-Hc': 1, 'Ca-Ha1': 1, 'Ca-Ha2': 1,
+          'Ca-Hx': N(x, [[0, 1], [1, 0], [3, 0]]), 'Ob-Hx': N(x, [[0, 0], [0.5, 0.5], [1, 1], [2, 1], [2.5, 0.5], [3, 0]]), 'Ob-Hb': 1,
+          'Ca-Cd': N(x, [[0, 0], [1, 0], [2, 1], [3, 1]]), 'Cd-Od': N(x, [[0, 2], [1, 2], [2, 1], [3, 1]]), 'Cd-Hd': 1, 'Cd-Me': 1,
+          'Od-Hx': N(x, [[0, 0], [2, 0], [2.5, 0.5], [3, 1]]) },
+        car: { Oa: N(x, [[0, 0], [1, -1], [2, 0], [3, 0]]), Od: N(x, [[0, 0], [1, 0], [2, -1], [3, 0]]), Ob: N(x, [[0, -1], [1, 0], [2, 0], [3, -1]]) } };
+    },
+    frecce: [{ da: 'Ob', a: ['Ca', 'Hx'], x: [0.1, 0.9] }, { da: ['Ca', 'Hx'], a: ['Ca', 'Cc'], x: [0.1, 0.9] }, { da: ['Cc', 'Oa'], a: 'Oa', x: [0.15, 0.95] },
+      { da: ['Ca', 'Cc'], a: ['Ca', 'Cd'], x: [1.1, 1.9] }, { da: ['Cd', 'Od'], a: 'Od', x: [1.2, 2.0] },
+      { da: 'Od', a: ['Od', 'Hx'], x: [2.1, 2.9] }],
+    energia: [[0, 0, 'reagenti'], [0.7, 52, 'ET₁‡'], [1, 18, 'enolato'], [1.7, 45, 'ET₂‡'], [2, -8, 'alcossido'], [2.5, 4, 'ET₃‡'], [3, -42, 'prodotto']],
+    stadi: [[0, 1, ['La base (OH⁻) strappa un idrogeno in α al carbonile (quello acido, pKa ~17–20): nasce lo ione enolato, in cui la carica negativa è condivisa per risonanza fra il carbonio in α e l\'ossigeno. È il carbonio nucleofilo che conta per il passo dopo.',
+      'The base (OH⁻) removes an α-hydrogen next to the carbonyl (the acidic one, pKa ~17–20): the enolate ion forms, with the negative charge shared by resonance between the α-carbon and the oxygen. The nucleophilic carbon is what matters for the next step.']],
+      [1, 2, ['Il carbonio nucleofilo dell\'enolato attacca il carbonio del carbonile di una seconda molecola (l\'elettrofilo): si forma un nuovo legame C–C e la carica negativa passa all\'ossigeno appena diventato alcossido. È il passo che costruisce lo scheletro di carbonio.',
+      'The enolate\'s nucleophilic carbon attacks the carbonyl carbon of a second molecule (the electrophile): a new C–C bond forms and the negative charge moves to the oxygen that has just become an alkoxide. This is the step that builds the carbon skeleton.']],
+      [2, 3, ['L\'alcossido prende un protone dall\'acqua: si ottiene la β-idrossialdeide (l\'aldolo) e si rigenera l\'OH⁻. Scaldando, una disidratazione (E1cb) darebbe l\'enone α,β-insaturo: è la condensazione aldolica vera e propria.',
+      'The alkoxide takes a proton from water: the β-hydroxyaldehyde (the aldol) forms and OH⁻ is regenerated. On heating, a dehydration (E1cb) would give the α,β-unsaturated enone: the aldol condensation proper.']]],
+    fonti: ['Clayden']
+  });
+
+  /* 11 · Addizione nucleofila al carbonile: formazione di un emiacetale (metossido + formaldeide) */
+  reg({
+    id: 'emiacetale', titolo: ['Emiacetale: un alcol attacca il carbonile', 'Hemiacetal: an alcohol attacks the carbonyl'], eq: 'CH₃O⁻ + H₂C=O → CH₃O–CH₂–O⁻', N: 1,
+    atomi: { C: 'C', O: 'O', H1: 'H', H2: 'H', On: 'O', Men: 'Me' },
+    legami: [['C', 'O'], ['C', 'H1'], ['C', 'H2'], ['C', 'On'], ['On', 'Men']],
+    geom: function (x) {
+      var u = N(x, [[0, 0], [1, 1]]), dCO = N(x, [[0, 1.22], [1, 1.43]]), O = [dCO, 0, 0];
+      var k1 = [Math.cos(120 * DEG), Math.sin(120 * DEG), 0], k2 = [Math.cos(120 * DEG), -Math.sin(120 * DEG), 0];
+      var sp = ombrello([1, 0, 0], 109.5 * DEG, 3, 0);
+      var H1 = mul(nrm(lerp(k1, sp[1], u)), 1.09), H2 = mul(nrm(lerp(k2, sp[2], u)), 1.09);
+      var dOn = N(x, [[0, 3.0], [1, 1.43]]), On = mul(sp[0], dOn);
+      var Men = add(On, mul(nrm([-0.5, 0.2, 1.2]), 1.43));
+      return { pos: { C: [0, 0, 0], O: O, H1: H1, H2: H2, On: On, Men: Men },
+        ord: { 'C-O': N(x, [[0, 2], [1, 1]]), 'C-H1': 1, 'C-H2': 1, 'C-On': N(x, [[0, 0], [1, 1]]), 'On-Men': 1 },
+        car: { On: N(x, [[0, -1], [1, 0]]), O: N(x, [[0, 0], [1, -1]]) } };
+    },
+    frecce: [{ da: 'On', a: ['C', 'On'], x: [0.1, 0.9] }, { da: ['C', 'O'], a: 'O', x: [0.2, 1.0] }],
+    energia: [[0, 0, 'reagenti'], [0.55, 26, 'ET‡'], [1, -40, 'alcossido tetraedrico']],
+    stadi: [[0, 1, ['Il doppietto dell\'ossigeno del metossido (o dell\'alcol, con una base) attacca il carbonio del carbonile seguendo l\'angolo di Bürgi–Dunitz (~107°). Il C=O si apre, il carbonio diventa tetraedrico e la carica negativa va sull\'ossigeno del carbonile: si forma lo ione alcossido, che protonato dà l\'emiacetale. È il primo passo della formazione di acetali e della chiusura ciclica degli zuccheri.',
+      'The methoxide (or alcohol, with a base) oxygen lone pair attacks the carbonyl carbon along the Bürgi–Dunitz angle (~107°). The C=O opens, carbon becomes tetrahedral and the negative charge moves to the carbonyl oxygen: the alkoxide ion forms, which on protonation gives the hemiacetal. It is the first step of acetal formation and of the ring closure of sugars.']]],
+    fonti: ['Clayden', 'BurgiDunitz']
+  });
+
+  /* 10 · Friedel–Crafts: acilazione del benzene (ione acilio CH₃CO⁺ da AlCl₃) */
+  (function () {
+    var atomi = { Cac: 'C', Oac: 'O', Me: 'Me' }, legami = [['Cac', 'Oac'], ['Cac', 'Me'], ['C1', 'Cac']];
+    for (var k = 1; k <= 6; k++) { atomi['C' + k] = 'C'; atomi['H' + k] = 'H'; legami.push(['C' + k, 'C' + (k % 6 + 1)]); legami.push(['C' + k, 'H' + k]); }
+    function cc(k) { var a = (k - 1) * 60 * DEG; return [1.39 * Math.cos(a), 0, 1.39 * Math.sin(a)]; }
+    reg({
+      id: 'friedelcrafts', titolo: ['Friedel–Crafts: l\'anello mette un acile', 'Friedel–Crafts: the ring takes an acyl group'], eq: 'C₆H₆ + CH₃CO⁺ → C₆H₅COCH₃ + H⁺', N: 2,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var pos = {}, C1 = cc(1);
+        for (var k = 1; k <= 6; k++) { pos['C' + k] = cc(k); if (k > 1) pos['H' + k] = mul(nrm(cc(k)), 1.39 + 1.08); }
+        var aH = N(x, [[0, 0], [1, 52], [2, 52]]) * DEG, uscita = N(x, [[1, 0], [2, 2.6]]);
+        pos.H1 = add(C1, mul(nrm(add(mul([1, 0, 0], Math.cos(aH)), [0, -Math.sin(aH), 0])), 1.08 + uscita));
+        var aN = N(x, [[0, 90], [1, 52], [1.2, 52], [2, 0]]) * DEG, dN = N(x, [[0, 3.4], [1, 1.54], [2, 1.50]]), dirN = nrm(add(mul([1, 0, 0], Math.cos(aN)), [0, Math.sin(aN), 0]));
+        var Np = add(C1, mul(dirN, dN)), ang = N(x, [[0, 180], [1, 122], [2, 120]]) * DEG / 2;
+        pos.Cac = Np; pos.Oac = add(Np, mul(nrm(add(mul(dirN, Math.cos(ang)), mul([0, 0, 1], Math.sin(ang)))), 1.22)); pos.Me = add(Np, mul(nrm(add(mul(dirN, Math.cos(ang)), mul([0, 0, -1], Math.sin(ang)))), 1.5));
+        var arom = N(x, [[0, 1.5], [1, 1.33], [2, 1.5]]), o = {};
+        for (k = 1; k <= 6; k++) { var a = 'C' + k, b = 'C' + (k % 6 + 1); o[a + '-' + b] = (k === 1 || k === 6) ? N(x, [[0, 1.5], [1, 1], [2, 1.5]]) : arom; o[a + '-H' + k] = 1; }
+        o['C1-H1'] = N(x, [[0, 1], [1, 1], [1.5, 0.5], [2, 0]]); o['C1-Cac'] = N(x, [[0, 0], [0.7, 0.5], [1, 1]]); o['Cac-Oac'] = N(x, [[0, 3], [1, 2], [2, 2]]); o['Cac-Me'] = 1;
+        var sg = N(x, [[0, 0], [1, 1], [1.2, 1], [2, 0]]), h1 = N(x, [[0, 0], [1.2, 0], [2, 1]]);
+        return { pos: pos, ord: o, car: { Cac: 1 - sg - h1, C2: sg / 3, C4: sg / 3, C6: sg / 3, H1: h1 } };
+      },
+      frecce: [{ da: ['C1', 'C2'], a: ['C1', 'Cac'], x: [0.1, 0.95] }, { da: ['Cac', 'Oac'], a: 'Cac', x: [0.2, 1.0] }, { da: ['C1', 'H1'], a: ['C1', 'C2'], x: [1.15, 1.9] }],
+      energia: [[0, 0, 'reagenti'], [0.8, 70, 'ET₁‡'], [1, 50, 'complesso σ'], [1.3, 58, 'ET₂‡'], [2, -95, 'prodotti']],
+      stadi: [[0, 1, ['Lo ione acilio CH₃CO⁺ (formato dal cloruro acilico con AlCl₃) è un elettrofilo stabilizzato per risonanza: due elettroni π dell\'anello lo attaccano sul carbonio acilico. L\'aromaticità si perde: è lo stadio lento.',
+        'The acylium ion CH₃CO⁺ (formed from the acyl chloride with AlCl₃) is a resonance-stabilised electrophile: two π electrons of the ring attack it at the acyl carbon. Aromaticity is lost: this is the slow step.']],
+        [1, 1.2, ['Complesso σ (ione arenio): la carica positiva è distribuita su tre carboni dell\'anello, in orto e in para rispetto al nuovo legame.', 'σ complex (arenium ion): the positive charge is spread over three ring carbons, ortho and para to the new bond.']],
+        [1.2, 2, ['Il carbonio sp³ perde il suo H⁺ e l\'anello torna aromatico: si ottiene un chetone aromatico (acetofenone). A differenza dell\'alchilazione, l\'acile disattiva l\'anello e non dà poli-sostituzione.', 'The sp³ carbon loses its H⁺ and the ring becomes aromatic again: an aromatic ketone (acetophenone). Unlike alkylation, the acyl group deactivates the ring and avoids poly-substitution.']]],
+      fonti: ['Clayden', 'Olah']
+    });
+  })();
+
   var FONTI = {
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
@@ -460,7 +579,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione: SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction: SN2, SN1, E2, Markovnikov, Diels–Alder, benzene nitration, saponification, radical chlorination.'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Dodici meccanismi: SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Twelve mechanisms: SN2, SN1, E2, Markovnikov, Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation.'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };
