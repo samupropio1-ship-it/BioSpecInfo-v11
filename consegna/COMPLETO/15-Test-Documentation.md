@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v292` |
+| **Versione descritta** | `bsi-v293` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -502,7 +502,7 @@ WebAuthn non accetta un indirizzo IP come dominio: il banco apre l'app da
 `localhost`. **Non provato**: il sensore vero di un telefono e l'audio udibile.
 
 **`test_voce` — 21 controlli (v246, v248).** Nasce dalla richiesta dell'autore di
-una voce maschile robotica, «stile Ultron», per ogni risposta di Spectra nella
+una voce maschile naturale, per ogni risposta di Spectra nella
 Chat, solo con la Web Speech API. Prova `bsi-ai-hub.js` (`speakRobotic`,
 `stopSpeaking`, `toggleAutoSpeak`, `createSpeakButton`) con una sintesi vocale
 **finta** che registra ogni frase e offre voci italiane e inglesi, maschili e
@@ -510,7 +510,7 @@ femminili.
 
 | Parte | Che cosa pretende |
 |---|---|
-| Voce e parametri (5) | Scelta l'italiana maschile «Luca»; ogni frase a pitch 0,58, rate 0,88, volume 1; una risposta di 1228 caratteri letta **tutta**, a frasi (prima: 600 caratteri); niente markdown letto; nessun annullamento quando non c'è niente in corso |
+| Voce e parametri (5) | Scelta l'italiana maschile «Luca»; ogni frase a pitch 1, rate 1, volume 1; una risposta di 1228 caratteri letta **tutta**, a frasi (prima: 600 caratteri); niente markdown letto; nessun annullamento quando non c'è niente in corso |
 | Nella Chat (9) | L'interruttore «🔊 Leggi automaticamente» c'è e si ricorda acceso e spento (`spectraAutoSpeak`); acceso, la risposta di Gemini (rete finta) si legge da sola; pulsante 🔊 su ogni risposta, che diventa «⏹ Ferma» e ferma; la voce si ferma chiudendo la finestra e cambiando sezione |
 | Console (1) | Spectra Live usa gli stessi parametri |
 | Android (4, v248) | Con l'identità di un telefono Android: nessuna frase vuota di sblocco al primo tocco; nessuna voce scelta per nome, solo la lingua `it-IT`; console e Chat parlano; dopo un annullamento la frase nuova parte ≥ 120 ms dopo |
@@ -639,7 +639,7 @@ cielo coperto, percepiti 11 gradi…»), una città inesistente riconosciuta com
 tale e, a rete giù, la frase che lo dice. Fissa l'ora (8:05, 15:00, 20:10) e
 pretende il punto giusto, una volta sola, e nessun punto prima del primo
 risveglio o con il punto spento. Apre la sequenza e controlla le sei righe di
-stato, la voce dall'avvio con tono 0,58 e velocità 0,88 e l'assenza di
+stato, la voce dall'avvio con tono 1 e velocità 1 e l'assenza di
 scorrimento orizzontale sul telefono. Porta la batteria al 42, al 15 e in
 carica e guarda tema, icona e avviso. Costruisce una memoria di prova e
 pretende sette neuroni con i collegamenti che hanno un senso (l'esame ricordato
@@ -665,7 +665,7 @@ danno lo stesso risultato del servizio Python, e «quando capita» o «il 31
 febbraio» vengono rifiutate. I comandi funzionano senza modello: l'ora può
 stare prima o dopo la cosa, senza un'ora Spectra la chiede, e «ricordami la
 formula del benzene» non diventa un promemoria. Il promemoria arriva dentro
-l'anticipo, compare sullo schermo, è detto con tono 0,58 e velocità 0,88, una
+l'anticipo, compare sullo schermo, è detto con tono 1 e velocità 1, una
 volta sola; uno scaduto ad app chiusa viene detto alla riapertura con l'ora che
 aveva. Le ricorrenze avanzano, anche dal 31 gennaio a fine febbraio. I tre
 strumenti per il modello sono registrati una volta e una data sbagliata torna
@@ -1095,4 +1095,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v292`._
+_Documento aggiornato alla versione `bsi-v293`._

@@ -7,6 +7,31 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v293] — 2026-12-04
+
+**🔊 Voce di Spectra: naturale e robusta (TTS) su Android e desktop**
+
+Rifatta la voce di Spectra, che prima era volutamente **robotica** (pitch 0,58) e, su Android,
+spesso **muta** o **tagliata**. Ora suona naturale e parte davvero.
+
+- **Voce naturale**: i parametri della sintesi passano da pitch 0,58 / rate 0,88 a **pitch 1 / rate 1**
+  su tutti e tre i percorsi (console «Spectra Live», Chat, e il ripiego di sistema della voce di
+  qualità). Il carattere della voce lo dà ora la **voce scelta**, non un tono artificiale.
+- **Scelta della voce a punteggio**: si preferisce una voce **OFFLINE** (`localService`) e **naturale/
+  neurale**, poi maschile (Spectra ha un volto d'uomo), nella lingua giusta. Su **Android** la voce
+  scelta viene finalmente **applicata quando è offline** (prima si lasciava sempre la predefinita del
+  telefono): le voci «di rete» di Android, che spesso restano mute, restano escluse.
+- **Niente più frasi tagliate**: aggiunto il *keepalive* con `speechSynthesis.resume()` a intervalli
+  mentre Spectra parla, che aggira il difetto noto di Chrome (la sintesi va in pausa dopo ~15 s di
+  parlato continuo). Attivo sia nella console sia nella Chat.
+- **Microfono/ascolto (STT)**: confermata la gestione onesta già presente (messaggi chiari per
+  microfono negato, errore di rete nelle app installate, nessun microfono; campo di scrittura sempre
+  disponibile come ripiego).
+- Banco `test_voce` esteso: voce naturale (pitch 1 · rate 1) su console e Chat, e un nuovo caso
+  **Android con voce offline** che verifica che la voce offline venga davvero usata. Gli altri banchi
+  voce (microfono, integrata, voce dal vivo, pronuncia, impronta, ElevenLabs) restano verdi.
+
+---
 ## [bsi-v292] — 2026-12-04
 
 **🧠 Spectra Ragiona — modalità ragionamento profondo (idea da jarvis-base, MIT)**

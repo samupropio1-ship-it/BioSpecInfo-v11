@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v292` |
+| **Version described** | `bsi-v293` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -484,7 +484,7 @@ WebAuthn does not accept an IP address as a domain: the bench opens the app
 from `localhost`. **Not tested**: a real phone sensor and audible sound.
 
 **`test_voce` — 21 checks (v246, v248).** It comes from the author's request for a
-male robotic voice, «Ultron style», for every Spectra answer in the Chat,
+natural male voice, for every Spectra answer in the Chat,
 using only the Web Speech API. It tests `bsi-ai-hub.js` (`speakRobotic`,
 `stopSpeaking`, `toggleAutoSpeak`, `createSpeakButton`) with a **fake** speech
 synthesis that records every sentence and offers Italian and English, male and
@@ -492,7 +492,7 @@ female voices.
 
 | Part | What it requires |
 |---|---|
-| Voice and parameters (5) | The Italian male «Luca» is chosen; every sentence at pitch 0.58, rate 0.88, volume 1; a 1228-character answer read **in full**, sentence by sentence (before: 600 characters); no markdown read aloud; no cancel when nothing is in progress |
+| Voice and parameters (5) | The Italian male «Luca» is chosen; every sentence at pitch 1, rate 1, volume 1; a 1228-character answer read **in full**, sentence by sentence (before: 600 characters); no markdown read aloud; no cancel when nothing is in progress |
 | In the Chat (9) | The «🔊 Leggi automaticamente» switch is there and is remembered on and off (`spectraAutoSpeak`); when on, Gemini's answer (fake network) is read by itself; a 🔊 button on every answer, which becomes «⏹ Ferma» and stops; the voice stops on closing the window and on changing section |
 | Console (1) | Spectra Live uses the same parameters |
 | Android (4, v248) | With an Android phone's identity: no empty unlock utterance on first tap; no voice chosen by name, only the `it-IT` language; console and Chat speak; after a cancel the new sentence starts ≥ 120 ms later |
@@ -619,7 +619,7 @@ non-existent city recognised as such and, with the network down, the sentence
 that says so. It fixes the time (8:05, 15:00, 20:10) and demands the right
 briefing, once only, and none before the first wake-up or with the briefing
 switched off. It opens the sequence and checks the six status lines, the voice
-from start-up at pitch 0.58 and rate 0.88 and no horizontal scrolling on a
+from start-up at pitch 1 and rate 1 and no horizontal scrolling on a
 phone. It takes the battery to 42, to 15 and charging and looks at theme, icon
 and warning. It builds a test memory and demands seven neurons with links that
 make sense (the remembered exam and the exam in the agenda, the IR question and
@@ -644,7 +644,7 @@ the same result as the Python service, and «quando capita» or «il 31 febbraio
 are refused. Commands work with no model: the time may come before or after the
 thing, without a time Spectra asks for it, and «ricordami la formula del
 benzene» does not become a reminder. The reminder arrives within its advance
-notice, appears on screen, is spoken at pitch 0.58 and rate 0.88, once only;
+notice, appears on screen, is spoken at pitch 1 and rate 1, once only;
 one that expired while the app was closed is spoken on reopening with the time
 it had. Recurrences advance, including from 31 January to the end of February.
 The three tools for the model are registered once and a wrong date comes back
@@ -1070,4 +1070,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v292`._
+_Document updated to version `bsi-v293`._
