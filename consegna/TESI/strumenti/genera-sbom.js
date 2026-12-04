@@ -144,6 +144,8 @@ const PROPRI = [
     ruoloEn: 'Istituzioni di Matematiche I and II exam: syllabus, solver, solved papers, simulation.' },
   { file: 'bsi-fis-esame.js', ruolo: 'Esame di Fisica Generale I e II: programma, 48 modelli di problema, prove svolte.',
     ruoloEn: 'General Physics I and II exam: syllabus, 48 problem models, solved papers.' },
+  { file: 'bsi-fis-esame-scan.js', ruolo: 'Esame di Fisica · scanner della traccia: scansione (scrittura, PDF, foto, fotocamera), pre-classificazione per categoria, svolgimento passo per passo riusando il motore esameFisica (BSIAssistente) e grafici 2D/3D (velocità-tempo, traiettoria, P–V, onda, decadimento, orbita 3D); aggiunge una scheda a sfisesame; strumento esame_fisica_scan. Offline per scrittura/PDF.',
+    ruoloEn: 'Physics exam · trace scanner: scanning (typing, PDF, photo, camera), category pre-classification, step-by-step solving reusing the esameFisica engine (BSIAssistente) and 2D/3D graphs (velocity–time, trajectory, P–V, wave, decay, 3D orbit); adds a tab to sfisesame; esame_fisica_scan tool. Offline for typing/PDF.' },
   { file: 'bsi-percorsi.js', ruolo: 'Percorsi di studio dalle superiori al dottorato per chimica, fisica e matematica.',
     ruoloEn: 'Study paths from high school to PhD for chemistry, physics and mathematics.' },
   { file: 'bsi-mat-probabilita.js', ruolo: 'Probabilità in movimento: Galton, limite centrale, Monte Carlo, Bayes.',

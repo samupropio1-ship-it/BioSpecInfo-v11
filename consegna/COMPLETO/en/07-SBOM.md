@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v288` |
-| Commit | `4edaee54ae8d22b7005ab76cdc57790bb799756d` |
-| Generated (UTC) | `2026-12-03T19:42:37.646Z` |
+| Application version | `bsi-v289` |
+| Commit | `420035ef893fa1fdee93d7bd95cdace8942bc7a0` |
+| Generated (UTC) | `2026-12-03T22:34:01.014Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -92,6 +92,7 @@ availability.
 | `bsi-analisi-esame.js` | 44 kB | Calculus exam: trace scanning (typing, PDF, photo, camera), problem classification (series, extrema, double integrals, differential forms, ODEs, systems), step-by-step solving reusing the solver, Lagrange multipliers and 3D graphs; esame_analisi tool. Offline for typing/PDF. |
 | `bsi-mat-esame.js` | 56 kB | Istituzioni di Matematiche I and II exam: syllabus, solver, solved papers, simulation. |
 | `bsi-fis-esame.js` | 135 kB | General Physics I and II exam: syllabus, 48 problem models, solved papers. |
+| `bsi-fis-esame-scan.js` | 42 kB | Physics exam · trace scanner: scanning (typing, PDF, photo, camera), category pre-classification, step-by-step solving reusing the esameFisica engine (BSIAssistente) and 2D/3D graphs (velocity–time, trajectory, P–V, wave, decay, 3D orbit); adds a tab to sfisesame; esame_fisica_scan tool. Offline for typing/PDF. |
 | `bsi-percorsi.js` | 9 kB | Study paths from high school to PhD for chemistry, physics and mathematics. |
 | `bsi-mat-probabilita.js` | 34 kB | Probability in motion: Galton, central limit, Monte Carlo, Bayes. |
 | `bsi-mat-visiva.js` | 24 kB | Visual mathematics: linear maps, Fourier epicycles, fractals, logistic map. |
@@ -193,7 +194,7 @@ availability.
 | `bsi-teoria-b.js` | 138 kB | Per-section theory data: biochimica e chimica fisica. |
 | `bsi-teoria-c.js` | 174 kB | Per-section theory data: fisica. |
 | `bsi-teoria-d.js` | 188 kB | Per-section theory data: fisica moderna e astrofisica. |
-| `bsi-teoria-e.js` | 212 kB | Per-section theory data: matematica. |
+| `bsi-teoria-e.js` | 206 kB | Per-section theory data: matematica. |
 | `bsi-teoria-f.js` | 134 kB | Per-section theory data: chimica fisica e analitica. |
 | `bsi-teoria-g.js` | 12 kB | Per-section theory data: spaziotempo e wormhole. |
 | `bsi-teoria-h.js` | 96 kB | Per-section theory data: orbitals, heliosphere, dark matter, physiology, quantitative pharmacology, prerequisite map. |
@@ -268,7 +269,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `e1641b357eec36d8756a204a945312924820ff7995f89fb3f2b267712e400df0` |
+| `index.html` | `330f0f9f11282f4e85fe611d39895107f9e37b3c6ac368a8c544e75cf49f34bb` |
 | `bsi-ai-hub.js` | `86c06ee119ba3bb0af0dd9d0656d293fb31da68c59956653ae5ac90f8ef5387d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -295,7 +296,8 @@ availability.
 | `bsi-mat-risolutore.js` | `709349e1d81f03506c02b9b05a060d8d3801dc37183c0e3894cc93c0aafe9f0c` |
 | `bsi-analisi-esame.js` | `1f2bfcae253038aa3ea85f4221436f0b9c701590bb7db753db41faaa0d540e3c` |
 | `bsi-mat-esame.js` | `de4af253244bd7d610b1a3607297d1678a529504afa23d7123aebe042e1f2c27` |
-| `bsi-fis-esame.js` | `c9ffb883e94a07b7cda3777b34d6141bd4c47bb3c9857218a9a37f65f8728947` |
+| `bsi-fis-esame.js` | `d231eb6d0946425d72fdbd39d352e3d6e7c73bec16f4bf0f9a21fbbb45617662` |
+| `bsi-fis-esame-scan.js` | `c392d3475805bcd6a62c1977dfc9b827d8a1391de1cf36bc80a6795a575d1abe` |
 | `bsi-percorsi.js` | `950c686202f2934009827bc300c787063b325528b7d5ab5385a8ab3b6706345c` |
 | `bsi-mat-probabilita.js` | `adc628789ec90772c14ce0e61aed74981cf60b261ac15ff6076d1d4b3e8d0bec` |
 | `bsi-mat-visiva.js` | `8b95de6d41dc7c363d562c372b35ec8b61620c5af7bceb8884cf8b011a2ed57e` |
@@ -397,7 +399,7 @@ availability.
 | `bsi-teoria-b.js` | `90d286234ee20a7196d12716bab1b33d636af950051dfbf93ee859285124396e` |
 | `bsi-teoria-c.js` | `727e6d0c7df27adc70a0230a9f9d8fe24c576ebcccf359aea06572ec166259c6` |
 | `bsi-teoria-d.js` | `a073487caee19010fb362621d14124caa63e66f04a4f89e5d29057657752abc4` |
-| `bsi-teoria-e.js` | `8ed9010dc8c1befd17e5c650cf608674f0242d28191701e7bbd1eb5726d3ed6a` |
+| `bsi-teoria-e.js` | `cbdd56af03008bb1b14d25693e924dcc5fd3d4d8b2d866ce80ca9ce02bf89735` |
 | `bsi-teoria-f.js` | `82de383a52f65b6f897139e36c26e4df0aac9ef7e73180e9192cafdb63fc0678` |
 | `bsi-teoria-g.js` | `e1a573f57fdaac6fdfedb8b1ee4d5059a11f0178a75317b4d50c6b220231d2cd` |
 | `bsi-teoria-h.js` | `6df2923d89011550a4be1fadc27530351a2d450e06c79439293cfe16e3568195` |
@@ -462,7 +464,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `cba422b39a641d12efa23fa2b6cee3e8895bec0e83db7f604b0e8e56831c0037` |
+| `sw.js` | `f00da3058cfbbf21d9f9f42dca6b5d3a776c888d26cf945abeaf913a3c8f7177` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -522,4 +524,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-03T19:42:37.646Z._
+_Generated on 2026-12-03T22:34:01.014Z._
