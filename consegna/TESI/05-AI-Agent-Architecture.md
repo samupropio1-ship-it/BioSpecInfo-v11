@@ -8,7 +8,7 @@
 | **Componente** | `bsi-ai-hub.js` — 6.254 righe, nessuna dipendenza runtime |
 | **Tipo** | Agente conversazionale multi-provider con esecuzione di strumenti lato client |
 | **Repository** | `samupropio1-ship-it/BioSpecInfo-v11` |
-| **Versione documentata** | Service Worker `bsi-v291` |
+| **Versione documentata** | Service Worker `bsi-v292` |
 
 ---
 
@@ -24,7 +24,7 @@ L'architettura affronta tre problemi che distinguono un agente utilizzabile da
 una demo:
 
 1. **Fondatezza (*grounding*)** — un dato chimico inventato può essere
-   pericoloso. 65 strumenti coprono calcolo, banche dati pubbliche e i dataset
+   pericoloso. 66 strumenti coprono calcolo, banche dati pubbliche e i dataset
    interni dell'applicazione; il prompt di sistema vieta esplicitamente di
    citare valori numerici a memoria.
 2. **Trasparenza** — il ragionamento del modello è mostrato in tempo reale e
@@ -69,7 +69,7 @@ BioSpecInfo, che non esistono.
 ### 2.2 Ciclo agentico
 
 Ad ogni giro il ciclo: invia la cronologia (ultimi 40 turni) più il prompt di
-sistema e lo schema dei 65 strumenti → riceve la risposta in *streaming* →
+sistema e lo schema dei 66 strumenti → riceve la risposta in *streaming* →
 se contiene chiamate a strumenti le esegue **tutte** → ricostruisce il turno
 assistente nel formato nativo del fornitore → ripete.
 
@@ -470,7 +470,7 @@ non si può riprendere.
 
 ---
 
-## 3. I 65 strumenti
+## 3. I 66 strumenti
 
 L'elenco è quello **misurato** in `window.BSI_AI_TOOLS` sull'applicazione in
 esecuzione, non trascritto a memoria: questo documento ne dichiarava 32 quando
@@ -491,6 +491,7 @@ erano già 35, e tre — `analizza_molecola`, `disegna_molecola`, `mostra_spettr
 | **Esami di Analisi** | `esame_analisi` (v288) — analizza una traccia d'esame di Analisi (scrittura, PDF, foto, fotocamera), la divide nei problemi, li classifica (serie, estremi anche vincolati con Lagrange, integrali doppi, forme differenziali, EDO, sistemi) e li risolve passo per passo con i grafici 3D |
 | **Esami di Fisica** | `esame_fisica_scan` (v289) — apre «Esame di Fisica» sulla scheda «Scansiona la traccia» e analizza una traccia d'esame di Fisica Generale (scrittura, PDF, foto, fotocamera), la divide nei problemi, ne riconosce il tipo (cinematica, dinamica, energia, urti, oscillazioni, gravitazione, fluidi, termodinamica, elettrostatica, circuiti, magnetismo, induzione, onde/ottica, moderna, nucleare, astrofisica) e li risolve passo per passo riusando il motore `esameFisica`, con il grafico giusto (velocità-tempo, traiettoria, P–V, onda, decadimento, orbita 3D) |
 | **Esami di Chimica** | `esame_chimica_scan` (v290) — apre «Esame di Chimica» sulla scheda «Scansiona la traccia» e analizza una traccia d'esame di Chimica (scrittura, PDF, foto, fotocamera), la divide nei problemi, ne riconosce l'area (mole e formula, stechiometria, soluzioni e solubilità, gas, termochimica, cinetica, equilibrio, acidi e basi, elettrochimica, struttura atomica, analitica, chimica fisica, organica, spettroscopia, biochimica) e li risolve passo per passo riusando il motore `esameChimica` (reazioni bilanciate da sole, masse molari IUPAC), con il grafico giusto (curva di titolazione, cinetica, Arrhenius, van 't Hoff, Clausius-Clapeyron, Lambert-Beer, Michaelis-Menten, distribuzione delle specie col pH, Nernst, livelli di Bohr) |
+| **Ragionamento profondo** | `spectra_ragiona` (v292, idea da jarvis-base, MIT) — fa ragionare Spectra a fondo su un problema complesso: un passaggio di ragionamento profondo che restituisce un sommario breve (letto a voce) e lo svolgimento completo scritto, in un riquadro dedicato. Usa il modello e la chiave già attivi dell'utente (`bsiLLM` + `bsiStreamChat`, nessun dato lascia il dispositivo); senza modello ragiona con il risolutore locale dell'app |
 | **Controllo app** | `naviga_sezione` (194 sezioni), `apri_strumento` (12 laboratori), `stato_app` |
 | **Memoria** | `ricorda`, `ricordi`, `appunti` (taccuino condiviso con l'utente, v285) |
 | **Animazioni** | `apri_animazione` (6 meccanismi di reazione) |

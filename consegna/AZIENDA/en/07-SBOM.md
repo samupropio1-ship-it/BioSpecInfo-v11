@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v291` |
-| Commit | `8e26885e120ee97335258dfab6d4711442781d5d` |
-| Generated (UTC) | `2026-12-04T05:31:58.326Z` |
+| Application version | `bsi-v292` |
+| Commit | `91239639aae7ab207c0b7bc5057ce59955ce0330` |
+| Generated (UTC) | `2026-12-04T07:50:44.277Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -229,6 +229,7 @@ availability.
 | `bsi-spectra-olointerattivo.js` | 76 kB | Spectra's interactive hologram: IR/¹H/¹³C/mass/UV spectra of reference molecules or of a written trace with each signal assigned; universe with NASA data, Kepler and vis-viva; maths and physics with the assistant's working; every step explained aloud and in writing. |
 | `bsi-spectra-esplora.js` | 42 kB | «⚡ Explore with Spectra»: one section per subject in the style of explorable lessons, ten chapters from high school to advanced PhD with prediction, a recomputing slider, live view in the hologram and full explanation. |
 | `bsi-spectra-spiega.js` | 36 kB | «🧠 Explain»: the complete, exhaustive explanation of chemistry, physics and mathematics from high school to advanced PhD, including what is on screen (text, values, tables and an image of spectra, graphs and 3D scenes); without a model it shows what the app knows on its own. |
+| `bsi-spectra-ragiona.js` | 16 kB | «🧠 Spectra Reasons» (idea from jarvis-base, MIT): a deep reasoning pass that splits the answer into a short spoken summary and the full written working; uses the user's already-active model and key (bsiLLM + bsiStreamChat), and without a model reasons with the local solver. spectra_ragiona tool and a dedicated panel. |
 | `bsi-spectra-figura.js` | 63 kB | Spectra with a body in one module: the body controller (embedded in the app and packed, rig, aligned «Noir» face) used by the studio, and the figure in the AI sections that thinks, speaks and gestures with the answers. |
 | `bsi-spectra-rig.js` | 35 kB | In-browser auto-rig for humanoid figures without a skeleton: measuring, Mixamo-named skeleton, skin weights (distance, normal, geodesic), head removed keeping the hood, night-blue recolouring. |
 | `bsi-spectra-studio-lezioni.js` | 34 kB | Spectra Studio lessons (predict → test → prove → reveal): the fall, the shape of water, the Basel problem, with verified computations. |
@@ -270,7 +271,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `640adebd8fcfd5b7586ac70845d7103097d798cff77437c003ebeab5bfd274b1` |
+| `index.html` | `44f81c3684d1cda836417ec6ffc162d79829382cf2907f8ee2f708af3b6d5d20` |
 | `bsi-ai-hub.js` | `86c06ee119ba3bb0af0dd9d0656d293fb31da68c59956653ae5ac90f8ef5387d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -435,6 +436,7 @@ availability.
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
 | `bsi-spectra-spiega.js` | `789b3560c1372da180a86a486e9ce26f1d471768d39bd39fe1c6f55b85dc8b95` |
+| `bsi-spectra-ragiona.js` | `836f845229e50d0da078826eecc50b8880001fd49bf567dd6beee6306c7227f9` |
 | `bsi-spectra-figura.js` | `a5b6a07017272f03242211486cacb144f04a74b41870ef698b06b599046126b7` |
 | `bsi-spectra-rig.js` | `fcdd67c468f543a6e98f682d49c45b26173bb987c1aa529cb63d4e3e2a40918b` |
 | `bsi-spectra-studio-lezioni.js` | `a7344a2b7a62986827dff100a44676d10daa841d76af97b056b796657a991a9c` |
@@ -466,7 +468,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `39888111889d0061ef9a191dc49db889c5ec175dec782d816a6b87bed3cd2753` |
+| `sw.js` | `d8dea41ceaed3a265899aeaf5c3c33af178277a782b3a288c3205c0f4b798261` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -526,4 +528,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-04T05:31:58.326Z._
+_Generated on 2026-12-04T07:50:44.277Z._

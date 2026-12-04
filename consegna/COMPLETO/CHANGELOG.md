@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v292] — 2026-12-04
+
+**🧠 Spectra Ragiona — modalità ragionamento profondo (idea da jarvis-base, MIT)**
+
+Dall'idea «Jarvis ragiona» di **jarvis-base** (J.A.R.V.I.S. 1.0 Base, di Andrea Buzzatti,
+licenza MIT — <https://github.com/AndreaBuzzatti/jarvis-base>): un passaggio di ragionamento
+profondo che **divide la risposta** in un sommario breve, detto a voce, e nello svolgimento
+completo scritto. La stessa idea è portata dentro Spectra, nel browser.
+
+- **Nuovo strumento `spectra_ragiona`** (66° strumento) e **riquadro dedicato «🧠 Spectra ragiona»**:
+  Spectra ragiona a fondo su un problema complesso, scompone i passaggi, e restituisce un **SOMMARIO**
+  di una-tre frasi (letto ad alta voce, come su jarvis-base) seguito dallo **SVOLGIMENTO** completo e
+  dettagliato (mostrato per intero). Lo si invoca a voce («Spectra, ragiona su…») o dal riquadro.
+- **Riuso del ponte già presente, nessun segreto nuovo**: usa il modello e la chiave **già attivi**
+  dell'utente (`bsiLLM` + `bsiStreamChat`), gli stessi della chat di Spectra; la chiave non lascia il
+  dispositivo. **Senza modello o offline** Spectra ragiona lo stesso con il **risolutore locale**
+  dell'app (`BSIAssistente`): nessuna promessa vuota.
+- Nuovo banco `test_spectra_ragiona` (nucleo puro: prompt e divisione sommario/svolgimento; col modello
+  simulato legge a voce il solo sommario; senza modello non crolla e usa il risolutore locale; sulla
+  pagina il riquadro si apre, ragiona, mostra sommario e svolgimento e non sborda).
+- Ringraziamenti: jarvis-base è un progetto di Andrea Buzzatti, licenza MIT; qui se ne riprende l'idea
+  della modalità di ragionamento, reimplementata da zero per il browser.
+
+---
 ## [bsi-v291] — 2026-12-04
 
 **📐 Esame di Analisi — rifiniture: OCR della foto, sette nuovi tipi di problema, due nuovi grafici 3D**
