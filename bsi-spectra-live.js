@@ -200,16 +200,40 @@
   /* ═══ 3. LA VOCE ═══════════════════════════════════════════════════════ */
   var voce = { scelta: null, attiva: true, inCorso: false, coda: [] };
   var ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
+  /* (v293) Scelta della voce a PUNTEGGIO, non a cascata: si preferisce una voce
+     OFFLINE (localService) — su Android le voci «di rete» spesso restano mute —
+     poi una voce naturale/neurale, poi una maschile (Spectra ha un volto d'uomo),
+     nella lingua giusta. Così la voce suona naturale e parte davvero, anche su
+     Android, dove prima si lasciava la voce predefinita del telefono. */
+  var MASCHI = /giorgio|diego|cosimo|luca|benigno|gianni|giuseppe|marco|roberto|daniel|david|guy|ryan|thomas|christopher|eric|male|uomo|deep|grave/i;
+  var NATURALI = /natural|neural|enhanced|premium|wavenet|journey|studio|siri|google|microsoft|apple/i;
+  function puntiVoce(v) {
+    var n = (v && v.name || '').toLowerCase(), p = 0;
+    if (v && v.localService) p += 40;          /* offline: affidabile, non resta muta */
+    if (NATURALI.test(n)) p += 20;             /* voce naturale/neurale invece che robotica */
+    if (MASCHI.test(n)) p += 6;
+    if (v && v.default) p += 2;
+    return p;
+  }
   function scegliVoce() {
     if (!('speechSynthesis' in globale)) return null;
-    var L = speechSynthesis.getVoices() || [], lg = lingua() === 'en' ? 'en' : 'it';
+    var L = [];
+    try { L = speechSynthesis.getVoices() || []; } catch (e) { L = []; }
+    var lg = lingua() === 'en' ? 'en' : 'it';
     var cand = L.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(lg) === 0; });
-    /* Spectra ha il volto di un uomo: si preferisce una voce maschile, poi la qualita' */
-    var maschi = /giorgio|diego|cosimo|luca|benigno|gianni|giuseppe|marco|roberto|daniel|david|guy|ryan|thomas|christopher|eric|male|uomo|deep|grave/i;
-    var pref = [function (v) { return maschi.test(v.name) && /natural|neural|online/i.test(v.name); }, function (v) { return maschi.test(v.name); }, function (v) { return /natural|neural|online/i.test(v.name); }, function (v) { return /google|microsoft/i.test(v.name); }];
-    for (var i = 0; i < pref.length; i++) { var v = cand.filter(pref[i])[0]; if (v) return v; }
+    if (!cand.length) cand = L.slice();        /* nessuna voce nella lingua: meglio una qualsiasi che nessuna */
+    cand.sort(function (a, b) { return puntiVoce(b) - puntiVoce(a); });
     return cand[0] || null;
   }
+  /* la voce scelta si può applicare anche su Android se è OFFLINE (le voci di
+     rete, su Android, a volte restano mute: lì si lascia la predefinita). */
+  function vocePerUtterance() { var v = voce.scelta; if (!v) return null; if (ANDROID && !v.localService) return null; return v; }
+  /* (v293) Chrome (desktop e non solo) ha un difetto noto: la sintesi si mette in
+     PAUSA dopo ~15 s di parlato continuo e la frase «si taglia». Il rimedio
+     standard è chiamare resume() a intervalli finché sta parlando. */
+  var keepAlive = 0;
+  function avviaKeepAlive() { clearInterval(keepAlive); keepAlive = setInterval(function () { var sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch (e) {} if (sp) { try { speechSynthesis.resume(); } catch (e) {} } else { clearInterval(keepAlive); keepAlive = 0; } }, 7000); }
+  function fermaKeepAlive() { if (keepAlive) { clearInterval(keepAlive); keepAlive = 0; } }
   /* il testo scritto per gli occhi diventa testo da dire: niente markdown,
      formule lette a parole, sigle comuni sciolte */
   function perLaVoce(s) {
@@ -323,9 +347,10 @@
     var i = 0;
     var prossima = function () {
       if (!voce.inCorso || mio !== voce.giro) return;
-      if (i >= pezzi.length) { voce.inCorso = false; if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); return; }
+      if (i >= pezzi.length) { voce.inCorso = false; fermaKeepAlive(); if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); return; }
       var u = new SpeechSynthesisUtterance(pezzi[i++]);
-      u.lang = lingua() === 'en' ? 'en-US' : 'it-IT'; if (voce.scelta && !ANDROID) u.voice = voce.scelta; voce.u = u; u.rate = 0.88; u.pitch = 0.58; u.volume = 1;   /* (v246) la voce robotica fissata dall'autore, la stessa della Chat */
+      u.lang = lingua() === 'en' ? 'en-US' : 'it-IT'; var vv = vocePerUtterance(); if (vv) u.voice = vv; voce.u = u; u.rate = 1; u.pitch = 1; u.volume = 1;   /* (v293) voce NATURALE (pitch/rate 1): non più la voce robotica a pitch 0,58; il carattere lo dà la voce scelta */
+      avviaKeepAlive();
       var frase = pezzi[i - 1], partita = false, finita = false;
       /* una sintesi vocale che non parte (nessuna voce installata, audio
          bloccato) non deve fermare il discorso: dopo 1,2 s la frase si
@@ -404,7 +429,7 @@
   }
   /* (v261) interrotta la voce a mano, la sentinella riprende subito (non dopo il controllo a intervalli) */
   function riprendiDopoVoce() { clearInterval(guardiaVoce); if (sentinella.perVoce && voceAltrui === 0 && !hud.ascolto) { sentinella.perVoce = false; if (sentinella.attiva && sentinella.inPausa) { sentinella.inPausa = false; clearTimeout(sentinella.timer); try { sentinella.rec.start(); sentinella.ultimoAvvio = Date.now(); } catch (e) { programmaRiavvio(); } } } }
-  function taci() { voce.inCorso = false; voce.giro = (voce.giro || 0) + 1; setTimeout(riprendiDopoVoce, 0); if (globale.BSISpectraVoce) try { globale.BSISpectraVoce.ferma(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} if (hud.volto) hud.volto.taci(); stato('attesa'); }
+  function taci() { voce.inCorso = false; voce.giro = (voce.giro || 0) + 1; fermaKeepAlive(); setTimeout(riprendiDopoVoce, 0); if (globale.BSISpectraVoce) try { globale.BSISpectraVoce.ferma(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} if (hud.volto) hud.volto.taci(); stato('attesa'); }
 
   /* ═══ 4. I COMANDI LOCALI (senza rete) ═════════════════════════════════ */
   var UNITA_A_VOCE = { 'elettronvolt': 'eV', 'elettronvolts': 'eV', 'electronvolt': 'eV', 'joule': 'J', 'kilojoule': 'kJ', 'chilojoule': 'kJ', 'calorie': 'cal', 'caloria': 'cal', 'chilocalorie': 'kcal',

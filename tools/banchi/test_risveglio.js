@@ -173,7 +173,7 @@ async function meteoFinto(ctx, stato) {
   vero('e lo stile delle righe non nasconde gli elenchi della guida', r.guidaVisibile);
   vero('il punto sullo schermo: «' + r.messaggio.slice(0, 70) + '…»', /^(Buongiorno|Buon pomeriggio|Buonasera|Ancora sveglio)\. Fuori, a Milano ci sono 13 gradi/.test(r.messaggio));
   vero('e a voce, dall\'avvio: «' + r.detto.slice(0, 80) + '…»', /Inizializzazione dei sistemi completata\. Rete neurale online\. Lavoro in locale/.test(r.detto) && /Sintesi vocale pronta/.test(r.detto) && /13 gradi/.test(r.detto));
-  att('con la voce di Spectra', '0.58/0.88', r.parametri);
+  att('con la voce di Spectra (tono/velocità naturali, v293)', '1/1', r.parametri);
   vero('da ora il punto delle 8 e delle 20 è attivo', r.armato);
   vero('nessuno scorrimento orizzontale sul telefono', r.largo);
   vero('pulsanti da un dito', r.tasti);

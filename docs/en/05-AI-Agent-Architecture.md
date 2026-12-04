@@ -8,7 +8,7 @@
 | **Component** | `bsi-ai-hub.js` — 6,254 lines, zero runtime dependencies |
 | **Type** | Multi-provider conversational agent with client-side tool execution |
 | **Repository** | `samupropio1-ship-it/BioSpecInfo-v11` |
-| **Documented version** | Service Worker `bsi-v292` |
+| **Documented version** | Service Worker `bsi-v293` |
 
 ---
 
@@ -656,7 +656,7 @@ Live» button in Spectra's header and `Ctrl+Shift+J` remain:
 
 - **hands-free conversation**: the browser's speech recognition listens, the
   answer is spoken sentence by sentence with the system's speech synthesis (a
-  male voice is preferred, rate 0.95, pitch 0.7) or, since v239 and only with a
+  male voice is preferred, rate 1, pitch 1) or, since v239 and only with a
   saved OpenAI key, with the voice of `bsi-spectra-voce.js` (§4.15); the
   console then listens again; «stop» or a tap interrupts it. If either capability is missing in the
   browser, the console says so;

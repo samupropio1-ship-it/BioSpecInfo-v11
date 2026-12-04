@@ -6347,7 +6347,7 @@ function providerSelectHtml(selected){
    API del browser (niente librerie, niente servizi a pagamento, anche offline).
    · voce: italiana maschile → italiana → maschile → la prima disponibile; le voci
      arrivano in ritardo (voiceschanged) e si riscelgono quando arrivano;
-   · parametri fissati dall'autore: pitch 0,58 · rate 0,88 · volume 1;
+   · parametri naturali (v293): pitch 1 · rate 1 · volume 1;
    · la risposta INTERA, letta frase per frase: Chrome tronca le frasi lunghe
      dopo ~15 s, e prima qui si leggevano solo i primi 600 caratteri; markdown e
      formule passano da BSISpectraLive.calcolo.perLaVoce (H₂O → «acqua»…);
@@ -6359,9 +6359,14 @@ function providerSelectHtml(selected){
    · senza speechSynthesis i pulsanti non compaiono.
    Le funzioni speakRobotic, stopSpeaking, toggleAutoSpeak, createSpeakButton
    sono anche globali, con i nomi chiesti dall'autore. */
-var VOCE_ROBOTICA = { pitch: 0.58, rate: 0.88, volume: 1 };
+var VOCE_ROBOTICA = { pitch: 1, rate: 1, volume: 1 };   /* (v293) voce NATURALE: non più il pitch 0,58 robotico; il carattere lo dà la voce scelta (offline/naturale) */
 var VOCE_ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
 var _vocePreferita = null, _voceGiro = 0, _voceInCorso = false, _voceMotore = false;
+/* (v293) Chrome mette in pausa la sintesi dopo ~15 s di parlato continuo e la
+   frase «si taglia»: resume() a intervalli finché sta parlando lo evita. */
+var _voceKeep = 0;
+function keepAliveOn(){ clearInterval(_voceKeep); _voceKeep = setInterval(function(){ var sp = false; try{ sp = speechSynthesis.speaking || speechSynthesis.pending; }catch(e){} if(sp){ try{ speechSynthesis.resume(); }catch(e){} } else { clearInterval(_voceKeep); _voceKeep = 0; } }, 7000); }
+function keepAliveOff(){ if(_voceKeep){ clearInterval(_voceKeep); _voceKeep = 0; } }
 var autoSpeakEnabled = (function(){ try{ return localStorage.getItem('spectraAutoSpeak') === 'true'; }catch(e){ return false; } })();
 function voceSupportata(){
   var sp = typeof window !== 'undefined' && !!window.speechSynthesis && typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -6376,7 +6381,12 @@ function caricaVoci(){
   var it = function(v){ return /^it/i.test(v.lang || ''); };
   var maschio = /male|uomo|luca|diego|giorgio|cosimo|paolo|marco|roberto|google.*italiano|david|mark|james|daniel|george/i;
   var donna = /female|donna|alice|elsa|federica|paola|samantha|zira|susan/i;
+  /* (v293) si preferisce una voce OFFLINE o NATURALE: su Android le voci di rete
+     restano spesso mute, e una voce naturale suona molto meglio della robotica. */
+  var buona = function(v){ return v.localService || /natural|neural|enhanced|premium|wavenet|siri|online/i.test(v.name || ''); };
   _vocePreferita =
+    V.filter(function(v){ return it(v) && maschio.test(v.name) && !donna.test(v.name) && buona(v); })[0] ||
+    V.filter(function(v){ return it(v) && !donna.test(v.name) && buona(v); })[0] ||
     V.filter(function(v){ return it(v) && maschio.test(v.name) && !donna.test(v.name); })[0] ||
     V.filter(function(v){ return it(v) && !donna.test(v.name); })[0] ||
     V.filter(it)[0] ||
@@ -6429,18 +6439,19 @@ function speakRobotic(text, opz){
   /* (v261) il microfono della sentinella si libera prima di parlare: su Android, acceso, ammutolisce la voce */
   var attesaMic = 0; try{ if(window.bsiPrimaDiParlare){ attesaMic = window.bsiPrimaDiParlare() || 0; } }catch(e){}
   var liberato = !!window.bsiPrimaDiParlare;
-  var mio = ++_voceGiro, i = 0; _voceInCorso = true;
+  var mio = ++_voceGiro, i = 0; _voceInCorso = true; keepAliveOn();
   _pulsanteInCorso = opz.pulsante || null; segnaPulsanti(true);
   if(!_vocePreferita) caricaVoci();
   /* la figura di Spectra muove le labbra con la voce */
   try{ document.dispatchEvent(new CustomEvent('bsi-spectra-dice', { detail: { testo: pulito.slice(0, 4000) } })); }catch(e){}
   var prossima = function(){
     if(mio !== _voceGiro) return;
-    if(i >= frasi.length){ _voceInCorso = false; _pulsanteInCorso = null; segnaPulsanti(false); if(liberato && window.bsiDopoAverParlato){ liberato = false; window.bsiDopoAverParlato(); } if(opz.fatto) opz.fatto(); return; }
+    if(i >= frasi.length){ _voceInCorso = false; keepAliveOff(); _pulsanteInCorso = null; segnaPulsanti(false); if(liberato && window.bsiDopoAverParlato){ liberato = false; window.bsiDopoAverParlato(); } if(opz.fatto) opz.fatto(); return; }
     var u = new SpeechSynthesisUtterance(frasi[i++]);
     u.pitch = VOCE_ROBOTICA.pitch; u.rate = VOCE_ROBOTICA.rate; u.volume = VOCE_ROBOTICA.volume;
-    /* (v248) su Android non si sceglie la voce per nome (puo' essere una voce di rete, muta): solo la lingua */
-    if(_vocePreferita && !VOCE_ANDROID){ u.voice = _vocePreferita; u.lang = _vocePreferita.lang; } else u.lang = (_vocePreferita && /^it/i.test(_vocePreferita.lang || '')) || !_vocePreferita ? 'it-IT' : _vocePreferita.lang;
+    /* (v248/v293) su Android le voci di RETE restano mute: si applica la voce scelta solo se è OFFLINE (localService); altrimenti solo la lingua */
+    var usaV = _vocePreferita && (!VOCE_ANDROID || _vocePreferita.localService);
+    if(usaV){ u.voice = _vocePreferita; u.lang = _vocePreferita.lang; } else u.lang = (_vocePreferita && /^it/i.test(_vocePreferita.lang || '')) || !_vocePreferita ? 'it-IT' : _vocePreferita.lang;
     window._bsiUltimaFrase = u;   /* tenuto in vita: il browser a volte lo butta via prima che finisca */
     var fatta = false; function avanti(){ if(fatta) return; fatta = true; prossima(); }
     u.onend = avanti;
@@ -6453,7 +6464,7 @@ function speakRobotic(text, opz){
 }
 /** Interrompe la lettura (anche la voce della console). */
 function stopSpeaking(senzaPulsanti){
-  _voceGiro++; var miaVoce = _voceInCorso; _voceInCorso = false;
+  _voceGiro++; var miaVoce = _voceInCorso; _voceInCorso = false; keepAliveOff();
   /* (v277) se si stava leggendo con una voce "motore" (cloud o integrata), la si ferma da lì */
   if(miaVoce && _voceMotore && window.BSISpectraVoce){ try{ window.BSISpectraVoce.ferma(); }catch(e){} }
   _voceMotore = false;

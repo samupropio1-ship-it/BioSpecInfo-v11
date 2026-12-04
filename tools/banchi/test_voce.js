@@ -5,9 +5,10 @@
    PERCHE' QUESTO BANCO ESISTE
 
    Richiesta dell'autore (v246): ogni risposta di Spectra deve potersi
-   ascoltare con una voce MASCHILE ROBOTICA, bassa e fredda («stile Ultron»),
-   solo con la Web Speech API (niente librerie né servizi a pagamento, anche
-   offline): pitch 0,58, rate 0,88, volume 1; voce italiana maschile, se c'è;
+   ascoltare con una voce MASCHILE NATURALE (dalla v293: non più robotica a
+   pitch 0,58), solo con la Web Speech API (niente librerie né servizi a
+   pagamento, anche offline): pitch 1, rate 1, volume 1; voce italiana maschile,
+   preferendo una voce OFFLINE/naturale, se c'è;
    un pulsante 🔊 su ogni risposta; l'interruttore «Leggi automaticamente»
    salvato in localStorage; la voce si ferma chiudendo la chat o cambiando
    sezione; senza sintesi vocale, nessun pulsante.
@@ -17,7 +18,7 @@
    maschili e femminili, e una risposta di Gemini con una rete finta. Pretende:
    · la voce scelta è l'italiana maschile («Luca»), non la femminile né
      l'inglese;
-   · ogni frase con pitch 0,58, rate 0,88, volume 1;
+   · ogni frase con voce naturale: pitch 1, rate 1, volume 1;
    · la risposta letta PER INTERO (prima si leggevano 600 caratteri), a frasi;
    · nessun annullamento quando non c'è niente in corso (su Android fa cadere
      la frase);
@@ -95,7 +96,7 @@ function sintesiFinta() {
     return o;
   });
   att('la voce scelta è l\'italiana maschile (non la femminile né l\'inglese)', 'Luca', a.voce);
-  att('ogni frase con pitch 0,58 · rate 0,88 · volume 1, voce Luca', '0.58/0.88/1/Luca', a.parametri);
+  att('ogni frase con voce NATURALE (pitch 1 · rate 1 · volume 1), voce Luca', '1/1/1/Luca', a.parametri);
   vero('la risposta letta PER INTERO, a frasi (' + a.frasi + ' frasi su ' + a.lunghezza + ' caratteri; l\'ultima: «' + a.ultima.slice(0, 40) + '…»)', a.frasi >= 14 && /Passo 14/.test(a.tutto) && /15 mol/.test(a.ultima) && /Passo 1\b/.test(a.tutto));
   vero('il markdown non si legge («**»)', !a.markdown);
   att('nessun annullamento quando non c\'era niente in corso', 0, a.annullate);
@@ -156,7 +157,7 @@ function sintesiFinta() {
     S.frasi.length = 0; BSISpectraLive.parla('Sono Spectra. Ti ascolto.'); for (let k = 0; k < 40 && S.frasi.filter(f => f.v !== 0).length < 2; k++) await pausa(50);
     BSISpectraLive.taci(); return [...new Set(S.frasi.filter(f => f.v !== 0).map(f => f.p + '/' + f.r))].join(' ');
   });
-  att('Spectra Live: pitch 0,58 · rate 0,88', '0.58/0.88', v);
+  att('Spectra Live: voce naturale, pitch 1 · rate 1', '1/1', v);
 
   console.log('\n── Su Android ──');
   /* (v248) le tre fragilita' di Android: nessuna voce scelta per nome (solo la lingua), nessuna frase vuota di sblocco,
@@ -186,6 +187,34 @@ function sintesiFinta() {
   vero('console e Chat parlano (' + an.dette.slice(0, 60) + ')', /Prima frase della console/.test(an.dette) && /Risposta della chat/.test(an.dette));
   vero('dopo un annullamento la frase nuova parte ' + an.ritardo + ' ms dopo, non nello stesso istante («' + an.nuova + '»)', an.ritardo >= 120 && /frase nuova/.test(an.nuova));
   await ctxA.close();
+
+  console.log('\n── Su Android, con una voce OFFLINE si usa quella (v293) ──');
+  /* (v293) la correzione: su Android le voci «di rete» restano spesso mute, ma una voce
+     OFFLINE (localService) è affidabile e va usata — prima si lasciava sempre la predefinita. */
+  const ctxA2 = await b.newContext({ serviceWorkers: 'block', viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36' });
+  const pgA2 = await ctxA2.newPage(); pgA2.on('pageerror', e => errs.push(e.message));
+  await pgA2.addInitScript(() => {
+    const voci = [{ name: 'Google italiano', lang: 'it-IT', localService: false }, { name: 'Luca offline', lang: 'it-IT', localService: true }];
+    const S = { speaking: false, pending: false, frasi: [], getVoices() { return voci; }, addEventListener() {}, removeEventListener() {}, resume() {}, pause() {}, cancel() { this.speaking = this.pending = false; }, speak(u) { this.frasi.push({ voce: u.voice ? u.voice.name : '', p: u.pitch, r: u.rate, v: u.volume }); if (u.volume === 0) return; this.speaking = true; const me = this; setTimeout(() => { me.speaking = false; if (u.onend) u.onend(); }, 40); } };
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; this.pitch = 1; this.rate = 1; this.volume = 1; this.voice = null; this.lang = ''; };
+    try { localStorage.setItem('bsi_guide_v3', '1'); localStorage.setItem('bsiVoceTelefono', '1'); } catch (e) {}
+  });
+  await pgA2.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
+  await pgA2.waitForFunction(() => !!window.BSISpectraLive, null, { timeout: 60000 });
+  await pgA2.mouse.click(200, 400);
+  const a2 = await pgA2.evaluate(async () => {
+    const pausa = ms => new Promise(r => setTimeout(r, ms)), S = speechSynthesis, o = {};
+    BSISpectraLive.parla('Frase su Android con una voce offline.');
+    for (let k = 0; k < 40 && !S.frasi.filter(f => f.v !== 0).length; k++) await pausa(50);
+    await pausa(100);
+    const F = S.frasi.filter(f => f.v !== 0);
+    o.voci = [...new Set(F.map(f => f.voce))].join('|'); o.par = [...new Set(F.map(f => f.p + '/' + f.r))].join(' ');
+    BSISpectraLive.taci(); return o;
+  });
+  vero('su Android la voce OFFLINE («Luca offline») viene usata, non quella di rete muta', /Luca offline/.test(a2.voci) && !/Google italiano/.test(a2.voci));
+  att('e con parametri naturali (pitch 1 · rate 1)', '1/1', a2.par);
+  await ctxA2.close();
 
   console.log('\n── Senza voci di sistema, ma con la voce integrata (v277) ──');
   /* (v277) senza speechSynthesis il dispositivo non ha voci di sistema, ma l'app ha la

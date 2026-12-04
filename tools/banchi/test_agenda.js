@@ -53,7 +53,7 @@ function sintesiFinta() {
   try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {}
   /* (v282) Da v282 la qualità predefinita 'integrata' (meSpeak via Web Audio) NON passa più da
      speechSynthesis: sui telefoni con voci di sistema mute si sentiva solo il bip, ora parla davvero.
-     Questo banco verifica i PARAMETRI della voce di sistema (tono/velocità 0.58/0.88) e che il
+     Questo banco verifica i PARAMETRI della voce di sistema (tono/velocità naturali 1/1, dalla v293) e che il
      promemoria sia detto a voce: è la via 'sistema', che l'utente sceglie col pannello voce. La si
      attiva qui (voce del telefono) così il finto speechSynthesis cattura in modo deterministico.
      La via 'integrata' è coperta da test_voce_integrata. */
@@ -145,7 +145,7 @@ function sintesiFinta() {
   vero('dentro l\'anticipo lo dice: «' + p.entro[0] + '»', /^Promemoria: uscire per il laboratorio — oggi alle|^Promemoria: uscire per il laboratorio — domani alle/.test(p.entro[0] || ''));
   vero('compare scritto sullo schermo', /uscire per il laboratorio/.test(p.avviso));
   vero('ed è detto a voce: «' + p.detto.slice(0, 50) + '»', /uscire per il laboratorio/.test(p.detto));
-  att('con la voce di Spectra (tono/velocità)', '0.58/0.88', p.parametri);
+  att('con la voce di Spectra (tono/velocità naturali, v293)', '1/1', p.parametri);
   att('parte l\'evento per il resto dell\'app', 1, p.evento);
   att('detto una volta sola', 0, p.ancora);
   att('ma resta aperto finché non è fatto', 1, p.aperto);
