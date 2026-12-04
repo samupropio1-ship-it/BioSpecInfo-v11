@@ -463,6 +463,7 @@
     schede: [
       { nome: ['Programma per livelli', 'Syllabus by level'], costruisci: schedaProgramma },
       { nome: ['Risolutore dei problemi', 'Problem solver'], costruisci: schedaRisolutore },
+      { nome: ['🧪 Scansiona la traccia', '🧪 Scan the paper'], costruisci: function (div) { if (window.BSIChiEsameScan && window.BSIChiEsameScan.costruisci) window.BSIChiEsameScan.costruisci(div); else div.innerHTML = '<div style="color:#9fb1c6;padding:10px">Scanner non disponibile.</div>'; } },
       { nome: ['Prove svolte', 'Solved papers'], costruisci: schedaProve }
     ]
   });

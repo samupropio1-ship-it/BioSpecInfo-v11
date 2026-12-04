@@ -153,9 +153,10 @@ function vero(d, c) { att(d, true, !!c); }
     const vero0 = window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
     let fine = false; BSISpectraLive.parla('Prima frase. Seconda frase.', () => { fine = true; });
     /* (v282) la sintesi finta parte apposta dopo 2,5 s a frase: due frasi = ~6,2 s minimo. Sotto il
-       carico CPU della batteria i setTimeout slittano, quindi l'attesa è generosa (25 s): qui conta
-       che le frasi ARRIVINO IN FONDO, non la velocità. */
-    for (let k = 0; k < 250 && !fine; k++) await pausa(100);
+       carico CPU della batteria i setTimeout della pagina (e questo stesso ciclo) slittano insieme,
+       quindi l'attesa è molto generosa (60 s, ~10× il minimo): qui conta che le frasi ARRIVINO IN
+       FONDO, non la velocità. */
+    for (let k = 0; k < 600 && !fine; k++) await pausa(100);
     o.finito = fine; o.annullate = S.annullate; o.finite = S.finite;
     /* una sintesi che non parte mai: dopo l'attesa il labiale porta avanti il discorso */
     const M = { speaking: false, pending: false, getVoices() { return [{ name: 'Luca', lang: 'it-IT' }]; }, resume() {}, cancel() {}, speak() {}, addEventListener() {} };
