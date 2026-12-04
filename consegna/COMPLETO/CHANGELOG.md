@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v291] — 2026-12-04
+
+**📐 Esame di Analisi — rifiniture: OCR della foto, sette nuovi tipi di problema, due nuovi grafici 3D**
+
+- **OCR matematico della foto (via onesta)**: le schede «Immagine» e «Fotocamera» ora hanno il tasto
+  **«📝 Trascrivi con Spectra»**. Con un modello di Spectra attivo (scheda 💬 Chat → fornitore e chiave) la
+  foto della traccia viene **trascritta davvero** dal modello di visione — matematica compresa — riusando il
+  ponte multimodale già presente (`bsiLLM` + `bsiStreamChat`): la chiave resta sul dispositivo, è la stessa
+  della chat. Senza modello o offline lo strumento **lo dice** e invita a ricopiare la traccia nella scheda
+  Scrittura: niente promesse vuote.
+- **Sette nuovi tipi riconosciuti** (la tassonomia passa da 10 a **17** classi): **serie di Fourier**,
+  **successioni**, **sviluppi di Taylor/Maclaurin**, **numeri complessi** (radici n-esime, de Moivre),
+  **integrali tripli** (volumi, coordinate cilindriche/sferiche), **curve parametriche** (lunghezza d'arco,
+  versore tangente) e **dominio/insieme di definizione**. L'ordine del classificatore è stato verificato perché
+  i nuovi tipi non spostino i vecchi.
+- **Due nuovi grafici 3D**: il **campo di direzioni** di una equazione differenziale del primo ordine
+  y′ = f(x,y) (trattini con la pendenza in ogni punto) e la **curva parametrica nello spazio** r(t) =
+  (x(t), y(t), z(t)) disegnata come tubo 3D con inizio e fine evidenziati.
+- Il banco `test_analisi_esame` è esteso: classificazione dei sette nuovi tipi (e la garanzia che non intaccano
+  i vecchi), estrazioni per i nuovi grafici, i due grafici che disegnano davvero, e la via onesta dell'OCR
+  senza modello.
+
+---
 ## [bsi-v290] — 2026-12-04
 
 **🧪 Esame di Chimica — scanner della traccia: scansione, classificazione, svolgimento passo per passo e grafici**

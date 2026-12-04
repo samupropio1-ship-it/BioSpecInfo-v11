@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v290` |
-| Commit | `9f73a08be40d112e1feef5099d04c946c9f4d1f6` |
-| Generated (UTC) | `2026-12-04T00:59:33.415Z` |
+| Application version | `bsi-v291` |
+| Commit | `8e26885e120ee97335258dfab6d4711442781d5d` |
+| Generated (UTC) | `2026-12-04T05:31:58.326Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -89,7 +89,7 @@ availability.
 | `bsi-mat-multi.js` | 38 kB | Functions of several variables: surfaces, critical points from the Hessian, Maxwell relations, exact differentials. |
 | `bsi-mat-complessi.js` | 37 kB | Complex numbers (Argand plane, roots, Euler) and Fourier series. |
 | `bsi-mat-risolutore.js` | 110 kB | Mathematics exam solver: step-by-step working for 16 exercise types. |
-| `bsi-analisi-esame.js` | 44 kB | Calculus exam: trace scanning (typing, PDF, photo, camera), problem classification (series, extrema, double integrals, differential forms, ODEs, systems), step-by-step solving reusing the solver, Lagrange multipliers and 3D graphs; esame_analisi tool. Offline for typing/PDF. |
+| `bsi-analisi-esame.js` | 62 kB | Calculus exam: trace scanning (typing, PDF, photo, camera), problem classification (series, extrema, double integrals, differential forms, ODEs, systems), step-by-step solving reusing the solver, Lagrange multipliers and 3D graphs; esame_analisi tool. Offline for typing/PDF. |
 | `bsi-mat-esame.js` | 56 kB | Istituzioni di Matematiche I and II exam: syllabus, solver, solved papers, simulation. |
 | `bsi-fis-esame.js` | 135 kB | General Physics I and II exam: syllabus, 48 problem models, solved papers. |
 | `bsi-fis-esame-scan.js` | 42 kB | Physics exam · trace scanner: scanning (typing, PDF, photo, camera), category pre-classification, step-by-step solving reusing the esameFisica engine (BSIAssistente) and 2D/3D graphs (velocity–time, trajectory, P–V, wave, decay, 3D orbit); adds a tab to sfisesame; esame_fisica_scan tool. Offline for typing/PDF. |
@@ -270,7 +270,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `bd4222d2814e4964e2452711480364b700a55455aa63236919128171a3691cd8` |
+| `index.html` | `640adebd8fcfd5b7586ac70845d7103097d798cff77437c003ebeab5bfd274b1` |
 | `bsi-ai-hub.js` | `86c06ee119ba3bb0af0dd9d0656d293fb31da68c59956653ae5ac90f8ef5387d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -295,7 +295,7 @@ availability.
 | `bsi-mat-multi.js` | `5a025543a12c66994e8ac08a2705da5761eac8bbcc5a5be471536372762b2e37` |
 | `bsi-mat-complessi.js` | `8ad8fff97934e7224d97523decec29bb3b4bc4631dc20cc6ea78a0caec69320b` |
 | `bsi-mat-risolutore.js` | `709349e1d81f03506c02b9b05a060d8d3801dc37183c0e3894cc93c0aafe9f0c` |
-| `bsi-analisi-esame.js` | `1f2bfcae253038aa3ea85f4221436f0b9c701590bb7db753db41faaa0d540e3c` |
+| `bsi-analisi-esame.js` | `d60fbd2efd7a5ac4d09c5b18a8b9934382c2f13d07575bde85feae7916fe6a01` |
 | `bsi-mat-esame.js` | `de4af253244bd7d610b1a3607297d1678a529504afa23d7123aebe042e1f2c27` |
 | `bsi-fis-esame.js` | `d231eb6d0946425d72fdbd39d352e3d6e7c73bec16f4bf0f9a21fbbb45617662` |
 | `bsi-fis-esame-scan.js` | `c392d3475805bcd6a62c1977dfc9b827d8a1391de1cf36bc80a6795a575d1abe` |
@@ -466,7 +466,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `19068f4569be58ff4a1d181bd9d23e1b130319f3caa18cf9df6a706628d3bc57` |
+| `sw.js` | `39888111889d0061ef9a191dc49db889c5ec175dec782d816a6b87bed3cd2753` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -526,4 +526,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-04T00:59:33.415Z._
+_Generated on 2026-12-04T05:31:58.326Z._
