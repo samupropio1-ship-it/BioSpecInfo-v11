@@ -445,6 +445,68 @@
     fonti: ['Clayden']
   });
 
+  /* 15 · Idrogenazione catalitica: addizione syn di H₂ all'alchene (Pd, Lindlar) */
+  (function () {
+    var atomi = { C1: 'C', C2: 'C', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H', Ha: 'H', Hb: 'H' };
+    var legami = [['C1', 'C2'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b'], ['Ha', 'Hb'], ['C1', 'Ha'], ['C2', 'Hb']];
+    var INI = {
+      C1: [-0.665, 0, 0], C2: [0.665, 0, 0],
+      H1a: [-1.205, 0.935, 0], H1b: [-1.205, -0.935, 0], H2a: [1.205, 0.935, 0], H2b: [1.205, -0.935, 0],
+      Ha: [-0.37, 0, -2.0], Hb: [0.37, 0, -2.0]
+    };
+    var FIN = {
+      C1: [-0.765, 0, 0], C2: [0.765, 0, 0],
+      H1a: [-1.2, 0.85, 0.5], H1b: [-1.2, -0.85, 0.5], H2a: [1.2, 0.85, 0.5], H2b: [1.2, -0.85, 0.5],
+      Ha: [-1.096, 0, -1.049], Hb: [1.096, 0, -1.049]
+    };
+    reg({
+      id: 'idrogenazione', titolo: ['Idrogenazione catalitica: H₂ si addiziona syn', 'Catalytic hydrogenation: H₂ adds syn'], eq: 'CH₂=CH₂ + H₂ →(Pd) CH₃–CH₃', N: 1,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var u = N(x, [[0, 0], [1, 1]]), pos = {};
+        Object.keys(INI).forEach(function (c) { pos[c] = lerp(INI[c], FIN[c], u); });
+        var o = { 'C1-C2': N(x, [[0, 2], [1, 1]]), 'Ha-Hb': N(x, [[0, 1], [0.6, 0], [1, 0]]), 'C1-Ha': N(x, [[0, 0], [0.4, 0], [1, 1]]), 'C2-Hb': N(x, [[0, 0], [0.4, 0], [1, 1]]) };
+        legami.forEach(function (l) { if (o[l[0] + '-' + l[1]] == null) o[l[0] + '-' + l[1]] = 1; });
+        return { pos: pos, ord: o, car: {} };
+      },
+      frecce: [{ da: ['Ha', 'Hb'], a: ['C1', 'Ha'], x: [0.1, 0.8] }, { da: ['C1', 'C2'], a: ['C2', 'Hb'], x: [0.1, 0.8] }],
+      energia: [[0, 0, 'reagenti'], [0.5, 45, 'ET‡ sulla superficie'], [1, -137, 'alcano']],
+      stadi: [[0, 0.5, ['Sulla superficie del metallo (Pd, Pt o Ni) la molecola di H₂ si spezza e i due idrogeni si legano al catalizzatore. L\'alchene si appoggia con una sola faccia: per questo i due H finiranno dallo stesso lato.', 'On the metal surface (Pd, Pt or Ni) the H₂ molecule splits and the two hydrogens bind to the catalyst. The alkene lies down on one face only: that is why the two H end up on the same side.']],
+        [0.5, 1, ['I due idrogeni passano insieme sulla stessa faccia del doppio legame (addizione syn): il C=C diventa un legame semplice C–C e i carboni passano da sp² a sp³. Con il catalizzatore di Lindlar un alchino dà l\'alchene (Z).', 'The two hydrogens move together onto the same face of the double bond (syn addition): the C=C becomes a single C–C bond and the carbons go from sp² to sp³. With Lindlar\'s catalyst an alkyne gives the (Z)-alkene.']]],
+      fonti: ['Clayden']
+    });
+  })();
+
+  /* 16 · Diidrossilazione syn: OsO₄ + alchene → cis-diolo (cicloaddizione [3+2]) */
+  (function () {
+    var atomi = { Os: 'Os', O1: 'O', O2: 'O', O3: 'O', O4: 'O', C1: 'C', C2: 'C', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H' };
+    var legami = [['Os', 'O1'], ['Os', 'O2'], ['Os', 'O3'], ['Os', 'O4'], ['C1', 'C2'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b'], ['C1', 'O1'], ['C2', 'O2']];
+    var INI = {
+      Os: [0, 0, 3.3], O1: [-1.209, 0, 2.091], O2: [1.209, 0, 2.091], O3: [0.987, 0.987, 4.287], O4: [-0.987, -0.987, 4.287],
+      C1: [-0.665, 0, 0], C2: [0.665, 0, 0], H1a: [-1.205, 0.935, 0], H1b: [-1.205, -0.935, 0], H2a: [1.205, 0.935, 0], H2b: [1.205, -0.935, 0]
+    };
+    var FIN = {
+      Os: [0, 0, 2.58], O1: [-1.429, 0, 1.25], O2: [1.429, 0, 1.25], O3: [0.747, 1.344, 3.327], O4: [-0.747, -1.344, 3.327],
+      C1: [-0.755, 0, 0], C2: [0.755, 0, 0], H1a: [-1.3, 0.85, -0.4], H1b: [-1.3, -0.85, -0.4], H2a: [1.3, 0.85, -0.4], H2b: [1.3, -0.85, -0.4]
+    };
+    reg({
+      id: 'diidrossilazione', titolo: ['Diidrossilazione syn: OsO₄ e il cis-diolo', 'syn Dihydroxylation: OsO₄ and the cis-diol'], eq: 'CH₂=CH₂ + OsO₄ → estere osmato → cis-HOCH₂–CH₂OH', N: 1,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var u = N(x, [[0, 0], [1, 1]]), pos = {};
+        Object.keys(INI).forEach(function (c) { pos[c] = lerp(INI[c], FIN[c], u); });
+        var o = { 'C1-C2': N(x, [[0, 2], [1, 1]]), 'Os-O1': N(x, [[0, 2], [1, 1]]), 'Os-O2': N(x, [[0, 2], [1, 1]]), 'Os-O3': 2, 'Os-O4': 2, 'C1-O1': N(x, [[0, 0], [0.35, 0], [1, 1]]), 'C2-O2': N(x, [[0, 0], [0.35, 0], [1, 1]]) };
+        legami.forEach(function (l) { if (o[l[0] + '-' + l[1]] == null) o[l[0] + '-' + l[1]] = 1; });
+        return { pos: pos, ord: o, car: {} };
+      },
+      frecce: [{ da: ['C1', 'C2'], a: ['C1', 'O1'], x: [0.1, 0.85] }, { da: ['Os', 'O1'], a: 'O1', x: [0.1, 0.85] }, { da: ['Os', 'O2'], a: ['C2', 'O2'], x: [0.1, 0.85] }],
+      energia: [[0, 0, 'reagenti'], [0.5, 30, 'ET‡ [3+2]'], [1, -95, 'estere osmato']],
+      stadi: [[0, 0.5, ['Il tetrossido di osmio OsO₄ avvicina all\'alchene due dei suoi ossigeni. Sei elettroni si muovono insieme in un anello (cicloaddizione [3+2]): nessuna carica, nessun intermedio, i due ossigeni arrivano dalla stessa faccia.', 'Osmium tetroxide OsO₄ brings two of its oxygens up to the alkene. Six electrons move together in a ring ([3+2] cycloaddition): no charge, no intermediate, the two oxygens arrive from the same face.']],
+        [0.5, 1, ['Si forma l\'estere osmato ciclico a cinque termini: il C=C è ora un C–C semplice e ogni carbonio porta un ossigeno dallo stesso lato. L\'idrolisi (non mostrata) libera il cis-diolo. Con NMO l\'osmio si rigenera e ne basta una quantità catalitica (Upjohn).', 'The five-membered cyclic osmate ester forms: the C=C is now a single C–C and each carbon carries an oxygen on the same side. Hydrolysis (not shown) releases the cis-diol. With NMO the osmium is regenerated and only a catalytic amount is needed (Upjohn).']]],
+      fonti: ['Clayden']
+    });
+  })();
+
   var FONTI = {
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
@@ -634,7 +696,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Quattordici meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Fourteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation.'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Sedici meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn) e diidrossilazione syn con OsO₄.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Sixteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation and syn dihydroxylation with OsO₄.'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };
