@@ -7,6 +7,28 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v296] — 2026-12-09
+
+**🎬 Il film 3D del meccanismo su TUTTE le sintesi e le retrosintesi (dove esiste l'archetipo)**
+
+Finora i quattordici film 3D vivevano solo nella loro sezione. Ora ogni reazione del database di
+**Sintesi organica** e ogni strategia di **Retrosintesi** porta, quando la sua classe meccanicistica
+è disponibile come film, un pulsante **🎬 Film 3D del meccanismo** che apre direttamente l'animazione
+tridimensionale dell'archetipo (atomi in moto, legami parziali, frecce degli elettroni, profilo
+energetico vivo) — accanto al 📽 Meccanismo passo-per-passo 2D che già c'era.
+
+- Nuova mappa `bsiMecc3dPerReazione(testo, cat)` → uno dei film 3D reali del motore
+  `BSIMeccanismi3D` (SN2, SN1, E2, E1, Markovnikov, bromonio, Diels–Alder, nitrazione/SEAr,
+  Friedel–Crafts, radicalica, acilica/saponificazione, idruro, aldolica, emiacetale). La
+  mappa **non inventa** nulla: se la reazione non ha ancora un archetipo 3D, il pulsante non
+  compare e resta il meccanismo 2D. La copertura cresce da sé a ogni classe aggiunta al motore.
+- Pulsante generato da `bsiBottone3D(...)` nei tre punti di render (griglia sintesi, lista
+  reazioni, carte di retrosintesi). Oltre **100 reazioni** aprono così il loro film 3D.
+- Il banco `test_animmech` verifica: nessun collegamento morto (ogni mappa punta a un film reale),
+  copertura ≥ 40 reazioni, mappe esemplari corrette (SN2→sn2, Grignard→idruro, saponificazione→acilica,
+  Suzuki→nessuno), e che toccando 🎬 si apra davvero la sezione «Meccanismi 3D».
+
+---
 ## [bsi-v295] — 2026-12-09
 
 **🎬 Meccanismi animati: da 12 a 14 reazioni — addizione anti (bromonio) ed E1**

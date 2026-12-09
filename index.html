@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v295';
+window.BSI_APP_VERSION='bsi-v296';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -5449,7 +5449,8 @@ function showRxns(cat,q){
     /* (v280) ponte al meccanismo passo-per-passo: ogni reazione apre il suo archetipo */
     var _mid=''; try{ _mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione(r.t+' '+(r.it||'')+' '+r.d,r.c):''; }catch(e){}
     var _mbtn=_mid?'<button type="button" class="rxn-mech-btn" style="margin-top:8px;background:#0e7490;color:#eafcff;border:1px solid #22d3ee;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer" onclick="window.bsiMostraMecc(\''+_mid+'\')">📽 Meccanismo passo-per-passo</button>':'';
-    d.innerHTML='<div class="rxn-tt">'+r.t+'</div>'+svgHtml+'<div class="rxn-desc">'+r.d+'</div>'+(r.cond?'<div class="rxn-cond">⚗ '+r.cond+'</div>':'')+_mbtn;
+    var _m3d=''; try{ _m3d=window.bsiBottone3D?window.bsiBottone3D(r.t+' '+(r.it||'')+' '+r.d,r.c,false):''; }catch(e){}
+    d.innerHTML='<div class="rxn-tt">'+r.t+'</div>'+svgHtml+'<div class="rxn-desc">'+r.d+'</div>'+(r.cond?'<div class="rxn-cond">⚗ '+r.cond+'</div>':'')+_mbtn+_m3d;
     try{window.bsiAddMolLinks(d,r.t);}catch(e){}
     el.appendChild(d);
   });
@@ -22366,6 +22367,66 @@ window.bsiMostraMecc = function(id){
 };
 })();
 
+/* ═══════════════════════════════════════════════════════════════════
+   (v296) PONTE AI FILM 3D AVANZATI — ogni reazione/retrosintesi apre, dove
+   esiste l'archetipo, il meccanismo come film tridimensionale (sezione
+   «🧪 Meccanismi 3D», motore BSIMeccanismi3D). Il bottone compare solo se la
+   reazione corrisponde a una delle classi meccanicistiche disponibili come
+   film 3D; le altre mantengono comunque il meccanismo passo-per-passo 2D.
+   La copertura cresce man mano che si aggiungono classi al motore 3D.
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  /* id dei film 3D realmente presenti in BSIMeccanismi3D (fallback statico;
+     a runtime si usa l'elenco vero del motore, così nuove classi bastano) */
+  var ID3D_STATICI = ['sn2','sn1','e2','e1','markovnikov','bromolo','dielsalder',
+    'nitrazione','friedelcrafts','radicalica','acilica','idruro','aldolica','emiacetale'];
+  /* regole: dalla descrizione della reazione all'archetipo 3D più vicino.
+     Ordine dal più specifico al più generale (prima regola che combacia vince). */
+  var MAP3D = [
+    [/\bsn2\b|finkelstein|williamson|gabriel|\bmitsunobu\b|sostituzione nucleofila bimolec/, 'sn2'],
+    [/\bsn1\b|solvolisi|sostituzione nucleofila unimolec/, 'sn1'],
+    [/\be2\b|eliminazione bimolec|eliminazione.*(zaitsev|hofmann)|deidroalogenaz/, 'e2'],
+    [/\be1\b|eliminazione unimolec|disidratazione|dehydrat/, 'e1'],
+    [/bromonio|bromonium|aloidrina|anti.?addiz|dibromuro|alogenaz.*(alchen|olefin)|halogenation.*alkene|bromuraz.*alchen|(br₂|br2|cl₂|cl2|i₂)\s*\+?\s*alchen|addizione di alogeni/, 'bromolo'],
+    [/markovnikov|idratazione|hydration|oximercur|ossimercur|addizione di hx|acidi alogen.*alchen|hbr.*alchen|hx.*alchen/, 'markovnikov'],
+    [/diels|\[4\+2\]|cicloaddiz.*dien|dienofil/, 'dielsalder'],
+    [/friedel|acilazione.*aromat|alchilazione.*aromat|\bfc\b.*(acil|alchil)|\bfries\b/, 'friedelcrafts'],
+    [/nitrazione|nitration|sostituzione elettrofila aromat|electrophilic aromatic|solfonazione|sulfonation|alogenaz.*(aromat|benzen)|bromazione|iodurazione|vilsmeier|gattermann/, 'nitrazione'],
+    [/radical.*(alogen|halogen)|alogenazione radicalica|\bnbs\b|wohl.?ziegler|radicalica|clorurazione|bromurazione allilica|reazione a catena/, 'radicalica'],
+    [/saponificaz|idrolisi.*(ester|ammid|amide)|(ester|amide).*hydrolysis|hydrolysis.*ester|sostituzione nucleofila acilica|transesterific|fischer.*ester|esterific|\bammid\b|\bamide\b|peptid|\bdcc\b|\bedc\b|\bhatu\b|lattone|cloruro acilic|anidride.*alcol/, 'acilica'],
+    [/\baldol|mukaiyama|evans.*(aldol|ossazolid)|reformatsky|knoevenagel|claisen.*condens|dieckmann|mannich|\bmichael\b|addizione coniugata|1,4.?addiz|robinson|annulaz|anellaz|perkin|benzoin|enolato|enolate/, 'aldolica'],
+    [/nabh4|lialh4|dibal|\bidruro\b|l.?selectride|\bborano\b|riduzione.*(carbonil|aldeid|cheton|estere|acido|nitrile)|\bluche\b|\bcbs\b|riduzione asimmetr|grignard|organomagnes|organolit|\brmgx\b|\brmgbr\b|reattivo di grignard/, 'idruro'],
+    [/emiacetale|emichetale|hemiacet|\bacetale\b|acetal|chetale|ketale|diossolano|cianidrina|cyanohydrin|immin|\bimine\b|enammin|enamine|schiff|amminazione riduttiva|reductive aminat|addizione nucleofila.*carbonil|nucleophilic.*carbonyl|wittig|horner|wadsworth|emmons|\bhwe\b/, 'emiacetale']
+  ];
+  function idDisponibili(){
+    try{
+      if(window.BSIMeccanismi3D && Array.isArray(window.BSIMeccanismi3D.M))
+        return window.BSIMeccanismi3D.M.map(function(m){ return m.id; });
+    }catch(e){}
+    return ID3D_STATICI;
+  }
+  window.bsiMecc3dPerReazione = function(testo, cat){
+    var t = String(testo || '').toLowerCase();
+    var ids = idDisponibili(), ok = {}; ids.forEach(function(k){ ok[k]=1; });
+    for(var i=0;i<MAP3D.length;i++){ if(MAP3D[i][0].test(t) && ok[MAP3D[i][1]]) return MAP3D[i][1]; }
+    return '';
+  };
+  /* HTML del bottone «🎬 Film 3D» — stringa vuota se non c'è un archetipo 3D */
+  window.bsiBottone3D = function(testo, cat, pieno){
+    try{
+      if(!window.BSIMeccanismi3D || typeof window.BSIMeccanismi3D.apri!=='function') return '';
+      var id = window.bsiMecc3dPerReazione(testo, cat);
+      if(!id) return '';
+      var base = 'margin-top:8px;border:1px solid #c084fc;border-radius:9px;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#f6ecff;font-weight:800;cursor:pointer;font-size:.82rem;';
+      var dim = pieno ? 'width:100%;padding:8px;' : 'padding:6px 10px;margin-left:6px;font-size:12px;';
+      return '<button type="button" class="rxn-mech3d-btn" style="'+base+dim+'" '
+        + 'onclick="try{window.BSIMeccanismi3D.apri(\''+id+'\')}catch(e){}" '
+        + 'title="Apre il film 3D dell\'archetipo meccanicistico">🎬 Film 3D del meccanismo</button>';
+    }catch(e){ return ''; }
+  };
+})();
+
 
 // ═══════════════════════════════════════════════════════════════════
 // RETROSINTESI COMPLETA — copre tutte le classi di sintesi e meccanismi
@@ -36155,11 +36216,12 @@ buildScrollTop();
         /* (v280) ponte al meccanismo passo-per-passo: ogni reazione apre il suo archetipo */
         var _mid=''; try{ _mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione(title+' '+(r.it||r.en||'')+' '+(r.d||''),r.c):''; }catch(e){}
         var _mbtn=_mid?'<button type="button" class="rxn-mech-btn" style="margin-top:8px;background:#0e7490;color:#eafcff;border:1px solid #22d3ee;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer" onclick="window.bsiMostraMecc(\''+_mid+'\')">📽 Meccanismo passo-per-passo</button>':'';
+        var _m3d=''; try{ _m3d=window.bsiBottone3D?window.bsiBottone3D(title+' '+(r.it||r.en||'')+' '+(r.d||''),r.c,false):''; }catch(e){}
         d.innerHTML = '<div class="rxn-tt">' + title + '</div>'
           + '<div class="rxn-sw"></div>'
           + '<div class="rxn-desc">' + (r.d||'') + '</div>'
           + '<div class="rxn-cond">⚗ ' + (r.cond||'') + '</div>'
-          + _mbtn;
+          + _mbtn + _m3d;
         d._renderFig = renderFn;
         try{window.bsiAddMolLinks(d,title);}catch(e){} el.appendChild(d);
       });
@@ -40162,9 +40224,11 @@ function _mkRetroCard(s){
 }
 /* (v280) ponte al meccanismo passo-per-passo (sezione 🎬) per OGNI retrosintesi */
 function _retroMeccBtn(s){
-  var mid=''; try{ mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione((s.name||'')+' '+(s.disconnection||'')+' '+(s.target||'')+' '+(s.cat||''),''):''; }catch(e){}
-  if(!mid) return '';
-  return '<button type="button" class="rv16-mech2" onclick="window.bsiMostraMecc(\''+mid+'\')" style="margin-top:8px;width:100%;padding:8px;border:1px solid #22d3ee;border-radius:9px;background:#0e7490;color:#eafcff;font-weight:800;cursor:pointer;font-size:.82rem">📽 Meccanismo passo-per-passo</button>';
+  var testo=(s.name||'')+' '+(s.disconnection||'')+' '+(s.target||'')+' '+(s.cat||'')+' '+(s.reagents||'');
+  var mid=''; try{ mid=window.bsiMeccPerReazione?window.bsiMeccPerReazione(testo,''):''; }catch(e){}
+  var out = mid ? '<button type="button" class="rv16-mech2" onclick="window.bsiMostraMecc(\''+mid+'\')" style="margin-top:8px;width:100%;padding:8px;border:1px solid #22d3ee;border-radius:9px;background:#0e7490;color:#eafcff;font-weight:800;cursor:pointer;font-size:.82rem">📽 Meccanismo passo-per-passo</button>' : '';
+  try{ out += window.bsiBottone3D?window.bsiBottone3D(testo,'',true):''; }catch(e){}
+  return out;
 }
 window._newStrats = _newStrats;
 

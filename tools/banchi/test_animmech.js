@@ -142,6 +142,48 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('ogni carta di RETROSINTESI ha il pulsante 📽 Meccanismo (' + Bretro.buttons + '/' + Bretro.cards + ')', Bretro.buttons > 0 && Bretro.buttons === Bretro.cards);
 
+  console.log('\n── (v296) Film 3D avanzato del meccanismo su sintesi e retrosintesi ──');
+  const F3 = await pg.evaluate(() => {
+    var M = (window.BSIMeccanismi3D && window.BSIMeccanismi3D.M) || [];
+    var ids = {}; M.forEach(function (m) { ids[m.id] = 1; });
+    var tot = 0, con = 0, dangling = 0;
+    (typeof window.RXN !== 'undefined' ? window.RXN : []).forEach(function (r) {
+      tot++; var id = window.bsiMecc3dPerReazione((r.t || r.n || '') + ' ' + (r.it || r.en || '') + ' ' + (r.d || ''), r.c);
+      if (id) { con++; if (!ids[id]) dangling++; }
+    });
+    var ex = {
+      sn2: window.bsiMecc3dPerReazione('Sostituzione SN2 inversione di Walden', 'sub'),
+      aldol: window.bsiMecc3dPerReazione('Condensazione Aldolica enolato', 'cc'),
+      grignard: window.bsiMecc3dPerReazione('Reazione di Grignard organomagnesio', 'cc'),
+      da: window.bsiMecc3dPerReazione('Diels-Alder [4+2] cicloaddizione', 'cc'),
+      sapon: window.bsiMecc3dPerReazione('Idrolisi estere saponificazione', 'sub'),
+      suzuki: window.bsiMecc3dPerReazione('Accoppiamento di Suzuki-Miyaura', 'cc')
+    };
+    return {
+      helperMap: typeof window.bsiMecc3dPerReazione, helperBtn: typeof window.bsiBottone3D,
+      nFilm: M.length, tot: tot, con: con, dangling: dangling, ex: ex,
+      btnHtml: String(window.bsiBottone3D('Condensazione Aldolica', 'cc', false) || '')
+    };
+  });
+  vero('esistono la mappa reazione→film 3D e il generatore del bottone', F3.helperMap === 'function' && F3.helperBtn === 'function');
+  att('ogni reazione mappata punta a un film 3D REALE del motore (0 dangling su ' + F3.con + ' mappate)', 0, F3.dangling);
+  vero('copertura 3D sostanziale sulle sintesi (' + F3.con + '/' + F3.tot + ' ≥ 40)', F3.con >= 40);
+  vero('mappe 3D esemplari corrette (SN2→sn2, Aldol→aldolica, Grignard→idruro, DA→dielsalder, sapon.→acilica, Suzuki→nessuno)',
+    F3.ex.sn2 === 'sn2' && F3.ex.aldol === 'aldolica' && F3.ex.grignard === 'idruro' && F3.ex.da === 'dielsalder' && F3.ex.sapon === 'acilica' && F3.ex.suzuki === '');
+  vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
+
+  const B3 = await pg.evaluate(async () => {
+    var nav = document.querySelector('.nav-btn[data-s="ssyn"]'); if (nav) nav.click();
+    await new Promise(function (r) { setTimeout(r, 700); });
+    var btns = document.querySelectorAll('.rxn-mech3d-btn'); var n = btns.length;
+    var first = btns[0]; if (first) first.click();
+    await new Promise(function (r) { setTimeout(r, 950); });
+    var s = document.getElementById('smecc3d');
+    return { buttons: n, aperto: s ? s.classList.contains('on') : false };
+  });
+  vero('le carte di SINTESI mostrano il pulsante 🎬 Film 3D dove esiste l\'archetipo (' + B3.buttons + ')', B3.buttons >= 20);
+  vero('toccando 🎬 si apre la sezione «Meccanismi 3D»', B3.aperto);
+
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();
   console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati');
