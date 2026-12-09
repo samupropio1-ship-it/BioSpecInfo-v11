@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v299] — 2026-12-09
+
+**🎬 Nuovo film 3D: olefinazione di Wittig (ilide → ossafosfetano → alchene, anche HWE)**
+
+Primo meccanismo **a due stadi concertati** della libreria 3D (da 17 a 18) e primo film con un
+atomo di **fosforo**. Il carbanio dell'ilide (R₃P=CH₂) attacca il carbonio del carbonile mentre
+l'ossigeno si lega al fosforo: in un passaggio a forma di **[2+2]** nasce l'**ossafosfetano**, un
+anello a quattro termini P–C–C–O. Poi l'anello collassa in una **retro-[2+2]**: i legami P–C e C–O
+si rompono insieme mentre si formano il doppio legame C=C dell'alchene e il fortissimo P=O
+(~545 kJ/mol), che è la forza motrice dell'intera reazione. Due stati di transizione, due profili di
+barriera, nessuna carica netta. Verificato dal banco di geometria con **tre nuovi tipi di legame**
+(C–P, O–P, H–P): carica costante, lunghezze tipiche agli estremi (P=C ilidico ~1,67 Å, P=O ~1,48 Å),
+atomi non legati sempre oltre 1,15 Å (minimo 1,91 Å), due stati di transizione etichettati.
+
+Grazie al ponte della v296, il nuovo film accende automaticamente il pulsante **🎬 Film 3D del
+meccanismo** su tutte le reazioni di olefinazione da carbonile nei database di Sintesi e
+Retrosintesi: Wittig, Horner–Wadsworth–Emmons (HWE), Horner, Schlosser. La mappatura resta
+**onesta**: il *riarrangiamento* **[2,3] di Wittig** — reazione del tutto diversa che porta lo stesso
+nome — **non** viene ricondotto all'olefinazione.
+
+- Banchi: `test_meccanismi3d` 43 → **45 controlli** (diciotto meccanismi); `test_animmech` 29 →
+  **30 controlli** (nuova prova di mappatura Wittig onesta). Batteria completa **133 superati, 0 falliti**.
+
+---
 ## [bsi-v298] — 2026-12-09
 
 **🎬 Nuovo film 3D: riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica)**
