@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v295] — 2026-12-09
+
+**🎬 Meccanismi animati: da 12 a 14 reazioni — addizione anti (bromonio) ed E1**
+
+Si continua ad ampliare i meccanismi animati in 3D reale (verso la copertura di tutte le classi di
+reazione, da collegare poi a sintesi e retrosintesi). Due nuovi, con la stessa qualità (atomi in moto,
+legami parziali, frecce degli elettroni, cariche, profilo energetico vivo), verificati dal banco di
+geometria:
+
+- **Alogenazione anti (ione bromonio)**: Br₂ sull'alchene → ione bromonio ciclico a ponte → apertura
+  anti dal lato opposto → **trans-dibromuro**. Mostra perché l'addizione è stereospecifica anti.
+- **Eliminazione E1**: rottura C–Br → carbocatione terziario (stadio lento, primo ordine) → una base
+  strappa un β-idrogeno → alchene; con la nota su Zaitsev/Hofmann.
+
+Il banco `test_meccanismi3d` copre ora tutti e quattordici i meccanismi (37 controlli).
+
+---
 ## [bsi-v294] — 2026-12-04
 
 **🎬 Meccanismi animati: da 8 a 12 reazioni, tutte come film 3D (c'è l'aldolica)**
