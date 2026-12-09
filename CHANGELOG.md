@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v300] — 2026-12-09
+
+**🎬 Nuovo film 3D: epossidazione «a farfalla» con perossiacidi (mCPBA, Jacobsen)**
+
+Diciannovesimo archetipo della libreria 3D. Un unico passaggio **concertato** — lo stato di
+transizione «a farfalla» di Bartlett: l'ossigeno terminale del perossiacido (performico) si
+trasferisce ai due carboni del doppio legame **dalla stessa faccia** (addizione syn) e nasce
+l'anello a tre termini dell'epossido. Nello stesso istante il legame **O–O si rompe**, il protone
+acido **migra** sull'ossigeno carbonilico lungo un anello a cinque ciclico, e il perossiacido
+diventa acido carbossilico (C=O e C–OH si scambiano). Nessuna carica, nessun intermedio: la
+stereochimica dell'alchene è conservata. Verificato dal banco di geometria con un nuovo tipo di
+legame (**O–O** perossidico): carica costante, lunghezze tipiche agli estremi (O–O ~1,47 Å, C–O
+epossidico ~1,43 Å), atomi non legati sempre oltre 1,15 Å, un solo stato di transizione.
+
+Grazie al ponte della v296, il nuovo film accende il pulsante **🎬 Film 3D del meccanismo** su tutte
+le epossidazioni dei database di Sintesi e Retrosintesi: mCPBA/perossiacidi, epossidazione di
+Sharpless, Jacobsen, Katsuki, Shi, DMDO. La mappatura resta **onesta**: la *diidrossilazione* di
+Sharpless continua a puntare al film OsO₄ e l'**apertura** dell'epossido (reazione diversa) **non**
+viene ricondotta all'epossidazione. La copertura 3D delle sintesi sale da 124 a **132 reazioni** mappate.
+
+- Banchi: `test_meccanismi3d` 45 → **47 controlli** (diciannove meccanismi); `test_animmech` 30 →
+  **31 controlli** (nuova prova di mappatura epossidazione onesta). Batteria completa **133 superati, 0 falliti**.
+
+---
 ## [bsi-v299] — 2026-12-09
 
 **🎬 Nuovo film 3D: olefinazione di Wittig (ilide → ossafosfetano → alchene, anche HWE)**

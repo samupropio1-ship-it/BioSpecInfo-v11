@@ -618,7 +618,48 @@
     });
   })();
 
+  /* 19 · Epossidazione (mCPBA): il trasferimento «a farfalla» dell'ossigeno */
+  (function () {
+    var atomi = { C1: 'C', C2: 'C', Ot: 'O', Ob: 'O', Cp: 'C', Oc: 'O', Hp: 'H', Hf: 'H', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H' };
+    var legami = [['C1', 'C2'], ['C1', 'Ot'], ['C2', 'Ot'], ['Ot', 'Ob'], ['Ot', 'Hp'], ['Oc', 'Hp'], ['Cp', 'Oc'], ['Cp', 'Ob'], ['Cp', 'Hf'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']];
+    var INI = {
+      C1: [-0.665, 0, 0], C2: [0.665, 0, 0], Ot: [0, -0.25, 1.95], Ob: [0, 0.84, 2.93],
+      Cp: [0, 2.1, 2.5], Oc: [0, 1.75, 1.35], Hp: [0, 0.679, 1.671], Hf: [0, 3.07, 2.997],
+      H1a: [-1.205, 0.935, 0], H1b: [-1.205, -0.935, 0], H2a: [1.205, -0.935, 0], H2b: [1.205, 0.935, 0]
+    };
+    var FIN = {
+      C1: [-0.735, 0, 0], C2: [0.735, 0, 0], Ot: [0, 0, 1.227], Ob: [0, 0.955, 2.891],
+      Cp: [0, 2.1, 2.5], Oc: [0, 1.71, 1.218], Hp: [0, 1.427, 0.29], Hf: [0, 3.07, 2.997],
+      H1a: [-1.286, 0.887, -0.312], H1b: [-1.286, -0.887, -0.312], H2a: [1.286, -0.887, -0.312], H2b: [1.286, 0.887, -0.312]
+    };
+    reg({
+      id: 'epossidazione', titolo: ['Epossidazione (mCPBA): il trasferimento «a farfalla»', 'Epoxidation (mCPBA): the "butterfly" oxygen transfer'], eq: 'C=C + RCO₃H → epossido + RCO₂H', N: 1,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var u = N(x, [[0, 0], [1, 1]]), pos = {};
+        Object.keys(INI).forEach(function (c) { pos[c] = lerp(INI[c], FIN[c], u); });
+        var o = {
+          'C1-C2': N(x, [[0, 2], [1, 1]]), 'C1-Ot': N(x, [[0, 0], [1, 1]]), 'C2-Ot': N(x, [[0, 0], [1, 1]]),
+          'Ot-Ob': N(x, [[0, 1], [1, 0]]), 'Ot-Hp': N(x, [[0, 1], [0.5, 0], [1, 0]]), 'Oc-Hp': N(x, [[0, 0], [0.5, 1], [1, 1]]),
+          'Cp-Oc': N(x, [[0, 2], [1, 1]]), 'Cp-Ob': N(x, [[0, 1], [1, 2]])
+        };
+        legami.forEach(function (l) { if (o[l[0] + '-' + l[1]] == null) o[l[0] + '-' + l[1]] = 1; });
+        return { pos: pos, ord: o, car: {} };
+      },
+      frecce: [
+        { da: ['C1', 'C2'], a: ['C1', 'Ot'], x: [0.1, 0.9] },
+        { da: ['Ot', 'Ob'], a: ['C2', 'Ot'], x: [0.1, 0.9] },
+        { da: ['Ot', 'Hp'], a: ['Oc', 'Hp'], x: [0.1, 0.9] },
+        { da: ['Cp', 'Oc'], a: ['Cp', 'Ob'], x: [0.1, 0.9] }
+      ],
+      energia: [[0, 0, 'alchene + perossiacido'], [0.5, 62, 'ET‡ «a farfalla»'], [1, -146, 'epossido + acido carbossilico']],
+      stadi: [[0, 1, ['In un unico passaggio concertato — lo stato di transizione «a farfalla» (Bartlett) — l\'ossigeno terminale del perossiacido si trasferisce ai due carboni del doppio legame dalla stessa faccia (addizione syn): nasce l\'anello a tre termini dell\'epossido. Nello stesso istante il legame O–O si rompe, il protone acido migra sull\'ossigeno carbonilico e il perossiacido diventa acido carbossilico. Nessuna carica, nessun intermedio: la stereochimica dell\'alchene è conservata nell\'epossido.', 'In a single concerted step — the "butterfly" transition state (Bartlett) — the terminal oxygen of the peroxyacid is delivered to both carbons of the double bond from the same face (syn addition): the three-membered epoxide ring is born. At the same moment the O–O bond breaks, the acidic proton migrates to the carbonyl oxygen and the peroxyacid becomes a carboxylic acid. No charge, no intermediate: the alkene stereochemistry is retained in the epoxide.']]],
+      fonti: ['Clayden', 'Bartlett50']
+    });
+  })();
+
   var FONTI = {
+    Bartlett50: 'Bartlett P. D. (1950), Record of Chemical Progress 11, 47 — lo stato di transizione «a farfalla» dell\u0027epossidazione con perossiacidi',
     Wittig53: 'Wittig G., Geissler G. (1953), Justus Liebigs Ann. Chem. 580, 44 — la reazione olefinante ilide + carbonile',
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
@@ -808,7 +849,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciotto meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica) e olefinazione di Wittig (ilide → ossafosfetano → alchene).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Eighteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen) and the Wittig olefination (ylide → oxaphosphetane → alkene).'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciannove meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene) ed epossidazione «a farfalla» con perossiacidi (mCPBA).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Nineteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen), the Wittig olefination (ylide → oxaphosphetane → alkene) and the "butterfly" epoxidation with peroxyacids (mCPBA).'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };

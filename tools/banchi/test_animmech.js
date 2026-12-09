@@ -163,7 +163,11 @@ function vero(d, c) { att(d, true, !!c); }
       claisenCond: window.bsiMecc3dPerReazione('Condensazione di Claisen enolato estere beta-chetoestere', 'cc'),
       s23: window.bsiMecc3dPerReazione('Riarrangiamento sigmatropico [2,3] di Wittig', 'cc'),
       wittig: window.bsiMecc3dPerReazione('Reazione di Wittig ilide fosforano + aldeide', 'cc'),
-      hwe: window.bsiMecc3dPerReazione('Olefinazione di Horner-Wadsworth-Emmons (HWE)', 'cc')
+      hwe: window.bsiMecc3dPerReazione('Olefinazione di Horner-Wadsworth-Emmons (HWE)', 'cc'),
+      epox: window.bsiMecc3dPerReazione('Epossidazione dell\'alchene con mCPBA (perossiacido)', 'ox'),
+      epoxShi: window.bsiMecc3dPerReazione('Epossidazione di Jacobsen asimmetrica', 'ox'),
+      epoxOpen: window.bsiMecc3dPerReazione('Apertura dell\'epossido con nucleofilo in ambiente acido', 'sub'),
+      oso4: window.bsiMecc3dPerReazione('Diidrossilazione syn di Sharpless con AD-mix (OsO4)', 'ox')
     };
     return {
       helperMap: typeof window.bsiMecc3dPerReazione, helperBtn: typeof window.bsiBottone3D,
@@ -180,6 +184,8 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.claisen === 'claisen' && F3.ex.cope === 'claisen' && F3.ex.claisenCond === 'aldolica' && F3.ex.s23 !== 'claisen');
   vero('Wittig onesto: olefinazione di Wittig e HWE → film wittig; il riarrangiamento [2,3] di Wittig NON è l\'olefinazione',
     F3.ex.wittig === 'wittig' && F3.ex.hwe === 'wittig' && F3.ex.s23 !== 'wittig');
+  vero('epossidazione onesta: mCPBA e Jacobsen → film epossidazione; la diidrossilazione di Sharpless resta diidrossilazione; l\'apertura dell\'epossido NON è l\'epossidazione',
+    F3.ex.epox === 'epossidazione' && F3.ex.epoxShi === 'epossidazione' && F3.ex.oso4 === 'diidrossilazione' && F3.ex.epoxOpen !== 'epossidazione');
   vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
 
   const B3 = await pg.evaluate(async () => {
