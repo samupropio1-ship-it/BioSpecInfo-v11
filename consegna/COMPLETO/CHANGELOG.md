@@ -7,6 +7,27 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v297] — 2026-12-09
+
+**🎬 Due nuovi film 3D: idrogenazione catalitica (syn) e diidrossilazione syn con OsO₄**
+
+Si continua a popolare la libreria di archetipi meccanicistici 3D (da 14 a 16): grazie al ponte della
+v296, ogni nuovo film accende automaticamente il pulsante **🎬 Film 3D del meccanismo** su tutte le
+reazioni di quella classe, nei database di Sintesi e Retrosintesi. Entrambi senza cariche e senza
+trasferimenti di protone, verificati dal banco di geometria:
+
+- **Idrogenazione catalitica (addizione syn di H₂)**: sulla superficie del metallo (Pd, Pt, Ni) l'H₂
+  si spezza e i due idrogeni passano insieme sulla stessa faccia del C=C → alcano; con Lindlar un
+  alchino dà l'alchene (Z). Accende: Idrogenazione Pd/C, Lindlar, Raney, debenzilazione…
+- **Diidrossilazione syn (OsO₄, [3+2])**: due ossigeni di OsO₄ si addizionano concertati alla stessa
+  faccia dell'alchene → estere osmato ciclico → cis-diolo; con NMO l'osmio è catalitico (Upjohn).
+  Accende: OsO₄, Upjohn, Sharpless AD…
+
+Il banco `test_meccanismi3d` copre ora tutti e sedici i meccanismi (carica costante, lunghezze di
+legame tipiche agli estremi — con le nuove coppie H–H e O–Os —, nessuna compenetrazione, frecce su
+atomi reali, stato di transizione nel massimo del profilo).
+
+---
 ## [bsi-v296] — 2026-12-09
 
 **🎬 Il film 3D del meccanismo su TUTTE le sintesi e le retrosintesi (dove esiste l'archetipo)**
