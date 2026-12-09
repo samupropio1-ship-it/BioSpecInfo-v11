@@ -507,6 +507,68 @@
     });
   })();
 
+  /* 17 · Riarrangiamento di Claisen [3,3]: l'anello a sedia sposta i legami */
+  (function () {
+    var atomi = { Ca: 'C', Cb: 'C', O: 'O', Cc: 'C', Cd: 'C', Ce: 'C', Ha1: 'H', Ha2: 'H', Hb: 'H', Hc1: 'H', Hc2: 'H', Hd: 'H', He1: 'H', He2: 'H' };
+    var legami = [['Ca', 'Cb'], ['Cb', 'O'], ['O', 'Cc'], ['Cc', 'Cd'], ['Cd', 'Ce'], ['Ca', 'Ce'], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Cb', 'Hb'], ['Cc', 'Hc1'], ['Cc', 'Hc2'], ['Cd', 'Hd'], ['Ce', 'He1'], ['Ce', 'He2']];
+    var INI = {
+      Ca: [1.394, 0.221, -0.511],
+      Cb: [0.633, 1.096, 0.364],
+      O: [-0.633, 1.096, -0.364],
+      Cc: [-1.266, 0, 0.364],
+      Cd: [-0.633, -1.096, -0.364],
+      Ce: [0.505, -1.318, 0.511],
+      Ha1: [2.48, 0.298, -0.557],
+      Ha2: [1.289, 0.298, -1.593],
+      Hb: [0.92, 1.601, 1.286],
+      Hc1: [-2.355, 0, 0.413],
+      Hc2: [-1.163, 0, 1.449],
+      Hd: [-0.926, -1.597, -1.286],
+      He1: [0.982, -2.297, 0.557],
+      He2: [0.387, -1.265, 1.593]
+    };
+    var FIN = {
+      Ca: [1.266, 0, -0.364],
+      Cb: [0.633, 1.096, 0.364],
+      O: [-0.505, 1.318, -0.511],
+      Cc: [-1.394, -0.221, 0.511],
+      Cd: [-0.633, -1.096, -0.364],
+      Ce: [0.633, -1.096, 0.364],
+      Ha1: [2.355, 0, -0.413],
+      Ha2: [1.163, 0, -1.449],
+      Hb: [0.926, 1.597, 1.286],
+      Hc1: [-2.48, -0.298, 0.557],
+      Hc2: [-1.289, -0.298, 1.593],
+      Hd: [-0.92, -1.601, -1.286],
+      He1: [1.177, -2.039, 0.413],
+      He2: [0.582, -1.008, 1.449]
+    };
+    reg({
+      id: 'claisen', titolo: ['Riarrangiamento di Claisen [3,3]: l\'anello a sedia', 'Claisen [3,3] rearrangement: the chair ring'], eq: 'CH₂=CH–O–CH₂–CH=CH₂ → CH₂=CH–CH₂–CH₂–CHO', N: 1,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var u = N(x, [[0, 0], [1, 1]]), pos = {};
+        Object.keys(INI).forEach(function (c) { pos[c] = lerp(INI[c], FIN[c], u); });
+        var o = {
+          'Ca-Cb': N(x, [[0, 2], [1, 1]]), 'Cb-O': N(x, [[0, 1], [1, 2]]),
+          'O-Cc': N(x, [[0, 1], [0.6, 0], [1, 0]]), 'Cc-Cd': N(x, [[0, 1], [1, 2]]),
+          'Cd-Ce': N(x, [[0, 2], [1, 1]]), 'Ca-Ce': N(x, [[0, 0], [0.4, 0], [1, 1]])
+        };
+        legami.forEach(function (l) { if (o[l[0] + '-' + l[1]] == null) o[l[0] + '-' + l[1]] = 1; });
+        return { pos: pos, ord: o, car: {} };
+      },
+      frecce: [
+        { da: ['Ca', 'Cb'], a: ['Ca', 'Ce'], x: [0.1, 0.85] },
+        { da: ['Cd', 'Ce'], a: ['Cc', 'Cd'], x: [0.1, 0.85] },
+        { da: ['O', 'Cc'], a: ['Cb', 'O'], x: [0.1, 0.85] }
+      ],
+      energia: [[0, 0, 'etere allil-vinilico'], [0.5, 128, 'ET‡ a sedia'], [1, -83, 'composto γ,δ-insaturo']],
+      stadi: [[0, 0.5, ['I sei atomi (due carboni, l\'ossigeno e tre carboni) si dispongono in un anello a sei termini a forma di sedia. Sei elettroni cominciano a muoversi tutti insieme, in cerchio: nessuna carica, nessun intermedio. È una reazione concertata, come la Diels–Alder ma «sigmatropica».', 'The six atoms (two carbons, the oxygen and three carbons) arrange in a six-membered chair ring. Six electrons start moving all together, in a circle: no charge, no intermediate. It is a concerted reaction, like Diels–Alder but "sigmatropic".']],
+        [0.5, 1, ['Il legame σ C–O si rompe mentre si forma il nuovo legame σ C–C dall\'altra parte dell\'anello: i doppi legami si spostano di un posto (shift [3,3]) e nasce un carbonile. L\'etere allil-vinilico diventa un\'aldeide γ,δ-insatura. La versione con esteri è la Claisen–Ireland; con enoli, la Claisen aromatica sposta l\'allile sull\'anello.', 'The C–O σ bond breaks while the new C–C σ bond forms on the other side of the ring: the double bonds shift by one place ([3,3] shift) and a carbonyl is born. The allyl vinyl ether becomes a γ,δ-unsaturated aldehyde. The ester version is the Ireland–Claisen; with phenol enols, the aromatic Claisen moves the allyl onto the ring.']]],
+      fonti: ['Clayden', 'WoodwardHoffmann']
+    });
+  })();
+
   var FONTI = {
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
@@ -696,7 +758,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Sedici meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn) e diidrossilazione syn con OsO₄.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Sixteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation and syn dihydroxylation with OsO₄.'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciassette meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄ e riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Seventeen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄ and the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen).'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };
