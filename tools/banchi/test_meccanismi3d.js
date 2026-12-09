@@ -5,7 +5,7 @@
    PERCHE' QUESTO BANCO ESISTE
    L'autore ha chiesto le animazioni di chimica «al massimo possibile». Un
    film di un meccanismo è credibile solo se la chimica non si rompe mentre
-   scorre. Qui si pretende, per ognuno dei dodici meccanismi:
+   scorre. Qui si pretende, per ognuno dei quattordici meccanismi:
    · la CARICA TOTALE resta la stessa in ogni istante (nessuna carica nasce
      dal nulla);
    · agli estremi della reazione i legami pieni hanno lunghezze tipiche
@@ -34,9 +34,9 @@ function vero(d, c) { att(d, true, !!c); }
   const ctx = { console, Math, Array, Object, isFinite, String, Number, JSON }; ctx.window = ctx; ctx.globalThis = ctx;
   ctx.BSIFisica = { t: a => a, tt: a => a[0], sezione() {}, el() {} }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(RADICE, 'bsi-chim-meccanismi3d.js'), 'utf8'), ctx);
-  const K = ctx.BSIMeccanismi3D, TIP = { 'C-H': [1.0, 1.15], 'C-C': [1.30, 1.56], 'C-O': [1.2, 1.48], 'Br-C': [1.9, 2.0], 'C-N': [1.4, 1.52], 'N-O': [1.15, 1.3], 'H-O': [0.9, 1.0], 'C-Cl': [1.7, 1.85], 'Cl-Cl': [1.95, 2.05], 'Cl-H': [1.2, 1.35], 'Br-H': [1.35, 1.45], 'C-Me': [1.45, 1.56], 'Me-O': [1.38, 1.48] };
+  const K = ctx.BSIMeccanismi3D, TIP = { 'C-H': [1.0, 1.15], 'C-C': [1.30, 1.56], 'C-O': [1.2, 1.48], 'Br-C': [1.9, 2.0], 'C-N': [1.4, 1.52], 'N-O': [1.15, 1.3], 'H-O': [0.9, 1.0], 'C-Cl': [1.7, 1.85], 'Cl-Cl': [1.95, 2.05], 'Cl-H': [1.2, 1.35], 'Br-H': [1.35, 1.45], 'C-Me': [1.45, 1.56], 'Me-O': [1.38, 1.48], 'Br-Br': [2.2, 2.4] };
   console.log('── La chimica di ogni meccanismo ──');
-  att('dodici meccanismi', 'sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts', K.M.map(m => m.id).join(','));
+  att('quattordici meccanismi', 'sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts,bromolo,e1', K.M.map(m => m.id).join(','));
   K.M.forEach(m => {
     const q0 = K.caricaTotale(m, 0); let dq = 0; for (let x = 0; x <= m.N; x += 0.01) dq = Math.max(dq, Math.abs(K.caricaTotale(m, x) - q0));
     const lung = []; [0, m.N].forEach(x => { const G = m.geom(x); m.legami.forEach(l => { const o = G.ord[l[0] + '-' + l[1]]; if (o == null) lung.push('manca l\'ordine di ' + l.join('-')); else if (o >= 0.95) { const k = [m.atomi[l[0]], m.atomi[l[1]]].sort().join('-'), r = TIP[k], d = K.distanza(m, x, l[0], l[1]); if (!r) lung.push('tipo ' + k); else if (d < r[0] - 0.02 || d > r[1] + 0.02) lung.push(l.join('-') + ' ' + d.toFixed(2) + ' a x=' + x); } }); });
@@ -77,7 +77,7 @@ function vero(d, c) { att(d, true, !!c); }
     }
     o.sb = document.documentElement.scrollWidth - document.documentElement.clientWidth; return o;
   });
-  att('dodici meccanismi da scegliere', 12, r.scelte);
+  att('quattordici meccanismi da scegliere', 14, r.scelte);
   r.m.forEach(s => vero(s.id + ': disegna allo stato di transizione (' + s.px + ' px), profilo vivo (' + s.prof + '), spiegazione del passo, arriva ai prodotti (E = ' + s.Efine + ' kJ/mol)', s.px > 120 && s.prof > 30 && s.passo > 60 && s.fine));
   att('non sborda', 0, r.sb);
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));

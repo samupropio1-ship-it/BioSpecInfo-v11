@@ -390,6 +390,61 @@
     });
   })();
 
+  /* 13 · Alogenazione dell'alchene: addizione ANTI via ione bromonio (Br₂ + etene) */
+  reg({
+    id: 'bromolo', titolo: ['Alogenazione anti: lo ione bromonio', 'Anti halogenation: the bromonium ion'], eq: 'CH₂=CH₂ + Br₂ → trans-BrCH₂–CH₂Br', N: 2,
+    atomi: { Ca: 'C', Cb: 'C', Ha1: 'H', Ha2: 'H', Hb1: 'H', Hb2: 'H', BrA: 'Br', BrB: 'Br' },
+    legami: [['Ca', 'Cb'], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Cb', 'Hb1'], ['Cb', 'Hb2'], ['BrA', 'BrB'], ['Ca', 'BrA'], ['Cb', 'BrA'], ['Cb', 'BrB']],
+    geom: function (x) {
+      var dCC = N(x, [[0, 1.34], [1, 1.47], [2, 1.52]]), Ca = [-dCC / 2, 0, 0], Cb = [dCC / 2, 0, 0];
+      var pyr = N(x, [[0, 0], [1, 0.25], [2, 0.6]]);
+      var Ha1 = add(Ca, mul(nrm([-0.55, 0.83, -pyr]), 1.09)), Ha2 = add(Ca, mul(nrm([-0.55, -0.83, -pyr]), 1.09));
+      var Hb1 = add(Cb, mul(nrm([0.55, 0.83, pyr]), 1.09)), Hb2 = add(Cb, mul(nrm([0.55, -0.83, pyr]), 1.09));
+      var BrA = N(x, [[0, [0, 0, 3.3]], [1, [0, 0, 1.95]], [2, [-0.76, 0, 1.94]]]);
+      var BrB = N(x, [[0, [0.3, 0, 5.6]], [0.5, [3.3, 0, 2.2]], [1, [3.3, 0, -2.4]], [1.5, [1.7, 0, -2.6]], [2, [0.76, 0, -1.94]]]);
+      return { pos: { Ca: Ca, Cb: Cb, Ha1: Ha1, Ha2: Ha2, Hb1: Hb1, Hb2: Hb2, BrA: BrA, BrB: BrB },
+        ord: { 'Ca-Cb': N(x, [[0, 2], [1, 1], [2, 1]]), 'Ca-Ha1': 1, 'Ca-Ha2': 1, 'Cb-Hb1': 1, 'Cb-Hb2': 1,
+          'BrA-BrB': N(x, [[0, 1], [0.8, 0]]), 'Ca-BrA': N(x, [[0, 0], [1, 0.5], [2, 1]]), 'Cb-BrA': N(x, [[0, 0], [1, 0.5], [2, 0]]), 'Cb-BrB': N(x, [[0, 0], [1, 0], [1.2, 0.3], [2, 1]]) },
+        car: { BrA: N(x, [[0, 0], [1, 1], [1.1, 1], [2, 0]]), BrB: N(x, [[0, 0], [1, -1], [1.1, -1], [2, 0]]) } };
+    },
+    frecce: [{ da: ['Ca', 'Cb'], a: 'BrA', x: [0.1, 0.9] }, { da: ['BrA', 'BrB'], a: 'BrB', x: [0.15, 0.95] }, { da: 'BrB', a: ['Cb', 'BrB'], x: [1.15, 1.9] }],
+    energia: [[0, 0, 'reagenti'], [0.8, 60, 'ET₁‡'], [1, 35, 'ione bromonio'], [1.6, 50, 'ET₂‡'], [2, -105, 'trans-dibromuro']],
+    stadi: [[0, 1, ['Gli elettroni π del doppio legame attaccano una molecola di Br₂ e la rompono: si forma lo ione bromonio ciclico (un ponte a tre atomi, carico +), mentre l\'altro bromo se ne va come ione bromuro Br⁻. Il ponte blocca una faccia dell\'alchene.',
+      'The double bond\'s π electrons attack a Br₂ molecule and break it: the cyclic bromonium ion forms (a three-membered bridge, positively charged), while the other bromine leaves as bromide Br⁻. The bridge blocks one face of the alkene.']],
+      [1, 2, ['Lo ione bromuro attacca il carbonio dal lato OPPOSTO al ponte (apertura anti): si ottiene il trans-1,2-dibromuro. L\'addizione è stereospecifica anti proprio perché passa dal ponte bromonio, non da un carbocatione libero.',
+      'The bromide ion attacks the carbon from the side OPPOSITE the bridge (anti opening): the trans-1,2-dibromide forms. The addition is anti-stereospecific precisely because it goes through the bromonium bridge, not a free carbocation.']]],
+    fonti: ['Clayden']
+  });
+
+  /* 14 · Eliminazione E1: carbocatione poi perdita di un β-idrogeno (alchene) */
+  reg({
+    id: 'e1', titolo: ['E1: prima il carbocatione, poi l\'alchene', 'E1: first the carbocation, then the alkene'], eq: '(CH₃)₃C–Br + base → (CH₃)₂C=CH₂ + HBr', N: 2,
+    atomi: { Ca: 'C', Cb: 'C', Br: 'Br', Me1: 'Me', Me2: 'Me', Hb1: 'H', Hb2: 'H', Hx: 'H', O: 'O', Ho: 'H' },
+    legami: [['Ca', 'Cb'], ['Ca', 'Br'], ['Ca', 'Me1'], ['Ca', 'Me2'], ['Cb', 'Hb1'], ['Cb', 'Hb2'], ['Cb', 'Hx'], ['O', 'Hx'], ['O', 'Ho']],
+    geom: function (x) {
+      var dCC = N(x, [[0, 1.53], [1, 1.50], [2, 1.34]]), Ca = [0, 0, 0], Cb = [dCC, 0, 0];
+      var mz = N(x, [[0, 0.33], [1, 0.1], [2, 0]]);   /* Ca: sp3 → sp2 (i sostituenti si appiattiscono) */
+      var Br = add(Ca, mul(nrm([-0.35, 0, -1]), N(x, [[0, 1.97], [1, 3.8], [2, 4.3]])));
+      var Me1 = add(Ca, mul(nrm([-0.6, 0.85, mz]), 1.50)), Me2 = add(Ca, mul(nrm([-0.6, -0.85, mz]), 1.50));
+      var bz = N(x, [[0, 0.33], [2, 0]]);
+      var Hb1 = add(Cb, mul(nrm([0.55, 0.85, bz]), 1.09)), Hb2 = add(Cb, mul(nrm([0.55, -0.85, bz]), 1.09));
+      var O = N(x, [[0, [dCC + 0.2, 0, 3.6]], [1, [dCC + 0.1, 0, 2.6]], [2, [dCC - 0.1, 0, 1.9]]]), Ho = add(O, mul(nrm([0.8, 0.5, 0.4]), 0.97));
+      var HxOnCb = add(Cb, mul(nrm([0.35, 0, 1]), 1.09)), HxOnO = add(O, mul(nrm(sub(Cb, O)), 0.98));
+      var Hx = x <= 1 ? HxOnCb : lerp(HxOnCb, HxOnO, ss(x - 1));
+      return { pos: { Ca: Ca, Cb: Cb, Br: Br, Me1: Me1, Me2: Me2, Hb1: Hb1, Hb2: Hb2, Hx: Hx, O: O, Ho: Ho },
+        ord: { 'Ca-Cb': N(x, [[0, 1], [1, 1], [2, 2]]), 'Ca-Br': N(x, [[0, 1], [0.8, 0.25], [1, 0]]), 'Ca-Me1': 1, 'Ca-Me2': 1, 'Cb-Hb1': 1, 'Cb-Hb2': 1,
+          'Cb-Hx': N(x, [[0, 1], [1, 1], [1.5, 0.5], [2, 0]]), 'O-Hx': N(x, [[0, 0], [1, 0], [1.5, 0.5], [2, 1]]), 'O-Ho': 1 },
+        car: { Br: N(x, [[0, 0], [1, -1], [2, -1]]), Ca: N(x, [[0, 0], [1, 1], [1.3, 1], [2, 0]]), O: N(x, [[0, -1], [1.3, -1], [2, 0]]) } };
+    },
+    frecce: [{ da: ['Ca', 'Br'], a: 'Br', x: [0.1, 0.85] }, { da: 'O', a: ['Cb', 'Hx'], x: [1.1, 1.9] }, { da: ['Cb', 'Hx'], a: ['Ca', 'Cb'], x: [1.1, 1.9] }],
+    energia: [[0, 0, 'reagenti'], [0.85, 92, 'ET₁‡'], [1, 78, 'carbocatione 3°'], [1.5, 84, 'ET₂‡'], [2, -18, 'alchene + HBr']],
+    stadi: [[0, 1, ['Primo passo (lento): il legame C–Br si rompe da solo e il bromo se ne va con i due elettroni, lasciando un carbocatione terziario, piatto e stabilizzato dai metili. La velocità dipende solo dall\'alogenuro: cinetica del primo ordine, come l\'SN1.',
+      'First step (slow): the C–Br bond breaks on its own and bromine leaves with both electrons, leaving a flat tertiary carbocation stabilised by the methyls. The rate depends only on the halide: first-order kinetics, like SN1.']],
+      [1, 2, ['Secondo passo: una base strappa un idrogeno in β al carbocatione e si forma il doppio legame C=C. Con più β-idrogeni diversi, una base piccola dà l\'alchene più sostituito (Zaitsev), una base ingombrata quello meno sostituito (Hofmann).',
+      'Second step: a base removes a β-hydrogen from the carbocation and the C=C double bond forms. With different β-hydrogens, a small base gives the more substituted alkene (Zaitsev), a bulky base the less substituted one (Hofmann).']]],
+    fonti: ['Clayden']
+  });
+
   var FONTI = {
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
@@ -579,7 +634,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Dodici meccanismi: SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Twelve mechanisms: SN2, SN1, E2, Markovnikov, Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation.'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Quattordici meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts.', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Fourteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation.'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };
