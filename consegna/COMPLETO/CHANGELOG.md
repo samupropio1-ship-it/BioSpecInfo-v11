@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v298] — 2026-12-09
+
+**🎬 Nuovo film 3D: riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica)**
+
+Primo archetipo **periciclico sigmatropico** della libreria 3D (da 16 a 17). Il modello è a
+«minima motilità nucleare», fedele alla natura concertata della reazione: i sei atomi (due carboni,
+l'ossigeno e tre carboni) restano disposti in un anello a sedia a sei termini e sono i soli **ordini
+di legame** a riorganizzarsi — il σ C–O si rompe mentre si forma il nuovo σ C–C dall'altra parte
+dell'anello, i due doppi legami slittano di un posto e nasce il carbonile. Sei elettroni in cerchio,
+nessuna carica, nessun intermedio. Verificato dal banco di geometria (carica costante, lunghezze
+tipiche agli estremi, atomi non legati sempre oltre 1,15 Å, un solo stato di transizione al massimo).
+
+Grazie al ponte della v296, il nuovo film accende automaticamente il pulsante **🎬 Film 3D del
+meccanismo** su tutte le reazioni della classe [3,3] nei database di Sintesi e Retrosintesi:
+riarrangiamento di Claisen, di Cope e la sintesi indolica di Fischer (il cui passo chiave è proprio
+un [3,3]). La mappatura resta **onesta**: la *condensazione* di Claisen continua a puntare al film
+dell'aldolica e i riarrangiamenti **[2,3]** e **[1,5]**, geometricamente diversi, non vengono
+ricondotti al [3,3].
+
+- Banchi: `test_meccanismi3d` 41 → **43 controlli** (diciassette meccanismi); `test_animmech` 28 →
+  **29 controlli** (nuova prova di mappatura [3,3] onesta). Batteria completa **133 superati, 0 falliti**.
+
+---
 ## [bsi-v297] — 2026-12-09
 
 **🎬 Due nuovi film 3D: idrogenazione catalitica (syn) e diidrossilazione syn con OsO₄**
