@@ -161,7 +161,9 @@ function vero(d, c) { att(d, true, !!c); }
       claisen: window.bsiMecc3dPerReazione('Riarrangiamento di Claisen [3,3] sigmatropico', 'cc'),
       cope: window.bsiMecc3dPerReazione('Riarrangiamento di Cope', 'cc'),
       claisenCond: window.bsiMecc3dPerReazione('Condensazione di Claisen enolato estere beta-chetoestere', 'cc'),
-      s23: window.bsiMecc3dPerReazione('Riarrangiamento sigmatropico [2,3] di Wittig', 'cc')
+      s23: window.bsiMecc3dPerReazione('Riarrangiamento sigmatropico [2,3] di Wittig', 'cc'),
+      wittig: window.bsiMecc3dPerReazione('Reazione di Wittig ilide fosforano + aldeide', 'cc'),
+      hwe: window.bsiMecc3dPerReazione('Olefinazione di Horner-Wadsworth-Emmons (HWE)', 'cc')
     };
     return {
       helperMap: typeof window.bsiMecc3dPerReazione, helperBtn: typeof window.bsiBottone3D,
@@ -176,6 +178,8 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.sn2 === 'sn2' && F3.ex.aldol === 'aldolica' && F3.ex.grignard === 'idruro' && F3.ex.da === 'dielsalder' && F3.ex.sapon === 'acilica' && F3.ex.suzuki === '');
   vero('[3,3] onesto: Claisen e Cope → film claisen; la condensazione di Claisen resta aldolica; il [2,3] non è mappato al [3,3]',
     F3.ex.claisen === 'claisen' && F3.ex.cope === 'claisen' && F3.ex.claisenCond === 'aldolica' && F3.ex.s23 !== 'claisen');
+  vero('Wittig onesto: olefinazione di Wittig e HWE → film wittig; il riarrangiamento [2,3] di Wittig NON è l\'olefinazione',
+    F3.ex.wittig === 'wittig' && F3.ex.hwe === 'wittig' && F3.ex.s23 !== 'wittig');
   vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
 
   const B3 = await pg.evaluate(async () => {

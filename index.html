@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v298';
+window.BSI_APP_VERSION='bsi-v299';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -22381,7 +22381,7 @@ window.bsiMostraMecc = function(id){
      a runtime si usa l'elenco vero del motore, così nuove classi bastano) */
   var ID3D_STATICI = ['sn2','sn1','e2','e1','markovnikov','bromolo','dielsalder',
     'nitrazione','friedelcrafts','radicalica','acilica','idruro','aldolica','emiacetale',
-    'idrogenazione','diidrossilazione','claisen'];
+    'idrogenazione','diidrossilazione','claisen','wittig'];
   /* regole: dalla descrizione della reazione all'archetipo 3D più vicino.
      Ordine dal più specifico al più generale (prima regola che combacia vince). */
   var MAP3D = [
@@ -22398,7 +22398,8 @@ window.bsiMostraMecc = function(id){
     [/saponificaz|idrolisi.*(ester|ammid|amide)|(ester|amide).*hydrolysis|hydrolysis.*ester|sostituzione nucleofila acilica|transesterific|fischer.*ester|esterific|\bammid\b|\bamide\b|peptid|\bdcc\b|\bedc\b|\bhatu\b|lattone|cloruro acilic|anidride.*alcol/, 'acilica'],
     [/\baldol|mukaiyama|evans.*(aldol|ossazolid)|reformatsky|knoevenagel|claisen.*condens|dieckmann|mannich|\bmichael\b|addizione coniugata|1,4.?addiz|robinson|annulaz|anellaz|perkin|benzoin|enolato|enolate/, 'aldolica'],
     [/nabh4|lialh4|dibal|\bidruro\b|l.?selectride|\bborano\b|riduzione.*(carbonil|aldeid|cheton|estere|acido|nitrile)|\bluche\b|\bcbs\b|riduzione asimmetr|\bnoyori\b|idrogenazione asimmetr|transfer idrogenaz|\bath\b|grignard|organomagnes|organolit|\brmgx\b|\brmgbr\b|reattivo di grignard/, 'idruro'],
-    [/emiacetale|emichetale|hemiacet|\bacetale\b|acetal|chetale|ketale|diossolano|cianidrina|cyanohydrin|immin|\bimine\b|enammin|enamine|schiff|amminazione riduttiva|reductive aminat|addizione nucleofila.*carbonil|nucleophilic.*carbonyl|wittig|horner|wadsworth|emmons|\bhwe\b/, 'emiacetale'],
+    [/^(?!.*(?:\[2,3\]|\[1,2\]|sigmatrop|riarrangiament|rearrang)).*(?:wittig|\bhwe\b|horner|wadsworth|emmons|ilide di fosfor|fosforano|phosphoran|ossafosfetano|oxaphosphetane|iluro.*fosf|ilide.*fosf|olefinaz.*(?:wittig|fosf|hwe|horner)|\bschlosser\b)/, 'wittig'],
+    [/emiacetale|emichetale|hemiacet|\bacetale\b|acetal|chetale|ketale|diossolano|cianidrina|cyanohydrin|immin|\bimine\b|enammin|enamine|schiff|amminazione riduttiva|reductive aminat|addizione nucleofila.*carbonil|nucleophilic.*carbonyl/, 'emiacetale'],
     [/lindlar|\braney\b|idrogenazione catalitica|idrogenazione.*(pd|pt|ni|alchen|alchin|olefin|benzil|debenzil)|hydrogenation.*(pd|pt|ni|alken|alkyn)|\bh₂\b.*(pd|pt|ni|lindlar)|idrogenazione$/, 'idrogenazione'],
     [/diidrossil|dihydroxyl|\boso4\b|\boso₄\b|osmio|osmium|tetrossido di osmio|upjohn|sharpless.*(diidrossil|dihydrox)|ad.?mix|diolo.*(cis|syn)/, 'diidrossilazione'],
     [/\[3,3\]|riarrangiamento di claisen|claisen rearrangement|riarrangiamento.*claisen|\bclaisen\b.*(allil|allyl|sigmatrop|riarrangi|rearrang|\[3,3\])|ireland.?claisen|johnson.?claisen|claisen.?ireland|aromatic claisen|claisen aromatic|eschenmoser.?claisen|riarrangiamento di cope|cope rearrangement|\bcope\b.*(riarrangi|rearrang|\[3,3\])|\boverman\b|\bcarroll\b|fischer.?indol|indol.?fischer|sintesi.*fischer.*indol/, 'claisen']

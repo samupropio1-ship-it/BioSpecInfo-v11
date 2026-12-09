@@ -569,7 +569,57 @@
     });
   })();
 
+  /* 18 · Olefinazione di Wittig: dall'ilide all'ossafosfetano, poi all'alchene */
+  (function () {
+    var atomi = { P: 'P', C1: 'C', C2: 'C', O: 'O', Hp1: 'H', Hp2: 'H', Hp3: 'H', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H' };
+    var legami = [['P', 'C1'], ['C1', 'C2'], ['C2', 'O'], ['O', 'P'], ['P', 'Hp1'], ['P', 'Hp2'], ['P', 'Hp3'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']];
+    var R = {
+      P: [0, 0, 0], C1: [1.662, 0, 0.166], C2: [1.982, 3.219, -0.192], O: [0.783, 3.28, -0.34],
+      Hp1: [-0.687, 1.117, -0.544], Hp2: [-0.661, -0.968, -0.801], Hp3: [-0.854, -0.15, 1.125],
+      H1a: [2.199, -0.931, 0.059], H1b: [2.199, 0.931, 0.059], H2a: [2.47, 2.265, -0.324], H2b: [2.564, 4.119, -0.324]
+    };
+    var MID = {
+      P: [0, 0, 0], C1: [1.8, 0, 0.18], C2: [1.8, 1.54, 0], O: [0.342, 1.614, -0.18],
+      Hp1: [-1.274, 0.412, -0.472], Hp2: [0.029, -1.217, -0.732], Hp3: [-0.483, -0.578, 1.204],
+      H1a: [2.331, -0.545, -0.601], H1b: [2.156, -0.34, 1.153], H2a: [2.362, 1.874, -0.872], H2b: [2.156, 2.079, 0.878]
+    };
+    var PR = {
+      P: [0, 0, 0], C1: [3.39, -0.036, 0.356], C2: [3.39, 1.285, 0.201], O: [0.305, 1.439, -0.161],
+      Hp1: [-1.256, -0.536, -0.39], Hp2: [0.778, -0.996, -0.647], Hp3: [0.021, -0.621, 1.277],
+      H1a: [2.461, -0.572, 0.23], H1b: [4.319, -0.572, 0.23], H2a: [4.319, 1.821, 0.327], H2b: [2.461, 1.821, 0.327]
+    };
+    reg({
+      id: 'wittig', titolo: ['Olefinazione di Wittig: l\'ossafosfetano a quattro', 'Wittig olefination: the four-membered oxaphosphetane'], eq: 'R₃P=CH₂ + O=CH₂ → [ossafosfetano] → CH₂=CH₂ + R₃P=O', N: 2,
+      atomi: atomi, legami: legami,
+      geom: function (x) {
+        var A = x <= 1 ? R : MID, B = x <= 1 ? MID : PR;
+        var u = x <= 1 ? N(x, [[0, 0], [1, 1]]) : N(x, [[1, 0], [2, 1]]);
+        var pos = {};
+        Object.keys(A).forEach(function (c) { pos[c] = lerp(A[c], B[c], u); });
+        var o = {
+          'P-C1': N(x, [[0, 2], [1, 1], [1.6, 0], [2, 0]]),
+          'C2-O': N(x, [[0, 2], [1, 1], [1.6, 0], [2, 0]]),
+          'C1-C2': N(x, [[0, 0], [0.4, 0], [1, 1], [2, 2]]),
+          'O-P': N(x, [[0, 0], [0.4, 0], [1, 1], [2, 2]])
+        };
+        legami.forEach(function (l) { if (o[l[0] + '-' + l[1]] == null) o[l[0] + '-' + l[1]] = 1; });
+        return { pos: pos, ord: o, car: {} };
+      },
+      frecce: [
+        { da: ['P', 'C1'], a: ['C1', 'C2'], x: [0.1, 0.9] },
+        { da: ['C2', 'O'], a: ['O', 'P'], x: [0.1, 0.9] },
+        { da: ['P', 'C1'], a: ['C1', 'C2'], x: [1.1, 1.9] },
+        { da: ['C2', 'O'], a: ['O', 'P'], x: [1.1, 1.9] }
+      ],
+      energia: [[0, 0, 'ilide + aldeide'], [0.5, 20, 'ET₁‡ [2+2]'], [1, -30, 'ossafosfetano'], [1.5, 45, 'ET₂‡ retro-[2+2]'], [2, -250, 'alchene + ossido di fosfina']],
+      stadi: [[0, 1, ['Il carbanio dell\'ilide (R₃P=CH₂) attacca il carbonio del carbonile mentre l\'ossigeno si lega al fosforo: in un unico passaggio concertato, a forma di [2+2], nasce l\'ossafosfetano, un anello a quattro termini fosforo–carbonio–carbonio–ossigeno. È il passaggio che decide la stereochimica (ilidi non stabilizzate → cis/Z).', 'The ylide carbanion (R₃P=CH₂) attacks the carbonyl carbon while the oxygen bonds to phosphorus: in a single concerted, [2+2]-like step the oxaphosphetane is born, a four-membered phosphorus–carbon–carbon–oxygen ring. This step sets the stereochemistry (non-stabilised ylides → cis/Z).']],
+      [1, 2, ['L\'ossafosfetano collassa in una retro-[2+2]: i legami P–C e C–O si rompono insieme mentre si formano il doppio legame C=C dell\'alchene e il fortissimo doppio legame P=O. È proprio la forza del legame P=O (~545 kJ/mol) a trascinare l\'intera reazione. L\'ossido di fosfina (R₃P=O) è il sottoprodotto.', 'The oxaphosphetane collapses in a retro-[2+2]: the P–C and C–O bonds break together while the alkene C=C double bond and the very strong P=O double bond form. It is the strength of the P=O bond (~545 kJ/mol) that drives the whole reaction. The phosphine oxide (R₃P=O) is the by-product.']]],
+      fonti: ['Clayden', 'Wittig53']
+    });
+  })();
+
   var FONTI = {
+    Wittig53: 'Wittig G., Geissler G. (1953), Justus Liebigs Ann. Chem. 580, 44 — la reazione olefinante ilide + carbonile',
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
     Anslyn: 'Anslyn E. V., Dougherty D. A., Modern Physical Organic Chemistry, University Science Books 2006',
     Markovnikov1870: 'Markovnikov V. V. (1870), Annalen der Chemie und Pharmacie 153, 228',
@@ -758,7 +808,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciassette meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄ e riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Seventeen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄ and the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen).'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciotto meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica) e olefinazione di Wittig (ilide → ossafosfetano → alchene).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Eighteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen) and the Wittig olefination (ylide → oxaphosphetane → alkene).'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };
