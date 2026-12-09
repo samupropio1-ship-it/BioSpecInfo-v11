@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v295` |
-| Commit | `f77146bb2aff9abd93af6c476ee42ac75c5cccd4` |
-| Generato (UTC) | `2026-12-09T09:35:06.250Z` |
+| Versione applicazione | `bsi-v296` |
+| Commit | `6a657f9106fb91e0b615519e3cc90efad0da5314` |
+| Generato (UTC) | `2026-12-09T11:52:33.897Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4771 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4776 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 463 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -271,7 +271,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `94faca5ff61d94ac6ebff26b7ece87de8cfdc34c280b15dc73d9a1f2329c3b32` |
+| `index.html` | `f1634b52c2dc4c2c8097b7663178d29bd217e1832233afdfb983184f2416e090` |
 | `bsi-ai-hub.js` | `99e2d09eaef4d668323030931833bcf1f367fd1c6c68d009dfb4dc0a8c03c4a1` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -468,7 +468,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `1029741bba6c7b49d8271150c6cfa24fa320b85e147fa3c3afbb992d024319ed` |
+| `sw.js` | `80d68db485dc335023eb500bd083905a33b7748bca97f0372f07904cad83244f` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +528,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-09T09:35:06.250Z._
+_Generato il 2026-12-09T11:52:33.897Z._
