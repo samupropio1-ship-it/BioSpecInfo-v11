@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v302` |
+| **Version described** | `bsi-v303` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -148,7 +148,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 | `test_cosmo` | **The cosmic simulations** (v258 and v260, 44 checks: also the scale and the Sun): Morse at 74.1 pm, D₀ 4.48 eV, LCAO cloud; b_crit, weak field, logarithmic orbits, ΔE/E; Bessel, Freeman, flat curve, escaping stars without halo; N-body and bound moon; then every simulation on the page on a phone |
 | `test_spaccato` | **The stellar cutaways** (v260 and v261, 113 checks: 23 events, the computed numbers of the new ones, the live chart in the frame): compositions summing to 100 and displayed percentages summing to exactly 100, increasing times, every reaction balanced in A and Z, WHW02 durations, remnant by mass, Bateman for ⁵⁶Ni, Ia and kilonova light, BBN, ²⁶Al heat, closed box; then the nine scenarios on the phone (drawing, donut, legend, clock, finale), the mass slider, «reduce motion», no automatic opening |
 | `test_voce_microfono` | **The voice with the sentinel on** (v261, 20 checks): a fake recogniser and synthesiser, as on Android (a sentence spoken with the microphone on stays silent); for console, chat and quality voice the microphone stops before the first sentence, at least 300 ms pass, no sentence is silent, all four are spoken, the sentinel does not restart while speaking and restarts afterwards; with no sentinel the voice starts at once |
-| `test_meccanismi3d` | **The 3D mechanisms** (v262, 47 checks since v300, 49 since v302): for the twenty mechanisms constant total charge, typical bonds at the ends (including the Cr–O pair of alcohol oxidation), non-bonded atoms apart, arrows on real atoms, transition states at the maxima; SN2 Walden inversion (109.5° → 70.5°), antiperiplanar H and Br in E2, the measured Diels–Alder and chlorination values; then every mechanism on the phone with the live profile |
+| `test_meccanismi3d` | **The 3D mechanisms** (v262, 47 checks since v300, 49 since v302, 51 since v303): for the twenty-one mechanisms constant total charge, typical bonds at the ends (including the Cr–O pair of alcohol oxidation and the Pd–P/Pd–C/Pd–Br, B–C and B–Br pairs of the cross-coupling catalytic cycle), non-bonded atoms apart, arrows on real atoms, transition states at the maxima; SN2 Walden inversion (109.5° → 70.5°), antiperiplanar H and Br in E2, the measured Diels–Alder and chlorination values; then every mechanism on the phone with the live profile |
 | `test_animmat` | **The maths animations** (v262, 23 checks): Gibbs 1.179, Riemann ∝ 1/n², Taylor below Lagrange, secant → 1, Galton, Buffon, Fibonacci → φ, (1 + 1/n)ⁿ → e; then the nine animations on the phone with the HUD |
 | `test_voce_elevenlabs` | **The ElevenLabs voice** (v263, 24 checks): a fake ElevenLabs server with real audio; correct request (voice, xi-api-key, model, «ultron» style, mp3), parameters clamped, long texts in chunks with previous_text/next_text and the next chunk downloaded while the first plays, cache, queue, interruption, 401 → system fallback, 429 → retry, proxy with no key, microphone released, chat and panel |
 | `test_biolab3d` | **The Biochemistry 3D Lab** (v264, 54 checks): carbons conserved in all 46 steps of the seven pathways, the course balances (glycolysis, PDH, Krebs, β-oxidation, C8 = 50, C16 = 106, glucose 30/32), where the CO₂ comes from, the four inhibitors and Lineweaver–Burk, allostery, the ATP synthase rotor (8 H⁺ and 3 ATP per turn, L/T/O states), oxygraph (ADP, oligomycin, DNP, cyanide), 12 chapters; then the four tabs on a phone: the rotor turns and the counters follow its angle, oligomycin stops it, counted products match Michaelis–Menten, every pathway reaches its end with the right tally, theory and quiz, Spectra's tool |
@@ -1070,4 +1070,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v302`._
+_Document updated to version `bsi-v303`._
