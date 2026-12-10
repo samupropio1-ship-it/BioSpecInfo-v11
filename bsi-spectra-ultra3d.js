@@ -284,11 +284,30 @@
       this.pulseWave(8 + Math.floor(Math.random() * 14), 8 + Math.floor(Math.random() * 14), 0.75);
     }
 
+    // Bagliore additivo (bloom): dove i punti/le linee luminose si sovrappongono la luce si
+    // somma, come in una vera resa a lunga esposizione. Il fondo con scia resta normale.
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
     if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
     else if (this.mode === "pes3d") this.drawPES3D(ctx, w, h, lvl);
     else this.drawSpectrum3D(ctx, w, h, lvl);
+    ctx.restore();
+  };
+
+  // Luce di un punto 3D: un piccolo alone radiale (glow) la cui brillantezza cresce con la
+  // vicinanza (persp) e con la voce. Dà profondità e un aspetto più «reale» alle sfere di luce.
+  Spectra3DEngine.prototype.lume = function (ctx, px, py, rad, col, persp, lvl) {
+    var R = rad * (1.6 + 0.8 * persp);
+    var gr = ctx.createRadialGradient(px, py, 0, px, py, R);
+    gr.addColorStop(0, col.replace("ALPHA", (0.95 * (0.5 + 0.5 * persp)).toFixed(3)));
+    gr.addColorStop(0.45, col.replace("ALPHA", (0.35 * (0.4 + 0.6 * persp)).toFixed(3)));
+    gr.addColorStop(1, col.replace("ALPHA", "0"));
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.arc(px, py, R, 0, Math.PI * 2);
+    ctx.fill();
   };
 
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
@@ -306,16 +325,15 @@
     pts.sort(function (a, b) { return b.p.depth - a.p.depth; });
     for (i = 0; i < pts.length; i++) {
       var it = pts[i];
-      ctx.beginPath();
-      ctx.fillStyle = it.lobe >= 0 ? "rgba(56, 189, 248, 0.9)" : "rgba(251, 146, 60, 0.9)";
-      var rad = Math.max(1.2, (2.1 + lvl * 1.6) * it.p.persp);
-      ctx.arc(it.p.px, it.p.py, rad, 0, Math.PI * 2);
-      ctx.fill();
+      var col = it.lobe >= 0 ? "rgba(56, 189, 248, ALPHA)" : "rgba(251, 146, 60, ALPHA)";
+      var rad = Math.max(1.1, (2.0 + lvl * 1.6) * it.p.persp);
+      this.lume(ctx, it.p.px, it.p.py, rad, col, it.p.persp, lvl);
     }
   };
 
   Spectra3DEngine.prototype.drawWave3D = function (ctx, w, h, lvl) {
     var n = this.n, scale = Math.min(w, h) * 0.36;
+    ctx.shadowBlur = 7 + lvl * 6; ctx.shadowColor = "rgba(56,189,248,0.8)";
     for (var i = 1; i < n - 1; i += 2) {
       ctx.beginPath();
       for (var j = 1; j < n - 1; j++) {
@@ -325,10 +343,11 @@
         var p = this.project3D(nx * 1.25, ny, nz * 1.25, w, h, scale);
         if (j === 1) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
       }
-      ctx.strokeStyle = i % 4 === 1 ? "rgba(45, 212, 191, 0.85)" : "rgba(56, 189, 248, 0.52)";
-      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = i % 4 === 1 ? "rgba(45, 212, 191, 0.9)" : "rgba(56, 189, 248, 0.58)";
+      ctx.lineWidth = 1.35;
       ctx.stroke();
     }
+    ctx.shadowBlur = 0;
   };
 
   Spectra3DEngine.prototype.drawCosmicJets3D = function (ctx, w, h, lvl) {
@@ -341,15 +360,14 @@
       var y = pt.z * (0.85 + lvl * 0.35);
       var z = r * Math.sin(pt.angle);
       var p = this.project3D(x, y, z, w, h, scale);
-      ctx.beginPath();
-      ctx.fillStyle = y >= 0 ? "rgba(125, 211, 252, 0.85)" : "rgba(253, 186, 116, 0.85)";
-      ctx.arc(p.px, p.py, Math.max(1.1, 2.0 * p.persp), 0, Math.PI * 2);
-      ctx.fill();
+      var col = y >= 0 ? "rgba(125, 211, 252, ALPHA)" : "rgba(253, 186, 116, ALPHA)";
+      this.lume(ctx, p.px, p.py, Math.max(1.0, 1.9 * p.persp), col, p.persp, lvl);
     }
   };
 
   Spectra3DEngine.prototype.drawPES3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.34;
+    ctx.shadowBlur = 8 + lvl * 6; ctx.shadowColor = "rgba(192,132,252,0.75)";
     for (var i = -12; i <= 12; i += 2) {
       ctx.beginPath();
       for (var j = -12; j <= 12; j++) {
@@ -360,14 +378,16 @@
         var p = this.project3D(x * 1.25, y, z * 1.25, w, h, scale);
         if (j === -12) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
       }
-      ctx.strokeStyle = "rgba(192, 132, 252, 0.78)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.82)";
+      ctx.lineWidth = 1.3;
       ctx.stroke();
     }
+    ctx.shadowBlur = 0;
   };
 
   Spectra3DEngine.prototype.drawSpectrum3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.35, lines = 12;
+    ctx.shadowBlur = 7 + lvl * 6; ctx.shadowColor = "rgba(56,189,248,0.7)";
     for (var l = 0; l < lines; l++) {
       var zNorm = (l / (lines - 1)) * 2 - 1;
       var decay = Math.exp(-Math.pow((l - 2) / 5.5, 2));
@@ -382,10 +402,11 @@
         var p = this.project3D(xNorm * 1.2, yNorm, zNorm * 0.9, w, h, scale);
         if (s === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
       }
-      ctx.strokeStyle = l % 2 === 0 ? "rgba(56, 189, 248, 0.85)" : "rgba(52, 211, 153, 0.65)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = l % 2 === 0 ? "rgba(56, 189, 248, 0.9)" : "rgba(52, 211, 153, 0.7)";
+      ctx.lineWidth = 1.3;
       ctx.stroke();
     }
+    ctx.shadowBlur = 0;
   };
 
   // ============================================================================

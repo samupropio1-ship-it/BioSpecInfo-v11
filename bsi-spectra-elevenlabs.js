@@ -34,9 +34,13 @@
 
   /* ═══ impostazioni ═══════════════════════════════════════════════════════ */
   var API = 'https://api.elevenlabs.io';
-  /** I tre stili. «ultron»: freddo e controllato; «minaccioso»: più lento, più teatrale; «chiaro»: per spiegazioni lunghe. */
+  /** Gli stili. «ultron»: freddo e controllato; «minaccioso»: più lento, più teatrale; «chiaro»:
+      per spiegazioni lunghe; «realistico» (v305): il più naturale e umano — stabilità media per
+      lasciare respiro e intonazione, stile un po' più alto per l'espressività, speaker boost e
+      ritmo quasi naturale; è la scelta consigliata per la voce «vera». */
   var PRESET = {
     ultron:     { stability: 0.60, similarity_boost: 0.85, style: 0.25, use_speaker_boost: true, speed: 0.93 },
+    realistico: { stability: 0.50, similarity_boost: 0.80, style: 0.32, use_speaker_boost: true, speed: 0.98 },
     minaccioso: { stability: 0.48, similarity_boost: 0.85, style: 0.42, use_speaker_boost: true, speed: 0.88 },
     chiaro:     { stability: 0.72, similarity_boost: 0.80, style: 0.10, use_speaker_boost: true, speed: 1.00 }
   };
@@ -113,7 +117,7 @@
    *   onInizio(testo), onFine(esito), onErrore(err), onEnergia(0…1), onPezzo(i, n)
    */
   function VoceSpectra(opz) {
-    this.opz = Object.assign({ modalita: 'diretta', modelId: 'eleven_multilingual_v2', preset: 'ultron', outputFormat: 'mp3_44100_128', ripiego: true, cache: true, lingua: 'it' }, opz || {});
+    this.opz = Object.assign({ modalita: 'diretta', modelId: 'eleven_multilingual_v2', preset: 'realistico', outputFormat: 'mp3_44100_128', ripiego: true, cache: true, lingua: 'it' }, opz || {});
     this.coda = []; this.corrente = null; this.cache = new Map(); this.ac = null; this.analizzatore = null; this.volume = 1;
   }
   VoceSpectra.PRESET = PRESET; VoceSpectra.MODELLI = MODELLI;
@@ -308,7 +312,7 @@
     var s = {}; try { s = JSON.parse(g.localStorage.getItem(CHIAVE_IMPOSTAZIONI) || '{}') || {}; } catch (e) { }
     var chiave = null; try { var k = JSON.parse(g.localStorage.getItem('bsi_api_keys') || '{}'); chiave = k && k.elevenlabs ? String(k.elevenlabs) : null; } catch (e) { }
     var proxy = ''; try { proxy = g.localStorage.getItem('bsi_proxy_url') || g.BSI_PROXY_URL || ''; } catch (e) { }
-    return { attiva: s.attiva !== false, voiceId: s.voiceId || VOCE_PREDEFINITA, preset: PRESET[s.preset] ? s.preset : 'ultron', modelId: MODELLI[s.modelId] ? s.modelId : 'eleven_multilingual_v2', qualita: FORMATI[s.qualita] ? s.qualita : 'mp3_44100_128', viaProxy: !!s.viaProxy, apiKey: chiave, proxy: proxy.replace(/\/+$/, '') };
+    return { attiva: s.attiva !== false, voiceId: s.voiceId || VOCE_PREDEFINITA, preset: PRESET[s.preset] ? s.preset : 'realistico', modelId: MODELLI[s.modelId] ? s.modelId : 'eleven_multilingual_v2', qualita: FORMATI[s.qualita] ? s.qualita : 'mp3_44100_128', viaProxy: !!s.viaProxy, apiKey: chiave, proxy: proxy.replace(/\/+$/, '') };
   }
   function salvaImpostazioni(nuove) {
     var s = {}; try { s = JSON.parse(g.localStorage.getItem(CHIAVE_IMPOSTAZIONI) || '{}') || {}; } catch (e) { }
@@ -340,7 +344,7 @@
         '#bsiEL-pannello .riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#bsiEL-pannello button{min-height:40px;border-radius:9px;border:1px solid #2a4a6e;background:#0a1b2e;color:#e6f2ff;font:600 14px system-ui;padding:6px 14px;cursor:pointer}#bsiEL-pannello button.si{background:#00c9b7;color:#04121c;border-color:#00c9b7}#bsiEL-pannello .stato{margin-top:10px;min-height:20px;color:#ffd24a;font-size:13px}#bsiEL-pannello .nota{color:#9fb3c8;font-size:12px}';
       D.head.appendChild(st); }
     var s = leggiImpostazioni(), P = D.createElement('div'); P.id = 'bsiEL-pannello'; P.setAttribute('role', 'dialog'); P.setAttribute('aria-modal', 'true'); P.setAttribute('aria-label', 'Voce di Spectra con ElevenLabs');
-    var opzP = Object.keys(PRESET).map(function (k) { return '<option value="' + k + '"' + (k === s.preset ? ' selected' : '') + '>' + { ultron: 'Fredda e controllata (consigliata)', minaccioso: 'Più lenta e teatrale', chiaro: 'Chiara, per spiegazioni lunghe' }[k] + '</option>'; }).join('');
+    var opzP = Object.keys(PRESET).map(function (k) { return '<option value="' + k + '"' + (k === s.preset ? ' selected' : '') + '>' + { realistico: 'Realistica e naturale (consigliata)', ultron: 'Fredda e controllata', minaccioso: 'Più lenta e teatrale', chiaro: 'Chiara, per spiegazioni lunghe' }[k] + '</option>'; }).join('');
     var opzM = Object.keys(MODELLI).map(function (k) { return '<option value="' + k + '"' + (k === s.modelId ? ' selected' : '') + '>' + MODELLI[k] + '</option>'; }).join('');
     P.innerHTML = '<div class="box"><h3>🎙️ La voce di Spectra (ElevenLabs)</h3><div class="nota">Una voce progettata su ElevenLabs al posto della sintesi del telefono. La chiave resta solo su questo dispositivo, oppure sul proxy.</div>' +
       '<label><input type="checkbox" id="bsiEL-attiva"' + (s.attiva ? ' checked' : '') + '> Usa la voce ElevenLabs</label>' +

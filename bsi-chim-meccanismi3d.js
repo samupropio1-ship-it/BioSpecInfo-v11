@@ -793,17 +793,23 @@
   function motore(S, T, m, opz) {
     opz = opz || {};
     var radice = new T.Group(), G0 = m.geom(0); S.aggiungi(radice);
-    var atomi = {}, geoS = new T.SphereGeometry(1, 28, 20);
+    /* v305: sfere più lisce e materiale «fisico» con vernice lucida (clearcoat): gli atomi
+       prendono un riflesso speculare netto, come i modelli ball-and-stick reali. */
+    var atomi = {}, geoS = new T.SphereGeometry(1, 48, 36);
+    var MatAtomo = T.MeshPhysicalMaterial || T.MeshStandardMaterial;
     Object.keys(m.atomi).forEach(function (id) {
-      var el = m.atomi[id], c = CPK[el] || CPK.C, mesh = new T.Mesh(geoS, new T.MeshStandardMaterial({ color: c[0], roughness: 0.35, metalness: 0.08, emissive: c[0], emissiveIntensity: 0.12, transparent: true }));
+      var el = m.atomi[id], c = CPK[el] || CPK.C;
+      var ma = new MatAtomo({ color: c[0], roughness: 0.26, metalness: 0.0, emissive: c[0], emissiveIntensity: 0.10, transparent: true });
+      if (T.MeshPhysicalMaterial) { ma.clearcoat = 0.75; ma.clearcoatRoughness = 0.26; try { ma.reflectivity = 0.42; } catch (e) { } }
+      var mesh = new T.Mesh(geoS, ma);
       mesh.scale.setScalar(c[1]); radice.add(mesh);
       var et = ETICH[el] ? sprite(T, ETICH[el], '#ffffff', 0.34) : null; if (et) radice.add(et);
       var car = sprite(T, '+', '#ffd24a', 0.42); car.visible = false; radice.add(car);
       atomi[id] = { el: el, mesh: mesh, et: et, car: car, segno: 0 };
     });
-    var geoC = new T.CylinderGeometry(1, 1, 1, 14, 1), legami = [], Y = new T.Vector3(0, 1, 0);
+    var geoC = new T.CylinderGeometry(1, 1, 1, 24, 1), legami = [], Y = new T.Vector3(0, 1, 0);
     m.legami.forEach(function (l) {
-      var mat = function (op) { return new T.MeshStandardMaterial({ color: '#c9d3df', roughness: 0.5, metalness: 0.05, transparent: true, opacity: op }); };
+      var mat = function (op) { return new T.MeshStandardMaterial({ color: '#cfdae8', roughness: 0.33, metalness: 0.18, transparent: true, opacity: op }); };
       var a = new T.Mesh(geoC, mat(1)), b = new T.Mesh(geoC, mat(1)), tr = [];
       for (var k = 0; k < 4; k++) { var s0 = new T.Mesh(geoC, new T.MeshBasicMaterial({ color: '#9fe7ff', transparent: true, opacity: 0.9 })); radice.add(s0); tr.push(s0); }
       radice.add(a); radice.add(b); legami.push({ id: idLegame(l), a: l[0], b: l[1], m1: a, m2: b, tr: tr });
@@ -883,7 +889,7 @@
     L3.caricaThree().then(function () {
       if (!vivo) return; var T = g.THREE, largo = (g.innerWidth || 400) > 900;
       var S = new L3.Scena(palco, largo ? 0.6 : 1.25); palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x04070f, 1);
-      if (S.cinema) try { S.cinema({ forza: 0.4, soglia: 0.7, vignetta: 0.3, esposizione: 1.0 }); } catch (e) { }
+      if (S.cinema) try { S.cinema({ forza: 0.52, soglia: 0.66, vignetta: 0.32, esposizione: 1.06 }); } catch (e) { }
       var tit = F.el('div', { 'class': 'bsiM3-tit' }); tit.innerHTML = F.tt(m.titolo) + '<small>' + m.eq + '</small>'; S.box.appendChild(tit);
       var cv = D.createElement('canvas'); cv.className = 'bsiM3-vivo'; cv.setAttribute('role', 'img'); S.box.appendChild(cv); var q = cv.getContext('2d'), Wc = 0, Hc = 0;
       M3 = motore(S, T, m, opz);

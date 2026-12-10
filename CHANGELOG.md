@@ -7,6 +7,31 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v305] — 2026-12-10
+
+**✨ Animazioni e voce al massimo del realismo**
+
+Potenziamento trasversale del realismo, su richiesta: le animazioni 3D e la voce di Spectra
+diventano più vive e naturali. (Questa versione arriva su main INSIEME alla v304: Spectra Ultra-3D
+e il realismo sono pubblicati in un unico rilascio.)
+
+- **Film 3D dei meccanismi più realistici.** Gli atomi ora sono sfere lisce con **materiale fisico a
+  vernice lucida** (clearcoat): un riflesso speculare netto e un'ombreggiatura morbida, come i modelli
+  ball-and-stick reali. Sfere molto più suddivise (nessuna sfaccettatura), legami con un filo di
+  lucentezza metallica, e una resa «cinema» più ricca (bagliore e tono ACES spinti un po' di più).
+  Nessun numero della chimica è cambiato: geometrie, cariche ed energie restano identiche e verificate.
+- **Spectra Ultra-3D più luminoso.** Le cinque modalità (orbitali, onda, getti, PES, spettro) ora
+  usano un **bagliore additivo** (bloom) e profondità: i punti di luce hanno un alone radiale che
+  cresce con la vicinanza, le linee hanno un velo di luce. L'effetto è una resa a lunga esposizione,
+  molto più «reale», mantenendo il buon comportamento (riduci movimento, stop quando non è visibile).
+- **Voce più naturale per impostazione predefinita.** Il nuovo stile **«realistico»** della voce
+  ElevenLabs (stabilità media, più espressività, speaker boost, ritmo quasi naturale) diventa la
+  scelta predefinita e consigliata; lo stile «ultron», freddo e controllato, resta disponibile. La
+  voce del sistema continua con intonazione e ritmo naturali (pitch e rate a 1, dalla v293).
+- **Verifica.** Tutti i banchi restano verdi (134); il banco della voce ElevenLabs verifica anche lo
+  stile predefinito «realistico».
+
+---
 ## [bsi-v304] — 2026-12-10
 
 **🧊 Nuova sezione: «Spectra Ultra-3D» — motore 3D a cinque modalità, cinque argomenti di spettroscopia e quiz**

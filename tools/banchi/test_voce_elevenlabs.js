@@ -92,6 +92,8 @@ function vero(d, c) { att(d, true, !!c); }
     errori = []; window.__chiamate.length = 0; window.__risposte = [429]; o.r429 = await V.parla('Una frase nuova per il caso 429.'); o.n429 = window.__chiamate.length;
     /* 7. parametri fuori dai limiti */
     o.stretti = E.impostazioniVoce(E.PRESET.ultron, { stability: 9, speed: 0.1, style: -3 });
+    /* 7b. (v305) lo stile predefinito «realistico», più naturale */
+    o.realistico = E.impostazioniVoce(E.PRESET.realistico, {});
     /* 8. proxy: nessuna chiave in uscita */
     localStorage.setItem('bsi_proxy_url', 'https://proxy.prova'); E.salvaImpostazioni({ viaProxy: true }); window.__chiamate.length = 0;
     o.rProxy = await E.voce().parla('Frase dal proxy, senza chiave.'); const cp = window.__chiamate[0] || {}; o.proxyUrl = cp.url; o.proxyChiave = cp.h && cp.h['xi-api-key']; o.proxyCorpo = cp.corpo && Object.keys(cp.corpo).sort().join(',');
@@ -112,6 +114,7 @@ function vero(d, c) { att(d, true, !!c); }
   att('URL: voce scelta e mp3 44,1 kHz 128 kbps', 'https://api.elevenlabs.io/v1/text-to-speech/VOCE123?output_format=mp3_44100_128', r.url);
   att('header xi-api-key', 'sk_prova_finta', r.chiave);
   att('modello e stile «ultron» (stability, similarity_boost, style, speed, speaker boost)', 'eleven_multilingual_v2 0.6 0.85 0.25 0.93 true', [r.corpo.model_id, r.corpo.voice_settings.stability, r.corpo.voice_settings.similarity_boost, r.corpo.voice_settings.style, r.corpo.voice_settings.speed, r.corpo.voice_settings.use_speaker_boost].join(' '));
+  att('(v305) lo stile predefinito «realistico» è più naturale (stability, similarity_boost, style, speed, speaker boost)', '0.5 0.8 0.32 0.98 true', [r.realistico.stability, r.realistico.similarity_boost, r.realistico.style, r.realistico.speed, r.realistico.use_speaker_boost].join(' '));
   att('parametri fuori dai limiti stretti a [0, 1] e speed a [0,7, 1,2]', '1 0.7 0', [r.stretti.stability, r.stretti.speed, r.stretti.style].join(' '));
   console.log('\n── Testi lunghi, cache, coda ──');
   vero('una frase di ' + 'Ho completato l\'analisi dei tuoi dati. '.repeat(18).length + ' caratteri in ' + r.n1 + ' pezzi; il primo porta next_text, il secondo previous_text', r.n1 >= 2 && r.next === 1 && r.prev > 0);
