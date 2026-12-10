@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v303` |
-| Commit | `ad94bc1380a05c90cf1e0255e9137418ab4ddc9e` |
-| Generated (UTC) | `2026-12-10T14:13:30.934Z` |
+| Application version | `bsi-v304` |
+| Commit | `93add8015d3ba68e200c4aaaf608d8f5f1cfd1e8` |
+| Generated (UTC) | `2026-12-10T19:03:31.263Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4780 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4781 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 464 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -227,6 +227,7 @@ availability.
 | `bsi-spectra-voce.js` | 29 kB | Spectra's voice: TTS audio (with an OpenAI key) through a Web Audio chain (bass, metal, room) and lip-sync from the audio; falls back to browser synthesis. |
 | `bsi-spectra-corpo.js` | 49 kB | Body driver for any humanoid avatar (bones, ARKit blendshapes, black hair, gaze, gestures, walking, sitting) and a rigged test mannequin. |
 | `bsi-spectra-olointerattivo.js` | 76 kB | Spectra's interactive hologram: IR/¹H/¹³C/mass/UV spectra of reference molecules or of a written trace with each signal assigned; universe with NASA data, Kepler and vis-viva; maths and physics with the assistant's working; every step explained aloud and in writing. |
+| `bsi-spectra-ultra3d.js` | 27 kB | Spectra Ultra-3D («🧊 Spectra Ultra-3D» section): a 3D canvas engine with finger/mouse orbital camera and zoom, five voice-reactive modes (molecular orbitals, damped 30×30 finite-difference wave, particle jets/flow, potential-energy surface, 3D IR/¹H-NMR/FID spectrum), five spectroscopy topics (J couplings and diastereotopicity, Hooke's law and carbonyl conjugation, McLafferty and the tropylium ion, anti/syn selectivity and Zaitsev/Hofmann, FID and Fourier transform) with a quiz. Wired to the app's voice (BSISpectraLive.parla) with no second speech engine; animation runs in the shared engine (respects reduced motion, stops when not visible). |
 | `bsi-spectra-esplora.js` | 42 kB | «⚡ Explore with Spectra»: one section per subject in the style of explorable lessons, ten chapters from high school to advanced PhD with prediction, a recomputing slider, live view in the hologram and full explanation. |
 | `bsi-spectra-spiega.js` | 36 kB | «🧠 Explain»: the complete, exhaustive explanation of chemistry, physics and mathematics from high school to advanced PhD, including what is on screen (text, values, tables and an image of spectra, graphs and 3D scenes); without a model it shows what the app knows on its own. |
 | `bsi-spectra-ragiona.js` | 16 kB | «🧠 Spectra Reasons» (idea from jarvis-base, MIT): a deep reasoning pass that splits the answer into a short spoken summary and the full written working; uses the user's already-active model and key (bsiLLM + bsiStreamChat), and without a model reasons with the local solver. spectra_ragiona tool and a dedicated panel. |
@@ -271,7 +272,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `0228d95b3aafd7e23a4bd50e4546502d1e18a0ba43ce833c0e5e2c874913776b` |
+| `index.html` | `71f52a6ed66b01b07eda303b5d3897737d5c1f0e5956b78f4bc71c6f2e22bad7` |
 | `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -434,6 +435,7 @@ availability.
 | `bsi-spectra-voce.js` | `0e3433fafbb879e0830310021fcadffe12f3de3cf5694ab0d4a32ba6a7bda200` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
+| `bsi-spectra-ultra3d.js` | `db739dab8a8a80e2f050f310efb722d45a722c3294de67712af78806f8657100` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
 | `bsi-spectra-spiega.js` | `789b3560c1372da180a86a486e9ce26f1d471768d39bd39fe1c6f55b85dc8b95` |
 | `bsi-spectra-ragiona.js` | `836f845229e50d0da078826eecc50b8880001fd49bf567dd6beee6306c7227f9` |
@@ -468,7 +470,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `04d05b40a3cf180d8bd770dfdb4619b083445407f6d3d09194dbbc8f395fc5a3` |
+| `sw.js` | `c1db5055f6906e395b83e2059d8bb8640fc70318b38faf80fc050c0a3055271c` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-10T14:13:30.934Z._
+_Generated on 2026-12-10T19:03:31.263Z._

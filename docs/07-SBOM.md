@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v303` |
-| Commit | `ad94bc1380a05c90cf1e0255e9137418ab4ddc9e` |
-| Generato (UTC) | `2026-12-10T14:13:30.934Z` |
+| Versione applicazione | `bsi-v304` |
+| Commit | `93add8015d3ba68e200c4aaaf608d8f5f1cfd1e8` |
+| Generato (UTC) | `2026-12-10T19:03:31.263Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4780 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4781 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 464 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -227,6 +227,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-voce.js` | 29 kB | Voce di Spectra: audio TTS (con chiave OpenAI) in una catena Web Audio (bassi, metallo, stanza) e labiale dall'audio; ripiego sulla sintesi del browser. |
 | `bsi-spectra-corpo.js` | 49 kB | Driver del corpo di Spectra per qualunque avatar umanoide (ossa, blendshape ARKit, capelli neri, sguardo, gesti, passo, seduta) e manichino riggato di prova. |
 | `bsi-spectra-olointerattivo.js` | 76 kB | Ologramma interattivo di Spectra: spettri IR/¹H/¹³C/massa/UV di molecole di riferimento o della traccia scritta, con attribuzione di ogni segnale; universo con dati NASA, Keplero e vis-viva; matematica e fisica con lo svolgimento dell'assistente; ogni passaggio spiegato a voce e per iscritto. |
+| `bsi-spectra-ultra3d.js` | 27 kB | Spectra Ultra-3D (sezione «🧊 Spectra Ultra-3D»): motore grafico 3D su tela con camera orbitale a dito/mouse e zoom, cinque modalità reattive alla voce (orbitali molecolari, onda smorzata 30×30 a differenze finite, getti/flusso particellare, superficie di energia potenziale, spettro IR/¹H-NMR/FID in 3D), cinque argomenti di spettroscopia (accoppiamenti J e diastereotopia, legge di Hooke e coniugazione del carbonile, McLafferty e ione tropilio, selettività anti/syn e Zaitsev/Hofmann, FID e trasformata di Fourier) con quiz. Cablato alla voce dell'app (BSISpectraLive.parla) senza secondo motore vocale; animazione nel motore comune (rispetta «riduci movimento», si ferma quando non è visibile). |
 | `bsi-spectra-esplora.js` | 42 kB | «⚡ Esplora con Spectra»: una sezione per materia nello stile delle lezioni esplorabili, dieci capitoli dalle superiori al PhD avanzato con previsione, cursore che ricalcola, visione dal vivo nell'ologramma e spiegazione completa. |
 | `bsi-spectra-spiega.js` | 36 kB | «🧠 Spiega»: la spiegazione completa ed esaustiva di chimica, fisica e matematica dalle superiori al PhD avanzato, anche di ciò che è sullo schermo (testo, valori, tabelle e immagine di spettri, grafici e scene 3D); senza modello mostra ciò che l'app sa da sola. |
 | `bsi-spectra-ragiona.js` | 16 kB | «🧠 Spectra Ragiona» (idea da jarvis-base, MIT): un passaggio di ragionamento profondo che divide la risposta in un sommario breve letto a voce e nello svolgimento completo scritto; usa il modello e la chiave già attivi dell'utente (bsiLLM + bsiStreamChat), senza modello ragiona con il risolutore locale. Strumento spectra_ragiona e riquadro dedicato. |
@@ -271,7 +272,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `0228d95b3aafd7e23a4bd50e4546502d1e18a0ba43ce833c0e5e2c874913776b` |
+| `index.html` | `71f52a6ed66b01b07eda303b5d3897737d5c1f0e5956b78f4bc71c6f2e22bad7` |
 | `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -434,6 +435,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-voce.js` | `0e3433fafbb879e0830310021fcadffe12f3de3cf5694ab0d4a32ba6a7bda200` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
+| `bsi-spectra-ultra3d.js` | `db739dab8a8a80e2f050f310efb722d45a722c3294de67712af78806f8657100` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
 | `bsi-spectra-spiega.js` | `789b3560c1372da180a86a486e9ce26f1d471768d39bd39fe1c6f55b85dc8b95` |
 | `bsi-spectra-ragiona.js` | `836f845229e50d0da078826eecc50b8880001fd49bf567dd6beee6306c7227f9` |
@@ -468,7 +470,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `04d05b40a3cf180d8bd770dfdb4619b083445407f6d3d09194dbbc8f395fc5a3` |
+| `sw.js` | `c1db5055f6906e395b83e2059d8bb8640fc70318b38faf80fc050c0a3055271c` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +530,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-10T14:13:30.934Z._
+_Generato il 2026-12-10T19:03:31.263Z._

@@ -7,6 +7,35 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v304] — 2026-12-10
+
+**🧊 Nuova sezione: «Spectra Ultra-3D» — motore 3D a cinque modalità, cinque argomenti di spettroscopia e quiz**
+
+Integra nativamente il modulo Ultra-3D: un motore grafico 3D interattivo su tela, reattivo alla
+voce di Spectra, con cinque argomenti di spettroscopia e un quiz. Preso tutto il valore del modulo
+caricato; tolti i pezzi che litigavano con la voce v301 e con il resto dell'app.
+
+- **Nuova sezione «🧊 Spectra Ultra-3D»** (`bsi-spectra-ultra3d.js`), raggiungibile dal menu accanto
+  al Laboratorio 3D. Camera orbitale che si ruota con il dito o il mouse e si ingrandisce con la
+  rotellina; **cinque modalità**: orbitali molecolari (lobi +/−), onda smorzata 30×30 a differenze
+  finite con impulsi radiali, getti/flusso particellare, superficie di energia potenziale (PES) e
+  spettro IR/¹H-NMR/FID in 3D. Le modalità **reagiscono alla voce** di Spectra mentre parla.
+- **Cinque argomenti scientifici** con riassunto, voce e quiz: accoppiamenti spin-spin, costanti J e
+  diastereotopia (NMR/Karplus); frequenze C=O, coniugazione e legge di Hooke (FT-IR); McLafferty,
+  ione tropilio *m/z* 91 e regola dell'azoto (EI-MS); selettività anti/syn e Zaitsev/Hofmann (chimica
+  organica); segnale FID e trasformata di Fourier (spettroscopia).
+- **Una sola voce.** «🔊 Voce 3D» e il quiz parlano **attraverso la voce dell'app**
+  (`BSISpectraLive.parla`, la voce v301 con lingua e qualità già decise): niente secondo motore
+  vocale, niente `speechSynthesis` parallelo.
+- **Niente intrusioni.** Rimossi — rispetto al modulo originale — il pulsante e il pannello flottanti
+  fissi, lo sblocco audio con ascoltatori globali e la **cattura dei clic su tutto il documento** (il
+  «dirottamento della campana»): cliccare un qualunque pulsante dell'app non fa più partire la voce.
+- **Buon cittadino.** L'animazione gira nel motore comune delle sezioni di fisica: rispetta «riduci
+  movimento», si ferma quando la scheda non è visibile (batteria) e ha i controlli ⏸/▶ e velocità.
+- **Verifica.** Nuovo banco **`test_spectraultra3d`** (28 controlli): la batteria passa da **133 a 134
+  banchi**. Aggiornati SBOM e documentazione dei test (IT/EN).
+
+---
 ## [bsi-v303] — 2026-12-10
 
 **🎬 Nuovo film 3D: il ciclo catalitico al palladio del cross-coupling**

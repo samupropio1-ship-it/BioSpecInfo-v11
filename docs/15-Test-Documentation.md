@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v303` |
+| **Versione descritta** | `bsi-v304` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**133 banchi**, raggruppati per ciò che dimostrano.
+**134 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -344,7 +344,21 @@ controlli già presenti prima della v238.
 `test_spectra238` · `test_lezione` · `test_spectra_studio` · `test_spectra_rig` ·
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
-`test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore`
+`test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_spectraultra3d` — 28 controlli (v304).** La sezione «🧊 Spectra
+Ultra-3D»: un motore grafico 3D su tela con cinque modalità (orbitale, onda 3D,
+getti/flusso, superficie di energia potenziale, spettro 3D), cinque argomenti di
+spettroscopia (NMR/Karplus, IR/Hooke, MS/McLafferty, selettività, FID) e un
+quiz. Il banco pretende che il modulo sia integrato NATIVAMENTE: la sezione è
+registrata in `BSIFisica` e si apre dal menu, la tela disegna davvero, i pulsanti
+cambiano la modalità, il selettore aggiorna riassunto e modalità, «Voce 3D» parla
+**attraverso la voce dell'app** (`BSISpectraLive.parla`) senza aprire un secondo
+motore vocale (`speechSynthesis.speak` non chiamato dal modulo), il Quiz pronuncia
+la domanda e colora di verde la risposta giusta. E pretende che NON ci sia alcun
+pulsante o pannello flottante fisso né alcuna cattura dei clic su tutto il
+documento: cliccare un altro pulsante dell'app non fa parlare il modulo. Nessun
+errore JavaScript.
 
 **`test_spectra238` — 66 controlli.** Nasce da segnalazioni fatte con una
 schermata dal telefono: con l'app installata la barra di stato e i tasti di
@@ -1095,4 +1109,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v303`._
+_Documento aggiornato alla versione `bsi-v304`._

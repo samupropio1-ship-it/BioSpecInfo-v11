@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v303` |
+| **Version described** | `bsi-v304` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**133 benches**, grouped by what they demonstrate.
+**134 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -330,7 +330,20 @@ existed before v238.
 `test_spectra238` · `test_lezione` · `test_spectra_studio` · `test_spectra_rig` ·
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
-`test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore`
+`test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_spectraultra3d` — 28 checks (v304).** The «🧊 Spectra Ultra-3D»
+section: a 3D canvas engine with five modes (orbital, 3D wave, jets/flow,
+potential-energy surface, 3D spectrum), five spectroscopy topics (NMR/Karplus,
+IR/Hooke, MS/McLafferty, selectivity, FID) and a quiz. The bench requires the
+module to be integrated NATIVELY: the section is registered in `BSIFisica` and
+opens from the menu, the canvas really draws, the buttons change the mode, the
+selector updates summary and mode, «3D Voice» speaks **through the app's voice**
+(`BSISpectraLive.parla`) without opening a second speech engine
+(`speechSynthesis.speak` not called by the module), and the Quiz speaks the
+question and turns the correct answer green. It also requires that there be NO
+fixed floating button or panel and NO document-wide click capture: clicking
+another app button does not make the module speak. No JavaScript errors.
 
 **`test_spectra238` — 66 checks.** It comes from reports made with a phone
 screenshot: with the app installed, Android's status bar and navigation keys
@@ -1070,4 +1083,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v303`._
+_Document updated to version `bsi-v304`._

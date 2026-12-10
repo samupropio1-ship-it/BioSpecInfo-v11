@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+/* ═══════════════════════════════════════════════════════════════════════════
+   test_spectraultra3d — la sezione «🧊 Spectra Ultra-3D» (bsi-spectra-ultra3d.js)
+
+   PERCHE' QUESTO BANCO ESISTE
+
+   La v304 porta nell'app il modulo Ultra-3D caricato dall'autore: un motore
+   grafico 3D su tela con cinque modalità (orbitale, onda 3D, getti/flusso,
+   superficie di energia potenziale, spettro 3D), cinque argomenti di
+   spettroscopia (NMR/Karplus, IR/Hooke, MS/McLafferty, selettività, FID) e un
+   quiz. È stato integrato NATIVAMENTE, togliendo i pezzi che litigavano con la
+   voce v301 e col resto dell'app. Questo banco pretende che l'integrazione sia
+   quella giusta, cioè:
+
+   · il modulo esiste, espone cinque argomenti e il costruttore del motore;
+   · la sezione «sultra3d» è registrata in BSIFisica e si apre dal menu reale;
+   · la tela DISEGNA davvero (pixel non uniformi mentre l'animazione gira);
+   · i cinque pulsanti di modalità cambiano engine.mode;
+   · il selettore d'argomento aggiorna riassunto e modalità;
+   · «Voce 3D» parla attraverso la voce dell'app (window.BSISpectraLive.parla)
+     e NON apre un secondo motore vocale (speechSynthesis.speak non chiamato
+     direttamente dal modulo);
+   · il Quiz mostra domanda e opzioni, pronuncia la domanda e colora di verde
+     la risposta giusta;
+   · NON c'è nessun pulsante/pannello flottante fisso e NESSUNA cattura dei
+     clic su tutto il documento: cliccare un altro pulsante dell'app non fa
+     parlare il modulo;
+   · nessun errore JavaScript.
+
+   NON PROVATO: l'audio che si sente davvero e il tocco del dito su un telefono.
+
+   USO   node tools/banchi/test_spectraultra3d.js    (serve un server su :8899)
+   ═══════════════════════════════════════════════════════════════════════════ */
+'use strict';
+const path = require('path');
+const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright-core'));
+const BASE = (process.env.BSI_URL_BASE || 'http://127.0.0.1:8899/').replace('127.0.0.1', 'localhost');
+const CHROME = process.env.BSI_CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+
+let ok = 0, ko = 0;
+function att(d, a, v) { if (String(a) === String(v)) { ok++; console.log('  ✓ ' + d + '  → ' + v); } else { ko++; console.log('  ✗ ' + d + '\n      atteso: ' + a + '\n      avuto:  ' + v); } }
+function vero(d, c) { att(d, true, !!c); }
+
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const pg = await ctx.newPage(), errs = [];
+  pg.on('pageerror', e => errs.push(e.message));
+  await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {} });
+  await pg.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
+  await pg.waitForTimeout(1500);
+
+  console.log("\n── Il modulo c'è e il contratto è quello ──");
+  const api = await pg.evaluate(() => ({
+    exists: !!window.BSISpectraUltra3D,
+    topics: window.BSISpectraUltra3D && window.BSISpectraUltra3D.topics ? window.BSISpectraUltra3D.topics.length : -1,
+    engineFn: !!(window.BSISpectraUltra3D && typeof window.BSISpectraUltra3D.Engine === 'function'),
+    liveFn: !!(window.BSISpectraLive && typeof window.BSISpectraLive.parla === 'function'),
+    sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
+  }));
+  vero('window.BSISpectraUltra3D esiste', api.exists);
+  att('espone 5 argomenti di spettroscopia', 5, api.topics);
+  vero('espone il costruttore del motore (Engine)', api.engineFn);
+  vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
+  vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
+
+  const flot = await pg.evaluate(() => ({ trig: !!document.getElementById('spectra-ultra3d-trigger'), pan: !!document.getElementById('spectra-ultra3d-panel') }));
+  att('NESSUN pulsante flottante fisso', false, flot.trig);
+  att('NESSUN pannello flottante fisso', false, flot.pan);
+
+  /* spia sulla voce dell'app + contatore su speechSynthesis.speak */
+  await pg.evaluate(() => {
+    window.__parlaCalls = [];
+    const L = window.BSISpectraLive;
+    if (L && L.parla) { L.parla = function (t, done) { window.__parlaCalls.push(String(t)); if (typeof done === 'function') setTimeout(done, 5); }; }
+    window.__ssSpeak = 0;
+    if (window.speechSynthesis && window.speechSynthesis.speak) { window.speechSynthesis.speak = function () { window.__ssSpeak++; }; }
+  });
+
+  console.log('\n── Si apre dal menu e disegna ──');
+  const navClick = await pg.evaluate(() => { const btn = document.querySelector('.nav-btn[data-s="sultra3d"]'); if (!btn) return false; btn.click(); return true; });
+  vero('il pulsante di menu «Spectra Ultra-3D» esiste e si clicca', navClick);
+  await pg.waitForTimeout(400);
+
+  const vis = await pg.evaluate(() => {
+    const s = document.getElementById('sultra3d');
+    return { shown: !!s && s.offsetParent !== null, canvas: !!(s && s.querySelector('canvas.u3d-stage')), nModi: s ? s.querySelectorAll('.u3d-m').length : -1, hasEngine: !!(window.BSISpectraUltra3D && window.BSISpectraUltra3D._engine) };
+  });
+  vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
+  vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
+  att('ci sono 5 pulsanti di modalità', 5, vis.nModi);
+  vero("l'engine è stato creato", vis.hasEngine);
+
+  await pg.waitForTimeout(700);
+  const disegna = await pg.evaluate(() => {
+    const c = document.querySelector('#sultra3d canvas.u3d-stage');
+    if (!c || !c.width) return false;
+    const g = c.getContext('2d');
+    const cw = Math.floor(c.width), ch = Math.floor(c.height);
+    const d = g.getImageData(Math.floor(cw * 0.3), Math.floor(ch * 0.3), Math.max(1, Math.floor(cw * 0.4)), Math.max(1, Math.floor(ch * 0.4))).data;
+    let min = 1e9, max = -1e9;
+    for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < min) min = v; if (v > max) max = v; }
+    return (max - min) > 30;
+  });
+  vero('la tela disegna davvero (pixel non uniformi)', disegna);
+
+  console.log('\n── Modalità, argomenti, voce ──');
+  const modo = await pg.evaluate(() => {
+    const out = {};
+    document.querySelector('#sultra3d .u3d-m[data-m="wave3d"]').click();
+    out.wave = window.BSISpectraUltra3D._engine.mode;
+    document.querySelector('#sultra3d .u3d-m[data-m="pes3d"]').click();
+    out.pes = window.BSISpectraUltra3D._engine.mode;
+    out.on = document.querySelector('#sultra3d .u3d-m[data-m="pes3d"]').classList.contains('on');
+    return out;
+  });
+  att('clic «Onda 3D» → engine.mode = wave3d', 'wave3d', modo.wave);
+  att('clic «PES 3D» → engine.mode = pes3d', 'pes3d', modo.pes);
+  vero("il pulsante attivo riceve la classe «on»", modo.on);
+
+  const arg = await pg.evaluate(() => {
+    const sel = document.querySelector('#sultra3d .u3d-topic');
+    const nOpts = sel.options.length;
+    sel.value = '2'; sel.dispatchEvent(new Event('change'));
+    return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
+  });
+  att("il selettore ha 5 argomenti", 5, arg.nOpts);
+  vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
+  att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
+
+  const voce = await pg.evaluate(() => {
+    window.__parlaCalls.length = 0; window.__ssSpeak = 0;
+    document.querySelector('#sultra3d .u3d-speak').click();
+    return { calls: window.__parlaCalls.slice(), ss: window.__ssSpeak };
+  });
+  vero('«Voce 3D» chiama BSISpectraLive.parla una volta', voce.calls.length === 1);
+  vero("…col testo parlato dell'argomento corrente", voce.calls.length === 1 && /precessione|F I D|radiofrequenza|massa su carica|McLafferty|coniugazione|hertz/i.test(voce.calls[0]));
+  att('il modulo NON chiama direttamente speechSynthesis.speak', 0, voce.ss);
+
+  console.log('\n── Quiz e niente dirottamento globale ──');
+  const quiz = await pg.evaluate(() => {
+    window.__parlaCalls.length = 0;
+    document.querySelector('#sultra3d .u3d-quiz').click();
+    const box = document.querySelector('#sultra3d .u3d-quizbox');
+    const q = box.querySelector('.u3d-q');
+    const opts = box.querySelectorAll('.u3d-opt');
+    const spokeQ = window.__parlaCalls.length >= 1;
+    const topic = window.BSISpectraUltra3D.topics[2];
+    const corr = box.querySelector('.u3d-opt[data-i="' + topic.quiz.ans + '"]');
+    let giusta = false;
+    if (corr) { corr.click(); giusta = corr.classList.contains('giusta'); }
+    return { hasQ: !!q, nOpts: opts.length, spokeQ: spokeQ, giusta: giusta };
+  });
+  vero('il Quiz mostra la domanda', quiz.hasQ);
+  vero('il Quiz mostra le opzioni (≥2)', quiz.nOpts >= 2);
+  vero('aprendo il Quiz la domanda viene pronunciata (parla)', quiz.spokeQ);
+  vero('la risposta corretta riceve la classe «giusta» (verde)', quiz.giusta);
+
+  const noHijack = await pg.evaluate(() => {
+    window.__parlaCalls.length = 0;
+    const altro = document.querySelector('.nav-btn[data-s="slab3d"]');
+    if (altro) altro.click();
+    return window.__parlaCalls.length;
+  });
+  att("cliccando un altro pulsante dell'app il modulo NON parla (niente cattura globale)", 0, noHijack);
+
+  att('nessun errore JavaScript', 0, errs.length);
+  if (errs.length) console.log('    errori:', errs.join(' | '));
+
+  await b.close();
+  console.log('\n' + ok + ' controlli passati' + (ko ? ', ' + ko + ' falliti' : ''));
+  process.exit(ko === 0 ? 0 : 1);
+})().catch(e => { console.error('BANCO ERRORE:', e && e.stack || e); process.exit(2); });

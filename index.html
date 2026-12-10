@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v303';
+window.BSI_APP_VERSION='bsi-v304';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -1114,6 +1114,7 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="svocelive" style="border:1px solid #a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(56,189,248,.12))">🎙️ Spectra Prime</button>
     <button class="nav-btn" data-s="sfisscene" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🎬 Scene fisiche 3D</button>
     <button class="nav-btn" data-s="slab3d" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🧊 Laboratorio 3D</button>
+    <button class="nav-btn" data-s="sultra3d" style="border:1px solid #38bdf8;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(45,212,191,.10))">🧊 Spectra Ultra-3D</button>
     <button class="nav-btn" data-s="sfisriass">🗺️ Riassunti di fisica</button>
     <button class="nav-btn" data-s="sfisflash">🃏 Flashcard di fisica</button>
     <button class="nav-btn" data-s="sfisquiz">❓ Quiz di fisica</button>
@@ -30147,6 +30148,7 @@ window.calcMolProps = function() {
 <div id="sesplfis" class="section"></div>
 <div id="sesplmat" class="section"></div>
 <div id="slab3d" class="section"></div>
+<div id="sultra3d" class="section"></div>
 <div id="sfismecc" class="section"></div>
 <div id="sfisonde" class="section"></div>
 <div id="sfiscirc" class="section"></div>
@@ -32783,6 +32785,8 @@ window.addEventListener('load', init);
 <script src="./bsi-spectra-nucleo.js" defer></script>
 <script src="./bsi-spectra-figura.js" defer></script>
 <script src="./bsi-spectra-olointerattivo.js" defer></script>
+<!-- v304: 🧊 Spectra Ultra-3D — motore 3D a 5 modalità + 5 argomenti di spettroscopia + quiz, cablato alla voce v301 (BSISpectraLive.parla) -->
+<script src="./bsi-spectra-ultra3d.js" defer></script>
 <!-- (v240) LO SPAZIO VUOTO IN CIMA ALLE SEZIONI: alcune sezioni (la dashboard, le aree con l'assistente, Spectra AI…) stanno
      fuori da #main, accanto a lui. #main resta vuoto ma tiene il suo margine inferiore (lo spazio per i pulsanti flottanti):
      fino a 190 px vuoti sopra la sezione. Quando la sezione aperta e' fuori da #main, quel margine passa alla sezione. -->
