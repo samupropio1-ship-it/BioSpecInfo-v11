@@ -658,7 +658,51 @@
     });
   })();
 
+  /* 20 · Ossidazione di un alcol secondario a chetone: eliminazione sin ciclica
+     dall'estere attivato (il cuore comune a Jones/PCC/PDC via estere cromato, a
+     Swern via alcossisolfonio, a Dess–Martin/IBX via estere di iodio(V), a
+     TEMPO e Oppenauer: in tutti, un β-idrogeno parte verso un ossigeno del
+     reagente in uno stato di transizione ciclico mentre si forma il C=O). */
+  reg({
+    id: 'ossidazionealcol',
+    titolo: ['Ossidazione di alcol: l’eliminazione sin ciclica', 'Alcohol oxidation: the cyclic syn-elimination'],
+    eq: 'R₂CH–O–[Cr] → R₂C=O + [Cr–H ridotto]', N: 1,
+    atomi: { Cc: 'C', Me1: 'Me', Me2: 'Me', Hc: 'H', Oo: 'O', Cr: 'Cr', Ob: 'O', Oc: 'O' },
+    legami: [['Cc', 'Me1'], ['Cc', 'Me2'], ['Cc', 'Hc'], ['Cc', 'Oo'], ['Oo', 'Cr'], ['Cr', 'Ob'], ['Ob', 'Hc'], ['Cr', 'Oc']],
+    geom: function (x) {
+      var Cc = [0, 0, 0];
+      var Me1 = mul(nrm([-0.95, 1.05, 0.35]), 1.52);
+      var Me2 = mul(nrm([-0.95, -1.05, -0.35]), 1.52);
+      var dirOo = nrm([0.55, 0.83, 0]), dCO = N(x, [[0, 1.40], [1, 1.21]]);
+      var Oo = mul(dirOo, dCO);
+      var Cr0 = add(Oo, mul(nrm([0.95, -0.1, 0.0]), 1.75));
+      var Oc0 = add(Cr0, mul(nrm([0.9, 0.5, 0.6]), 1.60));
+      var Ob0 = add(Cr0, mul(nrm([-0.2, -0.95, 0.1]), 1.60));
+      var Hc0 = add(Cc, mul(nrm([0.75, -0.55, 0.30]), 1.10));
+      var shift = [1.7, -1.5, 0.9];
+      var Cr1 = add(Cr0, shift), Oc1 = add(Oc0, shift);
+      var Ob1 = add(Cr1, mul(nrm([-0.3, -0.9, 0.2]), 1.70));
+      var Hc1 = add(Ob1, mul(nrm(sub(Cc, Ob1)), 0.98));
+      var Cr = N(x, [[0, Cr0], [1, Cr1]]), Oc = N(x, [[0, Oc0], [1, Oc1]]);
+      var Ob = N(x, [[0, Ob0], [1, Ob1]]), Hc = N(x, [[0, Hc0], [1, Hc1]]);
+      return { pos: { Cc: Cc, Me1: Me1, Me2: Me2, Hc: Hc, Oo: Oo, Cr: Cr, Ob: Ob, Oc: Oc },
+        ord: { 'Cc-Me1': 1, 'Cc-Me2': 1, 'Cc-Hc': N(x, [[0, 1], [1, 0]]), 'Cc-Oo': N(x, [[0, 1], [1, 2]]),
+          'Oo-Cr': N(x, [[0, 1], [1, 0]]), 'Cr-Ob': N(x, [[0, 2], [1, 1]]), 'Ob-Hc': N(x, [[0, 0], [1, 1]]), 'Cr-Oc': 2 },
+        car: {} };
+    },
+    frecce: [
+      { da: 'Ob', a: ['Ob', 'Hc'], x: [0.1, 0.9] },
+      { da: ['Cc', 'Hc'], a: ['Cc', 'Oo'], x: [0.15, 0.95] },
+      { da: ['Oo', 'Cr'], a: 'Cr', x: [0.2, 1.0] }
+    ],
+    energia: [[0, 0, 'estere attivato'], [0.5, 42, 'ET‡ ciclico'], [1, -58, 'chetone + metallo ridotto']],
+    stadi: [[0, 1, ['L’alcol è già legato al reagente ossidante come estere attivato (estere cromato con Jones/PCC/PDC, alcossisolfonio con Swern, estere di iodio(V) con Dess–Martin/IBX). In un unico passo concertato un ossigeno dell’ossidante strappa l’idrogeno sul carbonio del carbinolo attraverso uno stato di transizione ciclico (a cinque/sei termini): nello stesso istante gli elettroni di quel legame C–H formano il doppio legame C=O e il legame O–metallo si rompe, riducendo il metallo (Cr(VI)→Cr(IV)). Nasce il chetone (o l’aldeide, da un alcol primario). È il cuore comune a tutte le ossidazioni di alcol: cambia solo l’atomo che porta via l’idrogeno.',
+      'The alcohol is already bound to the oxidant as an activated ester (chromate ester with Jones/PCC/PDC, alkoxysulfonium with Swern, iodine(V) ester with Dess–Martin/IBX). In a single concerted step an oxygen of the oxidant removes the hydrogen on the carbinol carbon through a cyclic (five/six-membered) transition state: at the same moment the electrons of that C–H bond form the C=O double bond and the O–metal bond breaks, reducing the metal (Cr(VI)→Cr(IV)). The ketone forms (or the aldehyde, from a primary alcohol). This is the core shared by every alcohol oxidation: only the atom that carries off the hydrogen changes.']]],
+    fonti: ['Clayden', 'Westheimer49']
+  });
+
   var FONTI = {
+    Westheimer49: 'Westheimer F. H. (1949), Chem. Rev. 45, 419 — il meccanismo dell’ossidazione cromica degli alcoli (estere cromato e stadio di eliminazione)',
     Bartlett50: 'Bartlett P. D. (1950), Record of Chemical Progress 11, 47 — lo stato di transizione «a farfalla» dell\u0027epossidazione con perossiacidi',
     Wittig53: 'Wittig G., Geissler G. (1953), Justus Liebigs Ann. Chem. 580, 44 — la reazione olefinante ilide + carbonile',
     Clayden: 'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012',
@@ -688,8 +732,8 @@
   }
 
   /* ═══ il disegno ═════════════════════════════════════════════════════════ */
-  var CPK = { H: ['#f2f6fa', 0.26], C: ['#4a5466', 0.38], O: ['#ff4d4d', 0.36], N: ['#4d7bff', 0.36], Br: ['#b04030', 0.5], Cl: ['#3fd06b', 0.45], Me: ['#7d8ea8', 0.46] };
-  var ETICH = { O: 'O', N: 'N', Br: 'Br', Cl: 'Cl', Me: 'CH₃' };
+  var CPK = { H: ['#f2f6fa', 0.26], C: ['#4a5466', 0.38], O: ['#ff4d4d', 0.36], N: ['#4d7bff', 0.36], Br: ['#b04030', 0.5], Cl: ['#3fd06b', 0.45], Me: ['#7d8ea8', 0.46], Cr: ['#8a99c7', 0.52], S: ['#f0c23a', 0.47], P: ['#e8963c', 0.48] };
+  var ETICH = { O: 'O', N: 'N', Br: 'Br', Cl: 'Cl', Me: 'CH₃', Cr: 'Cr', S: 'S', P: 'P' };
   function testoTex(T, s, col, px) {
     var c = D.createElement('canvas'), q = c.getContext('2d'); px = px || 44; q.font = '700 ' + px + 'px system-ui,sans-serif'; var w = Math.ceil(q.measureText(s).width) + 14, H0 = px + 14, K = 2.5; c.width = Math.ceil(w * K); c.height = Math.ceil(H0 * K); q.setTransform(K, 0, 0, K, 0, 0);   /* v264: nitido in 4K */
     q.font = '700 ' + px + 'px system-ui,sans-serif'; q.textBaseline = 'middle'; q.lineWidth = 6; q.strokeStyle = 'rgba(3,6,14,.85)'; q.strokeText(s, 7, H0 / 2); q.fillStyle = col || '#fff'; q.fillText(s, 7, H0 / 2);
@@ -849,7 +893,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Diciannove meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene) ed epossidazione «a farfalla» con perossiacidi (mCPBA).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Nineteen mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen), the Wittig olefination (ylide → oxaphosphetane → alkene) and the "butterfly" epoxidation with peroxyacids (mCPBA).'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Venti meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene), epossidazione «a farfalla» con perossiacidi (mCPBA) e ossidazione di alcol a carbonile (l’eliminazione sin ciclica comune a Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Twenty mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen), the Wittig olefination (ylide → oxaphosphetane → alkene), the "butterfly" epoxidation with peroxyacids (mCPBA) and alcohol-to-carbonyl oxidation (the cyclic syn-elimination shared by Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO).'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };

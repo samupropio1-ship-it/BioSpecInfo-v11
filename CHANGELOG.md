@@ -7,6 +7,36 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v302] — 2026-12-10
+
+**🎬 Film 3D del meccanismo su molte più reazioni (+ nuovo film «Ossidazione di alcol»)**
+
+Come richiesto, le animazioni avanzate arrivano su molte più sintesi e retrosintesi. La copertura
+del pulsante **🎬 Film 3D del meccanismo** passa da **132/296 a 165/296** reazioni, con nuovi
+instradamenti *onesti* (ogni reazione punta all'archetipo meccanicisticamente corretto, non a uno
+somigliante).
+
+- **Nuovo film 3D: «Ossidazione di alcol a carbonile».** Il ventesimo meccanismo del motore: la
+  **eliminazione sin ciclica** dall'estere attivato (lo stato di transizione a cinque/sei termini in
+  cui un ossigeno dell'ossidante porta via l'idrogeno del carbinolo mentre si forma il C=O e il
+  metallo si riduce, Cr(VI)→Cr(IV)). È il cuore comune a **Swern, Jones, PCC/PDC, Dess–Martin/IBX,
+  TEMPO/NaOCl, Ley-TPAP, Corey–Kim, Oppenauer** — cambia solo l'atomo che strappa l'idrogeno. Atomi,
+  legami parziali, frecce degli elettroni e profilo energetico come gli altri film.
+- **🎬 su molte più classi, con mappatura onesta:**
+  - *Ossidazioni di alcol* (Swern/Jones/PCC/PDC/DMP/IBX/TEMPO/Ley-TPAP/Corey–Kim/Oppenauer) → nuovo film.
+  - *Gruppi protettori*: Boc/Cbz/Fmoc (carbammati) → acilazione; Bn/PMB/MOM/SEM (eteri) → SN2;
+    tritile → SN1; acetali/tioacetali → emiacetale. I silil eteri TBS/TIPS restano senza film
+    (è sostituzione al silicio, un meccanismo diverso).
+  - *Accoppiamenti peptidici* (DPPA, SPPS/Merrifield, DCC/EDC, BOP/HBTU) → acilazione.
+  - *Alchilazioni* di malonato/acetoacetato, S-alchilazione, Menshutkin, Appel → SN2.
+  - Clorometilazione di Blanc → sostituzione elettrofila aromatica; Meerwein–Ponndorf–Verley → idruro.
+- **Correzioni di onestà** (meglio nessun film che un film sbagliato): l'**idroborazione-ossidazione**
+  (anti-Markovnikov) non è più mostrata come addizione di Markovnikov né come idrogenazione; la
+  **Sharpless epossidazione** resta il film dell'epossidazione, non quello dell'ossidazione di alcol.
+- Banchi: `test_meccanismi3d` 47 → **49** (nuovo film + coppia di legame Cr–O), `test_animmech` con
+  nuove verifiche di mappatura onesta e copertura ≥150/296. Batteria completa **133 superati, 0 falliti**.
+
+---
 ## [bsi-v301] — 2026-12-10
 
 **🔊 Voce di Spectra: più naturale, legge bene le formule, microfono in tutte le lingue**

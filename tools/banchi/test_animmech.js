@@ -167,7 +167,30 @@ function vero(d, c) { att(d, true, !!c); }
       epox: window.bsiMecc3dPerReazione('Epossidazione dell\'alchene con mCPBA (perossiacido)', 'ox'),
       epoxShi: window.bsiMecc3dPerReazione('Epossidazione di Jacobsen asimmetrica', 'ox'),
       epoxOpen: window.bsiMecc3dPerReazione('Apertura dell\'epossido con nucleofilo in ambiente acido', 'sub'),
-      oso4: window.bsiMecc3dPerReazione('Diidrossilazione syn di Sharpless con AD-mix (OsO4)', 'ox')
+      oso4: window.bsiMecc3dPerReazione('Diidrossilazione syn di Sharpless con AD-mix (OsO4)', 'ox'),
+      /* v302 — ossidazione di alcol (eliminazione sin ciclica) */
+      swern: window.bsiMecc3dPerReazione('Ossidazione di Swern (DMSO, cloruro di ossalile)', 'ox'),
+      jones: window.bsiMecc3dPerReazione('Ossidazione di Jones (CrO3/H2SO4)', 'ox'),
+      dmpox: window.bsiMecc3dPerReazione('Ossidazione con Dess-Martin periodinano (DMP)', 'ox'),
+      tempo: window.bsiMecc3dPerReazione('TEMPO/NaOCl ossidazione di alcol', 'ox'),
+      oppenauer: window.bsiMecc3dPerReazione('Oppenauer Ossidazione', 'ox'),
+      ibx: window.bsiMecc3dPerReazione('Ossidazione con IBX', 'ox'),
+      /* v302 — negativi: NON sono ossidazioni di alcol */
+      sharplessEpox: window.bsiMecc3dPerReazione('Sharpless Epossidazione di alcol allilico', 'ox'),
+      idrobor: window.bsiMecc3dPerReazione('Idroborazione-Ossidazione (9-BBN) anti-Markovnikov dell\'alchene a alcol', 'red'),
+      /* v302 — gruppi protettori e alchilazioni (verso archetipi onesti) */
+      boc: window.bsiMecc3dPerReazione('Protezione –NH2 con Boc (Boc2O)', 'pg'),
+      cbz: window.bsiMecc3dPerReazione('Protezione –NH2 con Cbz carbammato', 'pg'),
+      bn: window.bsiMecc3dPerReazione('Protezione –OH con Bn (benzile)', 'pg'),
+      mom: window.bsiMecc3dPerReazione('Protezione con MOM metossimetil etere', 'pg'),
+      trityl: window.bsiMecc3dPerReazione('Protezione Tritile (OH primario)', 'pg'),
+      tbs: window.bsiMecc3dPerReazione('Protezione –OH con TBS silil etere', 'pg'),
+      malonato: window.bsiMecc3dPerReazione('Alchilazione di Malonate con alogenuro alchilico', 'sub'),
+      menshutkin: window.bsiMecc3dPerReazione('Menshutkin (Ammoni Quaternari)', 'sub'),
+      appel: window.bsiMecc3dPerReazione('Reazione di Appel (PPh3/CBr4)', 'sub'),
+      dppa: window.bsiMecc3dPerReazione('DPPA Coupling accoppiamento', 'pep'),
+      blanc: window.bsiMecc3dPerReazione('Clorometilazione (Blanc)', 'aro'),
+      mpv: window.bsiMecc3dPerReazione('Meerwein-Ponndorf-Verley (MPV)', 'red')
     };
     return {
       helperMap: typeof window.bsiMecc3dPerReazione, helperBtn: typeof window.bsiBottone3D,
@@ -177,7 +200,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('esistono la mappa reazione→film 3D e il generatore del bottone', F3.helperMap === 'function' && F3.helperBtn === 'function');
   att('ogni reazione mappata punta a un film 3D REALE del motore (0 dangling su ' + F3.con + ' mappate)', 0, F3.dangling);
-  vero('copertura 3D sostanziale sulle sintesi (' + F3.con + '/' + F3.tot + ' ≥ 40)', F3.con >= 40);
+  vero('copertura 3D sostanziale sulle sintesi (' + F3.con + '/' + F3.tot + ' ≥ 150)', F3.con >= 150);
   vero('mappe 3D esemplari corrette (SN2→sn2, Aldol→aldolica, Grignard→idruro, DA→dielsalder, sapon.→acilica, Suzuki→nessuno)',
     F3.ex.sn2 === 'sn2' && F3.ex.aldol === 'aldolica' && F3.ex.grignard === 'idruro' && F3.ex.da === 'dielsalder' && F3.ex.sapon === 'acilica' && F3.ex.suzuki === '');
   vero('[3,3] onesto: Claisen e Cope → film claisen; la condensazione di Claisen resta aldolica; il [2,3] non è mappato al [3,3]',
@@ -186,6 +209,14 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.wittig === 'wittig' && F3.ex.hwe === 'wittig' && F3.ex.s23 !== 'wittig');
   vero('epossidazione onesta: mCPBA e Jacobsen → film epossidazione; la diidrossilazione di Sharpless resta diidrossilazione; l\'apertura dell\'epossido NON è l\'epossidazione',
     F3.ex.epox === 'epossidazione' && F3.ex.epoxShi === 'epossidazione' && F3.ex.oso4 === 'diidrossilazione' && F3.ex.epoxOpen !== 'epossidazione');
+  vero('ossidazione di alcol onesta: Swern/Jones/DMP/TEMPO/Oppenauer/IBX → film ossidazionealcol',
+    F3.ex.swern === 'ossidazionealcol' && F3.ex.jones === 'ossidazionealcol' && F3.ex.dmpox === 'ossidazionealcol' && F3.ex.tempo === 'ossidazionealcol' && F3.ex.oppenauer === 'ossidazionealcol' && F3.ex.ibx === 'ossidazionealcol');
+  vero('ossidazione di alcol onesta (negativi): la Sharpless EPOSSIDAZIONE resta epossidazione, l\'idroborazione-ossidazione (anti-Markovnikov) NON è né ossidazione di alcol né Markovnikov né idrogenazione',
+    F3.ex.sharplessEpox === 'epossidazione' && F3.ex.idrobor !== 'ossidazionealcol' && F3.ex.idrobor !== 'markovnikov' && F3.ex.idrobor !== 'idrogenazione');
+  vero('gruppi protettori onesti: Boc/Cbz → acilica (carbammato); Bn/MOM → sn2 (eterificazione); Tritile → sn1 (catione); il silil etere TBS resta senza film (sostituzione al silicio)',
+    F3.ex.boc === 'acilica' && F3.ex.cbz === 'acilica' && F3.ex.bn === 'sn2' && F3.ex.mom === 'sn2' && F3.ex.trityl === 'sn1' && F3.ex.tbs === '');
+  vero('alchilazioni e accoppiamenti onesti: Malonate/Menshutkin/Appel → sn2; DPPA (peptidico) → acilica; Blanc → nitrazione (SEAr); MPV → idruro (trasferimento di idruro)',
+    F3.ex.malonato === 'sn2' && F3.ex.menshutkin === 'sn2' && F3.ex.appel === 'sn2' && F3.ex.dppa === 'acilica' && F3.ex.blanc === 'nitrazione' && F3.ex.mpv === 'idruro');
   vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
 
   const B3 = await pg.evaluate(async () => {
