@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Autore | Samuele Pio Provenzano |
-| Versione | `bsi-v301` |
-| Commit | `54dc5df` |
+| Versione | `bsi-v302` |
+| Commit | `2854935` |
 | Preparato il | 2026-12-10 |
 | Applicazione | https://samupropio1-ship-it.github.io/BioSpecInfo-v11/ |
 | Repository | github.com/samupropio1-ship-it/BioSpecInfo-v11 |
@@ -83,4 +83,4 @@ Il documento 06 contiene il risultato più difendibile del lavoro: un controllo 
 
 ---
 
-_Pacchetto **TESI** · versione `bsi-v301` · commit `54dc5df`._
+_Pacchetto **TESI** · versione `bsi-v302` · commit `2854935`._
