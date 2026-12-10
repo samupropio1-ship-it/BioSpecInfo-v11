@@ -53,7 +53,7 @@ distinction of permissions. The File Manager has a local protection that is a
 
 ## 3. Functional areas
 
-The application has **228 sections**, grouped by area of study.
+The application has **229 sections**, grouped by area of study.
 
 ### 3.1 Spectroscopy
 

@@ -257,7 +257,7 @@
 
   // Un passo di animazione: lo chiama il motore comune BSIFisica.anima(dt in secondi).
   Spectra3DEngine.prototype.passo = function (dt) {
-    var dpr = Math.min(globale.devicePixelRatio || 1, 2);
+    var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1));
     var rect = this.canvas.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
       var tw = Math.round(rect.width * dpr), th = Math.round(rect.height * dpr);
@@ -556,7 +556,7 @@
       ".bsi-ultra3d .u3d-summary{font-size:.86rem;line-height:1.5;color:#cbd5e1}" +
       ".bsi-ultra3d .u3d-azioni{display:flex;gap:8px;margin-top:9px}" +
       ".bsi-ultra3d .u3d-azioni button{flex:1;padding:8px;border-radius:9px;font-weight:700;font-size:.86rem;cursor:pointer;font-family:inherit;border:1px solid transparent}" +
-      ".bsi-ultra3d .u3d-speak{background:#0284c7;color:#fff}" +
+      ".bsi-ultra3d .u3d-speak{background:#075985;color:#fff}" +
       ".bsi-ultra3d .u3d-quiz{background:rgba(245,158,11,.16);color:#fcd34d;border-color:#f59e0b}" +
       ".bsi-ultra3d .u3d-quizbox{margin-top:10px;font-size:.86rem}" +
       ".bsi-ultra3d .u3d-q{color:#fde68a;margin-bottom:7px;line-height:1.45}" +

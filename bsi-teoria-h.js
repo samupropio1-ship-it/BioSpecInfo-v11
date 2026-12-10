@@ -689,4 +689,41 @@
     ],
     collegamenti: ['sinorganica', 'squantum', 'sarrowlab']
   };
+
+  T['sultra3d'] = {
+    titolo: 'Spectra Ultra-3D: spettroscopia in tre dimensioni e selettività',
+    sintesi: 'La sezione Ultra-3D raccoglie in un motore grafico interattivo cinque idee chiave della spettroscopia e della reattività organica: l’accoppiamento spin-spin nell’NMR protonico, la vibrazione del carbonile nell’infrarosso, la frammentazione di McLafferty in spettrometria di massa, la selettività stereochimica e regiochimica, e il segnale FID con la sua trasformata di Fourier. Ogni modalità tridimensionale reagisce alla voce di Spectra ed è accompagnata da un quiz.',
+    paragrafi: [
+      { titolo: 'Accoppiamento spin-spin e costante J (Karplus)', testo: 'Due protoni vicini si accoppiano e sdoppiano i rispettivi segnali di una quantità misurata in hertz, la costante di accoppiamento J, indipendente dal campo magnetico dello strumento. Per protoni vicinali l’accoppiamento dipende dall’angolo diedro secondo l’equazione di Karplus: nei dieni e negli alcheni una costante tra quattordici e diciotto hertz indica la configurazione trans, mentre tra sei e dodici hertz indica la configurazione cis. Nell’anello aromatico l’accoppiamento in orto vale sette-nove hertz, in meta uno-tre, in para meno di uno.' },
+      { titolo: 'Vibrazione del carbonile e legge di Hooke', testo: 'Nell’infrarosso un legame vibra come due masse unite da una molla: il numero d’onda di stiramento cresce con la costante di forza del legame e diminuisce con la massa ridotta dei due atomi, secondo la legge di Hooke. Il carbonile assorbe intorno a 1715 centimetri alla meno uno, ma la coniugazione con un doppio legame o con un anello aromatico delocalizza la carica, abbassa la costante di forza e sposta la banda verso numeri d’onda minori; la tensione di un anello piccolo la sposta invece verso l’alto.' },
+      { titolo: 'Frammentazione di McLafferty e ione tropilio', testo: 'In spettrometria di massa a impatto elettronico certe rotture seguono schemi prevedibili. Il riarrangiamento di McLafferty avviene attraverso uno stato di transizione ciclico a sei termini, con il trasferimento di un idrogeno in posizione gamma e la perdita di un frammento neutro. I composti alchilbenzenici danno spesso un picco intenso a rapporto massa su carica novantuno, lo ione tropilio, un catione aromatico a sette membri particolarmente stabile. La regola dell’azoto lega infine la parità della massa al numero di atomi di azoto presenti.' },
+      { titolo: 'Selettività: anti/syn, Zaitsev e Hofmann', testo: 'La superficie di energia potenziale, mostrata in una delle modalità, spiega perché una reazione sceglie un prodotto. L’addizione del bromo a un alchene passa per uno ione bromonio ciclico e procede con attacco anti; l’idrogenazione di un alchino con il catalizzatore di Lindlar aggiunge i due idrogeni sulla stessa faccia (addizione syn) e dà l’alchene cis. Nelle eliminazioni una base piccola favorisce l’alchene più sostituito (Zaitsev), mentre una base stericamente ingombrata strappa l’idrogeno più accessibile e dà l’alchene meno sostituito (Hofmann).' },
+      { titolo: 'Il segnale FID e la trasformata di Fourier', testo: 'Nell’NMR moderno un impulso a radiofrequenza eccita tutti i nuclei insieme; il loro ritorno all’equilibrio genera nel tempo un decadimento libero dell’induzione, il FID, che si smorza con i tempi di rilassamento longitudinale e trasversale. La trasformata di Fourier converte questa oscillazione dal dominio del tempo al dominio della frequenza, producendo lo spettro con gli spostamenti chimici espressi in parti per milione. La modalità spettro tridimensionale della sezione mostra proprio il passaggio dal segnale grezzo ai picchi assegnati.' }
+    ],
+    formule: [
+      ['³J = A·cos²θ + B·cosθ + C', 'equazione di Karplus: la costante di accoppiamento vicinale dipende dall’angolo diedro θ fra i due protoni'],
+      ['ν̃ = (1 / 2πc) · √(k / μ)', 'numero d’onda di stiramento secondo la legge di Hooke: k è la costante di forza del legame, μ la massa ridotta'],
+      ['μ = m₁·m₂ / (m₁ + m₂)', 'massa ridotta dei due atomi che vibrano, la grandezza che entra nella frequenza vibrazionale'],
+      ['massa dispari ⇒ numero dispari di atomi di azoto', 'regola dell’azoto per lo ione molecolare in spettrometria di massa a impatto elettronico']
+    ],
+    ipotesi: [
+      'I valori di J, i numeri d’onda e i rapporti massa su carica mostrati sono tipici: dipendono dal solvente, dalla sostituzione e dallo strumento, e vanno letti come ordini di grandezza.',
+      'Il modello tridimensionale è una rappresentazione didattica reattiva alla voce, non una simulazione quantomeccanica dello spettro reale.'
+    ],
+    errori: [
+      'Confondere la costante di accoppiamento J, in hertz e indipendente dal campo, con lo spostamento chimico δ, espresso in parti per milione.',
+      'Attribuire il picco a novantuno a un frammento con un solo anello: è lo ione tropilio, un catione aromatico riaromatizzato a sette membri.'
+    ],
+    esempio: {
+      testo: 'Due protoni vinilici su un doppio legame mostrano una costante di accoppiamento di sedici hertz. Con l’equazione di Karplus questo valore elevato corrisponde a un angolo diedro vicino a centottanta gradi, cioè alla configurazione trans (E); una costante di circa otto hertz avrebbe indicato invece la configurazione cis (Z).',
+      risultato: '³J = 16 Hz ⇒ alchene trans (E)'
+    },
+    fonti: [
+      'Karplus M., Contact Electron-Spin Coupling of Nuclear Magnetic Moments, J. Chem. Phys. 30 (1959) 11.',
+      'Pretsch E., Bühlmann P., Badertscher M., Structure Determination of Organic Compounds, 4ª ed., Springer 2009.',
+      'McLafferty F. W., Tureček F., Interpretation of Mass Spectra, 4ª ed., University Science Books 1993.',
+      'Clayden J., Greeves N., Warren S., Organic Chemistry, 2ª ed., Oxford University Press 2012.'
+    ],
+    collegamenti: ['sms', 'sirvis', 'suvvis', 'selucid', 'sanimmech']
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
