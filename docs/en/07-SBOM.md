@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v301` |
-| Commit | `72a54b6177118a5812025dab5ee978fe8889e655` |
-| Generated (UTC) | `2026-12-10T08:06:06.475Z` |
+| Commit | `af58cd7c4db872db6d558fe0cbe6061fef0ce27c` |
+| Generated (UTC) | `2026-12-10T09:21:51.559Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -172,7 +172,7 @@ availability.
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Fourteen more cosmic events for the stellar cutaways (star birth, brown and red dwarfs, Cepheids, novae, X-ray bursts, pulsars and magnetars, tidal disruptions, gamma-ray bursts, pair instability, GW150914, quasars, white-dwarf crystallisation, recombination) with computed numbers and sources. |
 | `bsi-chim-meccanismi3d.js` | 90 kB | 3D mechanisms: nineteen organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts, anti halogenation (bromonium), E1, catalytic (syn) hydrogenation, syn dihydroxylation (OsO₄), Claisen [3,3] rearrangement (also Cope, Ireland, aromatic Claisen), Wittig olefination (ylide → oxaphosphetane → alkene, also HWE), "butterfly" epoxidation with peroxyacids (mCPBA, Jacobsen). |
 | `bsi-mat-animazioni.js` | 37 kB | Maths animations: Fourier, Riemann, Taylor, derivative, Euler, Galton, Buffon, Fibonacci, e, with computed numbers. |
-| `bsi-spectra-elevenlabs.js` | 30 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
+| `bsi-spectra-elevenlabs.js` | 31 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochemistry 3D Lab data: seven pathways step by step with tracked carbons, the 12 exam-notes chapters, Michaelis–Menten and inhibitors, oxygraph and ATP synthase rotor. |
 | `bsi-bio-lab3d.js` | 98 kB | Biochemistry 3D Lab: rotating ATP synthase with the oxygraph, enzymes and kinetics, 3D metabolic pathways with coloured carbons, exam theory and quiz. |
 | `bsi-risoluzione.js` | 6 kB | Resolution of every animation: supersampled 4K, native or saver, capped at 3840 px; updates three.js renderers and 2D canvases on the fly; 4K PNG photos. |
@@ -379,7 +379,7 @@ availability.
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
 | `bsi-chim-meccanismi3d.js` | `97994874008297268c2d8bfe7116516a35dcb5efb230c284c4c7badd09ae5ed6` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
-| `bsi-spectra-elevenlabs.js` | `8f2ea8d10773f33ca514c2fc3831639e21efa039f1d9ba9d9e2e7aa26f27ca54` |
+| `bsi-spectra-elevenlabs.js` | `b5cc854424147a08de3e6e811a07f6d4dc4461ad323bfe02931e3f53ba935273` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
 | `bsi-risoluzione.js` | `7b7595c2e794fe0c438c987de54f50311976a6e341a7346e03854bcd77770b58` |
@@ -528,4 +528,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-10T08:06:06.475Z._
+_Generated on 2026-12-10T09:21:51.559Z._

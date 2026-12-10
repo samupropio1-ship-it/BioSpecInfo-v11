@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v301` |
-| Commit | `72a54b6177118a5812025dab5ee978fe8889e655` |
-| Generato (UTC) | `2026-12-10T08:06:06.475Z` |
+| Commit | `af58cd7c4db872db6d558fe0cbe6061fef0ce27c` |
+| Generato (UTC) | `2026-12-10T09:21:51.559Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -172,7 +172,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Quattordici eventi cosmici in più per gli Spaccati stellari (nascita di una stella, nane brune e rosse, Cefeidi, novae, lampi X, pulsar e magnetar, distruzioni mareali, lampi gamma, instabilità di coppia, GW150914, quasar, cristallizzazione delle nane bianche, ricombinazione) con i numeri calcolati e le fonti. |
 | `bsi-chim-meccanismi3d.js` | 90 kB | Meccanismi 3D: diciannove reazioni organiche come film (atomi, legami parziali, frecce degli elettroni, cariche, profilo energetico vivo) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, Friedel–Crafts, alogenazione anti (bromonio), E1, idrogenazione catalitica (syn), diidrossilazione syn (OsO₄), riarrangiamento di Claisen [3,3] (anche Cope, Ireland, Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene, anche HWE), epossidazione «a farfalla» con perossiacidi (mCPBA, Jacobsen). |
 | `bsi-mat-animazioni.js` | 37 kB | Animazioni matematiche: Fourier, Riemann, Taylor, derivata, Eulero, Galton, Buffon, Fibonacci, e, con i numeri calcolati. |
-| `bsi-spectra-elevenlabs.js` | 30 kB | La voce di Spectra con ElevenLabs: coda, interruzione, testi lunghi a pezzi, cache, errori e ripiego; diretta o tramite il proxy (POST /voce). |
+| `bsi-spectra-elevenlabs.js` | 31 kB | La voce di Spectra con ElevenLabs: coda, interruzione, testi lunghi a pezzi, cache, errori e ripiego; diretta o tramite il proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochimica 3D Lab, i dati: sette vie passo per passo con i carboni seguiti, i 12 capitoli della dispensa d'esame, Michaelis–Menten e inibitori, ossigrafo e rotore dell'ATP sintasi. |
 | `bsi-bio-lab3d.js` | 98 kB | Biochimica 3D Lab: ATP sintasi rotante con l'ossigrafo, enzimi e cinetica, vie metaboliche in 3D con i carboni colorati, teoria d'esame e quiz. |
 | `bsi-risoluzione.js` | 6 kB | La risoluzione di tutte le animazioni: 4K supercampionata, nativa o risparmio, con il limite di 3840 px; aggiorna al volo i renderer three.js e le tele 2D; foto PNG in 4K. |
@@ -379,7 +379,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
 | `bsi-chim-meccanismi3d.js` | `97994874008297268c2d8bfe7116516a35dcb5efb230c284c4c7badd09ae5ed6` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
-| `bsi-spectra-elevenlabs.js` | `8f2ea8d10773f33ca514c2fc3831639e21efa039f1d9ba9d9e2e7aa26f27ca54` |
+| `bsi-spectra-elevenlabs.js` | `b5cc854424147a08de3e6e811a07f6d4dc4461ad323bfe02931e3f53ba935273` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
 | `bsi-risoluzione.js` | `7b7595c2e794fe0c438c987de54f50311976a6e341a7346e03854bcd77770b58` |
@@ -528,4 +528,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-10T08:06:06.475Z._
+_Generato il 2026-12-10T09:21:51.559Z._

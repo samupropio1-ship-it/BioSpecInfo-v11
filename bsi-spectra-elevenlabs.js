@@ -297,12 +297,18 @@
     }).then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw ErroreVoce(tipoDaStato(r.status), t.slice(0, 200), r.status); }); }).then(function (j) { return j.voice_id; });
   };
 
+  /* (v301) la voce scelta dall'autore su ElevenLabs («A cold, calculating male AI»): il Voice ID
+     è un identificatore PUBBLICO (non un segreto), quindi può stare nel codice come predefinito.
+     Così, su qualsiasi dispositivo, basta incollare la propria CHIAVE ElevenLabs nel pannello e
+     Spectra parla subito con questa voce (modello Multilingual v2, stile «ultron», freddo e metallico).
+     La chiave resta invece SEMPRE solo sul dispositivo (localStorage), mai nel codice. */
+  var VOCE_PREDEFINITA = 'dC1oiSH5fHtxSoBsVbgj';
   /* ═══ dentro BioSpecInfo: impostazioni salvate sul dispositivo ═══════════ */
   function leggiImpostazioni() {
     var s = {}; try { s = JSON.parse(g.localStorage.getItem(CHIAVE_IMPOSTAZIONI) || '{}') || {}; } catch (e) { }
     var chiave = null; try { var k = JSON.parse(g.localStorage.getItem('bsi_api_keys') || '{}'); chiave = k && k.elevenlabs ? String(k.elevenlabs) : null; } catch (e) { }
     var proxy = ''; try { proxy = g.localStorage.getItem('bsi_proxy_url') || g.BSI_PROXY_URL || ''; } catch (e) { }
-    return { attiva: s.attiva !== false, voiceId: s.voiceId || '', preset: PRESET[s.preset] ? s.preset : 'ultron', modelId: MODELLI[s.modelId] ? s.modelId : 'eleven_multilingual_v2', qualita: FORMATI[s.qualita] ? s.qualita : 'mp3_44100_128', viaProxy: !!s.viaProxy, apiKey: chiave, proxy: proxy.replace(/\/+$/, '') };
+    return { attiva: s.attiva !== false, voiceId: s.voiceId || VOCE_PREDEFINITA, preset: PRESET[s.preset] ? s.preset : 'ultron', modelId: MODELLI[s.modelId] ? s.modelId : 'eleven_multilingual_v2', qualita: FORMATI[s.qualita] ? s.qualita : 'mp3_44100_128', viaProxy: !!s.viaProxy, apiKey: chiave, proxy: proxy.replace(/\/+$/, '') };
   }
   function salvaImpostazioni(nuove) {
     var s = {}; try { s = JSON.parse(g.localStorage.getItem(CHIAVE_IMPOSTAZIONI) || '{}') || {}; } catch (e) { }

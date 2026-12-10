@@ -28,9 +28,15 @@ Revisione della voce su tre fronti, come richiesto.
   ora segue la lingua scelta nel selettore — italiano, inglese, spagnolo, francese, tedesco,
   portoghese, olandese, polacco, rumeno, greco, russo, cinese, giapponese, arabo — e non resta più
   bloccato su italiano/inglese.
+- **Voce ElevenLabs «chiavi in mano».** Il Voice ID della voce scelta («A cold, calculating male
+  AI») è ora il **predefinito** nel codice (è un identificatore pubblico, non un segreto), con
+  modello *Multilingual v2* e stile *Ultron*. Così basta incollare la propria **chiave** ElevenLabs
+  nel pannello 🎙️ (la chiave resta solo sul dispositivo, mai nel codice) e Spectra parla subito con
+  quella voce — senza dover cercare e incollare anche il Voice ID.
 
-- Banchi: `test_voce` 25 → **29** (nuove prove sulla normalizzazione del testo), `test_voce_integrata`
-  37 → **39** (voce locale naturale preferita). Batteria completa **133 superati, 0 falliti**.
+- Banchi: `test_voce` 25 → **29** (normalizzazione del testo), `test_voce_integrata` 37 → **39**
+  (voce locale naturale preferita), `test_voce_elevenlabs` 24 → **26** (voce predefinita: basta la
+  chiave). Batteria completa **133 superati, 0 falliti**.
 
 ---
 ## [bsi-v300] — 2026-12-09

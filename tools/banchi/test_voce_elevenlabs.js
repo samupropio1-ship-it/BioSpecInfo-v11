@@ -63,6 +63,12 @@ function vero(d, c) { att(d, true, !!c); }
   const r = await pg.evaluate(async () => {
     const P = ms => new Promise(r => setTimeout(r, ms)), E = BSISpectraElevenLabs, o = {};
     o.spento = E.attiva(); o.qualitaSpenta = BSISpectraVoce.qualita();
+    /* (v301) senza nulla salvato c'è già una VOCE PREDEFINITA (il Voice ID dell'autore): così
+       basta incollare la chiave perché Spectra parli con quella voce. */
+    o.voceDefault = E.leggiImpostazioni().voiceId;
+    E.salvaImpostazioni({ apiKey: 'sk_solo_chiave', attiva: true });
+    o.accesoSoloChiave = E.attiva();
+    E.salvaImpostazioni({ apiKey: '' });
     E.salvaImpostazioni({ apiKey: 'sk_prova_finta', voiceId: 'VOCE123', preset: 'ultron', modelId: 'eleven_multilingual_v2', attiva: true });
     o.acceso = E.attiva(); o.qualita = BSISpectraVoce.qualita(); o.chiaveSalvata = JSON.parse(localStorage.getItem('bsi_api_keys')).elevenlabs; o.impostazioniSenzaChiave = !/sk_prova/.test(localStorage.getItem('bsi-spectra-voce-11'));
     const V = E.voce(); V.sblocca(); o.contesto = V.ac && V.ac.state;
@@ -98,6 +104,8 @@ function vero(d, c) { att(d, true, !!c); }
   });
   console.log('── Accesa e spenta ──');
   att('senza chiave né Voice ID: ElevenLabs spento', false, r.spento);
+  att('(v301) c\'è una voce PREDEFINITA nel codice (Voice ID dell\'autore, non segreto)', 'dC1oiSH5fHtxSoBsVbgj', r.voceDefault);
+  att('(v301) con la SOLA chiave (Voice ID predefinito) ElevenLabs si accende', true, r.accesoSoloChiave);
   att('con chiave e Voice ID: acceso, e la qualità della voce diventa «audio»', 'true audio', r.acceso + ' ' + r.qualita);
   att('la chiave sta in bsi_api_keys (come le altre), non nelle impostazioni della voce', 'sk_prova_finta true', r.chiaveSalvata + ' ' + r.impostazioniSenzaChiave);
   console.log('\n── La richiesta ──');
