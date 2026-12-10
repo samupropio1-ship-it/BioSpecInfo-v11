@@ -132,6 +132,27 @@ function vero(d, c) { att(d, true, !!c); }
   att('se l\'utente SCEGLIE la voce del telefono, torna «sistema»', 'sistema', conTel);
   att('nessun errore JavaScript (voci mute)', 0, errs2.length); errs2.slice(0, 3).forEach(e => console.log('      ! ' + e));
 
+  console.log('\n── (v301) voce LOCALE del telefono: naturale e udibile → precede l\'integrata ──');
+  /* Se il dispositivo ha una voce di sistema LOCALE (offline, come le voci neurali scaricate
+     di Google/Apple) per la lingua in uso, quella è naturale E sempre udibile: di default
+     la si preferisce all'integrata, senza che l'utente debba scegliere nulla. */
+  const pg3 = await (await b.newContext({ serviceWorkers: 'block' })).newPage();
+  const errs3 = []; pg3.on('pageerror', e => errs3.push(e.message.slice(0, 160)));
+  await pg3.addInitScript(() => {
+    try {
+      const voci = [{ name: 'Alice', lang: 'it-IT', localService: true }];
+      const S = { speaking: false, pending: false, getVoices: () => voci, addEventListener() {}, removeEventListener() {}, resume() {}, pause() {}, cancel() {}, speak() {} };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
+      window.SpeechSynthesisUtterance = function (t) { this.text = t; this.pitch = 1; this.rate = 1; this.volume = 1; this.voice = null; this.lang = ''; };
+      localStorage.setItem('bsi_guide_v3', '1');
+    } catch (e) {}
+  });
+  await pg3.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
+  await pg3.waitForFunction(() => !!window.BSISpectraVoce, null, { timeout: 60000 });
+  const loc = await pg3.evaluate(() => ({ q: window.BSISpectraVoce.qualita() }));
+  att('con una voce LOCALE per la lingua, di default si usa quella di sistema (naturale), non l\'integrata', 'sistema', loc.q);
+  att('nessun errore JavaScript (voce locale)', 0, errs3.length); errs3.slice(0, 3).forEach(e => console.log('      ! ' + e));
+
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   att('nessun errore di console caricando e usando la voce integrata', 0, consErr.length); consErr.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();

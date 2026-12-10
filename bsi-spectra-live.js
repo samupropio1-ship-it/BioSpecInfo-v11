@@ -990,12 +990,20 @@
       hud.audio = { ac: ac, st: st }; hud.analizzatore = an; hud.dati = new Uint8Array(an.frequencyBinCount);
     }).catch(function () {});
   }
+  /* (v301) il riconoscimento vocale segue la lingua scelta (non più solo it/en):
+     mappa la lingua corrente sul codice BCP-47 giusto, così dettare funziona in
+     spagnolo, francese, tedesco, greco, russo, cinese… e non resta bloccato in italiano. */
+  function bcpStt() {
+    var BCP = { it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', pt: 'pt-PT', nl: 'nl-NL', pl: 'pl-PL', ro: 'ro-RO', el: 'el-GR', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', ar: 'ar-SA' };
+    var lg = 'it'; try { lg = lingua() || 'it'; } catch (e) {}
+    return BCP[lg] || (lg + '-' + lg.toUpperCase());
+  }
   function avviaAscolto() {
     var Rec = globale.SpeechRecognition || globale.webkitSpeechRecognition;
     if (!Rec) { dialogo('', t('Questo browser non riconosce la voce: scrivimi nel campo qui sotto, oppure usa Chrome o Edge.', 'This browser does not recognise speech: type below, or use Chrome or Edge.')); return; }
     if (voce.inCorso) taci();
     microfonoAudio();
-    var r = new Rec(); r.lang = lingua() === 'en' ? 'en-US' : 'it-IT'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    var r = new Rec(); r.lang = bcpStt(); r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
     r.onresult = function (ev) {
       var fin = '', tmp = '';
       for (var i = ev.resultIndex; i < ev.results.length; i++) { if (ev.results[i].isFinal) fin += ev.results[i][0].transcript; else tmp += ev.results[i][0].transcript; }
@@ -1061,7 +1069,7 @@
   function avviaSentinella(silenziosa) {
     var Rec = globale.SpeechRecognition || globale.webkitSpeechRecognition; if (!Rec) return false;
     if (sentinella.rec) { try { sentinella.rec.onend = null; sentinella.rec.abort(); } catch (e) {} }
-    var r = new Rec(); r.lang = lingua() === 'en' ? 'en-US' : 'it-IT'; r.continuous = true; r.interimResults = false; r.maxAlternatives = 3;
+    var r = new Rec(); r.lang = bcpStt(); r.continuous = true; r.interimResults = false; r.maxAlternatives = 3;
     r.onresult = function (ev) {
       sentinella.errori = 0;
       for (var i = ev.resultIndex; i < ev.results.length; i++) {

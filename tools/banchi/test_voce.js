@@ -237,6 +237,22 @@ function sintesiFinta() {
   const n3 = await pg3.evaluate(() => ({ bottone: createSpeakButton('ciao'), parla: speakRobotic('ciao') }));
   vero('nessun pulsante 🔊 e nessun errore: la voce davvero non c\'è', n3.bottone === null && n3.parla === false);
 
+  console.log('\n── (v301) testo pronunciabile: formule, simboli e frecce letti bene ──');
+  const pr = await pg2.evaluate(() => {
+    const V = window.BSISpectraVoce;
+    if (!V || !V.pronunciabile) return null;
+    const grezzo = '**Reazione**: H₂O + CO₂ → H₂CO₃ a 25 °C, resa 15 mol. Na⁺ e ΔG.';
+    const out = V.pronunciabile(grezzo, 'it');
+    return { out: out, asterischi: /\*/.test(out), freccia: /→/.test(out), pedici: /[₂₀-₉]/.test(out),
+      h2o: /H2O/.test(out) && /CO2/.test(out), piu: /più/.test(out), gradi: /gradi/.test(out), mol: /15 mol/.test(out) };
+  });
+  vero('la normalizzazione della voce esiste (BSISpectraVoce.pronunciabile)', pr !== null);
+  if (pr) {
+    vero('niente markdown né frecce né pedici letti come simboli («' + pr.out.slice(0, 70) + '…»)', !pr.asterischi && !pr.freccia && !pr.pedici);
+    vero('le formule restano leggibili (H2O, CO2) e «+» diventa «più»', pr.h2o && pr.piu);
+    vero('«°C» diventa «gradi» e i numeri con unità restano (15 mol)', pr.gradi && pr.mol);
+  }
+
   att('nessun errore JavaScript', 0, errs.length);
   errs.slice(0, 3).forEach(e => console.log('      ! ' + e.slice(0, 200)));
   await b.close();

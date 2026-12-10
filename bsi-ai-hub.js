@@ -6399,10 +6399,13 @@ if(voceSupportata()){
   caricaVoci();
 }
 function testoPerVoce(text){
-  var t = String(text || '');
+  var t = String(text || ''), fatto = false;
   var L = window.BSISpectraLive;
-  try{ if(L && L.calcolo && L.calcolo.perLaVoce) return L.calcolo.perLaVoce(t); }catch(e){}
-  return t.replace(/```[\s\S]*?```/g, ' ').replace(/[*_#`>|]/g, ' ').replace(/\[(.*?)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+  try{ if(L && L.calcolo && L.calcolo.perLaVoce){ t = L.calcolo.perLaVoce(t); fatto = true; } }catch(e){}
+  if(!fatto) t = t.replace(/```[\s\S]*?```/g, ' ').replace(/[*_#`>|]/g, ' ').replace(/\[(.*?)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+  /* (v301) espansione finale di simboli, pedici, frecce e lettere greche nella lingua scelta */
+  try{ if(window.BSISpectraVoce && window.BSISpectraVoce.pronunciabile){ var lg = (window.BSILingue && window.BSILingue.corrente) ? window.BSILingue.corrente() : 'it'; t = window.BSISpectraVoce.pronunciabile(t, lg); } }catch(e){}
+  return t;
 }
 function segnaPulsanti(attivo){
   [].forEach.call(document.querySelectorAll('.spectra-speak-btn'), function(b){

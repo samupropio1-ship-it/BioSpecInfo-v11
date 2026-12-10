@@ -7,6 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v301] — 2026-12-10
+
+**🔊 Voce di Spectra: più naturale, legge bene le formule, microfono in tutte le lingue**
+
+Revisione della voce su tre fronti, come richiesto.
+
+- **Più naturale, senza installare nulla.** Se il telefono ha una voce di sistema **locale**
+  (offline) per la lingua in uso — come le voci neurali di Google/Apple già scaricate — ora Spectra
+  la preferisce in automatico: è naturale *ed* è sempre udibile. La voce «integrata» dell'app resta
+  come rete di sicurezza solo quando il dispositivo ha soltanto voci di **rete** mute (il caso che
+  nella v278 aveva portato a usare sempre l'integrata). Chi vuole la voce da studio può sempre
+  configurare la chiave ElevenLabs/OpenAI (massima qualità).
+- **Legge bene formule e simboli.** Nuovo strato `pronunciabile()` applicato a *ogni* motore
+  (ElevenLabs, OpenAI, integrata, sistema): toglie il markdown, converte i pedici/apici in cifre
+  (H₂O → «H2O»), espande le frecce di reazione (→ «produce», ⇌ «in equilibrio con»), i segni
+  (+ «più», °C «gradi Celsius», Å «ångström») e le lettere greche (Δ «delta»). Niente più
+  «asterisco asterisco» o pedici letti uno a uno.
+- **Microfono in tutte le lingue.** Il riconoscimento vocale (dettatura e sentinella «Spectra…»)
+  ora segue la lingua scelta nel selettore — italiano, inglese, spagnolo, francese, tedesco,
+  portoghese, olandese, polacco, rumeno, greco, russo, cinese, giapponese, arabo — e non resta più
+  bloccato su italiano/inglese.
+
+- Banchi: `test_voce` 25 → **29** (nuove prove sulla normalizzazione del testo), `test_voce_integrata`
+  37 → **39** (voce locale naturale preferita). Batteria completa **133 superati, 0 falliti**.
+
+---
 ## [bsi-v300] — 2026-12-09
 
 **🎬 Nuovo film 3D: epossidazione «a farfalla» con perossiacidi (mCPBA, Jacobsen)**

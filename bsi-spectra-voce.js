@@ -157,9 +157,51 @@
     return { energia: energia, centroide: centro, apertura: Math.min(1, energia * 1.15), rotondo: centro > 0 && centro < 900 ? Math.min(1, (900 - centro) / 500) * energia : 0, largo: centro > 1700 ? Math.min(1, (centro - 1700) / 1200) * energia : 0 };
   }
 
+  /* (v301) testo pronunciabile: toglie il markdown, espande simboli, pedici/apici,
+     frecce e lettere greche così OGNI motore (ElevenLabs, OpenAI, integrata, sistema)
+     legge in modo naturale e nella lingua giusta — niente più «asterisco», «freccia a
+     destra» o i pedici letti uno a uno. Idempotente: riapplicarla non cambia nulla. */
+  var PAROLE = {
+    freccia: { it: ' produce ', en: ' gives ', es: ' produce ', fr: ' donne ', de: ' ergibt ', pt: ' produz ', nl: ' geeft ', pl: ' daje ', ro: ' produce ', el: ' δίνει ', ru: ' даёт ', zh: ' 生成 ', ja: ' から ', ar: ' ينتج ' },
+    equil: { it: ' in equilibrio con ', en: ' in equilibrium with ', es: ' en equilibrio con ', fr: ' en équilibre avec ', de: ' im Gleichgewicht mit ', pt: ' em equilíbrio com ' },
+    piu: { it: ' più ', en: ' plus ', es: ' más ', fr: ' plus ', de: ' plus ', pt: ' mais ', nl: ' plus ', pl: ' plus ', ro: ' plus ', el: ' συν ', ru: ' плюс ', zh: ' 加 ', ja: ' プラス ', ar: ' زائد ' },
+    gradi: { it: ' gradi ', en: ' degrees ', es: ' grados ', fr: ' degrés ', de: ' Grad ', pt: ' graus ', nl: ' graden ', pl: ' stopni ', ro: ' grade ', el: ' βαθμοί ', ru: ' градусов ', zh: ' 度 ', ja: ' 度 ', ar: ' درجة ' }
+  };
+  function parolaVoce(k, lang) { var m = PAROLE[k]; return (m && (m[lang] || m.en)) || ' '; }
+  function pronunciabile(testo, lang) {
+    var t = String(testo == null ? '' : testo);
+    lang = lang || 'it';
+    /* markdown */
+    t = t.replace(/```[\s\S]*?```/g, ' ').replace(/`([^`]*)`/g, '$1');
+    t = t.replace(/!?\[([^\]]+)\]\([^)]*\)/g, '$1');
+    t = t.replace(/([*_]{1,3})([^*_]+)\1/g, '$2');
+    t = t.replace(/[*_~#>|]+/g, ' ');
+    t = t.replace(/^\s*[-•·▪◦]\s+/gm, ' ');
+    /* pedici e apici → cifre normali; ioni ⁺/⁻ */
+    var sub = '₀₁₂₃₄₅₆₇₈₉', sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    t = t.replace(/[₀-₉]/g, function (c) { return String(sub.indexOf(c)); });
+    t = t.replace(/[⁰-⁹]/g, function (c) { return String(sup.indexOf(c)); });
+    t = t.replace(/⁺/g, '+').replace(/⁻/g, '-');
+    /* frecce e segni di reazione */
+    t = t.replace(/[⇌⇄⥈⇋]/g, parolaVoce('equil', lang));
+    t = t.replace(/[→⟶⇒➝➞↠➜←⟵⇐↔]/g, parolaVoce('freccia', lang));
+    /* simboli e unità */
+    t = t.replace(/°\s?C/g, parolaVoce('gradi', lang) + 'Celsius ').replace(/°/g, parolaVoce('gradi', lang));
+    t = t.replace(/Å/g, 'ångström').replace(/×/g, ' per ').replace(/[·∙]/g, ' ').replace(/÷/g, ' diviso ');
+    t = t.replace(/≈/g, ' circa ').replace(/≤/g, ' minore o uguale a ').replace(/≥/g, ' maggiore o uguale a ').replace(/≠/g, ' diverso da ');
+    t = t.replace(/\s*\+\s*/g, parolaVoce('piu', lang));
+    /* lettere greche lette come nome */
+    var GR = { 'α': 'alfa', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'Δ': 'delta', 'λ': 'lambda', 'μ': 'micro', 'π': 'pi greco', 'σ': 'sigma', 'τ': 'tau', 'ω': 'omega', 'Ω': 'ohm', 'θ': 'theta', 'φ': 'fi', 'ρ': 'rho', 'ε': 'epsilon' };
+    t = t.replace(/[αβγδΔλμπστωΩθφρε]/g, function (c) { return ' ' + (GR[c] || '') + ' '; });
+    /* ripuliture finali */
+    t = t.replace(/[ \t]{2,}/g, ' ').replace(/ +([,.;:!?])/g, '$1').replace(/\n{2,}/g, '\n').trim();
+    return t;
+  }
+
   /* parla: restituisce una promessa che si risolve alla fine; opz.suBocca(stato) a ogni fotogramma */
   function parla(testo, opz) {
     opz = opz || {};
+    if (!opz._pulito) { var lg0 = (globale.BSILingue && globale.BSILingue.corrente) ? globale.BSILingue.corrente() : 'it'; testo = pronunciabile(testo, lg0); opz._pulito = true; }
     var eraInCorso = false; try { eraInCorso = 'speechSynthesis' in globale && (speechSynthesis.speaking || speechSynthesis.pending); } catch (e) {}
     ferma();
     /* (v261) il microfono della sentinella si libera prima di parlare (su Android, acceso, ammutolisce la voce) */
@@ -215,12 +257,28 @@
      integrata invece suona sempre (via Web Audio, come il bip). Chi ha una buona voce di sistema
      può sceglierla dal pannello voce. */
   function vuoleVoceTelefono() { try { return globale.localStorage && localStorage.getItem('bsiVoceTelefono') === '1'; } catch (e) { return false; } }
+  /* (v301) una voce di sistema LOCALE (offline) per la lingua in uso è naturale E sempre udibile:
+     è il caso dei telefoni moderni (voci neurali di Google/Apple scaricate). La scelta della v278
+     di usare sempre la voce integrata nasceva dalle voci di RETE, che restano mute: quelle non
+     hanno localService. Quindi, se esiste una voce LOCALE, la si preferisce (voce più naturale,
+     nessuna installazione); l'integrata resta per chi ha solo voci di rete mute. */
+  function vocLocaleNaturale() {
+    try {
+      if (!('speechSynthesis' in globale)) return false;
+      var L = speechSynthesis.getVoices() || [];
+      var lg = (globale.BSILingue && globale.BSILingue.corrente) ? globale.BSILingue.corrente() : 'it';
+      return L.some(function (v) { return v && v.localService && (v.lang || '').toLowerCase().indexOf(lg) === 0; });
+    } catch (e) { return false; }
+  }
   /* (v277/v278) router del ripiego: di default la voce dell'app (meSpeak via Web Audio), sempre
      udibile; la voce del telefono solo se l'utente la sceglie esplicitamente o se la voce dell'app
      non è disponibile. Così "si sente il bip ma non la voce" è risolto senza installare nulla. */
   function sistema(testo, opz, mio) {
     var TI = globale.BSISpectraTTSIntegrata;
-    if (TI && TI.supportata() && (opz.integrata || !vuoleVoceTelefono() || vociSistemaUsabili() === 0)) return integrata(testo, opz, mio);
+    /* (v301) si preferisce la voce di sistema quando è davvero udibile e naturale: o l'utente
+       l'ha scelta, o esiste una voce LOCALE per la lingua. Altrimenti l'integrata (sempre udibile). */
+    var preferSistema = vuoleVoceTelefono() || vocLocaleNaturale();
+    if (TI && TI.supportata() && (opz.integrata || !preferSistema || vociSistemaUsabili() === 0)) return integrata(testo, opz, mio);
     return sistemaReale(testo, opz, mio);
   }
   /* (v277) la voce integrata offline; se fallisce davvero (non per annullamento), ripiega
@@ -293,8 +351,9 @@
     if (globale.BSISpectraElevenLabs && globale.BSISpectraElevenLabs.attiva()) return 'audio';
     if (chiaveOpenAI() && (globale.AudioContext || globale.webkitAudioContext)) return 'audio';
     var TI = globale.BSISpectraTTSIntegrata;
-    /* (v278) di default la voce dell'app (sempre udibile); la voce del telefono solo se scelta */
-    if (TI && TI.supportata() && !vuoleVoceTelefono()) return 'integrata';
+    /* (v278/v301) di default la voce dell'app (sempre udibile); ma se il telefono ha una voce
+       LOCALE naturale per la lingua, quella ha la precedenza (più naturale, nessuna installazione). */
+    if (TI && TI.supportata() && !vuoleVoceTelefono() && !vocLocaleNaturale()) return 'integrata';
     if (('speechSynthesis' in globale) && vociSistemaUsabili() > 0) return 'sistema';
     if (TI && TI.supportata()) return 'integrata';
     return ('speechSynthesis' in globale) ? 'sistema' : 'testo';
@@ -303,5 +362,5 @@
   function impostaPreset(nome) { if (!PRESET[nome]) return presetSalvato(); try { localStorage.setItem('bsi-voce-preset', nome); } catch (e) {} return nome; }
   /* (v278) preferenza voce app/telefono, ricordata su questo dispositivo */
   function impostaVoceTelefono(on) { try { if (on) localStorage.setItem('bsiVoceTelefono', '1'); else localStorage.removeItem('bsiVoceTelefono'); } catch (e) {} }
-  globale.BSISpectraVoce = { sblocca: sblocca, parla: parla, ferma: ferma, qualita: qualita, catena: catena, impulso: impulso, leggiBocca: leggiBocca, TIMBRO: TIMBRO, PRESET: PRESET, timbro: timbro, impostaPreset: impostaPreset, presetSalvato: presetSalvato, vuoleVoceTelefono: vuoleVoceTelefono, impostaVoceTelefono: impostaVoceTelefono, ISTRUZIONI: ISTRUZIONI, versione: '2.1' };
+  globale.BSISpectraVoce = { sblocca: sblocca, parla: parla, ferma: ferma, qualita: qualita, catena: catena, impulso: impulso, leggiBocca: leggiBocca, pronunciabile: pronunciabile, TIMBRO: TIMBRO, PRESET: PRESET, timbro: timbro, impostaPreset: impostaPreset, presetSalvato: presetSalvato, vuoleVoceTelefono: vuoleVoceTelefono, impostaVoceTelefono: impostaVoceTelefono, ISTRUZIONI: ISTRUZIONI, versione: '2.2' };
 })(typeof window !== 'undefined' ? window : globalThis);
