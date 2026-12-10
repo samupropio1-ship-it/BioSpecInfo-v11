@@ -15,7 +15,7 @@
 |---|---|
 | **Banchi superati** | 133 |
 | **Banchi falliti** | 0 |
-| **Durata totale** | 7375 s |
+| **Durata totale** | 7348 s |
 | **Esito** | ✅ **CONFORME** |
 
 ---
@@ -24,12 +24,12 @@
 
 | Campo | Valore |
 |---|---|
-| Istante (UTC) | `2026-12-09T21:00:30.554Z` |
-| Commit | `6f5bdfe1b9776689e80f31525b13b6899f4a3c11` |
-| Ripresa | 123 banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l'albero pulito; gli altri eseguiti in questa corsa |
+| Istante (UTC) | `2026-12-09T22:22:31.764Z` |
+| Commit | `50229d5fc64db2ed6f3610732f0ec4b9dd00d0f2` |
+| Ripresa | 48 banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l'albero pulito; gli altri eseguiti in questa corsa |
 | Ramo | `claude/app-layout-synthesis-features-97UCN` |
 | Albero di lavoro pulito | sì (nessuna modifica non registrata) |
-| Versione applicazione | `bsi-v299` |
+| Versione applicazione | `bsi-v300` |
 | Node.js | `v22.23.5` |
 | Piattaforma | `linux x64` |
 | Chromium | `Google Chrome for Testing 158.0.8127.36` |
@@ -41,10 +41,10 @@ Il rapporto si riferisce esattamente a questo contenuto.
 
 | File | Byte | SHA-256 |
 |---|---:|---|
-| `index.html` | 4.891.884 | `0fae2305995744c7b508b1d5560259b8d89d109f301cfad2a611dfa7965f4b7d` |
+| `index.html` | 4.892.269 | `58ea595d03de7a962f463858508ea089ea9b435e29a763c3481f35f0b110f7a9` |
 | `bsi-ai-hub.js` | 474.261 | `99e2d09eaef4d668323030931833bcf1f367fd1c6c68d009dfb4dc0a8c03c4a1` |
 | `bsi-spettri.js` | 37.207 | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
-| `sw.js` | 11.117 | `a6172aa19f4210891cd8a34e30599b82ac039bd611ac78b24abe7fc63e956abd` |
+| `sw.js` | 11.117 | `98bec8a296783bd563c344bfe07f92947ad7fd1fadef6d495157864dba9ed0aa` |
 | `bsi-pretsch.js` | 38.320 | `27f727240363579fba3dba50ab3b567fbcdb26a8a9a06c0e43968b195c479db3` |
 | `bsi-nmr.js` | 58.695 | `881917dbb141dfcbab9a25b9c518eaa4a8c1c52dc1020cbac90985a1cf859b72` |
 | `bsi-geom3d.js` | 46.729 | `a616b91efa8f790388c99f22cc9f2d48630cb760d4f7fa87f92b99b9db106054` |
@@ -65,40 +65,40 @@ _I dati chimici mostrati sono verificati contro una fonte indipendente._
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `@verifica-farmaci` | ✅ SUPERATO | 5.1 s | ✓ CONFORME |
+| `@verifica-farmaci` | ✅ SUPERATO | 5.2 s | ✓ CONFORME |
 | `audit_farmaci` | ✅ SUPERATO | 5.3 s | 263 farmaci controllati — nessun errore, 21 avvisi |
 | `verifica_farmaci_v187` | ✅ SUPERATO | 6.4 s | 36/36 formule coincidono |
-| `test_spettri` | ✅ SUPERATO | 4.6 s | 41 passati |
+| `test_spettri` | ✅ SUPERATO | 4.7 s | 41 passati |
 | `test_spettri_ui` | ✅ SUPERATO | 10.9 s | 16 passati |
-| `test_assi` | ✅ SUPERATO | 6.2 s | 13 passati |
-| `test_assi_canvas` | ✅ SUPERATO | 9.1 s | 6 passati |
+| `test_assi` | ✅ SUPERATO | 6.4 s | 13 passati |
+| `test_assi_canvas` | ✅ SUPERATO | 9.2 s | 6 passati |
 | `test_costanti` | ✅ SUPERATO | 0.0 s | ✓ tutti passati — 45 controlli |
 | `audit_dati` | ✅ SUPERATO | 0.0 s | ✓ 29 controlli superati |
-| `test_simmetria` | ✅ SUPERATO | 3.8 s | 26 passati |
-| `test_cheminfo` | ✅ SUPERATO | 11.9 s | 192 controlli passati |
-| `test_farm_ui` | ✅ SUPERATO | 6.3 s | 11 controlli passati |
-| `test_datasci` | ✅ SUPERATO | 7.9 s | 23 controlli passati |
+| `test_simmetria` | ✅ SUPERATO | 4.0 s | 26 passati |
+| `test_cheminfo` | ✅ SUPERATO | 12.2 s | 192 controlli passati |
+| `test_farm_ui` | ✅ SUPERATO | 6.4 s | 11 controlli passati |
+| `test_datasci` | ✅ SUPERATO | 8.0 s | 23 controlli passati |
 | `test_astro` | ✅ SUPERATO | 6.2 s | 13 controlli passati |
-| `test_spettrolettore` | ✅ SUPERATO | 59.6 s | 66 controlli passati |
+| `test_spettrolettore` | ✅ SUPERATO | 59.7 s | 66 controlli passati |
 | `test_documento` | ✅ SUPERATO | 21.4 s | 50 controlli passati |
 | `test_nmr` | ✅ SUPERATO | 25.1 s | 66 controlli passati |
-| `test_nmr2d` | ✅ SUPERATO | 13.3 s | 40 controlli passati |
-| `test_geom3d` | ✅ SUPERATO | 8.5 s | 29 controlli passati |
+| `test_nmr2d` | ✅ SUPERATO | 13.4 s | 40 controlli passati |
+| `test_geom3d` | ✅ SUPERATO | 8.7 s | 29 controlli passati |
 | `test_elucida` | ✅ SUPERATO | 7.6 s | 32 controlli passati |
-| `test_digitalizza` | ✅ SUPERATO | 7.6 s | 45 controlli passati |
-| `test_fisica` | ✅ SUPERATO | 149.0 s | 92 controlli passati |
-| `test_matematica` | ✅ SUPERATO | 135.4 s | 154 controlli passati |
-| `test_esami` | ✅ SUPERATO | 140.4 s | 235 controlli passati |
-| `test_assistente` | ✅ SUPERATO | 44.7 s | 159 controlli passati |
-| `test_grafica3d` | ✅ SUPERATO | 73.3 s | 115 controlli passati |
-| `test_laboratori` | ✅ SUPERATO | 184.8 s | 151 controlli passati |
-| `test_scienze` | ✅ SUPERATO | 196.5 s | 91 controlli passati |
+| `test_digitalizza` | ✅ SUPERATO | 8.1 s | 45 controlli passati |
+| `test_fisica` | ✅ SUPERATO | 150.1 s | 92 controlli passati |
+| `test_matematica` | ✅ SUPERATO | 136.7 s | 154 controlli passati |
+| `test_esami` | ✅ SUPERATO | 141.0 s | 235 controlli passati |
+| `test_assistente` | ✅ SUPERATO | 47.4 s | 159 controlli passati |
+| `test_grafica3d` | ✅ SUPERATO | 76.2 s | 115 controlli passati |
+| `test_laboratori` | ✅ SUPERATO | 186.9 s | 151 controlli passati |
+| `test_scienze` | ✅ SUPERATO | 197.1 s | 91 controlli passati |
 | `test_esplorazioni` | ✅ SUPERATO | 160.1 s | 82 controlli passati |
-| `test_approfondimenti` | ✅ SUPERATO | 186.1 s | 114 controlli passati |
+| `test_approfondimenti` | ✅ SUPERATO | 186.7 s | 114 controlli passati |
 | `test_pareggio` | ✅ SUPERATO | 277.7 s | 527 controlli passati |
-| `test_v237` | ✅ SUPERATO | 584.4 s | 1061 controlli passati |
-| `test_3d238` | ✅ SUPERATO | 748.1 s | 488 controlli passati |
-| `test_potenzia250` | ✅ SUPERATO | 28.6 s | 65 controlli passati |
+| `test_v237` | ✅ SUPERATO | 583.7 s | 1061 controlli passati |
+| `test_3d238` | ✅ SUPERATO | 749.6 s | 488 controlli passati |
+| `test_potenzia250` | ✅ SUPERATO | 29.4 s | 65 controlli passati |
 
 ### Agente AI
 
@@ -106,19 +106,19 @@ _L'assistente resta utilizzabile quando il fornitore esterno si guasta._
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `test_nucleo` | ✅ SUPERATO | 5.0 s | 13 passati |
+| `test_nucleo` | ✅ SUPERATO | 4.9 s | 13 passati |
 | `test_ko` | ✅ SUPERATO | 0.1 s | ✓ tutti passati — 35 controlli |
 | `test_404` | ✅ SUPERATO | 0.0 s | ✓ tutti passati — 36 controlli |
 | `test_503` | ✅ SUPERATO | 0.1 s | ✓ tutti passati — 40 controlli |
 | `test_firma` | ✅ SUPERATO | 0.1 s | ✓ tutti passati — 31 controlli |
-| `test_attesa` | ✅ SUPERATO | 0.0 s | ✓ tutti passati — 11 controlli |
+| `test_attesa` | ✅ SUPERATO | 0.1 s | ✓ tutti passati — 11 controlli |
 | `test_attesalunga` | ✅ SUPERATO | 0.0 s | ✓ tutti passati — 14 controlli |
 | `test_tetto` | ✅ SUPERATO | 0.1 s | ✓ tutti passati — 32 controlli |
-| `browser_ko` | ✅ SUPERATO | 39.0 s | 37 passati |
-| `browser_prova` | ✅ SUPERATO | 54.7 s | 29 passati |
-| `browser_prov` | ✅ SUPERATO | 5.6 s | 7 passati |
-| `test_doppioinvio` | ✅ SUPERATO | 11.8 s | 7 passati |
-| `caccia_ai` | ✅ SUPERATO | 66.2 s | 22 passati |
+| `browser_ko` | ✅ SUPERATO | 39.4 s | 37 passati |
+| `browser_prova` | ✅ SUPERATO | 54.5 s | 29 passati |
+| `browser_prov` | ✅ SUPERATO | 5.5 s | 7 passati |
+| `test_doppioinvio` | ✅ SUPERATO | 11.7 s | 7 passati |
+| `caccia_ai` | ✅ SUPERATO | 66.5 s | 22 passati |
 
 ### Stabilita
 
@@ -126,12 +126,12 @@ _L'applicazione regge sessioni lunghe, memoria esaurita e rete degradata._
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `audit_stabilita` | ✅ SUPERATO | 253.0 s | 29 passati |
-| `audit_promesse` | ✅ SUPERATO | 116.0 s | 22 passati |
-| `audit_quota` | ✅ SUPERATO | 42.4 s | 10 passati |
-| `test_sw` | ✅ SUPERATO | 35.7 s | 22 passati |
-| `test_filemanager` | ✅ SUPERATO | 10.8 s | 15 passati |
-| `test_visore3d` | ✅ SUPERATO | 9.4 s | 5 passati |
+| `audit_stabilita` | ✅ SUPERATO | 256.2 s | 29 passati |
+| `audit_promesse` | ✅ SUPERATO | 116.3 s | 22 passati |
+| `audit_quota` | ✅ SUPERATO | 43.2 s | 10 passati |
+| `test_sw` | ✅ SUPERATO | 36.1 s | 22 passati |
+| `test_filemanager` | ✅ SUPERATO | 10.9 s | 15 passati |
+| `test_visore3d` | ✅ SUPERATO | 9.3 s | 5 passati |
 
 ### Interfaccia
 
@@ -139,74 +139,74 @@ _I pannelli e i comandi rispondono come documentato._
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `browser_reset` | ✅ SUPERATO | 11.4 s | 24 passati |
-| `browser_proxy` | ✅ SUPERATO | 10.1 s | 15 passati |
+| `browser_reset` | ✅ SUPERATO | 11.1 s | 24 passati |
+| `browser_proxy` | ✅ SUPERATO | 9.8 s | 15 passati |
 | `browser_proxyui` | ✅ SUPERATO | 12.4 s | 17 passati |
-| `browser_rdkit` | ✅ SUPERATO | 4.5 s | 31 passati |
-| `browser_lab` | ✅ SUPERATO | 11.1 s | 21 passati |
-| `browser_frontiera` | ✅ SUPERATO | 6.4 s | 9 passati |
-| `test_aggiorna` | ✅ SUPERATO | 5.7 s | 9 passati |
-| `test_controllaagg` | ✅ SUPERATO | 9.1 s | 12 controlli passati |
-| `test_spectra238` | ✅ SUPERATO | 25.2 s | 66 controlli passati |
-| `test_lezione` | ✅ SUPERATO | 463.3 s | 30 controlli passati |
-| `test_spectra_studio` | ✅ SUPERATO | 165.6 s | 79 controlli passati |
+| `browser_rdkit` | ✅ SUPERATO | 4.7 s | 31 passati |
+| `browser_lab` | ✅ SUPERATO | 11.2 s | 21 passati |
+| `browser_frontiera` | ✅ SUPERATO | 6.7 s | 9 passati |
+| `test_aggiorna` | ✅ SUPERATO | 6.0 s | 9 passati |
+| `test_controllaagg` | ✅ SUPERATO | 9.3 s | 12 controlli passati |
+| `test_spectra238` | ✅ SUPERATO | 25.7 s | 66 controlli passati |
+| `test_lezione` | ✅ SUPERATO | 466.0 s | 30 controlli passati |
+| `test_spectra_studio` | ✅ SUPERATO | 150.5 s | 79 controlli passati |
 | `test_spectra_rig` | ✅ SUPERATO | 0.9 s | 30 controlli passati |
-| `test_spectra_figura` | ✅ SUPERATO | 109.6 s | 113 controlli passati |
-| `test_spectra_esplora` | ✅ SUPERATO | 748.5 s | 75 controlli passati |
-| `test_spectra_olo` | ✅ SUPERATO | 52.6 s | 69 controlli passati |
-| `test_impronta` | ✅ SUPERATO | 18.3 s | 25 controlli passati |
+| `test_spectra_figura` | ✅ SUPERATO | 108.1 s | 113 controlli passati |
+| `test_spectra_esplora` | ✅ SUPERATO | 747.9 s | 75 controlli passati |
+| `test_spectra_olo` | ✅ SUPERATO | 52.1 s | 69 controlli passati |
+| `test_impronta` | ✅ SUPERATO | 18.1 s | 25 controlli passati |
 | `test_voce` | ✅ SUPERATO | 11.2 s | 25 controlli passati |
 | `test_agenda` | ✅ SUPERATO | 4.4 s | 59 controlli passati |
-| `test_risveglio` | ✅ SUPERATO | 52.3 s | 110 controlli passati |
-| `test_potenzia252` | ✅ SUPERATO | 35.0 s | 80 controlli passati |
+| `test_risveglio` | ✅ SUPERATO | 51.1 s | 110 controlli passati |
+| `test_potenzia252` | ✅ SUPERATO | 34.9 s | 80 controlli passati |
 | `test_teoria` | ✅ SUPERATO | 15.2 s | 24 controlli passati |
 | `test_spaziotempo` | ✅ SUPERATO | 12.4 s | 33 controlli passati |
-| `test_correzioni` | ✅ SUPERATO | 4.6 s | 24 controlli passati |
-| `test_memoria` | ✅ SUPERATO | 4.5 s | 29 controlli passati |
-| `test_orbitali` | ✅ SUPERATO | 28.3 s | 48 controlli passati |
-| `test_ar` | ✅ SUPERATO | 28.5 s | 33 controlli passati |
-| `test_eliosfera` | ✅ SUPERATO | 20.9 s | 49 controlli passati |
-| `test_medfarm` | ✅ SUPERATO | 17.8 s | 53 controlli passati |
-| `test_matmappa` | ✅ SUPERATO | 5.8 s | 21 controlli passati |
-| `test_motore` | ✅ SUPERATO | 7.0 s | 22 controlli passati |
-| `test_cinema` | ✅ SUPERATO | 15.6 s | 34 controlli passati |
-| `test_materiaoscura` | ✅ SUPERATO | 25.3 s | 32 controlli passati |
-| `test_elementi3d` | ✅ SUPERATO | 12.0 s | 24 controlli passati |
-| `test_sentinella` | ✅ SUPERATO | 11.0 s | 29 controlli passati |
-| `test_costruttore` | ✅ SUPERATO | 8.2 s | 57 controlli passati |
-| `test_spaccati` | ✅ SUPERATO | 16.0 s | 51 controlli passati |
-| `test_spectra_ponte` | ✅ SUPERATO | 27.1 s | 41 controlli passati |
-| `test_cosmo` | ✅ SUPERATO | 23.8 s | 44 controlli passati |
-| `test_spaccato` | ✅ SUPERATO | 99.3 s | 113 controlli passati |
-| `test_voce_microfono` | ✅ SUPERATO | 10.9 s | 24 controlli passati |
-| `test_meccanismi3d` | ✅ SUPERATO | 38.3 s | 45 controlli passati |
-| `test_animmat` | ✅ SUPERATO | 4.3 s | 23 controlli passati |
-| `test_voce_elevenlabs` | ✅ SUPERATO | 5.7 s | 24 controlli passati |
-| `test_pronuncia` | ✅ SUPERATO | 1.4 s | 34 controlli passati |
-| `test_voce_integrata` | ✅ SUPERATO | 18.5 s | 37 controlli passati |
-| `test_biolab3d` | ✅ SUPERATO | 43.9 s | 54 controlli passati |
-| `test_risoluzione` | ✅ SUPERATO | 15.4 s | 18 controlli passati |
-| `test_quantumstudio` | ✅ SUPERATO | 49.4 s | 57 controlli passati |
-| `test_vocelive` | ✅ SUPERATO | 4.8 s | 21 controlli passati |
-| `test_inorganica` | ✅ SUPERATO | 13.9 s | 39 controlli passati |
-| `test_arrowlab` | ✅ SUPERATO | 4.9 s | 22 controlli passati |
+| `test_correzioni` | ✅ SUPERATO | 4.4 s | 24 controlli passati |
+| `test_memoria` | ✅ SUPERATO | 4.2 s | 29 controlli passati |
+| `test_orbitali` | ✅ SUPERATO | 27.9 s | 48 controlli passati |
+| `test_ar` | ✅ SUPERATO | 30.3 s | 33 controlli passati |
+| `test_eliosfera` | ✅ SUPERATO | 20.6 s | 49 controlli passati |
+| `test_medfarm` | ✅ SUPERATO | 17.9 s | 53 controlli passati |
+| `test_matmappa` | ✅ SUPERATO | 5.0 s | 21 controlli passati |
+| `test_motore` | ✅ SUPERATO | 6.6 s | 22 controlli passati |
+| `test_cinema` | ✅ SUPERATO | 16.0 s | 34 controlli passati |
+| `test_materiaoscura` | ✅ SUPERATO | 26.6 s | 32 controlli passati |
+| `test_elementi3d` | ✅ SUPERATO | 12.6 s | 24 controlli passati |
+| `test_sentinella` | ✅ SUPERATO | 10.8 s | 29 controlli passati |
+| `test_costruttore` | ✅ SUPERATO | 7.5 s | 57 controlli passati |
+| `test_spaccati` | ✅ SUPERATO | 15.8 s | 51 controlli passati |
+| `test_spectra_ponte` | ✅ SUPERATO | 27.0 s | 41 controlli passati |
+| `test_cosmo` | ✅ SUPERATO | 23.7 s | 44 controlli passati |
+| `test_spaccato` | ✅ SUPERATO | 96.0 s | 113 controlli passati |
+| `test_voce_microfono` | ✅ SUPERATO | 10.8 s | 24 controlli passati |
+| `test_meccanismi3d` | ✅ SUPERATO | 40.5 s | 47 controlli passati |
+| `test_animmat` | ✅ SUPERATO | 4.5 s | 23 controlli passati |
+| `test_voce_elevenlabs` | ✅ SUPERATO | 5.8 s | 24 controlli passati |
+| `test_pronuncia` | ✅ SUPERATO | 1.5 s | 34 controlli passati |
+| `test_voce_integrata` | ✅ SUPERATO | 18.3 s | 37 controlli passati |
+| `test_biolab3d` | ✅ SUPERATO | 43.6 s | 54 controlli passati |
+| `test_risoluzione` | ✅ SUPERATO | 15.2 s | 18 controlli passati |
+| `test_quantumstudio` | ✅ SUPERATO | 49.2 s | 57 controlli passati |
+| `test_vocelive` | ✅ SUPERATO | 5.3 s | 21 controlli passati |
+| `test_inorganica` | ✅ SUPERATO | 14.1 s | 39 controlli passati |
+| `test_arrowlab` | ✅ SUPERATO | 4.8 s | 22 controlli passati |
 | `test_lab_reazioni` | ✅ SUPERATO | 2.8 s | 45 controlli passati |
 | `test_analisi_esame` | ✅ SUPERATO | 13.6 s | 70 controlli passati |
 | `test_fis_esame_scan` | ✅ SUPERATO | 8.8 s | 56 controlli passati |
-| `test_chi_esame_scan` | ✅ SUPERATO | 4.4 s | 56 controlli passati |
-| `test_metodi` | ✅ SUPERATO | 3.3 s | 25 controlli passati |
-| `test_animmech` | ✅ SUPERATO | 14.3 s | 30 controlli passati |
-| `test_hub` | ✅ SUPERATO | 7.2 s | 28 controlli passati |
-| `test_spectra_nucleo` | ✅ SUPERATO | 69.4 s | 41 controlli passati |
+| `test_chi_esame_scan` | ✅ SUPERATO | 4.6 s | 56 controlli passati |
+| `test_metodi` | ✅ SUPERATO | 3.2 s | 25 controlli passati |
+| `test_animmech` | ✅ SUPERATO | 15.1 s | 31 controlli passati |
+| `test_hub` | ✅ SUPERATO | 7.1 s | 28 controlli passati |
+| `test_spectra_nucleo` | ✅ SUPERATO | 69.9 s | 41 controlli passati |
 | `test_spectra_ragiona` | ✅ SUPERATO | 1.9 s | 29 controlli passati |
-| `test_avvio` | ✅ SUPERATO | 30.5 s | 9 controlli passati |
-| `test_giro` | ✅ SUPERATO | 372.6 s | 24 controlli passati |
-| `test_guidaproxy` | ✅ SUPERATO | 5.5 s | 12 passati |
-| `test_fluidita` | ✅ SUPERATO | 54.9 s | 16 controlli passati |
-| `test_lingue` | ✅ SUPERATO | 15.8 s | 64 controlli passati |
-| `test_sellingua` | ✅ SUPERATO | 22.1 s | 30 controlli passati |
-| `test_mol3d` | ✅ SUPERATO | 12.7 s | 46 controlli passati |
-| `test_menu` | ✅ SUPERATO | 27.2 s | 42 controlli passati |
+| `test_avvio` | ✅ SUPERATO | 30.6 s | 9 controlli passati |
+| `test_giro` | ✅ SUPERATO | 377.4 s | 24 controlli passati |
+| `test_guidaproxy` | ✅ SUPERATO | 5.6 s | 12 passati |
+| `test_fluidita` | ✅ SUPERATO | 65.5 s | 16 controlli passati |
+| `test_lingue` | ✅ SUPERATO | 16.0 s | 64 controlli passati |
+| `test_sellingua` | ✅ SUPERATO | 22.3 s | 30 controlli passati |
+| `test_mol3d` | ✅ SUPERATO | 12.6 s | 46 controlli passati |
+| `test_menu` | ✅ SUPERATO | 26.9 s | 42 controlli passati |
 
 ### Sicurezza e accessibilita
 
@@ -214,11 +214,11 @@ _Nessuna credenziale pubblicata; le pagine restano usabili con una tecnologia as
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `@verifica-sicurezza` | ✅ SUPERATO | 1.8 s | 10 controlli passati |
-| `audit_storia` | ✅ SUPERATO | 67.0 s | 7 controlli passati |
-| `audit_rete` | ✅ SUPERATO | 66.9 s | 5 controlli passati |
-| `@verifica-accessibilita` | ✅ SUPERATO | 220.4 s | 6 controlli passati |
-| `audit_mobile` | ✅ SUPERATO | 88.8 s | 4 controlli passati |
+| `@verifica-sicurezza` | ✅ SUPERATO | 0.9 s | 10 controlli passati |
+| `audit_storia` | ✅ SUPERATO | 29.6 s | 7 controlli passati |
+| `audit_rete` | ✅ SUPERATO | 66.4 s | 5 controlli passati |
+| `@verifica-accessibilita` | ✅ SUPERATO | 213.4 s | 6 controlli passati |
+| `audit_mobile` | ✅ SUPERATO | 86.3 s | 4 controlli passati |
 
 ### Coerenza documentazione/codice
 
@@ -228,8 +228,8 @@ _Cio che la documentazione promette esiste davvero nel codice._
 |---|---|---:|---|
 | `verifica_guida` | ✅ SUPERATO | 0.3 s | 71 controlli passati |
 | `@verifica-documenti` | ✅ SUPERATO | 0.1 s | 18 controlli passati |
-| `@verifica-affermazioni` | ✅ SUPERATO | 10.0 s | 10 controlli passati |
-| `audit_copertura` | ✅ SUPERATO | 89.8 s | 4 controlli passati |
+| `@verifica-affermazioni` | ✅ SUPERATO | 10.4 s | 10 controlli passati |
+| `audit_copertura` | ✅ SUPERATO | 89.0 s | 4 controlli passati |
 
 ### Una sola casa per funzione
 
@@ -237,7 +237,7 @@ _Lo stack React/FastAPI esegue gli STESSI file dell'applicazione, non una copia;
 
 | Banco | Esito | Durata | Sintesi |
 |---|---|---:|---|
-| `test_stack` | ✅ SUPERATO | 0.3 s | 9 controlli passati, il resto saltato |
+| `test_stack` | ✅ SUPERATO | 0.6 s | 9 controlli passati, il resto saltato |
 | `test_articoli` | ✅ SUPERATO | 23.8 s | 87 controlli passati |
 | `audit_statico` | ✅ SUPERATO | 0.5 s | nessuna delle tre misure e' cresciuta |
 
@@ -1197,7 +1197,7 @@ Lettore di spettri e modelli avanzati
       (23 gruppi confrontati · ombrello 27 righe · riferimento 28)
   ✓ e nessun ombrello è arbitrariamente più largo del riferimento  → 0
       (margine concesso: 140 cm⁻¹ oltre il riferimento)
-  ✓ il distintivo in intestazione riporta la versione vera  → v299
+  ✓ il distintivo in intestazione riporta la versione vera  → v300
   ✓ nessun errore JavaScript  → 0
 
 66 controlli passati
@@ -1549,15 +1549,15 @@ Geometria 3D — costruita dal grafo, misurata contro la chimica
   ✓ e lo scarto dai limiti resta piccolo  → 0.017 (al più 0.12)
 
 ── Le molecole vere ──
-      caffeina        24 atomi · scarto 0.027 Å · minima 2.33 Å · 73 ms
-      ibuprofene      33 atomi · scarto 0.014 Å · minima 1.99 Å · 71 ms
-      naprossene      31 atomi · scarto 0.022 Å · minima 2.27 Å · 101 ms
-      paracetamolo    20 atomi · scarto 0.011 Å · minima 2.33 Å · 29 ms
-      atorvastatina   76 atomi · scarto 0.31 Å · minima 1.63 Å · 457 ms
+      caffeina        24 atomi · scarto 0.027 Å · minima 2.33 Å · 58 ms
+      ibuprofene      33 atomi · scarto 0.014 Å · minima 1.99 Å · 76 ms
+      naprossene      31 atomi · scarto 0.022 Å · minima 2.27 Å · 90 ms
+      paracetamolo    20 atomi · scarto 0.011 Å · minima 2.33 Å · 30 ms
+      atorvastatina   76 atomi · scarto 0.31 Å · minima 1.63 Å · 503 ms
   ✓ ognuna produce una geometria  → 0
   ✓ il residuo peggiore resta nel valore dichiarato (Å)  → 0.31 (al più 0.4)
   ✓ e nessuna coppia scende sotto 1,5 Å  → 1.63 (almeno 1.5)
-  ✓ nessuna impiega più di due secondi  → 457 (al più 2000)
+  ✓ nessuna impiega più di due secondi  → 503 (al più 2000)
 
 ── Riproducibilità ──
   ✓ la stessa molecola dà sempre la stessa forma  → true
@@ -2587,7 +2587,7 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ orbitali: la tela ha un nome accessibile («3d_z² · Z = 1 · ψ > 0ψ < 0»)  → true
   ✓ orbitali: trascinando ruota, con la rotellina si allontana  → true
   ✓ orbitali: i pulsanti hanno un nome  → true
-  ✓ moti: la scena disegna (1574 pixel non di sfondo)  → true
+  ✓ moti: la scena disegna (1572 pixel non di sfondo)  → true
   ✓ moti: la tela ha un nome accessibile («B ∥ z · elettrone»)  → true
   ✓ moti: trascinando ruota, con la rotellina si allontana  → true
   ✓ moti: i pulsanti hanno un nome  → true
@@ -3301,9 +3301,9 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ schermo grande · sastroorbite: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ schermo grande · sastroorbite: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ schermo grande · sastromat: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sastromat: schede 2D entro 250 ms, schede 3D entro 6 s (31 / 1 ms)  → true
+  ✓ schermo grande · sastromat: schede 2D entro 250 ms, schede 3D entro 6 s (30 / 1 ms)  → true
   ✓ schermo grande · sastrostelle: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sastrostelle: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 2 ms)  → true
+  ✓ schermo grande · sastrostelle: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ schermo grande · sastrobh: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ schermo grande · sastrobh: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ schermo grande · sastrogw: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
@@ -3313,29 +3313,29 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ schermo grande · sastrocosmo: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ schermo grande · sastrocosmo: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ schermo grande · sastrocielo: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sastrocielo: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
+  ✓ schermo grande · sastrocielo: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 0 ms)  → true
   ✓ schermo grande · sastroeso: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ schermo grande · sastroeso: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ schermo grande · sfisspin: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sfisspin: schede 2D entro 250 ms, schede 3D entro 6 s (8 / 7 ms)  → true
+  ✓ schermo grande · sfisspin: schede 2D entro 250 ms, schede 3D entro 6 s (8 / 6 ms)  → true
   ✓ schermo grande · sfisstat: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ schermo grande · sfisstat: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 22 ms)  → true
   ✓ schermo grande · sfisnuclei: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sfisnuclei: schede 2D entro 250 ms, schede 3D entro 6 s (10 / 5 ms)  → true
+  ✓ schermo grande · sfisnuclei: schede 2D entro 250 ms, schede 3D entro 6 s (13 / 5 ms)  → true
   ✓ schermo grande · sfismateriali: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sfismateriali: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 16 ms)  → true
+  ✓ schermo grande · sfismateriali: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 13 ms)  → true
   ✓ schermo grande · sfiselettronica: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · sfiselettronica: schede 2D entro 250 ms, schede 3D entro 6 s (10 / 10 ms)  → true
+  ✓ schermo grande · sfiselettronica: schede 2D entro 250 ms, schede 3D entro 6 s (11 / 11 ms)  → true
   ✓ schermo grande · smatedp: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · smatedp: schede 2D entro 250 ms, schede 3D entro 6 s (15 / 0 ms)  → true
+  ✓ schermo grande · smatedp: schede 2D entro 250 ms, schede 3D entro 6 s (16 / 1 ms)  → true
   ✓ schermo grande · smatanalcomp: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · smatanalcomp: schede 2D entro 250 ms, schede 3D entro 6 s (85 / 1 ms)  → true
+  ✓ schermo grande · smatanalcomp: schede 2D entro 250 ms, schede 3D entro 6 s (51 / 1 ms)  → true
   ✓ schermo grande · smatmarkov: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · smatmarkov: schede 2D entro 250 ms, schede 3D entro 6 s (40 / 1 ms)  → true
+  ✓ schermo grande · smatmarkov: schede 2D entro 250 ms, schede 3D entro 6 s (45 / 1 ms)  → true
   ✓ schermo grande · smatsvd: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · smatsvd: schede 2D entro 250 ms, schede 3D entro 6 s (61 / 1 ms)  → true
+  ✓ schermo grande · smatsvd: schede 2D entro 250 ms, schede 3D entro 6 s (22 / 1 ms)  → true
   ✓ schermo grande · smatcodici: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ schermo grande · smatcodici: schede 2D entro 250 ms, schede 3D entro 6 s (29 / 1 ms)  → true
+  ✓ schermo grande · smatcodici: schede 2D entro 250 ms, schede 3D entro 6 s (34 / 1 ms)  → true
       (sezioni: fisica 45, astrofisica 18, matematica 43)
   ✓ il gruppo Astrofisica ha almeno 12 sezioni  → true
   ✓ la fisica ha almeno 35 sezioni  → true
@@ -3346,15 +3346,15 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ telefono · sastroorbite: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · sastroorbite: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ telefono · sastromat: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sastromat: schede 2D entro 250 ms, schede 3D entro 6 s (30 / 1 ms)  → true
+  ✓ telefono · sastromat: schede 2D entro 250 ms, schede 3D entro 6 s (29 / 1 ms)  → true
   ✓ telefono · sastrostelle: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · sastrostelle: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 2 ms)  → true
   ✓ telefono · sastrobh: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · sastrobh: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ telefono · sastrogw: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sastrogw: schede 2D entro 250 ms, schede 3D entro 6 s (1 / 1 ms)  → true
+  ✓ telefono · sastrogw: schede 2D entro 250 ms, schede 3D entro 6 s (2 / 1 ms)  → true
   ✓ telefono · sastrogal: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sastrogal: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
+  ✓ telefono · sastrogal: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 0 ms)  → true
   ✓ telefono · sastrocosmo: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · sastrocosmo: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ telefono · sastrocielo: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
@@ -3362,23 +3362,23 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ telefono · sastroeso: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · sastroeso: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 1 ms)  → true
   ✓ telefono · sfisspin: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sfisspin: schede 2D entro 250 ms, schede 3D entro 6 s (6 / 5 ms)  → true
+  ✓ telefono · sfisspin: schede 2D entro 250 ms, schede 3D entro 6 s (8 / 6 ms)  → true
   ✓ telefono · sfisstat: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sfisstat: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 17 ms)  → true
+  ✓ telefono · sfisstat: schede 2D entro 250 ms, schede 3D entro 6 s (1 / 21 ms)  → true
   ✓ telefono · sfisnuclei: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sfisnuclei: schede 2D entro 250 ms, schede 3D entro 6 s (8 / 5 ms)  → true
+  ✓ telefono · sfisnuclei: schede 2D entro 250 ms, schede 3D entro 6 s (9 / 4 ms)  → true
   ✓ telefono · sfismateriali: 4 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sfismateriali: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 14 ms)  → true
+  ✓ telefono · sfismateriali: schede 2D entro 250 ms, schede 3D entro 6 s (0 / 13 ms)  → true
   ✓ telefono · sfiselettronica: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · sfiselettronica: schede 2D entro 250 ms, schede 3D entro 6 s (8 / 7 ms)  → true
+  ✓ telefono · sfiselettronica: schede 2D entro 250 ms, schede 3D entro 6 s (10 / 6 ms)  → true
   ✓ telefono · smatedp: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · smatedp: schede 2D entro 250 ms, schede 3D entro 6 s (14 / 1 ms)  → true
+  ✓ telefono · smatedp: schede 2D entro 250 ms, schede 3D entro 6 s (15 / 1 ms)  → true
   ✓ telefono · smatanalcomp: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · smatanalcomp: schede 2D entro 250 ms, schede 3D entro 6 s (35 / 1 ms)  → true
+  ✓ telefono · smatanalcomp: schede 2D entro 250 ms, schede 3D entro 6 s (36 / 1 ms)  → true
   ✓ telefono · smatmarkov: 6 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · smatmarkov: schede 2D entro 250 ms, schede 3D entro 6 s (29 / 1 ms)  → true
+  ✓ telefono · smatmarkov: schede 2D entro 250 ms, schede 3D entro 6 s (31 / 1 ms)  → true
   ✓ telefono · smatsvd: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
-  ✓ telefono · smatsvd: schede 2D entro 250 ms, schede 3D entro 6 s (26 / 1 ms)  → true
+  ✓ telefono · smatsvd: schede 2D entro 250 ms, schede 3D entro 6 s (18 / 1 ms)  → true
   ✓ telefono · smatcodici: 5 schede piene, nessun avviso, le tele disegnano e hanno un nome  → true
   ✓ telefono · smatcodici: schede 2D entro 250 ms, schede 3D entro 6 s (9 / 1 ms)  → true
   ✓ a 390 px niente sborda  → 0
@@ -3443,13 +3443,13 @@ Elucidazione — i conti verificati contro compiti già corretti
 ── Nel browser ──
   ✓ schermo grande · schipes: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · schipes: l'ultima scheda («🧊 Superficie 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · schipes: ogni scheda si apre entro 250 ms (9 ms)  → true
+  ✓ schermo grande · schipes: ogni scheda si apre entro 250 ms (12 ms)  → true
   ✓ schermo grande · scristalli: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · scristalli: l'ultima scheda («🧊 Celle in 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · scristalli: ogni scheda si apre entro 250 ms (11 ms)  → true
+  ✓ schermo grande · scristalli: ogni scheda si apre entro 250 ms (10 ms)  → true
   ✓ schermo grande · sschrod: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sschrod: l'ultima scheda («🧊 Nuvola 3D |ψ|²») è una scena 3D che disegna  → true
-  ✓ schermo grande · sschrod: ogni scheda si apre entro 250 ms (16 ms)  → true
+  ✓ schermo grande · sschrod: ogni scheda si apre entro 250 ms (22 ms)  → true
   ✓ schermo grande · shf: 3 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · shf: l'ultima scheda («🧊 Orbitali in 3D») è una scena 3D che disegna  → true
   ✓ schermo grande · shf: ogni scheda si apre entro 250 ms (1 ms)  → true
@@ -3458,22 +3458,22 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ schermo grande · srotovib: ogni scheda si apre entro 250 ms (6 ms)  → true
   ✓ schermo grande · sdinmol: 2 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sdinmol: l'ultima scheda («🧊 Scatola 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sdinmol: ogni scheda si apre entro 250 ms (6 ms)  → true
+  ✓ schermo grande · sdinmol: ogni scheda si apre entro 250 ms (8 ms)  → true
   ✓ schermo grande · schifasi: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · schifasi: l'ultima scheda («🧊 Superficie P–V–T») è una scena 3D che disegna  → true
   ✓ schermo grande · schifasi: ogni scheda si apre entro 250 ms (45 ms)  → true
   ✓ schermo grande · sfismecc: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfismecc: l'ultima scheda («🌬️ Lancio 3D con vento») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfismecc: ogni scheda si apre entro 250 ms (6 ms)  → true
+  ✓ schermo grande · sfismecc: ogni scheda si apre entro 250 ms (5 ms)  → true
   ✓ schermo grande · sfisem: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfisem: l'ultima scheda («🌀 Campi 3D e Lorentz») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfisem: ogni scheda si apre entro 250 ms (2 ms)  → true
+  ✓ schermo grande · sfisem: ogni scheda si apre entro 250 ms (3 ms)  → true
   ✓ schermo grande · sfisonde: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfisonde: l'ultima scheda («🌊 Ondoscopio 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfisonde: ogni scheda si apre entro 250 ms (10 ms)  → true
+  ✓ schermo grande · sfisonde: ogni scheda si apre entro 250 ms (9 ms)  → true
   ✓ schermo grande · sfisgrav: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfisgrav: l'ultima scheda («🕳️ Pozzo di potenziale 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfisgrav: ogni scheda si apre entro 250 ms (37 ms)  → true
+  ✓ schermo grande · sfisgrav: ogni scheda si apre entro 250 ms (53 ms)  → true
   ✓ schermo grande · sfisrel: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfisrel: l'ultima scheda («🔦 Cono di luce 3D») è una scena 3D che disegna  → true
   ✓ schermo grande · sfisrel: ogni scheda si apre entro 250 ms (6 ms)  → true
@@ -3482,56 +3482,56 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ schermo grande · sfisfluidi: ogni scheda si apre entro 250 ms (6 ms)  → true
   ✓ schermo grande · sfistermo: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfistermo: l'ultima scheda («🗻 Superficie p-V-T 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfistermo: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ schermo grande · sfistermo: ogni scheda si apre entro 250 ms (12 ms)  → true
   ✓ schermo grande · smatmulti: 3 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatmulti: l'ultima scheda («🧊 Piano tangente in 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatmulti: ogni scheda si apre entro 250 ms (11 ms)  → true
+  ✓ schermo grande · smatmulti: ogni scheda si apre entro 250 ms (10 ms)  → true
   ✓ schermo grande · smatvett: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatvett: l'ultima scheda («🧊 Campo 3D e divergenza») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatvett: ogni scheda si apre entro 250 ms (43 ms)  → true
+  ✓ schermo grande · smatvett: ogni scheda si apre entro 250 ms (40 ms)  → true
   ✓ schermo grande · smatcalc: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatcalc: l'ultima scheda («🧊 Solidi di rotazione») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatcalc: ogni scheda si apre entro 250 ms (9 ms)  → true
+  ✓ schermo grande · smatcalc: ogni scheda si apre entro 250 ms (13 ms)  → true
   ✓ schermo grande · smatlin: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatlin: l'ultima scheda («🧊 Trasformazioni dello spazio») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatlin: ogni scheda si apre entro 250 ms (10 ms)  → true
+  ✓ schermo grande · smatlin: ogni scheda si apre entro 250 ms (12 ms)  → true
   ✓ schermo grande · smatode: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatode: l'ultima scheda («🧊 Caos nello spazio delle fasi 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatode: ogni scheda si apre entro 250 ms (23 ms)  → true
+  ✓ schermo grande · smatode: ogni scheda si apre entro 250 ms (22 ms)  → true
   ✓ schermo grande · smatprob: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatprob: l'ultima scheda («🧊 Normale bivariata 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatprob: ogni scheda si apre entro 250 ms (6 ms)  → true
+  ✓ schermo grande · smatprob: ogni scheda si apre entro 250 ms (16 ms)  → true
   ✓ schermo grande · smattopo: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smattopo: l'ultima scheda («🧊 Superfici in 3D: χ e orientabilità») è una scena 3D che disegna  → true
-  ✓ schermo grande · smattopo: ogni scheda si apre entro 250 ms (20 ms)  → true
+  ✓ schermo grande · smattopo: ogni scheda si apre entro 250 ms (19 ms)  → true
   ✓ schermo grande · smatnoneucl: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatnoneucl: l'ultima scheda («🧊 Sfera e iperboloide in 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatnoneucl: ogni scheda si apre entro 250 ms (14 ms)  → true
+  ✓ schermo grande · smatnoneucl: ogni scheda si apre entro 250 ms (28 ms)  → true
   ✓ schermo grande · smatcompl: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatcompl: l'ultima scheda («🧊 Sfera di Riemann») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatcompl: ogni scheda si apre entro 250 ms (25 ms)  → true
+  ✓ schermo grande · smatcompl: ogni scheda si apre entro 250 ms (9 ms)  → true
   ✓ schermo grande · smatvariaz: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · smatvariaz: l'ultima scheda («🧊 Pellicola di sapone in 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · smatvariaz: ogni scheda si apre entro 250 ms (21 ms)  → true
+  ✓ schermo grande · smatvariaz: ogni scheda si apre entro 250 ms (16 ms)  → true
   ✓ schermo grande · sfissolido: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfissolido: l'ultima scheda («🔷 Zona di Brillouin 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfissolido: ogni scheda si apre entro 250 ms (10 ms)  → true
+  ✓ schermo grande · sfissolido: ogni scheda si apre entro 250 ms (44 ms)  → true
   ✓ schermo grande · schicinet: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · schicinet: l'ultima scheda («🧊 Urti molecolari») è una scena 3D che disegna  → true
-  ✓ schermo grande · schicinet: ogni scheda si apre entro 250 ms (9 ms)  → true
+  ✓ schermo grande · schicinet: ogni scheda si apre entro 250 ms (12 ms)  → true
   ✓ schermo grande · sfisising: 4 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfisising: l'ultima scheda («🧊 Ising 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfisising: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ schermo grande · sfisising: ogni scheda si apre entro 250 ms (11 ms)  → true
   ✓ schermo grande · sfispart: 5 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · sfispart: l'ultima scheda («🔭 Rivelatore 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · sfispart: ogni scheda si apre entro 250 ms (11 ms)  → true
+  ✓ schermo grande · sfispart: ogni scheda si apre entro 250 ms (16 ms)  → true
   ✓ schermo grande · schiequil: 3 schede piene, tele disegnate e con un nome  → true
   ✓ schermo grande · schiequil: l'ultima scheda («🧊 Scatola 3D») è una scena 3D che disegna  → true
-  ✓ schermo grande · schiequil: ogni scheda si apre entro 250 ms (10 ms)  → true
+  ✓ schermo grande · schiequil: ogni scheda si apre entro 250 ms (30 ms)  → true
   ✓ schermo grande: nessun errore JavaScript  → 0
   ✓ telefono · schipes: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · schipes: l'ultima scheda («🧊 Superficie 3D») è una scena 3D che disegna  → true
-  ✓ telefono · schipes: ogni scheda si apre entro 250 ms (13 ms)  → true
+  ✓ telefono · schipes: ogni scheda si apre entro 250 ms (9 ms)  → true
   ✓ telefono · scristalli: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · scristalli: l'ultima scheda («🧊 Celle in 3D») è una scena 3D che disegna  → true
   ✓ telefono · scristalli: ogni scheda si apre entro 250 ms (16 ms)  → true
@@ -3540,82 +3540,82 @@ Elucidazione — i conti verificati contro compiti già corretti
   ✓ telefono · sschrod: ogni scheda si apre entro 250 ms (22 ms)  → true
   ✓ telefono · shf: 3 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · shf: l'ultima scheda («🧊 Orbitali in 3D») è una scena 3D che disegna  → true
-  ✓ telefono · shf: ogni scheda si apre entro 250 ms (1 ms)  → true
+  ✓ telefono · shf: ogni scheda si apre entro 250 ms (2 ms)  → true
   ✓ telefono · srotovib: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · srotovib: l'ultima scheda («🧊 Rotazione e vibrazione 3D») è una scena 3D che disegna  → true
-  ✓ telefono · srotovib: ogni scheda si apre entro 250 ms (5 ms)  → true
+  ✓ telefono · srotovib: ogni scheda si apre entro 250 ms (6 ms)  → true
   ✓ telefono · sdinmol: 2 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sdinmol: l'ultima scheda («🧊 Scatola 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sdinmol: ogni scheda si apre entro 250 ms (6 ms)  → true
+  ✓ telefono · sdinmol: ogni scheda si apre entro 250 ms (7 ms)  → true
   ✓ telefono · schifasi: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · schifasi: l'ultima scheda («🧊 Superficie P–V–T») è una scena 3D che disegna  → true
-  ✓ telefono · schifasi: ogni scheda si apre entro 250 ms (55 ms)  → true
+  ✓ telefono · schifasi: ogni scheda si apre entro 250 ms (47 ms)  → true
   ✓ telefono · sfismecc: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfismecc: l'ultima scheda («🌬️ Lancio 3D con vento») è una scena 3D che disegna  → true
-  ✓ telefono · sfismecc: ogni scheda si apre entro 250 ms (5 ms)  → true
+  ✓ telefono · sfismecc: ogni scheda si apre entro 250 ms (7 ms)  → true
   ✓ telefono · sfisem: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisem: l'ultima scheda («🌀 Campi 3D e Lorentz») è una scena 3D che disegna  → true
-  ✓ telefono · sfisem: ogni scheda si apre entro 250 ms (3 ms)  → true
+  ✓ telefono · sfisem: ogni scheda si apre entro 250 ms (4 ms)  → true
   ✓ telefono · sfisonde: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisonde: l'ultima scheda («🌊 Ondoscopio 3D») è una scena 3D che disegna  → true
   ✓ telefono · sfisonde: ogni scheda si apre entro 250 ms (7 ms)  → true
   ✓ telefono · sfisgrav: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisgrav: l'ultima scheda («🕳️ Pozzo di potenziale 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfisgrav: ogni scheda si apre entro 250 ms (37 ms)  → true
+  ✓ telefono · sfisgrav: ogni scheda si apre entro 250 ms (87 ms)  → true
   ✓ telefono · sfisrel: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisrel: l'ultima scheda («🔦 Cono di luce 3D») è una scena 3D che disegna  → true
   ✓ telefono · sfisrel: ogni scheda si apre entro 250 ms (5 ms)  → true
   ✓ telefono · sfisfluidi: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisfluidi: l'ultima scheda («🌀 Flusso attorno a un ostacolo 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfisfluidi: ogni scheda si apre entro 250 ms (6 ms)  → true
+  ✓ telefono · sfisfluidi: ogni scheda si apre entro 250 ms (4 ms)  → true
   ✓ telefono · sfistermo: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfistermo: l'ultima scheda («🗻 Superficie p-V-T 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfistermo: ogni scheda si apre entro 250 ms (7 ms)  → true
+  ✓ telefono · sfistermo: ogni scheda si apre entro 250 ms (6 ms)  → true
   ✓ telefono · smatmulti: 3 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatmulti: l'ultima scheda («🧊 Piano tangente in 3D») è una scena 3D che disegna  → true
-  ✓ telefono · smatmulti: ogni scheda si apre entro 250 ms (9 ms)  → true
+  ✓ telefono · smatmulti: ogni scheda si apre entro 250 ms (7 ms)  → true
   ✓ telefono · smatvett: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatvett: l'ultima scheda («🧊 Campo 3D e divergenza») è una scena 3D che disegna  → true
-  ✓ telefono · smatvett: ogni scheda si apre entro 250 ms (50 ms)  → true
+  ✓ telefono · smatvett: ogni scheda si apre entro 250 ms (53 ms)  → true
   ✓ telefono · smatcalc: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatcalc: l'ultima scheda («🧊 Solidi di rotazione») è una scena 3D che disegna  → true
-  ✓ telefono · smatcalc: ogni scheda si apre entro 250 ms (12 ms)  → true
+  ✓ telefono · smatcalc: ogni scheda si apre entro 250 ms (8 ms)  → true
   ✓ telefono · smatlin: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatlin: l'ultima scheda («🧊 Trasformazioni dello spazio») è una scena 3D che disegna  → true
-  ✓ telefono · smatlin: ogni scheda si apre entro 250 ms (7 ms)  → true
+  ✓ telefono · smatlin: ogni scheda si apre entro 250 ms (9 ms)  → true
   ✓ telefono · smatode: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatode: l'ultima scheda («🧊 Caos nello spazio delle fasi 3D») è una scena 3D che disegna  → true
-  ✓ telefono · smatode: ogni scheda si apre entro 250 ms (20 ms)  → true
+  ✓ telefono · smatode: ogni scheda si apre entro 250 ms (26 ms)  → true
   ✓ telefono · smatprob: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatprob: l'ultima scheda («🧊 Normale bivariata 3D») è una scena 3D che disegna  → true
-  ✓ telefono · smatprob: ogni scheda si apre entro 250 ms (7 ms)  → true
+  ✓ telefono · smatprob: ogni scheda si apre entro 250 ms (4 ms)  → true
   ✓ telefono · smattopo: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smattopo: l'ultima scheda («🧊 Superfici in 3D: χ e orientabilità») è una scena 3D che disegna  → true
-  ✓ telefono · smattopo: ogni scheda si apre entro 250 ms (23 ms)  → true
+  ✓ telefono · smattopo: ogni scheda si apre entro 250 ms (15 ms)  → true
   ✓ telefono · smatnoneucl: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatnoneucl: l'ultima scheda («🧊 Sfera e iperboloide in 3D») è una scena 3D che disegna  → true
-  ✓ telefono · smatnoneucl: ogni scheda si apre entro 250 ms (16 ms)  → true
+  ✓ telefono · smatnoneucl: ogni scheda si apre entro 250 ms (13 ms)  → true
   ✓ telefono · smatcompl: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatcompl: l'ultima scheda («🧊 Sfera di Riemann») è una scena 3D che disegna  → true
-  ✓ telefono · smatcompl: ogni scheda si apre entro 250 ms (7 ms)  → true
+  ✓ telefono · smatcompl: ogni scheda si apre entro 250 ms (10 ms)  → true
   ✓ telefono · smatvariaz: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · smatvariaz: l'ultima scheda («🧊 Pellicola di sapone in 3D») è una scena 3D che disegna  → true
-  ✓ telefono · smatvariaz: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ telefono · smatvariaz: ogni scheda si apre entro 250 ms (11 ms)  → true
   ✓ telefono · sfissolido: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfissolido: l'ultima scheda («🔷 Zona di Brillouin 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfissolido: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ telefono · sfissolido: ogni scheda si apre entro 250 ms (11 ms)  → true
   ✓ telefono · schicinet: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · schicinet: l'ultima scheda («🧊 Urti molecolari») è una scena 3D che disegna  → true
-  ✓ telefono · schicinet: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ telefono · schicinet: ogni scheda si apre entro 250 ms (13 ms)  → true
   ✓ telefono · sfisising: 4 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfisising: l'ultima scheda («🧊 Ising 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfisising: ogni scheda si apre entro 250 ms (5 ms)  → true
+  ✓ telefono · sfisising: ogni scheda si apre entro 250 ms (6 ms)  → true
   ✓ telefono · sfispart: 5 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · sfispart: l'ultima scheda («🔭 Rivelatore 3D») è una scena 3D che disegna  → true
-  ✓ telefono · sfispart: ogni scheda si apre entro 250 ms (8 ms)  → true
+  ✓ telefono · sfispart: ogni scheda si apre entro 250 ms (13 ms)  → true
   ✓ telefono · schiequil: 3 schede piene, tele disegnate e con un nome  → true
   ✓ telefono · schiequil: l'ultima scheda («🧊 Scatola 3D») è una scena 3D che disegna  → true
-  ✓ telefono · schiequil: ogni scheda si apre entro 250 ms (5 ms)  → true
+  ✓ telefono · schiequil: ogni scheda si apre entro 250 ms (7 ms)  → true
   ✓ a 390 px niente sborda  → 0
   ✓ telefono: nessun errore JavaScript  → 0
 
@@ -4346,11 +4346,11 @@ Due Invio di fila, a mezzo secondo di distanza
 
 ═══ 1. SESSIONE LUNGA: aprire e chiudere ogni scheda 5 volte ═══
     · schede trovate: 228 (scentrorganica, sdashboard, sareachim, sesplchim, smol, spt…)
-    · nodi DOM per giro: 8316 → 60934 → 61014 → 61020 → 61029 → 61030
+    · nodi DOM per giro: 8316 → 60931 → 61012 → 61032 → 61035 → 61040
     · canvas   per giro: 24 → 185 → 185 → 185 → 185 → 185
     · setInterval vivi (creati-cancellati): -5
-    · costruzione (giro 1): +52618 nodi
-    · dopo la costruzione (giri 2-5): +96 nodi  (24/giro)
+    · costruzione (giro 1): +52615 nodi
+    · dopo la costruzione (giri 2-5): +109 nodi  (27/giro)
   ✓ il DOM smette di crescere a costruzione finita (< 150/giro)  → true
   ✓ i canvas non si moltiplicano dopo il primo giro  → true
   ✓ gli intervalli non si accumulano (< 25 vivi)  → true
@@ -4458,17 +4458,17 @@ Due Invio di fila, a mezzo secondo di distanza
 1) Installazione e precarico
   ✓ una sola cache, quella corrente  → 1
   ✓ il nome e' quello della versione  → true
-    · cache: bsi-v299 con 243 voci
+    · cache: bsi-v300 con 243 voci
   ✓ il precarico ha messo dentro le pagine  → true
   ✓ nessun errore JS  → 0
 
 2) Offline completo
   ✓ la app si apre senza rete  → true
-    · 7720 nodi in 1150 ms — "BioSpecInfo · v8"
+    · 7718 nodi in 1071 ms — "BioSpecInfo · v8"
   ✓ nessun errore JS offline  → 0
 
 3) Rete pessima (risposte a 20 secondi)
-    · caricata in 11073 ms con 8217 nodi — rete bloccata 206 volte
+    · caricata in 11011 ms con 8217 nodi — rete bloccata 206 volte
   ✓ la rete e' stata bloccata davvero (misura valida)  → true
   ✓ non si aspettano i 20 secondi della rete  → true
   ✓ la app viene servita dalla cache  → true
@@ -4476,7 +4476,7 @@ Due Invio di fila, a mezzo secondo di distanza
 
 3-bis) La gara col cronometro, misurata sul singolo fetch
   ✓ la pagina e' davvero governata dal service worker  → true
-    · risposta in 3505 ms (stato 200, 603445 byte) — rete bloccata 1 volte
+    · risposta in 3506 ms (stato 200, 603445 byte) — rete bloccata 1 volte
   ✓ la rete e' stata bloccata davvero (misura valida)  → true
   ✓ la copia in cache arriva senza aspettare la rete morta  → true
   ✓ ma il cronometro e' stato aspettato, non scavalcato  → true
@@ -4816,8 +4816,8 @@ Chiave condivisa nella UI
 ```
 
 1) La versione dichiarata e' quella vera
-    · app: bsi-v299   ·  sw.js: bsi-v299
-  ✓ BSI_APP_VERSION coincide con la cache del service worker  → bsi-v299
+    · app: bsi-v300   ·  sw.js: bsi-v300
+  ✓ BSI_APP_VERSION coincide con la cache del service worker  → bsi-v300
   ✓ e non e' piu' la vecchia v140  → false
 
 2) Si arriva alla finestra degli aggiornamenti
@@ -4830,7 +4830,7 @@ Chiave condivisa nella UI
 3) La voce apre davvero la finestra
   ✓ la finestra si apre  → true
   ✓ e dichiara la versione giusta  → true
-    · 🔄AggiornamentiVersione installata: bsi-v299Premi “Controlla” per verificare se è disponib
+    · 🔄AggiornamentiVersione installata: bsi-v300Premi “Controlla” per verificare se è disponib
   ✓ nessun errore JS  → 0
 
 9 passati
@@ -4842,9 +4842,9 @@ Chiave condivisa nella UI
 <summary><code>test_controllaagg</code> — SUPERATO (codice di uscita 0)</summary>
 
 ```
-  ✓ stessa versione: «hai già l'ultima versione», con il numero  [✅ Hai già l’ultima versione pubblicata: bsi-v299.]  → true
+  ✓ stessa versione: «hai già l'ultima versione», con il numero  [✅ Hai già l’ultima versione pubblicata: bsi-v300.]  → true
   ✓ e niente pulsante «Aggiorna ora»  → false
-  ✓ versione nuova sul sito: la annuncia, con le due versioni  [🆕 Nuova versione disponibile: bsi-v999 (hai la bsi-v299)]  → true
+  ✓ versione nuova sul sito: la annuncia, con le due versioni  [🆕 Nuova versione disponibile: bsi-v999 (hai la bsi-v300)]  → true
   ✓ e offre «Aggiorna ora»  → true
   ✓ sito irraggiungibile: lo dice  [⚠️ Impossibile verificare ora: il sito non risponde (connessione assente?). L’ap]  → true
   ✓ controlla(): stessa versione  → aggiornata
@@ -4962,7 +4962,7 @@ Chiave condivisa nella UI
 ── Il lettore, telefono ──
   ✓ il pulsante apre la lezione, che parte dall'apertura («Onde e ottica»)  → true
   ✓ durante la lezione i pulsanti flottanti si nascondono (visible → hidden)  → true
-  ✓ un cursore viene mostrato al lavoro: il valore cambia davvero (21 valori)  → true
+  ✓ un cursore viene mostrato al lavoro: il valore cambia davvero (23 valori)  → true
   ✓ e il riflettore lo illumina  → true
   ✓ saltando avanti a metà, il cursore torna dov'era (1 → 1)  → true
   ✓ una scelta passa in rassegna le opzioni (4) e torna com'era  → true
@@ -4976,7 +4976,7 @@ Chiave condivisa nella UI
 ── Il lettore, schermo grande ──
   ✓ il pulsante apre la lezione, che parte dall'apertura («Onde e ottica»)  → true
   ✓ durante la lezione i pulsanti flottanti si nascondono (visible → hidden)  → true
-  ✓ un cursore viene mostrato al lavoro: il valore cambia davvero (22 valori)  → true
+  ✓ un cursore viene mostrato al lavoro: il valore cambia davvero (20 valori)  → true
   ✓ e il riflettore lo illumina  → true
   ✓ saltando avanti a metà, il cursore torna dov'era (1 → 1)  → true
   ✓ una scelta passa in rassegna le opzioni (4) e torna com'era  → true
@@ -5012,7 +5012,7 @@ Chiave condivisa nella UI
   ✓ gioia → sorriso (0.85); preoccupazione → angoli giù (0.40) e il sorriso se ne va (0.00)  → true
   ✓ labiale dall'audio: la mandibola si apre (0.75)  → true
   ✓ battito: le palpebre si chiudono (1.00)  → true
-  ✓ voce: i bassi a 80 Hz escono rinforzati (10.3 dB)  → true
+  ✓ voce: i bassi a 80 Hz escono rinforzati (10.2 dB)  → true
   ✓ voce: la stanza lascia una coda dopo la fine del suono  → true
   ✓ senza chiave la voce ripiega sulla sintesi del sistema  → sistema
   ✓ nessun errore JavaScript  → 0
@@ -5076,7 +5076,7 @@ Chiave condivisa nella UI
 
 ```
 ── Lo scheletro ──
-  ✓ rig costruito in 46 ms (sotto 3 s)  → true
+  ✓ rig costruito in 43 ms (sotto 3 s)  → true
   ✓ 27 ossa (20 che pesano e 7 punte)  → 27
   ✓ nomi Mixamo (Hips, Spine2, Neck, Head, LeftArm, RightForeArm…)  → true
   ✓ il driver del corpo le riconosce (20/23)  → true
@@ -5452,7 +5452,7 @@ Chiave condivisa nella UI
 
 ── Dalla scheda 💬 Chat, e con Gemini sovraccarico ──
   ✓ «sono il tuo creatore» scritto nella Chat apre la console col campo nascosto, senza chiamare il modello (password, 0 chiamate)  → true
-  ✓ Gemini sovraccarico (503) su un modello: si passa da soli a un altro modello con la stessa chiave (gemini-2.5-flash → gemini-flash-latest, 4 ms, «Eccomi.» )  → true
+  ✓ Gemini sovraccarico (503) su un modello: si passa da soli a un altro modello con la stessa chiave (gemini-2.5-flash → gemini-flash-latest, 3 ms, «Eccomi.» )  → true
   ✓ …subito, senza le quattro attese (< 5 s)  → true
   ✓ nessun errore JavaScript  → 0
 
@@ -5491,7 +5491,7 @@ Chiave condivisa nella UI
   ✓ riconosciuto Android; al primo tocco nessuna frase vuota di sblocco (0)  → true
   ✓ nessuna voce scelta per nome: solo la lingua italiana, la voce è quella predefinita del telefono  → |it-IT
   ✓ console e Chat parlano (Prima frase della console. | Risposta della chat.)  → true
-  ✓ dopo un annullamento la frase nuova parte 160 ms dopo, non nello stesso istante («La frase nuova.»)  → true
+  ✓ dopo un annullamento la frase nuova parte 161 ms dopo, non nello stesso istante («La frase nuova.»)  → true
 
 ── Su Android, con una voce OFFLINE si usa quella (v293) ──
   ✓ su Android la voce OFFLINE («Luca offline») viene usata, non quella di rete muta  → true
@@ -5521,7 +5521,7 @@ Chiave condivisa nella UI
 
 ── I comandi, senza modello ──
   ✓ «ricordami domani alle 18 di chiamare il relatore» → Segnato: chiamare il relatore — domani alle 18:00.  → true
-  ✓ l'ora detta DOPO la cosa → Segnato: comprare i guanti in nitrile — oggi alle 23:31.  → true
+  ✓ l'ora detta DOPO la cosa → Segnato: comprare i guanti in nitrile — domani alle 01:53.  → true
   ✓ «ricordami che venerdì alle 9:30 ho l'esame» → Segnato: ho l'esame di Organica — venerdì alle 09:30.  → true
   ✓ tre voci, con le ore giuste  → 3
   ✓ senza un'ora, lo chiede: «Quando te lo devo ricordare? Dimmelo cos…»  → true
@@ -5536,14 +5536,14 @@ Chiave condivisa nella UI
 
 ── Il promemoria che arriva ──
   ✓ prima dell'ora non dice nulla  → 0
-  ✓ dentro l'anticipo lo dice: «Promemoria: uscire per il laboratorio — oggi alle 22:31.»  → true
+  ✓ dentro l'anticipo lo dice: «Promemoria: uscire per il laboratorio — oggi alle 00:53.»  → true
   ✓ compare scritto sullo schermo  → true
   ✓ ed è detto a voce: «Promemoria: uscire per il laboratorio — oggi alle »  → true
   ✓ con la voce di Spectra (tono/velocità naturali, v293)  → 1/1
   ✓ parte l'evento per il resto dell'app  → 1
   ✓ detto una volta sola  → 0
   ✓ ma resta aperto finché non è fatto  → 1
-  ✓ scaduto ad app chiusa: alla riapertura dice quando era: «Promemoria: prendere la pastiglia — era per oggi alle 18:31.»  → true
+  ✓ scaduto ad app chiusa: alla riapertura dice quando era: «Promemoria: prendere la pastiglia — era per oggi alle 20:53.»  → true
   ✓ ogni giorno: il prossimo è domani alla stessa ora  → 12/11/2026 21:00
   ✓ completato con giorni di ritardo: il prossimo è nel futuro  → true
   ✓ ogni mese dal 31 gennaio: l'ultimo giorno di febbraio  → 28/02/2027 10:00
@@ -5553,7 +5553,7 @@ Chiave condivisa nella UI
 ── Per il modello: strumenti e continuità ──
   ✓ i tre strumenti dell'agenda registrati fra quelli del modello  → 3
   ✓ registrati una volta sola  → 1
-  ✓ segna_impegno: {"ok":true,"segnato":"ricevimento con il relatore — domani alle 11:00","id":"i1-6pgk"}  → true
+  ✓ segna_impegno: {"ok":true,"segnato":"ricevimento con il relatore — domani alle 11:00","id":"i1-xzop"}  → true
   ✓ una data non capita torna al modello come errore, che la chiede: «non capisco quando: «quando capita». Dimmi u…»  → true
   ✓ leggi_agenda: {"ok":true,"totale":1,"impegni":[{"genere":"evento","cosa":"ricevimento con il relatore","  → true
   ✓ chiudi_impegno rimanda: ricevimento con il relatore — venerdì alle 15:00  → true
@@ -5572,7 +5572,7 @@ Chiave condivisa nella UI
   ✓ un file qualunque non scrive nulla  → rifiutato,rifiutato,rifiutato
 
 ── Nella Chat e nella console, senza chiave ──
-  ✓ nella Chat, senza chiave: «Segnato: bere — oggi alle 23:31.📋 Copia🔊 Ascolta📌 Ripassa»  → true
+  ✓ nella Chat, senza chiave: «Segnato: bere — domani alle 01:53.📋 Copia🔊 Ascolta📌 Ripas»  → true
   ✓ nessuna chiamata a un fornitore di modelli  → 0
   ✓ nella console, con i due punti dell'ora  → Segnato: portare il camice — domani alle 09:30.
 
@@ -6111,7 +6111,7 @@ Chiave condivisa nella UI
 ── La pagina, schermo grande ──
   ✓ schermo grande · il pulsante AR c'è nelle scene 3D degli orbitali e dei buchi neri (1 + 1)  → true
   ✓ schermo grande · il pulsante dice che cosa fa  → true
-  ✓ schermo grande · senza AR scarica «laboratorio-degli-orbitali-4f-m-1.glb», un GLB valido di 41164 triangoli  → true
+  ✓ schermo grande · senza AR scarica «laboratorio-degli-orbitali-4f-m-1.glb», un GLB valido di 41128 triangoli  → true
   ✓ schermo grande · e dice perché  → true
   ✓ schermo grande · con Quick Look apre un USDZ valido con rel="ar" (1.6 MB, 12 materiali)  → true
   ✓ schermo grande · con WebXR chiede «immersive-ar» con hit-test e dom-overlay  → true
@@ -6651,7 +6651,7 @@ Chiave condivisa nella UI
   ✓ telefono, riduci movimento · sfislaser: con «riduci movimento» resta fermo  → false
   ✓ telefono, riduci movimento · sfislaser: l'ultima scheda resta quella 3D dove c'era  → true
   ✓ telefono, riduci movimento · sfislaser: non sborda e non mostra valori mancanti  → 0 null
-  ✓ telefono, riduci movimento · sfissolido: la scheda in spaccato c'è e disegna (59377 campioni accesi)  → true
+  ✓ telefono, riduci movimento · sfissolido: la scheda in spaccato c'è e disegna (59306 campioni accesi)  → true
   ✓ telefono, riduci movimento · sfissolido: il bilancio è scritto «V_bi = (kT/q) ln(N_A N_D/n_i²) = 0,744 V»  → true
   ✓ telefono, riduci movimento · sfissolido: con «riduci movimento» resta fermo  → false
   ✓ telefono, riduci movimento · sfissolido: l'ultima scheda resta quella 3D dove c'era  → true
@@ -6659,17 +6659,17 @@ Chiave condivisa nella UI
   ✓ telefono, riduci movimento · nessun errore JavaScript  → 0
 
 ── La pagina, schermo grande ──
-  ✓ schermo grande · sfiscirc: la scheda in spaccato c'è e disegna (20397 campioni accesi)  → true
+  ✓ schermo grande · sfiscirc: la scheda in spaccato c'è e disegna (20388 campioni accesi)  → true
   ✓ schermo grande · sfiscirc: il bilancio è scritto «1,588 + −0,706 = 0,882 A»  → true
   ✓ schermo grande · sfiscirc: senza, si anima  → true
   ✓ schermo grande · sfiscirc: l'ultima scheda resta quella 3D dove c'era  → true
   ✓ schermo grande · sfiscirc: non sborda e non mostra valori mancanti  → 0 null
-  ✓ schermo grande · sfislaser: la scheda in spaccato c'è e disegna (29571 campioni accesi)  → true
+  ✓ schermo grande · sfislaser: la scheda in spaccato c'è e disegna (29572 campioni accesi)  → true
   ✓ schermo grande · sfislaser: il bilancio è scritto «10,00 W = 3,51 + 1,41 + 4,08 + 1,00 W»  → true
   ✓ schermo grande · sfislaser: senza, si anima  → true
   ✓ schermo grande · sfislaser: l'ultima scheda resta quella 3D dove c'era  → true
   ✓ schermo grande · sfislaser: non sborda e non mostra valori mancanti  → 0 null
-  ✓ schermo grande · sfissolido: la scheda in spaccato c'è e disegna (136171 campioni accesi)  → true
+  ✓ schermo grande · sfissolido: la scheda in spaccato c'è e disegna (136141 campioni accesi)  → true
   ✓ schermo grande · sfissolido: il bilancio è scritto «V_bi = (kT/q) ln(N_A N_D/n_i²) = 0,744 V»  → true
   ✓ schermo grande · sfissolido: senza, si anima  → true
   ✓ schermo grande · sfissolido: l'ultima scheda resta quella 3D dove c'era  → true
@@ -6709,7 +6709,7 @@ Chiave condivisa nella UI
 
 ── Il ponte con Spectra Prime ──
   ✓ indirizzi: ws:// esterno no, https no, wss sì, ws://localhost sì; un indirizzo non ammesso non collega  → false false true true false spento
-  ✓ collegato al server finto, sessione persistente (bsi-ei9ayvwhmxgl9c58)  → true
+  ✓ collegato al server finto, sessione persistente (bsi-tvmkd8oamxgqcmbm)  → true
   ✓ la telemetria arriva al server con la sezione aperta e i cursori  → true
   ✓ il messaggio dell'utente arriva come USER_MESSAGE  → Mostrami la magnetosfera durante una tempesta
   ✓ «load magnetosfera» apre la sezione delle scene e la scheda giusta  → true
@@ -6721,7 +6721,7 @@ Chiave condivisa nella UI
   ✓ scene o sezioni inesistenti rifiutate  → true
   ✓ direttiva al corpo e risposta arrivano come eventi  → true
   ✓ la telemetria dopo i comandi riporta la scena nuova  → true
-  ✓ la telemetria si manda solo quando cambia (10 invii in ~9 s, non 18)  → true
+  ✓ la telemetria si manda solo quando cambia (9 invii in ~9 s, non 18)  → true
   ✓ il server cade: il ponte si ricollega da solo  → 2
   ✓ scollegato a mano resta spento  → spento
   ✓ e non si ricollega  → 2
@@ -6729,8 +6729,8 @@ Chiave condivisa nella UI
   ✓ nessun errore JavaScript  → 0
 
 ── Le scene sul telefono ──
-  ✓ telefono · «⚛️ H₂ e la curva di Morse»: disegnata (67763 campioni), pulsante AR, didascalia onesta  → true
-  ✓ telefono · «🧲 Magnetosfera e aurore»: disegnata (53265 campioni), pulsante AR, didascalia onesta  → true
+  ✓ telefono · «⚛️ H₂ e la curva di Morse»: disegnata (67793 campioni), pulsante AR, didascalia onesta  → true
+  ✓ telefono · «🧲 Magnetosfera e aurore»: disegnata (53271 campioni), pulsante AR, didascalia onesta  → true
   ✓ telefono · «🕸️ Il reticolo deformabile»: disegnata (69115 campioni), pulsante AR, didascalia onesta  → true
   ✓ telefono · tre schede  → 3
   ✓ telefono · non sborda e non mostra valori mancanti  → 0 null
@@ -6793,12 +6793,12 @@ Chiave condivisa nella UI
   ✓ simulazioni registrate: h2, geodetiche, galassia, reticolo, telo, eliosfera, vialattea, scala, sole, spaccato  → true
   ✓ una scheda-anteprima per simulazione  → 10
   ✓ h2: disegna (366 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
-  ✓ geodetiche: disegna (307 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
+  ✓ geodetiche: disegna (277 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
   ✓ galassia: disegna (564 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
-  ✓ reticolo: disegna (2083 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
-  ✓ telo: disegna (772 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
-  ✓ eliosfera: disegna (1782 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
-  ✓ vialattea: disegna (228 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
+  ✓ reticolo: disegna (2085 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
+  ✓ telo: disegna (780 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
+  ✓ eliosfera: disegna (1762 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
+  ✓ vialattea: disegna (227 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
   ✓ scala: disegna (290 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
   ✓ sole: disegna (1068 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
   ✓ spaccato: disegna (4920 pixel luminosi su 14 400), HUD con i numeri, formato verticale (1.56), pulsante Registra  → true
@@ -6885,27 +6885,27 @@ Chiave condivisa nella UI
   ✓ la scheda «Una stella muore» è nelle Simulazioni cosmiche  → true
   ✓ ventitré scenari da scegliere, in cinque gruppi  → 23 5
   ✓ supernova: disegna (4188 px luminosi su 14 400), ciambella (6 fette) e legenda, orologio «≈ 9.572.204 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ sole: disegna (8876 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 11.860.500.000 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ buconero: disegna (4198 px luminosi su 14 400), ciambella (6 fette) e legenda, orologio «≈ 4.593.329 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ sole: disegna (8875 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 11.860.500.000 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ buconero: disegna (4200 px luminosi su 14 400), ciambella (6 fette) e legenda, orologio «≈ 4.593.329 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ ia: disegna (937 px luminosi su 14 400), ciambella (4 fette) e legenda, orologio «−214 anni dall'esplosione», reazioni o HUD, formato verticale (1.56)  → true
   ✓ kilonova: disegna (1576 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «+0,2 s dalla fusione», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ bigbang: disegna (2936 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «t = 2,1 min», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ terra: disegna (3119 px luminosi su 14 400), ciambella (7 fette) e legenda, orologio «≈ 20.415.000 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ bigbang: disegna (2934 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «t = 2,1 min», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ terra: disegna (3118 px luminosi su 14 400), ciambella (7 fette) e legenda, orologio «≈ 20.415.000 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ giove: disegna (4740 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 2.290.000 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ galassia: disegna (3179 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 2.916.666.667 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ protostella: disegna (4487 px luminosi su 14 400), ciambella (4 fette) e legenda, orologio «≈ 392.609 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ nanabruna: disegna (3669 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «≈ 274.000.000 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ nanarossa: disegna (3647 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 2.238.800.000.000 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ cefeide: disegna (5009 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «t = 6,3 giorni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ nova: disegna (935 px luminosi su 14 400), ciambella (6 fette) e legenda, orologio «≈ 10.000 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ nanarossa: disegna (3653 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «≈ 2.238.800.000.000 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ cefeide: disegna (5016 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «t = 6,3 giorni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ nova: disegna (939 px luminosi su 14 400), ciambella (6 fette) e legenda, orologio «≈ 10.000 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ lampox: disegna (2598 px luminosi su 14 400), ciambella (5 fette) e legenda, orologio «t = 3,0 ore», reazioni o HUD, formato verticale (1.56)  → true
   ✓ pulsar: disegna (421 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «≈ 574 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ tde: disegna (443 px luminosi su 14 400, scena scura per natura: soglia 40), ciambella (3 fette) e legenda, orologio «+109 min dalla distruzione», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ grb: disegna (4608 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «+0,7 s dal collasso», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ tde: disegna (442 px luminosi su 14 400, scena scura per natura: soglia 40), ciambella (3 fette) e legenda, orologio «+109 min dalla distruzione», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ grb: disegna (4604 px luminosi su 14 400), ciambella (3 fette) e legenda, orologio «+0,7 s dal collasso», reazioni o HUD, formato verticale (1.56)  → true
   ✓ pisn: disegna (8171 px luminosi su 14 400), ciambella (4 fette) e legenda, orologio «≈ 301.725 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ bhbh: disegna (119 px luminosi su 14 400, scena scura per natura: soglia 40), ciambella (2 fette) e legenda, orologio «−0,0 s dalla fusione», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ quasar: disegna (3005 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «≈ 314.431.345 anni», reazioni o HUD, formato verticale (1.56)  → true
-  ✓ nanabianca: disegna (2914 px luminosi su 14 400), ciambella (1 fette) e legenda, orologio «≈ 598.000.000 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ quasar: disegna (3001 px luminosi su 14 400), ciambella (2 fette) e legenda, orologio «≈ 314.431.345 anni», reazioni o HUD, formato verticale (1.56)  → true
+  ✓ nanabianca: disegna (2915 px luminosi su 14 400), ciambella (1 fette) e legenda, orologio «≈ 598.000.000 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ ricombinazione: disegna (7403 px luminosi su 14 400, scena scura per natura: soglia 40), ciambella (3 fette) e legenda, orologio «≈ 367.727 anni», reazioni o HUD, formato verticale (1.56)  → true
   ✓ il grafico vivo nel palco c'è e disegna (scenari senza: giove)  → 
   ✓ quasi tutti gli scenari hanno il grafico vivo  → true
@@ -6965,7 +6965,7 @@ Chiave condivisa nella UI
 ── chat (🔊 Ascolta) ──
       sequenza: rec+ rec- voce voce voce voce rec+
   ✓ il microfono si ferma prima della prima frase  → true
-  ✓ fra il microfono spento e la voce passa un attimo (462 ms ≥ 300)  → true
+  ✓ fra il microfono spento e la voce passa un attimo (461 ms ≥ 300)  → true
   ✓ nessuna frase muta (detta col microfono acceso)  → 0
   ✓ tutte e quattro le frasi dette  → 4
   ✓ mentre parla la sentinella non riparte  → 0
@@ -6974,7 +6974,7 @@ Chiave condivisa nella UI
 ── voce di qualità senza chiave (ripiego del sistema) ──
       sequenza: rec+ rec- voce voce voce voce rec+
   ✓ il microfono si ferma prima della prima frase  → true
-  ✓ fra il microfono spento e la voce passa un attimo (496 ms ≥ 300)  → true
+  ✓ fra il microfono spento e la voce passa un attimo (494 ms ≥ 300)  → true
   ✓ nessuna frase muta (detta col microfono acceso)  → 0
   ✓ tutte e quattro le frasi dette  → 4
   ✓ mentre parla la sentinella non riparte  → 0
@@ -7000,7 +7000,7 @@ Chiave condivisa nella UI
 
 ```
 ── La chimica di ogni meccanismo ──
-  ✓ diciotto meccanismi  → sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts,bromolo,e1,idrogenazione,diidrossilazione,claisen,wittig
+  ✓ diciannove meccanismi  → sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts,bromolo,e1,idrogenazione,diidrossilazione,claisen,wittig,epossidazione
   ✓ sn2: carica totale costante (-1, scarto 0e+0), legami tipici agli estremi, atomi non legati a 1.97 Å (C–Ho), frecce su atomi veri, 1 stato/i di transizione, reagenti a 0  → true
   ✓ sn1: carica totale costante (0, scarto 6e-17), legami tipici agli estremi, atomi non legati a 2.02 Å (C–Ha), frecce su atomi veri, 3 stato/i di transizione, reagenti a 0  → true
   ✓ e2: carica totale costante (-1, scarto 0e+0), legami tipici agli estremi, atomi non legati a 2.11 Å (Ca–H3), frecce su atomi veri, 1 stato/i di transizione, reagenti a 0  → true
@@ -7019,6 +7019,7 @@ Chiave condivisa nella UI
   ✓ diidrossilazione: carica totale costante (0, scarto 0e+0), legami tipici agli estremi, atomi non legati a 1.86 Å (O1–H1a), frecce su atomi veri, 1 stato/i di transizione, reagenti a 0  → true
   ✓ claisen: carica totale costante (0, scarto 0e+0), legami tipici agli estremi, atomi non legati a 2.18 Å (Cd–He1), frecce su atomi veri, 1 stato/i di transizione, reagenti a 0  → true
   ✓ wittig: carica totale costante (0, scarto 0e+0), legami tipici agli estremi, atomi non legati a 1.91 Å (O–H2a), frecce su atomi veri, 2 stato/i di transizione, reagenti a 0  → true
+  ✓ epossidazione: carica totale costante (0, scarto 0e+0), legami tipici agli estremi, atomi non legati a 1.27 Å (Ob–Hp), frecce su atomi veri, 1 stato/i di transizione, reagenti a 0  → true
   ✓ Diels–Alder: Ea e ΔH misurati (kJ/mol)  → 115 -166
   ✓ clorurazione: Cl–Cl 243, propagazione 1 +7, propagazione 2 −109 (kJ/mol)  → 243 7 -109
   ✓ SN2: inversione di Walden (angolo H–C–Br da 109.5° a 70.5°)  → true
@@ -7026,14 +7027,14 @@ Chiave condivisa nella UI
 
 ── La pagina, telefono ──
   ✓ il pulsante «Meccanismi 3D» è nella barra della chimica  → true
-  ✓ diciotto meccanismi da scegliere  → 18
+  ✓ diciannove meccanismi da scegliere  → 19
   ✓ sn2: disegna allo stato di transizione (410 px), profilo vivo (1897), spiegazione del passo, arriva ai prodotti (E = -75 kJ/mol)  → true
-  ✓ sn1: disegna allo stato di transizione (435 px), profilo vivo (2526), spiegazione del passo, arriva ai prodotti (E = -10 kJ/mol)  → true
-  ✓ e2: disegna allo stato di transizione (431 px), profilo vivo (1918), spiegazione del passo, arriva ai prodotti (E = -40 kJ/mol)  → true
-  ✓ markovnikov: disegna allo stato di transizione (830 px), profilo vivo (2234), spiegazione del passo, arriva ai prodotti (E = -65 kJ/mol)  → true
+  ✓ sn1: disegna allo stato di transizione (429 px), profilo vivo (2526), spiegazione del passo, arriva ai prodotti (E = -10 kJ/mol)  → true
+  ✓ e2: disegna allo stato di transizione (432 px), profilo vivo (1918), spiegazione del passo, arriva ai prodotti (E = -40 kJ/mol)  → true
+  ✓ markovnikov: disegna allo stato di transizione (834 px), profilo vivo (2234), spiegazione del passo, arriva ai prodotti (E = -65 kJ/mol)  → true
   ✓ dielsalder: disegna allo stato di transizione (1456 px), profilo vivo (2025), spiegazione del passo, arriva ai prodotti (E = -166 kJ/mol)  → true
   ✓ nitrazione: disegna allo stato di transizione (758 px), profilo vivo (2168), spiegazione del passo, arriva ai prodotti (E = -110 kJ/mol)  → true
-  ✓ acilica: disegna allo stato di transizione (424 px), profilo vivo (2530), spiegazione del passo, arriva ai prodotti (E = -60 kJ/mol)  → true
+  ✓ acilica: disegna allo stato di transizione (423 px), profilo vivo (2530), spiegazione del passo, arriva ai prodotti (E = -60 kJ/mol)  → true
   ✓ radicalica: disegna allo stato di transizione (266 px), profilo vivo (2348), spiegazione del passo, arriva ai prodotti (E = 141 kJ/mol)  → true
   ✓ idruro: disegna allo stato di transizione (619 px), profilo vivo (1900), spiegazione del passo, arriva ai prodotti (E = -58 kJ/mol)  → true
   ✓ aldolica: disegna allo stato di transizione (472 px), profilo vivo (2374), spiegazione del passo, arriva ai prodotti (E = -42 kJ/mol)  → true
@@ -7042,13 +7043,14 @@ Chiave condivisa nella UI
   ✓ bromolo: disegna allo stato di transizione (350 px), profilo vivo (2266), spiegazione del passo, arriva ai prodotti (E = -105 kJ/mol)  → true
   ✓ e1: disegna allo stato di transizione (484 px), profilo vivo (2265), spiegazione del passo, arriva ai prodotti (E = -18 kJ/mol)  → true
   ✓ idrogenazione: disegna allo stato di transizione (1161 px), profilo vivo (2034), spiegazione del passo, arriva ai prodotti (E = -137 kJ/mol)  → true
-  ✓ diidrossilazione: disegna allo stato di transizione (1224 px), profilo vivo (1989), spiegazione del passo, arriva ai prodotti (E = -95 kJ/mol)  → true
-  ✓ claisen: disegna allo stato di transizione (1524 px), profilo vivo (2145), spiegazione del passo, arriva ai prodotti (E = -83 kJ/mol)  → true
+  ✓ diidrossilazione: disegna allo stato di transizione (1220 px), profilo vivo (1989), spiegazione del passo, arriva ai prodotti (E = -95 kJ/mol)  → true
+  ✓ claisen: disegna allo stato di transizione (1518 px), profilo vivo (2145), spiegazione del passo, arriva ai prodotti (E = -83 kJ/mol)  → true
   ✓ wittig: disegna allo stato di transizione (586 px), profilo vivo (2561), spiegazione del passo, arriva ai prodotti (E = -250 kJ/mol)  → true
+  ✓ epossidazione: disegna allo stato di transizione (931 px), profilo vivo (2288), spiegazione del passo, arriva ai prodotti (E = -146 kJ/mol)  → true
   ✓ non sborda  → 0
   ✓ nessun errore JavaScript  → 0
 
-45 controlli passati
+47 controlli passati
 ```
 
 </details>
@@ -7293,12 +7295,12 @@ Chiave condivisa nella UI
   ✓ il pulsante «Biochimica 3D Lab» è nella barra della biochimica  → true
   ✓ Spectra ha lo strumento biochimica_3d  → true
   ✓ quattro schede  → 4
-  ✓ ATP sintasi: disegna (3238 px), ossigrafo vivo (1143), montata/spaccato/esplosa (2295, 3117 px)  → true
+  ✓ ATP sintasi: disegna (3258 px), ossigrafo vivo (1145), montata/spaccato/esplosa (2309, 3072 px)  → true
   ✓ ATP sintasi: in 30 s il rotore gira (10.62 giri) e i contatori seguono l'angolo (85 H⁺, 32 ATP: ≈ 8 e 3 per giro)  → true
   ✓ le tre β in tre stati diversi (TLO)  → true
   ✓ con l'oligomicina il rotore si ferma  → true
-  ✓ enzimi: disegnano (2231 px), grafici MM e LB vivi (774, 853), 51 prodotti contati  → true
-  ✓ enzimi: la velocità contata (0.26) torna con la formula (0.20) entro 0,1  → true
+  ✓ enzimi: disegnano (2155 px), grafici MM e LB vivi (774, 853), 31 prodotti contati  → true
+  ✓ enzimi: la velocità contata (0.16) torna con la formula (0.20) entro 0,1  → true
   ✓ glicolisi: disegna (274 px), grafico vivo (689), ispettore del passo, arriva in fondo col conto giusto  → true
   ✓ pdh: disegna (220 px), grafico vivo (233), ispettore del passo, arriva in fondo col conto giusto  → true
   ✓ krebs: disegna (110 px), grafico vivo (755), ispettore del passo, arriva in fondo col conto giusto  → true
@@ -7394,22 +7396,22 @@ Chiave condivisa nella UI
   ✓ 16 motori registrati  → true
   ✓ Spectra ha lo strumento quantum_studio e il ponte SPECTRA_3D_BRIDGE  → true
   ✓ 13 aree nella barra  → 13
-  ✓ bio_atp: disegna in 3D (1190 px), grafico vivo (3707), telemetria (6 voci)  → true
+  ✓ bio_atp: disegna in 3D (1190 px), grafico vivo (3671), telemetria (6 voci)  → true
   ✓ bio_enzimi: disegna in 3D (681 px), grafico vivo (4599), telemetria (5 voci)  → true
-  ✓ chem_orbitali: disegna in 3D (287 px), grafico vivo (5388), telemetria (4 voci)  → true
+  ✓ chem_orbitali: disegna in 3D (285 px), grafico vivo (5388), telemetria (4 voci)  → true
   ✓ org_sn2: disegna in 3D (91 px), grafico vivo (6447), telemetria (4 voci)  → true
   ✓ spec_nmr: disegna in 3D (90 px), grafico vivo (7558), telemetria (4 voci)  → true
-  ✓ pharm_dose: disegna in 3D (359 px), grafico vivo (4156), telemetria (4 voci)  → true
+  ✓ pharm_dose: disegna in 3D (358 px), grafico vivo (4156), telemetria (4 voci)  → true
   ✓ ds_pca: disegna in 3D (104 px), grafico vivo (14162), telemetria (5 voci)  → true
   ✓ molbio_crispr: disegna in 3D (230 px), grafico vivo (7066), telemetria (4 voci)  → true
-  ✓ tox_paracetamolo: disegna in 3D (205 px), grafico vivo (9919), telemetria (4 voci)  → true
-  ✓ lab_hplc: disegna in 3D (51 px), grafico vivo (9726), telemetria (4 voci)  → true
-  ✓ comp_pes: disegna in 3D (922 px), grafico vivo (6670), telemetria (5 voci)  → true
-  ✓ biophys_hh: disegna in 3D (192 px), grafico vivo (2075), telemetria (4 voci)  → true
+  ✓ tox_paracetamolo: disegna in 3D (206 px), grafico vivo (9919), telemetria (4 voci)  → true
+  ✓ lab_hplc: disegna in 3D (59 px), grafico vivo (9726), telemetria (4 voci)  → true
+  ✓ comp_pes: disegna in 3D (921 px), grafico vivo (6670), telemetria (5 voci)  → true
+  ✓ biophys_hh: disegna in 3D (190 px), grafico vivo (2030), telemetria (4 voci)  → true
   ✓ qm_qubit: disegna in 3D (32 px), grafico vivo (15065), telemetria (5 voci)  → true
-  ✓ hyper_ncubo: disegna in 3D (67 px), grafico vivo (4855), telemetria (5 voci)  → true
+  ✓ hyper_ncubo: disegna in 3D (67 px), grafico vivo (4892), telemetria (5 voci)  → true
   ✓ string_cy: disegna in 3D (1627 px), grafico vivo (10357), telemetria (5 voci)  → true
-  ✓ thermo_gibbs: disegna in 3D (238 px), grafico vivo (4982), telemetria (5 voci)  → true
+  ✓ thermo_gibbs: disegna in 3D (234 px), grafico vivo (4982), telemetria (5 voci)  → true
   ✓ il ponte imposta un parametro e dà lo stato  → true
   ✓ il ponte cambia rappresentazione e apre un'area con l'alias openSection (string_cy)  → true
   ✓ lo strumento quantum_studio apre il modulo chiesto  → true
@@ -7947,17 +7949,18 @@ Chiave condivisa nella UI
 
 ── (v296) Film 3D avanzato del meccanismo su sintesi e retrosintesi ──
   ✓ esistono la mappa reazione→film 3D e il generatore del bottone  → true
-  ✓ ogni reazione mappata punta a un film 3D REALE del motore (0 dangling su 124 mappate)  → 0
-  ✓ copertura 3D sostanziale sulle sintesi (124/296 ≥ 40)  → true
+  ✓ ogni reazione mappata punta a un film 3D REALE del motore (0 dangling su 132 mappate)  → 0
+  ✓ copertura 3D sostanziale sulle sintesi (132/296 ≥ 40)  → true
   ✓ mappe 3D esemplari corrette (SN2→sn2, Aldol→aldolica, Grignard→idruro, DA→dielsalder, sapon.→acilica, Suzuki→nessuno)  → true
   ✓ [3,3] onesto: Claisen e Cope → film claisen; la condensazione di Claisen resta aldolica; il [2,3] non è mappato al [3,3]  → true
   ✓ Wittig onesto: olefinazione di Wittig e HWE → film wittig; il riarrangiamento [2,3] di Wittig NON è l'olefinazione  → true
+  ✓ epossidazione onesta: mCPBA e Jacobsen → film epossidazione; la diidrossilazione di Sharpless resta diidrossilazione; l'apertura dell'epossido NON è l'epossidazione  → true
   ✓ il bottone 3D rimanda a BSIMeccanismi3D.apri('aldolica')  → true
-  ✓ le carte di SINTESI mostrano il pulsante 🎬 Film 3D dove esiste l'archetipo (160)  → true
+  ✓ le carte di SINTESI mostrano il pulsante 🎬 Film 3D dove esiste l'archetipo (170)  → true
   ✓ toccando 🎬 si apre la sezione «Meccanismi 3D»  → true
   ✓ nessun errore JavaScript  → 0
 
-30 controlli passati
+31 controlli passati
 ```
 
 </details>
@@ -8211,7 +8214,7 @@ Fluidità — il tempo che la pagina resta bloccata a ogni cambio di sezione
 
 ── Viewer 3D PRO ──
   ✓ il click NON costruisce il contesto WebGL (tele create nel gestore)  → 0
-  ✓ e il gestore resta sotto il tetto grossolano (ms)  → 6 (limite 400)
+  ✓ e il gestore resta sotto il tetto grossolano (ms)  → 7 (limite 400)
   ✓ il viewer si costruisce comunque: la tela WebGL esiste  → true
   ✓ e i comandi del pannello ci sono  → true
       (49 nodi, 1 tela, 33 comandi)
@@ -8229,10 +8232,10 @@ Fluidità — il tempo che la pagina resta bloccata a ogni cambio di sezione
 
 ── I cambi di sezione ──
   ✓ le sezioni attraversate sono tutte  → true
-  ✓ il cambio di sezione mediano (ms)  → 9 (limite 40)
-  ✓ il cambio di sezione peggiore (ms)  → 115 (limite 260)
+  ✓ il cambio di sezione mediano (ms)  → 10 (limite 40)
+  ✓ il cambio di sezione peggiore (ms)  → 111 (limite 260)
   ✓ quante sezioni superano i 100 ms  → 1 (limite 2)
-      (228 sezioni; le più lente: sspaziochim 115ms, sfarm 85ms, smedfisio 59ms, smatanalcomp 52ms)
+      (228 sezioni; le più lente: sspaziochim 111ms, sfarm 87ms, sdatasci 55ms, sdeconv 52ms)
   ✓ nessun errore JavaScript percorrendo tutta l'applicazione  → 0
 
 16 controlli passati
@@ -8430,7 +8433,7 @@ La molecola che si forma, e gli angoli fra i suoi legami
   ✓ all’avvio la tela è quasi vuota (polvere)  → true
   ✓ due secondi dopo c’è una molecola  → true
   ✓ il ciclo si ferma quando lo si ferma  → true
-      (177 pixel accesi a 130 ms → 3806 a 2,3 s)
+      (176 pixel accesi a 130 ms → 3804 a 2,3 s)
 
 ── I comandi ──
   ✓ la barra dei comandi compare accanto alla tela  → true
@@ -8584,11 +8587,11 @@ Storia del repository — nessuna credenziale in nessuna versione
   ✓ il clone NON è superficiale (altrimenti la storia è parziale)  → false
   ✓ i commit esaminati sono molti  → true
   ✓ le versioni di file di testo sono molte  → true
-      (789 commit · 9524 versioni distinte di file di testo)
+      (791 commit · 9584 versioni distinte di file di testo)
 
 ── La ricerca ──
   ✓ nessuna credenziale in nessuna versione di nessun file  → 
-      (9524 versioni esaminate con 9 schemi)
+      (9584 versioni esaminate con 9 schemi)
   ✓ le eccezioni dichiarate sono tutte ancora nella storia, nessuna di più  → 1
       · cc1a0ba00 — tools/banchi/audit_storia.js al commit 825ef66 — la prima stesura di QUESTO banco, che scriveva …
 
@@ -8625,7 +8628,7 @@ Nessun dato dell'utente lascia il dispositivo
 Verifica di accessibilità
 WCAG 2.1 AA — contrasto 4.5:1 (testo normale), 3:1 (testo grande)
 
-  ✓ index                   228/228 sez · 41181 elementi di testo · contrasto 0 · comandi senza nome 0 · campi senza etichetta 0 · img senza alt 0 · 10410 in SVG · 1668 su gradiente (misurati sulla tappa peggiore) · 6 su immagine, non misurabili · 3 di sole emoji
+  ✓ index                   228/228 sez · 41192 elementi di testo · contrasto 0 · comandi senza nome 0 · campi senza etichetta 0 · img senza alt 0 · 10409 in SVG · 1678 su gradiente (misurati sulla tappa peggiore) · 6 su immagine, non misurabili · 3 di sole emoji
   ✓ astro                             4999 elementi di testo · contrasto 0 · comandi senza nome 0 · campi senza etichetta 0 · img senza alt 0 · 2 su gradiente (misurati sulla tappa peggiore) · 1 su immagine, non misurabili · 1 di sole emoji
   ✓ chimorga                          1701 elementi di testo · contrasto 0 · comandi senza nome 0 · campi senza etichetta 0 · img senza alt 0 · 469 in SVG · 1 di sole emoji
   ✓ accademia                         61 elementi di testo · contrasto 0 · comandi senza nome 0 · campi senza etichetta 0 · img senza alt 0 · 1 su gradiente (misurati sulla tappa peggiore) · 13 di sole emoji
@@ -8646,7 +8649,7 @@ WCAG 2.1 AA — contrasto 4.5:1 (testo normale), 3:1 (testo grande)
       (228 sezioni percorse oltre alla vista iniziale di ogni pagina)
   ✓ contrasto sotto la soglia WCAG AA — invariato a 0 (debito dichiarato, non cresciuto)
   ✓ campi privi di etichetta — invariato a 0 (debito dichiarato, non cresciuto)
-  ✓ elementi di testo esaminati — cresciuta: 54154 contro 38408 (+15746). Aggiornare il riferimento con l'opzione --aggiorna-riferimento
+  ✓ elementi di testo esaminati — cresciuta: 54165 contro 38408 (+15757). Aggiornare il riferimento con l'opzione --aggiorna-riferimento
       riferimento del 2026-10-06 — il debito è dichiarato in docs/09 §4, non tollerato in silenzio
 
 6 controlli passati
@@ -8783,7 +8786,7 @@ Traboccamento orizzontale a 390 px
 ```
 Verifica della documentazione
 
-Versione del codice (sw.js): bsi-v299
+Versione del codice (sw.js): bsi-v300
 
 ── Collegamenti interni ──
   ✓ nessun collegamento interno rotto
@@ -8845,7 +8848,7 @@ misurato nell'applicazione in esecuzione.
   ✓ moduli di chimica organica  → 25
 
 ── Badge del README ──
-  ✓ il badge della versione è allineato al codice  → bsi--v299
+  ✓ il badge della versione è allineato al codice  → bsi--v300
   ✓ il badge dei banchi coincide con la batteria  → 133
   ✓ il badge del contrasto coincide con la misura registrata  → 0
 
@@ -9047,14 +9050,14 @@ Lo stack React + FastAPI — lo stesso motore, un altro guscio
    … e altri 67
 
 ### calc() senza spazi  (28)
-   index.html:31933  bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));'
-   index.html:32776  body.bsi-sez-fuori > .section.on{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
-   index.html:35607  'body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important}',
-   index.html:35608  '#main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px)!important}',
-   index.html:35610  '#bsi105-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important;',
-   index.html:35614  '#bsi105-menu{bottom:calc(env(safe-area-inset-bottom,0px) + 156px)!important;}',
-   index.html:36056  '#hdr{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;}',
-   index.html:36069  '#bsi-scroll-top{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom, 0px) + 80px);',
+   index.html:31934  bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));'
+   index.html:32777  body.bsi-sez-fuori > .section.on{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
+   index.html:35608  'body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important}',
+   index.html:35609  '#main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px)!important}',
+   index.html:35611  '#bsi105-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important;',
+   index.html:35615  '#bsi105-menu{bottom:calc(env(safe-area-inset-bottom,0px) + 156px)!important;}',
+   index.html:36057  '#hdr{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;}',
+   index.html:36070  '#bsi-scroll-top{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom, 0px) + 80px);',
    … e altri 20
 
 ### id duplicati (1)  (1)
@@ -9084,7 +9087,7 @@ Lo stack React + FastAPI — lo stesso motore, un altro guscio
 
 ```bash
 # 1. dalla radice del repository, al commit indicato al §2
-git checkout 6f5bdfe1b977
+git checkout 50229d5fc64d
 
 # 2. dipendenze di prova (solo Playwright, nessuna dipendenza di runtime)
 npm install
@@ -9115,4 +9118,4 @@ I limiti noti e dichiarati dei predittori scientifici sono documentati in
 `docs/06-Scientific-Accuracy-Data-Provenance.md` e non sono trattati come
 difetti da questo rapporto.
 
-_Generato il 2026-12-09T21:00:30.554Z._
+_Generato il 2026-12-09T22:22:31.764Z._
