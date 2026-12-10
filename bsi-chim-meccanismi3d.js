@@ -701,6 +701,53 @@
     fonti: ['Clayden', 'Westheimer49']
   });
 
+  /* 21 · Ciclo catalitico al palladio (cross-coupling): Pd(0) → addizione ossidativa → transmetallazione → eliminazione riduttiva → Pd(0) */
+  reg({
+    id: 'crosscoupling',
+    titolo: ['Cross-coupling al palladio: il ciclo catalitico', 'Palladium cross-coupling: the catalytic cycle'],
+    eq: 'Ar–Br + Ar′–[B] →(Pd) Ar–Ar′ (+ [B]–Br)', N: 3,
+    atomi: { Pd: 'Pd', P1: 'P', P2: 'P', C1: 'C', Br: 'Br', C2: 'C', B: 'B' },
+    legami: [['Pd', 'P1'], ['Pd', 'P2'], ['Pd', 'C1'], ['Pd', 'Br'], ['Pd', 'C2'], ['C1', 'Br'], ['C2', 'B'], ['B', 'Br'], ['C1', 'C2']],
+    geom: function (x) {
+      var Pd = [0, 0, 0], P1 = [-2.32, 0, 0], P2 = [0, 0, -2.32];
+      var C2wait = [-1.6, 0, 4.8];
+      var Bwait = add(C2wait, mul(nrm(sub(Pd, C2wait)), 1.56));
+      var Br2 = [2.6, 0, 4.6], B2 = add(Br2, mul(nrm([0.6, 0, 0.8]), 1.90));
+      var C1 = N(x, [[0, [3.6, 0, 2.4]], [1, [2.02, 0, 0]], [2, [2.02, 0, 0]], [3, [2.32, 0, 1.30]]]);
+      var Br = N(x, [[0, [3.02, 0, 4.24]], [1, [0, 0, 2.50]], [2, Br2], [3, Br2]]);
+      var B = N(x, [[0, Bwait], [1, Bwait], [2, B2], [3, B2]]);
+      var C2 = N(x, [[0, C2wait], [1, C2wait], [2, [0, 0, 2.02]], [3, [1.30, 0, 2.32]]]);
+      return { pos: { Pd: Pd, P1: P1, P2: P2, C1: C1, Br: Br, C2: C2, B: B },
+        ord: { 'Pd-P1': 1, 'Pd-P2': 1,
+          'Pd-C1': N(x, [[0, 0], [0.5, 0.5], [1, 1], [2, 1], [2.5, 0.5], [3, 0]]),
+          'Pd-Br': N(x, [[0, 0], [0.5, 0.5], [1, 1], [1.5, 0.5], [2, 0], [3, 0]]),
+          'Pd-C2': N(x, [[0, 0], [1, 0], [1.5, 0.5], [2, 1], [2.5, 0.5], [3, 0]]),
+          'C1-Br': N(x, [[0, 1], [0.5, 0.5], [1, 0], [3, 0]]),
+          'C2-B': N(x, [[0, 1], [1, 1], [1.5, 0.5], [2, 0], [3, 0]]),
+          'B-Br': N(x, [[0, 0], [1, 0], [1.5, 0.5], [2, 1], [3, 1]]),
+          'C1-C2': N(x, [[0, 0], [2, 0], [2.5, 0.5], [3, 1]]) },
+        car: {} };
+    },
+    frecce: [
+      { da: ['C1', 'Br'], a: 'Pd', x: [0.12, 0.92] },
+      { da: 'Pd', a: ['Pd', 'C1'], x: [0.12, 0.92] },
+      { da: ['C2', 'B'], a: ['Pd', 'C2'], x: [1.12, 1.92] },
+      { da: ['Pd', 'Br'], a: ['B', 'Br'], x: [1.12, 1.92] },
+      { da: ['Pd', 'C1'], a: ['C1', 'C2'], x: [2.12, 2.92] },
+      { da: ['Pd', 'C2'], a: ['C1', 'C2'], x: [2.12, 2.92] }
+    ],
+    energia: [[0, 0, 'reagenti: Pd(0) + Ar–Br + Ar′–[B]'], [0.5, 60, 'ET‡ addizione ossidativa'], [1, -30, 'Ar–Pd(II)–Br'], [1.5, 20, 'ET‡ transmetallazione'], [2, -52, 'Ar–Pd(II)–Ar′'], [2.5, -8, 'ET‡ eliminazione riduttiva'], [3, -140, 'Ar–Ar′ + Pd(0) rigenerato']],
+    stadi: [
+      [0, 1, ['Addizione ossidativa. Il palladio(0) ricco di elettroni si inserisce nel legame Ar–Br del reagente arilico: il doppietto σ del legame C–Br entra sul metallo e una coppia del metallo va sul carbonio. In un solo atto concertato nasce il complesso aril–palladio(II)–bromuro: il palladio passa da Pd(0) a Pd(II) (si «ossida», da cui il nome) e i due nuovi legami Pd–C e Pd–Br stanno cis fra loro. Con gli alogenuri meno reattivi (Ar–Cl) è spesso lo stadio che decide la velocità.',
+        'Oxidative addition. Electron-rich palladium(0) inserts into the Ar–Br bond of the aryl halide: the σ electron pair of the C–Br bond moves onto the metal and a metal lone pair moves onto carbon. In one concerted act the aryl–palladium(II)–bromide complex forms: palladium goes from Pd(0) to Pd(II) (it is «oxidised», hence the name) and the two new Pd–C and Pd–Br bonds are cis to each other. With the less reactive halides (Ar–Cl) it is often the rate-determining step.']],
+      [1, 2, ['Transmetallazione. Il secondo partner aromatico arriva legato a un metallo/metalloide (il boro nella reazione di Suzuki–Miyaura, lo zinco in Negishi, lo stagno in Stille, il silicio in Hiyama): con l’aiuto della base il gruppo arilico passa dal boro al palladio, mentre il bromuro lascia il palladio e va sul boro. Nasce il complesso diaril–palladio(II), con i due arili cis; il palladio resta Pd(II). È il passaggio che cambia da una variante di cross-coupling all’altra.',
+        'Transmetalation. The second aromatic partner arrives bound to a metal/metalloid (boron in Suzuki–Miyaura, zinc in Negishi, tin in Stille, silicon in Hiyama): with the help of the base the aryl group moves from boron to palladium, while bromide leaves palladium and goes onto boron. The diaryl–palladium(II) complex forms, with the two aryls cis; palladium stays Pd(II). This is the step that changes from one cross-coupling variant to the next.']],
+      [2, 3, ['Eliminazione riduttiva. I due gruppi arilici cis sul palladio si uniscono: gli elettroni dei legami Pd–C formano il nuovo legame C–C del biarile e il metallo torna Pd(0) (si «riduce»). Esce il prodotto Ar–Ar′ e il catalizzatore rigenerato riparte: un’unica molecola di palladio percorre il ciclo migliaia di volte. Perché funzioni i due arili devono stare cis; leganti ingombranti e ricchi di elettroni (fosfine) accelerano proprio questo passo.',
+        'Reductive elimination. The two cis aryl groups on palladium join: the electrons of the Pd–C bonds form the new C–C bond of the biaryl and the metal returns to Pd(0) (it is «reduced»). The Ar–Ar′ product leaves and the regenerated catalyst starts again: a single palladium molecule runs the cycle thousands of times. For it to work the two aryls must be cis; bulky, electron-rich ligands (phosphines) speed up exactly this step.']]
+    ],
+    fonti: ['Clayden', 'Hartwig10', 'MiyauraSuzuki95']
+  });
+
   var FONTI = {
     Westheimer49: 'Westheimer F. H. (1949), Chem. Rev. 45, 419 — il meccanismo dell’ossidazione cromica degli alcoli (estere cromato e stadio di eliminazione)',
     Bartlett50: 'Bartlett P. D. (1950), Record of Chemical Progress 11, 47 — lo stato di transizione «a farfalla» dell\u0027epossidazione con perossiacidi',
@@ -712,7 +759,9 @@
     WoodwardHoffmann: 'Woodward R. B., Hoffmann R. (1965), J. Am. Chem. Soc. 87, 395 — conservazione della simmetria orbitale',
     Olah: 'Olah G. A. (1971), Acc. Chem. Res. 4, 240 — gli ioni arenio',
     BurgiDunitz: 'Bürgi H. B., Dunitz J. D., Lehn J. M., Wipff G. (1974), Tetrahedron 30, 1563 — la traiettoria di attacco al carbonile',
-    Luo07: 'Luo Y.-R., Comprehensive Handbook of Chemical Bond Energies, CRC Press 2007 — Cl–Cl 243, CH₃–H 439, H–Cl 432, CH₃–Cl 352 kJ/mol'
+    Luo07: 'Luo Y.-R., Comprehensive Handbook of Chemical Bond Energies, CRC Press 2007 — Cl–Cl 243, CH₃–H 439, H–Cl 432, CH₃–Cl 352 kJ/mol',
+    Hartwig10: 'Hartwig J. F., Organotransition Metal Chemistry, University Science Books 2010 — i tre stadi del ciclo catalitico (addizione ossidativa, transmetallazione, eliminazione riduttiva)',
+    MiyauraSuzuki95: 'Miyaura N., Suzuki A. (1995), Chem. Rev. 95, 2457 — il cross-coupling catalizzato da palladio di composti organoboronici'
   };
 
   /* ═══ calcoli per il banco e per la pagina ═══════════════════════════════ */
@@ -732,8 +781,8 @@
   }
 
   /* ═══ il disegno ═════════════════════════════════════════════════════════ */
-  var CPK = { H: ['#f2f6fa', 0.26], C: ['#4a5466', 0.38], O: ['#ff4d4d', 0.36], N: ['#4d7bff', 0.36], Br: ['#b04030', 0.5], Cl: ['#3fd06b', 0.45], Me: ['#7d8ea8', 0.46], Cr: ['#8a99c7', 0.52], S: ['#f0c23a', 0.47], P: ['#e8963c', 0.48] };
-  var ETICH = { O: 'O', N: 'N', Br: 'Br', Cl: 'Cl', Me: 'CH₃', Cr: 'Cr', S: 'S', P: 'P' };
+  var CPK = { H: ['#f2f6fa', 0.26], C: ['#4a5466', 0.38], O: ['#ff4d4d', 0.36], N: ['#4d7bff', 0.36], Br: ['#b04030', 0.5], Cl: ['#3fd06b', 0.45], Me: ['#7d8ea8', 0.46], Cr: ['#8a99c7', 0.52], S: ['#f0c23a', 0.47], P: ['#e8963c', 0.48], Pd: ['#8fa0ad', 0.58], B: ['#f2a39a', 0.42] };
+  var ETICH = { O: 'O', N: 'N', Br: 'Br', Cl: 'Cl', Me: 'CH₃', Cr: 'Cr', S: 'S', P: 'P', Pd: 'Pd', B: 'B' };
   function testoTex(T, s, col, px) {
     var c = D.createElement('canvas'), q = c.getContext('2d'); px = px || 44; q.font = '700 ' + px + 'px system-ui,sans-serif'; var w = Math.ceil(q.measureText(s).width) + 14, H0 = px + 14, K = 2.5; c.width = Math.ceil(w * K); c.height = Math.ceil(H0 * K); q.setTransform(K, 0, 0, K, 0, 0);   /* v264: nitido in 4K */
     q.font = '700 ' + px + 'px system-ui,sans-serif'; q.textBaseline = 'middle'; q.lineWidth = 6; q.strokeStyle = 'rgba(3,6,14,.85)'; q.strokeText(s, 7, H0 / 2); q.fillStyle = col || '#fff'; q.fillText(s, 7, H0 / 2);
@@ -893,7 +942,7 @@
   }
   F.sezione('smecc3d', {
     titolo: ['🧪 Meccanismi 3D', '🧪 3D mechanisms'],
-    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Venti meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene), epossidazione «a farfalla» con perossiacidi (mCPBA) e ossidazione di alcol a carbonile (l’eliminazione sin ciclica comune a Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Twenty mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen), the Wittig olefination (ylide → oxaphosphetane → alkene), the "butterfly" epoxidation with peroxyacids (mCPBA) and alcohol-to-carbonyl oxidation (the cyclic syn-elimination shared by Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO).'],
+    sotto: ['Le reazioni della chimica organica come film tridimensionali: atomi che si muovono, legami che si formano e si rompono, frecce degli elettroni, cariche, e il profilo energetico che segue la reazione. Ventuno meccanismi: SN2, SN1, E2, E1, Markovnikov, alogenazione anti (bromonio), Diels–Alder, nitrazione del benzene, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, acilazione di Friedel–Crafts, idrogenazione catalitica (syn), diidrossilazione syn con OsO₄, riarrangiamento di Claisen [3,3] (anche Cope, Ireland e Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene), epossidazione «a farfalla» con perossiacidi (mCPBA), ossidazione di alcol a carbonile (l’eliminazione sin ciclica comune a Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO) e il ciclo catalitico al palladio del cross-coupling per transmetallazione (addizione ossidativa → transmetallazione → eliminazione riduttiva: Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada).', 'Organic chemistry reactions as three-dimensional films: moving atoms, bonds forming and breaking, electron arrows, charges, and the energy profile following the reaction. Twenty-one mechanisms: SN2, SN1, E2, E1, Markovnikov, anti halogenation (bromonium), Diels–Alder, benzene nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts acylation, catalytic (syn) hydrogenation, syn dihydroxylation with OsO₄, the Claisen [3,3] rearrangement (also Cope, Ireland and aromatic Claisen), the Wittig olefination (ylide → oxaphosphetane → alkene), the "butterfly" epoxidation with peroxyacids (mCPBA), alcohol-to-carbonyl oxidation (the cyclic syn-elimination shared by Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO) and the palladium catalytic cycle of transmetalation cross-coupling (oxidative addition → transmetalation → reductive elimination: Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada).'],
     schede: [{ nome: ['🧪 I meccanismi', '🧪 The mechanisms'], costruisci: schedaSezione }]
   });
   g.BSIMeccanismi3D = { M: M, FONTI: FONTI, crea: crea, energia: energia, caricaTotale: caricaTotale, distanza: distanza, stadio: stadio, idLegame: idLegame, N: N, apri: function (id) { if (typeof g.goSection === 'function') g.goSection('smecc3d'); setTimeout(function () { var d = D.querySelector('#smecc3d .bsiM3-scelte'); d = d && d.parentNode; if (d && d._apri) d._apri(id); }, 400); } };

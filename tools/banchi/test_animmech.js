@@ -190,7 +190,18 @@ function vero(d, c) { att(d, true, !!c); }
       appel: window.bsiMecc3dPerReazione('Reazione di Appel (PPh3/CBr4)', 'sub'),
       dppa: window.bsiMecc3dPerReazione('DPPA Coupling accoppiamento', 'pep'),
       blanc: window.bsiMecc3dPerReazione('Clorometilazione (Blanc)', 'aro'),
-      mpv: window.bsiMecc3dPerReazione('Meerwein-Ponndorf-Verley (MPV)', 'red')
+      mpv: window.bsiMecc3dPerReazione('Meerwein-Ponndorf-Verley (MPV)', 'red'),
+      /* v303 — cross-coupling per transmetallazione (ciclo catalitico al palladio) */
+      negishi: window.bsiMecc3dPerReazione('Accoppiamento di Negishi (Zn-organico)', 'cc'),
+      stille: window.bsiMecc3dPerReazione('Accoppiamento di Stille (organostannano)', 'cc'),
+      hiyama: window.bsiMecc3dPerReazione('Hiyama Coupling (organosilano)', 'cc'),
+      kumada: window.bsiMecc3dPerReazione('Reazione di Kumada (Grignard, Ni/Pd)', 'cc'),
+      /* v303 — negativi: stadio centrale diverso o altro metallo, NON il film di transmetallazione */
+      heck: window.bsiMecc3dPerReazione('Accoppiamento di Heck (inserzione migratoria)', 'cc'),
+      sonogashira: window.bsiMecc3dPerReazione('Accoppiamento Sonogashira (co-catalisi Cu, alchino)', 'cc'),
+      buchwald: window.bsiMecc3dPerReazione('Buchwald-Hartwig Amminazione (C-N)', 'cc'),
+      ullmann: window.bsiMecc3dPerReazione('Accoppiamento Ullmann (Cu)', 'cc'),
+      nhk: window.bsiMecc3dPerReazione('Accoppiamento NHK (Cr/Ni, addizione a carbonile)', 'cc')
     };
     return {
       helperMap: typeof window.bsiMecc3dPerReazione, helperBtn: typeof window.bsiBottone3D,
@@ -200,9 +211,9 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('esistono la mappa reazione→film 3D e il generatore del bottone', F3.helperMap === 'function' && F3.helperBtn === 'function');
   att('ogni reazione mappata punta a un film 3D REALE del motore (0 dangling su ' + F3.con + ' mappate)', 0, F3.dangling);
-  vero('copertura 3D sostanziale sulle sintesi (' + F3.con + '/' + F3.tot + ' ≥ 150)', F3.con >= 150);
-  vero('mappe 3D esemplari corrette (SN2→sn2, Aldol→aldolica, Grignard→idruro, DA→dielsalder, sapon.→acilica, Suzuki→nessuno)',
-    F3.ex.sn2 === 'sn2' && F3.ex.aldol === 'aldolica' && F3.ex.grignard === 'idruro' && F3.ex.da === 'dielsalder' && F3.ex.sapon === 'acilica' && F3.ex.suzuki === '');
+  vero('copertura 3D sostanziale sulle sintesi (' + F3.con + '/' + F3.tot + ' ≥ 165)', F3.con >= 165);
+  vero('mappe 3D esemplari corrette (SN2→sn2, Aldol→aldolica, Grignard→idruro, DA→dielsalder, sapon.→acilica)',
+    F3.ex.sn2 === 'sn2' && F3.ex.aldol === 'aldolica' && F3.ex.grignard === 'idruro' && F3.ex.da === 'dielsalder' && F3.ex.sapon === 'acilica');
   vero('[3,3] onesto: Claisen e Cope → film claisen; la condensazione di Claisen resta aldolica; il [2,3] non è mappato al [3,3]',
     F3.ex.claisen === 'claisen' && F3.ex.cope === 'claisen' && F3.ex.claisenCond === 'aldolica' && F3.ex.s23 !== 'claisen');
   vero('Wittig onesto: olefinazione di Wittig e HWE → film wittig; il riarrangiamento [2,3] di Wittig NON è l\'olefinazione',
@@ -217,6 +228,8 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.boc === 'acilica' && F3.ex.cbz === 'acilica' && F3.ex.bn === 'sn2' && F3.ex.mom === 'sn2' && F3.ex.trityl === 'sn1' && F3.ex.tbs === '');
   vero('alchilazioni e accoppiamenti onesti: Malonate/Menshutkin/Appel → sn2; DPPA (peptidico) → acilica; Blanc → nitrazione (SEAr); MPV → idruro (trasferimento di idruro)',
     F3.ex.malonato === 'sn2' && F3.ex.menshutkin === 'sn2' && F3.ex.appel === 'sn2' && F3.ex.dppa === 'acilica' && F3.ex.blanc === 'nitrazione' && F3.ex.mpv === 'idruro');
+  vero('cross-coupling onesto: Suzuki/Negishi/Stille/Hiyama/Kumada → film crosscoupling (transmetallazione); Heck (inserzione migratoria), Sonogashira (Cu), Buchwald-Hartwig (C–N), Ullmann (Cu) e NHK (Cr/Ni) NON ci vanno',
+    F3.ex.suzuki === 'crosscoupling' && F3.ex.negishi === 'crosscoupling' && F3.ex.stille === 'crosscoupling' && F3.ex.hiyama === 'crosscoupling' && F3.ex.kumada === 'crosscoupling' && F3.ex.heck !== 'crosscoupling' && F3.ex.sonogashira !== 'crosscoupling' && F3.ex.buchwald !== 'crosscoupling' && F3.ex.ullmann !== 'crosscoupling' && F3.ex.nhk !== 'crosscoupling');
   vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
 
   const B3 = await pg.evaluate(async () => {

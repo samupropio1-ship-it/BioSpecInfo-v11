@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v302';
+window.BSI_APP_VERSION='bsi-v303';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -22381,7 +22381,7 @@ window.bsiMostraMecc = function(id){
      a runtime si usa l'elenco vero del motore, così nuove classi bastano) */
   var ID3D_STATICI = ['sn2','sn1','e2','e1','markovnikov','bromolo','dielsalder',
     'nitrazione','friedelcrafts','radicalica','acilica','idruro','aldolica','emiacetale',
-    'idrogenazione','diidrossilazione','claisen','wittig','epossidazione','ossidazionealcol'];
+    'idrogenazione','diidrossilazione','claisen','wittig','epossidazione','ossidazionealcol','crosscoupling'];
   /* regole: dalla descrizione della reazione all'archetipo 3D più vicino.
      Ordine dal più specifico al più generale (prima regola che combacia vince). */
   var MAP3D = [
@@ -22389,6 +22389,8 @@ window.bsiMostraMecc = function(id){
     [/\bsn1\b|solvolisi|sostituzione nucleofila unimolec/, 'sn1'],
     [/\be2\b|eliminazione bimolec|eliminazione.*(zaitsev|hofmann)|deidroalogenaz/, 'e2'],
     [/\be1\b|eliminazione unimolec|disidratazione|dehydrat/, 'e1'],
+    /* v303 — ciclo catalitico al palladio del cross-coupling per transmetallazione (Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada): addizione ossidativa → transmetallazione → eliminazione riduttiva. NON Heck (inserzione migratoria), Sonogashira (co-catalisi Cu) né Buchwald–Hartwig (C–N), il cui stadio centrale è diverso. */
+    [/^(?!.*(?:\bheck\b|sonogashira|buchwald|hartwig|ullmann|nozaki|kishi|\bnhk\b|glaser|kharasch))(?=.*(?:\bsuzuki\b|miyaura|\bnegishi\b|\bstille\b|\bhiyama\b|\bkumada\b|\bcorriu\b|cross.?coupling|accoppiamento incrociato|accoppiamento.*pallad|coupling.*(?:boronic|organobor)|organobor.*coupling|acido.*boronic.*(?:pallad|coupling|accoppi))).*/, 'crosscoupling'],
     /* v302 — ossidazione di alcol a carbonile: eliminazione sin ciclica (Jones/PCC/PDC via estere cromato, Swern, Dess–Martin/IBX, TEMPO, Ley-TPAP, Corey–Kim, Oppenauer). NON le ossidazioni di alcheni/aromatici (ozonolisi, Wacker, Étard, Dakin, KMnO₄ taglio, Rubottom). */
     [/^(?!.*(?:epossid|epoxid|idroboraz|hydrobor))(?=.*(?:\bswern\b|\bjones\b|\bpcc\b|\bpdc\b|dess.?martin|\bdmp\b|\bibx\b|\btpap\b|ley.?(?:griffith|tpap)|corey.?kim|oppenauer|\bcollins\b|moffatt|parikh.?doering|tempo\s*\/\s*naocl|\btempo\b.*(?:naocl|ipoclor)|ossidazione\s+di\s+alcol|alcol\s+(?:primari|secondari|a)\b.*(?:aldeide|chetone))).*/, 'ossidazionealcol'],
     /* v302 — alchilazione di enolati stabilizzati / nucleofili all'eteroatomo: SN2 sul carbonio alchilico (non è un aldol: l'elettrofilo è un alogenuro alchilico, non un carbonile) */

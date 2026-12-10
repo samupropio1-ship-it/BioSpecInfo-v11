@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v302` |
+| **Versione descritta** | `bsi-v303` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -147,7 +147,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 | `test_cosmo` | **Le simulazioni cosmiche** (v258 e v260, 44 controlli: anche la scala e il Sole): Morse a 74,1 pm, D₀ 4,48 eV, nuvola LCAO; b_crit, campo debole, giri logaritmici, ΔE/E; Bessel, Freeman, curva piatta, stelle in fuga senza alone; N corpi e luna legata; poi ogni simulazione nella pagina sul telefono |
 | `test_spaccato` | **Gli spaccati stellari** (v260 e v261, 113 controlli: 23 eventi, i numeri calcolati dei nuovi, il grafico vivo nel palco): composizioni che sommano 100 e percentuali mostrate che sommano esattamente 100, tempi crescenti, ogni reazione bilanciata in A e Z, durate di WHW02, residuo secondo la massa, Bateman per ⁵⁶Ni, luce delle Ia e della kilonova, BBN, calore del ²⁶Al, scatola chiusa; poi i nove scenari sul telefono (disegno, ciambella, legenda, orologio, finale), il cursore della massa, «riduci movimento», nessuna apertura automatica |
 | `test_voce_microfono` | **La voce con la sentinella accesa** (v261, 20 controlli): un riconoscitore e una sintesi finti, come su Android (una frase detta col microfono acceso resta muta); per console, chat e voce di qualità il microfono si spegne prima della prima frase, passa almeno 300 ms, nessuna frase è muta, tutte e quattro sono dette, la sentinella non riparte mentre parla e riparte dopo; senza sentinella la voce parte subito |
-| `test_meccanismi3d` | **I meccanismi 3D** (v262, dalla v294 33, dalla v295 37, dalla v297 41, dalla v298 43, dalla v299 45, dalla v300 47, dalla v302 49 controlli): per i venti meccanismi carica totale costante, legami tipici agli estremi (inclusa la coppia Cr–O dell'ossidazione di alcol), atomi non legati distanti, frecce su atomi veri, stati di transizione nei massimi; inversione di Walden dell'SN2 (109,5° → 70,5°), H e Br antiperiplanari nell'E2, i valori misurati di Diels–Alder e clorurazione; poi ogni meccanismo sul telefono con il profilo vivo |
+| `test_meccanismi3d` | **I meccanismi 3D** (v262, dalla v294 33, dalla v295 37, dalla v297 41, dalla v298 43, dalla v299 45, dalla v300 47, dalla v302 49, dalla v303 51 controlli): per i ventuno meccanismi carica totale costante, legami tipici agli estremi (incluse la coppia Cr–O dell'ossidazione di alcol e le coppie Pd–P/Pd–C/Pd–Br, B–C e B–Br del ciclo catalitico di cross-coupling), atomi non legati distanti, frecce su atomi veri, stati di transizione nei massimi; inversione di Walden dell'SN2 (109,5° → 70,5°), H e Br antiperiplanari nell'E2, i valori misurati di Diels–Alder e clorurazione; poi ogni meccanismo sul telefono con il profilo vivo |
 | `test_animmat` | **Le animazioni matematiche** (v262, 23 controlli): Gibbs 1,179, Riemann ∝ 1/n², Taylor sotto Lagrange, secante → 1, Galton, Buffon, Fibonacci → φ, (1 + 1/n)ⁿ → e; poi le nove animazioni sul telefono con l'HUD |
 | `test_voce_elevenlabs` | **La voce ElevenLabs** (v263, 24 controlli): un server ElevenLabs finto con audio vero; richiesta giusta (voce, xi-api-key, modello, stile «ultron», mp3), parametri stretti nei limiti, testi lunghi in pezzi con previous_text/next_text e il pezzo dopo scaricato mentre suona il primo, cache, coda, interruzione, 401 → ripiego sul sistema, 429 → riprova, proxy senza chiave, microfono liberato, chat e pannello |
 | `test_biolab3d` | **Il Biochimica 3D Lab** (v264, 54 controlli): carboni conservati in tutti i 46 passi delle sette vie, bilanci della dispensa (glicolisi, PDH, Krebs, β-ossidazione, C8 = 50, C16 = 106, glucosio 30/32), da dove vengono le CO₂, i quattro inibitori e Lineweaver–Burk, allosteria, rotore dell'ATP sintasi (8 H⁺ e 3 ATP per giro, stati L/T/O), ossigrafo (ADP, oligomicina, DNP, cianuro), 12 capitoli; poi le quattro schede sul telefono: il rotore gira e i contatori seguono l'angolo, l'oligomicina lo ferma, i prodotti contati tornano con Michaelis–Menten, ogni via arriva in fondo col conto giusto, teoria e quiz, lo strumento di Spectra |
@@ -1095,4 +1095,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v302`._
+_Documento aggiornato alla versione `bsi-v303`._

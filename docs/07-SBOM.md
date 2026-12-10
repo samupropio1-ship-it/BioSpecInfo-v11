@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v302` |
-| Commit | `a566b2c9a240f03f58e08484d4d9f6c14095d9fa` |
-| Generato (UTC) | `2026-12-10T11:49:26.396Z` |
+| Versione applicazione | `bsi-v303` |
+| Commit | `ad94bc1380a05c90cf1e0255e9137418ab4ddc9e` |
+| Generato (UTC) | `2026-12-10T14:13:30.934Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -170,7 +170,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-cosmo-sole.js` | 14 kB | Simulazione cosmica 1: foglio di corrente eliosferico, magnetosfera di Dungey e Shue, ovale aurorale calcolato, tende aurorali. |
 | `bsi-astro-spaccato-scenari.js` | 36 kB | Dati degli Spaccati stellari: stadi, composizioni, reazioni bilanciate, fonti (WHW02, Sackmann 1993, Nadyozhin 1994, Kasen 2017, PDG). |
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Quattordici eventi cosmici in più per gli Spaccati stellari (nascita di una stella, nane brune e rosse, Cefeidi, novae, lampi X, pulsar e magnetar, distruzioni mareali, lampi gamma, instabilità di coppia, GW150914, quasar, cristallizzazione delle nane bianche, ricombinazione) con i numeri calcolati e le fonti. |
-| `bsi-chim-meccanismi3d.js` | 94 kB | Meccanismi 3D: venti reazioni organiche come film (atomi, legami parziali, frecce degli elettroni, cariche, profilo energetico vivo) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, Friedel–Crafts, alogenazione anti (bromonio), E1, idrogenazione catalitica (syn), diidrossilazione syn (OsO₄), riarrangiamento di Claisen [3,3] (anche Cope, Ireland, Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene, anche HWE), epossidazione «a farfalla» con perossiacidi (mCPBA, Jacobsen) e ossidazione di alcol a carbonile (eliminazione sin ciclica comune a Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO, Ley-TPAP, Corey–Kim, Oppenauer). |
+| `bsi-chim-meccanismi3d.js` | 100 kB | Meccanismi 3D: ventuno reazioni organiche come film (atomi, legami parziali, frecce degli elettroni, cariche, profilo energetico vivo) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitrazione, saponificazione, clorurazione radicalica, riduzione con idruro, condensazione aldolica, emiacetale, Friedel–Crafts, alogenazione anti (bromonio), E1, idrogenazione catalitica (syn), diidrossilazione syn (OsO₄), riarrangiamento di Claisen [3,3] (anche Cope, Ireland, Claisen aromatica), olefinazione di Wittig (ilide → ossafosfetano → alchene, anche HWE), epossidazione «a farfalla» con perossiacidi (mCPBA, Jacobsen), ossidazione di alcol a carbonile (eliminazione sin ciclica comune a Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO, Ley-TPAP, Corey–Kim, Oppenauer) e il ciclo catalitico al palladio del cross-coupling per transmetallazione (addizione ossidativa → transmetallazione → eliminazione riduttiva: Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada). |
 | `bsi-mat-animazioni.js` | 37 kB | Animazioni matematiche: Fourier, Riemann, Taylor, derivata, Eulero, Galton, Buffon, Fibonacci, e, con i numeri calcolati. |
 | `bsi-spectra-elevenlabs.js` | 31 kB | La voce di Spectra con ElevenLabs: coda, interruzione, testi lunghi a pezzi, cache, errori e ripiego; diretta o tramite il proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochimica 3D Lab, i dati: sette vie passo per passo con i carboni seguiti, i 12 capitoli della dispensa d'esame, Michaelis–Menten e inibitori, ossigrafo e rotore dell'ATP sintasi. |
@@ -271,7 +271,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `fa87a5e67f328dd4a6e64a4add2de1ca085c73761086dcaf9cc96e98feaf7264` |
+| `index.html` | `0228d95b3aafd7e23a4bd50e4546502d1e18a0ba43ce833c0e5e2c874913776b` |
 | `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -377,7 +377,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-cosmo-sole.js` | `914cd12a6b11a5fa65a1f77ba1e3e2de0f788d04d9bc3f7198940b1db186fce9` |
 | `bsi-astro-spaccato-scenari.js` | `a4022dcc6b6ea9aaec48c0438757ea918399acf2e6c7bb833567342d0471e18b` |
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
-| `bsi-chim-meccanismi3d.js` | `86b3e1a130ac45e83d163cc1b6d8d158e3351acaec55f4f7f1d708ddaa1a189f` |
+| `bsi-chim-meccanismi3d.js` | `bf34426ac59d403f82191d4850b962bb10ec02302b67908891460472435e4d77` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
 | `bsi-spectra-elevenlabs.js` | `b5cc854424147a08de3e6e811a07f6d4dc4461ad323bfe02931e3f53ba935273` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
@@ -468,7 +468,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `3e6e1e4d486453e81caaf8bed21e0931b246e165259504a3837e34e7ff14c5f4` |
+| `sw.js` | `04d05b40a3cf180d8bd770dfdb4619b083445407f6d3d09194dbbc8f395fc5a3` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +528,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-10T11:49:26.396Z._
+_Generato il 2026-12-10T14:13:30.934Z._

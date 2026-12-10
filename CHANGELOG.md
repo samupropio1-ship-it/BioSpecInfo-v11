@@ -7,6 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v303] — 2026-12-10
+
+**🎬 Nuovo film 3D: il ciclo catalitico al palladio del cross-coupling**
+
+Il ventunesimo meccanismo del motore 3D è un **ciclo catalitico** completo — il primo film che
+chiude l'anello e rigenera il catalizzatore — che mostra i tre stadi condivisi dai cross-coupling
+per transmetallazione.
+
+- **Nuovo film 3D: «Cross-coupling al palladio».** Palladio quadrato-planare con due leganti fosfina;
+  in tre stadi concertati: **addizione ossidativa** (Pd(0) si inserisce nel legame Ar–Br, →Pd(II)),
+  **transmetallazione** (il secondo arile passa dal boro/metallo al palladio, il bromuro va sul boro)
+  ed **eliminazione riduttiva** (i due arili *cis* si uniscono nel legame C–C del biarile, →Pd(0)
+  rigenerato). Tre stati di transizione etichettati nel profilo energetico, frecce degli elettroni
+  per ogni stadio, cariche neutre (convenzione organometallica).
+- **Instradamento onesto.** Il film copre i cross-coupling per **transmetallazione** — Suzuki–Miyaura,
+  Negishi, Stille, Hiyama, Kumada. Restano *non mappati* (stadio centrale diverso o altro metallo):
+  **Heck** (inserzione migratoria), **Sonogashira** (co-catalisi di rame), **Buchwald–Hartwig** (C–N),
+  **Ullmann** (rame) e **NHK/Nozaki–Hiyama–Kishi** (Cr/Ni, addizione a carbonile — non un biarile).
+- **Copertura.** Il pulsante **🎬 Film 3D del meccanismo** passa da **165/296 a 171/296** reazioni;
+  217 carte di sintesi mostrano ora il bottone 🎬.
+- **Nuove coppie di legame tipiche** nel banco geometrico: Pd–P (2,25–2,40 Å), Pd–C (1,95–2,12 Å),
+  Pd–Br (2,40–2,55 Å), B–C (1,54–1,60 Å), B–Br (1,85–1,98 Å).
+- **Banchi.** `test_meccanismi3d` 49 → **51**, `test_animmech` con una nuova asserzione di onestà sul
+  cross-coupling; batteria completa **133/133 CONFORME**.
+
+---
 ## [bsi-v302] — 2026-12-10
 
 **🎬 Film 3D del meccanismo su molte più reazioni (+ nuovo film «Ossidazione di alcol»)**
