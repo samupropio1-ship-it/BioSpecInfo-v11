@@ -152,11 +152,22 @@ function vero(d, c) { att(d, true, !!c); }
         this._t = setTimeout(() => { me.pending = false; me.speaking = true; setTimeout(() => { me.speaking = false; me.finite++; me.coda.shift(); u.onend && u.onend(); }, 600); }, 2500); } };
     const vero0 = window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: S });
     let fine = false; BSISpectraLive.parla('Prima frase. Seconda frase.', () => { fine = true; });
-    /* (v282) la sintesi finta parte apposta dopo 2,5 s a frase: due frasi = ~6,2 s minimo. Sotto il
-       carico CPU della batteria i setTimeout della pagina (e questo stesso ciclo) slittano insieme,
-       quindi l'attesa è molto generosa (60 s, ~10× il minimo): qui conta che le frasi ARRIVINO IN
-       FONDO, non la velocità. */
-    for (let k = 0; k < 600 && !fine; k++) await pausa(100);
+    /* (v282) la sintesi finta parte apposta dopo 2,5 s a frase: due frasi = ~6,2 s minimo. Il ciclo
+       si ferma appena il discorso ARRIVA IN FONDO: «fatto» è il segnale AUTORITATIVO dell'app (scatta
+       solo quando prossima() ha percorso tutti i pezzi, cioè quando ogni frase è finita col suo
+       «onend»; una frase persa lascerebbe «fatto» a false). Qui conta che arrivi in fondo, non la
+       velocità. (v303) Prima il tetto era 60 s (600×100 ms) e il ciclo usciva al solo «fatto»: quando
+       la batteria veniva interrotta al limite di tempo e RIPRESA, i chromium orfani ancora in
+       spegnimento affamavano il renderer di QUESTA pagina e i timer del mock restavano congelati oltre
+       i 60 s — la seconda frase risultava ancora in volo (1/2) pur con l'app corretta (verificato:
+       a riposo e a CPU satura «fatto» coincide sempre con onend#2, finite=2, 0 annullate). Il tetto
+       ora è molto ampio (≈180 s) per assorbire lo stallo transitorio del renderer: assorbe il blocco,
+       non indebolisce nulla (uno stallo permanente farebbe comunque scadere il tetto e FALLIRE). In un
+       discorso corretto il ciclo esce comunque in ~6 s, appena «fatto» scatta. */
+    for (let k = 0; k < 1800 && !fine; k++) await pausa(100);
+    /* piccola quiete: «fatto» coincide con l'ultimo «onend» (catena sincrona), ma se il callback del
+       mock fosse accodato un tick dietro, si concede un attimo perché finite si assesti a 2. */
+    for (let k = 0; k < 40 && fine && S.finite < 2; k++) await pausa(50);
     o.finito = fine; o.annullate = S.annullate; o.finite = S.finite;
     /* una sintesi che non parte mai: dopo l'attesa il labiale porta avanti il discorso */
     const M = { speaking: false, pending: false, getVoices() { return [{ name: 'Luca', lang: 'it-IT' }]; }, resume() {}, cancel() {}, speak() {}, addEventListener() {} };
