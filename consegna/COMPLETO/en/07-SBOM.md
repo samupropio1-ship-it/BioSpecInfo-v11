@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v300` |
-| Commit | `38d77f055909fa9ec096c99df94cd1be42a055be` |
-| Generated (UTC) | `2026-12-09T21:20:12.870Z` |
+| Application version | `bsi-v301` |
+| Commit | `af58cd7c4db872db6d558fe0cbe6061fef0ce27c` |
+| Generated (UTC) | `2026-12-10T09:21:51.559Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -65,7 +65,7 @@ availability.
 | File | Size | Role |
 |---|---:|---|
 | `index.html` | 4778 kB | Main application: interface, teaching sections, chemical data. |
-| `bsi-ai-hub.js` | 463 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
+| `bsi-ai-hub.js` | 464 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
 | `bsi-pretsch.js` | 37 kB | The NMR estimation tables transcribed in full from Pretsch–Bühlmann–Badertscher, 4th ed.: ¹³C and ¹H benzenes, ethylenes, alkanes, alkynes, ¹³C aliphatics, steric corrections, ¹J(C,H). Numbers only, no code. |
@@ -172,7 +172,7 @@ availability.
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Fourteen more cosmic events for the stellar cutaways (star birth, brown and red dwarfs, Cepheids, novae, X-ray bursts, pulsars and magnetars, tidal disruptions, gamma-ray bursts, pair instability, GW150914, quasars, white-dwarf crystallisation, recombination) with computed numbers and sources. |
 | `bsi-chim-meccanismi3d.js` | 90 kB | 3D mechanisms: nineteen organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts, anti halogenation (bromonium), E1, catalytic (syn) hydrogenation, syn dihydroxylation (OsO₄), Claisen [3,3] rearrangement (also Cope, Ireland, aromatic Claisen), Wittig olefination (ylide → oxaphosphetane → alkene, also HWE), "butterfly" epoxidation with peroxyacids (mCPBA, Jacobsen). |
 | `bsi-mat-animazioni.js` | 37 kB | Maths animations: Fourier, Riemann, Taylor, derivative, Euler, Galton, Buffon, Fibonacci, e, with computed numbers. |
-| `bsi-spectra-elevenlabs.js` | 30 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
+| `bsi-spectra-elevenlabs.js` | 31 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochemistry 3D Lab data: seven pathways step by step with tracked carbons, the 12 exam-notes chapters, Michaelis–Menten and inhibitors, oxygraph and ATP synthase rotor. |
 | `bsi-bio-lab3d.js` | 98 kB | Biochemistry 3D Lab: rotating ATP synthase with the oxygraph, enzymes and kinetics, 3D metabolic pathways with coloured carbons, exam theory and quiz. |
 | `bsi-risoluzione.js` | 6 kB | Resolution of every animation: supersampled 4K, native or saver, capped at 3840 px; updates three.js renderers and 2D canvases on the fly; 4K PNG photos. |
@@ -215,7 +215,7 @@ availability.
 | `bsi-mat-markov.js` | 65 kB | Markov chains and stochastic processes: PageRank, gambler's ruin, walks, queues. |
 | `bsi-mat-svd.js` | 58 kB | SVD and applied linear algebra: 2×2 and 3×3 SVD, compression, PCA, least squares. |
 | `bsi-mat-codici.js` | 60 kB | Codes and elliptic curves: Hamming, CRC, curves over ℝ and F_p, ECDH. |
-| `bsi-spectra-live.js` | 133 kB | Spectra Live: voice console, local commands, screen reading, nine agent tools. |
+| `bsi-spectra-live.js` | 134 kB | Spectra Live: voice console, local commands, screen reading, nine agent tools. |
 | `bsi-spectra-androide.js` | 45 kB | Spectra's face on the «Noir» model: animated head and mouth, 17 emotions from 11 expressive fields. |
 | `bsi-spectra-mente.js` | 17 kB | Spectra's mind: local memory, internal state, thoughts (a simulation of behaviour). |
 | `bsi-spectra-agenda.js` | 36 kB | Spectra's agenda: reminders, tasks, events, dates said in words, continuity for the model, exportable memory. |
@@ -224,7 +224,7 @@ availability.
 | `bsi-spectra-robot.js` | 20 kB | Fallback face: android head built in three.js. |
 | `bsi-spectra-volto.js` | 16 kB | Last-resort face: SVG vector portrait. |
 | `bsi-lezione.js` | 33 kB | Guided lesson with Spectra for every section: chapters from the tabs, controls demonstrated, spotlight, check question from the study kit. |
-| `bsi-spectra-voce.js` | 24 kB | Spectra's voice: TTS audio (with an OpenAI key) through a Web Audio chain (bass, metal, room) and lip-sync from the audio; falls back to browser synthesis. |
+| `bsi-spectra-voce.js` | 29 kB | Spectra's voice: TTS audio (with an OpenAI key) through a Web Audio chain (bass, metal, room) and lip-sync from the audio; falls back to browser synthesis. |
 | `bsi-spectra-corpo.js` | 49 kB | Body driver for any humanoid avatar (bones, ARKit blendshapes, black hair, gaze, gestures, walking, sitting) and a rigged test mannequin. |
 | `bsi-spectra-olointerattivo.js` | 76 kB | Spectra's interactive hologram: IR/¹H/¹³C/mass/UV spectra of reference molecules or of a written trace with each signal assigned; universe with NASA data, Kepler and vis-viva; maths and physics with the assistant's working; every step explained aloud and in writing. |
 | `bsi-spectra-esplora.js` | 42 kB | «⚡ Explore with Spectra»: one section per subject in the style of explorable lessons, ten chapters from high school to advanced PhD with prediction, a recomputing slider, live view in the hologram and full explanation. |
@@ -271,8 +271,8 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `58ea595d03de7a962f463858508ea089ea9b435e29a763c3481f35f0b110f7a9` |
-| `bsi-ai-hub.js` | `99e2d09eaef4d668323030931833bcf1f367fd1c6c68d009dfb4dc0a8c03c4a1` |
+| `index.html` | `4f7beee449bdbd7d4a2e13064f1ad29e5f6623aa474b8661d8099e4ab3a1b4e2` |
+| `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `27f727240363579fba3dba50ab3b567fbcdb26a8a9a06c0e43968b195c479db3` |
@@ -379,7 +379,7 @@ availability.
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
 | `bsi-chim-meccanismi3d.js` | `97994874008297268c2d8bfe7116516a35dcb5efb230c284c4c7badd09ae5ed6` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
-| `bsi-spectra-elevenlabs.js` | `8f2ea8d10773f33ca514c2fc3831639e21efa039f1d9ba9d9e2e7aa26f27ca54` |
+| `bsi-spectra-elevenlabs.js` | `b5cc854424147a08de3e6e811a07f6d4dc4461ad323bfe02931e3f53ba935273` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
 | `bsi-risoluzione.js` | `7b7595c2e794fe0c438c987de54f50311976a6e341a7346e03854bcd77770b58` |
@@ -422,7 +422,7 @@ availability.
 | `bsi-mat-markov.js` | `0e122fac691f1faa2e464214a7d24c9a687b16491c5964b760e0df191b13a35b` |
 | `bsi-mat-svd.js` | `ce6d77e921c469c532f9f6de2689f7b2a8c8de656f18ee32b1fc4e1977538931` |
 | `bsi-mat-codici.js` | `9aaf44beb1922a95239285067941899e6ae4424024546c8b38dc2663e5f091b2` |
-| `bsi-spectra-live.js` | `c56a4a08452de2248e25bb5553d61bbd185ac62f5d8811d80e214ea53bd73bb3` |
+| `bsi-spectra-live.js` | `41a2b50f1a084eae95d0e7fa384ce450c7e157df2b33db8b1c882691080368fe` |
 | `bsi-spectra-androide.js` | `cb20786c198a6f172b396edd0b5b6d4ac0ec80bc3cb2cc916d2b2dad8392cfec` |
 | `bsi-spectra-mente.js` | `29a9666fb7278adcd8747060927f29403b53b47ab00e5d2b5dc6e9ccff311436` |
 | `bsi-spectra-agenda.js` | `cbe3490cc58c8612279f84b63bf1c8be9162404829f2ae866ef7ed831b39af7c` |
@@ -431,7 +431,7 @@ availability.
 | `bsi-spectra-robot.js` | `aad16296bfe21f1298ba8eb6bcc6fc59dd67afa859519f06bb75c64c48c370e3` |
 | `bsi-spectra-volto.js` | `7061605f2d7e124d2a80ec2f19531b7fa32fed843b60ca3d07843f4926105bf6` |
 | `bsi-lezione.js` | `9d254c1cfaaf0c9ea5ec33086e71c665941f352378a14c874e27b3cb7e8f861a` |
-| `bsi-spectra-voce.js` | `a8f3f9cc8cb9547d57769e0bfce35d4070b7280011053c41dee9d9516e328f78` |
+| `bsi-spectra-voce.js` | `0e3433fafbb879e0830310021fcadffe12f3de3cf5694ab0d4a32ba6a7bda200` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
@@ -468,7 +468,7 @@ availability.
 | `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `98bec8a296783bd563c344bfe07f92947ad7fd1fadef6d495157864dba9ed0aa` |
+| `sw.js` | `c3f891ffc4676bc1daf66069215a79b7b0971d2006c992b9f00e02580ccb3d9b` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -528,4 +528,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-09T21:20:12.870Z._
+_Generated on 2026-12-10T09:21:51.559Z._
