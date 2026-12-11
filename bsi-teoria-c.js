@@ -83,6 +83,41 @@
     collegamenti: ['sfismecc', 'sfisrel', 'sfistermo']
   };
 
+  T['sfiscaos'] = {
+    titolo: "Teoria del caos e sistemi dinamici: Lorenz, mappa logistica, Feigenbaum ed esponente di Lyapunov",
+    sintesi: "Un sistema deterministico può essere imprevedibile: regole fisse e nessun caso, eppure il futuro lontano sfugge. È il caos, e nasce dalla dipendenza sensibile dalle condizioni iniziali, l'effetto farfalla. L'attrattore di Lorenz ne è l'immagine: traiettorie che non si ripetono mai, confinate in una regione dello spazio. La mappa logistica mostra la strada verso il caos per raddoppi di periodo; l'esponente di Lyapunov, quando è positivo, lo certifica.",
+    paragrafi: [
+      { titolo: "Determinismo senza prevedibilità", testo: "Per secoli determinismo ha significato prevedibilità: note le leggi e lo stato presente, il futuro sarebbe calcolabile, come immaginava il demone di Laplace. Il caos smentisce questa equazione. In un sistema caotico le leggi restano deterministiche e non c'è alcun caso, ma un errore piccolissimo nelle condizioni iniziali cresce in modo esponenziale, così che dopo un certo tempo la previsione diventa inutile. Lo scoprì Edward Lorenz nel 1963 studiando un modello di convezione atmosferica: arrotondando i dati alla terza cifra, la simulazione del tempo prendeva una strada completamente diversa." },
+      { titolo: "L'attrattore di Lorenz", testo: "Il modello di Lorenz riduce la convezione a tre sole equazioni accoppiate nelle variabili x, y, z, con i parametri σ, ρ e β. Integrandole si ottiene una curva che non si chiude e non si incrocia mai, confinata però in una regione a forma di farfalla, con due ali attorno a cui la traiettoria gira un numero imprevedibile di volte prima di passare all'altra. È un attrattore strano: attira le traiettorie vicine come un attrattore ordinario, ma ha struttura frattale e dimensione non intera. Due partenze vicinissime vi restano insieme per un po', poi divergono irrimediabilmente." },
+      { titolo: "La mappa logistica e la cascata di Feigenbaum", testo: "Anche un'equazione elementare può diventare caotica. La mappa logistica, xₙ₊₁ = r xₙ(1 − xₙ), nata come modello di una popolazione, al variare del parametro r cambia comportamento: per r piccolo l'orbita tende a un punto fisso, poi a un ciclo di periodo due, quattro, otto, in una cascata di raddoppi sempre più ravvicinati che si accumula verso r ≈ 3,5699, dove inizia il caos. Il rapporto fra gli intervalli di raddoppio tende alla costante di Feigenbaum, circa 4,669, la stessa per intere classi di sistemi: è l'universalità. Dentro il caos si aprono finestre di ordine, come un ciclo di periodo tre." },
+      { titolo: "Misurare il caos: l'esponente di Lyapunov", testo: "Per distinguere il caos da un moto regolare si misura quanto in fretta divergono due traiettorie inizialmente vicine. L'esponente di Lyapunov è il tasso medio di questa separazione esponenziale: negativo o nullo per un moto stabile o periodico, positivo per il caos. Il suo inverso dà l'orizzonte di prevedibilità, oltre il quale ogni calcolo è inutile. Per la mappa logistica a r = 4 l'esponente vale esattamente il logaritmo di due, e la distanza fra due orbite raddoppia a ogni passo finché la dinamica le riporta nell'intervallo consentito." }
+    ],
+    formule: [
+      ["xₙ₊₁ = r xₙ(1 − xₙ)", "mappa logistica: il modello più semplice che diventa caotico al crescere di r"],
+      ["ẋ = σ(y − x), ẏ = x(ρ − z) − y, ż = xy − βz", "equazioni di Lorenz; valori classici σ = 10, ρ = 28, β = 8/3"],
+      ["λ = lim (1/n) Σ ln|f′(xᵢ)|", "esponente di Lyapunov; positivo indica caos, e per la logistica a r = 4 vale ln 2"],
+      ["δ ≈ 4,6692", "costante di Feigenbaum: il rapporto limite fra gli intervalli di raddoppio, universale"]
+    ],
+    ipotesi: [
+      "Sistema deterministico e senza rumore: l'imprevedibilità nasce dalla dinamica interna, non dal caso.",
+      "Condizioni iniziali note con precisione finita: un errore piccolo cresce esponenzialmente e limita l'orizzonte di previsione."
+    ],
+    errori: [
+      "Confondere il caos con la casualità: il caos è deterministico e ha struttura, gli attrattori strani, mentre il caso no.",
+      "Credere che «caotico» significhi «instabile e divergente verso l'infinito»: le traiettorie restano confinate nell'attrattore, limitate ma mai periodiche."
+    ],
+    esempio: {
+      testo: "Per la mappa logistica a r = 4, quanto vale l'esponente di Lyapunov? La derivata è f′(x) = r(1 − 2x) = 4(1 − 2x). Si dimostra che la media di ln|f′(x)| sull'orbita caotica vale esattamente ln 2 ≈ 0,693. Essendo positivo, due condizioni iniziali distanti ε si separano come ε·2ⁿ, raddoppiando la distanza a ogni passo, finché la mappa le riconfina nell'intervallo zero-uno.",
+      risultato: "λ = ln 2 ≈ 0,693 > 0: a r = 4 la mappa è caotica e l'errore raddoppia a ogni iterazione"
+    },
+    fonti: [
+      "E. N. Lorenz, Deterministic Nonperiodic Flow, Journal of the Atmospheric Sciences 20 (1963) 130",
+      "S. H. Strogatz, Nonlinear Dynamics and Chaos, Westview, 2ª edizione, 2015, capitoli sulle biforcazioni, sulla mappa logistica e sugli attrattori strani",
+      "M. J. Feigenbaum, Quantitative universality for a class of nonlinear transformations, Journal of Statistical Physics 19 (1978) 25"
+    ],
+    collegamenti: ['sfislagrange', 'sfismecc', 'sfistermo']
+  };
+
   T['sfisonde'] = {
     titolo: "Sovrapposizione, ottica geometrica e diffrazione",
     sintesi: "Un'onda è una perturbazione che si propaga trasportando energia senza trasportare materia. Se l'equazione d'onda è lineare, due onde si sommano punto per punto: da questo principio di sovrapposizione nascono battimenti, onde stazionarie, interferenza e diffrazione. Quando la lunghezza d'onda è molto più piccola degli oggetti incontrati, la luce si può descrivere con raggi rettilinei e si ottiene l'ottica geometrica di lenti e specchi.",
