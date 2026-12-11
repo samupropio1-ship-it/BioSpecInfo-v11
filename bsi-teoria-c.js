@@ -48,6 +48,41 @@
   };
 
   /* ═══ 〰️ Onde e ottica ═════════════════════════════════════════════════════ */
+  T['sfislagrange'] = {
+    titolo: "Meccanica lagrangiana e hamiltoniana: minima azione, Eulero–Lagrange, spazio delle fasi, Noether",
+    sintesi: "La meccanica analitica riscrive il moto senza vettori e forze: da una funzione scalare, la lagrangiana L = T − V, il principio di minima azione fa discendere le equazioni di Eulero–Lagrange, una per ciascuna coordinata. La formulazione di Hamilton usa posizioni e momenti e vive nello spazio delle fasi. Il teorema di Noether lega ogni simmetria continua a una grandezza conservata. Il doppio pendolo mostra come un sistema semplice e deterministico possa comunque essere caotico.",
+    paragrafi: [
+      { titolo: "Coordinate generalizzate e lagrangiana", testo: "La meccanica newtoniana lavora con forze e accelerazioni vettoriali; quella analitica parte da una sola funzione scalare. Si scelgono tante coordinate generalizzate quante sono i gradi di libertà del sistema — per un pendolo basta l'angolo, per un doppio pendolo due angoli — in modo che i vincoli siano già incorporati e non compaiano forze di reazione. La lagrangiana è la differenza fra energia cinetica e potenziale, L = T − V, espressa in funzione delle coordinate e delle loro derivate temporali. Da questa sola funzione, come vedremo, discende tutto il moto." },
+      { titolo: "Il principio di minima azione e Eulero–Lagrange", testo: "Si definisce l'azione come l'integrale della lagrangiana lungo il cammino seguito nel tempo, S = ∫ L dt. Il principio di Hamilton afferma che, fra tutti i cammini possibili con gli stessi estremi, quello realmente percorso rende l'azione stazionaria: la sua variazione prima si annulla. Imporre questa condizione porta alle equazioni di Eulero–Lagrange, d/dt(∂L/∂q̇) − ∂L/∂q = 0, una per ogni coordinata generalizzata. Sono equivalenti alle leggi di Newton, ma si scrivono con energie e derivate scalari, e si adattano a qualsiasi scelta di coordinate." },
+      { titolo: "La formulazione di Hamilton e lo spazio delle fasi", testo: "Definendo il momento coniugato a ciascuna coordinata come p = ∂L/∂q̇, una trasformata di Legendre sostituisce le velocità con i momenti e produce l'hamiltoniana H = Σ p q̇ − L; per i sistemi naturali essa coincide con l'energia totale, H = T + V. Il moto obbedisce alle due equazioni canoniche q̇ = ∂H/∂p e ṗ = −∂H/∂q, del primo ordine, e si legge come una traiettoria nello spazio delle fasi, dove ogni punto fissa posizioni e momenti. Questo quadro è la porta verso la meccanica statistica e quella quantistica." },
+      { titolo: "Simmetrie, conservazione e caos", testo: "Il teorema di Noether collega ogni simmetria continua della lagrangiana a una grandezza conservata: l'invarianza per traslazioni nel tempo dà la conservazione dell'energia, quella per rotazioni il momento angolare, quella per traslazioni spaziali la quantità di moto. Una coordinata che non compare esplicitamente nella lagrangiana è detta ciclica e il suo momento si conserva. Non tutto però è prevedibile a lungo termine: il doppio pendolo, pur governato da equazioni deterministiche che conservano l'energia, è caotico, e due condizioni iniziali quasi identiche divergono in modo esponenziale." }
+    ],
+    formule: [
+      ["L = T − V", "lagrangiana: energia cinetica meno energia potenziale, funzione delle coordinate e delle velocità"],
+      ["d/dt(∂L/∂q̇) − ∂L/∂q = 0", "equazione di Eulero–Lagrange, una per ciascuna coordinata generalizzata q"],
+      ["H = Σ pᵢ q̇ᵢ − L", "hamiltoniana: trasformata di Legendre della lagrangiana; per i sistemi naturali vale T + V"],
+      ["T = 4 √(L/g) · K(sin(θ₀/2))", "periodo esatto del pendolo con l'integrale ellittico completo K"]
+    ],
+    ipotesi: [
+      "Vincoli olonomi e ideali, senza attrito, così da descrivere il sistema con poche coordinate generalizzate indipendenti.",
+      "Per il pendolo: asta rigida e priva di massa, perno senza attrito, campo gravitazionale uniforme."
+    ],
+    errori: [
+      "Credere che la lagrangiana sia l'energia totale: è T − V, non T + V; è l'hamiltoniana, per i sistemi naturali, a valere T + V.",
+      "Pensare che «minima azione» significhi sempre minimo: l'azione è stazionaria, un punto critico, che può essere anche di sella."
+    ],
+    esempio: {
+      testo: "Un pendolo lungo un metro parte da 90°. Per piccole oscillazioni il periodo sarebbe T₀ = 2π√(1/9,81) ≈ 2,006 s. Ma a 90° l'ampiezza non è piccola: l'integrale ellittico dà K(sin 45°) ≈ 1,854, quindi T = 4√(1/9,81)·1,854 ≈ 2,37 s, circa il 18 % in più. La formula del piccolo angolo sottostima il periodo.",
+      risultato: "A 90° il periodo è circa 2,37 s, il 18 % più lungo del valore per piccole oscillazioni"
+    },
+    fonti: [
+      "H. Goldstein, C. Poole, J. Safko, Classical Mechanics, Pearson, 3ª edizione, 2002, capitoli sulle equazioni di Lagrange, sul principio di Hamilton e sulla teoria di Hamilton–Jacobi",
+      "L. D. Landau, E. M. Lifšic, Meccanica, Editori Riuniti, capitoli sulle equazioni del moto, sulle leggi di conservazione e sulle equazioni canoniche di Hamilton",
+      "V. I. Arnol'd, Metodi matematici della meccanica classica, Editori Riuniti, sui sistemi hamiltoniani e sullo spazio delle fasi"
+    ],
+    collegamenti: ['sfismecc', 'sfisrel', 'sfistermo']
+  };
+
   T['sfisonde'] = {
     titolo: "Sovrapposizione, ottica geometrica e diffrazione",
     sintesi: "Un'onda è una perturbazione che si propaga trasportando energia senza trasportare materia. Se l'equazione d'onda è lineare, due onde si sommano punto per punto: da questo principio di sovrapposizione nascono battimenti, onde stazionarie, interferenza e diffrazione. Quando la lunghezza d'onda è molto più piccola degli oggetti incontrati, la luce si può descrivere con raggi rettilinei e si ottiene l'ottica geometrica di lenti e specchi.",
