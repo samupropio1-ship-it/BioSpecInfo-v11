@@ -7,6 +7,39 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v308] — 2026-12-11
+
+**🧭 Una scheda per argomento: fine dei doppioni nel menù della chimica**
+
+Terza ondata della riorganizzazione per argomento, con la stessa fabbrica provata degli hub già
+esistenti (Chimica organica, Biochimica, Farmacologia, Centro spettri). Il menù della chimica
+generale, fisica e analitica aveva oltre trenta voci in fila, con più doppioni palesi. Ora quelle
+voci sono raccolte in **tre hub tematici**, un solo pulsante per argomento.
+
+- **⚛️ Struttura e legame** — orbitali molecolari, laboratorio degli orbitali, VSEPR, simmetria,
+  campo cristallino, inorganica, inorganica quantistica, meccanica quantistica, Quantum Studio.
+- **🌡️ Fisico-chimica** — termodinamica, diagrammi di energia, superficie di energia potenziale,
+  cinetica, cinetica complessa e cinetica enzimatica (i tre «cinetica» ora insieme), equilibrio,
+  fasi e diagrammi di fase (prima separati), distillazione, elettrochimica, voltammetria ciclica.
+- **⚗️ Chimica analitica** — titolazione, **pKa/Tamponi + Henderson & Tamponi** uniti, cromatografia,
+  taratura, **Distribuzioni & Statistica + Diagrammi di Distribuzione** uniti, chemioinformatica,
+  spazio chimico.
+- **Nessun contenuto cancellato o duplicato.** I pannelli sono *spostati* (una sola copia:
+  `appendChild` muove, non copia); i vecchi pulsanti restano nel DOM, nascosti, così navigazione,
+  catalogo, teoria e Spectra continuano a funzionare. Le sezioni d’esame e gli strumenti paralleli
+  per disciplina (flashcard, quiz, riassunti, formulario, glossario, risorse) restano separati.
+- **Teoria e lingue.** I tre hub hanno la loro scheda di teoria (sintesi, paragrafi, formule,
+  ipotesi, errori, esempio, fonti) e l’etichetta tradotta in tutte e tredici le lingue.
+- Sezioni navigabili: da 229 a **232**. File tracciati: da 827 a **828** (nuovo
+  `bsi-centri-chimica-fisica.js`). Banco `test_hub` esteso ai tre nuovi hub.
+- **Fix voce + Quantum Studio.** Spostando il Quantum Studio dentro l’hub «Struttura e legame»
+  è emerso un difetto latente del ponte `SPECTRA_3D_BRIDGE`: `stato()` restituiva la telemetria
+  *in cache* (aggiornata dal ciclo di disegno), quindi il modulo corrente poteva risultare vecchio
+  quando il pannello era appena spostato. Ora `stato()` riporta sempre il **modulo vivo**
+  (`api.stato.modulo.id`), così il comando vocale «cambia vista» sceglie la rappresentazione del
+  modulo giusto. SBOM riallineato.
+
+---
 ## [bsi-v307] — 2026-12-11
 
 **🧬 Copertura 3D al 100%: un meccanismo o uno schema 3D per OGNI reazione**
