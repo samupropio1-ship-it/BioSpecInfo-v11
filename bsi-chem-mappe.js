@@ -483,6 +483,103 @@
     esempio: esempio, FAMIGLIE: FAMIGLIE, distanzeTanimoto: distanzeTanimoto, rng: rng };
   F.calcolo.deconv = { profilo: profilo, area: area, modello: modello, stime: stime, deconvolvi: deconvolvi, sintetico: sintetico, ESEMPI: ESEMPI, datiEsempio: datiEsempio, leggiXY: leggiXY };
 
+  /* ── scheda 4: confronto fra due librerie ──────────────────────────────
+     Due insiemi di molecole a confronto: distribuzione dei descrittori
+     (peso molecolare, cLogP, TPSA), scaffold di Murcko in comune e unici,
+     e quanto le due librerie si somigliano (Tanimoto al vicino più simile,
+     fra A e B). Tutto con le funzioni pure già in window.BSIChem. */
+  function schedaConfronto(div) {
+    var pan = F.el('div', { 'class': 'bsiFX-pannello' }); div.appendChild(pan);
+    pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: t(
+      'Confronta <b>due librerie</b> di molecole: distribuzione dei descrittori (peso, cLogP, TPSA), scaffold di Murcko in comune e propri, e quanto le due si somigliano (Tanimoto al vicino più simile fra A e B). Uno SMILES per riga, con il nome dopo uno spazio.',
+      'Compare <b>two libraries</b> of molecules: descriptor distributions (weight, cLogP, TPSA), shared and own Murcko scaffolds, and how alike the two are (nearest-neighbour Tanimoto between A and B). One SMILES per line, name after a space.') }));
+    function area(etic, valore) {
+      var box = F.el('div', { style: 'flex:1 1 230px;min-width:0' });
+      box.appendChild(F.el('div', { style: 'font:700 .82rem system-ui;color:#9fc7ff;margin:2px 0', testo: etic }));
+      var ta = F.el('textarea', { rows: 6, style: 'width:100%;box-sizing:border-box;background:#0d1b2e;color:#e9eef6;border:1px solid #1a3550;border-radius:8px;padding:8px;font:12px ui-monospace,monospace', 'aria-label': etic });
+      ta.value = valore; box.appendChild(ta); return { box: box, ta: ta };
+    }
+    var A = area(t('Libreria A', 'Library A'), 'CC(=O)Oc1ccccc1C(=O)O aspirina\nOC(=O)c1ccccc1O ac.salicilico\nCC(C)Cc1ccc(cc1)C(C)C(=O)O ibuprofene\nCC(C)Cc1ccc(cc1)C(=O)C chetoprofene-sim\nOC(=O)c1cc(ccc1O)N diamminobenzoico\nCC(=O)Oc1ccccc1C(=O)OC metil-salicilato');
+    var B = area(t('Libreria B', 'Library B'), 'Cn1cnc2c1c(=O)n(C)c(=O)n2C caffeina\nCn1cnc2c1c(=O)[nH]c(=O)n2C teobromina\nCn1cnc2[nH]c(=O)n(C)c(=O)c12 teofillina\nc1ccc2[nH]cnc2c1 benzimidazolo\nn1cnc2nc[nH]c2c1 purina\nCn1cnc2c1ncn2C dimetilpurina');
+    var riga = F.el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin:6px 0' }, [A.box, B.box]);
+    pan.appendChild(riga);
+    var info = nota(pan), tab = nota(pan), c = F.tela(div, 0.55);
+    F.bottone(pan, ['Confronta le librerie', 'Compare the libraries'], calcola);
+
+    function leggi(ta) {
+      return ta.value.split(/\r?\n/).map(function (r) { r = r.trim(); if (!r) return null; var k = r.search(/\s/); return k < 0 ? { smiles: r, nome: r } : { smiles: r.slice(0, k), nome: r.slice(k + 1).trim() }; }).filter(Boolean).slice(0, 200);
+    }
+    function statistiche(mol) {
+      var B2 = globale.BSIChem, mw = [], lp = [], ps = [], scaf = {}, fps = [], validi = 0;
+      mol.forEach(function (m) {
+        try {
+          var d = B2.descrittori(m.smiles); if (!d) return;
+          validi++;
+          if (isFinite(d.amw)) mw.push(d.amw);
+          if (isFinite(d.CrippenClogP)) lp.push(d.CrippenClogP);
+          if (isFinite(d.tpsa)) ps.push(d.tpsa);
+          var s = B2.scaffoldMurcko(m.smiles); if (s && s.chiave) scaf[s.chiave] = (scaf[s.chiave] || 0) + 1;
+          var fp = B2.fingerprint(m.smiles, 'morgan'); if (fp) fps.push(fp);
+        } catch (e) { }
+      });
+      return { mw: mw, lp: lp, ps: ps, scaf: scaf, fps: fps, validi: validi };
+    }
+    function mediaSd(a) { if (!a.length) return { m: NaN, s: NaN, n: 0 }; var m = a.reduce(function (x, y) { return x + y; }, 0) / a.length; var v = a.reduce(function (x, y) { return x + (y - m) * (y - m); }, 0) / a.length; return { m: m, s: Math.sqrt(v), n: a.length }; }
+    function mediana(a) { if (!a.length) return NaN; var b = a.slice().sort(function (x, y) { return x - y; }); var k = b.length >> 1; return b.length % 2 ? b[k] : (b[k - 1] + b[k]) / 2; }
+    function fmt(x, d) { return isFinite(x) ? x.toFixed(d == null ? 1 : d) : '—'; }
+
+    function calcola() {
+      var molA = leggi(A.ta), molB = leggi(B.ta);
+      if (molA.length < 2 || molB.length < 2) { info.textContent = t('Servono almeno due molecole per libreria.', 'At least two molecules per library are needed.'); return; }
+      info.textContent = t('Calcolo…', 'Computing…');
+      conRDKit(function () {
+        var SA = statistiche(molA), SB = statistiche(molB);
+        if (SA.validi < 2 || SB.validi < 2) { info.textContent = t('Troppi SMILES non validi.', 'Too many invalid SMILES.'); return; }
+        /* scaffold in comune / propri */
+        var kA = Object.keys(SA.scaf), kB = Object.keys(SB.scaf), comuni = kA.filter(function (x) { return SB.scaf[x]; });
+        /* somiglianza incrociata: per ogni A, il più simile in B (Tanimoto su Morgan) */
+        var B2 = globale.BSIChem, nn = [];
+        SA.fps.forEach(function (fq) { var best = 0; SB.fps.forEach(function (fp) { var s = B2.tanimoto(fq, fp); if (s > best) best = s; }); nn.push(best); });
+        var mw1 = mediaSd(SA.mw), mw2 = mediaSd(SB.mw), lp1 = mediaSd(SA.lp), lp2 = mediaSd(SB.lp), ps1 = mediaSd(SA.ps), ps2 = mediaSd(SB.ps);
+        var simMediana = mediana(nn);
+        info.innerHTML = '<b>' + SA.validi + '</b> ' + t('molecole in A', 'molecules in A') + ' · <b>' + SB.validi + '</b> ' + t('in B', 'in B') +
+          ' · ' + t('somiglianza A↔B (Tanimoto NN mediana): ', 'A↔B similarity (median NN Tanimoto): ') + '<b class="bsiFX-num">' + fmt(simMediana, 2) + '</b>';
+        tab.innerHTML =
+          '<table style="border-collapse:collapse;font-size:.82rem;margin-top:4px"><tr style="color:#9fb3c8"><td style="padding:2px 10px 2px 0">' + t('Descrittore', 'Descriptor') + '</td><td style="padding:2px 10px;color:#8fc7ff">A</td><td style="padding:2px 10px;color:#ffb86b">B</td></tr>' +
+          '<tr><td style="padding:2px 10px 2px 0">' + t('Peso molecolare', 'Molecular weight') + '</td><td style="padding:2px 10px">' + fmt(mw1.m) + ' ± ' + fmt(mw1.s) + '</td><td style="padding:2px 10px">' + fmt(mw2.m) + ' ± ' + fmt(mw2.s) + '</td></tr>' +
+          '<tr><td style="padding:2px 10px 2px 0">cLogP</td><td style="padding:2px 10px">' + fmt(lp1.m, 2) + ' ± ' + fmt(lp1.s, 2) + '</td><td style="padding:2px 10px">' + fmt(lp2.m, 2) + ' ± ' + fmt(lp2.s, 2) + '</td></tr>' +
+          '<tr><td style="padding:2px 10px 2px 0">TPSA (Å²)</td><td style="padding:2px 10px">' + fmt(ps1.m) + ' ± ' + fmt(ps1.s) + '</td><td style="padding:2px 10px">' + fmt(ps2.m) + ' ± ' + fmt(ps2.s) + '</td></tr>' +
+          '<tr><td style="padding:2px 10px 2px 0">' + t('Scaffold di Murcko', 'Murcko scaffolds') + '</td><td style="padding:2px 10px">' + kA.length + '</td><td style="padding:2px 10px">' + kB.length + '</td></tr>' +
+          '<tr><td style="padding:2px 10px 2px 0">' + t('Scaffold in comune', 'Shared scaffolds') + '</td><td style="padding:2px 10px" colspan="2"><b class="bsiFX-num">' + comuni.length + '</b> ' + t('su', 'of') + ' ' + (kA.length + kB.length - comuni.length) + ' ' + t('totali distinti', 'distinct total') + '</td></tr>' +
+          '</table>';
+        disegnaIstogramma(SA.mw, SB.mw);
+      }, function () { info.textContent = t('RDKit non è disponibile qui.', 'RDKit is not available here.'); });
+    }
+
+    /* istogrammi sovrapposti del peso molecolare: A in blu, B in arancio */
+    function disegnaIstogramma(a, b) {
+      var ctx = c.getContext('2d'), W = c.width, H = c.height; ctx.clearRect(0, 0, W, H);
+      var tutti = a.concat(b); if (!tutti.length) return;
+      var lo = Math.min.apply(null, tutti), hi = Math.max.apply(null, tutti); if (hi <= lo) hi = lo + 1;
+      var nb = 12, binsA = new Array(nb).fill(0), binsB = new Array(nb).fill(0);
+      function metti(arr, bins) { arr.forEach(function (v) { var k = Math.min(nb - 1, Math.floor((v - lo) / (hi - lo) * nb)); bins[k]++; }); }
+      metti(a, binsA); metti(b, binsB);
+      var maxc = Math.max(1, Math.max.apply(null, binsA.concat(binsB)));
+      var padL = 34 * (W / 520), padB = 26 * (H / 286), w = (W - padL - 8) / nb;
+      ctx.font = Math.round(11 * (W / 520)) + 'px system-ui'; ctx.fillStyle = '#6b86a8';
+      ctx.fillText(t('peso molecolare', 'molecular weight'), padL, H - 4);
+      for (var i = 0; i < nb; i++) {
+        var x = padL + i * w;
+        var hA = (binsA[i] / maxc) * (H - padB - 8), hB = (binsB[i] / maxc) * (H - padB - 8);
+        ctx.fillStyle = 'rgba(96,165,250,0.6)'; ctx.fillRect(x + 1, H - padB - hA, w * 0.5 - 1, hA);
+        ctx.fillStyle = 'rgba(255,165,80,0.6)'; ctx.fillRect(x + w * 0.5, H - padB - hB, w * 0.5 - 1, hB);
+      }
+      ctx.fillStyle = '#8fc7ff'; ctx.fillText('A', padL, 14 * (H / 286));
+      ctx.fillStyle = '#ffb86b'; ctx.fillText('B', padL + 16 * (W / 520), 14 * (H / 286));
+    }
+    calcola();
+  }
+
   F.sezione('sspaziochim', {
     titolo: ['🗺️ Mappa dello spazio chimico', '🗺️ Chemical space map'],
     sotto: ['Le molecole su un piano, vicine se si somigliano: il t-SNE sulle impronte di Morgan e le distanze di Tanimoto, a confronto con la PCA, con la misura di quanto la mappa conserva i vicinati.',
@@ -490,7 +587,8 @@
     schede: [
       { nome: ['La mappa', 'The map'], costruisci: schedaMappa },
       { nome: ['Capire il t-SNE', 'Understanding t-SNE'], costruisci: schedaCapire },
-      { nome: ['Le tue molecole', 'Your molecules'], costruisci: schedaTue }
+      { nome: ['Le tue molecole', 'Your molecules'], costruisci: schedaTue },
+      { nome: ['Confronto fra librerie', 'Library comparison'], costruisci: schedaConfronto }
     ]
   });
   F.sezione('sdeconv', {

@@ -156,7 +156,7 @@ function carica() {
       o.miei = [...el.querySelectorAll('.bsiFX-tab tbody tr')].map(tr => tr.children[1].textContent).join(' ');
       return o;
     });
-    for (const [id, schede, tele] of [['ssaha', 3, '1,1,1'], ['snubeism', 3, '1,1,0'], ['sdeconv', 2, '2,1'], ['sspaziochim', 3, '1,2,1']]) {
+    for (const [id, schede, tele] of [['ssaha', 3, '1,1,1'], ['snubeism', 3, '1,1,0'], ['sdeconv', 2, '2,1'], ['sspaziochim', 4, '1,2,1,1']]) {
       const v = r[id];
       vero(nome + ' · ' + id + ': nella barra, si apre, ' + schede + ' schede, i grafici ci sono (' + v.tele.join(',') + ')', v.nav && v.aperta === id && v.schede === schede && v.tele.join(',') === tele);
       att(nome + ' · ' + id + ': non sborda e non mostra valori mancanti', '0 null', v.sb + ' ' + v.strano);
