@@ -119,6 +119,7 @@ var PRECACHE = [
   './bsi-astro-cosmo.js',
   './bsi-astro-cielo.js',
   './bsi-astro-nasa.js',
+  './bsi-risolutori-hub.js',
   './bsi-astro-esopianeti.js',
   './bsi-astro-chimica.js',
   './bsi-chim-hammett.js',
