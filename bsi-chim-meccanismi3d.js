@@ -845,6 +845,186 @@
     fonti: ['Clayden', 'Griess58', 'Zollinger94']
   });
 
+  /* 24 · SNAr: sostituzione nucleofila aromatica per addizione-eliminazione (complesso di Meisenheimer) */
+  reg({
+    id: 'snar',
+    titolo: ['SNAr: addizione-eliminazione e complesso di Meisenheimer', 'SNAr: addition-elimination and the Meisenheimer complex'],
+    eq: 'Nu⁻ + Ar–X (–NO₂) → Ar–Nu + X⁻', N: 2,
+    atomi: { C1: 'C', Ca: 'C', Cb: 'C', O: 'O', Cl: 'Cl', Nn: 'N', O1: 'O', O2: 'O' },
+    legami: [['C1', 'Ca'], ['Ca', 'Cb'], ['Cb', 'Nn'], ['Nn', 'O1'], ['Nn', 'O2'], ['C1', 'O'], ['C1', 'Cl']],
+    geom: function (x) {
+      var C1 = [0, 0, 0];
+      var Ca = [1.40, 0.20, 0];
+      var Cb = [2.10, 1.42, 0];
+      var Nn = add(Cb, mul(nrm([0.75, 1.15, 0]), 1.46));
+      var O1 = add(Nn, mul(nrm([-0.3, 1.0, 0.55]), 1.22));
+      var O2 = add(Nn, mul(nrm([1.05, 0.35, -0.55]), 1.22));
+      var O = N(x, [[0, [0, 0, -2.90]], [0.4, [0, 0, -2.10]], [0.9, [0, 0, -1.36]], [2, [0, 0, -1.36]]]);
+      var Cl = N(x, [[0, [0, 0, 1.77]], [1, [0, 0, 1.90]], [1.4, [0, 0, 2.05]], [2, [-1.55, 0, 2.70]]]);
+      return { pos: { C1: C1, Ca: Ca, Cb: Cb, O: O, Cl: Cl, Nn: Nn, O1: O1, O2: O2 },
+        ord: { 'C1-Ca': 1.5, 'Ca-Cb': 1.5, 'Cb-Nn': 1, 'Nn-O1': 1.5, 'Nn-O2': 1.5,
+          'C1-O': N(x, [[0, 0], [0.4, 0.3], [0.9, 1], [2, 1]]),
+          'C1-Cl': N(x, [[0, 1], [1.4, 1], [1.9, 0], [2, 0]]) },
+        car: {
+          O: N(x, [[0, -1], [0.4, -1], [0.9, 0], [2, 0]]),
+          Ca: N(x, [[0, 0], [0.4, 0], [0.9, -1], [1.4, -1], [1.9, 0], [2, 0]]),
+          Cl: N(x, [[0, 0], [1.4, 0], [1.9, -1], [2, -1]]) } };
+    },
+    frecce: [{ da: 'O', a: ['C1', 'O'], x: [0.12, 0.88] }, { da: ['C1', 'Cl'], a: 'Cl', x: [1.12, 1.88] }],
+    energia: [[0, 0, 'Nu⁻ + Ar–Cl (attivato in para da –NO₂)'], [0.5, 55, 'ET‡ addizione del nucleofilo'], [1, -18, 'complesso di Meisenheimer (anione)'], [1.5, 8, 'ET‡ espulsione del cloruro'], [2, -72, 'Ar–Nu + Cl⁻']],
+    stadi: [
+      [0, 1, ['Addizione. Il nucleofilo (qui un alcossido/arilossido o un’ammina) attacca il carbonio dell’anello che porta il gruppo uscente: il carbonio diventa sp³ e la carica negativa si distribuisce sull’anello aromatico. Nasce il complesso di Meisenheimer, un intermedio anionico stabilizzato dai gruppi elettron-attrattori in orto/para (il nitro, nel caso tipico). È lo stadio lento: senza gruppi che stabilizzano la carica, la SNAr non procede.',
+        'Addition. The nucleophile (here an alkoxide/aryloxide or an amine) attacks the ring carbon bearing the leaving group: that carbon becomes sp³ and the negative charge spreads over the aromatic ring. The Meisenheimer complex forms, an anionic intermediate stabilised by electron-withdrawing groups in ortho/para (the nitro group, in the typical case). This is the slow step: without groups that stabilise the charge, SNAr does not proceed.']],
+      [1, 2, ['Eliminazione. Dal complesso di Meisenheimer il gruppo uscente (qui il cloruro) se ne va riportando gli elettroni: l’anello riacquista l’aromaticità e il carbonio torna sp², ora legato al nucleofilo. Il bilancio è una sostituzione sul carbonio aromatico per addizione-eliminazione, l’opposto della SN2 alifatica: qui prima si aggiunge e poi si elimina, e la carica resta sempre −1.',
+        'Elimination. From the Meisenheimer complex the leaving group (here chloride) departs taking the electrons back: the ring regains aromaticity and the carbon returns to sp², now bound to the nucleophile. The overall balance is a substitution on the aromatic carbon by addition-elimination, the opposite of aliphatic SN2: here addition comes first and elimination second, and the charge stays −1 throughout.']]],
+    fonti: ['Clayden', 'Meisenheimer02', 'Bunnett51']
+  });
+
+  /* 25 · Schema generico — FORMAZIONE di un legame (metatesi a quattro centri): accoppiamenti, reazioni multicomponente, condensazioni, protezioni. È anche l'archetipo di ripiego per ogni reazione senza un film dedicato. */
+  reg({
+    id: 'genformazione',
+    titolo: ['Formazione di un legame (schema generico)', 'Bond formation (generic scheme)'],
+    eq: 'A–X + B–Y → A–B + X–Y', N: 1,
+    atomi: { Ca: 'C', Cb: 'C', X: 'Cl', Y: 'H', Ma: 'Me', Mb: 'Me' },
+    legami: [['Ca', 'Cb'], ['Ca', 'X'], ['Cb', 'Y'], ['X', 'Y'], ['Ca', 'Ma'], ['Cb', 'Mb']],
+    geom: function (x) {
+      var Ca = [0, 0, 0];
+      var Ma = add(Ca, mul(nrm([-0.9, -0.6, 1.0]), 1.52));
+      var Cb = N(x, [[0, [3.00, 0, 0]], [1, [1.54, 0, 0]]]);
+      var Mb = add(Cb, mul(nrm([0.9, -0.6, 1.0]), 1.52));
+      var X = N(x, [[0, [0, 1.77, 0]], [0.5, [0.1, 1.95, 0]], [1, [0.52, 2.35, 0]]]);
+      var Y = N(x, [[0, [3.00, 1.0, 0]], [0.5, [1.6, 2.0, 0]], [1, [1.77, 2.35, 0]]]);
+      return { pos: { Ca: Ca, Cb: Cb, X: X, Y: Y, Ma: Ma, Mb: Mb },
+        ord: { 'Ca-Cb': N(x, [[0, 0], [1, 1]]), 'Ca-X': N(x, [[0, 1], [0.6, 0.5], [1, 0]]),
+          'Cb-Y': N(x, [[0, 1], [0.6, 0.5], [1, 0]]), 'X-Y': N(x, [[0, 0], [0.6, 0.5], [1, 1]]),
+          'Ca-Ma': 1, 'Cb-Mb': 1 },
+        car: {} };
+    },
+    frecce: [{ da: ['Ca', 'X'], a: ['Ca', 'Cb'], x: [0.12, 0.9] }, { da: ['Cb', 'Y'], a: ['X', 'Y'], x: [0.12, 0.9] }],
+    energia: [[0, 0, 'due frammenti (A–X e B–Y)'], [0.5, 48, 'ET‡ a quattro centri: nasce il legame A–B'], [1, -78, 'prodotto accoppiato A–B + X–Y']],
+    stadi: [
+      [0, 1, ['Schema generico della FORMAZIONE di un legame. Due frammenti si avvicinano e, attraverso uno stato di transizione ciclico, costruiscono il nuovo legame A–B mentre un piccolo sottoprodotto (X–Y) si libera. È il cuore comune a moltissime reazioni di accoppiamento e di costruzione dello scheletro: accoppiamenti al metallo (Sonogashira, Buchwald–Hartwig, Ullmann, Glaser, NHK, Kharasch), reazioni multicomponente (Ugi, Passerini, Strecker), condensazioni che chiudono anelli eterociclici (Hantzsch, Paal–Knorr, Biginelli), protezioni e allilazioni. I dettagli (chi dona, chi accetta, quale catalizzatore) cambiano da reazione a reazione, ma il risultato è sempre un nuovo legame fra due parti che prima erano separate.',
+        'Generic scheme of BOND FORMATION. Two fragments approach and, through a cyclic transition state, build the new A–B bond while a small by-product (X–Y) is released. This is the core shared by very many coupling and skeleton-building reactions: metal-catalysed couplings (Sonogashira, Buchwald–Hartwig, Ullmann, Glaser, NHK, Kharasch), multicomponent reactions (Ugi, Passerini, Strecker), condensations that close heterocyclic rings (Hantzsch, Paal–Knorr, Biginelli), protections and allylations. The details (who donates, who accepts, which catalyst) change from one reaction to the next, but the outcome is always a new bond between two parts that were previously separate.']]],
+    fonti: ['Clayden', 'Anslyn']
+  });
+
+  /* 26 · Schema generico — reazione PERICICLICA (cicloaddizione concertata [2+2]-tipo) */
+  reg({
+    id: 'genpericiclica',
+    titolo: ['Reazione periciclica (schema generico)', 'Pericyclic reaction (generic scheme)'],
+    eq: 'C=C + C=C → anello (due nuovi legami σ)', N: 1,
+    atomi: { Ca: 'C', Cb: 'C', Cc: 'C', Cd: 'C', Ha: 'H', Hb: 'H', Hc: 'H', Hd: 'H' },
+    legami: [['Ca', 'Cb'], ['Cc', 'Cd'], ['Ca', 'Cc'], ['Cb', 'Cd'], ['Ca', 'Ha'], ['Cb', 'Hb'], ['Cc', 'Hc'], ['Cd', 'Hd']],
+    geom: function (x) {
+      var Ca = [0, 0, 0], Cb = [1.45, 0, 0];
+      var h = N(x, [[0, 3.10], [1, 1.54]]);
+      var Cc = [0, h, 0], Cd = [1.45, h, 0];
+      var Ha = add(Ca, mul(nrm([-0.95, -0.55, 0]), 1.08));
+      var Hb = add(Cb, mul(nrm([0.95, -0.55, 0]), 1.08));
+      var Hc = add(Cc, mul(nrm([-0.95, 0.55, 0]), 1.08));
+      var Hd = add(Cd, mul(nrm([0.95, 0.55, 0]), 1.08));
+      return { pos: { Ca: Ca, Cb: Cb, Cc: Cc, Cd: Cd, Ha: Ha, Hb: Hb, Hc: Hc, Hd: Hd },
+        ord: { 'Ca-Cb': N(x, [[0, 2], [1, 1]]), 'Cc-Cd': N(x, [[0, 2], [1, 1]]),
+          'Ca-Cc': N(x, [[0, 0], [1, 1]]), 'Cb-Cd': N(x, [[0, 0], [1, 1]]),
+          'Ca-Ha': 1, 'Cb-Hb': 1, 'Cc-Hc': 1, 'Cd-Hd': 1 },
+        car: {} };
+    },
+    frecce: [{ da: ['Ca', 'Cb'], a: ['Ca', 'Cc'], x: [0.12, 0.9] }, { da: ['Cc', 'Cd'], a: ['Cb', 'Cd'], x: [0.12, 0.9] }],
+    energia: [[0, 0, 'due sistemi π (due doppi legami)'], [0.5, 62, 'ET‡ ciclico concertato (tutti i legami insieme)'], [1, -70, 'anello (due nuovi legami σ)']],
+    stadi: [
+      [0, 1, ['Schema generico di una reazione PERICICLICA (cicloaddizione concertata). Due sistemi di elettroni π si avvicinano con le facce parallele e, in un unico stato di transizione ciclico, i legami si riorganizzano tutti nello stesso istante: i due doppi legami diventano semplici e nascono due nuovi legami σ che chiudono l’anello. Non ci sono intermedi né cariche: è un processo concertato governato dalla simmetria degli orbitali (regole di Woodward–Hoffmann). La forma qui disegnata ([2+2]) rappresenta l’intera famiglia: cicloaddizioni 1,3-dipolari e di Huisgen/click, reazioni ene, elettrocicliche, chetene [2+2]. La Diels–Alder e il riarrangiamento di Claisen hanno un film dedicato.',
+        'Generic scheme of a PERICYCLIC reaction (concerted cycloaddition). Two π-electron systems approach face-to-face and, in a single cyclic transition state, the bonds reorganise all at the same instant: the two double bonds become single and two new σ bonds form, closing the ring. There are no intermediates and no charges: it is a concerted process governed by orbital symmetry (Woodward–Hoffmann rules). The shape drawn here ([2+2]) stands for the whole family: 1,3-dipolar and Huisgen/click cycloadditions, ene reactions, electrocyclic reactions, ketene [2+2]. The Diels–Alder and the Claisen rearrangement have a dedicated film.']]],
+    fonti: ['Clayden', 'WoodwardHoffmann']
+  });
+
+  /* 27 · Schema generico — RIARRANGIAMENTO (migrazione 1,2 su centro elettron-povero, carica +1) */
+  reg({
+    id: 'genriarrangiamento',
+    titolo: ['Riarrangiamento 1,2 (schema generico)', '1,2-Rearrangement (generic scheme)'],
+    eq: 'migrazione di un gruppo su un centro elettron-povero', N: 1,
+    atomi: { C1: 'C', C2: 'C', Mr: 'Me', Ma: 'Me', Mb: 'Me' },
+    legami: [['C1', 'C2'], ['C1', 'Mr'], ['C2', 'Mr'], ['C1', 'Ma'], ['C2', 'Mb']],
+    geom: function (x) {
+      var C1 = [0, 0, 0], C2 = [1.52, 0, 0];
+      var Ma = add(C1, mul(nrm([-0.95, -0.7, -0.4]), 1.52));
+      var Mb = add(C2, mul(nrm([0.95, -0.7, 0.4]), 1.52));
+      var dir0 = nrm([0, 1.0, 1.0]);
+      var Mr0 = add(C1, mul(dir0, 1.52));
+      var Mr1 = add(C2, mul(dir0, 1.52));
+      var MrTS = [0.76, 1.55, 1.15];
+      var Mr = N(x, [[0, Mr0], [0.5, MrTS], [1, Mr1]]);
+      return { pos: { C1: C1, C2: C2, Mr: Mr, Ma: Ma, Mb: Mb },
+        ord: { 'C1-C2': 1, 'C1-Mr': N(x, [[0, 1], [0.5, 0.5], [1, 0]]),
+          'C2-Mr': N(x, [[0, 0], [0.5, 0.5], [1, 1]]), 'C1-Ma': 1, 'C2-Mb': 1 },
+        car: { C2: N(x, [[0, 1], [0.35, 1], [0.65, 0], [1, 0]]), C1: N(x, [[0, 0], [0.35, 0], [0.65, 1], [1, 1]]) } };
+    },
+    frecce: [{ da: ['C1', 'Mr'], a: ['C2', 'Mr'], x: [0.12, 0.9] }],
+    energia: [[0, 0, 'carbocatione (dopo la partenza del gruppo uscente)'], [0.45, 28, 'ET‡ ponte: catione non classico'], [1, -42, 'carbocatione riarrangiato (più stabile)']],
+    stadi: [
+      [0, 1, ['Schema generico di un RIARRANGIAMENTO (migrazione 1,2). Un gruppo (qui un metile; in generale idrogeno, alchile, arile) migra con i suoi elettroni da un atomo all’atomo adiacente, che è povero di elettroni (un carbocatione, oppure un azoto o un ossigeno elettron-deficiente). Lo stato di transizione è un ponte a tre centri (catione non classico) e la carica positiva passa dal centro di partenza a quello di arrivo: il bilancio totale di carica non cambia mai. È il motore comune a molti riarrangiamenti: Wagner–Meerwein, pinacolico, Beckmann, Curtius, Schmidt, Hofmann, Wolff, Favorskii e gli spostamenti sigmatropici. La forza trainante è arrivare a un intermedio più stabile.',
+        'Generic scheme of a REARRANGEMENT (1,2-migration). A group (here a methyl; in general hydrogen, alkyl, aryl) migrates with its electrons from one atom to the adjacent atom, which is electron-poor (a carbocation, or an electron-deficient nitrogen or oxygen). The transition state is a three-centre bridge (non-classical cation) and the positive charge moves from the origin centre to the destination centre: the total charge never changes. This is the common engine of many rearrangements: Wagner–Meerwein, pinacol, Beckmann, Curtius, Schmidt, Hofmann, Wolff, Favorskii and the sigmatropic shifts. The driving force is reaching a more stable intermediate.']]],
+    fonti: ['Clayden', 'Anslyn']
+  });
+
+  /* 28 · Schema generico — RIDUZIONE (trasferimento concertato di due idrogeni su un'insaturazione) */
+  reg({
+    id: 'genriduzione',
+    titolo: ['Riduzione: trasferimento di idrogeno (schema generico)', 'Reduction: hydrogen transfer (generic scheme)'],
+    eq: 'C=C + H–H → H–C–C–H (diminuisce lo stato di ossidazione)', N: 1,
+    atomi: { Ca: 'C', Cb: 'C', H1: 'H', H2: 'H', Ma: 'Me', Mb: 'Me' },
+    legami: [['Ca', 'Cb'], ['H1', 'H2'], ['Ca', 'H1'], ['Cb', 'H2'], ['Ca', 'Ma'], ['Cb', 'Mb']],
+    geom: function (x) {
+      var Ca = [0, 0, 0];
+      var Cb = N(x, [[0, [1.34, 0, 0]], [1, [1.54, 0, 0]]]);
+      var Ma = add(Ca, mul(nrm([-1.0, -0.5, 0]), 1.52));
+      var Mb = add(Cb, mul(nrm([1.0, -0.5, 0]), 1.52));
+      var H1 = N(x, [[0, [0.42, 2.80, 0]], [0.5, [0.05, 1.60, 0]], [1, [-0.33, 1.04, 0]]]);
+      var H2 = N(x, [[0, [1.12, 2.80, 0]], [0.5, [1.49, 1.60, 0]], [1, [1.87, 1.04, 0]]]);
+      return { pos: { Ca: Ca, Cb: Cb, H1: H1, H2: H2, Ma: Ma, Mb: Mb },
+        ord: { 'Ca-Cb': N(x, [[0, 2], [1, 1]]), 'H1-H2': N(x, [[0, 1], [0.55, 0.5], [1, 0]]),
+          'Ca-H1': N(x, [[0, 0], [0.55, 0.5], [1, 1]]), 'Cb-H2': N(x, [[0, 0], [0.55, 0.5], [1, 1]]),
+          'Ca-Ma': 1, 'Cb-Mb': 1 },
+        car: {} };
+    },
+    frecce: [{ da: ['Ca', 'Cb'], a: ['Ca', 'H1'], x: [0.12, 0.9] }, { da: ['H1', 'H2'], a: ['Cb', 'H2'], x: [0.12, 0.9] }],
+    energia: [[0, 0, 'insaturazione + sorgente di idrogeno (H–H)'], [0.5, 52, 'ET‡ trasferimento concertato dei due idrogeni'], [1, -66, 'legame saturato (riduzione)']],
+    stadi: [
+      [0, 1, ['Schema generico di una RIDUZIONE (trasferimento di idrogeno). Due atomi di idrogeno si addizionano a un’insaturazione: il doppio legame diventa semplice e lo stato di ossidazione del substrato diminuisce. Qui è disegnato il trasferimento concertato di una coppia H–H, ma lo stesso bilancio vale per la riduzione dissolvente-metallo di Birch, per Clemmensen e Wolff–Kishner (che tolgono l’ossigeno di un carbonile riducendolo a CH₂), per lo Shapiro e per l’idroborazione-ossidazione. L’ossidazione è il cammino inverso: toglie idrogeno o aggiunge ossigeno, aumentando lo stato di ossidazione.',
+        'Generic scheme of a REDUCTION (hydrogen transfer). Two hydrogen atoms add to an unsaturation: the double bond becomes single and the oxidation state of the substrate decreases. Drawn here is the concerted transfer of an H–H pair, but the same balance holds for Birch dissolving-metal reduction, for Clemmensen and Wolff–Kishner (which remove a carbonyl oxygen, reducing it to CH₂), for Shapiro and for hydroboration-oxidation. Oxidation is the reverse path: it removes hydrogen or adds oxygen, raising the oxidation state.']]],
+    fonti: ['Clayden', 'Anslyn']
+  });
+
+  /* 29 · Schema generico — OSSIDAZIONE (taglio ossidativo di un C=C in due composti carbonilici) */
+  reg({
+    id: 'genossidazione',
+    titolo: ['Ossidazione: taglio di un doppio legame (schema generico)', 'Oxidation: double-bond cleavage (generic scheme)'],
+    eq: 'C=C + [O] → 2 C=O (aumenta lo stato di ossidazione)', N: 2,
+    atomi: { Ca: 'C', Cb: 'C', Oa: 'O', Ob: 'O', Ma: 'Me', Mb: 'Me' },
+    legami: [['Ca', 'Cb'], ['Ca', 'Oa'], ['Cb', 'Ob'], ['Ca', 'Ma'], ['Cb', 'Mb']],
+    geom: function (x) {
+      var Ca = N(x, [[0, [0, 0, 0]], [1, [-0.35, 0, 0]], [2, [-0.95, 0, 0]]]);
+      var Cb = N(x, [[0, [1.34, 0, 0]], [1, [1.69, 0, 0]], [2, [2.29, 0, 0]]]);
+      var Ma = add(Ca, mul(nrm([-1.0, -0.6, 0.2]), 1.52));
+      var Mb = add(Cb, mul(nrm([1.0, -0.6, -0.2]), 1.52));
+      var Oa = N(x, [[0, [-0.2, 2.70, 0]], [1, [-0.2, 1.55, 0]], [2, [-0.95, 1.21, 0]]]);
+      var Ob = N(x, [[0, [1.54, 2.70, 0]], [1, [1.54, 1.55, 0]], [2, [2.29, 1.21, 0]]]);
+      return { pos: { Ca: Ca, Cb: Cb, Oa: Oa, Ob: Ob, Ma: Ma, Mb: Mb },
+        ord: { 'Ca-Cb': N(x, [[0, 2], [0.6, 1], [1.4, 1], [2, 0]]),
+          'Ca-Oa': N(x, [[0, 0], [0.6, 1], [1.4, 1], [2, 2]]),
+          'Cb-Ob': N(x, [[0, 0], [0.6, 1], [1.4, 1], [2, 2]]),
+          'Ca-Ma': 1, 'Cb-Mb': 1 },
+        car: {} };
+    },
+    frecce: [{ da: 'Oa', a: ['Ca', 'Oa'], x: [0.12, 0.9] }, { da: 'Ob', a: ['Cb', 'Ob'], x: [0.12, 0.9] }, { da: ['Ca', 'Cb'], a: 'Ca', x: [1.12, 1.9] }],
+    energia: [[0, 0, 'alchene + ossidante'], [0.5, 56, 'ET‡ cicloaddizione dell’ossidante'], [1, -28, 'intermedio ciclico (es. ozonuro, estere osmato)'], [1.5, 24, 'ET‡ frammentazione'], [2, -92, 'due composti carbonilici']],
+    stadi: [
+      [0, 1, ['Addizione dell’ossidante. Lo schema generico di un’OSSIDAZIONE che taglia un doppio legame carbonio-carbonio. Prima l’ossidante (ozono, tetrossido di osmio seguito da taglio, permanganato, periodato) si lega all’alchene formando un intermedio ciclico a cinque termini: i due ossigeni si legano ai due carboni e il doppio legame C=C si indebolisce. È il primo atto comune a ozonolisi, taglio con KMnO₄, diidrossilazione-taglio e reazioni affini.',
+        'Addition of the oxidant. Generic scheme of an OXIDATION that cleaves a carbon-carbon double bond. First the oxidant (ozone, osmium tetroxide followed by cleavage, permanganate, periodate) binds to the alkene forming a five-membered cyclic intermediate: the two oxygens bond to the two carbons and the C=C double bond weakens. This is the first act shared by ozonolysis, KMnO₄ cleavage, dihydroxylation-cleavage and related reactions.']],
+      [1, 2, ['Frammentazione. L’intermedio ciclico si rompe: il legame C–C che univa i due carboni si spezza del tutto e ogni carbonio resta con un doppio legame al proprio ossigeno. Nascono due composti carbonilici distinti (aldeidi e/o chetoni, a seconda dei sostituenti; con ossidanti più energici si arriva agli acidi carbossilici). Lo stato di ossidazione dei due carboni è aumentato: è un’ossidazione, l’opposto della riduzione.',
+        'Fragmentation. The cyclic intermediate breaks: the C–C bond that joined the two carbons is cleaved entirely and each carbon keeps a double bond to its own oxygen. Two separate carbonyl compounds form (aldehydes and/or ketones, depending on the substituents; with harsher oxidants carboxylic acids are reached). The oxidation state of the two carbons has increased: it is an oxidation, the opposite of reduction.']]],
+    fonti: ['Clayden', 'Criegee75']
+  });
+
   var FONTI = {
     Westheimer49: 'Westheimer F. H. (1949), Chem. Rev. 45, 419 — il meccanismo dell’ossidazione cromica degli alcoli (estere cromato e stadio di eliminazione)',
     Bartlett50: 'Bartlett P. D. (1950), Record of Chemical Progress 11, 47 — lo stato di transizione «a farfalla» dell\u0027epossidazione con perossiacidi',
@@ -861,7 +1041,10 @@
     MiyauraSuzuki95: 'Miyaura N., Suzuki A. (1995), Chem. Rev. 95, 2457 — il cross-coupling catalizzato da palladio di composti organoboronici',
     Heck72: 'Heck R. F., Nolley J. P. (1972), J. Org. Chem. 37, 2320 — l’arilazione degli alcheni catalizzata da palladio (inserzione migratoria e β-idruro eliminazione)',
     Griess58: 'Griess P. (1858), Annalen der Chemie und Pharmacie 106, 123 — la scoperta dei composti di diazonio aromatici',
-    Zollinger94: 'Zollinger H., Diazo Chemistry I (Aromatic and Heteroaromatic Compounds), VCH 1994 — dediazoniazione, catione arilico e reazioni dei sali di diazonio'
+    Zollinger94: 'Zollinger H., Diazo Chemistry I (Aromatic and Heteroaromatic Compounds), VCH 1994 — dediazoniazione, catione arilico e reazioni dei sali di diazonio',
+    Meisenheimer02: 'Meisenheimer J. (1902), Justus Liebigs Ann. Chem. 323, 205 — gli addotti anionici (complessi di Meisenheimer) della sostituzione nucleofila aromatica',
+    Bunnett51: 'Bunnett J. F., Zahler R. E. (1951), Chem. Rev. 49, 273 — meccanismo di addizione-eliminazione della sostituzione nucleofila aromatica',
+    Criegee75: 'Criegee R. (1975), Angew. Chem. Int. Ed. 14, 745 — il meccanismo dell’ozonolisi (molozonuro, ozonuro e frammentazione)'
   };
 
   /* ═══ calcoli per il banco e per la pagina ═══════════════════════════════ */

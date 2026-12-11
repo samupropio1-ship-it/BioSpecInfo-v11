@@ -7,6 +7,38 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v307] — 2026-12-11
+
+**🧬 Copertura 3D al 100%: un meccanismo o uno schema 3D per OGNI reazione**
+
+Ogni sintesi e retrosintesi dell’app ha ora una rappresentazione tridimensionale. I meccanismi 3D
+passano da ventitré a **ventinove**: un meccanismo vero in più (la SNAr) e **cinque schemi 3D
+generici di classe** che fanno da ripiego onesto per tutte le reazioni senza un film dedicato.
+
+- **Nuovo film vero: «SNAr» (sostituzione nucleofila aromatica).** Addizione-eliminazione via
+  **complesso di Meisenheimer**: il nucleofilo attacca il carbonio che porta il gruppo uscente
+  (l’anello diventa un anione stabilizzato dal nitro in para) → il cloruro se ne va e l’aromaticità
+  si ripristina. La carica −1 è conservata lungo tutto il cammino.
+- **Cinque schemi 3D generici di classe**, costruiti con gli stessi atomi lucidi, le frecce degli
+  elettroni e il profilo energetico vivo dei film dedicati: **formazione di un legame** (accoppiamenti
+  Sonogashira/Buchwald/Ullmann/Glaser/NHK, multicomponente Ugi/Passerini/Strecker, condensazioni
+  eterocicliche Hantzsch/Paal-Knorr/Biginelli, protezioni, allilazioni, biosintesi), **cicloaddizione
+  periciclica** ([2+2], 1,3-dipolare, click/CuAAC, ene, elettrocicliche, metatesi, Pauson-Khand),
+  **riarrangiamento 1,2** (Beckmann, pinacolico, Schmidt, Curtius, Hofmann, Wolff, Favorskii,
+  Wagner-Meerwein, spostamenti sigmatropici), **riduzione per trasferimento di idrogeno** (Birch,
+  Clemmensen, Wolff-Kishner, Shapiro, idroborazione-ossidazione) e **ossidazione con taglio del
+  doppio legame** (ozonolisi, Wacker, KMnO₄, Étard, Dakin).
+- **Onestà didattica.** Gli schemi generici sono etichettati **🎬 Schema 3D della reazione** (non
+  «Film 3D del meccanismo») e il titolo dice chiaramente che rappresentano la **classe**
+  meccanicistica, non il meccanismo del substrato specifico. Dove esiste un film dedicato, vince
+  sempre quello.
+- **Copertura.** Nella sezione Sintesi le reazioni con rappresentazione 3D passano da **174/296 al
+  100% (296/296)**; nessuna reazione resta senza il pulsante 3D.
+- **Verifica.** Il banco `test_meccanismi3d` passa da 55 a **67 controlli** (geometria, carica
+  costante — anche la −1 della SNAr —, frecce, profilo energetico e resa a schermo di tutti e
+  ventinove i meccanismi); la batteria resta a 134 banchi. SBOM e documentazione dei test aggiornati.
+
+---
 ## [bsi-v306] — 2026-12-11
 
 **🎬 Due nuovi film 3D del meccanismo: reazione di Heck e sali di diazonio**

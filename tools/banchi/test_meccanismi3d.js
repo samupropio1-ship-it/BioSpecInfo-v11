@@ -36,7 +36,7 @@ function vero(d, c) { att(d, true, !!c); }
   vm.runInContext(fs.readFileSync(path.join(RADICE, 'bsi-chim-meccanismi3d.js'), 'utf8'), ctx);
   const K = ctx.BSIMeccanismi3D, TIP = { 'C-H': [1.0, 1.15], 'C-C': [1.30, 1.56], 'C-O': [1.2, 1.48], 'Br-C': [1.9, 2.0], 'C-N': [1.4, 1.52], 'N-O': [1.15, 1.3], 'H-O': [0.9, 1.0], 'C-Cl': [1.7, 1.85], 'Cl-Cl': [1.95, 2.05], 'Cl-H': [1.2, 1.35], 'Br-H': [1.35, 1.45], 'C-Me': [1.45, 1.56], 'Me-O': [1.38, 1.48], 'Br-Br': [2.2, 2.4], 'H-H': [0.72, 0.78], 'O-Os': [1.68, 2.02], 'C-P': [1.60, 1.92], 'O-P': [1.44, 1.70], 'H-P': [1.36, 1.48], 'O-O': [1.40, 1.52], 'Cr-O': [1.55, 1.85], 'P-Pd': [2.25, 2.40], 'C-Pd': [1.95, 2.12], 'Br-Pd': [2.40, 2.55], 'B-C': [1.54, 1.60], 'B-Br': [1.85, 1.98], 'N-N': [1.08, 1.16] };
   console.log('── La chimica di ogni meccanismo ──');
-  att('ventitré meccanismi', 'sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts,bromolo,e1,idrogenazione,diidrossilazione,claisen,wittig,epossidazione,ossidazionealcol,crosscoupling,heck,diazonio', K.M.map(m => m.id).join(','));
+  att('ventinove meccanismi', 'sn2,sn1,e2,markovnikov,dielsalder,nitrazione,acilica,radicalica,idruro,aldolica,emiacetale,friedelcrafts,bromolo,e1,idrogenazione,diidrossilazione,claisen,wittig,epossidazione,ossidazionealcol,crosscoupling,heck,diazonio,snar,genformazione,genpericiclica,genriarrangiamento,genriduzione,genossidazione', K.M.map(m => m.id).join(','));
   K.M.forEach(m => {
     const q0 = K.caricaTotale(m, 0); let dq = 0; for (let x = 0; x <= m.N; x += 0.01) dq = Math.max(dq, Math.abs(K.caricaTotale(m, x) - q0));
     const lung = []; [0, m.N].forEach(x => { const G = m.geom(x); m.legami.forEach(l => { const o = G.ord[l[0] + '-' + l[1]]; if (o == null) lung.push('manca l\'ordine di ' + l.join('-')); else if (o >= 0.95) { const k = [m.atomi[l[0]], m.atomi[l[1]]].sort().join('-'), r = TIP[k], d = K.distanza(m, x, l[0], l[1]); if (!r) lung.push('tipo ' + k); else if (d < r[0] - 0.02 || d > r[1] + 0.02) lung.push(l.join('-') + ' ' + d.toFixed(2) + ' a x=' + x); } }); });
@@ -77,7 +77,7 @@ function vero(d, c) { att(d, true, !!c); }
     }
     o.sb = document.documentElement.scrollWidth - document.documentElement.clientWidth; return o;
   });
-  att('ventitré meccanismi da scegliere', 23, r.scelte);
+  att('ventinove meccanismi da scegliere', 29, r.scelte);
   r.m.forEach(s => vero(s.id + ': disegna allo stato di transizione (' + s.px + ' px), profilo vivo (' + s.prof + '), spiegazione del passo, arriva ai prodotti (E = ' + s.Efine + ' kJ/mol)', s.px > 120 && s.prof > 30 && s.passo > 60 && s.fine));
   att('non sborda', 0, r.sb);
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
