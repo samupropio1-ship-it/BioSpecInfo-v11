@@ -679,6 +679,112 @@
     collegamenti: ['sfarm', 'spkcalc', 'sfarmquant', 'smorb']
   };
 
+  T['scentrostruttura'] = {
+    titolo: 'Struttura e legame: dagli orbitali alla forma delle molecole',
+    sintesi: 'La forma e la reattività di una molecola nascono da come gli elettroni occupano gli orbitali e da come questi si combinano in legami. Dalla meccanica quantistica dell’atomo isolato alla teoria degli orbitali molecolari, dalla geometria prevista dal modello VSEPR alla simmetria dei gruppi puntuali, fino al campo cristallino dei complessi dei metalli di transizione: un unico filo lega la struttura elettronica alla geometria osservata e alle proprietà dei composti inorganici.',
+    paragrafi: [
+      { titolo: 'Orbitali: dove stanno gli elettroni', testo: 'Un orbitale è la regione di spazio in cui è probabile trovare un elettrone, descritta da una funzione d’onda soluzione dell’equazione di Schrödinger per l’atomo. I numeri quantici ne fissano energia, forma e orientamento: gli orbitali s sono sferici, i p a lobi, i d e gli f via via più articolati. Il principio di esclusione di Pauli e la regola di Hund dettano l’ordine di riempimento, e da quella configurazione discendono la posizione dell’elemento nella tavola periodica e le sue proprietà periodiche.' },
+      { titolo: 'Dal legame alla molecola', testo: 'Quando due atomi si avvicinano i loro orbitali atomici si combinano in orbitali molecolari che si estendono su entrambi: una combinazione in fase dà un orbitale legante a energia più bassa, una in opposizione di fase un antilegante a energia più alta. Riempiendo questi livelli con gli elettroni disponibili si ottiene l’ordine di legame, che dice quanti legami netti tengono insieme la molecola e ne prevede stabilità, lunghezza di legame ed eventuale paramagnetismo, come nel caso celebre dell’ossigeno.' },
+      { titolo: 'La forma: VSEPR e simmetria', testo: 'Il modello VSEPR prevede la geometria contando le coppie elettroniche attorno all’atomo centrale, leganti e solitarie, e disponendole il più lontano possibile: da qui lineare, trigonale, tetraedrica, bipiramidale e ottaedrica, con le coppie solitarie che comprimono gli angoli. La teoria dei gruppi puntuali classifica poi la molecola per i suoi elementi di simmetria, e questa classificazione non è un esercizio formale: decide quali vibrazioni sono attive nell’infrarosso e nel Raman e quali transizioni elettroniche sono permesse.' },
+      { titolo: 'I metalli di transizione e il campo cristallino', testo: 'Nei complessi dei metalli di transizione i cinque orbitali d, degeneri nell’atomo libero, si separano in energia per effetto dei leganti disposti attorno allo ione. In un campo ottaedrico si formano due gruppi separati da una differenza di energia detta Δ, la cui entità dipende dal metallo, dal suo stato di ossidazione e dalla forza del legante secondo la serie spettrochimica. Questa separazione spiega il colore dei complessi, le loro proprietà magnetiche e la distinzione fra configurazioni ad alto e basso spin.' },
+      { titolo: 'Perché un centro unico', testo: 'Orbitali, teoria del legame, geometria, simmetria, chimica inorganica e laboratorio quantistico erano voci separate nel menù. Riunirle rende visibile che raccontano una sola storia: come la struttura elettronica, dall’atomo al complesso, determina la forma e le proprietà della materia. Si passa così, senza cambiare pagina, dal livello di energia di un orbitale alla geometria di una molecola e al colore di un sale di metallo di transizione.' }
+    ],
+    formule: [
+      ['Ĥψ = Eψ', 'l’equazione di Schrödinger: gli autovalori E sono i livelli di energia permessi al sistema'],
+      ['ordine di legame = (elettroni leganti − elettroni antileganti) / 2', 'quanti legami netti tengono insieme la molecola nella teoria degli orbitali molecolari'],
+      ['Δ = energia(e_g) − energia(t₂g)', 'la separazione dei cinque orbitali d in un campo ottaedrico di leganti']
+    ],
+    ipotesi: [
+      'I modelli VSEPR e di campo cristallino sono qualitativi: prevedono la geometria e l’ordine dei livelli, non i valori esatti di angoli ed energie, che richiedono il calcolo quantistico.',
+      'Gli orbitali disegnati sono rappresentazioni delle funzioni d’onda a una certa probabilità, non oggetti fisici con un contorno netto.'
+    ],
+    errori: [
+      'Confondere orbitale atomico e molecolare: in una molecola gli elettroni di legame stanno in orbitali estesi su più atomi, non più sui singoli atomi isolati.',
+      'Contare le coppie solitarie come se non occupassero spazio: nel modello VSEPR comprimono gli angoli di legame più delle coppie leganti.'
+    ],
+    esempio: {
+      testo: 'Quanti elettroni spaiati ha lo ione esaacquoferro(III), cioè [Fe(H₂O)₆]³⁺, nella sua configurazione ad alto spin, e per quale ragione?',
+      risultato: 'Cinque: l’acqua è un legante a campo debole, Δ è piccola e i cinque elettroni d occupano singolarmente i cinque orbitali d seguendo la regola di Hund'
+    },
+    fonti: [
+      'Atkins P., de Paula J., Physical Chemistry, Oxford University Press, capitoli su struttura atomica e molecolare.',
+      'Miessler G. L., Fischer P. J., Tarr D. A., Inorganic Chemistry, Pearson, 5ª ed., cap. 5–10.',
+      'Housecroft C. E., Sharpe A. G., Inorganic Chemistry, Pearson, 4ª ed.'
+    ],
+    collegamenti: ['scentrofisicochimica', 'scentrorganica', 'scentroanalitica']
+  };
+
+  T['scentrofisicochimica'] = {
+    titolo: 'Fisico-chimica: energia, velocità ed equilibrio delle reazioni',
+    sintesi: 'La fisico-chimica risponde a tre domande su ogni trasformazione: se può avvenire, quanto in fretta e fin dove. La termodinamica, con entalpia, entropia ed energia libera, dice se un processo è spontaneo e dove si ferma l’equilibrio; la cinetica ne misura la velocità e ne ricostruisce il meccanismo; i diagrammi di fase e l’elettrochimica estendono lo stesso linguaggio agli stati della materia e alle reazioni che scambiano elettroni.',
+    paragrafi: [
+      { titolo: 'La termodinamica: se e fin dove', testo: 'Il primo principio conserva l’energia; il secondo, attraverso l’entropia, sceglie la direzione dei processi spontanei. La grandezza che li riunisce a temperatura e pressione costanti è l’energia libera di Gibbs: un processo è spontaneo quando la sua variazione è negativa, ed è all’equilibrio quando è nulla. Combinando il contributo entalpico, legato ai legami che si rompono e si formano, e quello entropico, legato al disordine, si capisce perché certe reazioni diventano spontanee solo sopra o sotto una certa temperatura.' },
+      { titolo: 'La cinetica: quanto in fretta', testo: 'La termodinamica dice se una reazione può avvenire, non quando: a stabilirlo è la cinetica. La legge di velocità lega la rapidità alle concentrazioni elevate a opportuni ordini di reazione, che si ricavano dall’esperimento e non dai coefficienti stechiometrici. L’equazione di Arrhenius descrive come la costante di velocità cresca con la temperatura attraverso l’energia di attivazione, la barriera che le molecole devono superare. Ricostruire la sequenza di stadi elementari significa proporre il meccanismo, e lo stadio più lento ne governa la velocità complessiva.' },
+      { titolo: 'L’equilibrio e Le Chatelier', testo: 'Quando le velocità diretta e inversa si pareggiano la reazione raggiunge l’equilibrio, descritto dalla costante K legata all’energia libera standard. L’equilibrio è dinamico, non statico: le molecole continuano a reagire nei due versi. Il principio di Le Chatelier prevede la risposta a una perturbazione: aggiungere un reagente, cambiare il volume o la temperatura sposta il sistema nel verso che attenua la perturbazione. Un catalizzatore, invece, accelera il raggiungimento dell’equilibrio senza spostarne la posizione, perché abbassa la barriera in entrambi i versi.' },
+      { titolo: 'Fasi, miscele ed elettrochimica', testo: 'Gli stessi concetti governano i passaggi di stato. Un diagramma di fase mappa, in funzione di pressione e temperatura, dove la sostanza è solida, liquida o gassosa, con le linee di coesistenza e il punto triplo. Nelle miscele la distillazione sfrutta la diversa volatilità dei componenti. L’elettrochimica, infine, tratta le reazioni che trasferiscono elettroni: l’equazione di Nernst lega il potenziale di una cella alle concentrazioni, e la voltammetria ciclica ne segue il comportamento variando il potenziale applicato.' },
+      { titolo: 'Perché un centro unico', testo: 'Termodinamica, cinetica, equilibrio, diagrammi di fase ed elettrochimica erano voci in fila nello stesso menù affollato, con più strumenti di cinetica separati. Riunirle mostra che condividono un solo linguaggio, quello dell’energia: la stessa energia libera che decide la spontaneità compare nella costante di equilibrio e nel potenziale di una pila, e la stessa barriera di attivazione governa sia la velocità di una reazione sia quella di una transizione di fase.' }
+    ],
+    formule: [
+      ['ΔG = ΔH − TΔS', 'energia libera di Gibbs: se negativa il processo è spontaneo a temperatura e pressione costanti'],
+      ['k = A · e^(−Eₐ/RT)', 'equazione di Arrhenius: la costante di velocità cresce con la temperatura secondo l’energia di attivazione'],
+      ['ΔG° = −RT ln K', 'lega l’energia libera standard alla costante di equilibrio della reazione'],
+      ['E = E° − (RT/nF) ln Q', 'equazione di Nernst: il potenziale di una cella fuori dalle condizioni standard']
+    ],
+    ipotesi: [
+      'I modelli cinetici dell’app sono a pochi stadi elementari e i parametri sono valori tipici; sistemi reali possono avere meccanismi più complessi e dipendere dalla forza ionica.',
+      'I diagrammi e le costanti assumono condizioni ideali o quasi; per soluzioni concentrate e gas reali servono attività e fugacità al posto di concentrazioni e pressioni.'
+    ],
+    errori: [
+      'Confondere spontaneità e velocità: una reazione con energia libera molto negativa può essere lentissima se l’energia di attivazione è alta, come la combustione del diamante a temperatura ambiente.',
+      'Credere che un catalizzatore sposti l’equilibrio: cambia solo la velocità con cui lo si raggiunge, non la sua posizione.'
+    ],
+    esempio: {
+      testo: 'Una reazione ha ΔH = −20 kJ/mol e ΔS = −50 J/(mol·K). È spontanea a 300 K?',
+      risultato: 'ΔG = −20000 − 300 × (−50) = −5000 J/mol, negativa: sì, è spontanea a 300 K, ma smette di esserlo sopra circa 400 K'
+    },
+    fonti: [
+      'Atkins P., de Paula J., Physical Chemistry, Oxford University Press, parti su termodinamica ed equilibrio.',
+      'Levine I. N., Physical Chemistry, McGraw-Hill, 6ª ed.',
+      'Houston P. L., Chemical Kinetics and Reaction Dynamics, Dover, 2006.'
+    ],
+    collegamenti: ['scentrostruttura', 'scentroanalitica', 'scentrorganica']
+  };
+
+  T['scentroanalitica'] = {
+    titolo: 'Chimica analitica: misurare, separare e stimare l’incertezza',
+    sintesi: 'La chimica analitica risponde a «quanto ce n’è» e «quant’è affidabile la risposta». Le titolazioni e gli equilibri acido-base danno la concentrazione da un volume; i tamponi stabilizzano il pH; la cromatografia separa i componenti di una miscela; la taratura lega il segnale dello strumento alla quantità; la statistica del dato, con distribuzioni ed errore, trasforma una misura in un risultato con la sua incertezza. La chemioinformatica estende l’analisi allo spazio delle molecole.',
+    paragrafi: [
+      { titolo: 'Acidi, basi e tamponi', testo: 'Una titolazione acido-base sfrutta una reazione a stechiometria nota per risalire dalla quantità di titolante alla quantità di analita. La curva di titolazione, cioè il pH in funzione del volume aggiunto, ha un salto netto al punto di equivalenza, dove i moli si corrispondono. Nella regione attorno al pKa dell’acido il sistema resiste alle variazioni di pH: è un tampone, descritto dall’equazione di Henderson-Hasselbalch, e la sua capacità è massima quando le concentrazioni di acido e base coniugata sono uguali.' },
+      { titolo: 'Separare: la cromatografia', testo: 'Quando il campione è una miscela, prima di misurare bisogna separare. La cromatografia distribuisce i componenti fra una fase stazionaria e una mobile: ciascuno avanza a velocità diversa secondo quanto interagisce con le due fasi, e ne esce a un tempo di ritenzione caratteristico. Cambiando fase stazionaria, eluente o gradiente si separano miscele complesse, e l’area di ciascun picco, una volta tarata, è proporzionale alla quantità del componente. È il ponte fra l’identità di una specie e la sua misura quantitativa.' },
+      { titolo: 'Dal segnale alla quantità: la taratura', testo: 'Nessuno strumento misura direttamente una concentrazione: misura un segnale, un’assorbanza, una corrente, un’area. La taratura costruisce la relazione fra i due misurando campioni a concentrazione nota e tracciando la retta di calibrazione. Da quella retta, e solo nel campo in cui resta lineare, si ricava la concentrazione incognita dal segnale osservato. La qualità della taratura, con il suo coefficiente di correlazione e i suoi residui, è parte del risultato tanto quanto il numero finale.' },
+      { titolo: 'Misura e incertezza', testo: 'Ogni misura ha un’incertezza, e ignorarla la rende inutilizzabile. Le misure ripetute si distribuiscono attorno a un valore medio con una dispersione che la statistica descrive, di solito con la distribuzione normale: media, deviazione standard e intervalli di confidenza riassumono quanto un risultato è affidabile. Distinguere l’errore casuale, che si riduce ripetendo, dall’errore sistematico, che sposta tutte le misure nello stesso verso, è il cuore del mestiere analitico e decide quando due risultati sono davvero diversi.' },
+      { titolo: 'Lo spazio chimico, e perché un centro unico', testo: 'La chemioinformatica porta l’analisi dalle singole misure all’insieme delle molecole: descrittori e impronte digitali (fingerprint) rappresentano una struttura come numeri, e indici di similarità come quello di Tanimoto misurano quanto due molecole si somigliano, popolando uno spazio chimico navigabile. Riunire titolazioni, tamponi, cromatografia, taratura, statistica e chemioinformatica in un unico centro mostra il filo comune: ogni passaggio trasforma un fenomeno in un numero e ogni numero porta con sé la propria incertezza.' }
+    ],
+    formule: [
+      ['pH = pKa + log([A⁻]/[HA])', 'equazione di Henderson-Hasselbalch: il pH di un tampone dal rapporto fra base e acido coniugati'],
+      ['y = m · x + q', 'retta di taratura: il segnale y cresce linearmente con la concentrazione x dell’analita'],
+      ['T = c / (a + b − c)', 'indice di Tanimoto: similarità fra due molecole dai bit in comune dei loro fingerprint']
+    ],
+    ipotesi: [
+      'La retta di taratura presuppone linearità nel campo di lavoro e assenza di effetto matrice; fuori da quel campo servono curve o il metodo delle aggiunte standard.',
+      'L’analisi statistica assume errori prevalentemente casuali e indipendenti; un errore sistematico non si riduce ripetendo la misura e va scoperto con materiali di riferimento.'
+    ],
+    errori: [
+      'Riportare una misura senza la sua incertezza: un valore senza errore non è un risultato analitico.',
+      'Scambiare il punto di equivalenza, stechiometrico, con il punto finale, dove vira l’indicatore: coincidono solo se l’indicatore è scelto bene.'
+    ],
+    esempio: {
+      testo: 'Un tampone contiene acido acetico 0,1 M e acetato 0,1 M, con pKa = 4,76. Quanto vale il pH?',
+      risultato: 'pH = 4,76 + log(0,1 / 0,1) = 4,76 + 0 = 4,76: a concentrazioni uguali il pH del tampone coincide con il pKa'
+    },
+    fonti: [
+      'Skoog D. A., West D. M., Holler F. J., Crouch S. R., Fundamentals of Analytical Chemistry, Cengage, 9ª ed.',
+      'Harris D. C., Quantitative Chemical Analysis, W. H. Freeman, 9ª ed.',
+      'Leach A. R., Gillet V. J., An Introduction to Chemoinformatics, Springer, 2007.'
+    ],
+    collegamenti: ['scentrofisicochimica', 'scentrospettri', 'scentrostruttura']
+  };
+
   T['sspec'] = {
     titolo: 'Tabelle spettroscopiche di riferimento: spostamenti chimici, costanti di accoppiamento e bande IR',
     sintesi: 'Le tabelle di riferimento condensano l’esperienza di migliaia di spettri: intervalli di spostamento chimico ¹H e ¹³C per ciascun tipo di nucleo, costanti di accoppiamento J tipiche e frequenze caratteristiche delle bande IR. Per usarle bene bisogna conoscere le ragioni fisiche dei valori, cioè schermatura, anisotropia, relazione di Karplus e massa ridotta, e ricordare che sono intervalli, non numeri esatti.',

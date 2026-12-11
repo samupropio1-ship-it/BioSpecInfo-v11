@@ -32,7 +32,7 @@ function vero(d, c) { att(d, true, !!c); }
   pg.on('pageerror', e => errs.push(e.message.slice(0, 200)));
   await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {} });
   await pg.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
-  await pg.waitForFunction(() => !!(window.BSIHub && window.BSICentroSpettri && window.BSICentroOrganica && window.BSICentroBiochimica && window.BSICentroFarmacologia), null, { timeout: 60000 });
+  await pg.waitForFunction(() => !!(window.BSIHub && window.BSICentroSpettri && window.BSICentroOrganica && window.BSICentroBiochimica && window.BSICentroFarmacologia && window.BSICentroStruttura && window.BSICentroFisicoChimica && window.BSICentroAnalitica), null, { timeout: 60000 });
   await pg.waitForTimeout(1800);
 
   console.log('── Il Centro spettri ha inglobato Metodi Fisici e Deconvoluzione ──');
@@ -76,7 +76,7 @@ function vero(d, c) { att(d, true, !!c); }
   att('non sborda', 0, org.sb);
 
   console.log('\n── Biochimica e Farmacologia (v272) ──');
-  for (const hub of [{ g: 'BSICentroBiochimica', nome: 'Biochimica', n: 18, prova: 'skrebs' }, { g: 'BSICentroFarmacologia', nome: 'Farmacologia', n: 8, prova: 'spkcurve' }]) {
+  for (const hub of [{ g: 'BSICentroBiochimica', nome: 'Biochimica', n: 18, prova: 'skrebs' }, { g: 'BSICentroFarmacologia', nome: 'Farmacologia', n: 8, prova: 'spkcurve' }, { g: 'BSICentroStruttura', nome: 'Struttura e legame', n: 9, prova: 'sinorg' }, { g: 'BSICentroFisicoChimica', nome: 'Fisico-chimica', n: 12, prova: 'skin' }, { g: 'BSICentroAnalitica', nome: 'Chimica analitica', n: 9, prova: 'stitr' }]) {
     const h = await pg.evaluate(async (cfg) => {
       const P = ms => new Promise(r => setTimeout(r, ms)), o = {};
       const api = window[cfg.g]; o.st = api.stato();

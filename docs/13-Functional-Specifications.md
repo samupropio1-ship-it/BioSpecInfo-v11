@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v307` |
+| **Versione descritta** | `bsi-v308` |
 | **Scopo** | Descrivere cosa fa il prodotto, per chi, con quali regole e con quali limiti. |
 
 ---
@@ -53,7 +53,7 @@ non un controllo d'accesso (vedi §6).
 
 ## 3. Aree funzionali
 
-L'applicazione conta **229 sezioni**, raggruppate per area di studio.
+L'applicazione conta **232 sezioni**, raggruppate per area di studio.
 
 ### 3.1 Spettroscopia
 
@@ -725,4 +725,4 @@ Non impegni: direzioni coerenti con l'architettura.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v307`._
+_Documento aggiornato alla versione `bsi-v308`._
