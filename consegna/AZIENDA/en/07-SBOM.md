@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v305` |
-| Commit | `66271716a633006c2685854520dc9b40fc9e72f1` |
-| Generated (UTC) | `2026-12-10T19:35:21.261Z` |
+| Application version | `bsi-v306` |
+| Commit | `f373f2c7062a89af790c8efc5eed2b6cbf97bb8d` |
+| Generated (UTC) | `2026-12-11T02:40:07.961Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4781 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4782 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 464 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -170,7 +170,7 @@ availability.
 | `bsi-cosmo-sole.js` | 14 kB | Cosmic simulation 1: heliospheric current sheet, Dungey and Shue magnetosphere, computed auroral oval, auroral curtains. |
 | `bsi-astro-spaccato-scenari.js` | 36 kB | Stellar cutaway data: stages, compositions, balanced reactions, sources (WHW02, Sackmann 1993, Nadyozhin 1994, Kasen 2017, PDG). |
 | `bsi-astro-spaccato-eventi.js` | 59 kB | Fourteen more cosmic events for the stellar cutaways (star birth, brown and red dwarfs, Cepheids, novae, X-ray bursts, pulsars and magnetars, tidal disruptions, gamma-ray bursts, pair instability, GW150914, quasars, white-dwarf crystallisation, recombination) with computed numbers and sources. |
-| `bsi-chim-meccanismi3d.js` | 101 kB | 3D mechanisms: twenty-one organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts, anti halogenation (bromonium), E1, catalytic (syn) hydrogenation, syn dihydroxylation (OsO₄), Claisen [3,3] rearrangement (also Cope, Ireland, aromatic Claisen), Wittig olefination (ylide → oxaphosphetane → alkene, also HWE), "butterfly" epoxidation with peroxyacids (mCPBA, Jacobsen), alcohol-to-carbonyl oxidation (the cyclic syn-elimination shared by Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO, Ley-TPAP, Corey–Kim, Oppenauer) and the palladium catalytic cycle of transmetalation cross-coupling (oxidative addition → transmetalation → reductive elimination: Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada). |
+| `bsi-chim-meccanismi3d.js` | 111 kB | 3D mechanisms: twenty-three organic reactions as films (atoms, partial bonds, electron arrows, charges, live energy profile) — SN2, SN1, E2, Markovnikov, Diels–Alder, nitration, saponification, radical chlorination, hydride reduction, aldol condensation, hemiacetal, Friedel–Crafts, anti halogenation (bromonium), E1, catalytic (syn) hydrogenation, syn dihydroxylation (OsO₄), Claisen [3,3] rearrangement (also Cope, Ireland, aromatic Claisen), Wittig olefination (ylide → oxaphosphetane → alkene, also HWE), "butterfly" epoxidation with peroxyacids (mCPBA, Jacobsen), alcohol-to-carbonyl oxidation (the cyclic syn-elimination shared by Jones/PCC/PDC, Swern, Dess–Martin/IBX, TEMPO, Ley-TPAP, Corey–Kim, Oppenauer), the palladium catalytic cycle of transmetalation cross-coupling (oxidative addition → transmetalation → reductive elimination: Suzuki–Miyaura, Negishi, Stille, Hiyama, Kumada), the Heck reaction (oxidative addition → migratory insertion → β-hydride elimination: arylation of alkenes) and diazonium salts (dediazoniation with loss of N₂, nucleophile capture, hydrolysis to phenol; covers Sandmeyer and Balz–Schiemann). |
 | `bsi-mat-animazioni.js` | 37 kB | Maths animations: Fourier, Riemann, Taylor, derivative, Euler, Galton, Buffon, Fibonacci, e, with computed numbers. |
 | `bsi-spectra-elevenlabs.js` | 31 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochemistry 3D Lab data: seven pathways step by step with tracked carbons, the 12 exam-notes chapters, Michaelis–Menten and inhibitors, oxygraph and ATP synthase rotor. |
@@ -198,7 +198,7 @@ availability.
 | `bsi-teoria-e.js` | 206 kB | Per-section theory data: matematica. |
 | `bsi-teoria-f.js` | 134 kB | Per-section theory data: chimica fisica e analitica. |
 | `bsi-teoria-g.js` | 12 kB | Per-section theory data: spaziotempo e wormhole. |
-| `bsi-teoria-h.js` | 96 kB | Per-section theory data: orbitals, heliosphere, dark matter, physiology, quantitative pharmacology, prerequisite map. |
+| `bsi-teoria-h.js` | 102 kB | Per-section theory data: orbitals, heliosphere, dark matter, physiology, quantitative pharmacology, prerequisite map. |
 | `bsi-teoria.js` | 19 kB | Theory of every section: button, reading sheet, index and search, leggi_teoria tool for Spectra. |
 | `bsi-chim-hammett.js` | 19 kB | Hammett equation: σ constants (Hansch, Leo, Taft 1991), five reactions with ρ, predictions of k/k₀ and pKa, ρ fitted to data. |
 | `bsi-fis-foucault.js` | 15 kB | Foucault pendulum (Runge–Kutta in the Earth frame), precession by latitude, Coriolis deflection. |
@@ -259,7 +259,7 @@ availability.
 | `bsi-quesito.js` | 19 kB | Recognition of spectroscopic data in a problem's text, with each datum's provenance, and step-by-step working through bsi-elucida.js. |
 | `bsi-spettrolettore.js` | 104 kB | Spectrum reader: JCAMP-DX with ASDF compression, prominence-based peak finding, IR band assignment, neutral losses. |
 | `bsi-mol3d.js` | 42 kB | 3D molecule viewer: formation animation, atom selection, measurement of angles, lengths and dihedrals. |
-| `bsi-lingue.js` | 282 kB | Internationalisation engine: fourteen languages, writing direction included. |
+| `bsi-lingue.js` | 283 kB | Internationalisation engine: fourteen languages, writing direction included. |
 | `bsi-molingue.js` | 54 kB | Chemical languages: twenty-five outputs from SMILES, with IUPAC naming over a declared class. |
 | `bsi-pannelli-lingua.js` | 66 kB | Panels for languages and chemical languages. |
 | `sw.js` | 11 kB | Service Worker: offline operation and network strategy. |
@@ -272,7 +272,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `9f8b2639e5e9ed6934eb461ac5122f4a5feb618ac3863abe0c892d8847076511` |
+| `index.html` | `cb5f32f5f75b9785144c981b861e7dd52d55c87512061452702097019ed7f7f7` |
 | `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -378,7 +378,7 @@ availability.
 | `bsi-cosmo-sole.js` | `914cd12a6b11a5fa65a1f77ba1e3e2de0f788d04d9bc3f7198940b1db186fce9` |
 | `bsi-astro-spaccato-scenari.js` | `a4022dcc6b6ea9aaec48c0438757ea918399acf2e6c7bb833567342d0471e18b` |
 | `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
-| `bsi-chim-meccanismi3d.js` | `5dcc64f1013a5137355f4c4fa81b0ecead8a255cd07bcd5058602784eed92a58` |
+| `bsi-chim-meccanismi3d.js` | `d1a8dcb34a05402e2871129e879c1a2c36418ad5f9f819bcbf8b104eaae47a01` |
 | `bsi-mat-animazioni.js` | `a87daee0bee2a87f72d81807d244fe69cef42ec2f5921cc95442b6edf1d2cf24` |
 | `bsi-spectra-elevenlabs.js` | `8eb95cfc7c9d11d36f7b88c3275ab90a57641ed98bfb9cabab54a6f90d6fc811` |
 | `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
@@ -406,7 +406,7 @@ availability.
 | `bsi-teoria-e.js` | `cbdd56af03008bb1b14d25693e924dcc5fd3d4d8b2d866ce80ca9ce02bf89735` |
 | `bsi-teoria-f.js` | `82de383a52f65b6f897139e36c26e4df0aac9ef7e73180e9192cafdb63fc0678` |
 | `bsi-teoria-g.js` | `e1a573f57fdaac6fdfedb8b1ee4d5059a11f0178a75317b4d50c6b220231d2cd` |
-| `bsi-teoria-h.js` | `6df2923d89011550a4be1fadc27530351a2d450e06c79439293cfe16e3568195` |
+| `bsi-teoria-h.js` | `1b4795c0f8fc2f090c8abc93dd885797133b1b9206d1105e23bdd352525be817` |
 | `bsi-teoria.js` | `cf049a56873408a35f0ca1854dc841454477cb8fe8f12ba59719c7085437ec61` |
 | `bsi-chim-hammett.js` | `2a2a7077ed6d6e8026d10c68a69b7227835c857e697f650d5d83567701e3b351` |
 | `bsi-fis-foucault.js` | `c4ddd93939cf0756de4506b898ce6d4f9142c3d41b5e263580f5f010db3e3f85` |
@@ -435,7 +435,7 @@ availability.
 | `bsi-spectra-voce.js` | `0e3433fafbb879e0830310021fcadffe12f3de3cf5694ab0d4a32ba6a7bda200` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
-| `bsi-spectra-ultra3d.js` | `4aa1a62f9896bb38c3cd68bf8f15f9ad1d425b1376ea363bb89749ece9fb16b1` |
+| `bsi-spectra-ultra3d.js` | `7f4a0a750d9a7d07c911c7468e15ad2c7278042cb65975f57bef7a1c936dd23a` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
 | `bsi-spectra-spiega.js` | `789b3560c1372da180a86a486e9ce26f1d471768d39bd39fe1c6f55b85dc8b95` |
 | `bsi-spectra-ragiona.js` | `836f845229e50d0da078826eecc50b8880001fd49bf567dd6beee6306c7227f9` |
@@ -467,10 +467,10 @@ availability.
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `14daf41305b0a7271c6ff5f7c9078a4e5f0e0149f32460a9608ed1996f810256` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
-| `bsi-lingue.js` | `367af951c2f85c79b0823c8e9dcbd17162c0affd91e1b89e9a25c588117c88b8` |
+| `bsi-lingue.js` | `a4b52be778ce06e794676e7d97f4c8a952a499d1741f4b875c8fbdea64109542` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `63e007c20dedcf6ec28a757fef3203f4139d8ddfd217d0f0dbd74435a4b1181d` |
+| `sw.js` | `73d9ecb28b3d699f2a1ffa47b79be2f5936c8379090b3e3da9ad7e4f9819208e` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-10T19:35:21.261Z._
+_Generated on 2026-12-11T02:40:07.961Z._

@@ -873,4 +873,4 @@ I dati sono sottoposti a controlli automatici, ma nessun controllo trova tutto.
 
 ---
 
-_Guida aggiornata alla versione `bsi-v305`._
+_Guida aggiornata alla versione `bsi-v306`._
