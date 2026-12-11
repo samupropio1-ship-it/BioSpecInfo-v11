@@ -224,8 +224,8 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.swern === 'ossidazionealcol' && F3.ex.jones === 'ossidazionealcol' && F3.ex.dmpox === 'ossidazionealcol' && F3.ex.tempo === 'ossidazionealcol' && F3.ex.oppenauer === 'ossidazionealcol' && F3.ex.ibx === 'ossidazionealcol');
   vero('ossidazione di alcol onesta (negativi): la Sharpless EPOSSIDAZIONE resta epossidazione, l\'idroborazione-ossidazione (anti-Markovnikov) NON è né ossidazione di alcol né Markovnikov né idrogenazione',
     F3.ex.sharplessEpox === 'epossidazione' && F3.ex.idrobor !== 'ossidazionealcol' && F3.ex.idrobor !== 'markovnikov' && F3.ex.idrobor !== 'idrogenazione');
-  vero('gruppi protettori onesti: Boc/Cbz → acilica (carbammato); Bn/MOM → sn2 (eterificazione); Tritile → sn1 (catione); il silil etere TBS resta senza film (sostituzione al silicio)',
-    F3.ex.boc === 'acilica' && F3.ex.cbz === 'acilica' && F3.ex.bn === 'sn2' && F3.ex.mom === 'sn2' && F3.ex.trityl === 'sn1' && F3.ex.tbs === '');
+  vero('gruppi protettori onesti: Boc/Cbz → acilica (carbammato); Bn/MOM → sn2 (eterificazione); Tritile → sn1 (catione); il silil etere TBS (sostituzione al silicio) non ha un film dedicato ma, nella copertura 3D al 100% (v307), ricade sullo schema 3D GENERICO di formazione del legame, dichiarato come tale nell\'etichetta',
+    F3.ex.boc === 'acilica' && F3.ex.cbz === 'acilica' && F3.ex.bn === 'sn2' && F3.ex.mom === 'sn2' && F3.ex.trityl === 'sn1' && F3.ex.tbs === 'genformazione');
   vero('alchilazioni e accoppiamenti onesti: Malonate/Menshutkin/Appel → sn2; DPPA (peptidico) → acilica; Blanc → nitrazione (SEAr); MPV → idruro (trasferimento di idruro)',
     F3.ex.malonato === 'sn2' && F3.ex.menshutkin === 'sn2' && F3.ex.appel === 'sn2' && F3.ex.dppa === 'acilica' && F3.ex.blanc === 'nitrazione' && F3.ex.mpv === 'idruro');
   vero('cross-coupling onesto: Suzuki/Negishi/Stille/Hiyama/Kumada → film crosscoupling (transmetallazione); Heck (inserzione migratoria), Sonogashira (Cu), Buchwald-Hartwig (C–N), Ullmann (Cu) e NHK (Cr/Ni) NON ci vanno',
