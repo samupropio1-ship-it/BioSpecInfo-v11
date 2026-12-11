@@ -156,6 +156,18 @@
     this.dragging = false;
     this.lastX = 0;
     this.lastY = 0;
+    this.yawVel = 0;   // inerzia della camera: dopo il trascinamento la vista continua e rallenta
+    this.pitchVel = 0;
+
+    // Cielo di sfondo: ~160 stelle su un guscio lontano, proiettate con la stessa camera.
+    // Danno PARALLASSE e profondità reale: ruotano insieme alla scena ma più lontane.
+    this.stars = [];
+    var ss = 2654435761 >>> 0;
+    var rnd = function () { ss = (ss * 1664525 + 1013904223) >>> 0; return ss / 4294967296; };
+    for (var sI = 0; sI < 160; sI++) {
+      var uu = rnd() * 2 - 1, th = rnd() * Math.PI * 2, rr = Math.sqrt(1 - uu * uu), rad = 3.7 + rnd() * 1.9;
+      this.stars.push({ x: rad * rr * Math.cos(th), y: rad * rr * Math.sin(th), z: rad * uu, b: 0.25 + 0.75 * rnd() * rnd(), tw: rnd() * 6.283 });
+    }
 
     // Griglia 2D->3D per equazione d'onda smorzata (30x30)
     this.n = 30;
@@ -196,6 +208,8 @@
       self.lastY = e.clientY;
       self.yaw += dx * 0.01;
       self.pitch = Math.max(-1.35, Math.min(1.35, self.pitch + dy * 0.01));
+      self.yawVel = dx * 0.01;
+      self.pitchVel = dy * 0.01;
     });
     var su = function (e) {
       self.dragging = false;
@@ -280,6 +294,13 @@
 
     this.time += (0.024 + lvl * 0.015) * k;
     if (this.autoOrbit) this.yaw += (0.007 + lvl * 0.008) * k;
+    else if (!this.dragging && (Math.abs(this.yawVel) > 1e-4 || Math.abs(this.pitchVel) > 1e-4)) {
+      // inerzia: la vista continua dopo il trascinamento e rallenta dolcemente
+      this.yaw += this.yawVel * k;
+      this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch + this.pitchVel * k));
+      var fren = Math.pow(0.92, k);
+      this.yawVel *= fren; this.pitchVel *= fren;
+    }
     if (S3.speaking && Math.random() < 0.07 * k) {
       this.pulseWave(8 + Math.floor(Math.random() * 14), 8 + Math.floor(Math.random() * 14), 0.75);
     }
@@ -288,12 +309,33 @@
     // somma, come in una vera resa a lunga esposizione. Il fondo con scia resta normale.
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
+    this.drawStarfield(ctx, w, h, lvl);   // cielo di fondo con parallasse: profondità reale dietro ogni modalità
     if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
     else if (this.mode === "pes3d") this.drawPES3D(ctx, w, h, lvl);
     else this.drawSpectrum3D(ctx, w, h, lvl);
     ctx.restore();
+  };
+
+  // Cielo di fondo con parallasse: le stelle lontane, proiettate con la stessa camera,
+  // ruotano insieme alla scena ma appaiono più piccole e più vicine al centro — l'occhio
+  // legge la profondità come in un vero cielo notturno. Scintillio leggero per vivacità.
+  Spectra3DEngine.prototype.drawStarfield = function (ctx, w, h, lvl) {
+    var base = Math.min(w, h) * 0.16;
+    for (var i = 0; i < this.stars.length; i++) {
+      var st = this.stars[i], p = this.project3D(st.x, st.y, st.z, w, h, base);
+      if (p.persp <= 0.05) continue;
+      var tw = 0.65 + 0.35 * Math.sin(this.time * 1.8 + st.tw);
+      var a = Math.min(0.6, st.b * p.persp * tw * (0.7 + lvl));
+      var R = (0.45 + 0.85 * p.persp) * Math.max(1, w / 560);
+      var gr = ctx.createRadialGradient(p.px, p.py, 0, p.px, p.py, R * 3);
+      gr.addColorStop(0, "rgba(205,222,255," + a.toFixed(3) + ")");
+      gr.addColorStop(0.5, "rgba(120,150,230," + (a * 0.4).toFixed(3) + ")");
+      gr.addColorStop(1, "rgba(30,45,110,0)");
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(p.px, p.py, R * 3, 0, Math.PI * 2); ctx.fill();
+    }
   };
 
   // Luce di un punto 3D: un piccolo alone radiale (glow) la cui brillantezza cresce con la
