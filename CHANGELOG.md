@@ -7,6 +7,37 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v309] — 2026-12-11
+
+**🛰️ Telescopio NASA, Ultra-3D più vero, risolutore unico, chemioinformatica a confronto, fisica avanzata**
+
+Un rilascio ampio che aggiunge dove c'era davvero spazio, senza doppioni.
+
+- **🛰️ Telescopio NASA 3D** — nuova sezione astro (`sastronasa`): osservatorio immersivo con le
+  immagini di Hubble, James Webb e la foto astronomica del giorno (APOD) mappate su una cupola
+  celeste, e un **campo profondo procedurale** (1500 stelle + 90 galassie, deterministico) sempre
+  animato anche senza rete. Ottica reale: limite di diffrazione θ = 1,22 λ/D, confronto fra i
+  grandi telescopi. Chiave NASA pubblica DEMO_KEY; l'utente può mettere la propria.
+- **🧊 Spectra Ultra-3D più realistico** — cielo di sfondo in **parallasse** (profondità reale
+  dietro ogni modalità), **inerzia** della camera dopo il trascinamento, bagliore additivo
+  rinforzato (scie a lunga esposizione).
+- **🎯 Risolutore multi-materia** — nuova sezione (`srisolutori`) che fa da **punto d'ingresso
+  unico** e instrada ai risolutori d'esame già esistenti (chimica, fisica, matematica, analisi)
+  senza duplicarne la logica né spostarli dalla loro disciplina.
+- **🧬 Chemioinformatica: confronto fra librerie** — nuova scheda nella Mappa dello spazio chimico
+  (`sspaziochim`): due insiemi di molecole a confronto per distribuzione dei descrittori (peso,
+  cLogP, TPSA), scaffold di Murcko in comune e somiglianza A↔B (Tanimoto al vicino più simile).
+- **⚙️ Meccanica Lagrangiana e Hamiltoniana** — nuova sezione fisica (`sfislagrange`): principio di
+  minima azione, Eulero–Lagrange, spazio delle fasi, Noether; doppio pendolo 3D (RK4) che conserva
+  l'energia e mostra il caos.
+- **🦋 Teoria del caos e sistemi dinamici** — nuova sezione fisica (`sfiscaos`): attrattore di
+  Lorenz 3D (effetto farfalla), mappa logistica con i raddoppi di periodo (cascata di Feigenbaum),
+  esponente di Lyapunov (= ln 2 a r = 4).
+- Sezioni navigabili: da 232 a **236**. File tracciati: da 828 a **835**. Banchi della batteria: da
+  134 a **137** (nuovi `test_nasa`, `test_lagrange`, `test_caos`). Etichette tradotte in tutte e
+  tredici le lingue; schede di teoria complete per le due nuove sezioni di fisica.
+
+---
 ## [bsi-v308] — 2026-12-11
 
 **🧭 Una scheda per argomento: fine dei doppioni nel menù della chimica**
