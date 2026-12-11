@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v308` |
-| Commit | `c60d0f97263f0d3be148052bb426b1636bc86496` |
-| Generated (UTC) | `2026-12-11T09:49:45.675Z` |
+| Commit | `62cc54a34502a66b9601940f3fd97e4f628bce00` |
+| Generated (UTC) | `2026-12-11T12:04:43.407Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -388,7 +388,7 @@ availability.
 | `bsi-quantum-studio.js` | `bd40c1c222ce166e94b046d64f28bbae9e2fb233297d445598cc1baa5e6b59a5` |
 | `bsi-quantum-studio-motori.js` | `0ea37761f590008c0fce248c6426752c459f6279c792a31cabe20a770a8c31c1` |
 | `bsi-quantum-studio-motori2.js` | `aa1fbf91017bd55ef17207caeafa1bab0cf4f43f716582fabeacc78ce4f689a2` |
-| `bsi-quantum-studio-pagina.js` | `d1fa018d390a0d7582fe77af285bdfa94e4b34c64327989d959233833927a77a` |
+| `bsi-quantum-studio-pagina.js` | `40071440e4de5725186f1adc721341f527225f43aa44f545eddc0213d9e55414` |
 | `bsi-spectra-voce-live.js` | `61864bd0a6d23b8b931c46eb793cac4126901dad114bb313040381c2f7847253` |
 | `bsi-inorganica-quantum-dati.js` | `5b2dc4e8eec36c63e93c27af1d9bab71f1765a3ceafca17166d5f96229353f1b` |
 | `bsi-inorganica-quantum.js` | `6841a0dd90fb24d8b4c83ace2d23114e966696741285bfa82cc89723cfb4ec0a` |
@@ -530,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-11T09:49:45.675Z._
+_Generated on 2026-12-11T12:04:43.407Z._

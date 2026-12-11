@@ -118,7 +118,7 @@
     imposta: function (chiave, valore) { return conApi(function (a) { return a.imposta(chiave, +valore); }, true); },
     rappresentazione: function (rp) { return conApi(function (a) { return a.rappresenta(rp); }, true); },
     pausa: function (v) { return conApi(function (a) { a.pausaSet(!!v); return true; }, true); },
-    stato: function () { var a = VISTA.api; return a && a.ultimo ? a.ultimo : null; }
+    stato: function () { var a = VISTA.api; if (!a) return null; var u = a.ultimo, liveId = (a.stato && a.stato.modulo && a.stato.modulo.id) || (u && u.modulo); if (!liveId) return u || null; return { modulo: liveId, tele: (u && u.tele) || [] }; }
   };
   BRIDGE.openSection = function (area, i) { return BRIDGE.apri(area, i); };
   BRIDGE.setParameter = function (k, v) { return BRIDGE.imposta(k, v); };

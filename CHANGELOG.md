@@ -32,6 +32,12 @@ voci sono raccolte in **tre hub tematici**, un solo pulsante per argomento.
   ipotesi, errori, esempio, fonti) e l’etichetta tradotta in tutte e tredici le lingue.
 - Sezioni navigabili: da 229 a **232**. File tracciati: da 827 a **828** (nuovo
   `bsi-centri-chimica-fisica.js`). Banco `test_hub` esteso ai tre nuovi hub.
+- **Fix voce + Quantum Studio.** Spostando il Quantum Studio dentro l’hub «Struttura e legame»
+  è emerso un difetto latente del ponte `SPECTRA_3D_BRIDGE`: `stato()` restituiva la telemetria
+  *in cache* (aggiornata dal ciclo di disegno), quindi il modulo corrente poteva risultare vecchio
+  quando il pannello era appena spostato. Ora `stato()` riporta sempre il **modulo vivo**
+  (`api.stato.modulo.id`), così il comando vocale «cambia vista» sceglie la rappresentazione del
+  modulo giusto. SBOM riallineato.
 
 ---
 ## [bsi-v307] — 2026-12-11
