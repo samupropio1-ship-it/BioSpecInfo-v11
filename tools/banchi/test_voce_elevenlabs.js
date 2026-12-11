@@ -102,6 +102,10 @@ function vero(d, c) { att(d, true, !!c); }
     window.__chiamate.length = 0; window.speakRobotic('Risposta della chat letta da Spectra.'); for (let i = 0; i < 40 && !window.__chiamate.length; i++) await P(50); o.chat = window.__chiamate.length > 0; await P(800);
     /* 10. il pannello */
     const pan = E.apriImpostazioni(); o.pannello = !!pan && document.getElementById('bsiEL-chiave').type; o.chiaveVisibile = pan.innerHTML.includes('sk_prova_finta'); document.getElementById('bsiEL-chiudi').click(); o.chiuso = !document.getElementById('bsiEL-pannello');
+    /* 11. (v309) ANTI-SILENZIO dall'orchestratore: ElevenLabs attivo ma in errore (chiave 401) → NON
+       il silenzio, ma la voce dell'app (integrata, sempre udibile, o sistema). Prima la frase svaniva. */
+    E.salvaImpostazioni({ apiKey: 'sk_errata', attiva: true }); window.__risposte = [401, 401, 401, 401, 401, 401]; window.__sistema.length = 0;
+    o.antiSilenzio = await BSISpectraVoce.parla('ElevenLabs non riesce: deve parlare la voce dell\'app.');
     return o;
   });
   console.log('── Accesa e spenta ──');
@@ -137,6 +141,7 @@ function vero(d, c) { att(d, true, !!c); }
   vero('il microfono della sentinella si libera prima e torna dopo (' + r.mic + ')', /^giù/.test(r.mic) && /su$/.test(r.mic));
   vero('la chat («🔊 Ascolta») parla con ElevenLabs', r.chat);
   att('il pannello: chiave in un campo password, mai mostrata, si chiude', 'password false true', r.pannello + ' ' + r.chiaveVisibile + ' ' + r.chiuso);
+  att('(v309) ElevenLabs in errore NON lascia il silenzio: subentra la voce dell\'app (' + (r.antiSilenzio && r.antiSilenzio.motore) + ')', 'true', String(!!(r.antiSilenzio && r.antiSilenzio.motore && r.antiSilenzio.motore !== 'elevenlabs' && r.antiSilenzio.ok !== false)));
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();
   console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati');

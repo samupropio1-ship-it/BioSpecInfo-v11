@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v309` |
-| Commit | `fe4d2ca3ec2d983ada133e64867460b80371d9c2` |
-| Generato (UTC) | `2026-12-11T16:31:55.380Z` |
+| Commit | `a5cd41acac600aaf7fb321c2a0802da30c1a74aa` |
+| Generato (UTC) | `2026-12-11T18:21:54.232Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -224,7 +224,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-robot.js` | 20 kB | Volto di ripiego: testa di androide costruita in three.js. |
 | `bsi-spectra-volto.js` | 16 kB | Volto di ultimo ripiego: ritratto vettoriale SVG. |
 | `bsi-lezione.js` | 33 kB | Lezione guidata con Spectra per ogni sezione: capitoli dalle schede, comandi mostrati al lavoro, riflettore, verifica dal kit di studio. |
-| `bsi-spectra-voce.js` | 29 kB | Voce di Spectra: audio TTS (con chiave OpenAI) in una catena Web Audio (bassi, metallo, stanza) e labiale dall'audio; ripiego sulla sintesi del browser. |
+| `bsi-spectra-voce.js` | 31 kB | Voce di Spectra: audio TTS (con chiave OpenAI) in una catena Web Audio (bassi, metallo, stanza) e labiale dall'audio; ripiego sulla sintesi del browser. |
 | `bsi-spectra-corpo.js` | 49 kB | Driver del corpo di Spectra per qualunque avatar umanoide (ossa, blendshape ARKit, capelli neri, sguardo, gesti, passo, seduta) e manichino riggato di prova. |
 | `bsi-spectra-olointerattivo.js` | 76 kB | Ologramma interattivo di Spectra: spettri IR/¹H/¹³C/massa/UV di molecole di riferimento o della traccia scritta, con attribuzione di ogni segnale; universo con dati NASA, Keplero e vis-viva; matematica e fisica con lo svolgimento dell'assistente; ogni passaggio spiegato a voce e per iscritto. |
 | `bsi-spectra-ultra3d.js` | 31 kB | Spectra Ultra-3D (sezione «🧊 Spectra Ultra-3D»): motore grafico 3D su tela con camera orbitale a dito/mouse e zoom, cinque modalità reattive alla voce (orbitali molecolari, onda smorzata 30×30 a differenze finite, getti/flusso particellare, superficie di energia potenziale, spettro IR/¹H-NMR/FID in 3D), cinque argomenti di spettroscopia (accoppiamenti J e diastereotopia, legge di Hooke e coniugazione del carbonile, McLafferty e ione tropilio, selettività anti/syn e Zaitsev/Hofmann, FID e trasformata di Fourier) con quiz. Cablato alla voce dell'app (BSISpectraLive.parla) senza secondo motore vocale; animazione nel motore comune (rispetta «riduci movimento», si ferma quando non è visibile). |
@@ -432,7 +432,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-robot.js` | `aad16296bfe21f1298ba8eb6bcc6fc59dd67afa859519f06bb75c64c48c370e3` |
 | `bsi-spectra-volto.js` | `7061605f2d7e124d2a80ec2f19531b7fa32fed843b60ca3d07843f4926105bf6` |
 | `bsi-lezione.js` | `9d254c1cfaaf0c9ea5ec33086e71c665941f352378a14c874e27b3cb7e8f861a` |
-| `bsi-spectra-voce.js` | `0e3433fafbb879e0830310021fcadffe12f3de3cf5694ab0d4a32ba6a7bda200` |
+| `bsi-spectra-voce.js` | `efc7f5bfafe05c264eebbb11864fda5979d4586d986f2cbbdd0515dde3a65e42` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
 | `bsi-spectra-ultra3d.js` | `08be8e6e7e877c8d98370ae63ce5266ca629659a6da2ef1ac2cc3696373ef1e0` |
@@ -530,4 +530,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-11T16:31:55.380Z._
+_Generato il 2026-12-11T18:21:54.232Z._

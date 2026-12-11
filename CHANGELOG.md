@@ -18,6 +18,12 @@ Un rilascio ampio che aggiunge dove c'era davvero spazio, senza doppioni.
   celeste, e un **campo profondo procedurale** (1500 stelle + 90 galassie, deterministico) sempre
   animato anche senza rete. Ottica reale: limite di diffrazione θ = 1,22 λ/D, confronto fra i
   grandi telescopi. Chiave NASA pubblica DEMO_KEY; l'utente può mettere la propria.
+- **🔊 Voce: fine del silenzio quando ElevenLabs fallisce** — se la chiave ElevenLabs non è valida o
+  scaduta, la quota è esaurita o manca la rete, la voce non resta più muta: due difetti corretti nel
+  router della voce (`bsi-spectra-voce.js`). Il ramo ElevenLabs non catturava il fallimento, e il suo
+  ripiego interno andava sulla voce di **sistema** (muta su molti telefoni). Ora, a ogni errore di
+  ElevenLabs, subentra la voce **integrata** dell'app (Web Audio, sempre udibile). Banco
+  `test_voce_elevenlabs` esteso con il controllo anti-silenzio.
 - **🧊 Spectra Ultra-3D più realistico** — cielo di sfondo in **parallasse** (profondità reale
   dietro ogni modalità), **inerzia** della camera dopo il trascinamento, bagliore additivo
   rinforzato (scie a lunga esposizione).

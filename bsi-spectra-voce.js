@@ -214,10 +214,30 @@
   function parla2(testo, opz) {
     /* (v263) la voce ElevenLabs (stile freddo e controllato), se l'utente l'ha configurata: ha la precedenza */
     var EL = globale.BSISpectraElevenLabs;
-    if (EL && EL.attiva() && !opz.soloSistema) {
+    if (EL && EL.attiva() && !opz.soloSistema && !opz._saltaEL) {
       var V = EL.voce(), mio2 = corrente = { annullato: false, el: V };
       V.opz.onEnergia = function (e) { if (opz.suBocca) try { opz.suBocca({ energia: e, apertura: Math.min(1, e * 1.15), rotondo: 0, largo: 0 }); } catch (er) { } };
-      return V.parla(testo, { interrompi: true }).then(function (r) { if (mio2.annullato) return { annullato: true }; if (opz.suBocca) try { opz.suBocca({ energia: 0, apertura: 0, rotondo: 0, largo: 0, frazione: 1 }); } catch (e) { } return r; });
+      /* (v309) IL SILENZIO DELLA VOCE. Se ElevenLabs fallisce (chiave non valida o scaduta, quota
+         esaurita, rete assente, CORS) NON si deve restare muti. Due difetti qui:
+         1) questo ramo non catturava il rifiuto della promessa: la frase svaniva;
+         2) il ripiego INTERNO di ElevenLabs va sulla voce di SISTEMA, che su molti telefoni è muta
+            (voci di rete non scaricate) — così «riusciva» in silenzio e non si arrivava mai alla
+            voce INTEGRATA (meSpeak via Web Audio, sempre udibile).
+         Soluzione: chiediamo a ElevenLabs di NON ripiegare da solo (ripiego:false), e qui, su
+         qualunque fallimento (rifiuto o esito ok:false), ripassiamo per la catena normale dell'app
+         con _saltaEL, che preferisce la voce integrata sempre udibile. */
+      var ripiegoVoceApp = function (perche) {
+        if (mio2.annullato) return { annullato: true };
+        try { if (globale.console && console.warn) console.warn('[voce] ElevenLabs non disponibile (' + (perche || 'errore') + '): ripiego sulla voce dell\'app.'); } catch (e) { }
+        var opz2 = {}; for (var k in opz) opz2[k] = opz[k]; opz2._saltaEL = true;
+        return parla2(testo, opz2);
+      };
+      return V.parla(testo, { interrompi: true, ripiego: false }).then(function (r) {
+        if (mio2.annullato) return { annullato: true };
+        if (r && r.ok === false && !r.annullato) return ripiegoVoceApp(r.errore || r.messaggio);
+        if (opz.suBocca) try { opz.suBocca({ energia: 0, apertura: 0, rotondo: 0, largo: 0, frazione: 1 }); } catch (e) { }
+        return r;
+      }, function (err) { return ripiegoVoceApp(err && (err.tipo || err.message)); });
     }
     var mio = corrente = { annullato: false };
     var a = contesto();
