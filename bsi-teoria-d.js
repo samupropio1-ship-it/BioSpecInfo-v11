@@ -838,6 +838,41 @@
     collegamenti: ['sastromat', 'sastrosole', 'sfisastro', 'smatgeo']
   };
 
+  /* ── 🛰️ Telescopio NASA 3D ───────────────────────────────────────────── */
+  T['sastronasa'] = {
+    titolo: "Telescopi spaziali: osservare da fuori l'atmosfera, limite di diffrazione, Hubble e James Webb, campi profondi",
+    sintesi: "I telescopi spaziali osservano il cielo da fuori dell'atmosfera, che a terra assorbe l'infrarosso e l'ultravioletto e sfoca le immagini con la turbolenza. Il dettaglio più fine che uno strumento può risolvere è fissato dalla diffrazione, θ ≈ 1,22 λ/D: a parità di lunghezza d'onda uno specchio più grande vede più fine e raccoglie più luce. Hubble lavora soprattutto nel visibile, il James Webb nell'infrarosso; i campi profondi mostrano galassie la cui luce è partita miliardi di anni fa.",
+    paragrafi: [
+      { titolo: "Perché osservare dallo spazio", testo: "L'atmosfera terrestre lascia passare bene solo la luce visibile e le onde radio; assorbe quasi tutto l'ultravioletto, i raggi X e gran parte dell'infrarosso, e con la sua turbolenza fa tremolare le immagini, limitando la nitidezza dei telescopi a terra a circa un secondo d'arco, a meno di non ricorrere all'ottica adattiva. Portare lo strumento in orbita, oppure al punto di Lagrange L2 del sistema Sole-Terra, elimina assorbimento e turbolenza e apre finestre spettrali che da terra restano chiuse. È il motivo per cui i grandi osservatori infrarossi e ultravioletti sono stati messi nello spazio." },
+      { titolo: "Il limite di diffrazione", testo: "Anche uno specchio perfetto non concentra la luce in un punto: la diffrazione sull'apertura circolare la distribuisce in un dischetto di Airy di raggio angolare θ ≈ 1,22 λ/D, dove λ è la lunghezza d'onda e D il diametro dell'apertura. Due sorgenti più vicine di θ si confondono in una sola. Per questo si costruiscono specchi grandi: a 550 nanometri Hubble, con i suoi 2,4 metri, risolve in teoria circa sei centesimi di secondo d'arco. Nell'infrarosso, dove λ è maggiore, serve un'apertura ancora più grande per ottenere la stessa finezza angolare." },
+      { titolo: "Hubble e James Webb", testo: "Hubble, in orbita terrestre bassa dal 1990, con uno specchio di 2,4 metri copre l'ultravioletto, il visibile e il vicino infrarosso, ed è stato riparato e aggiornato più volte dagli astronauti. Il James Webb, operativo dal 2021 al punto L2 a circa un milione e mezzo di chilometri dalla Terra, ha uno specchio segmentato di 6,5 metri ottimizzato per l'infrarosso e raffreddato da un grande scudo solare a cinque strati. Vede la luce delle prime galassie, spostata verso il rosso dall'espansione dell'universo, che l'infrarosso raccoglie assai meglio del visibile: i due telescopi sono complementari, non doppioni." },
+      { titolo: "Campi profondi e sguardo nel passato", testo: "Puntando a lungo una zona di cielo apparentemente vuota si raccoglie la luce debolissima di migliaia di galassie lontane: sono i campi profondi, come quelli celebri di Hubble e del Webb. Poiché la luce viaggia a velocità finita, osservare una galassia lontana significa vederla com'era miliardi di anni fa, quando ha emesso quella luce. Il suo spettro appare spostato verso il rosso in proporzione alla distanza, secondo la legge di Hubble-Lemaître, così le galassie più remote e più antiche si rivelano soprattutto nell'infrarosso, dominio proprio del James Webb." }
+    ],
+    formule: [
+      ["θ ≈ 1,22 λ / D", "raggio angolare del disco di Airy; λ lunghezza d'onda, D diametro dell'apertura"],
+      ["A = π D² / 4", "area di raccolta di uno specchio circolare: la luce raccolta cresce come il quadrato del diametro"],
+      ["1 + z = λ osservata / λ emessa", "spostamento verso il rosso z: rapporto fra lunghezza d'onda osservata ed emessa"]
+    ],
+    ipotesi: [
+      "Apertura circolare ideale senza aberrazioni: il limite di diffrazione è un massimo teorico, raggiunto solo con ottiche perfette e in assenza di turbolenza.",
+      "Potere risolutivo dato dal criterio di Rayleigh; la capacità effettiva dipende anche dal rapporto segnale-rumore e dal campionamento del rivelatore."
+    ],
+    errori: [
+      "Credere che un telescopio più grande serva soprattutto a ingrandire: serve a raccogliere più luce e a risolvere più fine, non a «zoomare» come un teleobiettivo.",
+      "Pensare che Hubble e Webb facciano la stessa cosa: lavorano in bande diverse, visibile contro infrarosso, e sono complementari."
+    ],
+    esempio: {
+      testo: "Di quanto è più fine, in teoria, il James Webb (6,5 m) rispetto a Hubble (2,4 m) alla stessa lunghezza d'onda? Il rapporto dei diametri è 6,5/2,4 = 2,7, e poiché θ ≈ 1,22 λ/D è inversamente proporzionale a D, il Webb risolve circa 2,7 volte più fine. Nel suo uso tipico, però, il Webb osserva nell'infrarosso, dove λ è più grande, perciò il vantaggio netto sulla finezza angolare si riduce.",
+      risultato: "A parità di lunghezza d'onda il Webb risolve circa 2,7 volte più fine; nell'infrarosso il guadagno netto è minore"
+    },
+    fonti: [
+      "NASA, ESA, CSA, James Webb Space Telescope — panoramica dell'osservatorio, degli strumenti e degli obiettivi scientifici, documentazione di missione",
+      "NASA, ESA, Space Telescope Science Institute, Hubble Space Telescope — documentazione sull'ottica e sugli strumenti",
+      "E. Hecht, Optics, Pearson, 5ª edizione, 2017, capitolo sulla diffrazione da aperture e sul criterio di Rayleigh"
+    ],
+    collegamenti: ['sastrocielo', 'sastrogal', 'sastrocosmo']
+  };
+
   /* ── 🌍 Esopianeti 3D ────────────────────────────────────────────────── */
   T['sastroeso'] = {
     titolo: "Esopianeti: zona abitabile, transiti, velocità radiale, immagine diretta e astrometria",
