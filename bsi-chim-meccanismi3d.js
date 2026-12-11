@@ -748,6 +748,103 @@
     fonti: ['Clayden', 'Hartwig10', 'MiyauraSuzuki95']
   });
 
+  /* 22 · Reazione di Heck (Mizoroki–Heck): ciclo catalitico al palladio con inserzione migratoria */
+  reg({
+    id: 'heck',
+    titolo: ['Reazione di Heck: il ciclo catalitico al palladio', 'Heck reaction: the palladium catalytic cycle'],
+    eq: 'Ar–Br + CH₂=CHR →(Pd) Ar–CH=CHR (+ HBr)', N: 4,
+    atomi: { Pd: 'Pd', P1: 'P', P2: 'P', C1: 'C', Br: 'Br', Ca: 'C', Cb: 'C', Ha: 'H' },
+    legami: [['Pd', 'P1'], ['Pd', 'P2'], ['Pd', 'C1'], ['Pd', 'Br'], ['Pd', 'Cb'], ['Pd', 'Ha'],
+             ['C1', 'Br'], ['C1', 'Ca'], ['Ca', 'Cb'], ['Ca', 'Ha'], ['Br', 'Ha']],
+    geom: function (x) {
+      var Pd = [0, 0, 0], P1 = [-2.32, 0, 0], P2 = [0, 0, -2.32];
+      var C1 = N(x, [[0, [3.40, 0, 2.80]], [1, [2.02, 0, 0]], [2, [2.65, 0, 2.25]], [3, [2.80, 0, 2.90]], [4, [3.00, 0, 4.17]]]);
+      var Br = N(x, [[0, [3.97, 0, 4.61]], [1, [0, 0, 2.45]], [2, [2.45, 0, 0]], [3, [2.45, 0, 0]], [4, [-1.80, 0, 2.50]]]);
+      var Ca = N(x, [[0, [-1.50, 0, 3.80]], [1, [-1.20, 0, 3.40]], [2, [1.30, 0, 2.90]], [3, [1.50, 0, 3.00]], [4, [1.90, 0, 3.20]]]);
+      var Cb = N(x, [[0, [-0.57, 0, 4.75]], [1, [-0.30, 0, 4.30]], [2, [0, 0, 2.05]], [3, [0.70, 0, 3.90]], [4, [0.97, 0, 4.15]]]);
+      var Ha = N(x, [[0, [-1.20, 1.00, 3.80]], [1, [-0.90, 1.00, 3.40]], [1.5, [0.35, 1.55, 3.15]], [2, [1.60, 1.10, 2.90]], [2.5, [1.45, 0.90, 2.60]], [3, [0.90, 0, 1.00]], [4, [-2.22, 1.34, 2.50]]]);
+      return { pos: { Pd: Pd, P1: P1, P2: P2, C1: C1, Br: Br, Ca: Ca, Cb: Cb, Ha: Ha },
+        ord: {
+          'Pd-P1': 1, 'Pd-P2': 1,
+          'Pd-C1': N(x, [[0, 0], [0.5, 0.5], [1, 1], [1.5, 0.5], [2, 0], [4, 0]]),
+          'Pd-Br': N(x, [[0, 0], [0.5, 0.5], [1, 1], [3, 1], [3.5, 0.5], [4, 0]]),
+          'Pd-Cb': N(x, [[0, 0], [1, 0], [1.5, 0.5], [2, 1], [2.5, 0.5], [3, 0], [4, 0]]),
+          'Pd-Ha': N(x, [[0, 0], [2, 0], [2.5, 0.5], [3, 1], [3.5, 0.5], [4, 0]]),
+          'C1-Br': N(x, [[0, 1], [0.5, 0.5], [1, 0], [4, 0]]),
+          'C1-Ca': N(x, [[0, 0], [1, 0], [1.5, 0.5], [2, 1], [4, 1]]),
+          'Ca-Cb': N(x, [[0, 2], [1, 2], [1.5, 1.5], [2, 1], [2.5, 1.5], [3, 2], [4, 2]]),
+          'Ca-Ha': N(x, [[0, 1], [2, 1], [2.5, 0.5], [3, 0], [4, 0]]),
+          'Br-Ha': N(x, [[0, 0], [3, 0], [3.5, 0.5], [4, 1]]) },
+        car: {} };
+    },
+    frecce: [
+      { da: ['C1', 'Br'], a: 'Pd', x: [0.12, 0.92] },
+      { da: 'Pd', a: ['Pd', 'C1'], x: [0.12, 0.92] },
+      { da: ['Pd', 'C1'], a: ['C1', 'Ca'], x: [1.12, 1.92] },
+      { da: ['Ca', 'Cb'], a: ['Pd', 'Cb'], x: [1.12, 1.92] },
+      { da: ['Ca', 'Ha'], a: ['Pd', 'Ha'], x: [2.12, 2.92] },
+      { da: ['Pd', 'Cb'], a: ['Ca', 'Cb'], x: [2.12, 2.92] },
+      { da: ['Pd', 'Ha'], a: ['Br', 'Ha'], x: [3.12, 3.92] },
+      { da: ['Pd', 'Br'], a: 'Pd', x: [3.12, 3.92] }
+    ],
+    energia: [[0, 0, 'reagenti: Pd(0) + Ar–Br + alchene'], [0.5, 58, 'ET‡ addizione ossidativa'], [1, -28, 'Ar–Pd(II)–Br · alchene'], [1.5, 16, 'ET‡ inserzione migratoria'], [2, -44, 'σ-alchil–Pd(II)'], [2.5, 10, 'ET‡ β-idruro eliminazione'], [3, -30, 'alchene + H–Pd(II)–Br'], [3.5, 14, 'ET‡ eliminazione riduttiva'], [4, -125, 'Ar–CH=CHR + Pd(0) + HBr']],
+    stadi: [
+      [0, 1, ['Addizione ossidativa. Come nei cross-coupling, il palladio(0) ricco di elettroni si inserisce nel legame Ar–Br: nasce il complesso aril–palladio(II)–bromuro, con i legami Pd–C e Pd–Br cis. Il palladio passa da Pd(0) a Pd(II).',
+        'Oxidative addition. As in cross-couplings, electron-rich palladium(0) inserts into the Ar–Br bond: the aryl–palladium(II)–bromide complex forms, with the Pd–C and Pd–Br bonds cis. Palladium goes from Pd(0) to Pd(II).']],
+      [1, 2, ['Inserzione migratoria (1,2-inserzione). L’alchene si coordina al palladio e si inserisce nel legame Pd–aril: il gruppo arilico e il palladio si aggiungono sulla STESSA faccia del doppio legame (addizione syn). Si forma un nuovo legame C–C fra l’arile e un carbonio dell’alchene, mentre l’altro carbonio resta legato al palladio: nasce un complesso σ-alchil–palladio(II). È lo stadio che costruisce il legame e fissa la regiochimica.',
+        'Migratory insertion (1,2-insertion). The alkene coordinates to palladium and inserts into the Pd–aryl bond: the aryl group and palladium add to the SAME face of the double bond (syn addition). A new C–C bond forms between the aryl group and one alkene carbon, while the other carbon stays bound to palladium: a σ-alkyl–palladium(II) complex forms. This is the step that builds the bond and sets the regiochemistry.']],
+      [2, 3, ['β-idruro eliminazione. Il palladio e un idrogeno sul carbonio β devono diventare syn-coplanari: il legame C–H β si allinea al metallo, i suoi elettroni formano il nuovo doppio legame C=C e l’idrogeno passa al palladio. Si libera l’alchene sostituito (il prodotto di Heck, spesso il trans/E) e resta un idruro–palladio(II)–bromuro H–Pd–Br.',
+        'β-hydride elimination. Palladium and a hydrogen on the β carbon must become syn-coplanar: the β C–H bond aligns with the metal, its electrons form the new C=C double bond and the hydrogen moves to palladium. The substituted alkene is released (the Heck product, often the trans/E isomer) and a hydride–palladium(II)–bromide H–Pd–Br remains.']],
+      [3, 4, ['Eliminazione riduttiva (con la base). Una base neutralizza il complesso: l’idruro e il bromuro lasciano il palladio come acido bromidrico (HBr) e il metallo torna Pd(0), pronto per un nuovo ciclo. Il palladio è un catalizzatore: una sola molecola percorre il ciclo molte volte.',
+        'Reductive elimination (with base). A base neutralises the complex: the hydride and the bromide leave palladium as hydrobromic acid (HBr) and the metal returns to Pd(0), ready for another cycle. Palladium is a catalyst: a single molecule runs the cycle many times.']]
+    ],
+    fonti: ['Clayden', 'Hartwig10', 'Heck72']
+  });
+
+  /* 23 · Sali di diazonio: dediazoniazione (perdita di N₂) e idrolisi ad arenolo (fenolo) */
+  reg({
+    id: 'diazonio',
+    titolo: ['Sali di diazonio: perdita di azoto e idrolisi a fenolo', 'Diazonium salts: loss of nitrogen and hydrolysis to phenol'],
+    eq: 'Ar–N₂⁺ + H₂O →(Δ) Ar–OH + N₂ + H⁺', N: 3,
+    atomi: { C1: 'C', N1: 'N', N2: 'N', O: 'O', Hw: 'H', Hw2: 'H' },
+    legami: [['C1', 'N1'], ['N1', 'N2'], ['C1', 'O'], ['O', 'Hw'], ['O', 'Hw2']],
+    geom: function (x) {
+      var C1 = [0, 0, 0];
+      var N1 = N(x, [[0, [1.42, 0, 0]], [1, [2.70, 0, 0]], [2, [4.10, 0, 0]], [3, [5.30, 0, 0]]]);
+      var N2 = add(N1, [1.10, 0, 0]);
+      var O = N(x, [[0, [-2.80, 0.30, 0]], [1, [-2.30, 0.20, 0]], [2, [-1.36, 0, 0]], [3, [-1.36, 0, 0]]]);
+      var Hw = N(x, [[0, [-2.99, 1.24, 0]], [1, [-2.55, 1.10, 0]], [2, [-1.70, 0.90, 0]], [2.5, [-1.90, 1.40, 0]], [3, [-2.60, 2.60, 0]]]);
+      var Hw2 = N(x, [[0, [-2.99, -0.64, 0]], [1, [-2.55, -0.72, 0]], [2, [-1.55, -0.90, 0]], [3, [-1.55, -0.90, 0]]]);
+      return { pos: { C1: C1, N1: N1, N2: N2, O: O, Hw: Hw, Hw2: Hw2 },
+        ord: {
+          'C1-N1': N(x, [[0, 1], [0.4, 0.5], [0.9, 0], [3, 0]]),
+          'N1-N2': 3,
+          'C1-O': N(x, [[0, 0], [1, 0], [1.4, 0.5], [1.9, 1], [3, 1]]),
+          'O-Hw': N(x, [[0, 1], [2.3, 1], [2.6, 0.5], [2.9, 0], [3, 0]]),
+          'O-Hw2': 1 },
+        car: {
+          N1: N(x, [[0, 1], [0.5, 1], [0.8, 0], [3, 0]]),
+          C1: N(x, [[0, 0], [0.5, 0], [0.8, 1], [1.5, 1], [1.8, 0], [3, 0]]),
+          O: N(x, [[0, 0], [1.5, 0], [1.8, 1], [2.5, 1], [2.8, 0], [3, 0]]),
+          Hw: N(x, [[0, 0], [2.5, 0], [2.8, 1], [3, 1]]) } };
+    },
+    frecce: [
+      { da: ['C1', 'N1'], a: 'N1', x: [0.12, 0.92] },
+      { da: 'O', a: ['C1', 'O'], x: [1.12, 1.92] },
+      { da: ['O', 'Hw'], a: 'O', x: [2.12, 2.92] }
+    ],
+    energia: [[0, 0, 'Ar–N₂⁺ + H₂O'], [0.5, 105, 'ET‡ perdita di N₂'], [1, 70, 'catione arilico + N₂'], [1.5, 78, 'ET‡ attacco dell’acqua'], [2, -10, 'Ar–OH₂⁺'], [2.5, 5, 'ET‡ deprotonazione'], [3, -60, 'fenolo + N₂ + H⁺']],
+    stadi: [
+      [0, 1, ['Dediazoniazione. Lo ione diazonio Ar–N₂⁺ perde azoto molecolare: il legame C–N si rompe in modo eterolitico e i due elettroni se ne vanno con l’azoto, che esce come N₂ (il miglior gruppo uscente che esista, una molecola stabilissima). Resta un catione arilico, molto instabile e reattivo: per questo la reazione richiede calore. È lo stadio lento.',
+        'Dediazoniation. The diazonium ion Ar–N₂⁺ loses molecular nitrogen: the C–N bond breaks heterolytically and the two electrons leave with the nitrogen, which departs as N₂ (the best leaving group there is, an extremely stable molecule). An aryl cation remains, very unstable and reactive: this is why the reaction needs heat. It is the slow step.']],
+      [1, 2, ['Cattura del nucleofilo. Il catione arilico, avido di elettroni, viene subito intrappolato da un nucleofilo presente in soluzione: qui una molecola d’acqua dona un doppietto al carbonio e si forma il legame C–O. Nasce uno ione ossonio Ar–OH₂⁺. Con nucleofili diversi (ioni alogenuro, cianuro, acqua) si ottengono prodotti diversi: è questa versatilità a rendere i sali di diazonio così utili in sintesi.',
+        'Nucleophile capture. The electron-hungry aryl cation is immediately trapped by a nucleophile in solution: here a water molecule donates a lone pair to carbon and the C–O bond forms. An oxonium ion Ar–OH₂⁺ is born. With different nucleophiles (halide ions, cyanide, water) different products form: this versatility is what makes diazonium salts so useful in synthesis.']],
+      [2, 3, ['Deprotonazione. Lo ione ossonio cede un protone a una base (un’altra molecola d’acqua, o il solvente): il legame O–H si rompe, gli elettroni restano sull’ossigeno e si ottiene il fenolo neutro. Il bilancio complessivo trasforma un gruppo amminico (via il sale di diazonio) in un ossidrile aromatico, con sviluppo di azoto gassoso.',
+        'Deprotonation. The oxonium ion gives a proton to a base (another water molecule, or the solvent): the O–H bond breaks, the electrons stay on oxygen and the neutral phenol is obtained. The overall balance turns an amino group (via the diazonium salt) into an aromatic hydroxyl, with evolution of nitrogen gas.']]
+    ],
+    fonti: ['Clayden', 'Griess58', 'Zollinger94']
+  });
+
   var FONTI = {
     Westheimer49: 'Westheimer F. H. (1949), Chem. Rev. 45, 419 — il meccanismo dell’ossidazione cromica degli alcoli (estere cromato e stadio di eliminazione)',
     Bartlett50: 'Bartlett P. D. (1950), Record of Chemical Progress 11, 47 — lo stato di transizione «a farfalla» dell\u0027epossidazione con perossiacidi',
@@ -761,7 +858,10 @@
     BurgiDunitz: 'Bürgi H. B., Dunitz J. D., Lehn J. M., Wipff G. (1974), Tetrahedron 30, 1563 — la traiettoria di attacco al carbonile',
     Luo07: 'Luo Y.-R., Comprehensive Handbook of Chemical Bond Energies, CRC Press 2007 — Cl–Cl 243, CH₃–H 439, H–Cl 432, CH₃–Cl 352 kJ/mol',
     Hartwig10: 'Hartwig J. F., Organotransition Metal Chemistry, University Science Books 2010 — i tre stadi del ciclo catalitico (addizione ossidativa, transmetallazione, eliminazione riduttiva)',
-    MiyauraSuzuki95: 'Miyaura N., Suzuki A. (1995), Chem. Rev. 95, 2457 — il cross-coupling catalizzato da palladio di composti organoboronici'
+    MiyauraSuzuki95: 'Miyaura N., Suzuki A. (1995), Chem. Rev. 95, 2457 — il cross-coupling catalizzato da palladio di composti organoboronici',
+    Heck72: 'Heck R. F., Nolley J. P. (1972), J. Org. Chem. 37, 2320 — l’arilazione degli alcheni catalizzata da palladio (inserzione migratoria e β-idruro eliminazione)',
+    Griess58: 'Griess P. (1858), Annalen der Chemie und Pharmacie 106, 123 — la scoperta dei composti di diazonio aromatici',
+    Zollinger94: 'Zollinger H., Diazo Chemistry I (Aromatic and Heteroaromatic Compounds), VCH 1994 — dediazoniazione, catione arilico e reazioni dei sali di diazonio'
   };
 
   /* ═══ calcoli per il banco e per la pagina ═══════════════════════════════ */

@@ -7,6 +7,33 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v306] — 2026-12-11
+
+**🎬 Due nuovi film 3D del meccanismo: reazione di Heck e sali di diazonio**
+
+I meccanismi animati in 3D passano da ventuno a **ventitré**: due reazioni molto richieste,
+costruite con gli atomi lucidi e il bagliore «cinema» della v305.
+
+- **Nuovo film: «Reazione di Heck» (Mizoroki–Heck).** Il secondo ciclo catalitico al palladio
+  dopo i cross-coupling, ma con uno stadio centrale diverso: **addizione ossidativa** (Pd(0) nel
+  legame Ar–Br) → **inserzione migratoria** (l’alchene si inserisce nel legame Pd–aril, addizione
+  syn, nuovo legame C–C) → **β-idruro eliminazione** (si libera l’alchene arilato, il prodotto di
+  Heck) → **eliminazione riduttiva** con la base (HBr via, Pd(0) rigenerato). Quattro stati di
+  transizione nel profilo energetico, frecce degli elettroni per ogni stadio.
+- **Nuovo film: «Sali di diazonio».** La dediazoniazione e l’idrolisi ad arenolo: **perdita di N₂**
+  (il legame C–N si rompe, l’azoto esce come la molecola stabilissima N₂ lasciando un catione
+  arilico — lo stadio lento, con la barriera più alta) → **cattura del nucleofilo** (l’acqua attacca
+  il catione, si forma Ar–OH₂⁺) → **deprotonazione** a fenolo. La carica +1 è conservata lungo tutto
+  il cammino. Copre anche Sandmeyer e Balz–Schiemann; l’accoppiamento azoico (dove l’azoto NON se ne
+  va) è giustamente escluso.
+- **Instradamento onesto.** Il pulsante **🎬 Film 3D del meccanismo** riconosce ora le arilazioni di
+  Heck/Mizoroki e la chimica dei diazoni: nella sezione Sintesi le reazioni mappate passano da
+  **171/296 a 174/296**, e in tutto le carte con il bottone 🎬 salgono da **217 a 221**.
+- **Verifica.** Il banco `test_meccanismi3d` passa da 51 a **55 controlli** (nuova coppia di legame
+  tipica N–N dell’azoto molecolare, e la carica +1 dei sali di diazonio verificata costante); la
+  batteria resta a 134 banchi. SBOM e documentazione dei test aggiornati.
+
+---
 ## [bsi-v305] — 2026-12-10
 
 **✨ Animazioni e voce al massimo del realismo**
