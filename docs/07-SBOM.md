@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v309` |
-| Commit | `a5cd41acac600aaf7fb321c2a0802da30c1a74aa` |
-| Generato (UTC) | `2026-12-11T18:21:54.232Z` |
+| Versione applicazione | `bsi-v310` |
+| Commit | `112fde95e93c8ba19d1758f1582d52b61dc7dce3` |
+| Generato (UTC) | `2026-12-12T07:04:25.781Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -272,8 +272,8 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `443ab1adab179a703d678d6a06076a428c349ade9171f7310a139b83ceb17ecf` |
-| `bsi-ai-hub.js` | `ed0a14164aea6b83085cc53d7ced0775d4518325b280f4b3aff0cc3ff6541f0d` |
+| `index.html` | `015a9324012ce4c247c062744c44c47916ecfd5fe0b151376cf720cf790c5934` |
+| `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `27f727240363579fba3dba50ab3b567fbcdb26a8a9a06c0e43968b195c479db3` |
@@ -470,7 +470,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `4fec49f9037d550081e2377395005167b82e2233dd8da578b1ee9710e8257f16` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `05b9ed9ddb9d51225ec82522bb1cec4a24b9232b6b0431b567e64c40c5d4c038` |
+| `sw.js` | `fc7c72aa4f1cbd6d22f1cdf26ddc00b2279ffd0af5b09fb49621527c362d420d` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-11T18:21:54.232Z._
+_Generato il 2026-12-12T07:04:25.781Z._
