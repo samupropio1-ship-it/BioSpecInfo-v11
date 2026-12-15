@@ -7,6 +7,24 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v310] — 2026-12-12
+
+**🔑 La chiave della voce sempre raggiungibile · 📎 carica il file dell'esame e risolvi**
+
+Due correzioni chieste dall'uso reale.
+
+- **🎙️ Pulsante «Voce (chiave)» sempre visibile** — il pulsante che apre il pannello della chiave
+  ElevenLabs era nascosto insieme agli altri controlli vocali quando il browser non espone né la
+  sintesi di sistema né la voce integrata (`voceSupportata()` falso): così su alcuni dispositivi non
+  si trovava più il campo per incollare la chiave. Ma ElevenLabs non dipende da quei motori: il
+  pulsante ora è **sempre** mostrato (ed etichettato «🎙️ Voce (chiave)»), fuori da quel vincolo.
+- **📎 «Carica file e risolvi» nel Risolutore multi-materia** — la sezione `srisolutori` ora, per
+  Chimica, Fisica e Analisi, ha accanto a «Apri il risolutore» un pulsante **📎 Carica file e
+  risolvi** che apre il risolutore già sulla scheda di **caricamento** (PDF, foto o fotocamera della
+  traccia), dove l'app la analizza e la risolve passo-passo. (Matematica resta con inserimento
+  scritto e modelli pronti.) Nessuna logica duplicata: usa i risolutori d'esame esistenti.
+
+---
 ## [bsi-v309] — 2026-12-11
 
 **🛰️ Telescopio NASA, Ultra-3D più vero, risolutore unico, chemioinformatica a confronto, fisica avanzata**
