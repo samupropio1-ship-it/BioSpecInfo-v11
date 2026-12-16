@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v313] — 2026-12-16
+
+**🔬 Spectra Ultra-3D: tre nuove funzioni interattive, una per CHIMICA, FISICA e MATEMATICA**
+
+Sulla stessa cornice 3D di «🧊 Spectra Ultra-3D» (stessa camera orbitale, stessa voce dell'app, stesso
+bloom additivo e cielo stellato) arrivano tre nuove modalità collegate alle tre materie — additive,
+**senza doppioni**: nessun secondo motore, nessun pannello flottante, nessuna cattura globale dei clic.
+
+- **💎 CHIMICA — Reticolo cristallino (NaCl / FCC).** Cella ionica 3×3×3 con ioni sodio e cloruro
+  alternati su reticoli cubici a facce centrate interpenetranti, **vibrazioni termiche** attorno
+  all'equilibrio (ampiezza reattiva alla voce) e **legami ai primi vicini**; numero di coordinazione 6.
+- **📡 FISICA — Onda elettromagnetica.** Onda trasversale con campo elettrico **E** (verticale) e campo
+  magnetico **B** (in profondità) oscillanti **in fase e perpendicolari** tra loro e alla propagazione,
+  con vettori campionati; nel vuoto c = 1/√(ε₀μ₀).
+- **📐 MATEMATICA — Superficie z = f(x,y) & punto di sella.** Paraboloide iperbolico **z = x² − y²** reso
+  a maglia: nell'origine il gradiente è nullo ma la **Hessiana è indefinita** → punto di sella (né
+  massimo né minimo), evidenziato.
+
+Ogni modalità ha il suo **argomento parlato e il quiz**. La sezione passa così a **nove modalità e nove
+argomenti**. Il banco `test_spectraultra3d` è stato esteso a **43 controlli** (le tre nuove modalità, i
+tre argomenti per materia e la prova che ciascuna disegna davvero). Conteggi invariati: 236 sezioni,
+835 file, 137 banchi.
+
+---
 ## [bsi-v312] — 2026-12-16
 
 **🌌 Spectra Ultra-3D: nuova modalità Spaziotempo / Wormhole 3D (relatività)**
