@@ -7,6 +7,39 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v314] — 2026-12-16
+
+**🔬 Spectra Ultra-3D: nove nuove funzioni avanzate, al massimo delle tre materie (CHIMICA, FISICA, MATEMATICA)**
+
+Sulla stessa cornice 3D di «🧊 Spectra Ultra-3D» (stessa camera orbitale, stessa voce dell'app, stesso
+bloom additivo e cielo stellato) arrivano **nove** nuove modalità — tre per ciascuna materia, su ambiti
+diversi — tutte additive e **senza doppioni** (nessun secondo motore, nessun pannello flottante, nessuna
+cattura globale dei clic).
+
+- **💠 CHIMICA — Orbitale atomico d_z².** Nuvola di punti: due lobi lungo l'asse più l'anello (toro)
+  equatoriale di segno opposto della funzione d'onda; l = 2, cinque orbitali d per livello.
+- **🔺 CHIMICA — Geometria VSEPR (CH₄).** Carbonio sp³ con quattro legami σ ai vertici di un **tetraedro**
+  regolare, angoli H–C–H di 109,5°.
+- **🔮 CHIMICA — Aromaticità del benzene.** Anello esagonale planare + **nuvola π delocalizzata** in due
+  dischi sopra e sotto il piano; regola di Hückel (4n+2).
+- **🪐 FISICA — Orbita di Keplero.** Ellisse col Sole in un fuoco; il pianeta risolve l'equazione di
+  Keplero e **accelera al perielio** (II legge, delle aree), con scia e raggio vettore.
+- **🧲 FISICA — Campo di dipolo magnetico.** Linee di campo chiuse (r = r₀·sin²θ) su più meridiani, dal
+  polo nord al polo sud; nessun monopolo isolato (∇·B = 0).
+- **🌊 FISICA — Interferenza di due sorgenti.** Superficie d'altezza = somma di due onde radiali
+  (sovrapposizione): frange costruttive e distruttive.
+- **🦋 MATEMATICA — Attrattore di Lorenz.** Integrazione del sistema caotico: la scia disegna le due ali
+  (caos deterministico, effetto farfalla).
+- **🍩 MATEMATICA — Toro parametrico.** Maglia a due parametri con **curvatura gaussiana** che cambia
+  segno (positiva fuori, a sella dentro).
+- **♾️ MATEMATICA — Nastro di Möbius.** Superficie **non orientabile**: una sola faccia e un solo bordo.
+
+Ogni modalità porta il suo **argomento parlato e il quiz**. La sezione passa così a **diciotto modalità e
+diciotto argomenti**. Il banco `test_spectraultra3d` è stato esteso a **55 controlli** (le nove nuove
+modalità, i loro id/mappatura per materia e la prova che ciascuna disegna davvero). Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
 ## [bsi-v313] — 2026-12-16
 
 **🔬 Spectra Ultra-3D: tre nuove funzioni interattive, una per CHIMICA, FISICA e MATEMATICA**

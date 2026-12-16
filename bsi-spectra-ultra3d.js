@@ -1,7 +1,7 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con nove
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con diciotto
  * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più argomenti e un quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
@@ -16,6 +16,15 @@
  *                  propagazione)
  *   · mathsurf   — MATEMATICA: superficie z = f(x,y) con punto di sella (paraboloide iperbolico
  *                  x²−y², Hessiana indefinita)
+ *   · dorbital   — CHIMICA: orbitale atomico d_z² (due lobi assiali + anello equatoriale, l=2)
+ *   · vsepr      — CHIMICA: geometria VSEPR del metano CH₄ (tetraedro sp³, angoli 109,5°)
+ *   · benzene    — CHIMICA: aromaticità del benzene (anello + nuvola π delocalizzata, Hückel)
+ *   · kepler     — FISICA: orbita ellittica di Keplero (Sole al fuoco, legge delle aree)
+ *   · dipole     — FISICA: campo magnetico di dipolo (linee di campo chiuse N→S, ∇·B=0)
+ *   · interf     — FISICA: interferenza di due sorgenti (frange costruttive/distruttive)
+ *   · lorenz     — MATEMATICA: attrattore di Lorenz (caos deterministico, effetto farfalla)
+ *   · torus      — MATEMATICA: toro parametrico (curvatura gaussiana variabile)
+ *   · mobius     — MATEMATICA: nastro di Möbius (superficie non orientabile, bordo unico)
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -175,6 +184,141 @@
         opts: ["Un punto di sella (Hessiana indefinita)", "Un minimo assoluto", "Un massimo locale"],
         ans: 0
       }
+    },
+    {
+      id: "chem_orbitali_d",
+      category: "Chimica — Struttura Atomica",
+      title: "Orbitali Atomici d, Numeri Quantici & Densità Elettronica (d_z²)",
+      mode: "dorbital",
+      summary:
+        "Orbitale d_z²: due lobi allungati lungo l'asse z più un anello (toro) equatoriale di segno opposto della funzione d'onda. Numero quantico secondario l = 2; per ogni livello esistono cinque orbitali d, che ospitano fino a dieci elettroni.",
+      voice:
+        "L'orbitale di tipo d zeta quadro ha due lobi allungati lungo l'asse zeta e un anello equatoriale di segno opposto. Gli orbitali d hanno numero quantico secondario uguale a due e sono cinque per ogni livello, con una capacità totale di dieci elettroni.",
+      quiz: {
+        q: "Quanti orbitali d esistono per un dato livello energetico (numero quantico l = 2)?",
+        opts: ["5", "3", "7"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_vsepr_metano",
+      category: "Chimica — Legame & Geometria",
+      title: "Teoria VSEPR, Ibridazione sp³ & Geometria Tetraedrica (CH₄)",
+      mode: "vsepr",
+      summary:
+        "Il metano CH₄ ha carbonio ibridato sp³ con quattro legami σ diretti ai vertici di un tetraedro regolare; gli angoli H–C–H valgono 109,5°, massimizzando la distanza fra le coppie elettroniche secondo la teoria VSEPR.",
+      voice:
+        "Nel metano il carbonio è ibridato s p tre e forma quattro legami diretti ai vertici di un tetraedro. Secondo la teoria V S E P R le coppie di legame si respingono e si dispongono con angoli di centonove virgola cinque gradi.",
+      quiz: {
+        q: "Qual è l'angolo di legame H–C–H nel metano a geometria tetraedrica?",
+        opts: ["109,5°", "90°", "120°"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_aromaticita_benzene",
+      category: "Chimica — Organica & Aromaticità",
+      title: "Benzene, Delocalizzazione π & Regola di Hückel (4n+2)",
+      mode: "benzene",
+      summary:
+        "Il benzene C₆H₆ è un anello planare esagonale con sei elettroni π delocalizzati in due nuvole sopra e sotto il piano; soddisfa la regola di Hückel (4n+2 con n=1), quindi è aromatico e particolarmente stabile.",
+      voice:
+        "Nel benzene sei elettroni pi greco sono delocalizzati in due nuvole sopra e sotto il piano dell'anello. La regola di Hückel richiede quattro enne più due elettroni pi greco: con enne uguale a uno otteniamo sei, quindi il benzene è aromatico e molto stabile.",
+      quiz: {
+        q: "Secondo la regola di Hückel, quanti elettroni π rendono aromatico un anello come il benzene?",
+        opts: ["6 (4n+2, con n=1)", "4", "12"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_keplero_orbita",
+      category: "Fisica — Gravitazione & Meccanica Celeste",
+      title: "Leggi di Keplero: Ellisse, Legge delle Aree & Periodo",
+      mode: "kepler",
+      summary:
+        "Prima legge: le orbite sono ellissi con il Sole in un fuoco. Seconda legge (delle aree): il raggio vettore spazza aree uguali in tempi uguali, perciò il pianeta accelera al perielio e rallenta all'afelio. Terza legge: T² ∝ a³.",
+      voice:
+        "Secondo le leggi di Keplero i pianeti percorrono orbite ellittiche con il Sole in un fuoco. Il raggio vettore spazza aree uguali in tempi uguali, perciò il pianeta va più veloce al perielio e più lento all'afelio. Il quadrato del periodo è proporzionale al cubo del semiasse maggiore.",
+      quiz: {
+        q: "Per la seconda legge di Keplero, dove un pianeta si muove più velocemente lungo la sua orbita?",
+        opts: ["Al perielio (punto più vicino al Sole)", "All'afelio (punto più lontano)", "A velocità costante ovunque"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_dipolo_magnetico",
+      category: "Fisica — Magnetostatica",
+      title: "Campo Magnetico di Dipolo, Linee di Campo & Assenza di Monopoli",
+      mode: "dipole",
+      summary:
+        "Un dipolo magnetico genera linee di campo chiuse che escono dal polo nord e rientrano nel polo sud; la densità delle linee misura l'intensità del campo. Non esistono monopoli magnetici isolati: ∇·B = 0.",
+      voice:
+        "Un dipolo magnetico produce linee di campo chiuse che escono dal polo nord e rientrano nel polo sud. La densità delle linee indica l'intensità del campo. Non esistono monopoli magnetici isolati: la divergenza del campo magnetico è sempre nulla.",
+      quiz: {
+        q: "Cosa afferma la legge ∇·B = 0 per il campo magnetico?",
+        opts: ["Non esistono monopoli magnetici isolati", "Il campo elettrico è conservativo", "La carica elettrica si conserva"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_interferenza",
+      category: "Fisica — Ottica Ondulatoria",
+      title: "Interferenza di Due Sorgenti, Frange & Principio di Sovrapposizione",
+      mode: "interf",
+      summary:
+        "Due sorgenti coerenti generano un campo d'onda che si somma per sovrapposizione: dove le onde sono in fase si ha interferenza costruttiva (frange chiare), dove sono in opposizione di fase si ha interferenza distruttiva (frange scure).",
+      voice:
+        "Due sorgenti coerenti emettono onde che si sommano per il principio di sovrapposizione. Dove le creste coincidono l'interferenza è costruttiva, dove una cresta incontra una valle l'interferenza è distruttiva. Nascono così le frange chiare e scure.",
+      quiz: {
+        q: "Quando due onde coerenti si incontrano in opposizione di fase, l'interferenza è:",
+        opts: ["Distruttiva (le onde si annullano)", "Costruttiva (le onde si rinforzano)", "Sempre assente"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_lorenz_caos",
+      category: "Matematica — Sistemi Dinamici & Caos",
+      title: "Attrattore di Lorenz, Caos Deterministico & Effetto Farfalla",
+      mode: "lorenz",
+      summary:
+        "Il sistema di Lorenz (ẋ=σ(y−x), ẏ=x(ρ−z)−y, ż=xy−βz) genera un attrattore strano a due ali: traiettoria deterministica ma sensibilissima alle condizioni iniziali (effetto farfalla) e mai periodica.",
+      voice:
+        "L'attrattore di Lorenz nasce da tre equazioni differenziali accoppiate. La traiettoria disegna due ali e non si ripete mai: è caos deterministico. Una piccola variazione nelle condizioni iniziali porta a evoluzioni completamente diverse, il cosiddetto effetto farfalla.",
+      quiz: {
+        q: "Cosa descrive l'«effetto farfalla» nell'attrattore di Lorenz?",
+        opts: ["La sensibilità estrema alle condizioni iniziali", "Un moto perfettamente periodico", "L'assenza di dipendenza dai parametri"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_toro_parametrico",
+      category: "Matematica — Geometria Differenziale",
+      title: "Superfici Parametriche, Toro & Curvatura Gaussiana",
+      mode: "torus",
+      summary:
+        "Il toro è una superficie parametrica a due parametri (u,v). Ha curvatura gaussiana positiva sul bordo esterno, negativa (a sella) sul bordo interno e nulla lungo le circonferenze di sommità e fondo: l'esempio classico di curvatura che cambia segno.",
+      voice:
+        "Il toro è una superficie descritta da due parametri. La sua curvatura gaussiana è positiva sulla parte esterna, negativa come una sella sulla parte interna e nulla lungo le circonferenze superiore e inferiore. È l'esempio tipico di curvatura che cambia segno.",
+      quiz: {
+        q: "Sul bordo interno del toro (verso l'asse) la curvatura gaussiana è:",
+        opts: ["Negativa (a sella)", "Positiva (a cupola)", "Sempre nulla"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_mobius_topologia",
+      category: "Matematica — Topologia",
+      title: "Nastro di Möbius, Superfici Non Orientabili & Bordo Unico",
+      mode: "mobius",
+      summary:
+        "Il nastro di Möbius è una superficie non orientabile con una sola faccia e un solo bordo: percorrendolo si ritorna all'origine capovolti. Tagliato lungo la linea mediana non si divide in due, ma resta un unico anello più lungo.",
+      voice:
+        "Il nastro di Möbius ha una sola faccia e un solo bordo: è una superficie non orientabile. Se lo percorri torni al punto di partenza ma ribaltato. Tagliandolo lungo la linea centrale non ottieni due nastri, ma un unico anello più lungo.",
+      quiz: {
+        q: "Quante facce e quanti bordi ha un nastro di Möbius?",
+        opts: ["Una faccia e un bordo", "Due facce e due bordi", "Due facce e un bordo"],
+        ans: 0
+      }
     }
   ];
 
@@ -213,7 +357,7 @@
   function Spectra3DEngine(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = "orbital"; // 'orbital' | 'wave3d' | 'cosmic' | 'pes3d' | 'spectrum3d' | 'wormhole3d'
+    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius
     this.time = 0;
     this.curvature = 1.15; // Spaziotempo/Wormhole: profondità del pozzo e raggio della gola (throat)
 
@@ -384,6 +528,15 @@
     else if (this.mode === "lattice") this.drawLattice3D(ctx, w, h, lvl);
     else if (this.mode === "emwave") this.drawEMWave3D(ctx, w, h, lvl);
     else if (this.mode === "mathsurf") this.drawMathSurf3D(ctx, w, h, lvl);
+    else if (this.mode === "dorbital") this.drawDOrbital3D(ctx, w, h, lvl);
+    else if (this.mode === "vsepr") this.drawVSEPR3D(ctx, w, h, lvl);
+    else if (this.mode === "benzene") this.drawBenzene3D(ctx, w, h, lvl);
+    else if (this.mode === "kepler") this.drawKepler3D(ctx, w, h, lvl);
+    else if (this.mode === "dipole") this.drawDipole3D(ctx, w, h, lvl);
+    else if (this.mode === "interf") this.drawInterference3D(ctx, w, h, lvl);
+    else if (this.mode === "lorenz") this.drawLorenz3D(ctx, w, h, lvl);
+    else if (this.mode === "torus") this.drawTorus3D(ctx, w, h, lvl);
+    else if (this.mode === "mobius") this.drawMobius3D(ctx, w, h, lvl);
     else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
@@ -601,6 +754,251 @@
     this.lume(ctx, ps.px, ps.py, 3.2 * ps.persp, "rgba(253,224,71,ALPHA)", ps.persp, 0.8 + lvl);
   };
 
+  // CHIMICA — Orbitale atomico d_z²: due lobi lungo l'asse verticale e un anello (toro)
+  // equatoriale di segno opposto della funzione d'onda, resi come nuvola di punti luminosi
+  // (azzurro = lobo positivo, arancio = anello negativo). «Respira» con la voce.
+  Spectra3DEngine.prototype.drawDOrbital3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, total = 300, pts = [], i;
+    var breathe = 1 + lvl * 0.25 + 0.05 * Math.sin(this.time * 1.6);
+    for (i = 0; i < total; i++) {
+      var phi = (i * 0.61803398875) * Math.PI * 2, t = i / total, x, y, z, sign;
+      if (i % 2 === 0) {
+        var u = t * 2 - 1;                  // -1..1 lungo l'asse verticale
+        var rr = 0.34 * (1 - u * u);        // raggio del lobo (fuso)
+        x = rr * Math.cos(phi); z = rr * Math.sin(phi); y = u * 1.05; sign = 1;
+      } else {
+        var ringR = 0.62 + 0.12 * Math.cos(this.time + i);
+        x = ringR * Math.cos(phi); z = ringR * Math.sin(phi);
+        y = 0.13 * Math.sin(this.time + i); sign = -1;
+      }
+      pts.push({ p: this.project3D(x * breathe, y * breathe, z * breathe, w, h, scale), sign: sign });
+    }
+    pts.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < pts.length; i++) {
+      var it = pts[i];
+      var col = it.sign >= 0 ? "rgba(96, 165, 250, ALPHA)" : "rgba(251, 146, 60, ALPHA)";
+      this.lume(ctx, it.p.px, it.p.py, Math.max(1.0, (1.9 + lvl * 1.4) * it.p.persp), col, it.p.persp, lvl);
+    }
+  };
+
+  // CHIMICA — Geometria VSEPR del metano CH₄: carbonio centrale (grigio) e quattro idrogeni
+  // (chiari) ai vertici di un tetraedro regolare, con i quattro legami σ. Angoli 109,5°.
+  Spectra3DEngine.prototype.drawVSEPR3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i;
+    var d = 0.95 * (1 + lvl * 0.1 + 0.03 * Math.sin(this.time * 2)), n = Math.sqrt(3);
+    var V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], hs = [];
+    var cen = this.project3D(0, 0, 0, w, h, scale);
+    for (i = 0; i < 4; i++) {
+      hs.push(this.project3D(V[i][0] / n * d, V[i][1] / n * d, V[i][2] / n * d, w, h, scale));
+    }
+    ctx.strokeStyle = "rgba(148,163,184,0.55)"; ctx.lineWidth = 1.4;
+    for (i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(cen.px, cen.py); ctx.lineTo(hs[i].px, hs[i].py); ctx.stroke(); }
+    var nodes = [];
+    for (i = 0; i < 4; i++) nodes.push({ p: hs[i], c: "rgba(226,232,240,ALPHA)", r: 2.1 });
+    nodes.push({ p: cen, c: "rgba(100,116,139,ALPHA)", r: 3.4 }); // carbonio centrale
+    nodes.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < nodes.length; i++) {
+      var nd = nodes[i];
+      this.lume(ctx, nd.p.px, nd.p.py, Math.max(1.2, nd.r * nd.p.persp * (1 + lvl * 0.2)), nd.c, nd.p.persp, lvl);
+    }
+  };
+
+  // CHIMICA — Aromaticità del benzene C₆H₆: anello esagonale planare (sei C grigi + sei H
+  // chiari) con la nuvola π delocalizzata (viola) in due dischi sopra e sotto il piano.
+  Spectra3DEngine.prototype.drawBenzene3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i;
+    var Rc = 0.6, Rh = 0.95, cPts = [], hPts = [];
+    for (i = 0; i < 6; i++) {
+      var a = (i / 6) * Math.PI * 2 + this.time * 0.3;
+      cPts.push(this.project3D(Rc * Math.cos(a), 0, Rc * Math.sin(a), w, h, scale));
+      hPts.push(this.project3D(Rh * Math.cos(a), 0, Rh * Math.sin(a), w, h, scale));
+    }
+    ctx.strokeStyle = "rgba(148,163,184,0.6)"; ctx.lineWidth = 1.4;
+    for (i = 0; i < 6; i++) {
+      var j = (i + 1) % 6;
+      ctx.beginPath(); ctx.moveTo(cPts[i].px, cPts[i].py); ctx.lineTo(cPts[j].px, cPts[j].py); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cPts[i].px, cPts[i].py); ctx.lineTo(hPts[i].px, hPts[i].py); ctx.stroke();
+    }
+    var cloud = [];
+    for (i = 0; i < 64; i++) {
+      var a2 = (i / 64) * Math.PI * 2 + this.time * 0.8;
+      var rr = 0.5 + 0.12 * Math.sin(this.time * 2 + i);
+      var yy = (0.26 + 0.06 * Math.sin(this.time * 3 + i)) * (i % 2 === 0 ? 1 : -1) * (1 + lvl * 0.3);
+      cloud.push({ p: this.project3D(rr * Math.cos(a2), yy, rr * Math.sin(a2), w, h, scale) });
+    }
+    cloud.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < cloud.length; i++) {
+      var cp = cloud[i].p;
+      this.lume(ctx, cp.px, cp.py, Math.max(1.0, (1.7 + lvl * 1.3) * cp.persp), "rgba(167,139,250,ALPHA)", cp.persp, lvl);
+    }
+    var nodes = [];
+    for (i = 0; i < 6; i++) { nodes.push({ p: cPts[i], c: "rgba(100,116,139,ALPHA)", r: 2.6 }); nodes.push({ p: hPts[i], c: "rgba(226,232,240,ALPHA)", r: 1.6 }); }
+    nodes.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < nodes.length; i++) {
+      var nd = nodes[i];
+      this.lume(ctx, nd.p.px, nd.p.py, Math.max(1.1, nd.r * nd.p.persp), nd.c, nd.p.persp, lvl);
+    }
+  };
+
+  // FISICA — Orbita di Keplero: ellisse con il Sole (giallo) in un fuoco; il pianeta (azzurro)
+  // risolve l'equazione di Keplero (M → E con Newton), così accelera al perielio e rallenta
+  // all'afelio (II legge, delle aree). Scia e raggio vettore Sole→pianeta.
+  Spectra3DEngine.prototype.drawKepler3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i;
+    var aA = 1.15, ecc = 0.6, bB = aA * Math.sqrt(1 - ecc * ecc), cC = aA * ecc;
+    ctx.strokeStyle = "rgba(148,163,184,0.45)"; ctx.lineWidth = 1.1; ctx.beginPath();
+    for (i = 0; i <= 72; i++) {
+      var th = (i / 72) * Math.PI * 2;
+      var p = this.project3D(aA * Math.cos(th), 0, bB * Math.sin(th), w, h, scale);
+      if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+    }
+    ctx.closePath(); ctx.stroke();
+    var sun = this.project3D(cC, 0, 0, w, h, scale);
+    this.lume(ctx, sun.px, sun.py, Math.max(3, 6 * sun.persp * (1 + lvl * 0.4)), "rgba(253,224,71,ALPHA)", sun.persp, 0.9 + lvl);
+    var anomalia = function (M) { var E = M; for (var q = 0; q < 6; q++) { E = E - (E - ecc * Math.sin(E) - M) / (1 - ecc * Math.cos(E)); } return E; };
+    var M0 = this.time * 0.6;
+    for (i = 0; i < 24; i++) {
+      var Em = anomalia(M0 - i * 0.06);
+      var pp = this.project3D(aA * Math.cos(Em), 0, bB * Math.sin(Em), w, h, scale);
+      this.lume(ctx, pp.px, pp.py, Math.max(0.8, (2.3 - i * 0.07) * pp.persp), "rgba(125,211,252,ALPHA)", pp.persp, lvl);
+    }
+    var E0 = anomalia(M0);
+    var pl = this.project3D(aA * Math.cos(E0), 0, bB * Math.sin(E0), w, h, scale);
+    ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.moveTo(sun.px, sun.py); ctx.lineTo(pl.px, pl.py); ctx.stroke();
+    this.lume(ctx, pl.px, pl.py, Math.max(1.6, 3.6 * pl.persp * (1 + lvl * 0.3)), "rgba(96,165,250,ALPHA)", pl.persp, lvl);
+  };
+
+  // FISICA — Campo magnetico di dipolo: linee di campo chiuse (r = r₀·sin²θ) ripetute su più
+  // meridiani attorno all'asse, dal polo nord (rosso, +y) al polo sud (azzurro, −y). ∇·B = 0.
+  Spectra3DEngine.prototype.drawDipole3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, p;
+    var lines = [0.45, 0.8, 1.15], meridians = 6, mm, k;
+    for (mm = 0; mm < meridians; mm++) {
+      var az = (mm / meridians) * Math.PI * 2 + this.time * 0.15;
+      for (k = 0; k < lines.length; k++) {
+        var r0 = lines[k] * (1 + lvl * 0.12);
+        ctx.beginPath();
+        for (i = 0; i <= 48; i++) {
+          var th = (i / 48) * Math.PI;                 // dal polo N al polo S
+          var r = r0 * Math.sin(th) * Math.sin(th);
+          var rho = r * Math.sin(th), yy = r * Math.cos(th);
+          p = this.project3D(rho * Math.cos(az), yy, rho * Math.sin(az), w, h, scale);
+          if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+        }
+        ctx.strokeStyle = k === 0 ? "rgba(56,189,248,0.7)" : "rgba(167,139,250,0.4)";
+        ctx.lineWidth = 1.1; ctx.stroke();
+      }
+    }
+    var np = this.project3D(0, 0.2, 0, w, h, scale), sp = this.project3D(0, -0.2, 0, w, h, scale);
+    this.lume(ctx, np.px, np.py, Math.max(2, 4 * np.persp * (1 + lvl * 0.3)), "rgba(248,113,113,ALPHA)", np.persp, 0.8 + lvl);
+    this.lume(ctx, sp.px, sp.py, Math.max(2, 4 * sp.persp * (1 + lvl * 0.3)), "rgba(96,165,250,ALPHA)", sp.persp, 0.8 + lvl);
+  };
+
+  // FISICA — Interferenza di due sorgenti coerenti: superficie d'altezza = somma di due onde
+  // radiali (principio di sovrapposizione). Creste e valli = frange costruttive e distruttive.
+  Spectra3DEngine.prototype.drawInterference3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, N = 22, i, j, p;
+    var kk = 7.0, wt = this.time * 2.2, amp = 0.26 * (1 + lvl * 0.5);
+    var s1x = -0.45, s2x = 0.45;
+    var f = function (x, z) {
+      var d1 = Math.sqrt((x - s1x) * (x - s1x) + z * z);
+      var d2 = Math.sqrt((x - s2x) * (x - s2x) + z * z);
+      return amp * (Math.sin(kk * d1 - wt) + Math.sin(kk * d2 - wt));
+    };
+    ctx.lineWidth = 1.0;
+    for (j = 0; j <= N; j++) {
+      var zv = (j / N) * 2 - 1;
+      ctx.beginPath();
+      for (i = 0; i <= N; i++) { var xv = (i / N) * 2 - 1; p = this.project3D(xv * 1.3, -f(xv, zv), zv * 1.3, w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.stroke();
+    }
+    for (i = 0; i <= N; i++) {
+      var xv2 = (i / N) * 2 - 1;
+      ctx.beginPath();
+      for (j = 0; j <= N; j++) { var zv2 = (j / N) * 2 - 1; p = this.project3D(xv2 * 1.3, -f(xv2, zv2), zv2 * 1.3, w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(45,212,191,0.4)"; ctx.stroke();
+    }
+    var q1 = this.project3D(s1x * 1.3, 0, 0, w, h, scale), q2 = this.project3D(s2x * 1.3, 0, 0, w, h, scale);
+    this.lume(ctx, q1.px, q1.py, Math.max(1.8, 3.4 * q1.persp), "rgba(253,224,71,ALPHA)", q1.persp, 0.8 + lvl);
+    this.lume(ctx, q2.px, q2.py, Math.max(1.8, 3.4 * q2.persp), "rgba(253,224,71,ALPHA)", q2.persp, 0.8 + lvl);
+  };
+
+  // MATEMATICA — Attrattore di Lorenz: integrazione del sistema caotico ẋ=σ(y−x),
+  // ẏ=x(ρ−z)−y, ż=xy−βz con una scia che disegna le due ali (effetto farfalla). La voce
+  // accelera l'integrazione.
+  Spectra3DEngine.prototype.drawLorenz3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.022, i;
+    if (!this.lorenz) this.lorenz = { x: 0.1, y: 0, z: 0, trail: [] };
+    var L = this.lorenz, sig = 10, rho = 28, bet = 8 / 3;
+    var steps = Math.max(1, Math.round(6 * (1 + lvl * 1.4))), dtL = 0.006, s;
+    for (s = 0; s < steps; s++) {
+      var dx = sig * (L.y - L.x), dy = L.x * (rho - L.z) - L.y, dz = L.x * L.y - bet * L.z;
+      L.x += dx * dtL; L.y += dy * dtL; L.z += dz * dtL;
+      L.trail.push([L.x, L.y, L.z - 25]);
+      if (L.trail.length > 600) L.trail.shift();
+    }
+    ctx.strokeStyle = "rgba(56,189,248,0.75)"; ctx.lineWidth = 1.2; ctx.beginPath();
+    for (i = 0; i < L.trail.length; i++) {
+      var tp = L.trail[i], p = this.project3D(tp[0], -tp[2], tp[1], w, h, scale);
+      if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+    }
+    ctx.stroke();
+    if (L.trail.length) {
+      var hd = L.trail[L.trail.length - 1], ph = this.project3D(hd[0], -hd[2], hd[1], w, h, scale);
+      this.lume(ctx, ph.px, ph.py, Math.max(1.5, 3 * ph.persp * (1 + lvl * 0.4)), "rgba(253,186,116,ALPHA)", ph.persp, lvl);
+    }
+  };
+
+  // MATEMATICA — Toro parametrico: maglia a due parametri (u,v). Curvatura gaussiana positiva
+  // sul bordo esterno, negativa su quello interno. Ruota lentamente.
+  Spectra3DEngine.prototype.drawTorus3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.26, i, j, p;
+    var R = 0.8, r = 0.33 * (1 + lvl * 0.15), Nu = 24, Nv = 12, spin = this.time * 0.4;
+    var pos = function (u, v) {
+      var cu = Math.cos(u + spin), su = Math.sin(u + spin), cv = Math.cos(v), sv = Math.sin(v);
+      return [(R + r * cv) * cu, r * sv, (R + r * cv) * su];
+    };
+    ctx.lineWidth = 1.0;
+    for (i = 0; i < Nu; i++) {
+      var u = (i / Nu) * Math.PI * 2;
+      ctx.beginPath();
+      for (j = 0; j <= Nv; j++) { var v = (j / Nv) * Math.PI * 2; var q = pos(u, v); p = this.project3D(q[0], q[1], q[2], w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(96,165,250,0.45)"; ctx.stroke();
+    }
+    for (j = 0; j < Nv; j++) {
+      var v2 = (j / Nv) * Math.PI * 2;
+      ctx.beginPath();
+      for (i = 0; i <= Nu; i++) { var u2 = (i / Nu) * Math.PI * 2; var q2 = pos(u2, v2); p = this.project3D(q2[0], q2[1], q2[2], w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(45,212,191,0.4)"; ctx.stroke();
+    }
+  };
+
+  // MATEMATICA — Nastro di Möbius: superficie non orientabile (una sola faccia, un solo bordo).
+  // Resa coi due bordi + i traversi; la mezza-torsione cos(u/2) ribalta il nastro ogni giro.
+  Spectra3DEngine.prototype.drawMobius3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.34, i, p;
+    var spin = this.time * 0.35, wob = 1 + lvl * 0.1, N = 90, e;
+    var pos = function (u, tv) {
+      var c2 = Math.cos(u / 2), s2 = Math.sin(u / 2), cu = Math.cos(u + spin), su = Math.sin(u + spin);
+      var rr = 0.75 + (tv / 2) * c2;
+      return [rr * cu * wob, (tv / 2) * s2, rr * su * wob];
+    };
+    var edges = [-0.5, 0.5];
+    for (e = 0; e < 2; e++) {
+      ctx.beginPath();
+      for (i = 0; i <= N; i++) { var u = (i / N) * Math.PI * 2; var q = pos(u, edges[e]); p = this.project3D(q[0], q[1], q[2], w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = e === 0 ? "rgba(167,139,250,0.7)" : "rgba(56,189,248,0.6)";
+      ctx.lineWidth = 1.3; ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(148,163,184,0.3)"; ctx.lineWidth = 0.8;
+    for (i = 0; i <= N; i += 3) {
+      var uu = (i / N) * Math.PI * 2, qa = pos(uu, -0.5), qb = pos(uu, 0.5);
+      var pa = this.project3D(qa[0], qa[1], qa[2], w, h, scale), pb = this.project3D(qb[0], qb[1], qb[2], w, h, scale);
+      ctx.beginPath(); ctx.moveTo(pa.px, pa.py); ctx.lineTo(pb.px, pb.py); ctx.stroke();
+    }
+  };
+
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.34, total = 280, pts = [], i;
     for (i = 0; i < total; i++) {
@@ -720,6 +1118,15 @@
         '<button type="button" class="u3d-m" data-m="lattice">' + T("💎 Reticolo", "💎 Lattice") + '</button>' +
         '<button type="button" class="u3d-m" data-m="emwave">' + T("📡 Onda EM", "📡 EM Wave") + '</button>' +
         '<button type="button" class="u3d-m" data-m="mathsurf">' + T("📐 Sella 3D", "📐 Saddle 3D") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="dorbital">' + T("💠 Orbitale d", "💠 d-Orbital") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="vsepr">' + T("🔺 VSEPR CH₄", "🔺 VSEPR CH₄") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="benzene">' + T("🔮 Benzene π", "🔮 Benzene π") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="kepler">' + T("🪐 Keplero", "🪐 Kepler") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="dipole">' + T("🧲 Dipolo B", "🧲 B Dipole") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="interf">' + T("🌊 Interferenza", "🌊 Interference") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="lorenz">' + T("🦋 Lorenz", "🦋 Lorenz") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="torus">' + T("🍩 Toro", "🍩 Torus") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="mobius">' + T("♾️ Möbius", "♾️ Möbius") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
       '</div>' +
       '<div class="u3d-curve-row">' +
@@ -889,8 +1296,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Nove modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole (curvatura e gola del ponte di Einstein-Rosen), reticolo cristallino NaCl/FCC, onda elettromagnetica E⊥B e superficie z=f(x,y) col punto di sella — con argomenti parlati e quiz. Si ruota con il dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
-        "Nine 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole (curvature and Einstein-Rosen bridge throat), NaCl/FCC crystal lattice, E⊥B electromagnetic wave and z=f(x,y) surface with a saddle point — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
+        "Diciotto modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, superficie col punto di sella, orbitale atomico d, geometria VSEPR del metano, aromaticità del benzene (nuvola π), orbita di Keplero, campo di dipolo magnetico, interferenza a due sorgenti, attrattore di Lorenz, toro e nastro di Möbius — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Eighteen 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B electromagnetic wave, saddle surface, atomic d-orbital, methane VSEPR geometry, benzene aromaticity (π cloud), Kepler orbit, magnetic-dipole field, two-source interference, Lorenz attractor, torus and Möbius strip — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }
