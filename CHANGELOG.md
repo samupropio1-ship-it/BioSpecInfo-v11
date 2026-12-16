@@ -7,6 +7,18 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v311] — 2026-12-16
+
+**🎙️ Il pannello della chiave vocale ora si apre davvero (era dietro l'hub)**
+
+Il pulsante «🎙️ Voce (chiave)» (reso sempre visibile in v310) apriva il pannello delle impostazioni
+della voce, ma non si vedeva nulla: il pannello `#bsiEL-pannello` aveva `z-index 2147483600`, sotto
+l'overlay dell'hub di Spectra (`#bsi-hub-ov`, `z-index 2147483645`), da cui parte il clic. Così le
+impostazioni si aprivano **dietro** l'hub. Ora il pannello sta a `z-index 2147483646`, **sopra**
+l'hub: cliccando «🎙️ Voce (chiave)» compare il campo per incollare la chiave ElevenLabs, il Voice
+ID e lo stile. Nessun altro cambiamento; conteggi invariati (236 sezioni, 835 file, 137 banchi).
+
+---
 ## [bsi-v310] — 2026-12-12
 
 **🔑 La chiave della voce sempre raggiungibile · 📎 carica il file dell'esame e risolvi**
