@@ -1,13 +1,15 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con cinque
- * modalità reattive alla voce di Spectra, cinque argomenti di spettroscopia e un quiz:
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con sei
+ * modalità reattive alla voce di Spectra, sei argomenti di spettroscopia/relatività e un quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
  *   · cosmic     — flusso / risonanza a getti e scie (campo particellare 3D)
  *   · pes3d      — superficie di energia potenziale (stati di transizione, selettività)
  *   · spectrum3d — spettro IR / ¹H-NMR / FID in 3D
+ *   · wormhole3d — spaziotempo curvo / ponte di Einstein-Rosen (imbuto di Flamm, gola «throat»,
+ *                  geodetiche e particelle relativistiche in transito; curvatura regolabile)
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -107,6 +109,21 @@
         opts: ["Trasformata di Fourier", "Legge di Lambert-Beer", "Equazione di Nernst"],
         ans: 0
       }
+    },
+    {
+      id: "spacetime_wormhole_3d",
+      category: "Spaziotempo & Relatività 3D",
+      title: "Curvatura Gravitazionale, Pozzo di Potenziale & Ponte Wormhole",
+      mode: "wormhole3d",
+      summary:
+        "Imbuto relativistico tridimensionale con gola di strozzamento (throat), geodetiche orbitali e particelle in transito sincronizzate con il livello vocale di Spectra. Il cursore «Curvatura» regola la profondità del pozzo e il raggio della gola.",
+      voice:
+        "Nella simulazione spaziotempo in tre dimensioni puoi osservare la curvatura della metrica e il passaggio attraverso la gola del wormhole. Quando parlo, l'energia del campo modula la traiettoria delle particelle lungo la superficie curva.",
+      quiz: {
+        q: "Quale caratteristica geometrica distingue un wormhole attraversabile (ponte di Einstein-Rosen regolarizzato) da un semplice pozzo gravitazionale?",
+        opts: ["Una gola di raggio minimo (throat) che collega due regioni", "L'assenza totale di curvatura", "Un campo esclusivamente magnetico uniforme"],
+        ans: 0
+      }
     }
   ];
 
@@ -145,8 +162,9 @@
   function Spectra3DEngine(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = "orbital"; // 'orbital' | 'wave3d' | 'cosmic' | 'pes3d' | 'spectrum3d'
+    this.mode = "orbital"; // 'orbital' | 'wave3d' | 'cosmic' | 'pes3d' | 'spectrum3d' | 'wormhole3d'
     this.time = 0;
+    this.curvature = 1.15; // Spaziotempo/Wormhole: profondità del pozzo e raggio della gola (throat)
 
     // Camera orbitale 3D controllabile con drag (dito/mouse) e zoom (rotellina)
     this.yaw = 0.65;
@@ -184,7 +202,8 @@
         angle: (k / 190) * Math.PI * 2,
         radius: 0.15 + (k % 17) * 0.085,
         z: ((k % 29) / 29 - 0.5) * 2.2,
-        speed: 0.012 + (k % 7) * 0.003
+        speed: 0.012 + (k % 7) * 0.003,
+        phase: (k / 190) * Math.PI * 2 // usato dalla modalità Spaziotempo/Wormhole per il transito lungo la gola
       });
     }
 
@@ -310,7 +329,8 @@
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
     this.drawStarfield(ctx, w, h, lvl);   // cielo di fondo con parallasse: profondità reale dietro ogni modalità
-    if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
+    if (this.mode === "wormhole3d") this.drawWormholeSpacetime3D(ctx, w, h, lvl);
+    else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
     else if (this.mode === "pes3d") this.drawPES3D(ctx, w, h, lvl);
@@ -350,6 +370,71 @@
     ctx.beginPath();
     ctx.arc(px, py, R, 0, Math.PI * 2);
     ctx.fill();
+  };
+
+  // Modalità Spaziotempo / Wormhole 3D: metrica curva a imbuto con gola di strozzamento
+  // (throat), geodetiche (anelli + meridiani) e particelle relativistiche che accelerano verso
+  // la gola e cambiano colore. La curvatura è regolabile (cursore) e tutto reagisce al livello
+  // vocale di Spectra; il bloom additivo del motore trasforma gli anelli in scie luminose,
+  // come il lensing di una vera lente gravitazionale.
+  Spectra3DEngine.prototype.drawWormholeSpacetime3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.34;
+    var throat = (0.28 + 0.08 * Math.sin(this.time * 2.1)) * (1 + lvl * 0.22);
+    var k = this.curvature * (1 + lvl * 0.25);
+    var rings = 14, segs = 28, rIdx, sIdx;
+
+    // Profilo del pozzo (imbuto di Flamm): y(u) decresce esponenzialmente con la curvatura k.
+    var self = this;
+    var depthAt = function (u) { return (0.85 * Math.exp(-u * 2.6 * k) - 0.15) * (1 + lvl * 0.12); };
+
+    // Anelli (paralleli) della superficie curva: i primi tre, vicino alla gola, in arancio caldo.
+    for (rIdx = 0; rIdx < rings; rIdx++) {
+      var u = rIdx / (rings - 1);
+      var rad = throat + u * 1.15;
+      var y0 = depthAt(u);
+      ctx.beginPath();
+      for (sIdx = 0; sIdx <= segs; sIdx++) {
+        var theta = (sIdx / segs) * Math.PI * 2;
+        var ripple = 0.04 * Math.sin(4 * theta + self.time * 2.5) * u;
+        var x = (rad + ripple) * Math.cos(theta);
+        var z = (rad + ripple) * Math.sin(theta);
+        var y = y0 + 0.04 * Math.cos(3 * theta - self.time);
+        var p = this.project3D(x, y, z, w, h, scale);
+        if (sIdx === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+      }
+      ctx.strokeStyle = rIdx < 3 ? "rgba(251, 146, 60, 0.88)" : "rgba(56, 189, 248, 0.6)";
+      ctx.lineWidth = rIdx < 3 ? 1.5 : 1.0;
+      ctx.stroke();
+    }
+
+    // Meridiani (geodetiche) che scendono nella gola, in viola, lentamente rotanti.
+    for (var mI = 0; mI < 12; mI++) {
+      var thetaM = (mI / 12) * Math.PI * 2 + this.time * 0.25;
+      ctx.beginPath();
+      for (rIdx = 0; rIdx < rings; rIdx++) {
+        var uu = rIdx / (rings - 1);
+        var radM = throat + uu * 1.15;
+        var p2 = this.project3D(radM * Math.cos(thetaM), depthAt(uu), radM * Math.sin(thetaM), w, h, scale);
+        if (rIdx === 0) ctx.moveTo(p2.px, p2.py); else ctx.lineTo(p2.px, p2.py);
+      }
+      ctx.strokeStyle = "rgba(167, 139, 250, 0.42)";
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+    }
+
+    // Particelle relativistiche in transito: accelerano verso la gola (u→0) e virano al caldo.
+    for (var i = 0; i < this.particles.length; i++) {
+      var pt = this.particles[i];
+      pt.phase = (pt.phase + 0.015 * (1 + lvl * 1.5)) % (Math.PI * 2);
+      var up = Math.abs(Math.sin(pt.phase * 0.5));
+      var radP = throat + up * 1.1;
+      var yP = depthAt(up) - 0.05;
+      var xP = radP * Math.cos(pt.phase * 2.0 + pt.angle);
+      var zP = radP * Math.sin(pt.phase * 2.0 + pt.angle);
+      var pp = this.project3D(xP, yP, zP, w, h, scale);
+      var col = up < 0.25 ? "rgba(253, 186, 116, ALPHA)" : "rgba(125, 211, 252, ALPHA)";
+      this.lume(ctx, pp.px, pp.py, Math.max(1.0, (1.6 + lvl) * pp.persp), col, pp.persp, lvl);
+    }
   };
 
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
@@ -467,7 +552,12 @@
         '<button type="button" class="u3d-m" data-m="cosmic">' + T("Flusso 3D", "Jets 3D") + '</button>' +
         '<button type="button" class="u3d-m" data-m="pes3d">' + T("PES 3D", "PES 3D") + '</button>' +
         '<button type="button" class="u3d-m" data-m="spectrum3d">' + T("Spettro 3D", "Spectrum 3D") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="wormhole3d">' + T("🌌 Spaziotempo", "🌌 Spacetime") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
+      '</div>' +
+      '<div class="u3d-curve-row">' +
+        '<span>' + T("Curvatura / Gola", "Curvature / Throat") + '</span>' +
+        '<input type="range" class="u3d-curve" min="0.5" max="2.2" step="0.05" value="1.15" aria-label="' + T("Curvatura dello spaziotempo e raggio della gola del wormhole", "Spacetime curvature and wormhole throat radius") + '">' +
       '</div>' +
       '<canvas class="u3d-stage" aria-label="' + T("Grafico 3D interattivo di Spectra Ultra-3D", "Interactive 3D chart of Spectra Ultra-3D") + '"></canvas>' +
       '<div class="u3d-pannello">' +
@@ -527,6 +617,14 @@
       evidenziaModo("wave3d");
       engine.pulseWave(15, 15, 2.5);
     });
+
+    var curveSlider = wrap.querySelector(".u3d-curve");
+    if (curveSlider) {
+      curveSlider.addEventListener("input", function () {
+        var v = parseFloat(curveSlider.value);
+        engine.curvature = (isFinite(v) && v > 0) ? v : 1.15;
+      });
+    }
 
     topicSelect.addEventListener("change", function () {
       current = caricaArgomento(Number(topicSelect.value));
@@ -593,6 +691,9 @@
       ".bsi-ultra3d .u3d-m.on{border-color:#38bdf8;background:#0c2340;color:#e0f2fe}" +
       ".bsi-ultra3d .u3d-pulse{margin-left:auto;border-color:#2dd4bf;background:rgba(45,212,191,.14);color:#99f6e4}" +
       ".bsi-ultra3d .u3d-stage{width:100%;height:210px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,.28);touch-action:none;display:block}" +
+      ".bsi-ultra3d .u3d-curve-row{display:flex;align-items:center;gap:9px;font-size:.8rem;color:#cbd5e1}" +
+      ".bsi-ultra3d .u3d-curve-row span{white-space:nowrap}" +
+      ".bsi-ultra3d .u3d-curve{flex:1;accent-color:#a78bfa;min-height:28px}" +
       ".bsi-ultra3d .u3d-pannello{background:rgba(15,23,42,.86);padding:11px;border-radius:12px;border:1px solid rgba(148,163,184,.2)}" +
       ".bsi-ultra3d .u3d-topic{width:100%;margin-bottom:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:7px 9px;font-size:.86rem;font-family:inherit}" +
       ".bsi-ultra3d .u3d-summary{font-size:.86rem;line-height:1.5;color:#cbd5e1}" +
@@ -621,8 +722,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Orbitali, onda 3D, getti, superficie di energia potenziale e spettro 3D che reagiscono alla voce di Spectra, con cinque argomenti di spettroscopia e un quiz. Si ruota con il dito o il mouse, si ingrandisce con la rotellina.",
-        "Orbitals, 3D wave, jets, potential-energy surface and 3D spectrum reacting to Spectra’s voice, with five spectroscopy topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel."
+        "Orbitali, onda 3D, getti, superficie di energia potenziale, spettro 3D e il nuovo Spaziotempo / Wormhole (curvatura gravitazionale, gola del ponte di Einstein-Rosen e geodetiche) che reagiscono alla voce di Spectra, con sei argomenti e un quiz. Si ruota con il dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Orbitals, 3D wave, jets, potential-energy surface, 3D spectrum and the new Spacetime / Wormhole (gravitational curvature, Einstein-Rosen bridge throat and geodesics) reacting to Spectra’s voice, with six topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }

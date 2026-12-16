@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 5 argomenti di spettroscopia', 5, api.topics);
+  att('espone 6 argomenti di spettroscopia/relatività', 6, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 5 pulsanti di modalità', 5, vis.nModi);
+  att('ci sono 6 pulsanti di modalità', 6, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -118,13 +118,33 @@ function vero(d, c) { att(d, true, !!c); }
   att('clic «PES 3D» → engine.mode = pes3d', 'pes3d', modo.pes);
   vero("il pulsante attivo riceve la classe «on»", modo.on);
 
+  const worm = await pg.evaluate(() => {
+    const out = {};
+    const btn = document.querySelector('#sultra3d .u3d-m[data-m="wormhole3d"]');
+    out.hasBtn = !!btn;
+    if (btn) { btn.click(); out.mode = window.BSISpectraUltra3D._engine.mode; out.on = btn.classList.contains('on'); }
+    const sl = document.querySelector('#sultra3d .u3d-curve');
+    out.hasSlider = !!sl;
+    if (sl) { sl.value = '1.9'; sl.dispatchEvent(new Event('input')); out.curv = window.BSISpectraUltra3D._engine.curvature; }
+    const t5 = window.BSISpectraUltra3D.topics[5] || {};
+    out.topicMode = t5.mode; out.topicId = t5.id;
+    return out;
+  });
+  vero('esiste il pulsante «🌌 Spaziotempo»', worm.hasBtn);
+  att('clic «Spaziotempo» → engine.mode = wormhole3d', 'wormhole3d', worm.mode);
+  vero('il pulsante Spaziotempo riceve la classe «on»', worm.on);
+  vero('esiste il cursore «Curvatura / Gola»', worm.hasSlider);
+  att('il cursore aggiorna engine.curvature', '1.9', worm.curv);
+  att("il 6º argomento è lo Spaziotempo/Wormhole", 'wormhole3d', worm.topicMode);
+  att("…con id spacetime_wormhole_3d", 'spacetime_wormhole_3d', worm.topicId);
+
   const arg = await pg.evaluate(() => {
     const sel = document.querySelector('#sultra3d .u3d-topic');
     const nOpts = sel.options.length;
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 5 argomenti", 5, arg.nOpts);
+  att("il selettore ha 6 argomenti", 6, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 
