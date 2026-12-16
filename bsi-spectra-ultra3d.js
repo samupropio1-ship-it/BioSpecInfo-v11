@@ -1,8 +1,8 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con sei
- * modalità reattive alla voce di Spectra, sei argomenti di spettroscopia/relatività e un quiz:
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con nove
+ * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più argomenti e un quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
  *   · cosmic     — flusso / risonanza a getti e scie (campo particellare 3D)
@@ -10,6 +10,12 @@
  *   · spectrum3d — spettro IR / ¹H-NMR / FID in 3D
  *   · wormhole3d — spaziotempo curvo / ponte di Einstein-Rosen (imbuto di Flamm, gola «throat»,
  *                  geodetiche e particelle relativistiche in transito; curvatura regolabile)
+ *   · lattice    — CHIMICA: reticolo cristallino ionico NaCl/FCC (ioni alternati, vibrazioni
+ *                  termiche, legami ai primi vicini, coordinazione 6)
+ *   · emwave     — FISICA: onda elettromagnetica trasversale (campi E ⊥ B in fase, vettori,
+ *                  propagazione)
+ *   · mathsurf   — MATEMATICA: superficie z = f(x,y) con punto di sella (paraboloide iperbolico
+ *                  x²−y², Hessiana indefinita)
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -122,6 +128,51 @@
       quiz: {
         q: "Quale caratteristica geometrica distingue un wormhole attraversabile (ponte di Einstein-Rosen regolarizzato) da un semplice pozzo gravitazionale?",
         opts: ["Una gola di raggio minimo (throat) che collega due regioni", "L'assenza totale di curvatura", "Un campo esclusivamente magnetico uniforme"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_reticolo_fcc",
+      category: "Chimica — Stato Solido",
+      title: "Reticolo Cristallino, Cella Elementare & Impacchettamento (NaCl / FCC)",
+      mode: "lattice",
+      summary:
+        "Cristallo ionico tipo salgemma (NaCl): ioni sodio e cloruro alternati su due reticoli cubici a facce centrate (FCC) interpenetranti, con vibrazioni termiche attorno all'equilibrio e legami ai primi vicini. Numero di coordinazione 6.",
+      voice:
+        "Nel cloruro di sodio gli ioni sodio e cloruro si dispongono in un reticolo cubico a facce centrate interpenetrante. Ogni ione ha numero di coordinazione sei, e l'agitazione termica fa vibrare gli ioni attorno alle loro posizioni di equilibrio.",
+      quiz: {
+        q: "Qual è il numero di coordinazione di ciascun ione nel reticolo del cloruro di sodio (NaCl)?",
+        opts: ["6", "4", "12"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_onda_em",
+      category: "Fisica — Elettromagnetismo",
+      title: "Onda Elettromagnetica: Campi E ⊥ B, Propagazione & Polarizzazione",
+      mode: "emwave",
+      summary:
+        "Onda trasversale con campo elettrico E e campo magnetico B oscillanti in fase, perpendicolari fra loro e alla direzione di propagazione. Nel vuoto viaggia alla velocità della luce c = 1/√(ε₀μ₀).",
+      voice:
+        "In un'onda elettromagnetica il campo elettrico e il campo magnetico oscillano in fase, perpendicolari fra loro e alla direzione di propagazione. Nel vuoto viaggiano alla velocità della luce, pari a uno diviso la radice del prodotto tra permittività e permeabilità del vuoto.",
+      quiz: {
+        q: "In un'onda elettromagnetica nel vuoto, come sono orientati i campi E e B rispetto alla direzione di propagazione?",
+        opts: ["Entrambi perpendicolari alla propagazione e fra loro (onda trasversale)", "Entrambi paralleli alla propagazione (onda longitudinale)", "E parallelo e B perpendicolare alla propagazione"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_sella_hessiana",
+      category: "Matematica — Analisi 2",
+      title: "Superfici z = f(x,y), Punti di Sella & Matrice Hessiana",
+      mode: "mathsurf",
+      summary:
+        "Paraboloide iperbolico z = x² − y²: nell'origine il gradiente si annulla ma la Hessiana è indefinita (autovalori di segno opposto), quindi è un punto di sella — né massimo né minimo. Lungo un asse la funzione cresce, lungo l'altro decresce.",
+      voice:
+        "La superficie z uguale a x quadro meno y quadro è un paraboloide iperbolico. Nell'origine il gradiente è nullo, ma la matrice hessiana è indefinita: lungo un asse la funzione cresce e lungo l'altro decresce. Si tratta di un punto di sella, né massimo né minimo.",
+      quiz: {
+        q: "Per la superficie z = x² − y², che tipo di punto critico si trova nell'origine?",
+        opts: ["Un punto di sella (Hessiana indefinita)", "Un minimo assoluto", "Un massimo locale"],
         ans: 0
       }
     }
@@ -330,6 +381,9 @@
     ctx.globalCompositeOperation = "lighter";
     this.drawStarfield(ctx, w, h, lvl);   // cielo di fondo con parallasse: profondità reale dietro ogni modalità
     if (this.mode === "wormhole3d") this.drawWormholeSpacetime3D(ctx, w, h, lvl);
+    else if (this.mode === "lattice") this.drawLattice3D(ctx, w, h, lvl);
+    else if (this.mode === "emwave") this.drawEMWave3D(ctx, w, h, lvl);
+    else if (this.mode === "mathsurf") this.drawMathSurf3D(ctx, w, h, lvl);
     else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
@@ -435,6 +489,116 @@
       var col = up < 0.25 ? "rgba(253, 186, 116, ALPHA)" : "rgba(125, 211, 252, ALPHA)";
       this.lume(ctx, pp.px, pp.py, Math.max(1.0, (1.6 + lvl) * pp.persp), col, pp.persp, lvl);
     }
+  };
+
+  // CHIMICA — Reticolo cristallino ionico (salgemma NaCl / FCC): 3×3×3 ioni alternati
+  // (cloruro grande e caldo, sodio piccolo e freddo) che vibrano termicamente attorno
+  // all'equilibrio, con legami ai primi vicini. L'ampiezza della vibrazione segue la voce.
+  Spectra3DEngine.prototype.drawLattice3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3;
+    var sp = 0.62, amp = 0.05 * (0.4 + lvl * 1.6), t = this.time, ions = [], ix, iy, iz;
+    for (ix = -1; ix <= 1; ix++) {
+      for (iy = -1; iy <= 1; iy++) {
+        for (iz = -1; iz <= 1; iz++) {
+          var ph = ix * 12.9 + iy * 7.3 + iz * 3.1;
+          var x = ix * sp + amp * Math.sin(t * 3.0 + ph);
+          var y = iy * sp + amp * Math.sin(t * 3.0 + ph + 2.1);
+          var z = iz * sp + amp * Math.sin(t * 3.0 + ph + 4.2);
+          ions.push({ ix: ix, iy: iy, iz: iz, p: this.project3D(x, y, z, w, h, scale), cl: (((ix + iy + iz) & 1) === 0) });
+        }
+      }
+    }
+    // Legami ai primi vicini (indici che differiscono di 1 su un solo asse)
+    ctx.strokeStyle = "rgba(148,163,184,0.32)"; ctx.lineWidth = 1.0;
+    for (var a = 0; a < ions.length; a++) {
+      for (var b2 = a + 1; b2 < ions.length; b2++) {
+        var A = ions[a], B = ions[b2];
+        if (Math.abs(A.ix - B.ix) + Math.abs(A.iy - B.iy) + Math.abs(A.iz - B.iz) === 1) {
+          ctx.beginPath(); ctx.moveTo(A.p.px, A.p.py); ctx.lineTo(B.p.px, B.p.py); ctx.stroke();
+        }
+      }
+    }
+    ions.sort(function (u, v) { return v.p.depth - u.p.depth; });
+    for (var i = 0; i < ions.length; i++) {
+      var io = ions[i];
+      var col = io.cl ? "rgba(253, 186, 116, ALPHA)" : "rgba(96, 165, 250, ALPHA)";
+      var rad = (io.cl ? 3.4 : 2.1) * io.p.persp * (1 + lvl * 0.2);
+      this.lume(ctx, io.p.px, io.p.py, Math.max(1.2, rad), col, io.p.persp, lvl);
+    }
+  };
+
+  // FISICA — Onda elettromagnetica trasversale: propagazione lungo x, campo elettrico E
+  // (ciano) sull'asse verticale y, campo magnetico B (arancio) in profondità z, in fase e
+  // ortogonali. Vettori campionati lungo il raggio; ampiezza reattiva alla voce.
+  Spectra3DEngine.prototype.drawEMWave3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32;
+    var amp = 0.55 * (1 + lvl * 0.5), kx = 3.2, wT = this.time * 2.4, i, p;
+    // Asse di propagazione
+    var a0 = this.project3D(-1.35, 0, 0, w, h, scale), a1 = this.project3D(1.35, 0, 0, w, h, scale);
+    ctx.strokeStyle = "rgba(148,163,184,0.5)"; ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.moveTo(a0.px, a0.py); ctx.lineTo(a1.px, a1.py); ctx.stroke();
+    // Campo E (verticale) — ciano
+    ctx.strokeStyle = "rgba(56,189,248,0.92)"; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (i = 0; i <= 80; i++) {
+      var xe = -1.3 + (i / 80) * 2.6;
+      p = this.project3D(xe, amp * Math.sin(kx * xe * Math.PI - wT), 0, w, h, scale);
+      if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+    }
+    ctx.stroke();
+    // Campo B (profondità) — arancio
+    ctx.strokeStyle = "rgba(251,146,60,0.92)"; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (i = 0; i <= 80; i++) {
+      var xb = -1.3 + (i / 80) * 2.6;
+      p = this.project3D(xb, 0, amp * Math.sin(kx * xb * Math.PI - wT), w, h, scale);
+      if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+    }
+    ctx.stroke();
+    // Vettori (stem) campionati su E e B
+    for (i = 0; i <= 16; i++) {
+      var xs = -1.3 + (i / 16) * 2.6;
+      var val = amp * Math.sin(kx * xs * Math.PI - wT);
+      var p0 = this.project3D(xs, 0, 0, w, h, scale);
+      var pe = this.project3D(xs, val, 0, w, h, scale);
+      var pb = this.project3D(xs, 0, val, w, h, scale);
+      ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.moveTo(p0.px, p0.py); ctx.lineTo(pe.px, pe.py); ctx.stroke();
+      ctx.strokeStyle = "rgba(251,146,60,0.45)";
+      ctx.beginPath(); ctx.moveTo(p0.px, p0.py); ctx.lineTo(pb.px, pb.py); ctx.stroke();
+      this.lume(ctx, pe.px, pe.py, 1.5 * pe.persp, "rgba(125,211,252,ALPHA)", pe.persp, lvl);
+      this.lume(ctx, pb.px, pb.py, 1.5 * pb.persp, "rgba(253,186,116,ALPHA)", pb.persp, lvl);
+    }
+  };
+
+  // MATEMATICA — Superficie z = f(x,y) con punto di sella: paraboloide iperbolico x²−y²
+  // reso come maglia (linee lungo x e lungo y). Nell'origine il gradiente è nullo ma la
+  // Hessiana è indefinita: punto di sella, evidenziato con un lume giallo.
+  Spectra3DEngine.prototype.drawMathSurf3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, N = 16, i, j, p;
+    var osc = 0.55 * (0.7 + 0.3 * Math.sin(this.time * 1.2)) * (1 + lvl * 0.3);
+    var f = function (x, y) { return (x * x - y * y) * osc; };
+    ctx.lineWidth = 1.1;
+    for (j = 0; j <= N; j++) {
+      var yv = (j / N) * 2 - 1;
+      ctx.beginPath();
+      for (i = 0; i <= N; i++) {
+        var xv = (i / N) * 2 - 1;
+        p = this.project3D(xv * 1.25, -f(xv, yv), yv * 1.25, w, h, scale);
+        if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+      }
+      ctx.strokeStyle = "rgba(96,165,250,0.5)"; ctx.stroke();
+    }
+    for (i = 0; i <= N; i++) {
+      var xv2 = (i / N) * 2 - 1;
+      ctx.beginPath();
+      for (j = 0; j <= N; j++) {
+        var yv2 = (j / N) * 2 - 1;
+        p = this.project3D(xv2 * 1.25, -f(xv2, yv2), yv2 * 1.25, w, h, scale);
+        if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+      }
+      ctx.strokeStyle = "rgba(52,211,153,0.42)"; ctx.stroke();
+    }
+    var ps = this.project3D(0, 0, 0, w, h, scale);
+    this.lume(ctx, ps.px, ps.py, 3.2 * ps.persp, "rgba(253,224,71,ALPHA)", ps.persp, 0.8 + lvl);
   };
 
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
@@ -553,6 +717,9 @@
         '<button type="button" class="u3d-m" data-m="pes3d">' + T("PES 3D", "PES 3D") + '</button>' +
         '<button type="button" class="u3d-m" data-m="spectrum3d">' + T("Spettro 3D", "Spectrum 3D") + '</button>' +
         '<button type="button" class="u3d-m" data-m="wormhole3d">' + T("🌌 Spaziotempo", "🌌 Spacetime") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="lattice">' + T("💎 Reticolo", "💎 Lattice") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="emwave">' + T("📡 Onda EM", "📡 EM Wave") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="mathsurf">' + T("📐 Sella 3D", "📐 Saddle 3D") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
       '</div>' +
       '<div class="u3d-curve-row">' +
@@ -722,8 +889,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Orbitali, onda 3D, getti, superficie di energia potenziale, spettro 3D e il nuovo Spaziotempo / Wormhole (curvatura gravitazionale, gola del ponte di Einstein-Rosen e geodetiche) che reagiscono alla voce di Spectra, con sei argomenti e un quiz. Si ruota con il dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
-        "Orbitals, 3D wave, jets, potential-energy surface, 3D spectrum and the new Spacetime / Wormhole (gravitational curvature, Einstein-Rosen bridge throat and geodesics) reacting to Spectra’s voice, with six topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
+        "Nove modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole (curvatura e gola del ponte di Einstein-Rosen), reticolo cristallino NaCl/FCC, onda elettromagnetica E⊥B e superficie z=f(x,y) col punto di sella — con argomenti parlati e quiz. Si ruota con il dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Nine 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole (curvature and Einstein-Rosen bridge throat), NaCl/FCC crystal lattice, E⊥B electromagnetic wave and z=f(x,y) surface with a saddle point — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }

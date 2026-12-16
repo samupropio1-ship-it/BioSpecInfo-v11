@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 6 argomenti di spettroscopia/relatività', 6, api.topics);
+  att('espone 9 argomenti (chimica, fisica, matematica, relatività)', 9, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 6 pulsanti di modalità', 6, vis.nModi);
+  att('ci sono 9 pulsanti di modalità', 9, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -138,13 +138,46 @@ function vero(d, c) { att(d, true, !!c); }
   att("il 6º argomento è lo Spaziotempo/Wormhole", 'wormhole3d', worm.topicMode);
   att("…con id spacetime_wormhole_3d", 'spacetime_wormhole_3d', worm.topicId);
 
+  // Tre nuove modalità, una per ciascuna materia: chimica (reticolo), fisica (onda EM), matematica (sella)
+  const tre = await pg.evaluate(() => {
+    const out = {};
+    const click = function (m) { const b = document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]'); if (b) { b.click(); return window.BSISpectraUltra3D._engine.mode; } return 'NO-BTN'; };
+    out.lattice = click('lattice');
+    out.emwave = click('emwave');
+    out.mathsurf = click('mathsurf');
+    const tp = window.BSISpectraUltra3D.topics;
+    out.ids = [tp[6] && tp[6].id, tp[7] && tp[7].id, tp[8] && tp[8].id].join(',');
+    out.modes = [tp[6] && tp[6].mode, tp[7] && tp[7].mode, tp[8] && tp[8].mode].join(',');
+    return out;
+  });
+  att('clic «💎 Reticolo» (CHIMICA) → engine.mode = lattice', 'lattice', tre.lattice);
+  att('clic «📡 Onda EM» (FISICA) → engine.mode = emwave', 'emwave', tre.emwave);
+  att('clic «📐 Sella 3D» (MATEMATICA) → engine.mode = mathsurf', 'mathsurf', tre.mathsurf);
+  att('gli argomenti 7-8-9 sono chimica/fisica/matematica', 'chem_reticolo_fcc,phys_onda_em,math_sella_hessiana', tre.ids);
+  att('…mappati sulle tre nuove modalità', 'lattice,emwave,mathsurf', tre.modes);
+
+  // Ciascuna nuova modalità disegna davvero (pixel non uniformi)
+  const disegnaTre = await pg.evaluate(async () => {
+    const c = document.querySelector('#sultra3d canvas.u3d-stage'), g = c.getContext('2d');
+    const varianza = () => {
+      const cw = Math.floor(c.width), ch = Math.floor(c.height);
+      const d = g.getImageData(Math.floor(cw * 0.25), Math.floor(ch * 0.25), Math.floor(cw * 0.5), Math.floor(ch * 0.5)).data;
+      let min = 1e9, max = -1e9; for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < min) min = v; if (v > max) max = v; } return max - min;
+    };
+    const prova = (m) => new Promise(res => { document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]').click(); setTimeout(() => res(varianza() > 30), 900); });
+    return { lattice: await prova('lattice'), emwave: await prova('emwave'), mathsurf: await prova('mathsurf') };
+  });
+  vero('la modalità Reticolo disegna (pixel non uniformi)', disegnaTre.lattice);
+  vero('la modalità Onda EM disegna (pixel non uniformi)', disegnaTre.emwave);
+  vero('la modalità Sella 3D disegna (pixel non uniformi)', disegnaTre.mathsurf);
+
   const arg = await pg.evaluate(() => {
     const sel = document.querySelector('#sultra3d .u3d-topic');
     const nOpts = sel.options.length;
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 6 argomenti", 6, arg.nOpts);
+  att("il selettore ha 9 argomenti", 9, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 
