@@ -7,6 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v312] — 2026-12-16
+
+**🌌 Spectra Ultra-3D: nuova modalità Spaziotempo / Wormhole 3D (relatività)**
+
+La sezione «🧊 Spectra Ultra-3D» guadagna una sesta modalità, **🌌 Spaziotempo**, portando nell'app
+il modulo Ultra-3D v9.0 caricato dall'autore — integrato **nativamente**, senza doppioni: nessun
+secondo motore (vocale o grafico), nessun pannello flottante, nessuna cattura globale dei clic.
+Tutto vive dentro la scheda esistente e passa dalla voce dell'app (`BSISpectraLive.parla`) e dal
+motore d'animazione comune (`BSIFisica.anima`: rispetta «riduci movimento», si ferma fuori vista).
+
+- **Metrica curva a imbuto (imbuto di Flamm)** con **gola di strozzamento (throat)** pulsante,
+  resa con anelli (paralleli) e meridiani (geodetiche) che scendono nel pozzo.
+- **Particelle relativistiche in transito** che accelerano verso la gola e virano dal blu freddo
+  all'arancio caldo man mano che si avvicinano — tutto sincronizzato con il livello vocale di Spectra.
+- **Cursore «Curvatura / Gola»** per regolare in tempo reale profondità del pozzo e raggio della gola.
+- Reattività alla voce, camera orbitale col dito/mouse, zoom con la rotellina, parallasse del cielo
+  stellato e **bloom additivo** (le linee luminose si sommano, come il lensing di una lente
+  gravitazionale), coerenti con le altre cinque modalità.
+- Nuovo **6º argomento** «Curvatura Gravitazionale, Pozzo di Potenziale & Ponte Wormhole» con testo
+  parlato e quiz (ponte di Einstein-Rosen).
+
+Il banco `test_spectraultra3d` è stato esteso a **35 controlli** (sei modalità, sei argomenti,
+il cursore di curvatura e la nuova modalità Spaziotempo). Conteggi invariati: 236 sezioni, 835 file,
+137 banchi.
+
+---
 ## [bsi-v311] — 2026-12-16
 
 **🎙️ Il pannello della chiave vocale ora si apre davvero (era dietro l'hub)**
