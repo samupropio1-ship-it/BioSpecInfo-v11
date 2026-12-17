@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 18 argomenti (chimica, fisica, matematica, relatività)', 18, api.topics);
+  att('espone 27 argomenti (chimica, fisica, matematica, relatività)', 27, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 18 pulsanti di modalità', 18, vis.nModi);
+  att('ci sono 27 pulsanti di modalità', 27, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -213,13 +213,55 @@ function vero(d, c) { att(d, true, !!c); }
   vero('la modalità Toro disegna (pixel non uniformi)', disegnaNove.torus);
   vero('la modalità Möbius disegna (pixel non uniformi)', disegnaNove.mobius);
 
+  // Altre nove modalità avanzate (3 per materia): chimica (fullerene, DNA, diamante),
+  // fisica (pendoli, campo E, gas cinetico), matematica (Fibonacci, nodo, elicoide)
+  const extra = await pg.evaluate(() => {
+    const out = {};
+    const click = function (m) { const b = document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]'); if (b) { b.click(); return window.BSISpectraUltra3D._engine.mode; } return 'NO-BTN'; };
+    const modi = ['fullerene', 'dna', 'diamond', 'pendulum', 'efield', 'gas', 'fibonacci', 'knot', 'helicoid'];
+    out.setMode = modi.map(function (m) { return click(m) === m; }).every(Boolean);
+    const tp = window.BSISpectraUltra3D.topics;
+    out.ids = [tp[18], tp[19], tp[20], tp[21], tp[22], tp[23], tp[24], tp[25], tp[26]].map(function (t) { return t && t.id; }).join(',');
+    out.modes = [tp[18], tp[19], tp[20], tp[21], tp[22], tp[23], tp[24], tp[25], tp[26]].map(function (t) { return t && t.mode; }).join(',');
+    return out;
+  });
+  vero('i 9 nuovi pulsanti (fullerene…elicoide) impostano la modalità giusta', extra.setMode);
+  att('gli argomenti 19-27 hanno gli id attesi (chimica/fisica/matematica)',
+    'chem_fullerene_c60,chem_dna_elica,chem_diamante_reticolo,phys_pendoli_onda,phys_campo_elettrico,phys_gas_cinetico,math_fibonacci_aurea,math_nodo_trifoglio,math_elicoide_minima', extra.ids);
+  att('…mappati sulle 9 nuove modalità',
+    'fullerene,dna,diamond,pendulum,efield,gas,fibonacci,knot,helicoid', extra.modes);
+
+  // Ognuna delle 9 nuove modalità disegna davvero (pixel non uniformi)
+  const disegnaExtra = await pg.evaluate(async () => {
+    const c = document.querySelector('#sultra3d canvas.u3d-stage'), g = c.getContext('2d');
+    const varianza = () => {
+      const cw = Math.floor(c.width), ch = Math.floor(c.height);
+      const d = g.getImageData(Math.floor(cw * 0.2), Math.floor(ch * 0.2), Math.floor(cw * 0.6), Math.floor(ch * 0.6)).data;
+      let min = 1e9, max = -1e9; for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < min) min = v; if (v > max) max = v; } return max - min;
+    };
+    const prova = (m) => new Promise(res => { document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]').click(); setTimeout(() => res(varianza() > 30), 850); });
+    const modi = ['fullerene', 'dna', 'diamond', 'pendulum', 'efield', 'gas', 'fibonacci', 'knot', 'helicoid'];
+    const r = {};
+    for (const m of modi) r[m] = await prova(m);
+    return r;
+  });
+  vero('la modalità Fullerene C₆₀ disegna (pixel non uniformi)', disegnaExtra.fullerene);
+  vero('la modalità DNA disegna (pixel non uniformi)', disegnaExtra.dna);
+  vero('la modalità Diamante disegna (pixel non uniformi)', disegnaExtra.diamond);
+  vero('la modalità Pendoli disegna (pixel non uniformi)', disegnaExtra.pendulum);
+  vero('la modalità Campo E disegna (pixel non uniformi)', disegnaExtra.efield);
+  vero('la modalità Gas cinetico disegna (pixel non uniformi)', disegnaExtra.gas);
+  vero('la modalità Fibonacci disegna (pixel non uniformi)', disegnaExtra.fibonacci);
+  vero('la modalità Nodo 3D disegna (pixel non uniformi)', disegnaExtra.knot);
+  vero('la modalità Elicoide disegna (pixel non uniformi)', disegnaExtra.helicoid);
+
   const arg = await pg.evaluate(() => {
     const sel = document.querySelector('#sultra3d .u3d-topic');
     const nOpts = sel.options.length;
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 18 argomenti", 18, arg.nOpts);
+  att("il selettore ha 27 argomenti", 27, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 

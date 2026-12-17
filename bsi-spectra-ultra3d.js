@@ -1,7 +1,7 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con diciotto
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con ventisette
  * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più argomenti e un quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
@@ -25,6 +25,15 @@
  *   · lorenz     — MATEMATICA: attrattore di Lorenz (caos deterministico, effetto farfalla)
  *   · torus      — MATEMATICA: toro parametrico (curvatura gaussiana variabile)
  *   · mobius     — MATEMATICA: nastro di Möbius (superficie non orientabile, bordo unico)
+ *   · fullerene  — CHIMICA: fullerene C₆₀ (gabbia di 60 atomi, allotropo del carbonio)
+ *   · dna        — CHIMICA: doppia elica del DNA (basi appaiate, legami a idrogeno)
+ *   · diamond    — CHIMICA: reticolo del diamante (carbonio sp³, rete covalente tetraedrica)
+ *   · pendulum   — FISICA: onde di pendoli (periodi diversi, battimenti, T=2π√(L/g))
+ *   · efield     — FISICA: campo elettrico di dipolo (linee + → −, legge di Coulomb)
+ *   · gas        — FISICA: teoria cinetica dei gas (urti elastici, Ec media ∝ T)
+ *   · fibonacci  — MATEMATICA: spirale aurea / fillotassi (angolo aureo, numeri di Fibonacci)
+ *   · knot       — MATEMATICA: nodo trifoglio (nodo toroidale non banale, teoria dei nodi)
+ *   · helicoid   — MATEMATICA: elicoide (superficie minima, curvatura media nulla)
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -319,6 +328,141 @@
         opts: ["Una faccia e un bordo", "Due facce e due bordi", "Due facce e un bordo"],
         ans: 0
       }
+    },
+    {
+      id: "chem_fullerene_c60",
+      category: "Chimica — Nanomateriali & Allotropi",
+      title: "Fullerene C₆₀, Allotropi del Carbonio & Gabbia Buckminster",
+      mode: "fullerene",
+      summary:
+        "Il buckminsterfullerene C₆₀ è una gabbia quasi sferica di 60 atomi di carbonio sp² disposti in 20 esagoni e 12 pentagoni (come un pallone da calcio): un allotropo molecolare del carbonio accanto a grafite, diamante e grafene.",
+      voice:
+        "Il fullerene C sessanta è una gabbia chiusa di sessanta atomi di carbonio, disposti in venti esagoni e dodici pentagoni come un pallone da calcio. È un allotropo molecolare del carbonio, accanto alla grafite, al diamante e al grafene.",
+      quiz: {
+        q: "Da quanti atomi di carbonio è formata la gabbia del buckminsterfullerene C₆₀?",
+        opts: ["60", "12", "100"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_dna_elica",
+      category: "Chimica — Biochimica",
+      title: "DNA: Doppia Elica, Appaiamento di Basi & Legami a Idrogeno",
+      mode: "dna",
+      summary:
+        "Il DNA è una doppia elica antiparallela: due filamenti di zucchero-fosfato avvolti, con le basi azotate appaiate al centro (A–T con due legami a idrogeno, G–C con tre). Il passo dell'elica è di circa 3,4 nm ogni 10 paia di basi.",
+      voice:
+        "Il D N A è una doppia elica formata da due filamenti antiparalleli di zucchero e fosfato. Le basi azotate si appaiano al centro: adenina con timina tramite due legami a idrogeno, guanina con citosina tramite tre legami a idrogeno.",
+      quiz: {
+        q: "Nel DNA, quanti legami a idrogeno uniscono la coppia guanina–citosina (G–C)?",
+        opts: ["3", "2", "1"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_diamante_reticolo",
+      category: "Chimica — Stato Solido & Allotropi",
+      title: "Diamante: Reticolo Cubico, Carbonio sp³ & Rete Covalente",
+      mode: "diamond",
+      summary:
+        "Nel diamante ogni atomo di carbonio è ibridato sp³ e legato covalentemente ad altri quattro in geometria tetraedrica, formando un reticolo cubico tridimensionale (diamond cubic). La rete covalente continua spiega durezza estrema e alto punto di fusione.",
+      voice:
+        "Nel diamante ogni atomo di carbonio è ibridato s p tre ed è legato in modo covalente ad altri quattro atomi, con geometria tetraedrica. Si forma così una rete covalente tridimensionale continua, che rende il diamante estremamente duro.",
+      quiz: {
+        q: "Quanti legami covalenti forma ciascun atomo di carbonio nel reticolo del diamante?",
+        opts: ["4 (tetraedrico, sp³)", "3 (planare, sp²)", "6 (ottaedrico)"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_pendoli_onda",
+      category: "Fisica — Oscillazioni & Moto Armonico",
+      title: "Onde di Pendoli, Periodo T = 2π√(L/g) & Battimenti",
+      mode: "pendulum",
+      summary:
+        "Una fila di pendoli di lunghezza crescente ha periodi leggermente diversi (T = 2π√(L/g)). Partiti insieme, si sfasano progressivamente creando onde viaggianti, serpentine e momenti di ricompattamento: un effetto di battimento fra oscillatori armonici.",
+      voice:
+        "Una fila di pendoli di lunghezza crescente ha periodi leggermente diversi, perché il periodo dipende dalla radice della lunghezza. Partendo insieme, i pendoli si sfasano e si ricompongono creando onde viaggianti, un effetto di battimento tra oscillatori armonici.",
+      quiz: {
+        q: "Da cosa dipende il periodo di un pendolo semplice secondo T = 2π√(L/g)?",
+        opts: ["Dalla lunghezza L (non dalla massa)", "Dalla massa del pendolo", "Dall'ampiezza iniziale, sempre"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_campo_elettrico",
+      category: "Fisica — Elettrostatica",
+      title: "Campo Elettrico di un Dipolo, Linee di Campo & Legge di Coulomb",
+      mode: "efield",
+      summary:
+        "Due cariche opposte (+ e −) generano un campo elettrico le cui linee partono dalla carica positiva e terminano sulla negativa (a differenza del campo magnetico, a linee chiuse). L'intensità segue la legge di Coulomb, proporzionale a 1/r².",
+      voice:
+        "Due cariche elettriche opposte formano un dipolo. Le linee del campo elettrico partono dalla carica positiva e terminano sulla carica negativa, a differenza del campo magnetico che ha linee chiuse. L'intensità segue la legge di Coulomb e diminuisce con il quadrato della distanza.",
+      quiz: {
+        q: "Dove iniziano e dove terminano le linee del campo elettrico di un dipolo?",
+        opts: ["Partono dalla carica + e terminano sulla −", "Sono linee chiuse senza inizio né fine", "Partono dalla − e terminano sulla +"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_gas_cinetico",
+      category: "Fisica — Termodinamica & Teoria Cinetica",
+      title: "Teoria Cinetica dei Gas, Energia Cinetica Media & Temperatura",
+      mode: "gas",
+      summary:
+        "In un gas ideale le molecole si muovono in modo casuale e urtano elasticamente le pareti, generando la pressione. L'energia cinetica media è proporzionale alla temperatura assoluta: ½m⟨v²⟩ = (3/2)k_BT. Scaldando il gas, le particelle vanno più veloci.",
+      voice:
+        "Secondo la teoria cinetica, in un gas ideale le molecole si muovono a caso e urtano elasticamente le pareti del contenitore, generando la pressione. L'energia cinetica media delle molecole è proporzionale alla temperatura assoluta: più alta è la temperatura, più veloci sono le particelle.",
+      quiz: {
+        q: "Nella teoria cinetica dei gas, a cosa è proporzionale l'energia cinetica media delle molecole?",
+        opts: ["Alla temperatura assoluta T", "Alla pressione soltanto", "Al volume del contenitore"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_fibonacci_aurea",
+      category: "Matematica — Teoria dei Numeri & Sezione Aurea",
+      title: "Successione di Fibonacci, Angolo Aureo & Fillotassi",
+      mode: "fibonacci",
+      summary:
+        "Disponendo i punti con incremento angolare pari all'angolo aureo (≈137,5°, legato a φ = (1+√5)/2) si ottiene la spirale fillotattica di girasoli e pigne: l'impacchettamento più uniforme, in cui il numero delle spirali segue la successione di Fibonacci.",
+      voice:
+        "Disponendo i semi con un incremento angolare pari all'angolo aureo, circa centotrentasette gradi e mezzo, si ottiene la spirale che vediamo nei girasoli e nelle pigne. È l'impacchettamento più uniforme, e il numero delle spirali segue la successione di Fibonacci.",
+      quiz: {
+        q: "A quale costante è legato l'angolo aureo (≈137,5°) usato nella fillotassi?",
+        opts: ["Alla sezione aurea φ = (1+√5)/2", "Al numero π soltanto", "Al numero di Nepero e"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_nodo_trifoglio",
+      category: "Matematica — Teoria dei Nodi & Topologia",
+      title: "Nodi Toroidali, Nodo Trifoglio & Invarianti Topologici",
+      mode: "knot",
+      summary:
+        "Il nodo trifoglio è il più semplice nodo non banale: una curva chiusa nello spazio che non può essere districata in un cerchio senza tagliarla. È un nodo toroidale (p=2, q=3) e si distingue dagli altri tramite invarianti topologici come il polinomio di Jones.",
+      voice:
+        "Il nodo trifoglio è il nodo non banale più semplice: una curva chiusa nello spazio che non si può sciogliere in un cerchio senza tagliarla. È un nodo toroidale di tipo due-tre, e si riconosce attraverso invarianti topologici come il polinomio di Jones.",
+      quiz: {
+        q: "Cosa rende il nodo trifoglio un nodo «non banale»?",
+        opts: ["Non può essere districato in un cerchio senza tagliarlo", "È identico a una circonferenza", "Ha due componenti separate"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_elicoide_minima",
+      category: "Matematica — Geometria Differenziale & Superfici Minime",
+      title: "Elicoide, Superfici Minime & Curvatura Media Nulla",
+      mode: "helicoid",
+      summary:
+        "L'elicoide è una superficie rigata generata da una retta che ruota e trasla lungo un asse (come una scala a chiocciola). È una superficie minima (curvatura media H = 0 in ogni punto), come una pellicola di sapone, ed è localmente isometrica alla catenoide.",
+      voice:
+        "L'elicoide è una superficie generata da una retta che ruota e si sposta lungo un asse, come una scala a chiocciola. È una superficie minima, con curvatura media nulla in ogni punto, proprio come una pellicola di sapone. È localmente isometrica alla catenoide.",
+      quiz: {
+        q: "Quale proprietà caratterizza una superficie minima come l'elicoide?",
+        opts: ["Curvatura media nulla (H = 0) in ogni punto", "Curvatura gaussiana sempre positiva", "Area infinita per definizione"],
+        ans: 0
+      }
     }
   ];
 
@@ -357,7 +501,7 @@
   function Spectra3DEngine(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius
+    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius|fullerene|dna|diamond|pendulum|efield|gas|fibonacci|knot|helicoid
     this.time = 0;
     this.curvature = 1.15; // Spaziotempo/Wormhole: profondità del pozzo e raggio della gola (throat)
 
@@ -537,6 +681,15 @@
     else if (this.mode === "lorenz") this.drawLorenz3D(ctx, w, h, lvl);
     else if (this.mode === "torus") this.drawTorus3D(ctx, w, h, lvl);
     else if (this.mode === "mobius") this.drawMobius3D(ctx, w, h, lvl);
+    else if (this.mode === "fullerene") this.drawFullerene3D(ctx, w, h, lvl);
+    else if (this.mode === "dna") this.drawDNA3D(ctx, w, h, lvl);
+    else if (this.mode === "diamond") this.drawDiamond3D(ctx, w, h, lvl);
+    else if (this.mode === "pendulum") this.drawPendulumWave3D(ctx, w, h, lvl);
+    else if (this.mode === "efield") this.drawEField3D(ctx, w, h, lvl);
+    else if (this.mode === "gas") this.drawKineticGas3D(ctx, w, h, lvl);
+    else if (this.mode === "fibonacci") this.drawFibonacci3D(ctx, w, h, lvl);
+    else if (this.mode === "knot") this.drawKnot3D(ctx, w, h, lvl);
+    else if (this.mode === "helicoid") this.drawHelicoid3D(ctx, w, h, lvl);
     else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
@@ -999,6 +1152,206 @@
     }
   };
 
+  // CHIMICA — Fullerene C₆₀ (buckminsterfullerene): gabbia quasi sferica di 60 atomi di carbonio
+  // su una sfera (distribuzione di Fibonacci), con gli spigoli verso i vicini più prossimi.
+  // La topologia (reticolo calcolato una volta) resta in cache.
+  Spectra3DEngine.prototype.drawFullerene3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j;
+    if (!this.fuller) {
+      var N = 60, V = [], ga = Math.PI * (3 - Math.sqrt(5));
+      for (i = 0; i < N; i++) { var yy = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(Math.max(0, 1 - yy * yy)), th = ga * i; V.push([rr * Math.cos(th), yy, rr * Math.sin(th)]); }
+      var edges = [], seen = {};
+      for (i = 0; i < N; i++) {
+        var ds = [];
+        for (j = 0; j < N; j++) if (j !== i) { var dx = V[i][0] - V[j][0], dy = V[i][1] - V[j][1], dz = V[i][2] - V[j][2]; ds.push([dx * dx + dy * dy + dz * dz, j]); }
+        ds.sort(function (a, b) { return a[0] - b[0]; });
+        for (var kk = 0; kk < 3; kk++) { var jj = ds[kk][1], key = i < jj ? i + "-" + jj : jj + "-" + i; if (!seen[key]) { seen[key] = 1; edges.push([i, jj]); } }
+      }
+      this.fuller = { V: V, edges: edges };
+    }
+    var F = this.fuller, R = 1.05 * (1 + lvl * 0.12), pr = [];
+    for (i = 0; i < F.V.length; i++) pr.push(this.project3D(F.V[i][0] * R, F.V[i][1] * R, F.V[i][2] * R, w, h, scale));
+    ctx.strokeStyle = "rgba(148,163,184,0.5)"; ctx.lineWidth = 1.0;
+    for (i = 0; i < F.edges.length; i++) { var a = pr[F.edges[i][0]], b = pr[F.edges[i][1]]; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke(); }
+    var order = pr.map(function (p) { return p; }); order.sort(function (a, b) { return b.depth - a.depth; });
+    for (i = 0; i < order.length; i++) { var p = order[i]; this.lume(ctx, p.px, p.py, Math.max(1.0, 2.0 * p.persp * (1 + lvl * 0.2)), "rgba(45,212,191,ALPHA)", p.persp, lvl); }
+  };
+
+  // CHIMICA — DNA: doppia elica antiparallela (due filamenti zucchero-fosfato avvolti) con le
+  // coppie di basi come traversi al centro. I filamenti ruotano; le basi brillano in giallo.
+  Spectra3DEngine.prototype.drawDNA3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, self = this;
+    var turns = 2.3, N = 80, Rh = 0.5, H = 1.5, spin = this.time * 0.5;
+    var strand = function (ph) { var pts = []; for (var q = 0; q <= N; q++) { var t = q / N, ang = t * turns * Math.PI * 2 + spin + ph, y = (t - 0.5) * H * 2; pts.push([Rh * Math.cos(ang), y, Rh * Math.sin(ang)]); } return pts; };
+    var s1 = strand(0), s2 = strand(Math.PI);
+    ctx.strokeStyle = "rgba(148,163,184,0.4)"; ctx.lineWidth = 1.0;
+    for (i = 0; i <= N; i += 5) {
+      var a = this.project3D(s1[i][0], s1[i][1], s1[i][2], w, h, scale), b = this.project3D(s2[i][0], s2[i][1], s2[i][2], w, h, scale);
+      ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+      var pm = this.project3D((s1[i][0] + s2[i][0]) / 2, (s1[i][1] + s2[i][1]) / 2, (s1[i][2] + s2[i][2]) / 2, w, h, scale);
+      this.lume(ctx, pm.px, pm.py, Math.max(0.9, 1.6 * pm.persp), "rgba(253,224,71,ALPHA)", pm.persp, lvl);
+    }
+    var drawStrand = function (pts, col) { ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath(); for (var q = 0; q < pts.length; q++) { var p = self.project3D(pts[q][0], pts[q][1], pts[q][2], w, h, scale); if (q === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); } ctx.stroke(); };
+    drawStrand(s1, "rgba(56,189,248,0.85)");
+    drawStrand(s2, "rgba(251,146,60,0.8)");
+    for (i = 0; i <= N; i += 4) {
+      var p1 = this.project3D(s1[i][0], s1[i][1], s1[i][2], w, h, scale), p2 = this.project3D(s2[i][0], s2[i][1], s2[i][2], w, h, scale);
+      this.lume(ctx, p1.px, p1.py, Math.max(1.0, 1.8 * p1.persp), "rgba(125,211,252,ALPHA)", p1.persp, lvl);
+      this.lume(ctx, p2.px, p2.py, Math.max(1.0, 1.8 * p2.persp), "rgba(253,186,116,ALPHA)", p2.persp, lvl);
+    }
+  };
+
+  // CHIMICA — Diamante: motivo del reticolo cubico (diamond cubic) con carbonio sp³ legato a
+  // quattro vicini tetraedrici. Atomi e legami (a distanza √3·a/4) calcolati una volta; lieve
+  // vibrazione termica reattiva alla voce.
+  Spectra3DEngine.prototype.drawDiamond3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, j;
+    if (!this.diamond) {
+      var base = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0], [0.25, 0.25, 0.25], [0.25, 0.75, 0.75], [0.75, 0.25, 0.75], [0.75, 0.75, 0.25]];
+      var extra = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+      var A = base.concat(extra).map(function (p) { return [p[0] - 0.5, p[1] - 0.5, p[2] - 0.5]; });
+      var edges = [], bond = Math.sqrt(3) / 4;
+      for (i = 0; i < A.length; i++) for (j = i + 1; j < A.length; j++) { var dx = A[i][0] - A[j][0], dy = A[i][1] - A[j][1], dz = A[i][2] - A[j][2], d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (Math.abs(d - bond) < 0.03) edges.push([i, j]); }
+      this.diamond = { A: A, edges: edges };
+    }
+    var D = this.diamond, R = 1.5 * (1 + lvl * 0.1), jit = 0.015 * (0.3 + lvl * 1.4), t = this.time, self = this;
+    var pr = D.A.map(function (p, ix) { return self.project3D((p[0] + jit * Math.sin(t * 3 + ix)) * R, (p[1] + jit * Math.sin(t * 3 + ix + 2)) * R, (p[2] + jit * Math.sin(t * 3 + ix + 4)) * R, w, h, scale); });
+    ctx.strokeStyle = "rgba(148,163,184,0.45)"; ctx.lineWidth = 1.3;
+    for (i = 0; i < D.edges.length; i++) { var a = pr[D.edges[i][0]], b = pr[D.edges[i][1]]; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke(); }
+    var order = pr.slice(); order.sort(function (a, b) { return b.depth - a.depth; });
+    for (i = 0; i < order.length; i++) { var p = order[i]; this.lume(ctx, p.px, p.py, Math.max(1.1, 2.4 * p.persp * (1 + lvl * 0.2)), "rgba(226,232,240,ALPHA)", p.persp, lvl); }
+  };
+
+  // FISICA — Onde di pendoli: fila di pendoli di lunghezza crescente (T ∝ √L), sospesi a una
+  // barra; partono in fase e, sfasandosi, creano onde viaggianti e ricompattamenti.
+  Spectra3DEngine.prototype.drawPendulumWave3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i;
+    var Np = 15, t = this.time * (1 + lvl * 0.3), barY = -0.9;
+    var b0 = this.project3D(-1.1, barY, 0, w, h, scale), b1 = this.project3D(1.1, barY, 0, w, h, scale);
+    ctx.strokeStyle = "rgba(148,163,184,0.5)"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(b0.px, b0.py); ctx.lineTo(b1.px, b1.py); ctx.stroke();
+    var bobs = [];
+    for (i = 0; i < Np; i++) {
+      var x0 = -1.0 + (i / (Np - 1)) * 2.0, len = 0.75 + i * 0.035, freq = 1.1 * Math.sqrt(0.9 / len);
+      var ang = 0.5 * Math.sin(t * freq), bz = len * Math.sin(ang), by = barY + len * Math.cos(ang);
+      var pivot = this.project3D(x0, barY, 0, w, h, scale), bob = this.project3D(x0, by, bz, w, h, scale);
+      ctx.strokeStyle = "rgba(100,116,139,0.5)"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(pivot.px, pivot.py); ctx.lineTo(bob.px, bob.py); ctx.stroke();
+      bobs.push({ p: bob, hue: i / Np });
+    }
+    bobs.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < bobs.length; i++) { var bb = bobs[i], col = bb.hue < 0.5 ? "rgba(56,189,248,ALPHA)" : "rgba(167,139,250,ALPHA)"; this.lume(ctx, bb.p.px, bb.p.py, Math.max(1.3, 2.6 * bb.p.persp * (1 + lvl * 0.2)), col, bb.p.persp, lvl); }
+  };
+
+  // FISICA — Campo elettrico di un dipolo: linee di campo tracciate numericamente (integrazione
+  // lungo E) dalla carica + (rossa) alla carica − (blu). Linee aperte, non chiuse: ∇×E=0, E=−∇V.
+  Spectra3DEngine.prototype.drawEField3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, k, m;
+    var qp = [-0.55, 0, 0], qn = [0.55, 0, 0];
+    var Efield = function (x, y, z) {
+      var r1x = x - qp[0], r1y = y - qp[1], r1z = z - qp[2], d1 = Math.pow(r1x * r1x + r1y * r1y + r1z * r1z, 1.5) + 1e-4;
+      var r2x = x - qn[0], r2y = y - qn[1], r2z = z - qn[2], d2 = Math.pow(r2x * r2x + r2y * r2y + r2z * r2z, 1.5) + 1e-4;
+      return [r1x / d1 - r2x / d2, r1y / d1 - r2y / d2, r1z / d1 - r2z / d2];
+    };
+    var nLines = 5, nAz = 4;
+    ctx.lineWidth = 1.0; ctx.strokeStyle = "rgba(96,165,250,0.5)";
+    for (m = 0; m < nAz; m++) {
+      var az = (m / nAz) * Math.PI * 2 + this.time * 0.1;
+      for (k = 0; k < nLines; k++) {
+        var cone = (k + 0.5) / nLines * Math.PI, rad = 0.14 * Math.sin(cone);
+        var x = qp[0] + 0.14 * Math.cos(cone), y = rad * Math.cos(az), z = rad * Math.sin(az);
+        ctx.beginPath(); var p0 = this.project3D(x, y, z, w, h, scale); ctx.moveTo(p0.px, p0.py);
+        for (i = 0; i < 120; i++) {
+          var E = Efield(x, y, z), mag = Math.sqrt(E[0] * E[0] + E[1] * E[1] + E[2] * E[2]) + 1e-6, st = 0.035;
+          x += E[0] / mag * st; y += E[1] / mag * st; z += E[2] / mag * st;
+          var p = this.project3D(x, y, z, w, h, scale); ctx.lineTo(p.px, p.py);
+          var dn = (x - qn[0]) * (x - qn[0]) + (y - qn[1]) * (y - qn[1]) + (z - qn[2]) * (z - qn[2]);
+          if (dn < 0.02 || (x * x + y * y + z * z) > 9) break;
+        }
+        ctx.stroke();
+      }
+    }
+    var pp = this.project3D(qp[0], qp[1], qp[2], w, h, scale), pn = this.project3D(qn[0], qn[1], qn[2], w, h, scale);
+    this.lume(ctx, pp.px, pp.py, Math.max(2, 4 * pp.persp * (1 + lvl * 0.3)), "rgba(248,113,113,ALPHA)", pp.persp, 0.9 + lvl);
+    this.lume(ctx, pn.px, pn.py, Math.max(2, 4 * pn.persp * (1 + lvl * 0.3)), "rgba(56,189,248,ALPHA)", pn.persp, 0.9 + lvl);
+  };
+
+  // FISICA — Teoria cinetica dei gas: molecole in moto casuale che urtano elasticamente le
+  // pareti di un cubo; la velocità (energia cinetica media ∝ T) cresce con il livello vocale.
+  Spectra3DEngine.prototype.drawKineticGas3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.34, i, self = this;
+    if (!this.gas) {
+      this.gas = []; var ss = 12345, rnd = function () { ss = (ss * 1664525 + 1013904223) >>> 0; return ss / 4294967296; };
+      for (i = 0; i < 40; i++) this.gas.push({ x: rnd() * 1.6 - 0.8, y: rnd() * 1.6 - 0.8, z: rnd() * 1.6 - 0.8, vx: rnd() - 0.5, vy: rnd() - 0.5, vz: rnd() - 0.5 });
+    }
+    var G = this.gas, L = 0.85, spd = 0.01 + lvl * 0.03;
+    var C = [[-L, -L, -L], [L, -L, -L], [L, L, -L], [-L, L, -L], [-L, -L, L], [L, -L, L], [L, L, L], [-L, L, L]];
+    var Ed = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    var cp = C.map(function (p) { return self.project3D(p[0], p[1], p[2], w, h, scale); });
+    ctx.strokeStyle = "rgba(148,163,184,0.4)"; ctx.lineWidth = 1.0;
+    for (i = 0; i < Ed.length; i++) { var a = cp[Ed[i][0]], b = cp[Ed[i][1]]; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke(); }
+    var drawn = [];
+    for (i = 0; i < G.length; i++) {
+      var g = G[i];
+      g.x += g.vx * spd; g.y += g.vy * spd; g.z += g.vz * spd;
+      if (g.x < -L || g.x > L) { g.vx *= -1; g.x = Math.max(-L, Math.min(L, g.x)); }
+      if (g.y < -L || g.y > L) { g.vy *= -1; g.y = Math.max(-L, Math.min(L, g.y)); }
+      if (g.z < -L || g.z > L) { g.vz *= -1; g.z = Math.max(-L, Math.min(L, g.z)); }
+      drawn.push({ p: this.project3D(g.x, g.y, g.z, w, h, scale) });
+    }
+    drawn.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < drawn.length; i++) { var p = drawn[i].p; this.lume(ctx, p.px, p.py, Math.max(1.0, 2.0 * p.persp * (1 + lvl * 0.3)), "rgba(45,212,191,ALPHA)", p.persp, lvl); }
+  };
+
+  // MATEMATICA — Spirale aurea / fillotassi: punti disposti con l'angolo aureo (≈137,5°) su una
+  // cupola, come i semi di un girasole — l'impacchettamento in cui compaiono i numeri di Fibonacci.
+  Spectra3DEngine.prototype.drawFibonacci3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i;
+    var N = 260, ga = Math.PI * (3 - Math.sqrt(5)), spin = this.time * 0.3, pts = [];
+    for (i = 0; i < N; i++) {
+      var t = i / (N - 1), r = Math.sqrt(t) * 1.15, ang = i * ga + spin;
+      pts.push({ p: this.project3D(r * Math.cos(ang), -(0.5 - t) * 0.9, r * Math.sin(ang), w, h, scale), t: t, i: i });
+    }
+    pts.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < pts.length; i++) { var it = pts[i], col = (it.i % 2 === 0) ? "rgba(253,224,71,ALPHA)" : "rgba(251,146,60,ALPHA)"; this.lume(ctx, it.p.px, it.p.py, Math.max(1.0, (1.4 + it.t * 1.6) * it.p.persp * (1 + lvl * 0.2)), col, it.p.persp, lvl); }
+  };
+
+  // MATEMATICA — Nodo trifoglio (nodo toroidale p=2, q=3): la curva chiusa non banale più
+  // semplice, resa come polilinea luminosa con punti campionati per il bloom.
+  Spectra3DEngine.prototype.drawKnot3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.26, i;
+    var N = 200, spin = this.time * 0.4, p = 2, q = 3;
+    ctx.strokeStyle = "rgba(167,139,250,0.8)"; ctx.lineWidth = 2.0; ctx.beginPath();
+    for (i = 0; i <= N; i++) {
+      var t = (i / N) * Math.PI * 2, r = 0.6 + 0.28 * Math.cos(q * t);
+      var P = this.project3D(r * Math.cos(p * t + spin), 0.28 * Math.sin(q * t), r * Math.sin(p * t + spin), w, h, scale);
+      if (i === 0) ctx.moveTo(P.px, P.py); else ctx.lineTo(P.px, P.py);
+    }
+    ctx.stroke();
+    for (i = 0; i <= N; i += 8) {
+      var t2 = (i / N) * Math.PI * 2, r2 = 0.6 + 0.28 * Math.cos(q * t2);
+      var P2 = this.project3D(r2 * Math.cos(p * t2 + spin), 0.28 * Math.sin(q * t2), r2 * Math.sin(p * t2 + spin), w, h, scale);
+      this.lume(ctx, P2.px, P2.py, Math.max(1.0, 1.8 * P2.persp * (1 + lvl * 0.3)), "rgba(125,211,252,ALPHA)", P2.persp, lvl);
+    }
+  };
+
+  // MATEMATICA — Elicoide (superficie minima, curvatura media H=0): maglia generata da una retta
+  // che ruota e trasla lungo l'asse, come una scala a chiocciola.
+  Spectra3DEngine.prototype.drawHelicoid3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j, p;
+    var turns = 2.0, Nu = 40, Nv = 8, spin = this.time * 0.4, Hh = 1.3;
+    var pos = function (u, v) { var ang = u * turns * Math.PI * 2 + spin, yy = (u - 0.5) * Hh * 2; return [v * Math.cos(ang), yy, v * Math.sin(ang)]; };
+    ctx.lineWidth = 1.0;
+    for (i = 0; i <= Nu; i += 2) {
+      var u = i / Nu; ctx.beginPath();
+      for (j = 0; j <= Nv; j++) { var vv = (j / Nv) - 0.5, q = pos(u, vv); p = this.project3D(q[0], q[1], q[2], w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.stroke();
+    }
+    for (j = 0; j <= Nv; j++) {
+      var vv2 = (j / Nv) - 0.5; ctx.beginPath();
+      for (i = 0; i <= Nu; i++) { var uu = i / Nu, q2 = pos(uu, vv2); p = this.project3D(q2[0], q2[1], q2[2], w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.strokeStyle = "rgba(45,212,191,0.4)"; ctx.stroke();
+    }
+  };
+
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.34, total = 280, pts = [], i;
     for (i = 0; i < total; i++) {
@@ -1127,6 +1480,15 @@
         '<button type="button" class="u3d-m" data-m="lorenz">' + T("🦋 Lorenz", "🦋 Lorenz") + '</button>' +
         '<button type="button" class="u3d-m" data-m="torus">' + T("🍩 Toro", "🍩 Torus") + '</button>' +
         '<button type="button" class="u3d-m" data-m="mobius">' + T("♾️ Möbius", "♾️ Möbius") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="fullerene">' + T("⚽ Fullerene C₆₀", "⚽ Fullerene C₆₀") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="dna">' + T("🧬 DNA", "🧬 DNA") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="diamond">' + T("🔷 Diamante", "🔷 Diamond") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="pendulum">' + T("🕰️ Pendoli", "🕰️ Pendulums") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="efield">' + T("⚡ Campo E", "⚡ E Field") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="gas">' + T("🌡️ Gas cinetico", "🌡️ Kinetic Gas") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="fibonacci">' + T("🌻 Fibonacci", "🌻 Fibonacci") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="knot">' + T("🪢 Nodo 3D", "🪢 Knot 3D") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="helicoid">' + T("🌀 Elicoide", "🌀 Helicoid") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
       '</div>' +
       '<div class="u3d-curve-row">' +
@@ -1296,8 +1658,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Diciotto modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, superficie col punto di sella, orbitale atomico d, geometria VSEPR del metano, aromaticità del benzene (nuvola π), orbita di Keplero, campo di dipolo magnetico, interferenza a due sorgenti, attrattore di Lorenz, toro e nastro di Möbius — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
-        "Eighteen 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B electromagnetic wave, saddle surface, atomic d-orbital, methane VSEPR geometry, benzene aromaticity (π cloud), Kepler orbit, magnetic-dipole field, two-source interference, Lorenz attractor, torus and Möbius strip — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
+        "Ventisette modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, punto di sella, orbitale d, VSEPR del metano, aromaticità del benzene, orbita di Keplero, dipolo magnetico, interferenza, attrattore di Lorenz, toro, Möbius, fullerene C₆₀, doppia elica del DNA, reticolo del diamante, onde di pendoli, campo elettrico di dipolo, gas cinetico, spirale aurea di Fibonacci, nodo trifoglio ed elicoide — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Twenty-seven 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B wave, saddle point, d-orbital, methane VSEPR, benzene aromaticity, Kepler orbit, magnetic dipole, interference, Lorenz attractor, torus, Möbius strip, C₆₀ fullerene, DNA double helix, diamond lattice, pendulum waves, electric-dipole field, kinetic gas, Fibonacci golden spiral, trefoil knot and helicoid — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }
