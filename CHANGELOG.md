@@ -7,6 +7,44 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v318] — 2026-12-17
+
+**🧊 Spectra Ultra-3D — Lotto 2 verso 1000 argomenti (302 argomenti · 48 animazioni)**
+
+Secondo grande lotto del percorso verso 1000: la sezione «🧊 Spectra Ultra-3D» passa da 120 a
+**302 argomenti**, **ciascuno completo di teoria che spiega tutto + testo parlato + quiz**. Tutto
+additivo e senza doppioni (stesso motore, nessun pannello flottante, nessuna cattura globale dei clic);
+le 48 animazioni 3D restano la libreria visiva condivisa.
+
+- **+182 argomenti con teoria completa**:
+  - *Chimica (60)*: reazioni organiche (SN1/SN2/E1/E2, Markovnikov, addizione elettrofila,
+    sostituzione aromatica elettrofila, Friedel-Crafts, Grignard, aldolica, Diels-Alder, Wittig, Michael,
+    esterificazione, saponificazione, ossidazione, idrogenazione, radicalica), gruppi funzionali,
+    inorganica (gruppi, metalli di transizione, ossoacidi, HSAB), stato solido (BCC/HCP, leghe, difetti),
+    analitica (titolazioni, cromatografia, spettrometria di massa, elettroforesi), chimica fisica (diagrammi
+    di fase, Clausius-Clapeyron, Raoult, Henry, Langmuir), biochimica (amminoacidi, proteine, lipidi, ATP,
+    dogma centrale), nucleare.
+  - *Fisica (65)*: cinematica, dinamica, moto rotatorio, gravitazione (Keplero, velocità di fuga, maree),
+    fluidi (continuità, viscosità, Torricelli, Reynolds), termodinamica (isoterma/adiabatica,
+    Maxwell-Boltzmann, entropia statistica), onde e acustica, ottica (specchi, lenti, prisma,
+    polarizzazione, Young), elettromagnetismo (Gauss, Biot-Savart, induttanza, RLC, equazioni di Maxwell),
+    fisica moderna (Heisenberg, Schrödinger, effetto tunnel, spin, laser, corpo nero, Compton, relatività
+    generale, Modello Standard, energia di legame).
+  - *Matematica (57)*: algebra (polinomi, binomio di Newton, progressioni, logaritmi), analisi
+    (derivazione, integrazione, serie, de l'Hôpital, Lagrange), analisi vettoriale (gradiente,
+    divergenza/rotore, Green/Stokes), algebra lineare (vettori, basi, Gram-Schmidt, diagonalizzazione, SVD),
+    geometria e coniche, probabilità/statistica (binomiale, Poisson, Markov, test, intervalli di
+    confidenza), teoria dei numeri (aritmetica modulare, Euclide, Fermat, RSA), logica, combinatoria/discreta,
+    topologia (spazi metrici, compattezza, omeomorfismi, gruppo fondamentale), frattali, nodi, integrale di Gauss.
+- **Quiz non banali**: la posizione della risposta corretta è ruotata (A/B/C) argomento per argomento.
+- **Catalogo scalabile verso 1000**: ogni nuovo argomento è mappato sulla visualizzazione 3D più adatta
+  della libreria esistente; il selettore continua a **raggruppare per materia** (optgroup).
+
+Il banco `test_spectraultra3d` verifica ora **302 argomenti** (struttura completa, teoria, voce, quiz con
+indice valido, modalità esistente, nessun id duplicato, gruppi Chimica/Fisica/Matematica ≥60, risposte
+distribuite su più posizioni). Batteria completa **137/137 superati, 0 falliti — CONFORME**.
+
+---
 ## [bsi-v317] — 2026-12-17
 
 **🧊 Spectra Ultra-3D diventa ENORME — Lotto 1 verso 1000 argomenti (120 argomenti · 48 animazioni)**
