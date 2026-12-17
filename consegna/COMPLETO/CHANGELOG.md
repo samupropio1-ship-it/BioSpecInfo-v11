@@ -7,6 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v320] — 2026-12-17
+
+**🧊 Spectra Ultra-3D — Lotto 4: 1200 argomenti (400 per materia · 48 animazioni)**
+
+Quarto grande lotto: la sezione «🧊 Spectra Ultra-3D» passa da 600 a **1200 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**. Esattamente **400 per materia**
+(Chimica, Fisica, Matematica). Tutto additivo e senza doppioni (stesso motore, nessun pannello flottante,
+nessuna cattura globale dei clic); le 48 animazioni 3D restano la libreria visiva condivisa.
+
+- **+600 argomenti con teoria completa** (200 per materia, portando ogni materia a 400):
+  - *Chimica (200)*: cinetica avanzata e meccanismi, catalisi, termodinamica chimica, equilibri ed elettrochimica
+    di dettaglio, spettroscopie, stato solido e simmetria molecolare, chimica di coordinazione, polimeri,
+    chimica supramolecolare e di superficie — ciascuno con la teoria che spiega tutto.
+  - *Fisica (200)*: meccanica analitica e del continuo, elettromagnetismo e ottica avanzati, fisica statistica,
+    meccanica quantistica e stato solido, fisica delle particelle, relatività e astrofisica/cosmologia.
+  - *Matematica (200)*: analisi reale e complessa, analisi funzionale e misura, algebra e teoria dei numeri,
+    geometria differenziale e topologia, probabilità e processi stocastici, teoria dell'informazione,
+    calcolo numerico, combinatoria e teoria della computazione.
+- Due titoli ambigui disambiguati (Teorema di Liouville: spazio delle fasi vs analisi complessa);
+  nessuna sovrapposizione di concetto con i 600 argomenti precedenti.
+- Posizione della risposta corretta variata argomento per argomento.
+
+Il banco `test_spectraultra3d` verifica ora **1200 argomenti** (struttura completa, nessun id duplicato, gruppi
+Chimica/Fisica/Matematica ≥350, risposte distribuite). Batteria completa **137/137 superati, 0 falliti — CONFORME**.
+
+---
 ## [bsi-v319] — 2026-12-17
 
 **🧊 Spectra Ultra-3D — Lotto 3 verso 1000 argomenti (600 argomenti · 48 animazioni)**
