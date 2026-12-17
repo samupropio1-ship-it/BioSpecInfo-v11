@@ -7,6 +7,35 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v319] — 2026-12-17
+
+**🧊 Spectra Ultra-3D — Lotto 3 verso 1000 argomenti (600 argomenti · 48 animazioni)**
+
+Terzo grande lotto: la sezione «🧊 Spectra Ultra-3D» passa da 302 a **600 argomenti**, **ciascuno completo
+di teoria che spiega tutto + testo parlato + quiz**. Tutto additivo e senza doppioni (stesso motore, nessun
+pannello flottante, nessuna cattura globale dei clic); le 48 animazioni 3D restano la libreria visiva condivisa.
+
+- **+298 argomenti con teoria completa** (≈200 per materia il totale):
+  - *Chimica (100)*: Zaitsev/Hofmann, idroborazione, ozonolisi, Baeyer-Villiger, Cannizzaro, Wolff-Kishner,
+    Gabriel, riarrangiamenti (Hofmann/Beckmann/pinacolico), Claisen/Knoevenagel/Mannich/Robinson/Reformatsky,
+    Williamson, accoppiamenti Suzuki/Heck/Sonogashira, metatesi di Grubbs, click chemistry, SNAr/benzino/Sandmeyer,
+    tautomeria, conformazioni del cicloesano, Arrhenius/Eyring, Michaelis-Menten, Lineweaver-Burk, inibizione
+    enzimatica, Jablonski, Beer-Lambert, IR/NMR/MS, Born-Haber, Madelung, teoria MO, strutture cristalline,
+    serie spettrochimica, elettrochimica (Faraday, corrosione, pile), Debye-Hückel, Pourbaix.
+  - *Fisica (100)*: Coriolis, tensore d'inerzia, giroscopio, Lagrange/Hamilton, Noether, risonanza, Mach,
+    Michelson, Brewster/Malus, Carnot/Otto/Diesel, Van der Waals, Stefan-Boltzmann/Wien, Bose-Einstein/Fermi-Dirac,
+    Poynting, LC/impedenza, Hall, ciclotrone, Bohr/Rydberg, Stern-Gerlach, oscillatore quantistico, bande/giunzione
+    p-n, superconduttività, Bell, Dirac, Feynman/QCD, Higgs, neutrini, fissione/fusione, Hubble, CMB, Schwarzschild/Hawking.
+  - *Matematica (98)*: ε-δ, Cauchy, criteri di convergenza, residui/Cauchy, Hilbert/Banach/Lᵖ, Lebesgue, spettrale,
+    Eulero-Lagrange, Jordan, Cayley-Hamilton, QR/LU/Cholesky, SVD/pseudoinversa, teoria dei gruppi, Galois, campi finiti,
+    toziente, reciprocità quadratica, zeta di Riemann, quaternioni, Frenet, curvatura gaussiana, omotopia/omologia,
+    Betti, moto browniano, Shannon, Monte Carlo, PageRank, Catalan, Ramsey, max-flow, P vs NP, Turing, Gödel, Newton, Gauss.
+- Posizione della risposta corretta variata argomento per argomento.
+
+Il banco `test_spectraultra3d` verifica ora **600 argomenti** (struttura completa, nessun id duplicato, gruppi
+Chimica/Fisica/Matematica ≥150, risposte distribuite). Batteria completa **137/137 superati, 0 falliti — CONFORME**.
+
+---
 ## [bsi-v318] — 2026-12-17
 
 **🧊 Spectra Ultra-3D — Lotto 2 verso 1000 argomenti (302 argomenti · 48 animazioni)**
