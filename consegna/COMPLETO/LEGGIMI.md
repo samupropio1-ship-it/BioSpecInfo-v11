@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Autore | Samuele Pio Provenzano |
-| Versione | `bsi-v313` |
-| Commit | `869b7e7` |
-| Preparato il | 2026-12-16 |
+| Versione | `bsi-v314` |
+| Commit | `1060f66` |
+| Preparato il | 2026-12-17 |
 | Applicazione | https://samupropio1-ship-it.github.io/BioSpecInfo-v11/ |
 | Repository | github.com/samupropio1-ship-it/BioSpecInfo-v11 |
 
@@ -79,4 +79,4 @@ Le note di lavorazione non sono documentazione formale: sono il registro di che 
 
 ---
 
-_Pacchetto **COMPLETO** · versione `bsi-v313` · commit `869b7e7`._
+_Pacchetto **COMPLETO** · versione `bsi-v314` · commit `1060f66`._
