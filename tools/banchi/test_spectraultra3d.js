@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 27 argomenti (chimica, fisica, matematica, relatività)', 27, api.topics);
+  att('espone 36 argomenti (chimica, fisica, matematica, relatività)', 36, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 27 pulsanti di modalità', 27, vis.nModi);
+  att('ci sono 36 pulsanti di modalità', 36, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -255,13 +255,55 @@ function vero(d, c) { att(d, true, !!c); }
   vero('la modalità Nodo 3D disegna (pixel non uniformi)', disegnaExtra.knot);
   vero('la modalità Elicoide disegna (pixel non uniformi)', disegnaExtra.helicoid);
 
+  // ── v316: altre 9 modalità ── chimica (grafene, legame H, orbitale σ),
+  // fisica (onde stazionarie, solenoide, atomo di Bohr), matematica (Sierpinski, platonici, membrana Bessel)
+  const extra2 = await pg.evaluate(() => {
+    const out = {};
+    const click = function (m) { const b = document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]'); if (b) { b.click(); return window.BSISpectraUltra3D._engine.mode; } return 'NO-BTN'; };
+    const modi = ['graphene', 'hbond', 'moorbital', 'standing', 'solenoid', 'bohr', 'sierpinski', 'platonic', 'drum'];
+    out.setMode = modi.map(function (m) { return click(m) === m; }).every(Boolean);
+    const tp = window.BSISpectraUltra3D.topics;
+    out.ids = [tp[27], tp[28], tp[29], tp[30], tp[31], tp[32], tp[33], tp[34], tp[35]].map(function (t) { return t && t.id; }).join(',');
+    out.modes = [tp[27], tp[28], tp[29], tp[30], tp[31], tp[32], tp[33], tp[34], tp[35]].map(function (t) { return t && t.mode; }).join(',');
+    return out;
+  });
+  vero('i 9 nuovi pulsanti (grafene…membrana) impostano la modalità giusta', extra2.setMode);
+  att('gli argomenti 28-36 hanno gli id attesi (chimica/fisica/matematica)',
+    'chem_grafene_2d,chem_legame_idrogeno,chem_orbitale_molecolare,phys_onde_stazionarie,phys_solenoide_ampere,phys_atomo_bohr,math_sierpinski_frattale,math_solidi_platonici,math_membrana_bessel', extra2.ids);
+  att('…mappati sulle 9 nuove modalità',
+    'graphene,hbond,moorbital,standing,solenoid,bohr,sierpinski,platonic,drum', extra2.modes);
+
+  // Ognuna delle 9 nuove modalità disegna davvero (pixel non uniformi)
+  const disegnaExtra2 = await pg.evaluate(async () => {
+    const c = document.querySelector('#sultra3d canvas.u3d-stage'), g = c.getContext('2d');
+    const varianza = () => {
+      const cw = Math.floor(c.width), ch = Math.floor(c.height);
+      const d = g.getImageData(Math.floor(cw * 0.2), Math.floor(ch * 0.2), Math.floor(cw * 0.6), Math.floor(ch * 0.6)).data;
+      let min = 1e9, max = -1e9; for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < min) min = v; if (v > max) max = v; } return max - min;
+    };
+    const prova = (m) => new Promise(res => { document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]').click(); setTimeout(() => res(varianza() > 30), 850); });
+    const modi = ['graphene', 'hbond', 'moorbital', 'standing', 'solenoid', 'bohr', 'sierpinski', 'platonic', 'drum'];
+    const r = {};
+    for (const m of modi) r[m] = await prova(m);
+    return r;
+  });
+  vero('la modalità Grafene disegna (pixel non uniformi)', disegnaExtra2.graphene);
+  vero('la modalità Legame H disegna (pixel non uniformi)', disegnaExtra2.hbond);
+  vero('la modalità Orbitale σ disegna (pixel non uniformi)', disegnaExtra2.moorbital);
+  vero('la modalità Onde stazionarie disegna (pixel non uniformi)', disegnaExtra2.standing);
+  vero('la modalità Solenoide disegna (pixel non uniformi)', disegnaExtra2.solenoid);
+  vero('la modalità Atomo di Bohr disegna (pixel non uniformi)', disegnaExtra2.bohr);
+  vero('la modalità Sierpinski disegna (pixel non uniformi)', disegnaExtra2.sierpinski);
+  vero('la modalità Solidi platonici disegna (pixel non uniformi)', disegnaExtra2.platonic);
+  vero('la modalità Membrana (Bessel) disegna (pixel non uniformi)', disegnaExtra2.drum);
+
   const arg = await pg.evaluate(() => {
     const sel = document.querySelector('#sultra3d .u3d-topic');
     const nOpts = sel.options.length;
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 27 argomenti", 27, arg.nOpts);
+  att("il selettore ha 36 argomenti", 36, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 

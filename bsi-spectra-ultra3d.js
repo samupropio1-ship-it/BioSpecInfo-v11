@@ -1,7 +1,7 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con ventisette
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con trentasei
  * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più argomenti e un quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
@@ -34,6 +34,15 @@
  *   · fibonacci  — MATEMATICA: spirale aurea / fillotassi (angolo aureo, numeri di Fibonacci)
  *   · knot       — MATEMATICA: nodo trifoglio (nodo toroidale non banale, teoria dei nodi)
  *   · helicoid   — MATEMATICA: elicoide (superficie minima, curvatura media nulla)
+ *   · graphene   — CHIMICA: grafene (reticolo a nido d'ape sp², banda π, coni di Dirac)
+ *   · hbond      — CHIMICA: legame a idrogeno dell'acqua (rete tetraedrica, ≈104,5°)
+ *   · moorbital  — CHIMICA: orbitale molecolare σ di H₂ (LCAO, densità internucleare)
+ *   · standing   — FISICA: onde stazionarie su corda (armoniche fₙ=n·v/2L, nodi/ventri)
+ *   · solenoid   — FISICA: solenoide (campo interno uniforme B=μ₀nI, legge di Ampère)
+ *   · bohr       — FISICA: atomo di Bohr (orbite quantizzate rₙ∝n², Eₙ=−13,6/n² eV)
+ *   · sierpinski — MATEMATICA: tetraedro di Sierpinski (frattale, dimensione log4/log2)
+ *   · platonic   — MATEMATICA: solidi platonici & dualità cubo↔ottaedro (Eulero V−S+F=2)
+ *   · drum       — MATEMATICA: membrana circolare (funzioni di Bessel, modi inarmonici)
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -463,6 +472,141 @@
         opts: ["Curvatura media nulla (H = 0) in ogni punto", "Curvatura gaussiana sempre positiva", "Area infinita per definizione"],
         ans: 0
       }
+    },
+    {
+      id: "chem_grafene_2d",
+      category: "Chimica — Nanomateriali 2D & Ibridazione sp²",
+      title: "Grafene, Ibridazione sp² & Coni di Dirac",
+      mode: "graphene",
+      summary:
+        "Il grafene è un singolo foglio di atomi di carbonio ibridati sp², disposti in un reticolo a nido d'ape (esagonale). Ogni carbonio forma tre legami σ complanari a 120° e cede un elettrone dell'orbitale p_z alla banda π delocalizzata su tutto il piano. Le bande di valenza e di conduzione si toccano in punti isolati (coni di Dirac): i portatori si comportano come fermioni di Dirac privi di massa, da cui la conducibilità e la mobilità elettronica eccezionali e la resistenza meccanica record.",
+      voice:
+        "Il grafene è un foglio spesso un solo atomo di carbonio, ibridato esse-pi-due, disposto a nido d'ape. Ogni atomo forma tre legami sigma a centoventi gradi e offre un elettrone pi greco alla nuvola delocalizzata. Nei punti di Dirac la banda di valenza e quella di conduzione si toccano, e gli elettroni si comportano come particelle prive di massa.",
+      quiz: {
+        q: "Qual è lo stato di ibridazione del carbonio nel grafene?",
+        opts: ["sp² con tre legami σ a 120° e banda π delocalizzata", "sp³ tetraedrico come nel diamante", "sp lineare come negli alchini"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_legame_idrogeno",
+      category: "Chimica — Interazioni Intermolecolari",
+      title: "Legame a Idrogeno, Rete Tetraedrica dell'Acqua & Anomalie",
+      mode: "hbond",
+      summary:
+        "La molecola d'acqua è angolare (≈104,5°) e fortemente polare: l'ossigeno elettronegativo porta una parziale carica negativa, gli idrogeni una positiva. Ogni molecola può formare fino a quattro legami a idrogeno (due da donatore, due da accettore) orientati verso i vertici di un tetraedro, creando una rete tridimensionale dinamica. Questa rete spiega le anomalie dell'acqua: punto di ebollizione elevato, alta tensione superficiale, calore specifico elevato e il ghiaccio meno denso dell'acqua liquida.",
+      voice:
+        "La molecola d'acqua è piegata di circa centoquattro gradi e mezzo ed è molto polare. Ogni molecola forma fino a quattro legami a idrogeno orientati verso i vertici di un tetraedro: due come donatore e due come accettore. Questa rete spiega perché l'acqua bolle a temperatura alta e perché il ghiaccio galleggia, essendo meno denso dell'acqua liquida.",
+      quiz: {
+        q: "Quanti legami a idrogeno può formare al massimo una singola molecola d'acqua?",
+        opts: ["Quattro, in disposizione tetraedrica", "Uno soltanto", "Sei, in disposizione ottaedrica"],
+        ans: 0
+      }
+    },
+    {
+      id: "chem_orbitale_molecolare",
+      category: "Chimica — Orbitali Molecolari (Teoria LCAO)",
+      title: "Orbitali Molecolari σ e σ*, Combinazione LCAO & Ordine di Legame",
+      mode: "moorbital",
+      summary:
+        "Nella teoria degli orbitali molecolari due orbitali atomici 1s dell'idrogeno si combinano linearmente (LCAO): la somma in fase genera l'orbitale di legame σ, con densità elettronica accumulata tra i nuclei ed energia più bassa; la differenza fuori fase genera l'antilegame σ* con un piano nodale tra i nuclei ed energia più alta. In H₂ i due elettroni occupano il σ: l'ordine di legame è (2−0)/2 = 1. Riempire anche il σ* (come in un'ipotetica He₂) annullerebbe l'ordine di legame — ed He₂ infatti non esiste.",
+      voice:
+        "Nella teoria degli orbitali molecolari due orbitali uno-esse si combinano: la somma in fase forma l'orbitale di legame sigma, con densità elettronica concentrata fra i nuclei; la differenza fuori fase forma l'antilegame sigma star, con un piano nodale in mezzo. Nella molecola di idrogeno i due elettroni riempiono il sigma e l'ordine di legame vale uno.",
+      quiz: {
+        q: "Qual è l'ordine di legame della molecola H₂ secondo la teoria degli orbitali molecolari?",
+        opts: ["1 (due elettroni nel σ di legame, nessuno nel σ*)", "0, quindi la molecola non esiste", "2, come un doppio legame"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_onde_stazionarie",
+      category: "Fisica — Onde Stazionarie & Modi Normali",
+      title: "Corda Vibrante, Modi Normali, Nodi e Ventri",
+      mode: "standing",
+      summary:
+        "Una corda fissata ai due estremi può vibrare solo in modi normali discreti: la sovrapposizione di due onde progressive opposte forma un'onda stazionaria. Le frequenze permesse sono fₙ = n·v/(2L) con n = 1, 2, 3… (armoniche), dove v = √(T/μ) dipende dalla tensione T e dalla densità lineare μ. Ogni modo ha nodi (ampiezza nulla, fissi) e ventri (ampiezza massima). La fondamentale (n = 1) fissa l'altezza del suono; le armoniche superiori ne determinano il timbro.",
+      voice:
+        "Una corda fissata ai due estremi vibra solo in modi normali. Le frequenze permesse sono multipli interi della fondamentale: enne per velocità diviso due elle. La velocità dipende dalla radice della tensione divisa per la densità lineare. Ogni modo ha nodi fermi e ventri di massima oscillazione. La fondamentale dà l'altezza, le armoniche il timbro.",
+      quiz: {
+        q: "Quali frequenze può assumere una corda fissata ai due estremi (lunghezza L, velocità v)?",
+        opts: ["fₙ = n·v/(2L), con n intero positivo", "Qualsiasi frequenza, in modo continuo", "Solo f = v/L, un valore unico"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_solenoide_ampere",
+      category: "Fisica — Magnetostatica & Legge di Ampère",
+      title: "Solenoide, Legge di Ampère & Campo Magnetico Uniforme",
+      mode: "solenoid",
+      summary:
+        "Un solenoide è una bobina di spire percorse da corrente I. Applicando la legge di Ampère (∮B·dl = μ₀·I_concatenata) a un cammino rettangolare, si ricava che all'interno di un solenoide lungo e fitto il campo è uniforme e assiale: B = μ₀·n·I, dove n = N/L è il numero di spire per unità di lunghezza. All'esterno il campo è quasi nullo e le linee si richiudono da un'estremità all'altra. È l'analogo magnetico del condensatore piano e la base di elettromagneti e induttori.",
+      voice:
+        "Un solenoide è una bobina di spire percorse da corrente. Con la legge di Ampère si dimostra che dentro un solenoide lungo e fitto il campo magnetico è uniforme e diretto lungo l'asse, e vale mu-zero per il numero di spire per unità di lunghezza per la corrente. All'esterno il campo è quasi nullo. È la base di elettromagneti e induttori.",
+      quiz: {
+        q: "Quanto vale il campo magnetico all'interno di un solenoide ideale lungo con n spire per unità di lunghezza?",
+        opts: ["B = μ₀·n·I, uniforme e assiale", "B = 0 ovunque all'interno", "B cresce linearmente con la distanza dall'asse"],
+        ans: 0
+      }
+    },
+    {
+      id: "phys_atomo_bohr",
+      category: "Fisica — Fisica Atomica & Quantizzazione",
+      title: "Modello di Bohr, Orbite Quantizzate & Serie Spettrali",
+      mode: "bohr",
+      summary:
+        "Nel modello di Bohr dell'atomo di idrogeno l'elettrone percorre solo orbite circolari con momento angolare quantizzato (L = n·ħ). I raggi crescono come rₙ = n²·a₀ (a₀ = raggio di Bohr ≈ 0,529 Å) e le energie sono quantizzate: Eₙ = −13,6 eV / n². Un salto tra due livelli emette o assorbe un fotone di energia hν = Eₙ₂ − Eₙ₁, generando le righe spettrali (serie di Lyman, Balmer, Paschen). È un modello semiclassico, poi superato dalla meccanica quantistica, ma riproduce esattamente lo spettro dell'idrogeno.",
+      voice:
+        "Nel modello di Bohr l'elettrone dell'idrogeno occupa solo orbite con momento angolare multiplo di acca tagliato. I raggi crescono con il quadrato del numero quantico e le energie valgono meno tredici virgola sei elettronvolt diviso enne al quadrato. Un salto tra livelli emette un fotone: nascono così le righe spettrali, come la serie di Balmer nel visibile.",
+      quiz: {
+        q: "Come varia l'energia dei livelli dell'atomo di idrogeno nel modello di Bohr?",
+        opts: ["Eₙ = −13,6 eV / n² (livelli discreti, sempre più vicini)", "Cresce linearmente con n", "È costante per tutti i livelli"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_sierpinski_frattale",
+      category: "Matematica — Frattali & Dimensione Frazionaria",
+      title: "Tetraedro di Sierpinski, Autosimilarità & Dimensione di Hausdorff",
+      mode: "sierpinski",
+      summary:
+        "Il tetraedro di Sierpinski si costruisce per iterazione: da un tetraedro si tengono le quattro copie a metà scala agli angoli e si elimina il nucleo centrale, ripetendo all'infinito. È un frattale autosimile — ogni parte è una copia ridotta del tutto. La sua dimensione di Hausdorff è D = log4/log2 = 2 esatta, pur avendo volume nullo: un oggetto a metà strada tra superficie e solido, che mostra come la «dimensione» vada definita per scala e non per intuizione.",
+      voice:
+        "Il tetraedro di Sierpinski si costruisce ripetendo un'operazione: da un tetraedro si tengono le quattro copie a metà grandezza agli angoli e si toglie il centro, all'infinito. È autosimile: ogni parte riproduce il tutto. La sua dimensione frattale è logaritmo di quattro diviso logaritmo di due, cioè due esatta, pur avendo volume nullo.",
+      quiz: {
+        q: "Qual è la dimensione frattale (di Hausdorff) del tetraedro di Sierpinski?",
+        opts: ["log4 / log2 = 2 esatta", "3, come un solido pieno", "1, come una curva"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_solidi_platonici",
+      category: "Matematica — Geometria dei Solidi & Topologia",
+      title: "I Cinque Solidi Platonici, Dualità & Formula di Eulero",
+      mode: "platonic",
+      summary:
+        "Esistono esattamente cinque poliedri regolari convessi (solidi platonici): tetraedro, cubo, ottaedro, dodecaedro e icosaedro — gli unici in cui ogni faccia è un poligono regolare identico e ogni vertice è equivalente. Sono legati a coppie dalla dualità (cubo↔ottaedro, dodecaedro↔icosaedro; il tetraedro è autoduale): scambiando facce e vertici si ottiene l'altro solido. Tutti soddisfano la formula di Eulero V − S + F = 2, invariante topologico della sfera. La scena mostra il cubo con il suo duale ottaedro.",
+      voice:
+        "I solidi platonici sono esattamente cinque: tetraedro, cubo, ottaedro, dodecaedro e icosaedro. Sono gli unici poliedri regolari convessi, con facce tutte uguali e vertici equivalenti. Sono legati dalla dualità, scambiando facce con vertici, e tutti rispettano la formula di Eulero: vertici meno spigoli più facce uguale due.",
+      quiz: {
+        q: "Quanti sono i solidi platonici (poliedri regolari convessi)?",
+        opts: ["Esattamente cinque", "Infiniti", "Nove"],
+        ans: 0
+      }
+    },
+    {
+      id: "math_membrana_bessel",
+      category: "Matematica — Equazioni alle Derivate Parziali & Autovalori",
+      title: "Membrana Circolare, Funzioni di Bessel & Modi del Tamburo",
+      mode: "drum",
+      summary:
+        "I modi di vibrazione di una membrana circolare (un tamburo) risolvono l'equazione delle onde con bordo fisso. Per separazione delle variabili la parte radiale soddisfa l'equazione di Bessel: i modi hanno forma Jₘ(kₘₙ·r)·cos(mθ), dove Jₘ sono le funzioni di Bessel e kₘₙ è fissato dai loro zeri (la membrana si annulla al bordo). A differenza della corda, le frequenze proprie NON sono multipli interi di una fondamentale: per questo il tamburo produce un suono inarmonico. È il problema agli autovalori del Laplaciano sul disco.",
+      voice:
+        "I modi di un tamburo risolvono l'equazione delle onde su un disco con il bordo fermo. La parte radiale obbedisce all'equazione di Bessel, e le frequenze sono fissate dagli zeri delle funzioni di Bessel. A differenza della corda, non sono multipli interi di una fondamentale: per questo il tamburo suona inarmonico. È un problema agli autovalori del laplaciano.",
+      quiz: {
+        q: "Perché il suono di un tamburo (membrana circolare) è inarmonico, a differenza di una corda?",
+        opts: ["Le frequenze proprie dipendono dagli zeri delle funzioni di Bessel, non sono multipli interi", "Perché la membrana non vibra affatto", "Perché ha una sola frequenza possibile"],
+        ans: 0
+      }
     }
   ];
 
@@ -501,7 +645,7 @@
   function Spectra3DEngine(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius|fullerene|dna|diamond|pendulum|efield|gas|fibonacci|knot|helicoid
+    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius|fullerene|dna|diamond|pendulum|efield|gas|fibonacci|knot|helicoid|graphene|hbond|moorbital|standing|solenoid|bohr|sierpinski|platonic|drum
     this.time = 0;
     this.curvature = 1.15; // Spaziotempo/Wormhole: profondità del pozzo e raggio della gola (throat)
 
@@ -690,6 +834,15 @@
     else if (this.mode === "fibonacci") this.drawFibonacci3D(ctx, w, h, lvl);
     else if (this.mode === "knot") this.drawKnot3D(ctx, w, h, lvl);
     else if (this.mode === "helicoid") this.drawHelicoid3D(ctx, w, h, lvl);
+    else if (this.mode === "graphene") this.drawGraphene3D(ctx, w, h, lvl);
+    else if (this.mode === "hbond") this.drawHBond3D(ctx, w, h, lvl);
+    else if (this.mode === "moorbital") this.drawMOrbital3D(ctx, w, h, lvl);
+    else if (this.mode === "standing") this.drawStanding3D(ctx, w, h, lvl);
+    else if (this.mode === "solenoid") this.drawSolenoid3D(ctx, w, h, lvl);
+    else if (this.mode === "bohr") this.drawBohr3D(ctx, w, h, lvl);
+    else if (this.mode === "sierpinski") this.drawSierpinski3D(ctx, w, h, lvl);
+    else if (this.mode === "platonic") this.drawPlatonic3D(ctx, w, h, lvl);
+    else if (this.mode === "drum") this.drawDrum3D(ctx, w, h, lvl);
     else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
@@ -1352,6 +1505,225 @@
     }
   };
 
+  // CHIMICA — Grafene: foglio di carbonio ibridato sp² a nido d'ape (reticolo esagonale). Legami σ
+  // complanari a 120°; il foglio ondeggia leggermente (fononi/reattività) rivelando la struttura 2D.
+  Spectra3DEngine.prototype.drawGraphene3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j, self = this;
+    if (!this.graph) {
+      var s = 0.3, A = [], r3 = Math.sqrt(3);
+      for (var m = -2; m <= 2; m++) for (var n = -2; n <= 2; n++) for (var k = 0; k < 2; k++) {
+        var x = m * s * r3 + n * s * r3 / 2 + (k ? s * r3 / 2 : 0);
+        var z = n * s * 1.5 + (k ? s * 0.5 : 0);
+        A.push([x, z]);
+      }
+      var mx = 0, mz = 0; for (i = 0; i < A.length; i++) { mx += A[i][0]; mz += A[i][1]; } mx /= A.length; mz /= A.length;
+      for (i = 0; i < A.length; i++) { A[i][0] -= mx; A[i][1] -= mz; }
+      var edges = [];
+      for (i = 0; i < A.length; i++) for (j = i + 1; j < A.length; j++) {
+        var dx = A[i][0] - A[j][0], dz = A[i][1] - A[j][1], d = Math.sqrt(dx * dx + dz * dz);
+        if (d > s * 0.9 && d < s * 1.1) edges.push([i, j]);
+      }
+      this.graph = { A: A, edges: edges };
+    }
+    var G = this.graph, t = this.time * (1 + lvl * 0.4);
+    var yy = function (x, z) { return 0.18 * Math.sin(x * 2.2 + z * 1.7 + t) + lvl * 0.12 * Math.cos(x * 3 + t); };
+    var P = G.A.map(function (a) { return self.project3D(a[0], yy(a[0], a[1]), a[1], w, h, scale); });
+    ctx.strokeStyle = "rgba(45,212,191,0.55)"; ctx.lineWidth = 1.2;
+    for (i = 0; i < G.edges.length; i++) { var a = P[G.edges[i][0]], b = P[G.edges[i][1]]; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke(); }
+    var order = P.map(function (p, idx) { return { p: p, idx: idx }; }).sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < order.length; i++) { var pp = order[i].p; this.lume(ctx, pp.px, pp.py, Math.max(1.1, 2.2 * pp.persp * (1 + lvl * 0.3)), "rgba(94,234,212,ALPHA)", pp.persp, lvl); }
+  };
+
+  // CHIMICA — Legame a idrogeno: una molecola d'acqua centrale e quattro vicine ai vertici di un
+  // tetraedro, collegate da ponti a idrogeno tratteggiati; O rosso, H bianchi (geometria ≈104,5°).
+  Spectra3DEngine.prototype.drawHBond3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, wi, hh, self = this, t = this.time * 0.3;
+    var cy = Math.cos(t), sy = Math.sin(t), k = 1 / Math.sqrt(3);
+    var rot = function (v) { return [v[0] * cy - v[2] * sy, v[1], v[0] * sy + v[2] * cy]; };
+    var T = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
+    var dirs = T.map(function (d) { return rot([d[0] * k, d[1] * k, d[2] * k]); });
+    var R = 0.9, o0 = this.project3D(0, 0, 0, w, h, scale);
+    ctx.strokeStyle = "rgba(125,211,252,0.45)"; ctx.lineWidth = 1.0; ctx.setLineDash([4, 4]);
+    for (i = 0; i < 4; i++) { var no = dirs[i], np = this.project3D(no[0] * R, no[1] * R, no[2] * R, w, h, scale); ctx.beginPath(); ctx.moveTo(o0.px, o0.py); ctx.lineTo(np.px, np.py); ctx.stroke(); }
+    ctx.setLineDash([]);
+    var waters = [{ c: [0, 0, 0], hs: [dirs[0], dirs[1]] }];
+    for (i = 0; i < 4; i++) waters.push({ c: [dirs[i][0] * R, dirs[i][1] * R, dirs[i][2] * R], hs: [dirs[(i + 1) % 4], dirs[(i + 2) % 4]] });
+    var items = [];
+    for (wi = 0; wi < waters.length; wi++) {
+      var c = waters[wi].c, bond = 0.33;
+      items.push({ p: this.project3D(c[0], c[1], c[2], w, h, scale), r: 3.2, col: "rgba(248,113,113,ALPHA)" });
+      for (hh = 0; hh < 2; hh++) {
+        var hd = waters[wi].hs[hh], hx = c[0] + hd[0] * bond, hy = c[1] + hd[1] * bond, hz = c[2] + hd[2] * bond;
+        var pb0 = this.project3D(c[0], c[1], c[2], w, h, scale), pb1 = this.project3D(hx, hy, hz, w, h, scale);
+        ctx.strokeStyle = "rgba(226,232,240,0.6)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(pb0.px, pb0.py); ctx.lineTo(pb1.px, pb1.py); ctx.stroke();
+        items.push({ p: pb1, r: 1.7, col: "rgba(241,245,249,ALPHA)" });
+      }
+    }
+    items.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < items.length; i++) { var it = items[i]; this.lume(ctx, it.p.px, it.p.py, Math.max(1.0, it.r * it.p.persp * (1 + lvl * 0.3)), it.col, it.p.persp, 0.7 + lvl); }
+  };
+
+  // CHIMICA — Orbitale molecolare σ di legame (H₂, teoria LCAO): nube di densità elettronica
+  // (φA+φB)² concentrata TRA i due nuclei (rossi). Il legame nasce dall'accumulo internucleare.
+  Spectra3DEngine.prototype.drawMOrbital3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, self = this, d = 0.55, a = 0.42;
+    if (!this.mo) {
+      var ss = 99991, rnd = function () { ss = (ss * 1664525 + 1013904223) >>> 0; return ss / 4294967296; };
+      var cloud = [], tries = 0;
+      while (cloud.length < 240 && tries < 20000) {
+        tries++;
+        var x = rnd() * 2.4 - 1.2, y = rnd() * 1.4 - 0.7, z = rnd() * 1.4 - 0.7;
+        var dA = Math.sqrt((x + d) * (x + d) + y * y + z * z), dB = Math.sqrt((x - d) * (x - d) + y * y + z * z);
+        var phi = Math.exp(-dA / a) + Math.exp(-dB / a), rho = phi * phi;
+        if (rho > 0.15 && rnd() < rho) cloud.push({ x: x, y: y, z: z, b: Math.min(1, rho) });
+      }
+      this.mo = cloud;
+    }
+    var M = this.mo, puff = 1 + lvl * 0.12;
+    var items = M.map(function (c) { return { p: self.project3D(c.x * puff, c.y * puff, c.z * puff, w, h, scale), b: c.b }; });
+    items.sort(function (a2, b2) { return b2.p.depth - a2.p.depth; });
+    for (i = 0; i < items.length; i++) { var it = items[i]; this.lume(ctx, it.p.px, it.p.py, Math.max(0.9, (1.0 + it.b * 1.6) * it.p.persp * (1 + lvl * 0.3)), "rgba(56,189,248,ALPHA)", it.p.persp, 0.4 + it.b * 0.6 + lvl * 0.3); }
+    var na = this.project3D(-d, 0, 0, w, h, scale), nb = this.project3D(d, 0, 0, w, h, scale);
+    this.lume(ctx, na.px, na.py, Math.max(2, 3.4 * na.persp), "rgba(248,113,113,ALPHA)", na.persp, 0.9 + lvl);
+    this.lume(ctx, nb.px, nb.py, Math.max(2, 3.4 * nb.persp), "rgba(248,113,113,ALPHA)", nb.persp, 0.9 + lvl);
+  };
+
+  // FISICA — Onde stazionarie su corda: le prime tre armoniche (n=1,2,3) oscillano fra i supporti
+  // fissi. Le frequenze sono multipli interi della fondamentale; i nodi restano fermi.
+  Spectra3DEngine.prototype.drawStanding3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, m, N = 60;
+    var cols = ["rgba(56,189,248,", "rgba(167,139,250,", "rgba(74,222,128,"];
+    var amp = 0.34 * (0.55 + lvl * 0.9);
+    for (m = 1; m <= 3; m++) {
+      var zoff = (m - 2) * 0.55, om = this.time * (1.1 + m * 0.5);
+      ctx.strokeStyle = cols[m - 1] + "0.85)"; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (i = 0; i <= N; i++) {
+        var x = -1 + 2 * i / N, env = Math.sin(m * Math.PI * (x + 1) / 2), y = -amp * env * Math.cos(om);
+        var p = this.project3D(x, y, zoff, w, h, scale);
+        if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+      }
+      ctx.stroke();
+      for (i = 0; i <= m; i++) { var xn = -1 + 2 * i / m, pn = this.project3D(xn, 0, zoff, w, h, scale); this.lume(ctx, pn.px, pn.py, Math.max(1.1, 2.0 * pn.persp), cols[m - 1] + "ALPHA)", pn.persp, 0.6 + lvl); }
+    }
+    ctx.strokeStyle = "rgba(148,163,184,0.5)"; ctx.lineWidth = 1.3;
+    var wa0 = this.project3D(-1, 0, -0.9, w, h, scale), wa1 = this.project3D(-1, 0, 0.9, w, h, scale);
+    ctx.beginPath(); ctx.moveTo(wa0.px, wa0.py); ctx.lineTo(wa1.px, wa1.py); ctx.stroke();
+    var wb0 = this.project3D(1, 0, -0.9, w, h, scale), wb1 = this.project3D(1, 0, 0.9, w, h, scale);
+    ctx.beginPath(); ctx.moveTo(wb0.px, wb0.py); ctx.lineTo(wb1.px, wb1.py); ctx.stroke();
+  };
+
+  // FISICA — Solenoide: bobina elicoidale (rame) con campo interno uniforme e assiale (B=μ₀nI,
+  // linee cyan) e linee di ritorno esterne che si richiudono da un'estremità all'altra.
+  Spectra3DEngine.prototype.drawSolenoid3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, al, pa;
+    var len = 1.1, Rc = 0.4, turns = 9, spin = this.time * 0.25, NS = turns * 22;
+    ctx.strokeStyle = "rgba(251,146,60,0.8)"; ctx.lineWidth = 1.8; ctx.beginPath();
+    for (i = 0; i <= NS; i++) { var s = i / NS, ang = s * turns * Math.PI * 2 + spin, x = (s - 0.5) * len, p = this.project3D(x, Rc * Math.cos(ang), Rc * Math.sin(ang), w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+    ctx.stroke();
+    var ins = [[0, 0], [0.2, 0.08], [-0.14, -0.1], [0.05, -0.18]];
+    ctx.strokeStyle = "rgba(125,211,252,0.75)"; ctx.lineWidth = 1.3;
+    for (i = 0; i < ins.length; i++) {
+      var y0 = ins[i][0] * (1 + lvl * 0.3), z0 = ins[i][1] * (1 + lvl * 0.3);
+      var q0 = this.project3D(-0.95, y0, z0, w, h, scale), q1 = this.project3D(0.95, y0, z0, w, h, scale);
+      ctx.beginPath(); ctx.moveTo(q0.px, q0.py); ctx.lineTo(q1.px, q1.py); ctx.stroke();
+      this.lume(ctx, q1.px, q1.py, Math.max(1.0, 1.8 * q1.persp), "rgba(125,211,252,ALPHA)", q1.persp, 0.5 + lvl);
+    }
+    var nAz = 5, amps = [0.62, 0.98, 1.34];
+    ctx.strokeStyle = "rgba(96,165,250,0.4)"; ctx.lineWidth = 1.0;
+    for (al = 0; al < nAz; al++) {
+      var az = (al / nAz) * Math.PI * 2 + spin * 0.5;
+      for (pa = 0; pa < amps.length; pa++) {
+        var Pamp = amps[pa]; ctx.beginPath();
+        for (i = 0; i <= 40; i++) { var th = (i / 40) * Math.PI, rho = Pamp * Math.sin(th), xx = 0.78 * Math.cos(th), yy = rho * Math.cos(az), zz = rho * Math.sin(az); var pp = this.project3D(xx, yy, zz, w, h, scale); if (i === 0) ctx.moveTo(pp.px, pp.py); else ctx.lineTo(pp.px, pp.py); }
+        ctx.stroke();
+      }
+    }
+  };
+
+  // FISICA — Atomo di Bohr: nucleo (oro) e tre orbite circolari quantizzate con raggio rₙ ∝ n²
+  // (piani inclinati). Gli elettroni interni orbitano più veloci (v ∝ 1/n).
+  Spectra3DEngine.prototype.drawBohr3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, n;
+    var nu = this.project3D(0, 0, 0, w, h, scale);
+    this.lume(ctx, nu.px, nu.py, Math.max(2.4, 4.2 * nu.persp * (1 + lvl * 0.4)), "rgba(253,224,71,ALPHA)", nu.persp, 0.9 + lvl);
+    var cols = ["rgba(56,189,248,", "rgba(94,234,212,", "rgba(167,139,250,"];
+    for (n = 1; n <= 3; n++) {
+      var r = 0.12 * n * n, tilt = n * 0.6, col = cols[n - 1];
+      ctx.strokeStyle = col + "0.4)"; ctx.lineWidth = 1.1; ctx.beginPath();
+      for (i = 0; i <= 48; i++) { var ph = (i / 48) * Math.PI * 2, x0 = r * Math.cos(ph), z0 = r * Math.sin(ph), y = -z0 * Math.sin(tilt), z = z0 * Math.cos(tilt); var p = this.project3D(x0, y, z, w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.stroke();
+      var ea = this.time * (1.8 / n) + n, ex = r * Math.cos(ea), ez0 = r * Math.sin(ea), ey = -ez0 * Math.sin(tilt), ez = ez0 * Math.cos(tilt);
+      var ep = this.project3D(ex, ey, ez, w, h, scale);
+      this.lume(ctx, ep.px, ep.py, Math.max(1.3, 2.4 * ep.persp * (1 + lvl * 0.3)), col + "ALPHA)", ep.persp, 0.8 + lvl);
+    }
+  };
+
+  // MATEMATICA — Tetraedro di Sierpinski (frattale): costruito per iterazione a profondità 3;
+  // ogni tetraedro genera quattro copie a metà scala agli angoli. Dimensione log4/log2 = 2.
+  Spectra3DEngine.prototype.drawSierpinski3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32 * (1 + lvl * 0.06), i, j, self = this;
+    if (!this.sierp) {
+      var C = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], k = 0.95 / Math.sqrt(3);
+      C = C.map(function (c) { return [c[0] * k, c[1] * k, c[2] * k]; });
+      var tet = [C], D = 3;
+      for (var lv = 0; lv < D; lv++) {
+        var nx = [];
+        for (var ti = 0; ti < tet.length; ti++) {
+          var Tt = tet[ti];
+          for (var kk = 0; kk < 4; kk++) {
+            (function (Tc, corner) { nx.push(Tc.map(function (v) { return [(v[0] + corner[0]) / 2, (v[1] + corner[1]) / 2, (v[2] + corner[2]) / 2]; })); })(Tt, Tt[kk]);
+          }
+        }
+        tet = nx;
+      }
+      this.sierp = tet;
+    }
+    var E = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], Tset = this.sierp;
+    ctx.lineWidth = 0.8;
+    for (i = 0; i < Tset.length; i++) {
+      var P = Tset[i].map(function (v) { return self.project3D(v[0], v[1], v[2], w, h, scale); });
+      var hue = i / Tset.length;
+      ctx.strokeStyle = hue < 0.33 ? "rgba(56,189,248,0.5)" : (hue < 0.66 ? "rgba(167,139,250,0.5)" : "rgba(45,212,191,0.5)");
+      for (j = 0; j < 6; j++) { var a = P[E[j][0]], b = P[E[j][1]]; ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke(); }
+      for (j = 0; j < 4; j++) this.lume(ctx, P[j].px, P[j].py, Math.max(0.7, 1.1 * P[j].persp), "rgba(226,232,240,ALPHA)", P[j].persp, 0.4 + lvl * 0.4);
+    }
+  };
+
+  // MATEMATICA — Solidi platonici & dualità: cubo (cyan) con il suo duale ottaedro (arancio); i
+  // vertici dell'uno stanno al centro delle facce dell'altro. Tutti rispettano V−S+F=2.
+  Spectra3DEngine.prototype.drawPlatonic3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32 * (1 + lvl * 0.05), i, j, self = this, s = 0.62;
+    var cube = []; for (var c = 0; c < 8; c++) cube.push([((c & 1) ? 1 : -1) * s, ((c & 2) ? 1 : -1) * s, ((c & 4) ? 1 : -1) * s]);
+    var cubeE = []; for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) { var dx = cube[i][0] - cube[j][0], dy = cube[i][1] - cube[j][1], dz = cube[i][2] - cube[j][2]; if (Math.abs(Math.sqrt(dx * dx + dy * dy + dz * dz) - 2 * s) < 0.01) cubeE.push([i, j]); }
+    var oct = [[s, 0, 0], [-s, 0, 0], [0, s, 0], [0, -s, 0], [0, 0, s], [0, 0, -s]];
+    var octE = []; for (i = 0; i < 6; i++) for (j = i + 1; j < 6; j++) { var e0 = oct[i][0] - oct[j][0], e1 = oct[i][1] - oct[j][1], e2 = oct[i][2] - oct[j][2], d = Math.sqrt(e0 * e0 + e1 * e1 + e2 * e2); if (Math.abs(d - s * Math.SQRT2) < 0.01) octE.push([i, j]); }
+    var Pc = cube.map(function (v) { return self.project3D(v[0], v[1], v[2], w, h, scale); });
+    var Po = oct.map(function (v) { return self.project3D(v[0], v[1], v[2], w, h, scale); });
+    ctx.strokeStyle = "rgba(56,189,248,0.7)"; ctx.lineWidth = 1.5;
+    for (i = 0; i < cubeE.length; i++) { var A = Pc[cubeE[i][0]], B = Pc[cubeE[i][1]]; ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(B.px, B.py); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(251,146,60,0.7)"; ctx.lineWidth = 1.4;
+    for (i = 0; i < octE.length; i++) { var A2 = Po[octE[i][0]], B2 = Po[octE[i][1]]; ctx.beginPath(); ctx.moveTo(A2.px, A2.py); ctx.lineTo(B2.px, B2.py); ctx.stroke(); }
+    for (i = 0; i < Pc.length; i++) this.lume(ctx, Pc[i].px, Pc[i].py, Math.max(1.0, 1.8 * Pc[i].persp), "rgba(125,211,252,ALPHA)", Pc[i].persp, 0.6 + lvl);
+    for (i = 0; i < Po.length; i++) this.lume(ctx, Po[i].px, Po[i].py, Math.max(1.0, 2.0 * Po[i].persp), "rgba(253,186,116,ALPHA)", Po[i].persp, 0.7 + lvl);
+  };
+
+  // MATEMATICA — Membrana circolare (tamburo): modo fondamentale assisimmetrico z = J₀(2,4048·r/R)
+  // oscillante nel tempo. Le frequenze dipendono dagli zeri di Bessel: suono inarmonico.
+  Spectra3DEngine.prototype.drawDrum3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, j;
+    var J0 = function (x) { if (x < 0) x = -x; if (x <= 3) { var t = x / 3; return 1 - 2.2499997 * Math.pow(t, 2) + 1.2656208 * Math.pow(t, 4) - 0.3163866 * Math.pow(t, 6) + 0.0444479 * Math.pow(t, 8) - 0.0039444 * Math.pow(t, 10) + 0.0002100 * Math.pow(t, 12); } var th = x - 0.78539816; return 0.79788456 / Math.sqrt(x) * Math.cos(th); };
+    var z0 = 2.4048, R = 1.05, amp = 0.4 * (0.5 + lvl), om = this.time * 1.5, osc = Math.cos(om), Nr = 9, Na = 36;
+    ctx.lineWidth = 1.0;
+    for (i = 1; i <= Nr; i++) {
+      var rr = R * i / Nr; ctx.strokeStyle = "rgba(56,189,248," + (0.25 + 0.3 * i / Nr) + ")"; ctx.beginPath();
+      for (j = 0; j <= Na; j++) { var th = (j / Na) * Math.PI * 2, x = rr * Math.cos(th), zc = rr * Math.sin(th), y = -amp * J0(z0 * rr / R) * osc; var p = this.project3D(x, y, zc, w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(45,212,191,0.3)";
+    for (j = 0; j < Na; j += 3) { var th2 = (j / Na) * Math.PI * 2; ctx.beginPath(); for (i = 0; i <= Nr; i++) { var rr2 = R * i / Nr, x2 = rr2 * Math.cos(th2), zc2 = rr2 * Math.sin(th2), y2 = -amp * J0(z0 * rr2 / R) * osc; var p2 = this.project3D(x2, y2, zc2, w, h, scale); if (i === 0) ctx.moveTo(p2.px, p2.py); else ctx.lineTo(p2.px, p2.py); } ctx.stroke(); }
+    var cc = this.project3D(0, -amp * J0(0) * osc, 0, w, h, scale); this.lume(ctx, cc.px, cc.py, Math.max(1.4, 2.6 * cc.persp * (1 + lvl * 0.3)), "rgba(125,211,252,ALPHA)", cc.persp, 0.7 + lvl);
+  };
+
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.34, total = 280, pts = [], i;
     for (i = 0; i < total; i++) {
@@ -1489,6 +1861,15 @@
         '<button type="button" class="u3d-m" data-m="fibonacci">' + T("🌻 Fibonacci", "🌻 Fibonacci") + '</button>' +
         '<button type="button" class="u3d-m" data-m="knot">' + T("🪢 Nodo 3D", "🪢 Knot 3D") + '</button>' +
         '<button type="button" class="u3d-m" data-m="helicoid">' + T("🌀 Elicoide", "🌀 Helicoid") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="graphene">' + T("⬡ Grafene", "⬡ Graphene") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="hbond">' + T("💧 Legame H", "💧 H-Bond") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="moorbital">' + T("🫧 Orbitale σ", "🫧 σ Orbital") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="standing">' + T("🧵 Onde stazionarie", "🧵 Standing Waves") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="solenoid">' + T("🧲 Solenoide", "🧲 Solenoid") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="bohr">' + T("⚛️ Atomo di Bohr", "⚛️ Bohr Atom") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="sierpinski">' + T("🔺 Sierpinski", "🔺 Sierpinski") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="platonic">' + T("🎲 Solidi platonici", "🎲 Platonic Solids") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="drum">' + T("🥁 Membrana (Bessel)", "🥁 Drum (Bessel)") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
       '</div>' +
       '<div class="u3d-curve-row">' +
@@ -1658,8 +2039,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Ventisette modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, punto di sella, orbitale d, VSEPR del metano, aromaticità del benzene, orbita di Keplero, dipolo magnetico, interferenza, attrattore di Lorenz, toro, Möbius, fullerene C₆₀, doppia elica del DNA, reticolo del diamante, onde di pendoli, campo elettrico di dipolo, gas cinetico, spirale aurea di Fibonacci, nodo trifoglio ed elicoide — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
-        "Twenty-seven 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B wave, saddle point, d-orbital, methane VSEPR, benzene aromaticity, Kepler orbit, magnetic dipole, interference, Lorenz attractor, torus, Möbius strip, C₆₀ fullerene, DNA double helix, diamond lattice, pendulum waves, electric-dipole field, kinetic gas, Fibonacci golden spiral, trefoil knot and helicoid — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
+        "Trentasei modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, punto di sella, orbitale d, VSEPR del metano, aromaticità del benzene, orbita di Keplero, dipolo magnetico, interferenza, attrattore di Lorenz, toro, Möbius, fullerene C₆₀, doppia elica del DNA, reticolo del diamante, onde di pendoli, campo elettrico di dipolo, gas cinetico, spirale aurea di Fibonacci, nodo trifoglio, elicoide, grafene (sp²), legame a idrogeno dell'acqua, orbitale molecolare σ, onde stazionarie su corda, solenoide, atomo di Bohr, tetraedro di Sierpinski, solidi platonici e membrana di Bessel — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Thirty-six 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B wave, saddle point, d-orbital, methane VSEPR, benzene aromaticity, Kepler orbit, magnetic dipole, interference, Lorenz attractor, torus, Möbius strip, C₆₀ fullerene, DNA double helix, diamond lattice, pendulum waves, electric-dipole field, kinetic gas, Fibonacci golden spiral, trefoil knot, helicoid, graphene (sp²), water hydrogen bonding, σ molecular orbital, standing waves on a string, solenoid, Bohr atom, Sierpinski tetrahedron, Platonic solids and Bessel drum membrane — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }

@@ -7,6 +7,31 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v316] — 2026-12-17
+
+**🔬 Spectra Ultra-3D: altre nove funzioni avanzate, complete di teoria, per CHIMICA, FISICA e MATEMATICA (→ 36 modalità)**
+
+Sulla stessa cornice 3D di «🧊 Spectra Ultra-3D» (camera orbitale, voce dell'app, bloom additivo, cielo
+stellato), **nove** nuove modalità — tre per materia, su ambiti ancora nuovi — tutte additive e **senza
+doppioni** (nessun secondo motore, nessun pannello flottante, nessuna cattura globale dei clic). Ogni
+argomento è **completo di teoria** (riassunto + voce + quiz).
+
+- **⬡ CHIMICA — Grafene.** Foglio di carbonio ibridato sp² a nido d'ape; banda π delocalizzata e coni di Dirac.
+- **💧 CHIMICA — Legame a idrogeno.** Rete tetraedrica dell'acqua (≈104,5°): donatore/accettore, anomalie.
+- **🫧 CHIMICA — Orbitale molecolare σ.** LCAO di H₂: legame σ e antilegame σ*, ordine di legame (2−0)/2 = 1.
+- **🧵 FISICA — Onde stazionarie.** Corda fissata ai due estremi: armoniche fₙ = n·v/(2L), nodi e ventri.
+- **🧲 FISICA — Solenoide.** Legge di Ampère: campo interno uniforme B = μ₀·n·I, linee di ritorno esterne.
+- **⚛️ FISICA — Atomo di Bohr.** Orbite quantizzate rₙ ∝ n², energie Eₙ = −13,6 eV/n², serie spettrali.
+- **🔺 MATEMATICA — Tetraedro di Sierpinski.** Frattale autosimile; dimensione di Hausdorff log4/log2 = 2.
+- **🎲 MATEMATICA — Solidi platonici.** I cinque poliedri regolari, dualità cubo↔ottaedro, Eulero V−S+F = 2.
+- **🥁 MATEMATICA — Membrana di Bessel.** Modi di un tamburo circolare: funzioni di Bessel, suono inarmonico.
+
+Ogni modalità ha il suo **argomento parlato e il quiz**. La sezione passa così a **trentasei modalità e
+trentasei argomenti**. Il banco `test_spectraultra3d` è stato esteso a **79 controlli** (le nove nuove
+modalità, i loro id/mappatura per materia e la prova che ciascuna disegna davvero). Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
 ## [bsi-v315] — 2026-12-17
 
 **🔬 Spectra Ultra-3D: altre nove funzioni avanzate per CHIMICA, FISICA e MATEMATICA (→ 27 modalità)**
