@@ -7,6 +7,66 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v317] — 2026-12-17
+
+**🧊 Spectra Ultra-3D diventa ENORME — Lotto 1 verso 1000 argomenti (120 argomenti · 48 animazioni)**
+
+Primo grande lotto del percorso verso 1000: la sezione «🧊 Spectra Ultra-3D» passa da 36 a **120 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**, e da 36 a **48 animazioni 3D**.
+Tutto additivo e **senza doppioni** (nessun secondo motore, nessun pannello flottante, nessuna cattura
+globale dei clic).
+
+- **+84 argomenti con teoria completa**, ~28 per materia:
+  - *Chimica*: gas ideali e reali, Le Chatelier, Keq, pH, tamponi, Nernst, redox, configurazione
+    elettronica, periodicità, numeri quantici, legami, VSEPR, isomeria, chiralità, Hess, Gibbs, cinetica,
+    catalisi, Kps, proprietà colligative, campo cristallino, polimeri, semiconduttori, nanotubi, UV-Vis,
+    stechiometria, enzimi.
+  - *Fisica*: F=ma, energia, quantità di moto, momento angolare, gravitazione, moto armonico, Hooke,
+    attrito, lavoro-potenza, Stevino, Archimede, Bernoulli, 1°/2° principio, calore, Coulomb, campo e
+    potenziale, condensatori, Ohm, Kirchhoff, Lorentz, Faraday-Lenz, spettro EM, Snell, diffrazione,
+    effetto fotoelettrico, de Broglie, relatività ristretta.
+  - *Matematica*: Pitagora, trigonometria, esponenziale/logaritmo, limiti, derivata, integrale, teorema
+    fondamentale, Taylor, Fourier, numeri complessi, equazioni differenziali, matrici, autovalori,
+    probabilità/Bayes, gaussiana, limite centrale, numeri primi, induzione, insiemi/Cantor, geometrie non
+    euclidee, curvatura, Eulero topologico, grafi, Mandelbrot, caos, sezione aurea, combinatoria, integrali multipli.
+- **+12 nuove animazioni 3D**: 🔵 impacchettamento compatto, 🫧 micella, 🧬 α-elica (chimica); 🎯 moto del
+  proiettile, 📻 effetto Doppler, 🌌 galassia a spirale, 🌀 spazio delle fasi (fisica); 🌹 rosa polare,
+  ⏳ catenoide, 🍶 bottiglia di Klein, 🧊 tesseratto 4D, 🦋 diagramma di biforcazione (matematica).
+- **Catalogo scalabile verso 1000**: ogni argomento è mappato sulla visualizzazione più adatta; il
+  selettore ora **raggruppa gli argomenti per materia** (optgroup) e i quiz hanno la risposta in posizioni
+  variate (non più sempre la prima).
+
+Il banco `test_spectraultra3d` è stato ampliato a **102 controlli**, tra cui la verifica *strutturale di
+TUTTI* gli argomenti (teoria ≥20 caratteri, voce, quiz con indice valido, modalità esistente, nessun id
+duplicato), il raggruppamento del selettore e la resa delle 12 nuove animazioni. Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
+## [bsi-v316] — 2026-12-17
+
+**🔬 Spectra Ultra-3D: altre nove funzioni avanzate, complete di teoria, per CHIMICA, FISICA e MATEMATICA (→ 36 modalità)**
+
+Sulla stessa cornice 3D di «🧊 Spectra Ultra-3D» (camera orbitale, voce dell'app, bloom additivo, cielo
+stellato), **nove** nuove modalità — tre per materia, su ambiti ancora nuovi — tutte additive e **senza
+doppioni** (nessun secondo motore, nessun pannello flottante, nessuna cattura globale dei clic). Ogni
+argomento è **completo di teoria** (riassunto + voce + quiz).
+
+- **⬡ CHIMICA — Grafene.** Foglio di carbonio ibridato sp² a nido d'ape; banda π delocalizzata e coni di Dirac.
+- **💧 CHIMICA — Legame a idrogeno.** Rete tetraedrica dell'acqua (≈104,5°): donatore/accettore, anomalie.
+- **🫧 CHIMICA — Orbitale molecolare σ.** LCAO di H₂: legame σ e antilegame σ*, ordine di legame (2−0)/2 = 1.
+- **🧵 FISICA — Onde stazionarie.** Corda fissata ai due estremi: armoniche fₙ = n·v/(2L), nodi e ventri.
+- **🧲 FISICA — Solenoide.** Legge di Ampère: campo interno uniforme B = μ₀·n·I, linee di ritorno esterne.
+- **⚛️ FISICA — Atomo di Bohr.** Orbite quantizzate rₙ ∝ n², energie Eₙ = −13,6 eV/n², serie spettrali.
+- **🔺 MATEMATICA — Tetraedro di Sierpinski.** Frattale autosimile; dimensione di Hausdorff log4/log2 = 2.
+- **🎲 MATEMATICA — Solidi platonici.** I cinque poliedri regolari, dualità cubo↔ottaedro, Eulero V−S+F = 2.
+- **🥁 MATEMATICA — Membrana di Bessel.** Modi di un tamburo circolare: funzioni di Bessel, suono inarmonico.
+
+Ogni modalità ha il suo **argomento parlato e il quiz**. La sezione passa così a **trentasei modalità e
+trentasei argomenti**. Il banco `test_spectraultra3d` è stato esteso a **79 controlli** (le nove nuove
+modalità, i loro id/mappatura per materia e la prova che ciascuna disegna davvero). Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
 ## [bsi-v315] — 2026-12-17
 
 **🔬 Spectra Ultra-3D: altre nove funzioni avanzate per CHIMICA, FISICA e MATEMATICA (→ 27 modalità)**
