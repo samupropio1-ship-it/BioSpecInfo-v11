@@ -1,8 +1,9 @@
 /**
  * bsi-spectra-ultra3d.js — Spectra Ultra-3D (sezione nativa «🧊 Spectra Ultra-3D»)
  *
- * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con trentasei
- * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più argomenti e un quiz:
+ * Motore grafico 3D reale su tela (camera orbitale con dito/mouse + zoom), con quarantotto
+ * modalità reattive alla voce di Spectra — chimica, fisica, matematica — più un vasto catalogo
+ * di argomenti (verso 1000), ciascuno completo di teoria, testo parlato e quiz:
  *   · orbital    — orbitali molecolari / armoniche quantistiche (lobi + / −, campo di punti)
  *   · wave3d     — equazione d'onda smorzata 30×30 (differenze finite, impulsi radiali)
  *   · cosmic     — flusso / risonanza a getti e scie (campo particellare 3D)
@@ -43,6 +44,22 @@
  *   · sierpinski — MATEMATICA: tetraedro di Sierpinski (frattale, dimensione log4/log2)
  *   · platonic   — MATEMATICA: solidi platonici & dualità cubo↔ottaedro (Eulero V−S+F=2)
  *   · drum       — MATEMATICA: membrana circolare (funzioni di Bessel, modi inarmonici)
+ *   · packing    — CHIMICA: impacchettamento compatto FCC/CCP (coordinazione 12)
+ *   · micelle    — CHIMICA: micella anfifilica autoassemblata (teste idrofile, code idrofobe)
+ *   · helixprot  — CHIMICA: α-elica proteica (3,6 residui/giro, legami H i→i+4)
+ *   · projectile — FISICA: moto del proiettile (ventaglio di parabole, gittata massima a 45°)
+ *   · doppler    — FISICA: effetto Doppler (fronti d'onda compressi/dilatati da sorgente in moto)
+ *   · galaxy     — FISICA: galassia a spirale (bracci logaritmici, curva di rotazione piatta)
+ *   · phase      — FISICA: ritratto di fase del pendolo (orbite, rotazioni, separatrice)
+ *   · rose       — MATEMATICA: rosa polare r=cos(kθ) (curva armonica, petali)
+ *   · catenoid   — MATEMATICA: catenoide (superficie minima, duale dell'elicoide)
+ *   · klein      — MATEMATICA: bottiglia di Klein (superficie chiusa non orientabile)
+ *   · tesseract  — MATEMATICA: ipercubo 4D proiettato (tesseratto rotante nel piano x-w)
+ *   · logistic   — MATEMATICA: diagramma di biforcazione (mappa logistica, via al caos)
+ *
+ * CATALOGO ESTESO (lotti verso 1000): oltre ai 36 argomenti storici 1↔1 con una modalità, un
+ * ampio catalogo aggiuntivo — ciascuno con teoria, voce e quiz — riusa la libreria di modalità
+ * qui sopra scegliendo la visualizzazione più adatta (vedi la funzione U() e l'array CAT_LOTTI).
  *
  * INTEGRAZIONE NATIVA (niente doppioni, niente conflitti):
  *   · si monta come SEZIONE dell'app con window.BSIFisica.sezione('sultra3d', …);
@@ -611,6 +628,365 @@
   ];
 
   // ============================================================================
+  // CATALOGO ESTESO (lotti verso 1000) — ogni voce ha TEORIA + VOCE + QUIZ, e riusa
+  // la libreria di modalità 3D scegliendo la visualizzazione più adatta all'argomento.
+  // U(id, categoria, titolo, modalità, teoria, voce, domanda, risposta_giusta, distr1, distr2, posizione)
+  // «posizione» (0/1/2) colloca la risposta giusta in quel punto fra le opzioni (quiz non banale).
+  // ============================================================================
+  function U(id, cat, title, mode, summary, voice, q, correct, d1, d2, pos) {
+    pos = pos || 0;
+    var opts = [d1, d2];
+    opts.splice(pos, 0, correct);
+    return { id: id, category: cat, title: title, mode: mode, summary: summary, voice: voice, quiz: { q: q, opts: opts, ans: pos } };
+  }
+
+  var CAT_LOTTI = [
+    // ───────────────────────── CHIMICA (28) ─────────────────────────
+    U("chem_gas_ideali_l1", "Chimica — Stato Gassoso", "Legge dei Gas Ideali PV=nRT", "gas",
+      "La legge dei gas ideali PV = nRT lega pressione, volume, moli e temperatura assoluta tramite la costante R = 8,314 J/(mol·K). Descrive un gas di particelle puntiformi senza interazioni; ne discendono le leggi di Boyle (PV costante a T fissa), Charles e Gay-Lussac.",
+      "La legge dei gas ideali afferma che pressione per volume è uguale a enne erre ti: pressione e volume sono legati alle moli e alla temperatura assoluta dalla costante dei gas. Vale per particelle puntiformi senza interazioni.",
+      "Nella legge dei gas ideali, a temperatura costante, se il volume dimezza la pressione:", "raddoppia (legge di Boyle)", "si dimezza", "resta invariata", 0),
+    U("chem_vanderwaals_l1", "Chimica — Stato Gassoso", "Gas Reali & Equazione di van der Waals", "gas",
+      "I gas reali deviano dall'idealità: l'equazione di van der Waals (P + a·n²/V²)(V − nb) = nRT corregge con «a» (attrazioni intermolecolari, abbassano P) e «b» (volume proprio delle molecole). Le deviazioni crescono ad alta pressione e bassa temperatura, vicino alla liquefazione.",
+      "L'equazione di van der Waals corregge la legge dei gas ideali con due termini: a per le attrazioni fra molecole e b per il loro volume proprio. Le deviazioni dall'idealità crescono ad alta pressione e bassa temperatura.",
+      "Nel modello di van der Waals il termine «b» tiene conto:", "del volume proprio delle molecole", "delle sole attrazioni", "della temperatura critica", 1),
+    U("chem_lechatelier_l1", "Chimica — Equilibrio Chimico", "Principio di Le Chatelier", "pes3d",
+      "Il principio di Le Chatelier: un sistema all'equilibrio perturbato (concentrazione, pressione, temperatura) si sposta nel verso che attenua la perturbazione. Aumentare un reagente sposta a destra; comprimere favorisce il lato con meno moli gassose; scaldare favorisce il verso endotermico.",
+      "Il principio di Le Chatelier dice che un equilibrio disturbato si sposta nel verso che riduce il disturbo. Aggiungere un reagente spinge verso i prodotti; comprimere favorisce il lato con meno moli di gas.",
+      "Comprimendo un equilibrio gassoso, esso si sposta verso il lato con:", "un numero minore di moli di gas", "più moli di gas", "più energia termica", 2),
+    U("chem_keq_l1", "Chimica — Equilibrio Chimico", "Costante di Equilibrio & Quoziente di Reazione", "pes3d",
+      "La costante di equilibrio K è il rapporto fra prodotti e reagenti elevati ai coefficienti stechiometrici, all'equilibrio. Confrontando il quoziente Q con K si prevede il verso: Q<K procede verso i prodotti, Q>K verso i reagenti. K dipende solo dalla temperatura (ΔG° = −RT ln K).",
+      "La costante di equilibrio è il rapporto fra prodotti e reagenti, ciascuno elevato al proprio coefficiente. Confrontando il quoziente di reazione con la costante si capisce in che verso evolve il sistema. Dipende solo dalla temperatura.",
+      "Se il quoziente di reazione Q è minore della costante K, la reazione procede:", "verso i prodotti", "verso i reagenti", "è già all'equilibrio", 0),
+    U("chem_ph_l1", "Chimica — Acidi e Basi", "Acidi, Basi di Brønsted-Lowry & pH", "hbond",
+      "Secondo Brønsted-Lowry un acido cede protoni H⁺, una base li accetta. In acqua pH = −log[H⁺]; a 25 °C l'acqua pura ha pH 7 (neutro) perché Kw = [H⁺][OH⁻] = 10⁻¹⁴. pH < 7 è acido, > 7 basico. Ogni acido ha la sua base coniugata.",
+      "Per Brønsted e Lowry un acido cede protoni e una base li accetta. Il pH è meno il logaritmo della concentrazione di ioni idrogeno: sotto sette la soluzione è acida, sopra sette è basica, sette è neutro.",
+      "Una soluzione con pH = 3 è:", "acida", "basica", "neutra", 1),
+    U("chem_tampone_l1", "Chimica — Acidi e Basi", "Soluzioni Tampone & Henderson-Hasselbalch", "hbond",
+      "Una soluzione tampone (acido debole + sua base coniugata) resiste alle variazioni di pH. L'equazione di Henderson-Hasselbalch pH = pKa + log([A⁻]/[HA]) mostra che il pH dipende dal rapporto base/acido; il tampone è più efficace quando pH ≈ pKa.",
+      "Un tampone è fatto di un acido debole e della sua base coniugata e resiste alle variazioni di pH. Secondo Henderson-Hasselbalch il pH è uguale al pKa più il logaritmo del rapporto fra base e acido, ed è più efficace quando il pH è vicino al pKa.",
+      "Un tampone ha la massima capacità tamponante quando:", "pH = pKa", "pH = 7 sempre", "non ci sono ioni", 2),
+    U("chem_nernst_l1", "Chimica — Elettrochimica", "Celle Galvaniche & Equazione di Nernst", "efield",
+      "In una cella galvanica una reazione redox spontanea genera una differenza di potenziale. Il potenziale standard E° viene dai potenziali di riduzione; l'equazione di Nernst E = E° − (RT/nF)ln Q corregge per concentrazioni non standard. La cella è scarica quando E = 0 (equilibrio, Q = K).",
+      "In una cella galvanica una reazione redox spontanea produce una tensione. L'equazione di Nernst corregge il potenziale standard in base alle concentrazioni effettive. Quando il potenziale si annulla, la pila è scarica ed è all'equilibrio.",
+      "Secondo l'equazione di Nernst la pila è scarica (E=0) quando:", "il sistema raggiunge l'equilibrio (Q=K)", "le concentrazioni sono standard", "la temperatura è nulla", 0),
+    U("chem_redox_l1", "Chimica — Elettrochimica", "Reazioni Redox & Numero di Ossidazione", "efield",
+      "In una reazione redox un reagente si ossida (perde elettroni, aumenta il numero di ossidazione) e un altro si riduce (acquista elettroni). L'ossidante si riduce, il riducente si ossida. Il bilanciamento con le semireazioni conserva carica e massa (metodo ione-elettrone).",
+      "In una reazione redox una specie si ossida perdendo elettroni e un'altra si riduce acquistandoli. L'ossidante è ciò che si riduce, il riducente ciò che si ossida. Si bilancia con le semireazioni conservando carica e massa.",
+      "In una reazione redox la specie che acquista elettroni:", "si riduce (è l'ossidante)", "si ossida", "non cambia stato", 1),
+    U("chem_config_l1", "Chimica — Struttura Atomica", "Configurazione Elettronica & Regole di Aufbau", "orbital",
+      "Gli elettroni riempiono gli orbitali in ordine di energia crescente (Aufbau), con il principio di esclusione di Pauli (max 2 e⁻ per orbitale, spin opposti) e la regola di Hund (massima molteplicità di spin). Ne derivano le configurazioni e le proprietà periodiche.",
+      "Gli elettroni occupano gli orbitali dall'energia più bassa in su. Il principio di Pauli permette al massimo due elettroni per orbitale con spin opposti, e la regola di Hund riempie prima singolarmente gli orbitali della stessa energia.",
+      "La regola di Hund stabilisce che, in orbitali degeneri, gli elettroni:", "occupano prima singolarmente ciascun orbitale", "si appaiano subito", "restano fuori dagli orbitali", 2),
+    U("chem_periodicita_l1", "Chimica — Periodicità", "Raggio Atomico, Ionizzazione & Elettronegatività", "orbital",
+      "Lungo un periodo (→) il raggio atomico diminuisce mentre energia di ionizzazione ed elettronegatività aumentano (cresce la carica nucleare efficace); lungo un gruppo (↓) il raggio aumenta e quelle energie diminuiscono (nuovi gusci). Il fluoro è il più elettronegativo.",
+      "Lungo un periodo da sinistra a destra il raggio atomico diminuisce mentre l'energia di ionizzazione e l'elettronegatività aumentano. Scendendo lungo un gruppo accade il contrario, perché si aggiungono gusci elettronici.",
+      "Lungo un periodo, da sinistra a destra, l'energia di ionizzazione tende a:", "aumentare", "diminuire", "restare costante", 0),
+    U("chem_numeri_quantici_l1", "Chimica — Struttura Atomica", "Numeri Quantici n, l, mₗ, mₛ", "dorbital",
+      "Quattro numeri quantici descrivono un elettrone: n (livello, energia e dimensione), l (sottolivello/forma: s,p,d,f), mₗ (orientazione, da −l a +l) e mₛ (spin, ±½). Nessun elettrone condivide tutti e quattro (Pauli). Per l = 2 (orbitali d) ci sono cinque valori di mₗ.",
+      "Un elettrone è descritto da quattro numeri quantici: enne per il livello, elle per la forma del sottolivello, emme-elle per l'orientazione e lo spin. Due elettroni non possono avere tutti e quattro i numeri uguali.",
+      "Quanti orbitali ci sono in un sottolivello d (l = 2)?", "Cinque", "Tre", "Sette", 1),
+    U("chem_legami_l1", "Chimica — Legame Chimico", "Legame Ionico, Covalente & Metallico", "lattice",
+      "Il legame ionico nasce dal trasferimento di elettroni tra metallo e non-metallo (reticolo di ioni, es. NaCl); il covalente dalla condivisione di coppie elettroniche (molecole); il metallico da un «mare» di elettroni delocalizzati (conduzione, duttilità). L'elettronegatività discrimina i tipi.",
+      "Il legame ionico trasferisce elettroni da un metallo a un non-metallo formando un reticolo di ioni. Il covalente condivide coppie di elettroni. Il metallico ha elettroni delocalizzati che spiegano conduzione e duttilità.",
+      "Il legame in un cristallo di cloruro di sodio NaCl è prevalentemente:", "ionico", "covalente puro", "metallico", 2),
+    U("chem_vsepr_geom_l1", "Chimica — Geometria Molecolare", "VSEPR: Lineare, Trigonale, Tetraedrica, Ottaedrica", "vsepr",
+      "La teoria VSEPR prevede la geometria minimizzando la repulsione tra coppie elettroniche: 2 → lineare (180°), 3 → trigonale planare (120°), 4 → tetraedrica (109,5°), 5 → bipiramide trigonale, 6 → ottaedrica. Le coppie solitarie comprimono gli angoli (H₂O 104,5°).",
+      "La teoria VSEPR dispone le coppie elettroniche il più lontano possibile. Due coppie danno geometria lineare, tre trigonale planare, quattro tetraedrica a centonove gradi e mezzo. Le coppie solitarie riducono un po' gli angoli.",
+      "Una molecola con 4 coppie di legame attorno all'atomo centrale è:", "tetraedrica (≈109,5°)", "lineare (180°)", "planare quadrata", 0),
+    U("chem_isomeria_l1", "Chimica — Stereochimica", "Isomeria Strutturale & Stereoisomeria", "vsepr",
+      "Gli isomeri hanno la stessa formula ma struttura diversa: strutturali (catena, posizione, gruppo funzionale) e stereoisomeri (stessa connettività, diversa disposizione 3D): cis/trans (geometrici) ed enantiomeri (immagini speculari non sovrapponibili, otticamente attivi).",
+      "Gli isomeri hanno la stessa formula ma disposizioni diverse. Gli isomeri strutturali differiscono per come sono connessi gli atomi, gli stereoisomeri per la disposizione nello spazio, come i cis-trans o gli enantiomeri speculari.",
+      "Due enantiomeri sono:", "immagini speculari non sovrapponibili", "identici in tutto", "isomeri di catena", 1),
+    U("chem_chiralita_l1", "Chimica — Stereochimica", "Chiralità, Carbonio Asimmetrico & Attività Ottica", "knot",
+      "Una molecola è chirale se non è sovrapponibile alla sua immagine speculare, tipicamente per un carbonio legato a quattro gruppi diversi (stereocentro). Gli enantiomeri ruotano il piano della luce polarizzata in versi opposti (destro/levo) e possono avere attività biologica diversa.",
+      "Una molecola è chirale quando non si può sovrapporre alla sua immagine allo specchio, spesso per un carbonio con quattro gruppi diversi. I due enantiomeri ruotano la luce polarizzata in versi opposti.",
+      "Un carbonio stereocentro ha legati:", "quattro gruppi tutti diversi", "due gruppi uguali", "solo atomi di idrogeno", 2),
+    U("chem_hess_l1", "Chimica — Termochimica", "Entalpia, Legge di Hess & ΔH", "pes3d",
+      "L'entalpia H misura il calore scambiato a pressione costante. La legge di Hess afferma che il ΔH di una reazione è indipendente dal cammino: si sommano i ΔH di stadi intermedi. Reazioni esotermiche ΔH<0 (rilasciano calore), endotermiche ΔH>0. Si usano le entalpie standard di formazione.",
+      "L'entalpia è il calore scambiato a pressione costante. La legge di Hess dice che la variazione di entalpia non dipende dal cammino seguito, ma solo dagli stati iniziale e finale, quindi si possono sommare gli stadi.",
+      "Secondo la legge di Hess, il ΔH di una reazione:", "non dipende dal cammino, solo da inizio e fine", "dipende dalla velocità", "è sempre positivo", 0),
+    U("chem_gibbs_l1", "Chimica — Termodinamica", "Entropia, Energia Libera di Gibbs & Spontaneità", "pes3d",
+      "L'entropia S misura il disordine. La spontaneità è data dall'energia libera di Gibbs ΔG = ΔH − TΔS: ΔG<0 spontaneo, ΔG>0 non spontaneo, ΔG=0 equilibrio. La temperatura può invertire la spontaneità quando ΔH e ΔS hanno lo stesso segno.",
+      "L'entropia misura il disordine. L'energia libera di Gibbs è delta acca meno ti per delta esse: se è negativa il processo è spontaneo, se positiva no, se nulla il sistema è all'equilibrio.",
+      "Un processo (a T, P costanti) è spontaneo quando l'energia libera di Gibbs ΔG è:", "negativa", "positiva", "molto grande e positiva", 1),
+    U("chem_cinetica_l1", "Chimica — Cinetica", "Velocità di Reazione, Ordine & Arrhenius", "pes3d",
+      "La velocità di reazione dipende dalle concentrazioni (legge cinetica v = k[A]^m[B]^n, ordine m+n) e dalla temperatura via Arrhenius k = A·e^(−Ea/RT): scaldare o abbassare l'energia di attivazione Ea (catalizzatori) accelera la reazione senza spostare l'equilibrio.",
+      "La velocità di reazione dipende dalle concentrazioni e dalla temperatura. La legge di Arrhenius lega la costante cinetica all'energia di attivazione: scaldare, o usare un catalizzatore che abbassa l'energia di attivazione, accelera la reazione.",
+      "Un catalizzatore aumenta la velocità perché:", "abbassa l'energia di attivazione", "sposta l'equilibrio verso i prodotti", "aumenta il ΔH di reazione", 2),
+    U("chem_catalisi_l1", "Chimica — Cinetica & Catalisi", "Catalisi Omogenea, Eterogenea & Enzimi", "packing",
+      "Un catalizzatore offre un cammino a più bassa energia di attivazione e si rigenera. Omogenea: stessa fase dei reagenti; eterogenea: su una superficie solida (adsorbimento, es. marmitte catalitiche); enzimatica: proteine specifiche (chiave-serratura) con enorme efficienza e selettività.",
+      "Un catalizzatore crea un percorso a energia di attivazione più bassa e si rigenera. Può essere omogeneo, eterogeneo su una superficie solida, oppure enzimatico, con le proteine che riconoscono il substrato come una chiave nella serratura.",
+      "Nella catalisi eterogenea i reagenti reagiscono tipicamente:", "adsorbiti sulla superficie del catalizzatore solido", "solo in fase gassosa lontano dal solido", "senza contatto col catalizzatore", 0),
+    U("chem_ksp_l1", "Chimica — Equilibri in Soluzione", "Solubilità, Kps & Effetto Ione Comune", "hbond",
+      "Per un sale poco solubile l'equilibrio di dissoluzione è il prodotto di solubilità Kps = [catione]^a[anione]^b. Se il prodotto ionico supera Kps precipita; l'aggiunta di uno ione comune riduce la solubilità (spostamento dell'equilibrio), mentre T e pH possono aumentarla.",
+      "Per un sale poco solubile il prodotto di solubilità è il prodotto delle concentrazioni degli ioni all'equilibrio. Aggiungere uno ione già presente riduce la solubilità, per l'effetto dello ione comune.",
+      "Aggiungere uno ione comune a una soluzione satura di un sale poco solubile:", "ne riduce la solubilità", "ne aumenta la solubilità", "non ha alcun effetto", 1),
+    U("chem_colligative_l1", "Chimica — Proprietà delle Soluzioni", "Proprietà Colligative & Osmosi", "packing",
+      "Le proprietà colligative dipendono dal numero di particelle di soluto, non dalla loro natura: abbassamento della tensione di vapore, innalzamento ebullioscopico, abbassamento crioscopico e pressione osmotica (π = iMRT). Il fattore di van 't Hoff «i» conta gli ioni prodotti.",
+      "Le proprietà colligative dipendono solo da quante particelle di soluto ci sono, non da cosa sono. Per questo il sale scioglie il ghiaccio abbassando il punto di congelamento, e per osmosi l'acqua passa verso la soluzione più concentrata.",
+      "Le proprietà colligative dipendono principalmente:", "dal numero di particelle di soluto", "dalla natura chimica del soluto", "dal colore della soluzione", 2),
+    U("chem_campo_cristallino_l1", "Chimica — Composti di Coordinazione", "Complessi, Campo Cristallino & Colore", "dorbital",
+      "Nei complessi dei metalli di transizione i leganti separano in energia gli orbitali d (splitting Δ). Le transizioni d-d assorbono luce visibile: da qui il colore. La forza del legante (serie spettrochimica) e la geometria (ottaedrica, tetraedrica) determinano Δ e le proprietà magnetiche (alto/basso spin).",
+      "Nei complessi dei metalli di transizione i leganti dividono in energia gli orbitali d. Le transizioni fra questi livelli assorbono luce visibile e danno il colore. La forza del legante decide la separazione e se il complesso è ad alto o basso spin.",
+      "Il colore dei complessi dei metalli di transizione è dovuto a:", "transizioni elettroniche d-d", "emissione nucleare", "rotazione molecolare", 0),
+    U("chem_polimeri_l1", "Chimica — Macromolecole", "Polimeri: Addizione, Condensazione & Proprietà", "helixprot",
+      "I polimeri sono macromolecole di unità ripetute (monomeri). Si formano per addizione (apertura di doppi legami, es. polietilene) o condensazione (eliminazione di una piccola molecola, es. poliesteri, nylon). Grado di polimerizzazione, reticolazione e cristallinità ne fissano le proprietà meccaniche.",
+      "I polimeri sono lunghe catene di unità ripetute. Si formano per addizione, aprendo doppi legami, o per condensazione, eliminando una piccola molecola come l'acqua. La lunghezza e la reticolazione delle catene ne determinano le proprietà.",
+      "La polimerizzazione per condensazione rilascia tipicamente:", "una piccola molecola (es. acqua)", "solo calore", "un gas nobile", 1),
+    U("chem_semiconduttori_l1", "Chimica — Stato Solido", "Semiconduttori, Teoria delle Bande & Drogaggio", "diamond",
+      "Nei solidi gli orbitali formano bande: la banda di valenza (piena) e di conduzione (vuota) separate dal gap. Nei semiconduttori il gap è piccolo: il drogaggio di tipo n (donatori) o p (accettori) introduce portatori e permette diodi e transistor. La giunzione p-n è alla base dell'elettronica.",
+      "Nei solidi i livelli elettronici formano bande. Nei semiconduttori la banda piena e quella vuota sono separate da un piccolo intervallo; drogando con atomi donatori o accettori si creano portatori di carica, alla base di diodi e transistor.",
+      "Il drogaggio di tipo n di un semiconduttore aggiunge:", "elettroni liberi (atomi donatori)", "lacune positive", "protoni nel nucleo", 2),
+    U("chem_nanotubi_l1", "Chimica — Nanomateriali", "Nanotubi di Carbonio & Nanostrutture", "fullerene",
+      "I nanotubi di carbonio sono fogli di grafene arrotolati in cilindri: altissima resistenza meccanica e, a seconda della chiralità di arrotolamento, comportamento metallico o semiconduttore. Insieme a fullereni e grafene formano la famiglia delle nanostrutture di carbonio.",
+      "I nanotubi di carbonio sono fogli di grafene arrotolati a cilindro. Hanno una resistenza meccanica altissima e, secondo come sono arrotolati, si comportano da metalli o da semiconduttori.",
+      "La conducibilità di un nanotubo di carbonio dipende soprattutto:", "dalla chiralità di arrotolamento", "dal colore", "dalla temperatura di fusione del ferro", 0),
+    U("chem_uvvis_l1", "Chimica — Spettroscopia", "UV-Visibile, Lambert-Beer & Cromofori", "spectrum3d",
+      "La spettroscopia UV-Vis misura l'assorbimento dovuto a transizioni elettroniche (cromofori, sistemi coniugati). La legge di Lambert-Beer A = ε·b·c lega l'assorbanza a concentrazione, cammino ottico e coefficiente molare: è la base dell'analisi quantitativa in soluzione.",
+      "La spettroscopia ultravioletto-visibile misura l'assorbimento legato alle transizioni elettroniche. La legge di Lambert-Beer dice che l'assorbanza è proporzionale alla concentrazione, al cammino ottico e al coefficiente di estinzione.",
+      "Secondo la legge di Lambert-Beer l'assorbanza è proporzionale:", "alla concentrazione del soluto", "alla temperatura assoluta", "alla radice della pressione", 1),
+    U("chem_stechiometria_l1", "Chimica — Fondamenti", "Mole, Numero di Avogadro & Stechiometria", "lattice",
+      "La mole è la quantità che contiene il numero di Avogadro di entità (6,022×10²³). La massa molare (g/mol) converte massa in moli. I coefficienti di una reazione bilanciata danno i rapporti molari tra reagenti e prodotti: da qui reagente limitante e resa teorica.",
+      "La mole contiene il numero di Avogadro di particelle, circa sei virgola zero due per dieci alla ventitré. La massa molare converte i grammi in moli, e i coefficienti della reazione bilanciata danno i rapporti con cui reagiscono le sostanze.",
+      "Il numero di Avogadro (≈6,022×10²³) è il numero di entità contenute in:", "una mole", "un grammo", "un litro di gas a 0 °C", 2),
+    U("chem_enzimi_l1", "Chimica — Biochimica", "Enzimi & Cinetica di Michaelis-Menten", "helixprot",
+      "Gli enzimi sono catalizzatori proteici altamente specifici: legano il substrato nel sito attivo (adattamento indotto) abbassando l'energia di attivazione. La cinetica di Michaelis-Menten descrive v = Vmax[S]/(Km+[S]); Km misura l'affinità, Vmax la velocità di saturazione.",
+      "Gli enzimi sono proteine che catalizzano reazioni con grande specificità, legando il substrato nel sito attivo. La cinetica di Michaelis-Menten lega la velocità alla concentrazione di substrato tramite i parametri Vmax e Km.",
+      "Nella cinetica di Michaelis-Menten, Km indica:", "l'affinità dell'enzima per il substrato", "la massa dell'enzima", "il pH ottimale", 0),
+
+    // ───────────────────────── FISICA (28) ─────────────────────────
+    U("phys_newton2_l1", "Fisica — Meccanica", "Secondo Principio della Dinamica F = ma", "projectile",
+      "Il secondo principio di Newton: la forza risultante su un corpo è uguale alla massa per l'accelerazione, F = m·a. È un'equazione vettoriale: l'accelerazione ha la direzione della forza risultante. Con forza nulla il corpo mantiene velocità costante (primo principio).",
+      "Il secondo principio della dinamica dice che la forza risultante è uguale alla massa per l'accelerazione. È una relazione vettoriale: l'accelerazione punta nella direzione della forza. Se la forza è nulla la velocità resta costante.",
+      "Secondo F = ma, a parità di forza, un corpo con massa doppia ha accelerazione:", "metà", "doppia", "uguale", 0),
+    U("phys_energia_l1", "Fisica — Meccanica", "Conservazione dell'Energia Meccanica", "pendulum",
+      "In assenza di attrito l'energia meccanica (cinetica + potenziale) si conserva: E = ½mv² + mgh = costante. In un pendolo l'energia oscilla tra potenziale (ai punti estremi) e cinetica (in basso). Con attrito l'energia meccanica si degrada in calore.",
+      "Senza attrito l'energia meccanica totale si conserva: la somma di energia cinetica e potenziale resta costante. In un pendolo l'energia passa continuamente da potenziale in alto a cinetica in basso.",
+      "In un pendolo ideale, nel punto più basso l'energia è:", "tutta cinetica", "tutta potenziale", "nulla", 0),
+    U("phys_quantita_moto_l1", "Fisica — Meccanica", "Quantità di Moto & Urti", "gas",
+      "La quantità di moto p = m·v si conserva in un sistema isolato. Negli urti elastici si conservano quantità di moto ed energia cinetica; negli anelastici solo la quantità di moto (parte dell'energia va in deformazione/calore). L'impulso è la variazione di quantità di moto.",
+      "La quantità di moto è massa per velocità e si conserva in un sistema isolato. Negli urti elastici si conservano quantità di moto ed energia cinetica; in quelli anelastici solo la quantità di moto.",
+      "In un urto perfettamente anelastico si conserva:", "la quantità di moto, ma non l'energia cinetica", "solo l'energia cinetica", "né l'una né l'altra", 0),
+    U("phys_momento_angolare_l1", "Fisica — Meccanica", "Momento Angolare & la sua Conservazione", "kepler",
+      "Il momento angolare L = r × p si conserva in assenza di momenti esterni. Spiega perché una pattinatrice accelera chiudendo le braccia (riduce il momento d'inerzia) e la seconda legge di Keplero (il raggio spazza aree uguali in tempi uguali).",
+      "Il momento angolare si conserva quando non agiscono momenti esterni. Per questo una pattinatrice accelera chiudendo le braccia, e un pianeta spazza aree uguali in tempi uguali, come dice la seconda legge di Keplero.",
+      "Una pattinatrice che chiude le braccia durante una rotazione:", "accelera (si conserva il momento angolare)", "rallenta", "si ferma di colpo", 1),
+    U("phys_gravitazione_l1", "Fisica — Gravitazione", "Legge di Gravitazione Universale di Newton", "kepler",
+      "Due masse si attraggono con una forza F = G·m₁m₂/r², diretta lungo la congiungente e proporzionale al prodotto delle masse e all'inverso del quadrato della distanza (G ≈ 6,67×10⁻¹¹). Spiega la caduta dei gravi, le orbite dei pianeti e le maree.",
+      "Due masse si attraggono con una forza proporzionale al prodotto delle masse e inversamente al quadrato della distanza. È la legge di gravitazione universale di Newton, che spiega le orbite dei pianeti e le maree.",
+      "Raddoppiando la distanza tra due masse, la forza gravitazionale diventa:", "un quarto", "la metà", "il doppio", 0),
+    U("phys_armonico_l1", "Fisica — Oscillazioni", "Moto Armonico Semplice", "pendulum",
+      "Nel moto armonico semplice la forza di richiamo è proporzionale allo spostamento (F = −kx): x(t) = A·cos(ωt + φ) con ω = √(k/m). Il periodo non dipende dall'ampiezza (isocronismo). Molla, pendolo (piccole oscillazioni) e circuiti LC ne sono esempi.",
+      "Nel moto armonico semplice la forza di richiamo è proporzionale allo spostamento e opposta ad esso. Il moto è sinusoidale e il periodo non dipende dall'ampiezza. Molla e pendolo per piccole oscillazioni ne sono esempi.",
+      "Nel moto armonico semplice il periodo di oscillazione:", "non dipende dall'ampiezza", "cresce con l'ampiezza", "è sempre un secondo", 0),
+    U("phys_hooke_l1", "Fisica — Elasticità", "Legge di Hooke & Forza Elastica", "standing",
+      "La legge di Hooke: entro il limite elastico la forza di una molla è proporzionale alla deformazione, F = −kx, con k costante elastica. L'energia potenziale elastica è ½kx². È alla base del moto armonico e della descrizione dei materiali elastici.",
+      "La legge di Hooke dice che la forza elastica di una molla è proporzionale alla deformazione e tende a riportarla a riposo. L'energia immagazzinata è un mezzo kappa per ics al quadrato.",
+      "Secondo la legge di Hooke, raddoppiando l'allungamento di una molla la forza:", "raddoppia", "si dimezza", "resta uguale", 0),
+    U("phys_attrito_l1", "Fisica — Meccanica", "Attrito Statico & Dinamico", "projectile",
+      "L'attrito si oppone al moto relativo. Quello statico (fino a fs ≤ μs·N) impedisce lo scivolamento finché non si supera la soglia; quello dinamico fd = μd·N agisce durante lo scorrimento (di solito μd < μs). Non dipende dall'area di contatto apparente.",
+      "L'attrito si oppone al moto. Quello statico impedisce lo scivolamento fino a una soglia, quello dinamico agisce durante lo scorrimento ed è di solito minore. Entrambi sono proporzionali alla forza normale.",
+      "L'attrito radente (statico o dinamico) è proporzionale:", "alla forza normale premente", "all'area di contatto", "alla velocità al quadrato", 0),
+    U("phys_lavoro_l1", "Fisica — Meccanica", "Lavoro, Potenza & Teorema dell'Energia Cinetica", "projectile",
+      "Il lavoro è W = F·s·cosθ; il teorema dell'energia cinetica afferma che il lavoro totale uguaglia la variazione di energia cinetica (W = ΔEc). La potenza è il lavoro nell'unità di tempo (P = W/t = F·v). Una forza perpendicolare allo spostamento non compie lavoro.",
+      "Il lavoro è forza per spostamento per il coseno dell'angolo. Il lavoro totale è uguale alla variazione di energia cinetica. La potenza è il lavoro diviso il tempo. Una forza perpendicolare al moto non compie lavoro.",
+      "Una forza perpendicolare allo spostamento compie un lavoro:", "nullo", "massimo", "negativo", 0),
+    U("phys_stevino_l1", "Fisica — Fluidi", "Pressione, Legge di Stevino & Pascal", "gas",
+      "In un fluido in quiete la pressione cresce con la profondità: p = p₀ + ρgh (Stevino). Il principio di Pascal: una pressione esterna si trasmette inalterata in tutto il fluido (torchio idraulico). La pressione non dipende dalla forma del recipiente (paradosso idrostatico).",
+      "In un fluido fermo la pressione aumenta con la profondità secondo la legge di Stevino. Il principio di Pascal dice che una pressione applicata si trasmette uguale in tutto il fluido, come nel torchio idraulico.",
+      "Nella legge di Stevino la pressione in un liquido dipende:", "dalla profondità", "dalla forma del recipiente", "dalla superficie libera totale", 0),
+    U("phys_archimede_l1", "Fisica — Fluidi", "Principio di Archimede & Galleggiamento", "gas",
+      "Un corpo immerso riceve una spinta verso l'alto pari al peso del fluido spostato (FA = ρ_fluido·V_immerso·g). Galleggia se la sua densità media è minore di quella del fluido. È il principio di navi, mongolfiere e sommergibili.",
+      "Un corpo immerso in un fluido riceve una spinta verso l'alto uguale al peso del fluido spostato. Galleggia se la sua densità media è minore di quella del fluido, come fanno navi e mongolfiere.",
+      "La spinta di Archimede è pari al peso:", "del fluido spostato dal corpo", "del corpo immerso", "dell'aria sopra il fluido", 0),
+    U("phys_bernoulli_l1", "Fisica — Fluidodinamica", "Equazione di Bernoulli & Portata", "wave3d",
+      "Per un fluido ideale in moto stazionario si conserva p + ½ρv² + ρgh = costante (Bernoulli): dove la velocità è maggiore la pressione è minore. Con la portata (A·v = costante) spiega la portanza dell'ala, il tubo di Venturi e l'effetto suzione.",
+      "L'equazione di Bernoulli dice che in un fluido ideale la somma di pressione, energia cinetica e potenziale per unità di volume è costante: dove il fluido va più veloce la pressione è più bassa. Spiega la portanza dell'ala.",
+      "Secondo Bernoulli, dove un fluido scorre più veloce la pressione è:", "minore", "maggiore", "invariata", 0),
+    U("phys_termo1_l1", "Fisica — Termodinamica", "Primo Principio della Termodinamica", "gas",
+      "Il primo principio è la conservazione dell'energia: ΔU = Q − L, la variazione di energia interna è il calore assorbito meno il lavoro compiuto dal sistema. Vale per ogni trasformazione; nei cicli ΔU = 0, quindi Q netto = L netto.",
+      "Il primo principio della termodinamica è la conservazione dell'energia: la variazione di energia interna è uguale al calore assorbito meno il lavoro compiuto dal sistema. In un ciclo chiuso l'energia interna non cambia.",
+      "Nel primo principio, ΔU = Q − L, l'energia interna di un gas aumenta se:", "assorbe calore senza compiere lavoro", "compie lavoro senza scambiare calore", "si espande liberamente", 0),
+    U("phys_termo2_l1", "Fisica — Termodinamica", "Secondo Principio, Entropia & Ciclo di Carnot", "gas",
+      "Il secondo principio: il calore non passa spontaneamente dal freddo al caldo; l'entropia di un sistema isolato non diminuisce. Nessuna macchina termica supera il rendimento di Carnot η = 1 − T_freddo/T_caldo (temperature assolute). Fissa il verso dei processi naturali.",
+      "Il secondo principio dice che il calore non passa da solo dal freddo al caldo e che l'entropia di un sistema isolato non diminuisce. Nessuna macchina termica può superare il rendimento di Carnot, che dipende solo dalle due temperature.",
+      "Il rendimento massimo di una macchina termica (Carnot) dipende:", "dalle temperature assolute della sorgente calda e fredda", "solo dal combustibile", "dalla massa del gas", 0),
+    U("phys_calore_l1", "Fisica — Termologia", "Trasmissione del Calore: Conduzione, Convezione, Irraggiamento", "gas",
+      "Il calore si trasmette per conduzione (contatto, nei solidi), convezione (moti di fluido) e irraggiamento (onde elettromagnetiche, anche nel vuoto). La potenza irradiata segue la legge di Stefan-Boltzmann (∝ T⁴). Il calore fluisce sempre dal corpo più caldo al più freddo.",
+      "Il calore si trasmette per conduzione nei solidi, per convezione nei fluidi in movimento e per irraggiamento con onde elettromagnetiche, anche nel vuoto. La potenza irraggiata cresce con la quarta potenza della temperatura.",
+      "Il calore del Sole raggiunge la Terra (nel vuoto) principalmente per:", "irraggiamento", "conduzione", "convezione", 0),
+    U("phys_coulomb_l1", "Fisica — Elettrostatica", "Legge di Coulomb & Carica Elettrica", "efield",
+      "Due cariche si attraggono o respingono con forza F = k·q₁q₂/r² (k ≈ 8,99×10⁹), analoga a quella gravitazionale ma con due segni. Cariche uguali si respingono, opposte si attraggono. La carica è quantizzata (multipli di e) e si conserva.",
+      "Due cariche elettriche interagiscono con una forza proporzionale al prodotto delle cariche e inversa al quadrato della distanza. Cariche dello stesso segno si respingono, di segno opposto si attraggono.",
+      "Secondo la legge di Coulomb, due cariche dello stesso segno:", "si respingono", "si attraggono", "non interagiscono", 0),
+    U("phys_campo_e_l1", "Fisica — Elettrostatica", "Campo Elettrico & Potenziale", "efield",
+      "Il campo elettrico E = F/q descrive la forza per unità di carica; le linee di campo escono dalle cariche positive ed entrano nelle negative. Il potenziale V è l'energia per unità di carica; E = −∇V. Il lavoro per spostare una carica dipende solo dalla differenza di potenziale.",
+      "Il campo elettrico è la forza per unità di carica, e le sue linee escono dalle cariche positive ed entrano in quelle negative. Il potenziale è l'energia per unità di carica, e il campo è il gradiente del potenziale cambiato di segno.",
+      "Le linee di campo elettrico escono:", "dalle cariche positive", "dalle cariche negative", "dal centro di massa", 0),
+    U("phys_condensatore_l1", "Fisica — Elettrostatica", "Condensatori, Capacità & Energia", "efield",
+      "Un condensatore immagazzina carica: Q = C·V, con capacità C = εA/d per il piano. L'energia accumulata è ½CV². In serie le capacità si combinano come resistenze in parallelo e viceversa. Il dielettrico aumenta C riducendo il campo interno.",
+      "Un condensatore accumula carica proporzionale alla tensione tramite la capacità. L'energia immagazzinata è un mezzo ci per vi al quadrato. Inserire un dielettrico aumenta la capacità.",
+      "L'energia immagazzinata in un condensatore carico vale:", "½·C·V²", "C·V", "C/V", 0),
+    U("phys_ohm_l1", "Fisica — Elettrodinamica", "Legge di Ohm & Potenza Elettrica", "efield",
+      "La legge di Ohm: V = R·I, la tensione è proporzionale alla corrente tramite la resistenza. La potenza dissipata è P = V·I = R·I² = V²/R (effetto Joule). In serie le resistenze si sommano; in parallelo si sommano le conduttanze.",
+      "La legge di Ohm dice che la tensione è uguale alla resistenza per la corrente. La potenza dissipata per effetto Joule è tensione per corrente, ovvero resistenza per corrente al quadrato.",
+      "Secondo la legge di Ohm, a parità di tensione, raddoppiando la resistenza la corrente:", "si dimezza", "raddoppia", "resta uguale", 0),
+    U("phys_kirchhoff_l1", "Fisica — Circuiti", "Leggi di Kirchhoff (nodi e maglie)", "efield",
+      "La legge dei nodi (corrente): la somma delle correnti entranti in un nodo è uguale alla somma di quelle uscenti (conservazione della carica). La legge delle maglie (tensione): la somma algebrica delle tensioni lungo una maglia chiusa è zero (conservazione dell'energia).",
+      "Le leggi di Kirchhoff: ai nodi la corrente che entra è uguale a quella che esce, per la conservazione della carica; lungo una maglia chiusa la somma delle tensioni è zero, per la conservazione dell'energia.",
+      "La legge dei nodi di Kirchhoff esprime la conservazione:", "della carica elettrica", "dell'energia", "della massa", 0),
+    U("phys_lorentz_l1", "Fisica — Magnetismo", "Forza di Lorentz & Moto in Campo Magnetico", "dipole",
+      "Una carica in moto in un campo magnetico subisce la forza di Lorentz F = q·v × B, perpendicolare a velocità e campo. Non compie lavoro (non varia l'energia cinetica) ma curva la traiettoria: in campo uniforme il moto è circolare o elicoidale. È il principio dei ciclotroni.",
+      "Una carica in movimento in un campo magnetico subisce la forza di Lorentz, perpendicolare sia alla velocità sia al campo. Non compie lavoro ma curva il moto, che diventa circolare o elicoidale. È il principio dei ciclotroni.",
+      "La forza di Lorentz su una carica in moto è diretta:", "perpendicolare a velocità e campo", "parallela alla velocità", "lungo il campo magnetico", 0),
+    U("phys_faraday_l1", "Fisica — Elettromagnetismo", "Induzione di Faraday-Lenz", "solenoid",
+      "La legge di Faraday: un flusso magnetico variabile induce una forza elettromotrice, fem = −dΦ/dt. La legge di Lenz (il segno −) dice che la corrente indotta si oppone alla variazione che l'ha generata (conservazione dell'energia). È il principio di dinamo, alternatori e trasformatori.",
+      "La legge di Faraday dice che un flusso magnetico che varia nel tempo induce una forza elettromotrice. La legge di Lenz aggiunge che la corrente indotta si oppone sempre alla variazione che l'ha prodotta. È il principio di dinamo e trasformatori.",
+      "La legge di Lenz afferma che la corrente indotta:", "si oppone alla variazione di flusso che la genera", "la asseconda", "è sempre nulla", 0),
+    U("phys_ondeem_spettro_l1", "Fisica — Onde Elettromagnetiche", "Spettro Elettromagnetico & Velocità della Luce", "emwave",
+      "Le onde elettromagnetiche sono campi E e B oscillanti e perpendicolari, che si propagano nel vuoto a c ≈ 3×10⁸ m/s. Lo spettro va (per λ decrescente) da radio, microonde, infrarosso, visibile, ultravioletto, raggi X a raggi gamma. Vale c = λ·f.",
+      "Le onde elettromagnetiche sono campi elettrico e magnetico oscillanti e perpendicolari, che viaggiano nel vuoto alla velocità della luce. Lo spettro va dalle onde radio ai raggi gamma, e la velocità è lunghezza d'onda per frequenza.",
+      "Nel vuoto, tutte le onde elettromagnetiche viaggiano:", "alla stessa velocità c ≈ 3×10⁸ m/s", "a velocità diverse secondo il colore", "più lente delle onde sonore", 0),
+    U("phys_snell_l1", "Fisica — Ottica", "Riflessione, Rifrazione & Legge di Snell", "interf",
+      "Alla separazione tra due mezzi la luce in parte si riflette (angolo di incidenza = di riflessione) e in parte si rifrange, deviando secondo la legge di Snell n₁ sinθ₁ = n₂ sinθ₂. Oltre l'angolo limite si ha riflessione totale interna (fibre ottiche).",
+      "Quando la luce passa tra due mezzi in parte si riflette e in parte si rifrange, deviando secondo la legge di Snell: enne uno per seno di teta uno uguale enne due per seno di teta due. Oltre l'angolo limite c'è riflessione totale, come nelle fibre ottiche.",
+      "La legge di Snell descrive:", "la rifrazione della luce fra due mezzi", "la sola riflessione", "la diffusione nel cielo", 0),
+    U("phys_diffrazione_l1", "Fisica — Ottica Ondulatoria", "Diffrazione & Reticolo di Diffrazione", "interf",
+      "La diffrazione è la capacità delle onde di aggirare ostacoli e aperture confrontabili con λ. In un reticolo i massimi si hanno dove d·sinθ = m·λ: la posizione dipende dalla lunghezza d'onda, perciò il reticolo scompone la luce nei colori ed è alla base della spettroscopia.",
+      "La diffrazione è la capacità delle onde di aggirare ostacoli e fenditure delle dimensioni della lunghezza d'onda. In un reticolo i massimi si hanno dove la distanza fra fenditure per il seno dell'angolo è un multiplo della lunghezza d'onda.",
+      "Un reticolo di diffrazione separa la luce nei colori perché la deviazione dipende:", "dalla lunghezza d'onda", "dall'intensità", "dalla temperatura della sorgente", 0),
+    U("phys_fotoelettrico_l1", "Fisica — Fisica Quantistica", "Effetto Fotoelettrico & Fotoni", "bohr",
+      "Nell'effetto fotoelettrico la luce estrae elettroni da un metallo solo se la frequenza supera una soglia, indipendentemente dall'intensità: la luce è fatta di fotoni di energia E = h·f (Einstein). L'energia cinetica degli elettroni è E = hf − W (lavoro di estrazione). Prova la quantizzazione della luce.",
+      "Nell'effetto fotoelettrico la luce estrae elettroni da un metallo solo se la frequenza supera una soglia, non importa quanto sia intensa. La luce è fatta di fotoni di energia acca per effe, come spiegò Einstein.",
+      "L'effetto fotoelettrico dimostra che la luce:", "è fatta di fotoni (energia quantizzata)", "è solo un'onda continua", "non trasporta energia", 0),
+    U("phys_debroglie_l1", "Fisica — Fisica Quantistica", "Dualità Onda-Particella & de Broglie", "orbital",
+      "Ogni particella ha una lunghezza d'onda associata λ = h/p (de Broglie): materia e radiazione mostrano sia aspetti ondulatori sia corpuscolari. La diffrazione degli elettroni ne è la prova. Il principio di indeterminazione di Heisenberg lega le incertezze di posizione e quantità di moto (Δx·Δp ≥ ħ/2).",
+      "Secondo de Broglie ogni particella ha una lunghezza d'onda uguale alla costante di Planck divisa per la quantità di moto. Materia e luce mostrano sia natura ondulatoria sia corpuscolare, come conferma la diffrazione degli elettroni.",
+      "La lunghezza d'onda di de Broglie di una particella è inversamente proporzionale:", "alla sua quantità di moto", "alla sua carica", "alla temperatura", 0),
+    U("phys_relativita_l1", "Fisica — Relatività Ristretta", "Dilatazione dei Tempi & Contrazione delle Lunghezze", "wormhole3d",
+      "Nella relatività ristretta la velocità della luce è la stessa in ogni riferimento inerziale. Ne seguono la dilatazione dei tempi (gli orologi in moto rallentano, Δt = γΔt₀) e la contrazione delle lunghezze, col fattore di Lorentz γ = 1/√(1−v²/c²). Massa ed energia sono legate da E = mc².",
+      "Nella relatività ristretta la luce ha sempre la stessa velocità per tutti. Ne seguono la dilatazione dei tempi, per cui gli orologi in moto rallentano, e la contrazione delle lunghezze, col fattore di Lorentz. Massa ed energia sono legate da E uguale emme ci quadro.",
+      "Secondo la relatività ristretta, un orologio in moto rispetto a noi:", "rallenta (dilatazione dei tempi)", "accelera", "resta sincrono", 0),
+
+    // ───────────────────────── MATEMATICA (28) ─────────────────────────
+    U("math_pitagora_l1", "Matematica — Geometria", "Teorema di Pitagora & Distanza", "platonic",
+      "In un triangolo rettangolo il quadrato dell'ipotenusa è uguale alla somma dei quadrati dei cateti: a² + b² = c². Generalizza alla distanza euclidea tra punti e, in dimensione n, alla norma di un vettore. È il fondamento della geometria metrica.",
+      "Il teorema di Pitagora dice che in un triangolo rettangolo il quadrato dell'ipotenusa è uguale alla somma dei quadrati dei cateti. Generalizza alla distanza fra due punti nel piano e nello spazio.",
+      "In un triangolo rettangolo con cateti 3 e 4, l'ipotenusa vale:", "5", "6", "7", 0),
+    U("math_trigonometria_l1", "Matematica — Trigonometria", "Funzioni Goniometriche & Identità Fondamentale", "rose",
+      "Seno e coseno sono le coordinate di un punto sulla circonferenza unitaria; vale l'identità sin²θ + cos²θ = 1. Sono periodiche (2π) e descrivono oscillazioni e rotazioni. La tangente è sin/cos. Le formule di addizione generano le altre identità.",
+      "Seno e coseno sono le coordinate di un punto sul cerchio unitario, e vale l'identità seno quadro più coseno quadro uguale uno. Sono funzioni periodiche che descrivono oscillazioni e rotazioni.",
+      "L'identità goniometrica fondamentale afferma che sin²θ + cos²θ =", "1", "0", "2θ", 0),
+    U("math_esp_log_l1", "Matematica — Analisi", "Funzione Esponenziale & Logaritmo", "mathsurf",
+      "L'esponenziale eˣ è l'unica funzione uguale alla propria derivata; descrive crescite e decadimenti (interesse composto, radioattività). Il logaritmo è la sua inversa: log(ab)=log a+log b. La base e ≈ 2,718 rende naturale il calcolo differenziale.",
+      "La funzione esponenziale e alla ics è uguale alla propria derivata e descrive crescite e decadimenti. Il logaritmo è la sua funzione inversa e trasforma i prodotti in somme.",
+      "La funzione esponenziale eˣ ha la proprietà che la sua derivata è:", "uguale a sé stessa", "nulla", "costante", 0),
+    U("math_limiti_l1", "Matematica — Analisi", "Limiti & Continuità", "mathsurf",
+      "Il limite descrive il valore a cui tende una funzione avvicinandosi a un punto. Una funzione è continua se il limite coincide col valore della funzione. I limiti fondano derivata e integrale e permettono di trattare gli infiniti e le forme indeterminate (con de l'Hôpital).",
+      "Il limite è il valore a cui tende una funzione quando la variabile si avvicina a un punto. Una funzione è continua se il limite coincide con il valore nel punto. I limiti sono la base di derivate e integrali.",
+      "Una funzione è continua in un punto se:", "il limite coincide col valore della funzione", "la derivata è nulla", "è sempre crescente", 0),
+    U("math_derivata_l1", "Matematica — Analisi", "Derivata, Pendenza & Ottimizzazione", "mathsurf",
+      "La derivata è il limite del rapporto incrementale: misura la pendenza della tangente e la velocità di variazione. Dove si annulla ci sono punti stazionari (massimi, minimi, flessi). È lo strumento centrale dell'ottimizzazione e della cinematica (v = dx/dt).",
+      "La derivata è la pendenza della retta tangente e misura quanto velocemente cambia una funzione. Dove la derivata si annulla ci sono massimi, minimi o flessi: è lo strumento dell'ottimizzazione.",
+      "Nei punti di massimo o minimo di una funzione derivabile, la derivata prima:", "si annulla", "è massima", "non esiste mai", 0),
+    U("math_integrale_l1", "Matematica — Analisi", "Integrale Definito & Area sotto la Curva", "mathsurf",
+      "L'integrale definito è il limite delle somme di Riemann e misura l'area con segno sotto una curva. Serve a calcolare aree, volumi, lavoro e valori medi. L'integrale indefinito è l'operazione inversa della derivata (primitiva).",
+      "L'integrale definito misura l'area con segno sotto una curva, come limite di somme di rettangoli sempre più fini. Serve per aree, volumi e lavoro, ed è l'operazione inversa della derivata.",
+      "L'integrale definito di una funzione positiva su un intervallo rappresenta:", "l'area sotto la curva", "la pendenza", "il valore massimo", 0),
+    U("math_tfc_l1", "Matematica — Analisi", "Teorema Fondamentale del Calcolo", "mathsurf",
+      "Il teorema fondamentale del calcolo collega derivata e integrale: l'integrale definito di f da a a b è F(b) − F(a), dove F è una primitiva di f. Derivazione e integrazione sono operazioni inverse. Unifica i due rami dell'analisi.",
+      "Il teorema fondamentale del calcolo collega derivata e integrale: l'integrale definito è la differenza dei valori di una primitiva agli estremi. Derivare e integrare sono operazioni inverse.",
+      "Il teorema fondamentale del calcolo afferma che derivazione e integrazione sono:", "operazioni inverse", "operazioni indipendenti", "sempre nulle", 0),
+    U("math_taylor_l1", "Matematica — Analisi", "Serie di Taylor & Approssimazione Polinomiale", "mathsurf",
+      "La serie di Taylor approssima una funzione regolare con un polinomio costruito dalle sue derivate in un punto: f(x) ≈ Σ fⁿ(a)(x−a)ⁿ/n!. Permette di calcolare eˣ, sin x, ecc., e di linearizzare problemi complessi vicino a un punto.",
+      "La serie di Taylor approssima una funzione con un polinomio costruito dalle sue derivate in un punto. Più termini si aggiungono, migliore è l'approssimazione: così si calcolano esponenziali e funzioni goniometriche.",
+      "La serie di Taylor approssima una funzione tramite:", "le sue derivate in un punto", "i suoi soli zeri", "il suo valore massimo", 0),
+    U("math_fourier_l1", "Matematica — Analisi Armonica", "Serie di Fourier & Decomposizione Spettrale", "standing",
+      "La serie di Fourier scompone una funzione periodica nella somma di seni e coseni di frequenze multiple (armoniche). I coefficienti misurano quanto pesa ciascuna frequenza. È alla base dell'elaborazione dei segnali, dell'acustica e della risoluzione di equazioni differenziali.",
+      "La serie di Fourier scompone un segnale periodico nella somma di seni e coseni di frequenze multiple della fondamentale. I coefficienti dicono quanto pesa ciascuna armonica. È la base dell'elaborazione dei segnali.",
+      "La serie di Fourier rappresenta una funzione periodica come somma di:", "seni e coseni (armoniche)", "sole rette", "soli esponenziali reali", 0),
+    U("math_complessi_l1", "Matematica — Numeri Complessi", "Numeri Complessi & Formula di Eulero", "rose",
+      "I numeri complessi z = a + bi (con i² = −1) estendono i reali e rendono risolubile ogni equazione polinomiale (teorema fondamentale dell'algebra). In forma polare z = r·e^(iθ); la formula di Eulero e^(iπ) + 1 = 0 lega e, i, π, 1 e 0.",
+      "I numeri complessi estendono i reali aggiungendo l'unità immaginaria, il cui quadrato è meno uno. In forma polare si scrivono come modulo per esponenziale immaginario, e la formula di Eulero lega e, i greco, pi greco, uno e zero.",
+      "Nell'insieme dei numeri complessi, l'unità immaginaria i soddisfa:", "i² = −1", "i² = 1", "i = 0", 0),
+    U("math_edo_l1", "Matematica — Equazioni Differenziali", "Equazioni Differenziali & Dinamica", "phase",
+      "Un'equazione differenziale lega una funzione alle sue derivate e descrive l'evoluzione di un sistema (crescita, oscillazioni, circuiti). La soluzione è una famiglia di funzioni; le condizioni iniziali ne fissano una. Il ritratto di fase ne mostra il comportamento qualitativo.",
+      "Un'equazione differenziale lega una funzione alle sue derivate e descrive come un sistema evolve nel tempo. Le condizioni iniziali scelgono una soluzione precisa; il ritratto di fase ne mostra il comportamento.",
+      "Le condizioni iniziali di un'equazione differenziale servono a:", "selezionare una soluzione precisa", "renderla lineare", "eliminare le derivate", 0),
+    U("math_matrici_l1", "Matematica — Algebra Lineare", "Matrici, Determinante & Trasformazioni", "tesseract",
+      "Una matrice rappresenta una trasformazione lineare. Il determinante misura come l'area/volume viene scalato: se è zero la trasformazione è degenere (non invertibile). Il prodotto di matrici compone trasformazioni; l'inversa le annulla.",
+      "Una matrice rappresenta una trasformazione lineare dello spazio. Il determinante dice di quanto vengono scalati aree e volumi: se è zero la matrice non è invertibile. Moltiplicare matrici significa comporre trasformazioni.",
+      "Una matrice quadrata è invertibile se e solo se il suo determinante è:", "diverso da zero", "uguale a zero", "negativo", 0),
+    U("math_autovalori_l1", "Matematica — Algebra Lineare", "Autovalori & Autovettori", "drum",
+      "Un autovettore di una matrice è una direzione che la trasformazione lascia invariata, scalandola di un fattore (l'autovalore): A·v = λ·v. Autovalori e autovettori descrivono modi di vibrazione, stabilità dei sistemi e la diagonalizzazione delle matrici.",
+      "Un autovettore è una direzione che una trasformazione lascia invariata, allungandola o accorciandola di un fattore chiamato autovalore. Autovalori e autovettori descrivono i modi di vibrazione e la stabilità dei sistemi.",
+      "Per un autovettore v di matrice A vale A·v = λ·v, dove λ (autovalore) rappresenta:", "il fattore di scala lungo quella direzione", "una rotazione di 90°", "sempre zero", 0),
+    U("math_probabilita_l1", "Matematica — Probabilità", "Probabilità, Eventi & Teorema di Bayes", "gas",
+      "La probabilità misura quanto è atteso un evento (tra 0 e 1). Per eventi indipendenti P(A∩B)=P(A)P(B). Il teorema di Bayes aggiorna la probabilità alla luce di nuove informazioni: P(A|B)=P(B|A)P(A)/P(B). È il fondamento dell'inferenza statistica.",
+      "La probabilità misura quanto è atteso un evento, fra zero e uno. Per eventi indipendenti si moltiplicano le probabilità. Il teorema di Bayes aggiorna la probabilità quando arriva una nuova informazione.",
+      "Per due eventi indipendenti A e B, la probabilità che accadano entrambi è:", "P(A)·P(B)", "P(A)+P(B)", "P(A)−P(B)", 0),
+    U("math_gaussiana_l1", "Matematica — Statistica", "Distribuzione Normale (Gaussiana)", "mathsurf",
+      "La distribuzione normale è la «campana» simmetrica definita da media μ e deviazione standard σ. Regola 68-95-99,7: entro 1, 2, 3 σ dalla media cade circa il 68%, 95% e 99,7% dei dati. Descrive errori di misura e molti fenomeni naturali.",
+      "La distribuzione normale è la curva a campana, simmetrica, definita da media e deviazione standard. Circa il sessantotto per cento dei dati cade entro una deviazione standard dalla media, il novantacinque entro due.",
+      "In una distribuzione normale, entro ±1 deviazione standard dalla media cade circa:", "il 68% dei dati", "il 100% dei dati", "il 20% dei dati", 0),
+    U("math_tlc_l1", "Matematica — Statistica", "Teorema del Limite Centrale", "gas",
+      "Il teorema del limite centrale afferma che la somma (o media) di molte variabili indipendenti, con qualunque distribuzione di partenza (a varianza finita), tende a una distribuzione normale al crescere del numero. Spiega l'ubiquità della gaussiana e fonda l'inferenza sui campioni.",
+      "Il teorema del limite centrale dice che la media di tante variabili indipendenti tende alla distribuzione normale, qualunque sia la distribuzione di partenza. È il motivo per cui la curva a campana compare ovunque.",
+      "Il teorema del limite centrale spiega perché la media di molti campioni tende a una distribuzione:", "normale (gaussiana)", "uniforme", "esponenziale", 0),
+    U("math_primi_l1", "Matematica — Teoria dei Numeri", "Numeri Primi & Teorema Fondamentale dell'Aritmetica", "fibonacci",
+      "I numeri primi (divisibili solo per 1 e sé stessi) sono i «mattoni» dei numeri: ogni intero > 1 si scrive in modo unico come prodotto di primi (teorema fondamentale dell'aritmetica). Sono infiniti (Euclide) e stanno alla base della crittografia moderna (RSA).",
+      "I numeri primi sono divisibili solo per uno e per sé stessi, e ogni intero maggiore di uno si scompone in modo unico come loro prodotto. Sono infiniti, come dimostrò Euclide, e sono alla base della crittografia.",
+      "Il teorema fondamentale dell'aritmetica afferma che ogni intero > 1:", "si scompone in modo unico in fattori primi", "è un numero primo", "è divisibile per 2", 0),
+    U("math_induzione_l1", "Matematica — Logica & Dimostrazioni", "Principio di Induzione Matematica", "sierpinski",
+      "L'induzione dimostra una proprietà per tutti i naturali: si prova il caso base (n=1) e il passo induttivo (se vale per n allora vale per n+1). Come una fila di tessere del domino, la validità si propaga a tutti i numeri. È essenziale per formule e algoritmi ricorsivi.",
+      "Il principio di induzione dimostra una proprietà per tutti i numeri naturali: si verifica il caso base e poi si mostra che, se vale per enne, vale anche per enne più uno. Come un domino, la verità si propaga a tutti.",
+      "Nell'induzione matematica, dopo il caso base si dimostra che:", "se vale per n allora vale per n+1", "vale per un solo numero", "non vale mai", 0),
+    U("math_insiemi_l1", "Matematica — Logica & Insiemi", "Insiemi, Cardinalità & Infiniti di Cantor", "tesseract",
+      "La teoria degli insiemi è il linguaggio di base della matematica. Cantor mostrò che esistono infiniti di «grandezza» diversa: i numeri naturali sono numerabili, i reali no (argomento diagonale). La cardinalità misura la grandezza di un insieme anche quando è infinito.",
+      "La teoria degli insiemi è il linguaggio di base della matematica. Cantor dimostrò che esistono infiniti di grandezza diversa: i numeri naturali sono numerabili, i reali no, con il celebre argomento diagonale.",
+      "Secondo Cantor, l'insieme dei numeri reali rispetto ai naturali è:", "un infinito più grande (non numerabile)", "dello stesso tipo", "finito", 0),
+    U("math_noneuclidea_l1", "Matematica — Geometria", "Geometrie Non Euclidee & Curvatura", "torus",
+      "Negando il quinto postulato di Euclide nascono geometrie coerenti: sferica (curvatura positiva, i triangoli hanno somma degli angoli > 180°) e iperbolica (curvatura negativa, < 180°). La curvatura dello spazio è centrale nella relatività generale.",
+      "Negando il quinto postulato di Euclide nascono le geometrie non euclidee: sulla sfera i triangoli hanno angoli che sommano più di centottanta gradi, nella geometria iperbolica meno. La curvatura dello spazio è centrale nella relatività generale.",
+      "Su una superficie sferica, la somma degli angoli di un triangolo è:", "maggiore di 180°", "esattamente 180°", "sempre 90°", 0),
+    U("math_curvatura_l1", "Matematica — Geometria Differenziale", "Curvatura Gaussiana & Theorema Egregium", "torus",
+      "La curvatura gaussiana misura quanto una superficie si incurva in un punto (prodotto delle curvature principali). Il Theorema Egregium di Gauss dice che è intrinseca: non cambia piegando senza stirare. Per questo una mappa piana della Terra deforma sempre le distanze.",
+      "La curvatura gaussiana misura quanto una superficie si incurva in un punto. Il teorema egregio di Gauss dice che è intrinseca: non cambia se si piega senza stirare. Per questo una mappa piana della Terra deforma sempre qualcosa.",
+      "Il Theorema Egregium di Gauss afferma che la curvatura gaussiana è:", "intrinseca (invariante per flessione senza stiramento)", "sempre nulla", "una proprietà del colore", 0),
+    U("math_eulero_topo_l1", "Matematica — Topologia", "Caratteristica di Eulero & Invarianti Topologici", "platonic",
+      "La caratteristica di Eulero χ = V − S + F è un invariante topologico: per ogni poliedro convesso (e per la sfera) vale 2, per il toro 0. Non cambia per deformazioni continue (senza tagli): distingue le superfici in base al numero di «buchi» (genere).",
+      "La caratteristica di Eulero è vertici meno spigoli più facce, e per i poliedri convessi e la sfera vale sempre due. È un invariante topologico: non cambia deformando con continuità, e distingue le superfici dal numero di buchi.",
+      "La caratteristica di Eulero V−S+F per un poliedro convesso (sfera) vale:", "2", "0", "1", 0),
+    U("math_grafi_l1", "Matematica — Teoria dei Grafi", "Grafi, Cammini & Ponti di Königsberg", "tesseract",
+      "Un grafo è un insieme di nodi collegati da archi. Eulero risolse il problema dei ponti di Königsberg: un cammino che percorre ogni arco una sola volta esiste solo se al più due nodi hanno grado dispari. La teoria dei grafi modella reti, mappe e algoritmi.",
+      "Un grafo è fatto di nodi collegati da archi. Eulero dimostrò, col problema dei ponti di Königsberg, che un percorso che usa ogni arco una sola volta esiste solo se al più due nodi hanno un numero dispari di collegamenti.",
+      "Un cammino euleriano (ogni arco una sola volta) esiste se i nodi di grado dispari sono:", "al più due", "almeno quattro", "tutti", 0),
+    U("math_frattali_l1", "Matematica — Frattali", "Insieme di Mandelbrot & Autosimilarità", "logistic",
+      "L'insieme di Mandelbrot è il luogo dei c per cui la successione zₙ₊₁ = zₙ² + c (da z₀=0) resta limitata. Ha un bordo frattale infinitamente dettagliato e autosimile. I frattali descrivono coste, nuvole e strutture naturali con dimensione non intera.",
+      "L'insieme di Mandelbrot raccoglie i valori per cui una semplice successione quadratica resta limitata. Il suo bordo è un frattale infinitamente dettagliato e autosimile. I frattali descrivono coste, nuvole e tante forme naturali.",
+      "Il bordo dell'insieme di Mandelbrot è:", "un frattale autosimile infinitamente dettagliato", "un cerchio perfetto", "un segmento", 0),
+    U("math_caos_l1", "Matematica — Sistemi Dinamici", "Caos Deterministico & Sensibilità alle Condizioni Iniziali", "lorenz",
+      "Un sistema caotico è deterministico ma imprevedibile a lungo termine per l'estrema sensibilità alle condizioni iniziali («effetto farfalla»): differenze minime si amplificano esponenzialmente. L'attrattore di Lorenz e la mappa logistica ne sono esempi. Limita la previsione meteo.",
+      "Un sistema caotico segue leggi precise ma è imprevedibile a lungo termine, perché piccolissime differenze iniziali crescono in fretta: è l'effetto farfalla. L'attrattore di Lorenz ne è l'esempio classico, e limita le previsioni del tempo.",
+      "Nel caos deterministico, piccole differenze nelle condizioni iniziali:", "si amplificano esponenzialmente (effetto farfalla)", "spariscono subito", "non contano", 0),
+    U("math_aurea_l1", "Matematica — Teoria dei Numeri", "Sezione Aurea & Successione di Fibonacci", "fibonacci",
+      "La successione di Fibonacci (1,1,2,3,5,8,…), in cui ogni termine è la somma dei due precedenti, ha il rapporto tra termini consecutivi che tende alla sezione aurea φ = (1+√5)/2 ≈ 1,618. φ compare in fillotassi, arte e architettura ed è il numero «più irrazionale».",
+      "Nella successione di Fibonacci ogni numero è la somma dei due precedenti, e il rapporto fra termini consecutivi tende alla sezione aurea, circa uno virgola sei uno otto. Compare nelle piante, nell'arte e nell'architettura.",
+      "Il rapporto fra termini consecutivi di Fibonacci tende a:", "la sezione aurea φ ≈ 1,618", "il numero π", "il numero 2", 0),
+    U("math_combinatoria_l1", "Matematica — Combinatoria", "Permutazioni, Combinazioni & Fattoriale", "sierpinski",
+      "La combinatoria conta le disposizioni: le permutazioni di n oggetti sono n!, le combinazioni di k su n sono C(n,k)=n!/(k!(n−k)!) (coefficiente binomiale, triangolo di Tartaglia). Distingue se conta l'ordine (disposizioni) o no (combinazioni).",
+      "La combinatoria conta i modi di disporre o scegliere oggetti. Le permutazioni di enne oggetti sono enne fattoriale; le combinazioni di kappa su enne usano il coefficiente binomiale. Conta se l'ordine è importante oppure no.",
+      "Il numero di modi di ordinare n oggetti distinti (permutazioni) è:", "n! (n fattoriale)", "n²", "2n", 0),
+    U("math_integrali_multipli_l1", "Matematica — Analisi", "Integrali Multipli, Volumi & Superfici di Rotazione", "catenoid",
+      "Gli integrali doppi e tripli estendono l'integrazione a regioni del piano e dello spazio, calcolando aree, volumi e masse. I solidi di rotazione hanno volume dato dal metodo dei dischi/gusci (es. π∫y²dx). Le coordinate polari, cilindriche e sferiche semplificano il calcolo.",
+      "Gli integrali doppi e tripli estendono l'integrazione a regioni del piano e dello spazio, per calcolare aree, volumi e masse. I solidi di rotazione si calcolano col metodo dei dischi, e le coordinate polari o sferiche semplificano i conti.",
+      "Un integrale triplo su una regione dello spazio serve tipicamente a calcolare:", "un volume (o una massa)", "una sola lunghezza", "una pendenza", 0)
+  ];
+
+  BIOSPEC_TOPICS = BIOSPEC_TOPICS.concat(CAT_LOTTI);
+
+  // ============================================================================
   // 2. STATO VOCE LOCALE + PONTE ALLA VOCE DELL'APP (nessun secondo motore)
   // ============================================================================
   var S3 = { speaking: false };
@@ -645,7 +1021,7 @@
   function Spectra3DEngine(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius|fullerene|dna|diamond|pendulum|efield|gas|fibonacci|knot|helicoid|graphene|hbond|moorbital|standing|solenoid|bohr|sierpinski|platonic|drum
+    this.mode = "orbital"; // orbital|wave3d|cosmic|pes3d|spectrum3d|wormhole3d|lattice|emwave|mathsurf|dorbital|vsepr|benzene|kepler|dipole|interf|lorenz|torus|mobius|fullerene|dna|diamond|pendulum|efield|gas|fibonacci|knot|helicoid|graphene|hbond|moorbital|standing|solenoid|bohr|sierpinski|platonic|drum|packing|micelle|helixprot|projectile|doppler|galaxy|phase|rose|catenoid|klein|tesseract|logistic
     this.time = 0;
     this.curvature = 1.15; // Spaziotempo/Wormhole: profondità del pozzo e raggio della gola (throat)
 
@@ -843,6 +1219,18 @@
     else if (this.mode === "sierpinski") this.drawSierpinski3D(ctx, w, h, lvl);
     else if (this.mode === "platonic") this.drawPlatonic3D(ctx, w, h, lvl);
     else if (this.mode === "drum") this.drawDrum3D(ctx, w, h, lvl);
+    else if (this.mode === "packing") this.drawPacking3D(ctx, w, h, lvl);
+    else if (this.mode === "micelle") this.drawMicelle3D(ctx, w, h, lvl);
+    else if (this.mode === "helixprot") this.drawHelixProt3D(ctx, w, h, lvl);
+    else if (this.mode === "projectile") this.drawProjectile3D(ctx, w, h, lvl);
+    else if (this.mode === "doppler") this.drawDoppler3D(ctx, w, h, lvl);
+    else if (this.mode === "galaxy") this.drawGalaxy3D(ctx, w, h, lvl);
+    else if (this.mode === "phase") this.drawPhase3D(ctx, w, h, lvl);
+    else if (this.mode === "rose") this.drawRose3D(ctx, w, h, lvl);
+    else if (this.mode === "catenoid") this.drawCatenoid3D(ctx, w, h, lvl);
+    else if (this.mode === "klein") this.drawKlein3D(ctx, w, h, lvl);
+    else if (this.mode === "tesseract") this.drawTesseract3D(ctx, w, h, lvl);
+    else if (this.mode === "logistic") this.drawLogistic3D(ctx, w, h, lvl);
     else if (this.mode === "orbital") this.drawOrbital3D(ctx, w, h, lvl);
     else if (this.mode === "wave3d") { this.stepWave(); this.drawWave3D(ctx, w, h, lvl); }
     else if (this.mode === "cosmic") this.drawCosmicJets3D(ctx, w, h, lvl);
@@ -1724,6 +2112,170 @@
     var cc = this.project3D(0, -amp * J0(0) * osc, 0, w, h, scale); this.lume(ctx, cc.px, cc.py, Math.max(1.4, 2.6 * cc.persp * (1 + lvl * 0.3)), "rgba(125,211,252,ALPHA)", cc.persp, 0.7 + lvl);
   };
 
+  // CHIMICA — Impacchettamento compatto (FCC/CCP): atomo centrale e i 12 primi vicini a contatto
+  // (numero di coordinazione 12): la disposizione più densa possibile di sfere uguali.
+  Spectra3DEngine.prototype.drawPacking3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.26, i, self = this, d = 0.52;
+    var dirs = [[1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0], [1, 0, 1], [1, 0, -1], [-1, 0, 1], [-1, 0, -1], [0, 1, 1], [0, 1, -1], [0, -1, 1], [0, -1, -1]];
+    var N = [[0, 0, 0]];
+    for (i = 0; i < dirs.length; i++) N.push([dirs[i][0] * d, dirs[i][1] * d, dirs[i][2] * d]);
+    var c0 = this.project3D(0, 0, 0, w, h, scale);
+    ctx.strokeStyle = "rgba(148,163,184,0.3)"; ctx.lineWidth = 1;
+    for (i = 1; i < N.length; i++) { var p = this.project3D(N[i][0], N[i][1], N[i][2], w, h, scale); ctx.beginPath(); ctx.moveTo(c0.px, c0.py); ctx.lineTo(p.px, p.py); ctx.stroke(); }
+    var items = N.map(function (a, idx) { return { p: self.project3D(a[0], a[1], a[2], w, h, scale), c: idx === 0 }; });
+    items.sort(function (a, b) { return b.p.depth - a.p.depth; });
+    for (i = 0; i < items.length; i++) { var it = items[i]; this.lume(ctx, it.p.px, it.p.py, Math.max(2, (it.c ? 5 : 4) * it.p.persp * (1 + lvl * 0.2)), it.c ? "rgba(253,224,71,ALPHA)" : "rgba(56,189,248,ALPHA)", it.p.persp, 0.7 + lvl); }
+  };
+
+  // CHIMICA — Micella: molecole anfifiliche autoassemblate in una sfera; teste idrofile (blu) verso
+  // l'acqua esterna, code idrofobiche (arancio) verso l'interno — principio delle membrane.
+  Spectra3DEngine.prototype.drawMicelle3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, Nn = 42, R = 1.0, ti = 0.45, spin = this.time * 0.2, heads = [];
+    for (i = 0; i < Nn; i++) {
+      var uu = 1 - 2 * (i + 0.5) / Nn, ph = i * 2.399963 + spin, rr = Math.sqrt(Math.max(0, 1 - uu * uu));
+      var hx = R * rr * Math.cos(ph), hy = R * uu, hz = R * rr * Math.sin(ph);
+      var tx = ti * rr * Math.cos(ph), tyy = ti * uu, tz = ti * rr * Math.sin(ph);
+      var ph0 = this.project3D(hx, hy, hz, w, h, scale), pt0 = this.project3D(tx, tyy, tz, w, h, scale);
+      ctx.strokeStyle = "rgba(251,146,60,0.5)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ph0.px, ph0.py); ctx.lineTo(pt0.px, pt0.py); ctx.stroke();
+      heads.push(ph0);
+    }
+    heads.sort(function (a, b) { return b.depth - a.depth; });
+    for (i = 0; i < heads.length; i++) { var p = heads[i]; this.lume(ctx, p.px, p.py, Math.max(1.3, 2.4 * p.persp * (1 + lvl * 0.3)), "rgba(56,189,248,ALPHA)", p.persp, 0.7 + lvl); }
+  };
+
+  // CHIMICA — α-elica proteica: scheletro elicoidale (3,6 residui per giro) con Cα e legami a
+  // idrogeno i→i+4 che stabilizzano l'elica (struttura secondaria delle proteine).
+  Spectra3DEngine.prototype.drawHelixProt3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, N = 28, R = 0.45, rise = 0.11, spin = this.time * 0.3;
+    var pos = function (k) { var ang = k * (2 * Math.PI / 3.6) + spin, yy = (k - N / 2) * rise; return [R * Math.cos(ang), -yy, R * Math.sin(ang)]; };
+    ctx.strokeStyle = "rgba(148,163,184,0.6)"; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (i = 0; i < N; i++) { var q = pos(i), p = this.project3D(q[0], q[1], q[2], w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(125,211,252,0.4)"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    for (i = 0; i + 4 < N; i += 2) { var a = pos(i), b = pos(i + 4), pa = this.project3D(a[0], a[1], a[2], w, h, scale), pb = this.project3D(b[0], b[1], b[2], w, h, scale); ctx.beginPath(); ctx.moveTo(pa.px, pa.py); ctx.lineTo(pb.px, pb.py); ctx.stroke(); }
+    ctx.setLineDash([]);
+    var items = []; for (i = 0; i < N; i++) { var q2 = pos(i); items.push(this.project3D(q2[0], q2[1], q2[2], w, h, scale)); }
+    items.sort(function (a, b) { return b.depth - a.depth; });
+    for (i = 0; i < items.length; i++) { var p2 = items[i]; this.lume(ctx, p2.px, p2.py, Math.max(1.1, 2.0 * p2.persp * (1 + lvl * 0.3)), "rgba(167,139,250,ALPHA)", p2.persp, 0.6 + lvl); }
+  };
+
+  // FISICA — Moto del proiettile: ventaglio di parabole a vari angoli con la stessa velocità
+  // iniziale; a 45° la gittata è massima (in assenza d'attrito). Composizione di moti.
+  Spectra3DEngine.prototype.drawProjectile3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.28, i, a, g = 1.0, v = 1.5;
+    var angs = [20, 35, 45, 55, 70], cols = ["rgba(56,189,248,", "rgba(94,234,212,", "rgba(253,224,71,", "rgba(251,146,60,", "rgba(167,139,250,"];
+    for (a = 0; a < angs.length; a++) {
+      var th = angs[a] * Math.PI / 180, zoff = (a - 2) * 0.33, Tf = 2 * v * Math.sin(th) / g;
+      ctx.strokeStyle = cols[a] + "0.8)"; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (i = 0; i <= 40; i++) { var t = Tf * i / 40, x = v * Math.cos(th) * t - 1.1, y = -(v * Math.sin(th) * t - 0.5 * g * t * t) + 0.7; var p = this.project3D(x, y, zoff, w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.stroke();
+      var tt = (this.time * 0.5) % 1, tc = Tf * tt, xt = v * Math.cos(th) * tc - 1.1, yt = -(v * Math.sin(th) * tc - 0.5 * g * tc * tc) + 0.7;
+      var pm = this.project3D(xt, yt, zoff, w, h, scale); this.lume(ctx, pm.px, pm.py, Math.max(1.2, 2.2 * pm.persp * (1 + lvl * 0.3)), cols[a] + "ALPHA)", pm.persp, 0.7 + lvl);
+    }
+  };
+
+  // FISICA — Effetto Doppler: una sorgente in moto emette fronti d'onda sferici; davanti si
+  // comprimono (frequenza più alta), dietro si dilatano (più bassa). Base di radar, sonar, redshift.
+  Spectra3DEngine.prototype.drawDoppler3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j, vs = 0.28, c = 0.5, dt = 0.6, n = 7, frac = this.time % dt;
+    ctx.lineWidth = 1.1;
+    for (i = 0; i < n; i++) {
+      var tau = frac + i * dt, cx = -vs * tau, rad = c * tau;
+      ctx.strokeStyle = "rgba(125,211,252," + Math.max(0.1, 0.55 - 0.06 * i) + ")"; ctx.beginPath();
+      for (j = 0; j <= 44; j++) { var ph = (j / 44) * Math.PI * 2, x = cx + rad * Math.cos(ph), z = rad * Math.sin(ph); var p = this.project3D(x, 0, z, w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+      ctx.stroke();
+    }
+    var ps = this.project3D(0, 0, 0, w, h, scale); this.lume(ctx, ps.px, ps.py, Math.max(1.5, 3 * ps.persp * (1 + lvl * 0.3)), "rgba(248,113,113,ALPHA)", ps.persp, 0.9 + lvl);
+  };
+
+  // FISICA — Galassia a spirale: bracci logaritmici di stelle attorno al bulge. La curva di
+  // rotazione piatta alle grandi distanze è l'indizio osservativo della materia oscura.
+  Spectra3DEngine.prototype.drawGalaxy3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, arm, self = this, spin = this.time * 0.15, pts = [], perArm = 120, b = 0.25;
+    for (arm = 0; arm < 2; arm++) {
+      var off = arm * Math.PI;
+      for (i = 0; i < perArm; i++) {
+        var th = (i / perArm) * Math.PI * 3, r = 0.12 * Math.exp(b * th);
+        if (r > 1.15) break;
+        var jitter = (((i * 73 + arm * 131) % 17) / 17 - 0.5) * 0.12, aa = th + off + spin;
+        pts.push({ p: self.project3D(r * Math.cos(aa) + jitter, (((i * 37) % 11) / 11 - 0.5) * 0.08 * r, r * Math.sin(aa) + jitter, w, h, scale), r: r });
+      }
+    }
+    for (i = 0; i < 40; i++) { var uu = 1 - 2 * (i + 0.5) / 40, ph = i * 2.4, rr = Math.sqrt(Math.max(0, 1 - uu * uu)) * 0.12; pts.push({ p: self.project3D(rr * Math.cos(ph), 0.12 * uu, rr * Math.sin(ph), w, h, scale), r: 0 }); }
+    pts.sort(function (a, b2) { return b2.p.depth - a.p.depth; });
+    for (i = 0; i < pts.length; i++) { var it = pts[i], col = it.r < 0.1 ? "rgba(253,224,71,ALPHA)" : (it.r < 0.6 ? "rgba(226,232,240,ALPHA)" : "rgba(125,211,252,ALPHA)"); this.lume(ctx, it.p.px, it.p.py, Math.max(0.7, 1.3 * it.p.persp * (1 + lvl * 0.3)), col, it.p.persp, 0.5 + lvl * 0.5); }
+  };
+
+  // FISICA — Ritratto di fase del pendolo: nel piano (θ, ω) le piccole oscillazioni sono orbite
+  // chiuse, le rotazioni complete sono curve aperte ondulate; la separatrice divide i due regimi.
+  Spectra3DEngine.prototype.drawPhase3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.26, i, k, Es = [-0.8, -0.4, 0.0, 0.4, 1.0, 1.6];
+    ctx.lineWidth = 1.2;
+    for (k = 0; k < Es.length; k++) {
+      var E = Es[k], sep = Math.abs(E - 1.0) < 0.06, sgn;
+      ctx.strokeStyle = sep ? "rgba(248,113,113,0.8)" : "rgba(125,211,252,0.5)";
+      for (sgn = -1; sgn <= 1; sgn += 2) {
+        ctx.beginPath(); var started = false;
+        for (i = 0; i <= 120; i++) { var th = -Math.PI + 2 * Math.PI * i / 120, val = 2 * (E + Math.cos(th)); if (val < 0) { started = false; continue; } var om = sgn * Math.sqrt(val); var p = this.project3D(th / Math.PI, -om * 0.5, 0, w, h, scale); if (!started) { ctx.moveTo(p.px, p.py); started = true; } else ctx.lineTo(p.px, p.py); }
+        ctx.stroke();
+      }
+    }
+    var ph = this.time * 1.2, th0 = 1.4 * Math.sin(ph), om0 = 1.4 * Math.cos(ph) * 0.7;
+    var pm = this.project3D(th0 / Math.PI, -om0 * 0.5, 0, w, h, scale); this.lume(ctx, pm.px, pm.py, Math.max(1.3, 2.4 * pm.persp * (1 + lvl * 0.3)), "rgba(253,224,71,ALPHA)", pm.persp, 0.7 + lvl);
+  };
+
+  // MATEMATICA — Rosa polare (rodonea) r = cos(k·θ): con k dispari ha k petali, con k pari 2k;
+  // esempio di curva armonica in coordinate polari, qui sollevata leggermente in 3D.
+  Spectra3DEngine.prototype.drawRose3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.32, i, k = 5, N = 400, spin = this.time * 0.3;
+    ctx.strokeStyle = "rgba(244,114,182,0.8)"; ctx.lineWidth = 1.6; ctx.beginPath();
+    for (i = 0; i <= N; i++) { var th = (i / N) * Math.PI * 2, r = Math.cos(k * th), x = r * Math.cos(th + spin), z = r * Math.sin(th + spin), y = -0.18 * r * Math.sin(2 * th); var p = this.project3D(x, y, z, w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); }
+    ctx.stroke();
+    for (i = 0; i <= N; i += 12) { var th2 = (i / N) * Math.PI * 2, r2 = Math.cos(k * th2), p2 = this.project3D(r2 * Math.cos(th2 + spin), -0.18 * r2 * Math.sin(2 * th2), r2 * Math.sin(th2 + spin), w, h, scale); this.lume(ctx, p2.px, p2.py, Math.max(0.9, 1.6 * p2.persp), "rgba(251,207,232,ALPHA)", p2.persp, 0.5 + lvl); }
+  };
+
+  // MATEMATICA — Catenoide: superficie minima di rotazione della catenaria, duale dell'elicoide
+  // (l'una si deforma nell'altra mantenendo H=0). Forma della pellicola di sapone tra due anelli.
+  Spectra3DEngine.prototype.drawCatenoid3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j, p, Nu = 24, Nv = 16, spin = this.time * 0.3, c = 0.6, H = 0.8;
+    var pos = function (u, v) { var yy = (v - 0.5) * H * 2, rr = c * Math.cosh(yy / c), ang = u * Math.PI * 2 + spin; return [rr * Math.cos(ang), yy, rr * Math.sin(ang)]; };
+    ctx.lineWidth = 1;
+    for (i = 0; i <= Nu; i += 2) { var u = i / Nu; ctx.strokeStyle = "rgba(56,189,248,0.5)"; ctx.beginPath(); for (j = 0; j <= Nv; j++) { var q = pos(u, j / Nv); p = this.project3D(q[0], q[1], q[2], w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); } ctx.stroke(); }
+    for (j = 0; j <= Nv; j += 2) { ctx.strokeStyle = "rgba(45,212,191,0.4)"; ctx.beginPath(); for (i = 0; i <= Nu; i++) { var q2 = pos(i / Nu, j / Nv); p = this.project3D(q2[0], q2[1], q2[2], w, h, scale); if (i === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); } ctx.stroke(); }
+  };
+
+  // MATEMATICA — Bottiglia di Klein: superficie chiusa non orientabile (senza dentro né fuori),
+  // nell'immersione classica in 3D che si autointerseca. Analogo bidimensionale del nastro di Möbius.
+  Spectra3DEngine.prototype.drawKlein3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.26, i, j, p, Nu = 40, Nv = 14, R = 0.9, s = 0.5;
+    var pos = function (u, v) { var cu = Math.cos(u / 2), su = Math.sin(u / 2), f = R + cu * Math.sin(v) - su * Math.sin(2 * v); return [s * f * Math.cos(u), s * 1.2 * (su * Math.sin(v) + cu * Math.sin(2 * v)), s * f * Math.sin(u)]; };
+    ctx.lineWidth = 1;
+    for (i = 0; i <= Nu; i += 1) { var u = (i / Nu) * Math.PI * 2; ctx.strokeStyle = "rgba(167,139,250,0.45)"; ctx.beginPath(); for (j = 0; j <= Nv; j++) { var q = pos(u, (j / Nv) * Math.PI * 2); p = this.project3D(q[0], q[1], q[2], w, h, scale); if (j === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); } ctx.stroke(); }
+  };
+
+  // MATEMATICA — Tesseratto (ipercubo 4D): i 16 vertici (±1)⁴ ruotano nel piano x-w e vengono
+  // proiettati da 4D a 3D; il "cubo dentro il cubo" è l'ombra tridimensionale di un cubo 4D.
+  Spectra3DEngine.prototype.drawTesseract3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, j, self = this, a = this.time * 0.4, ca = Math.cos(a), sa = Math.sin(a), V = [];
+    for (i = 0; i < 16; i++) V.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1, (i & 8) ? 1 : -1]);
+    var P2 = V.map(function (v) { var x = v[0] * ca - v[3] * sa, wc = v[0] * sa + v[3] * ca, kk = 2.2 / (2.2 + wc); return self.project3D(x * kk * 0.7, v[1] * kk * 0.7, v[2] * kk * 0.7, w, h, scale); });
+    ctx.strokeStyle = "rgba(167,139,250,0.6)"; ctx.lineWidth = 1.1;
+    for (i = 0; i < 16; i++) for (j = i + 1; j < 16; j++) { var d = i ^ j; if (d && !(d & (d - 1))) { var A = P2[i], B = P2[j]; ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(B.px, B.py); ctx.stroke(); } }
+    for (i = 0; i < 16; i++) this.lume(ctx, P2[i].px, P2[i].py, Math.max(0.9, 1.6 * P2[i].persp), "rgba(199,210,254,ALPHA)", P2[i].persp, 0.5 + lvl);
+  };
+
+  // MATEMATICA — Diagramma di biforcazione (mappa logistica xₙ₊₁ = r·xₙ(1−xₙ)): al crescere di r
+  // il punto fisso si sdoppia (raddoppi di periodo) fino al caos — una via universale al caos.
+  Spectra3DEngine.prototype.drawLogistic3D = function (ctx, w, h, lvl) {
+    var scale = Math.min(w, h) * 0.3, i, ri, items = [];
+    for (ri = 0; ri <= 160; ri++) {
+      var r = 2.6 + (4.0 - 2.6) * ri / 160, x = 0.5;
+      for (i = 0; i < 60; i++) x = r * x * (1 - x);
+      for (i = 0; i < 22; i++) { x = r * x * (1 - x); items.push(this.project3D((r - 3.3) / 0.7, -(x - 0.5) * 1.6, 0, w, h, scale)); }
+    }
+    for (i = 0; i < items.length; i++) { var p = items[i]; this.lume(ctx, p.px, p.py, Math.max(0.5, 0.8 * p.persp), "rgba(45,212,191,ALPHA)", p.persp, 0.35 + lvl * 0.4); }
+  };
+
   Spectra3DEngine.prototype.drawOrbital3D = function (ctx, w, h, lvl) {
     var scale = Math.min(w, h) * 0.34, total = 280, pts = [], i;
     for (i = 0; i < total; i++) {
@@ -1870,6 +2422,18 @@
         '<button type="button" class="u3d-m" data-m="sierpinski">' + T("🔺 Sierpinski", "🔺 Sierpinski") + '</button>' +
         '<button type="button" class="u3d-m" data-m="platonic">' + T("🎲 Solidi platonici", "🎲 Platonic Solids") + '</button>' +
         '<button type="button" class="u3d-m" data-m="drum">' + T("🥁 Membrana (Bessel)", "🥁 Drum (Bessel)") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="packing">' + T("🔵 Impacchettamento", "🔵 Close Packing") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="micelle">' + T("🫧 Micella", "🫧 Micelle") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="helixprot">' + T("🧬 α-elica", "🧬 α-Helix") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="projectile">' + T("🎯 Proiettile", "🎯 Projectile") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="doppler">' + T("📻 Doppler", "📻 Doppler") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="galaxy">' + T("🌌 Galassia", "🌌 Galaxy") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="phase">' + T("🌀 Spazio delle fasi", "🌀 Phase Space") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="rose">' + T("🌹 Rosa polare", "🌹 Polar Rose") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="catenoid">' + T("⏳ Catenoide", "⏳ Catenoid") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="klein">' + T("🍶 Klein", "🍶 Klein") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="tesseract">' + T("🧊 Tesseratto 4D", "🧊 Tesseract 4D") + '</button>' +
+        '<button type="button" class="u3d-m" data-m="logistic">' + T("🦋 Biforcazione", "🦋 Bifurcation") + '</button>' +
         '<button type="button" class="u3d-pulse">' + T("Impulso", "Pulse") + '</button>' +
       '</div>' +
       '<div class="u3d-curve-row">' +
@@ -1879,7 +2443,12 @@
       '<canvas class="u3d-stage" aria-label="' + T("Grafico 3D interattivo di Spectra Ultra-3D", "Interactive 3D chart of Spectra Ultra-3D") + '"></canvas>' +
       '<div class="u3d-pannello">' +
         '<select class="u3d-topic" aria-label="' + T("Argomento di spettroscopia", "Spectroscopy topic") + '">' +
-          BIOSPEC_TOPICS.map(function (t, i) { return '<option value="' + i + '">[' + t.category + '] ' + t.title + '</option>'; }).join("") +
+          (function () {
+            var gruppi = [["Chimica", []], ["Fisica", []], ["Matematica", []], ["Spettroscopia & Relatività", []]];
+            var grp = function (cat) { if (/^Chimica/.test(cat)) return 0; if (/^Fisica/.test(cat)) return 1; if (/^Matematica/.test(cat)) return 2; return 3; };
+            BIOSPEC_TOPICS.forEach(function (t, i) { gruppi[grp(t.category)][1].push('<option value="' + i + '">' + t.title + '</option>'); });
+            return gruppi.map(function (g) { return g[1].length ? '<optgroup label="' + g[0] + ' (' + g[1].length + ')">' + g[1].join("") + '</optgroup>' : ''; }).join("");
+          })() +
         '</select>' +
         '<div class="u3d-summary"></div>' +
         '<div class="u3d-azioni">' +
@@ -2039,8 +2608,8 @@
     F.sezione("sultra3d", {
       titolo: ["🧊 Spectra Ultra-3D", "🧊 Spectra Ultra-3D"],
       sotto: [
-        "Trentasei modalità 3D reattive alla voce di Spectra, per chimica, fisica e matematica: orbitali, onda, getti, superficie di energia potenziale, spettro, Spaziotempo/Wormhole, reticolo NaCl/FCC, onda EM E⊥B, punto di sella, orbitale d, VSEPR del metano, aromaticità del benzene, orbita di Keplero, dipolo magnetico, interferenza, attrattore di Lorenz, toro, Möbius, fullerene C₆₀, doppia elica del DNA, reticolo del diamante, onde di pendoli, campo elettrico di dipolo, gas cinetico, spirale aurea di Fibonacci, nodo trifoglio, elicoide, grafene (sp²), legame a idrogeno dell'acqua, orbitale molecolare σ, onde stazionarie su corda, solenoide, atomo di Bohr, tetraedro di Sierpinski, solidi platonici e membrana di Bessel — con argomenti parlati e quiz. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
-        "Thirty-six 3D modes reacting to Spectra’s voice, across chemistry, physics and maths: orbitals, wave, jets, potential-energy surface, spectrum, Spacetime/Wormhole, NaCl/FCC lattice, E⊥B wave, saddle point, d-orbital, methane VSEPR, benzene aromaticity, Kepler orbit, magnetic dipole, interference, Lorenz attractor, torus, Möbius strip, C₆₀ fullerene, DNA double helix, diamond lattice, pendulum waves, electric-dipole field, kinetic gas, Fibonacci golden spiral, trefoil knot, helicoid, graphene (sp²), water hydrogen bonding, σ molecular orbital, standing waves on a string, solenoid, Bohr atom, Sierpinski tetrahedron, Platonic solids and Bessel drum membrane — with spoken topics and a quiz. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
+        "Quarantotto modalità 3D reattive alla voce di Spectra e un vasto catalogo di argomenti (verso 1000), ciascuno completo di teoria, voce e quiz, per chimica, fisica e matematica: dagli orbitali, onda, getti, superficie di energia potenziale, spettro e Spaziotempo/Wormhole, ai reticoli (NaCl, diamante, grafene, impacchettamento compatto), onda EM, campi elettrici e magnetici, solenoide, atomo di Bohr, VSEPR, benzene, orbitale molecolare σ, micella, α-elica e DNA; orbite di Keplero, moto del proiettile, pendoli, onde stazionarie, interferenza, effetto Doppler, gas cinetico e galassia a spirale; superfici (sella, toro, Möbius, elicoide, catenoide, Klein), frattali (Lorenz, Sierpinski, biforcazione), Fibonacci, rosa polare, nodo, tesseratto 4D, solidi platonici e membrana di Bessel — con teoria parlata e quiz. Il selettore raggruppa gli argomenti per materia. Si ruota col dito o il mouse, si ingrandisce con la rotellina, si regola la curvatura col cursore.",
+        "Forty-eight voice-reactive 3D modes plus a vast catalogue of topics (toward 1000), each with full theory, voice and a quiz, across chemistry, physics and maths: orbitals, wave, jets, PES, spectrum and Spacetime/Wormhole; lattices (NaCl, diamond, graphene, close packing), EM wave, electric and magnetic fields, solenoid, Bohr atom, VSEPR, benzene, σ molecular orbital, micelle, α-helix and DNA; Kepler orbits, projectile motion, pendulums, standing waves, interference, Doppler, kinetic gas and spiral galaxy; surfaces (saddle, torus, Möbius, helicoid, catenoid, Klein), fractals (Lorenz, Sierpinski, bifurcation), Fibonacci, polar rose, knot, 4D tesseract, Platonic solids and Bessel drum — with spoken theory and a quiz. The selector groups topics by subject. Rotate with a finger or the mouse, zoom with the wheel, tune curvature with the slider."
       ],
       schede: [
         { nome: ["🧊 Ultra-3D", "🧊 Ultra-3D"], costruisci: montaUltra3D }

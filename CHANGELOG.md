@@ -7,6 +7,41 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v317] — 2026-12-17
+
+**🧊 Spectra Ultra-3D diventa ENORME — Lotto 1 verso 1000 argomenti (120 argomenti · 48 animazioni)**
+
+Primo grande lotto del percorso verso 1000: la sezione «🧊 Spectra Ultra-3D» passa da 36 a **120 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**, e da 36 a **48 animazioni 3D**.
+Tutto additivo e **senza doppioni** (nessun secondo motore, nessun pannello flottante, nessuna cattura
+globale dei clic).
+
+- **+84 argomenti con teoria completa**, ~28 per materia:
+  - *Chimica*: gas ideali e reali, Le Chatelier, Keq, pH, tamponi, Nernst, redox, configurazione
+    elettronica, periodicità, numeri quantici, legami, VSEPR, isomeria, chiralità, Hess, Gibbs, cinetica,
+    catalisi, Kps, proprietà colligative, campo cristallino, polimeri, semiconduttori, nanotubi, UV-Vis,
+    stechiometria, enzimi.
+  - *Fisica*: F=ma, energia, quantità di moto, momento angolare, gravitazione, moto armonico, Hooke,
+    attrito, lavoro-potenza, Stevino, Archimede, Bernoulli, 1°/2° principio, calore, Coulomb, campo e
+    potenziale, condensatori, Ohm, Kirchhoff, Lorentz, Faraday-Lenz, spettro EM, Snell, diffrazione,
+    effetto fotoelettrico, de Broglie, relatività ristretta.
+  - *Matematica*: Pitagora, trigonometria, esponenziale/logaritmo, limiti, derivata, integrale, teorema
+    fondamentale, Taylor, Fourier, numeri complessi, equazioni differenziali, matrici, autovalori,
+    probabilità/Bayes, gaussiana, limite centrale, numeri primi, induzione, insiemi/Cantor, geometrie non
+    euclidee, curvatura, Eulero topologico, grafi, Mandelbrot, caos, sezione aurea, combinatoria, integrali multipli.
+- **+12 nuove animazioni 3D**: 🔵 impacchettamento compatto, 🫧 micella, 🧬 α-elica (chimica); 🎯 moto del
+  proiettile, 📻 effetto Doppler, 🌌 galassia a spirale, 🌀 spazio delle fasi (fisica); 🌹 rosa polare,
+  ⏳ catenoide, 🍶 bottiglia di Klein, 🧊 tesseratto 4D, 🦋 diagramma di biforcazione (matematica).
+- **Catalogo scalabile verso 1000**: ogni argomento è mappato sulla visualizzazione più adatta; il
+  selettore ora **raggruppa gli argomenti per materia** (optgroup) e i quiz hanno la risposta in posizioni
+  variate (non più sempre la prima).
+
+Il banco `test_spectraultra3d` è stato ampliato a **102 controlli**, tra cui la verifica *strutturale di
+TUTTI* gli argomenti (teoria ≥20 caratteri, voce, quiz con indice valido, modalità esistente, nessun id
+duplicato), il raggruppamento del selettore e la resa delle 12 nuove animazioni. Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
 ## [bsi-v316] — 2026-12-17
 
 **🔬 Spectra Ultra-3D: altre nove funzioni avanzate, complete di teoria, per CHIMICA, FISICA e MATEMATICA (→ 36 modalità)**

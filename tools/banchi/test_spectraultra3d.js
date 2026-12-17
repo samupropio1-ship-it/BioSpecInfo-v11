@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 36 argomenti (chimica, fisica, matematica, relatività)', 36, api.topics);
+  att('espone 120 argomenti (catalogo verso 1000)', 120, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 36 pulsanti di modalità', 36, vis.nModi);
+  att('ci sono 48 pulsanti di modalità', 48, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -297,13 +297,82 @@ function vero(d, c) { att(d, true, !!c); }
   vero('la modalità Solidi platonici disegna (pixel non uniformi)', disegnaExtra2.platonic);
   vero('la modalità Membrana (Bessel) disegna (pixel non uniformi)', disegnaExtra2.drum);
 
+  // ── Catalogo esteso (verso 1000): ogni argomento completo di TEORIA, VOCE e QUIZ, e mappato
+  //    su una modalità esistente; il selettore raggruppa per materia (optgroup). ──
+  console.log('\n── Catalogo esteso: struttura e teoria di TUTTI gli argomenti ──');
+  const cat = await pg.evaluate(() => {
+    const tp = window.BSISpectraUltra3D.topics;
+    const modi = {}; document.querySelectorAll('#sultra3d .u3d-m').forEach(b => { modi[b.getAttribute('data-m')] = 1; });
+    let okStruct = 0, badStruct = 0, badMode = 0, ansBad = 0, idset = {}, dupId = 0;
+    const grp = { Chimica: 0, Fisica: 0, Matematica: 0, Altro: 0 };
+    tp.forEach(t => {
+      const good = t && t.id && t.category && t.title && t.mode &&
+        typeof t.summary === 'string' && t.summary.length >= 20 &&
+        typeof t.voice === 'string' && t.voice.length >= 20 &&
+        t.quiz && typeof t.quiz.q === 'string' && t.quiz.q.length >= 5 &&
+        Array.isArray(t.quiz.opts) && t.quiz.opts.length >= 2 &&
+        Number.isInteger(t.quiz.ans) && t.quiz.ans >= 0 && t.quiz.ans < t.quiz.opts.length;
+      if (good) okStruct++; else badStruct++;
+      if (!modi[t.mode]) badMode++;
+      if (idset[t.id]) dupId++; else idset[t.id] = 1;
+      if (t.quiz && (t.quiz.ans < 0 || t.quiz.ans >= (t.quiz.opts ? t.quiz.opts.length : 0))) ansBad++;
+      const c = t.category || '';
+      if (/^Chimica/.test(c)) grp.Chimica++; else if (/^Fisica/.test(c)) grp.Fisica++; else if (/^Matematica/.test(c)) grp.Matematica++; else grp.Altro++;
+    });
+    // quiz con risposta NON sempre in prima posizione (quiz non banale) nel catalogo esteso
+    let ansVar = {};
+    tp.forEach(t => { if (t.quiz) ansVar[t.quiz.ans] = (ansVar[t.quiz.ans] || 0) + 1; });
+    const sel = document.querySelector('#sultra3d .u3d-topic');
+    return {
+      n: tp.length, okStruct: okStruct, badStruct: badStruct, badMode: badMode, dupId: dupId, ansBad: ansBad,
+      grp: grp, optgroups: sel.querySelectorAll('optgroup').length, opts: sel.querySelectorAll('option').length,
+      ansPositions: Object.keys(ansVar).length
+    };
+  });
+  att('tutti gli argomenti hanno struttura completa (id, teoria, voce, quiz)', cat.n, cat.okStruct);
+  att('nessun argomento con struttura incompleta', 0, cat.badStruct);
+  att('ogni argomento è mappato su una modalità esistente', 0, cat.badMode);
+  att('nessun id di argomento duplicato', 0, cat.dupId);
+  att('ogni quiz ha un indice di risposta valido', 0, cat.ansBad);
+  vero('ci sono argomenti di Chimica (≥25)', cat.grp.Chimica >= 25);
+  vero('ci sono argomenti di Fisica (≥25)', cat.grp.Fisica >= 25);
+  vero('ci sono argomenti di Matematica (≥25)', cat.grp.Matematica >= 25);
+  vero('il selettore raggruppa per materia (≥3 optgroup)', cat.optgroups >= 3);
+  att('il selettore mostra tutte le opzioni', cat.n, cat.opts);
+  vero('le risposte del quiz non sono sempre in prima posizione (≥2 posizioni usate)', cat.ansPositions >= 2);
+
+  // Le 12 nuove animazioni del lotto disegnano davvero (pixel non uniformi)
+  const disegnaL1 = await pg.evaluate(async () => {
+    const c = document.querySelector('#sultra3d canvas.u3d-stage'), g = c.getContext('2d');
+    const varianza = () => {
+      const cw = Math.floor(c.width), ch = Math.floor(c.height);
+      const d = g.getImageData(Math.floor(cw * 0.2), Math.floor(ch * 0.2), Math.floor(cw * 0.6), Math.floor(ch * 0.6)).data;
+      let min = 1e9, max = -1e9; for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < min) min = v; if (v > max) max = v; } return max - min;
+    };
+    const prova = (m) => new Promise(res => { document.querySelector('#sultra3d .u3d-m[data-m="' + m + '"]').click(); setTimeout(() => res(varianza() > 30), 820); });
+    const modi = ['packing', 'micelle', 'helixprot', 'projectile', 'doppler', 'galaxy', 'phase', 'rose', 'catenoid', 'klein', 'tesseract', 'logistic'];
+    const r = {}; for (const m of modi) r[m] = await prova(m); return r;
+  });
+  vero('la modalità Impacchettamento disegna (pixel non uniformi)', disegnaL1.packing);
+  vero('la modalità Micella disegna (pixel non uniformi)', disegnaL1.micelle);
+  vero('la modalità α-elica disegna (pixel non uniformi)', disegnaL1.helixprot);
+  vero('la modalità Proiettile disegna (pixel non uniformi)', disegnaL1.projectile);
+  vero('la modalità Doppler disegna (pixel non uniformi)', disegnaL1.doppler);
+  vero('la modalità Galassia disegna (pixel non uniformi)', disegnaL1.galaxy);
+  vero('la modalità Spazio delle fasi disegna (pixel non uniformi)', disegnaL1.phase);
+  vero('la modalità Rosa polare disegna (pixel non uniformi)', disegnaL1.rose);
+  vero('la modalità Catenoide disegna (pixel non uniformi)', disegnaL1.catenoid);
+  vero('la modalità Klein disegna (pixel non uniformi)', disegnaL1.klein);
+  vero('la modalità Tesseratto 4D disegna (pixel non uniformi)', disegnaL1.tesseract);
+  vero('la modalità Biforcazione disegna (pixel non uniformi)', disegnaL1.logistic);
+
   const arg = await pg.evaluate(() => {
     const sel = document.querySelector('#sultra3d .u3d-topic');
     const nOpts = sel.options.length;
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 36 argomenti", 36, arg.nOpts);
+  att("il selettore ha 120 argomenti", 120, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 
