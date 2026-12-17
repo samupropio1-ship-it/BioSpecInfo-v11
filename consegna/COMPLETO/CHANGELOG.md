@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v315] — 2026-12-17
+
+**🔬 Spectra Ultra-3D: altre nove funzioni avanzate per CHIMICA, FISICA e MATEMATICA (→ 27 modalità)**
+
+Sulla stessa cornice 3D di «🧊 Spectra Ultra-3D» (camera orbitale, voce dell'app, bloom additivo, cielo
+stellato), **nove** nuove modalità — tre per materia, su ambiti ancora diversi — tutte additive e **senza
+doppioni** (nessun secondo motore, nessun pannello flottante, nessuna cattura globale dei clic).
+
+- **⚽ CHIMICA — Fullerene C₆₀.** Gabbia quasi sferica di 60 atomi di carbonio (nanomateriali, allotropi).
+- **🧬 CHIMICA — DNA.** Doppia elica antiparallela con basi appaiate e legami a idrogeno (biochimica).
+- **🔷 CHIMICA — Diamante.** Reticolo cubico con carbonio sp³ tetraedrico e rete covalente continua.
+- **🕰️ FISICA — Onde di pendoli.** Pendoli di lunghezza crescente (T = 2π√(L/g)): sfasamento e battimenti.
+- **⚡ FISICA — Campo elettrico di dipolo.** Linee di campo aperte dalla carica + alla − (elettrostatica).
+- **🌡️ FISICA — Gas cinetico.** Molecole in urto elastico in un cubo; energia cinetica media ∝ T.
+- **🌻 MATEMATICA — Fibonacci / angolo aureo.** Spirale fillotattica dei girasoli (sezione aurea φ).
+- **🪢 MATEMATICA — Nodo trifoglio.** Nodo toroidale non banale (teoria dei nodi / topologia).
+- **🌀 MATEMATICA — Elicoide.** Superficie minima a curvatura media nulla (geometria differenziale).
+
+Ogni modalità ha il suo **argomento parlato e il quiz**. La sezione passa così a **ventisette modalità e
+ventisette argomenti**. Il banco `test_spectraultra3d` è stato esteso a **67 controlli** (le nove nuove
+modalità, i loro id/mappatura per materia e la prova che ciascuna disegna davvero). Conteggi invariati:
+236 sezioni, 835 file, 137 banchi.
+
+---
 ## [bsi-v314] — 2026-12-16
 
 **🔬 Spectra Ultra-3D: nove nuove funzioni avanzate, al massimo delle tre materie (CHIMICA, FISICA, MATEMATICA)**
