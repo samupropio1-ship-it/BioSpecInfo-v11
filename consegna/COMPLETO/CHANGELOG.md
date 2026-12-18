@@ -7,6 +7,59 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v323] — 2026-12-18
+
+**🧊 Spectra Ultra-3D — Lotto 7: 3000 argomenti (1000 per materia · 48 animazioni)**
+
+Settimo grande lotto: la sezione «🧊 Spectra Ultra-3D» passa da 2400 a **3000 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**. Esattamente **1000 per materia**
+(Chimica, Fisica, Matematica) — un traguardo tondo. Tutto additivo e senza doppioni (stesso motore, nessun
+pannello flottante, nessuna cattura globale dei clic); le 48 animazioni 3D restano la libreria visiva condivisa.
+
+- **+600 argomenti con teoria completa** (200 per materia, portando ogni materia a 1000):
+  - *Chimica (200)*: chimica bioinorganica e metalloenzimi (emoglobina/mioglobina, citocromi e P450,
+    cluster Fe-S, FeMoco della nitrogenasi, complesso che sviluppa ossigeno del fotosistema II, superossido
+    dismutasi, anidrasi carbonica, vitamina B12, clorofilla), metallo-farmaci (cisplatino, agenti MRI al
+    gadolinio, radiofarmaci al tecnezio, chelanti), teoria del campo dei leganti (splitting cristallino,
+    serie spettrochimica, LFSE, spin crossover, Tanabe-Sugano, Jahn-Teller, LMCT/MLCT), coordinazione
+    (isomerie, effetto chelato, labili/inerti, meccanismi, trasferimento elettronico di Marcus),
+    organometallica (regola dei 18 elettroni, hapticity, metalloceni, carbonili e retrodonazione, carbeni
+    Fischer/Schrock, addizione ossidativa, inserzione migratoria, metatesi sigma), catalisi omogenea
+    (Wilkinson, idroformilazione, Noyori, Cossee-Arlman, Grubbs, Suzuki, Heck); chimica analitica
+    strumentale (GC/HPLC/UPLC, van Deemter, SEC/HILIC), spettrometria di massa (ESI/MALDI, Orbitrap/FT-ICR,
+    tandem MS/MS, massa accurata), tecniche elementari (CE, ICP-MS, AAS, XRF, TGA/DSC), chemiometria (PCA,
+    PLS, DoE, preprocessing), polimeri (polimerizzazioni viventi ATRP/RAFT/ROMP, copolimeri a blocchi,
+    dispersità, reologia, dendrimeri), chimica verde e flow chemistry.
+  - *Fisica (200)*: ottica quantistica (quantizzazione del campo, stati coerenti/compressi, statistica dei
+    fotoni, antibunching, Jaynes-Cummings, QED in cavità, oscillazioni di Rabi), fondamenti e entanglement
+    (stati di Bell/GHZ, EPR, CHSH, no-cloning, decoerenza), informazione quantistica (qubit e sfera di Bloch,
+    porte e circuiti, Shor, Grover, trasformata di Fourier quantistica, teletrasporto, BB84/E91, codici di
+    superficie, fault-tolerance), atomi freddi (raffreddamento laser e Doppler, MOT, raffreddamento
+    evaporativo, condensato di Bose-Einstein, Gross-Pitaevskii, superfluidità e vortici, crossover BEC-BCS,
+    reticoli ottici e transizione di Mott, orologi atomici, risonanze di Feshbach); plasmi e fusione
+    (Debye, frequenza di plasma, derive, MHD e onde di Alfvén, instabilità, riconnessione, criterio di
+    Lawson, tokamak/stellarator, modo H, ICF), geofisica (struttura interna, onde sismiche e tomografia,
+    geodinamo, paleomagnetismo, isostasia, tettonica), atmosfera e clima (bilancio radiativo, Coriolis e
+    geostrofia, feedback, modelli), biofisica (catena a vermi, folding e paesaggio energetico, miosina/
+    chinesina/ATP sintasi, pinzette ottiche, Hodgkin-Huxley, topologia del DNA).
+  - *Matematica (200)*: logica e fondamenti (ZFC, assioma della scelta, Zorn, ordinali e cardinali, ipotesi
+    del continuo, induzione transfinita, forcing di Cohen, universo costruibile), logica del primo ordine
+    (completezza, compattezza, Löwenheim-Skolem), incompletezza (Gödel I e II, numerazione, Tarski, Löb),
+    teoria dei modelli (sottostrutture elementari, eliminazione dei quantificatori, Morley), calcolabilità
+    (macchine di Turing, Church-Turing, problema della fermata, Rice, gradi di Turing, Kleene), complessità
+    (P, NP, Cook-Levin, PSPACE, gerarchia polinomiale, BPP, Savitch, Immerman-Szelepcsényi, #P), teoria dei
+    tipi e topos (Heyting, Curry-Howard, tipi dipendenti, HoTT/univalenza); analisi numerica (LU/Cholesky/QR,
+    metodi iterativi e gradiente coniugato, Runge-Kutta, metodi stiff, FEM, CFL, spettrali, Monte Carlo),
+    ottimizzazione (simplesso e dualità, KKT, convessa, Newton, programmazione intera), calcolo delle
+    variazioni e controllo (Eulero-Lagrange, Pontryagin, Bellman, Lyapunov), combinatoria (inclusione-
+    esclusione, funzioni generatrici, Ramsey, Polya), teoria dei grafi (Menger, Ford-Fulkerson, Hall-König,
+    grafi planari, spettrale, espansori, matroidi), teoria dei giochi (Nash, minimax, Shapley, aste).
+- **Qualità**: ogni scheda ha teoria ricca e corretta, testo vocale discorsivo e quiz con risposta e due
+  distrattori; posizione della risposta variata; nessun titolo duplicato né doppione con i lotti precedenti
+  (validazione automatica: 0 collisioni di id e titolo, gruppi 1000/1000/1000).
+- **Verifica**: banco `test_spectraultra3d` aggiornato a 3000 (gruppi ≥950); batteria verde **137/137 CONFORME**.
+
+---
 ## [bsi-v322] — 2026-12-18
 
 **🧊 Spectra Ultra-3D — Lotto 6: 2400 argomenti (800 per materia · 48 animazioni)**
