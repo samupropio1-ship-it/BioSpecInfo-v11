@@ -7,6 +7,44 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v321] — 2026-12-18
+
+**🧊 Spectra Ultra-3D — Lotto 5: 1800 argomenti (600 per materia · 48 animazioni)**
+
+Quinto grande lotto: la sezione «🧊 Spectra Ultra-3D» passa da 1200 a **1800 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**. Esattamente **600 per materia**
+(Chimica, Fisica, Matematica). Tutto additivo e senza doppioni (stesso motore, nessun pannello flottante,
+nessuna cattura globale dei clic); le 48 animazioni 3D restano la libreria visiva condivisa.
+
+- **+600 argomenti con teoria completa** (200 per materia, portando ogni materia a 600):
+  - *Chimica (200)*: reazioni pericicliche di dettaglio (Diels-Alder regio/stereo, 1,3-dipolari, Nazarov,
+    cheletropiche, Paternò-Büchi, Norrish), enolati/carbanioni (enammine di Stork, HWE, Julia-Kocienski,
+    Peterson), organometallica (Gilman, Negishi, Matteson, Nozaki-Hiyama-Kishi, carbeni Fischer/Schrock),
+    radicali (Barton-McCombie, Giese, ATRP, fotoredox), reazioni nominali di eterocicli; spettroscopia
+    avanzata (NMR 2D COSY/NOESY/HSQC/HMBC, DEPT, EPR, Mössbauer, Raman risonante, FRET, EXAFS/XANES),
+    cinetica (RRKM, Marcus, King-Altman, LFER), elettrochimica (CV, Butler-Volmer, EIS, Levich, Randles-Sevcik),
+    stato solido e materiali (difetti, bande, zeoliti/MOF/perovskiti, Langmuir-Hinshelwood, Sabatier).
+  - *Fisica (200)*: fluidodinamica (Navier-Stokes, Reynolds, Kolmogorov, Rankine-Hugoniot, Orr-Sommerfeld,
+    von Kármán, KdV), elasticità/continuo (tensori, onde P/S/Rayleigh, Eulero-Bernoulli, Griffith, Hertz),
+    ottica avanzata (ottica di Fourier, Seidel, van Cittert-Zernike, Fabry-Perot, solitoni, Kramers-Kronig,
+    cristalli fotonici), elettrodinamica (potenziali ritardati, Liénard-Wiechert, Larmor, sincrotrone, Cherenkov);
+    quantistica avanzata (perturbazioni, WKB, Bell/CHSH, Berry, Aharonov-Bohm, Lindblad, Casimir, Unruh),
+    statistica (gruppo di rinormalizzazione, Ising, Kosterlitz-Thouless, Langevin, Onsager), particelle
+    (Feynman, Higgs, PMNS, CKM, QCD, GUT, SUSY), astrofisica/cosmologia (TOV, lensing, Friedmann, BBN, CMB, LIGO).
+  - *Matematica (200)*: analisi complessa (Weierstrass, Picard, Hadamard, Schwarz-Pick, Mittag-Leffler,
+    superfici di Riemann), analisi funzionale (operatori compatti, spettrale, Fredholm, Sobolev, Hille-Yosida,
+    Hahn-Banach, Banach-Alaoglu), geometria differenziale (Levi-Civita, curvatura di Riemann, Gauss-Bonnet,
+    de Rham, Hodge, flusso di Ricci), topologia (omotopia superiore, Mayer-Vietoris, Künneth, classi di Chern,
+    Lefschetz, Morse); algebra (rappresentazioni, caratteri, Sylow, Artin-Wedderburn, Galois, algebre di Lie),
+    teoria dei numeri (forme modulari, curve ellittiche, funzioni L, crivelli, reciprocità, BSD, abc),
+    probabilità (martingale, Markov, Lévy, Itô, Girsanov, Feynman-Kac, grandi deviazioni),
+    ottimizzazione/combinatoria/giochi (PL e dualità, KKT, Nash, minimax, Ramsey, matroidi, grafi spettrali).
+- Posizione della risposta corretta variata argomento per argomento.
+
+Il banco `test_spectraultra3d` verifica ora **1800 argomenti** (struttura completa, nessun id duplicato, gruppi
+Chimica/Fisica/Matematica ≥550, risposte distribuite). Batteria completa **137/137 superati, 0 falliti — CONFORME**.
+
+---
 ## [bsi-v320] — 2026-12-17
 
 **🧊 Spectra Ultra-3D — Lotto 4: 1200 argomenti (400 per materia · 48 animazioni)**
