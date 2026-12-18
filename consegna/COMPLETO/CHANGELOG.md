@@ -7,6 +7,57 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v322] — 2026-12-18
+
+**🧊 Spectra Ultra-3D — Lotto 6: 2400 argomenti (800 per materia · 48 animazioni)**
+
+Sesto grande lotto: la sezione «🧊 Spectra Ultra-3D» passa da 1800 a **2400 argomenti**,
+**ciascuno completo di teoria che spiega tutto + testo parlato + quiz**. Esattamente **800 per materia**
+(Chimica, Fisica, Matematica). Tutto additivo e senza doppioni (stesso motore, nessun pannello flottante,
+nessuna cattura globale dei clic); le 48 animazioni 3D restano la libreria visiva condivisa. Questo lotto
+spinge i contenuti nel territorio di frontiera e post-laurea.
+
+- **+600 argomenti con teoria completa** (200 per materia, portando ogni materia a 800):
+  - *Chimica (200)*: chimica supramolecolare e riconoscimento molecolare (eteri corona, criptandi, calixareni,
+    ciclodestrine, cucurbiturili, pillarareni, carcerandi), host-guest e termodinamica di associazione
+    (cooperatività, preorganizzazione, effetto macrociclico), autoassemblaggio e gabbie metallo-organiche
+    (Fujita, Raymond, Nitschke, self-sorting), topologia molecolare (rotaxani, catenani, nodi, macchine e
+    motori molecolari di Feringa), materiali reticolari (MOF ZIF/UiO/MIL/HKUST, COF, SBU, BET, breathing),
+    interazioni non covalenti (catione-π, anione-π, halogen/chalcogen bonding), click e chimica covalente
+    dinamica, foldameri, gel e polimeri supramolecolari, sistemi dissipativi; fotochimica e stato eccitato
+    (Jablonski, Kasha, FRET/Dexter, fotocromismo), fotocatalisi e fotoredox (Grätzel, water splitting,
+    perovskiti), spettroscopie ultraveloci (femtochimica, pump-probe, coni di intersezione), elettrochimica
+    avanzata (Butler-Volmer, Tafel, CV, EIS, HER/OER/ORR), accumulo di energia (Li-ion/stato solido/Li-S,
+    SEI, supercondensatori, celle a combustibile), chimica computazionale (HF, DFT/TD-DFT, CCSD(T), QM/MM).
+  - *Fisica (200)*: materia condensata e stato solido (teorema di Bloch, zone di Brillouin, massa efficace,
+    tight-binding, Drude-Sommerfeld, Hall quantistico intero/frazionario, localizzazione di Anderson),
+    superconduttività (BCS, coppie di Cooper, Meissner, tipo I/II, vortici di Abrikosov, Josephson, cuprati),
+    magnetismo quantistico (Ising, Heisenberg, magnoni, frustrazione, spin liquid), materia topologica
+    (isolanti topologici, numero di Chern, fase di Berry, semimetalli di Weyl/Dirac, Majorana), fononi e
+    transizioni di fase (Debye/Einstein, Landau, esponenti critici, transizioni quantistiche, punti quantici);
+    teoria quantistica dei campi (seconda quantizzazione, Feynman, Wick, LSZ, Ward, rinormalizzazione), gauge
+    e QED/QCD (derivata covariante, libertà asintotica, confinamento, g−2, DGLAP, plasma quark-gluoni), modello
+    standard (CKM/PMNS, oscillazioni del neutrino, see-saw, MSW, violazione di CP), Higgs e rottura di simmetria,
+    oltre il modello standard (SUSY, GUT SU(5), Kaluza-Klein, Randall-Sundrum, AdS/CFT, materia/energia oscura),
+    relatività generale (Bianchi, Weyl, Kerr, Penrose, Lense-Thirring, Shapiro, PPN, singolarità), buchi neri e
+    cosmologia (Hawking, paradosso dell'informazione, chirp e modi quasinormali, CMB, modi B, inflatone, quintessenza).
+  - *Matematica (200)*: teoria delle categorie (funtori, Yoneda, aggiunzioni, categorie abeliane), algebra
+    omologica (Ext/Tor, risoluzioni, sequenze spettrali), geometria algebrica (schemi, fasci, Nullstellensatz,
+    Riemann-Roch, curve ellittiche), teoria di Galois avanzata (Kummer, estensioni risolubili), teoria dei numeri
+    algebrica (anelli di Dedekind, gruppo delle classi, Dirichlet, funzioni L, ramificazione), geometria
+    differenziale (connessioni, curvatura, Stokes, fibrati, classi caratteristiche), gruppi e algebre di Lie
+    (mappa esponenziale, radici e pesi, Peter-Weyl); analisi funzionale (Banach/Hilbert, teoria spettrale,
+    Hahn-Banach, Banach-Steinhaus, topologie deboli), distribuzioni e Sobolev (Dirac, immersioni, tracce), EDP
+    (classificazione, calore/onde/Laplace, funzione di Green, Duhamel), sistemi dinamici ed ergodica
+    (Poincaré-Bendixson, biforcazioni, Lyapunov, Birkhoff, mixing, Feigenbaum), teoria della misura
+    (Radon-Nikodym, Fubini, Lp), probabilità avanzata (martingale, Markov, Lévy, moto browniano, Itô, Girsanov),
+    teoria dell'informazione (entropia di Shannon, capacità di canale, Viterbi, Kullback-Leibler, codici correttori).
+- **Qualità**: ogni scheda ha teoria ricca e corretta, testo vocale discorsivo e quiz con risposta e due
+  distrattori; posizione della risposta variata; nessun titolo duplicato né doppione con i lotti precedenti
+  (validazione automatica: 0 collisioni di id e titolo, gruppi 800/800/800).
+- **Verifica**: banco `test_spectraultra3d` aggiornato a 2400 (gruppi ≥750); batteria verde **137/137 CONFORME**.
+
+---
 ## [bsi-v321] — 2026-12-18
 
 **🧊 Spectra Ultra-3D — Lotto 5: 1800 argomenti (600 per materia · 48 animazioni)**
