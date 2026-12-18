@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 1200 argomenti (catalogo verso 1200)', 1200, api.topics);
+  att('espone 1800 argomenti (catalogo verso 1800)', 1800, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -334,9 +334,9 @@ function vero(d, c) { att(d, true, !!c); }
   att('ogni argomento è mappato su una modalità esistente', 0, cat.badMode);
   att('nessun id di argomento duplicato', 0, cat.dupId);
   att('ogni quiz ha un indice di risposta valido', 0, cat.ansBad);
-  vero('ci sono argomenti di Chimica (≥350)', cat.grp.Chimica >= 350);
-  vero('ci sono argomenti di Fisica (≥350)', cat.grp.Fisica >= 350);
-  vero('ci sono argomenti di Matematica (≥350)', cat.grp.Matematica >= 350);
+  vero('ci sono argomenti di Chimica (≥550)', cat.grp.Chimica >= 550);
+  vero('ci sono argomenti di Fisica (≥550)', cat.grp.Fisica >= 550);
+  vero('ci sono argomenti di Matematica (≥550)', cat.grp.Matematica >= 550);
   vero('il selettore raggruppa per materia (≥3 optgroup)', cat.optgroups >= 3);
   att('il selettore mostra tutte le opzioni', cat.n, cat.opts);
   vero('le risposte del quiz non sono sempre in prima posizione (≥2 posizioni usate)', cat.ansPositions >= 2);
@@ -372,7 +372,7 @@ function vero(d, c) { att(d, true, !!c); }
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 1200 argomenti", 1200, arg.nOpts);
+  att("il selettore ha 1800 argomenti", 1800, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 
