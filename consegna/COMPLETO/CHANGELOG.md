@@ -7,6 +7,13 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v329] — 2026-12-22
+
+- **⏳ Il tempo**: nona scheda «✏️ Esercizi», venti esercizi con controllo del risultato e soluzione.
+- **Telefoni stretti**: la tabella degli orbitali in Hartree-Fock non sborda più (trovato aprendo tutte le
+  237 sezioni a 360 pixel; nessun errore JavaScript nelle altre).
+
+---
 ## [bsi-v328] — 2026-12-22
 
 **📖 Spectra Ultra-3D: revisione scientifica della teoria**

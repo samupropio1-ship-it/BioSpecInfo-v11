@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v328` |
+| **Versione descritta** | `bsi-v329` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -346,7 +346,7 @@ controlli già presenti prima della v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_tempo` — 29 controlli (v326).** La sezione «⏳ Il tempo»: i numeri affermati (GPS, tempo di Planck, ritorno di Ehrenfest, entropia sfocata, gruppo e semigruppo, datazione al carbonio-14, Arrhenius, orologio chimico) e le otto schede sul telefono.
+**`test_tempo` — 36 controlli (v329).** La sezione «⏳ Il tempo»: i numeri affermati (GPS, tempo di Planck, ritorno di Ehrenfest, entropia sfocata, gruppo e semigruppo, datazione al carbonio-14, Arrhenius, orologio chimico) e le nove schede sul telefono.
 
 **`test_spectraultra3d` — 28 controlli (v304).** La sezione «🧊 Spectra
 Ultra-3D»: un motore grafico 3D su tela con cinque modalità (orbitale, onda 3D,
@@ -1111,4 +1111,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v328`._
+_Documento aggiornato alla versione `bsi-v329`._
