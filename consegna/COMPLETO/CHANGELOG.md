@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v326] — 2026-12-22
+
+**⏳ Il tempo (nuova sezione) e correzione dei quiz di Spectra Ultra-3D**
+
+### ⚠️ Errori corretti che erano online
+- **59 quiz avevano la risposta segnata come giusta che era sbagliata** (quasi tutti in Fisica, Lotto 7; alcuni
+  in Chimica analitica). Esempio: la miosina «trae energia dalla luce visibile» invece che dall'ATP.
+- 11 quiz con domanda imprecisa o con una seconda risposta difendibile.
+
+### Testi
+- **2455 accenti** su «è», «unità», «metà» e simili, decisi leggendo le frasi.
+- **1370 risposte sbagliate riscritte**: la risposta giusta era la più lunga nel 78% dei quiz, ora nel 34%.
+
+Metodo: controllo alla cieca di tutti i 2964 quiz (chi risponde non vede la chiave). Non sostituisce la
+revisione di un esperto: la teoria delle schede non è stata verificata riga per riga.
+
+### ⏳ Il tempo
+Sezione nuova sui temi di «L'ordine del tempo» di Carlo Rovelli, con testi, calcoli e disegni originali. Otto
+schede: il tempo che rallenta (GPS), il presente, la freccia dell'entropia, il ritorno di Poincaré/Ehrenfest,
+Planck e tempo termico, gruppo e semigruppo, tempo chimico (carbonio-14, Arrhenius, orologio chimico) e le
+scale del tempo. Voce nel pannello «📖 Teoria», pulsante tradotto, banco `test_tempo` (29 controlli).
+
+---
 ## [bsi-v324] — 2026-12-22
 
 **✍️ Spectra Ultra-3D — correzione dei testi (prima parte)**
