@@ -7,20 +7,27 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v325] — 2026-12-22
+## [bsi-v326] — 2026-12-22
 
-**⏳ Il tempo — nuova sezione di fisica, chimica e matematica**
+**⏳ Il tempo (nuova sezione) e correzione dei quiz di Spectra Ultra-3D**
 
-Sui temi di «L'ordine del tempo» di Carlo Rovelli, con testi, calcoli e disegni originali. Sei schede:
+### ⚠️ Errori corretti che erano online
+- **59 quiz avevano la risposta segnata come giusta che era sbagliata** (quasi tutti in Fisica, Lotto 7; alcuni
+  in Chimica analitica). Esempio: la miosina «trae energia dalla luce visibile» invece che dall'ATP.
+- 11 quiz con domanda imprecisa o con una seconda risposta difendibile.
 
-- **Rallenta**: gravità e velocità sugli orologi; il caso del GPS (circa +38 µs al giorno).
-- **Il presente**: l'altrove dura 2d/c, dalla Luna ad Andromeda.
-- **La freccia**: un gas dal moto reversibile la cui entropia, vista a grana grossa, cresce (animazione).
-- **Il ritorno**: l'urna di Ehrenfest e il tempo di ritorno 2^N.
-- **Planck e calore**: tempo di Planck e scala termica ħ/kT.
-- **Gruppo o semigruppo**: moto reversibile contro diffusione del calore.
+### Testi
+- **2455 accenti** su «è», «unità», «metà» e simili, decisi leggendo le frasi.
+- **1370 risposte sbagliate riscritte**: la risposta giusta era la più lunga nel 78% dei quiz, ora nel 34%.
 
-Con voce di teoria nel pannello «📖 Teoria» e banco `test_tempo` (21 controlli).
+Metodo: controllo alla cieca di tutti i 2964 quiz (chi risponde non vede la chiave). Non sostituisce la
+revisione di un esperto: la teoria delle schede non è stata verificata riga per riga.
+
+### ⏳ Il tempo
+Sezione nuova sui temi di «L'ordine del tempo» di Carlo Rovelli, con testi, calcoli e disegni originali. Otto
+schede: il tempo che rallenta (GPS), il presente, la freccia dell'entropia, il ritorno di Poincaré/Ehrenfest,
+Planck e tempo termico, gruppo e semigruppo, tempo chimico (carbonio-14, Arrhenius, orologio chimico) e le
+scale del tempo. Voce nel pannello «📖 Teoria», pulsante tradotto, banco `test_tempo` (29 controlli).
 
 ---
 ## [bsi-v324] — 2026-12-22

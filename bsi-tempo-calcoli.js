@@ -63,7 +63,30 @@
   /* calore: ampiezza del modo k; e' solo un SEMIGRUPPO, indietro esplode */
   function modoCalore(a, k, t) { return a * Math.exp(-k * k * t); }
 
+  /* ── tempo chimico ────────────────────────────────────────────────────── */
+  var T14 = 5730 * ANNO, R = 8.314462618;
+  /* eta' (anni) di un reperto che conserva la frazione f di carbonio-14 */
+  function etaC14(f) { return 5730 * Math.log(1 / f) / Math.LN2; }
+  /* Arrhenius: k = A·exp(−Ea/RT); tempo di dimezzamento del 1° ordine */
+  function arrhenius(A, Ea, Tk) { return A * Math.exp(-Ea / (R * Tk)); }
+  function dimezzamento(k) { return Math.LN2 / k; }
+  /* «brusselator»: l'orologio chimico piu' semplice; oscilla se B > 1 + A² */
+  function brusselator(s, A, B, h) {
+    function f(x, y) { return [A - (B + 1) * x + x * x * y, B * x - x * x * y]; }
+    var a = f(s[0], s[1]), b = f(s[0] + h / 2 * a[0], s[1] + h / 2 * a[1]), c2 = f(s[0] + h / 2 * b[0], s[1] + h / 2 * b[1]), d = f(s[0] + h * c2[0], s[1] + h * c2[1]);
+    return [s[0] + h / 6 * (a[0] + 2 * b[0] + 2 * c2[0] + d[0]), s[1] + h / 6 * (a[1] + 2 * b[1] + 2 * c2[1] + d[1])];
+  }
+  /* la scala dei tempi: [secondi, italiano, inglese] */
+  var SCALE = [
+    [5.39e-44, 'tempo di Planck', 'Planck time'], [1e-24, 'la luce attraversa un protone (circa)', 'light crosses a proton (about)'],
+    [2.4e-17, 'tempo atomico: ħ/E di Hartree', 'atomic time: ħ/Hartree'], [1e-14, 'vibrazione di un legame chimico', 'vibration of a chemical bond'],
+    [1e-9, 'vita di uno stato eccitato fluorescente', 'fluorescent excited-state lifetime'], [1e-3, 'un potenziale d’azione', 'an action potential'],
+    [1, 'un battito del cuore', 'a heartbeat'], [86400, 'un giorno', 'a day'], [5730 * ANNO, 'emivita del carbonio-14', 'carbon-14 half-life'],
+    [4.54e9 * ANNO, 'età della Terra', 'age of the Earth'], [13.8e9 * ANNO, 'età dell’universo', 'age of the universe']
+  ];
+
   F.calcolo.tempo = {
+    etaC14: etaC14, arrhenius: arrhenius, dimezzamento: dimezzamento, brusselator: brusselator, SCALE: SCALE,
     c: c, RT: RT, ANNO: ANNO, AL: AL, scartoQuota: scartoQuota, satellite: satellite, ritmoBucoNero: ritmoBucoNero, gamma: gamma,
     presenteEsteso: presenteEsteso, spostamentoPresente: spostamentoPresente, entropiaMeta: entropiaMeta,
     ritornoEhrenfest: ritornoEhrenfest, passoEhrenfest: passoEhrenfest, gas: gas, entropiaSfocata: entropiaSfocata,

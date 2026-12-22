@@ -2,7 +2,7 @@
    bsi-tempo.js — ⏳ Il tempo: le teorie, i calcoli, le animazioni
    BioSpecInfo · © Samuele Pio Provenzano
 
-   Sei schede sulla natura del tempo. I temi seguono quelli di C. Rovelli,
+   Otto schede sulla natura del tempo. I temi seguono quelli di C. Rovelli,
    «L'ordine del tempo» (Adelphi, 2017), ma testi, calcoli e disegni sono
    originali e ogni numero e' verificato dal banco test_tempo.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -151,6 +151,65 @@
     ridisegna(); F.alRidimensiona(ridisegna);
   }
 
+  /* ── 7 · tempo chimico ────────────────────────────────────────────────── */
+  function schedaChimica(div) {
+    var G = griglia(div);
+    nota(G.pan,
+      'In chimica il tempo si misura con le reazioni. Un decadimento del primo ordine si dimezza a intervalli fissi: il <b>carbonio-14</b> (5730 anni) data i reperti, t = T½·log₂(1/f). La velocità di una reazione segue <b>Arrhenius</b>, k = A·e^(−Ea/RT): pochi gradi in più e il tempo si accorcia. E ci sono reazioni che <b>oscillano</b> come orologi: qui il «brusselator», modello teorico in cui le concentrazioni X e Y si inseguono in ciclo (quando B &gt; 1 + A²).',
+      'In chemistry time is measured by reactions. A first-order decay halves at fixed intervals: <b>carbon-14</b> (5730 yr) dates finds, t = T½·log₂(1/f). Reaction rates follow <b>Arrhenius</b>, k = A·e^(−Ea/RT): a few degrees more and time shortens. And some reactions <b>oscillate</b> like clocks: here the «brusselator», a theoretical model where concentrations X and Y chase each other in a cycle (when B &gt; 1 + A²).');
+    var out = nota(G.pan, '', ''), fr = 0.5, Tk = 298;
+    var cv = F.tela(G.dx, 0.62), s = [1, 1], A = 1, B = 3, serie = [], tempo = 0;
+    function testo() {
+      var k = K.arrhenius(1e13, 80e3, Tk), k2 = K.arrhenius(1e13, 80e3, Tk + 10);
+      out.innerHTML = 'C-14: ' + t('con il ', 'with ') + (fr * 100).toFixed(0) + '% ' + t('rimasto il reperto ha <b>', 'left the find is <b>') + Math.round(K.etaC14(fr)) + t(' anni</b>.', ' years old</b>.') + '<br>' +
+        'Arrhenius (Ea = 80 kJ/mol, A = 10¹³ s⁻¹), ' + Tk + ' K: t½ = <b>' + fmt(K.dimezzamento(k)) + ' s</b>; ' + t('10 K in più: ', '10 K more: ') + '<b>×' + (k2 / k).toFixed(1) + '</b> ' + t('più veloce.', 'faster.');
+    }
+    F.cursore(G.pan, ['Carbonio-14 rimasto', 'Carbon-14 left'], 0.01, 1, 0.01, fr, function (v) { fr = v; testo(); }, function (v) { return (v * 100).toFixed(0) + '%'; });
+    F.cursore(G.pan, ['Temperatura (K)', 'Temperature (K)'], 250, 500, 1, Tk, function (v) { Tk = v; testo(); }, function (v) { return v + ' K'; });
+    F.cursore(G.pan, ['Orologio chimico: B', 'Chemical clock: B'], 1.2, 4, 0.1, B, function (v) { B = v; }, function (v) { return v.toFixed(1); });
+    testo();
+    F.anima(cv, function (dt) {
+      var n = Math.min(100, Math.max(1, Math.round(dt * 3 / 0.02)));
+      for (var i = 0; i < n; i++) { s = K.brusselator(s, A, B, 0.02); tempo += 0.02; if (i % 3 === 0) serie.push([tempo, s[0], s[1]]); }
+      while (serie.length > 500) serie.shift();
+      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, t0 = serie.length ? serie[0][0] : 0, span = Math.max(1, tempo - t0);
+      function riga(j, col) {
+        q.strokeStyle = col; q.lineWidth = 2; q.beginPath();
+        serie.forEach(function (z, k) { var x = 8 + (z[0] - t0) / span * (W - 16), y = H - 20 - Math.min(7, z[j]) / 7 * (H - 40); if (k) q.lineTo(x, y); else q.moveTo(x, y); });
+        q.stroke();
+      }
+      riga(1, '#5eead4'); riga(2, '#ff8f6b');
+      q.fillStyle = '#cfe3f7'; q.font = '12px system-ui';
+      q.fillText('X = ' + s[0].toFixed(2) + '   Y = ' + s[1].toFixed(2) + '   ' + (B > 1 + A * A ? t('oscilla', 'oscillating') : t('si ferma', 'settles')), 8, 14);
+      return true;
+    }, { ricomincia: function () { s = [1, 1]; serie = []; tempo = 0; } });
+  }
+
+  /* ── 8 · le scale del tempo ───────────────────────────────────────────── */
+  function schedaScale(div) {
+    var G = griglia(div);
+    nota(G.pan,
+      'Dal tempo di Planck all’età dell’universo ci sono circa <b>61 potenze di dieci</b>. La nostra esperienza ne abita pochissime. Il punto scorre sulla scala logaritmica: ogni tacca è mille volte, milioni di volte la precedente.',
+      'From the Planck time to the age of the universe there are about <b>61 powers of ten</b>. Our experience lives in very few. The dot sweeps the logarithmic scale: each mark is thousands or millions of times the previous one.');
+    var cv = F.tela(G.dx, 1.25), S = K.SCALE, lo = Math.log10(S[0][0]), hi = Math.log10(S[S.length - 1][0]), p = 0;
+    F.anima(cv, function (dt) {
+      p = (p + dt / 14) % 1;
+      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, x = 18, y0 = H - 16, h = H - 32, lp = lo + p * (hi - lo);
+      q.strokeStyle = '#33506e'; q.lineWidth = 2; q.beginPath(); q.moveTo(x, y0); q.lineTo(x, y0 - h); q.stroke();
+      q.font = '11px system-ui'; q.textAlign = 'left';
+      var prima = 1e9;
+      S.forEach(function (r) {
+        var y = y0 - (Math.log10(r[0]) - lo) / (hi - lo) * h, vicino = Math.abs(Math.log10(r[0]) - lp) < 2.5;
+        var yt = Math.min(y, prima - 13); prima = yt;
+        q.fillStyle = vicino ? '#ffd24a' : '#5eead4'; q.beginPath(); q.arc(x, y, vicino ? 4.5 : 3, 0, 7); q.fill();
+        q.strokeStyle = '#1f3350'; q.lineWidth = 1; q.beginPath(); q.moveTo(x + 5, y); q.lineTo(x + 16, yt); q.stroke();
+        q.fillStyle = vicino ? '#ffd24a' : '#cfe3f7'; q.fillText('10^' + Math.round(Math.log10(r[0])) + ' s · ' + t(r[1], r[2]), x + 18, yt + 4);
+      });
+      q.fillStyle = '#ff8f6b'; q.beginPath(); q.arc(x, y0 - p * h, 6, 0, 7); q.fill();
+      return true;
+    }, { ricomincia: function () { p = 0; } });
+  }
+
   F.sezione('stempo', {
     titolo: ['⏳ Il tempo', '⏳ Time'],
     sotto: [
@@ -163,7 +222,9 @@
       { nome: ['➡️ La freccia', '➡️ The arrow'], costruisci: schedaFreccia },
       { nome: ['🔁 Il ritorno', '🔁 Recurrence'], costruisci: schedaRitorno },
       { nome: ['⚛️ Planck e calore', '⚛️ Planck & heat'], costruisci: schedaQuanti },
-      { nome: ['∞ Gruppo o semigruppo', '∞ Group or semigroup'], costruisci: schedaMate }
+      { nome: ['∞ Gruppo o semigruppo', '∞ Group or semigroup'], costruisci: schedaMate },
+      { nome: ['⚗️ Tempo chimico', '⚗️ Chemical time'], costruisci: schedaChimica },
+      { nome: ['📏 Le scale', '📏 Scales'], costruisci: schedaScale }
     ],
     ridisegna: []
   });

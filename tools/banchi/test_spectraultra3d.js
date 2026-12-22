@@ -344,6 +344,17 @@ function vero(d, c) { att(d, true, !!c); }
     att('nessuna parola priva dell\'accento obbligatorio', 0, senza.length);
     att('nessun articolo elidibile senza apostrofo (dell, nell, all, dall, sull)', 0, testi.filter(x => /(^|[^\wÀ-ÿ])(dell|nell|all|dall|sull) [aeiouàèéìòù]/i.test(x)).length);
   }
+  { /* (v326) i quiz: la risposta giusta non si deve indovinare dalla lunghezza, e le chiavi corrette restano corrette */
+    const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'bsi-spectra-ultra3d.js'), 'utf8');
+    const S = '"((?:[^"\\\\\\n]|\\\\.)*)"';
+    const righe = [...src.matchAll(new RegExp('U\\(\\s*' + Array(10).fill(S).join('\\s*,\\s*') + '\\s*,\\s*(\\d)\\s*\\)', 'g'))];
+    vero('il controllo dei quiz legge davvero le schede (>2900)', righe.length > 2900);
+    const lunghe = righe.filter(m => m[8].length > m[9].length && m[8].length > m[10].length).length;
+    vero('la risposta giusta è la più lunga in meno del 45% dei quiz (' + Math.round(100 * lunghe / righe.length) + '%)', lunghe / righe.length < 0.45);
+    const chiave = id => (righe.find(m => m[1] === id) || [])[8];
+    att('chiave: la miosina usa l\'ATP', "Dall'idrolisi dell'ATP", chiave('fsB7_074_l7'));
+    att('chiave: Kovats si basa sugli n-alcani', 'Sugli n-alcani di riferimento', chiave('chB7_005_l7'));
+  }
   vero('ci sono argomenti di Chimica (≥950)', cat.grp.Chimica >= 950);
   vero('ci sono argomenti di Fisica (≥950)', cat.grp.Fisica >= 950);
   vero('ci sono argomenti di Matematica (≥950)', cat.grp.Matematica >= 950);

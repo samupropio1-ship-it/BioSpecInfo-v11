@@ -6,7 +6,7 @@
    La sezione afferma numeri precisi sulla natura del tempo. Qui si pretende
    che ciascuno sia vero (GPS +38 µs/giorno, ritorno di Ehrenfest = 2^N,
    tempo di Planck, entropia che sale) e che la pagina, sul telefono, apra le
-   sei schede e disegni senza errori.
+   otto schede e disegni senza errori.
 
    USO   node tools/banchi/test_tempo.js   (serve un server su :8899)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -45,6 +45,15 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
     vero('il flusso è un gruppo: avanti e indietro torna esatto', Math.abs(f[0] - 1) < 1e-9 && Math.abs(f[1] - 0.3) < 1e-9);
     vero('il calore è un semigruppo: all\'indietro esplode', Math.abs(T.modoCalore(1, 6, -0.5)) > 1e6); }
 
+  circa('C-14: metà rimasta = 5730 anni', 5730, +T.etaC14(0.5).toFixed(0), 1);
+  circa('C-14: un quarto = due emivite', 11460, +T.etaC14(0.25).toFixed(0), 1);
+  { const k = T.arrhenius(1e13, 80e3, 298), k2 = T.arrhenius(1e13, 80e3, 308);
+    circa('Arrhenius: 10 K in più a 298 K con Ea 80 kJ/mol moltiplicano k', 2.85, +(k2 / k).toFixed(2), 0.1); }
+  { const osc = B => { let s = [1.2, 1], mn = 99, mx = -99; for (let i = 0; i < 20000; i++) { s = T.brusselator(s, 1, B, 0.02); if (i > 15000) { mn = Math.min(mn, s[0]); mx = Math.max(mx, s[0]); } } return mx - mn; };
+    vero('brusselator: oscilla con B=3 (> 1+A²)', osc(3) > 1);
+    vero('brusselator: si ferma con B=1,5', osc(1.5) < 0.01); }
+  vero('la scala dei tempi è in ordine crescente', T.SCALE.every((r, i) => !i || r[0] > T.SCALE[i - 1][0]));
+
   console.log('\n── La pagina, telefono ──');
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const pg = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true })).newPage(), errs = [];
@@ -57,7 +66,7 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
   await pg.evaluate(() => BSISpectraLive.calcolo.apriSezione('stempo'));
   await pg.waitForTimeout(1500);
   const n = await pg.$$eval('#stempo .bsiFX-schede button', a => a.length);
-  att('sei schede', 6, n);
+  att('otto schede', 8, n);
   for (let i = 0; i < n; i++) {
     (await pg.$$('#stempo .bsiFX-schede button'))[i].click();
     await pg.waitForTimeout(900);
