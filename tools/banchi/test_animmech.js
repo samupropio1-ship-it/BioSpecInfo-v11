@@ -230,19 +230,19 @@ function vero(d, c) { att(d, true, !!c); }
     F3.ex.malonato === 'sn2' && F3.ex.menshutkin === 'sn2' && F3.ex.appel === 'sn2' && F3.ex.dppa === 'acilica' && F3.ex.blanc === 'nitrazione' && F3.ex.mpv === 'idruro');
   vero('cross-coupling onesto: Suzuki/Negishi/Stille/Hiyama/Kumada → film crosscoupling (transmetallazione); Heck (inserzione migratoria), Sonogashira (Cu), Buchwald-Hartwig (C–N), Ullmann (Cu) e NHK (Cr/Ni) NON ci vanno',
     F3.ex.suzuki === 'crosscoupling' && F3.ex.negishi === 'crosscoupling' && F3.ex.stille === 'crosscoupling' && F3.ex.hiyama === 'crosscoupling' && F3.ex.kumada === 'crosscoupling' && F3.ex.heck !== 'crosscoupling' && F3.ex.sonogashira !== 'crosscoupling' && F3.ex.buchwald !== 'crosscoupling' && F3.ex.ullmann !== 'crosscoupling' && F3.ex.nhk !== 'crosscoupling');
-  vero('il bottone 3D rimanda a BSIMeccanismi3D.apri(\'aldolica\')', /BSIMeccanismi3D\.apri\('aldolica'\)/.test(F3.btnHtml));
+  vero('il bottone 3D apre il film \'aldolica\' dentro la scheda', /bsiFilmQui\(this,'aldolica'\)/.test(F3.btnHtml));
 
   const B3 = await pg.evaluate(async () => {
     var nav = document.querySelector('.nav-btn[data-s="ssyn"]'); if (nav) nav.click();
     await new Promise(function (r) { setTimeout(r, 700); });
     var btns = document.querySelectorAll('.rxn-mech3d-btn'); var n = btns.length;
-    var first = btns[0]; if (first) first.click();
-    await new Promise(function (r) { setTimeout(r, 950); });
-    var s = document.getElementById('smecc3d');
-    return { buttons: n, aperto: s ? s.classList.contains('on') : false };
+    var first = document.querySelector('#ssyn .rxn-mech3d-btn'); if (first) first.click();
+    for (var k = 0; k < 40 && !document.querySelector('#ssyn .bsi-film-qui canvas'); k++) await new Promise(function (r) { setTimeout(r, 200); });
+    var q = document.querySelectorAll('#ssyn .bsi-film-qui');
+    return { buttons: n, aperto: q.length === 1 && !!q[0].querySelector('canvas') };
   });
   vero('le carte di SINTESI mostrano il pulsante 🎬 Film 3D dove esiste l\'archetipo (' + B3.buttons + ')', B3.buttons >= 20);
-  vero('toccando 🎬 si apre la sezione «Meccanismi 3D»', B3.aperto);
+  vero('toccando 🎬 il film 3D si apre dentro la scheda, uno solo', B3.aperto);
 
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();

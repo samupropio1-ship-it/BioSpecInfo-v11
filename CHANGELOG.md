@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v327] — 2026-12-22
+
+**🧊 Spectra Ultra-3D: Lotto 8 e rimozione dei doppioni (3498 argomenti) · 🎬 film 3D dentro le schede**
+
+- **Lotto 8**: 600 schede nuove (astrochimica e chimica prebiotica, nanomateriali e stato solido, acustica e onde
+  non lineari, astrofisica stellare, teoria analitica dei numeri, topologia avanzata). Prima della pubblicazione:
+  52 risposte segnate come giuste erano sbagliate (tutte in Chimica dello stato solido) e sono state corrette,
+  insieme a 9 quiz imprecisi, agli accenti e alle risposte riconoscibili dalla lunghezza.
+- **Doppioni**: lette 262 coppie sospette, 104 erano lo stesso argomento; tolte 102 schede.
+- **Totale**: **3498 argomenti** (1156 Chimica, 1165 Fisica, 1141 Matematica, 36 di base).
+- **Sintesi e retrosintesi**: il bottone «🎬» apre il film 3D sotto la scheda, senza cambiare sezione. Il film è
+  quello della **classe** di reazione (29 in tutto, alcuni sono schemi generici), non della singola reazione.
+
+**Limiti**: le 48 animazioni di Spectra Ultra-3D sono modelli condivisi fra più argomenti, non un'animazione per
+argomento. La teoria delle schede non è stata verificata riga per riga da un esperto.
+
+---
 ## [bsi-v326] — 2026-12-22
 
 **⏳ Il tempo (nuova sezione) e correzione dei quiz di Spectra Ultra-3D**

@@ -59,7 +59,7 @@ function vero(d, c) { att(d, true, !!c); }
     sezioneReg: !!(window.BSIFisica && window.BSIFisica.sezioni && window.BSIFisica.sezioni().indexOf('sultra3d') >= 0)
   }));
   vero('window.BSISpectraUltra3D esiste', api.exists);
-  att('espone 3000 argomenti (catalogo verso 3000)', 3000, api.topics);
+  att('espone 3498 argomenti (catalogo verso 3498)', 3498, api.topics);
   vero('espone il costruttore del motore (Engine)', api.engineFn);
   vero("la voce dell'app BSISpectraLive.parla esiste", api.liveFn);
   vero('la sezione «sultra3d» è registrata in BSIFisica', api.sezioneReg);
@@ -355,9 +355,9 @@ function vero(d, c) { att(d, true, !!c); }
     att('chiave: la miosina usa l\'ATP', "Dall'idrolisi dell'ATP", chiave('fsB7_074_l7'));
     att('chiave: Kovats si basa sugli n-alcani', 'Sugli n-alcani di riferimento', chiave('chB7_005_l7'));
   }
-  vero('ci sono argomenti di Chimica (≥950)', cat.grp.Chimica >= 950);
-  vero('ci sono argomenti di Fisica (≥950)', cat.grp.Fisica >= 950);
-  vero('ci sono argomenti di Matematica (≥950)', cat.grp.Matematica >= 950);
+  vero('ci sono argomenti di Chimica (≥1100)', cat.grp.Chimica >= 1100);
+  vero('ci sono argomenti di Fisica (≥1100)', cat.grp.Fisica >= 1100);
+  vero('ci sono argomenti di Matematica (≥1100)', cat.grp.Matematica >= 1100);
   vero('il selettore raggruppa per materia (≥3 optgroup)', cat.optgroups >= 3);
   att('il selettore mostra tutte le opzioni', cat.n, cat.opts);
   vero('le risposte del quiz non sono sempre in prima posizione (≥2 posizioni usate)', cat.ansPositions >= 2);
@@ -393,7 +393,7 @@ function vero(d, c) { att(d, true, !!c); }
     sel.value = '2'; sel.dispatchEvent(new Event('change'));
     return { nOpts: nOpts, summary: document.querySelector('#sultra3d .u3d-summary').textContent, mode: window.BSISpectraUltra3D._engine.mode };
   });
-  att("il selettore ha 3000 argomenti", 3000, arg.nOpts);
+  att("il selettore ha 3498 argomenti", 3498, arg.nOpts);
   vero("cambiando argomento il riassunto si aggiorna (McLafferty)", /McLafferty|tropilio/i.test(arg.summary));
   att("l'argomento MS imposta la modalità cosmic", 'cosmic', arg.mode);
 

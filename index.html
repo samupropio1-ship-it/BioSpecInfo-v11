@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v326';
+window.BSI_APP_VERSION='bsi-v327';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -22462,6 +22462,25 @@ window.bsiMostraMecc = function(id){
     for(var i=0;i<MAP3D.length;i++){ if(MAP3D[i][0].test(t) && ok[MAP3D[i][1]]) return MAP3D[i][1]; }
     return '';
   };
+  /* (v327) il film si apre QUI, sotto il bottone, senza cambiare sezione. Uno solo alla volta:
+     ogni scena 3D occupa un contesto grafico, e chiudendola lo si restituisce. */
+  var filmAperto = null;
+  function chiudiFilm(){
+    var f = filmAperto; filmAperto = null; if(!f) return;
+    try{ var a = f.box._m3; if(a){ a.distruggi(); if(a.S && a.S.ren){ a.S.ren.dispose(); a.S.ren.forceContextLoss(); } } }catch(e){}
+    if(f.box.parentNode) f.box.parentNode.removeChild(f.box);
+    f.btn.setAttribute('aria-expanded','false'); f.btn.textContent = f.testo;
+  }
+  window.bsiFilmQui = function(btn, id){
+    var stesso = filmAperto && filmAperto.btn === btn;
+    chiudiFilm(); if(stesso) return;
+    var box = document.createElement('div'); box.className = 'bsi-film-qui bsiFX'; box.style.cssText = 'margin-top:8px;min-width:0';
+    btn.parentNode.insertBefore(box, btn.nextSibling);
+    filmAperto = { btn: btn, box: box, testo: btn.textContent };
+    btn.setAttribute('aria-expanded','true'); btn.textContent = '✕ Chiudi il film 3D';
+    window.BSIMeccanismi3D.crea(box, id);
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
   /* HTML del bottone «🎬 Film 3D» — stringa vuota se non c'è un archetipo 3D */
   window.bsiBottone3D = function(testo, cat, pieno){
     try{
@@ -22476,7 +22495,7 @@ window.bsiMostraMecc = function(id){
       var base = 'margin-top:8px;border:1px solid #c084fc;border-radius:9px;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#f6ecff;font-weight:800;cursor:pointer;font-size:.82rem;';
       var dim = pieno ? 'width:100%;padding:8px;' : 'padding:6px 10px;margin-left:6px;font-size:12px;';
       return '<button type="button" class="rxn-mech3d-btn" style="'+base+dim+'" '
-        + 'onclick="try{window.BSIMeccanismi3D.apri(\''+id+'\')}catch(e){}" '
+        + 'onclick="try{window.bsiFilmQui(this,\''+id+'\')}catch(e){}" '
         + 'title="'+titolo+'">'+etichetta+'</button>';
     }catch(e){ return ''; }
   };
