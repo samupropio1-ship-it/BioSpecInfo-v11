@@ -23,7 +23,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 'use strict';
 
-const { execFileSync, execSync } = require('child_process');
+const { execFileSync, execSync, execFile } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -200,7 +200,43 @@ function sintesi(u){
   return righe.length ? righe[righe.length - 1].trim() : '(nessuna uscita)';
 }
 
-function main(){
+/* (v324) CORSA IN PARALLELO — BSI_PARALLELI=<n>. Gli stessi banchi, tutti: i
+   banchi non condividono porte ne' file, quindi possono girare insieme. Quelli
+   che misurano TEMPI o sessioni lunghe girano da soli, dopo. Un banco che
+   fallisce in parallelo si ripete da solo, e il rapporto lo dichiara: un
+   fallimento vero fallisce anche da solo. */
+const PARALLELI = Math.max(1, parseInt(process.env.BSI_PARALLELI || '1', 10) || 1);
+const DA_SOLI = /fluidita|giro|avvio|stabilita|risoluzione|quota|attesa|tetto|accessibilita|copertura|promesse/;
+function eseguiAsync(nome){
+  const interno = nome.charAt(0) === '@';
+  const file = interno ? path.join(RADICE, 'tools', nome.slice(1) + '.js') : path.join(BANCHI_DIR, nome + '.js');
+  return new Promise(function(fatto){
+    if (!fs.existsSync(file)) return fatto({ nome, stato: 'ASSENTE', codice: null, uscita: '', ms: 0 });
+    const t0 = Date.now();
+    execFile(process.execPath, [file], { cwd: interno ? RADICE : BANCHI_DIR, encoding: 'utf8', timeout: 20 * 60 * 1000, maxBuffer: 32 * 1024 * 1024 },
+      function(e, out, err){
+        const codice = e ? (typeof e.code === 'number' ? e.code : 1) : 0;
+        fatto({ nome, stato: codice === 0 ? 'SUPERATO' : 'FALLITO', codice, uscita: String(e ? (out || '') + (err || '') : out).replace(/\s+$/, ''), ms: Date.now() - t0 });
+      });
+  });
+}
+async function anticipa(memo, salva){
+  const esito = { insieme: 0, ripetuti: [], nuovi: {} };
+  if (PARALLELI < 2 || VELOCE) return esito;
+  const coda = [];
+  FAMIGLIE.forEach(function(f){ f.banchi.forEach(function(b){ if (!DA_SOLI.test(b) && !(memo[b] && memo[b].stato === 'SUPERATO') && coda.indexOf(b) < 0) coda.push(b); }); });
+  async function operaio(){
+    while (coda.length) {
+      const b = coda.shift(), r = await eseguiAsync(b);
+      if (r.stato === 'SUPERATO') { esito.nuovi[b] = r; esito.insieme++; salva(r); console.log('  ‖ ' + b.padEnd(22) + r.stato + '  (' + (r.ms / 1000).toFixed(1) + 's)'); }
+      else { esito.ripetuti.push(b); console.log('  ‖ ' + b.padEnd(22) + 'da ripetere da solo'); }
+    }
+  }
+  await Promise.all(Array.from({ length: PARALLELI }, operaio));
+  return esito;
+}
+
+async function main(){
   const amb = ambiente();
   console.log('Evidenza — commit ' + amb.commit.slice(0, 10) + ' · ' + amb.versione);
 
@@ -232,6 +268,7 @@ function main(){
   const pulitoOra = /^sì/.test(amb.pulito || '');
   if (RIPRENDI && pulitoOra) { try { const x = JSON.parse(fs.readFileSync(RIPRENDI, 'utf8')); if (x.commit === amb.commit) memo = x.esiti || {}; } catch (e) {} }
   function salvaMemo(r) { if (!RIPRENDI || !pulitoOra) return; memo[r.nome] = r; try { fs.writeFileSync(RIPRENDI, JSON.stringify({ commit: amb.commit, esiti: memo })); } catch (e) {} }
+  const daPrima = Object.assign({}, memo), par = await anticipa(memo, salvaMemo);
   FAMIGLIE.forEach(function(fam){
     fam.esiti = [];
     fam.banchi.forEach(function(b){
@@ -240,8 +277,9 @@ function main(){
         return;
       }
       process.stdout.write('  ' + b.padEnd(22));
-      let r = memo[b] && memo[b].stato === 'SUPERATO' ? Object.assign({}, memo[b], { ripreso: true }) : null;
-      if (r) ripresi++; else { r = esegui(b); salvaMemo(r); }
+      let r = par.nuovi[b] || null;
+      if (!r && daPrima[b] && daPrima[b].stato === 'SUPERATO') r = Object.assign({}, daPrima[b], { ripreso: true });
+      if (r && r.ripreso) ripresi++; else if (!r) { r = esegui(b); salvaMemo(r); }
       fam.esiti.push(r);
       risultati.push(r);
       console.log(r.stato + '  (' + (r.ms / 1000).toFixed(1) + 's)' + (r.ripreso ? '  [dalla corsa interrotta, stesso commit]' : ''));
@@ -303,6 +341,7 @@ function main(){
   m += '| Campo | Valore |\n|---|---|\n';
   m += '| Istante (UTC) | `' + amb.istante + '` |\n';
   m += '| Commit | `' + amb.commit + '` |\n';
+  if (PARALLELI > 1) m += '| Esecuzione | ' + par.insieme + ' banchi in ' + PARALLELI + ' corsie parallele; i banchi sensibili ai tempi eseguiti da soli; ripetuti da soli dopo un fallimento in parallelo: ' + (par.ripetuti.length ? par.ripetuti.join(', ') : 'nessuno') + ' |\n';
   if (amb.ripresi) m += '| Ripresa | ' + amb.ripresi + ' banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l\'albero pulito; gli altri eseguiti in questa corsa |\n';
   m += '| Ramo | `' + amb.ramo + '` |\n';
   m += '| Albero di lavoro pulito | ' + amb.pulito + ' |\n';
