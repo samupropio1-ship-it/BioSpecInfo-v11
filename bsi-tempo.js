@@ -2,7 +2,7 @@
    bsi-tempo.js — ⏳ Il tempo: le teorie, i calcoli, le animazioni
    BioSpecInfo · © Samuele Pio Provenzano
 
-   Otto schede sulla natura del tempo. I temi seguono quelli di C. Rovelli,
+   Nove schede sulla natura del tempo. I temi seguono quelli di C. Rovelli,
    «L'ordine del tempo» (Adelphi, 2017), ma testi, calcoli e disegni sono
    originali e ogni numero e' verificato dal banco test_tempo.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -210,6 +210,29 @@
     }, { ricomincia: function () { p = 0; } });
   }
 
+  /* ── 9 · esercizi ─────────────────────────────────────────────────────── */
+  function schedaEsercizi(div) {
+    var pan = el('div', { 'class': 'bsiFX-pannello' }); div.appendChild(pan);
+    nota(pan, 'Venti esercizi sui temi delle altre schede. Scrivi il risultato (va bene con un errore fino al 2%), poi controlla; «Soluzione» mostra la formula.',
+      'Twenty exercises on the themes of the other tabs. Type your result (up to 2% error is fine), then check; «Solution» shows the formula.');
+    var n = 0, testo = el('div', { 'class': 'bsiFX-nota bsiT-testo' }), esito = el('div', { 'class': 'bsiFX-nota bsiT-esito', 'aria-live': 'polite' });
+    var inp = el('input', { type: 'text', inputmode: 'decimal', 'class': 'bsiT-risp', 'aria-label': t('Il tuo risultato', 'Your answer'), style: 'width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #2b456b;background:#0a1628;color:#e8f4ff;font-size:1rem' });
+    pan.appendChild(testo); pan.appendChild(inp);
+    function mostra() {
+      var e = K.esercizio(n);
+      testo.innerHTML = '<b>' + t('Esercizio ', 'Exercise ') + (n + 1) + '/20</b><br>' + tt(e.q) + ' (' + tt(e.u) + ')';
+      inp.value = ''; esito.textContent = '';
+    }
+    F.bottone(pan, ['✔ Controlla', '✔ Check'], function () {
+      var e = K.esercizio(n), v = Number(String(inp.value).trim().replace(/\s/g, '').replace(',', '.'));
+      if (!inp.value.trim() || !isFinite(v)) { esito.textContent = t('Scrivi un numero.', 'Type a number.'); return; }
+      esito.textContent = Math.abs(v - e.v) <= 0.02 * Math.abs(e.v) ? t('✅ Esatto!', '✅ Correct!') : t('❌ Non ancora: riprova o guarda la soluzione.', '❌ Not yet: try again or see the solution.');
+    });
+    F.bottone(pan, ['💡 Soluzione', '💡 Solution'], function () { var e = K.esercizio(n); esito.textContent = e.s + ' = ' + fmt(e.v) + ' ' + tt(e.u); });
+    F.bottone(pan, ['⏭ Prossimo', '⏭ Next'], function () { n = (n + 1) % 20; mostra(); });
+    pan.appendChild(esito); mostra();
+  }
+
   F.sezione('stempo', {
     titolo: ['⏳ Il tempo', '⏳ Time'],
     sotto: [
@@ -224,7 +247,8 @@
       { nome: ['⚛️ Planck e calore', '⚛️ Planck & heat'], costruisci: schedaQuanti },
       { nome: ['∞ Gruppo o semigruppo', '∞ Group or semigroup'], costruisci: schedaMate },
       { nome: ['⚗️ Tempo chimico', '⚗️ Chemical time'], costruisci: schedaChimica },
-      { nome: ['📏 Le scale', '📏 Scales'], costruisci: schedaScale }
+      { nome: ['📏 Le scale', '📏 Scales'], costruisci: schedaScale },
+      { nome: ['✏️ Esercizi', '✏️ Exercises'], costruisci: schedaEsercizi }
     ],
     ridisegna: []
   });

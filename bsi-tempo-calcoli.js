@@ -85,7 +85,19 @@
     [4.54e9 * ANNO, 'età della Terra', 'age of the Earth'], [13.8e9 * ANNO, 'età dell’universo', 'age of the universe']
   ];
 
+  /* ── esercizi: dati scelti da un indice, risposta calcolata dalle formule di sopra ── */
+  function esercizio(n) {
+    var k = ((n % 5) + 5) % 5, j = Math.floor(Math.abs(n) / 5) % 4;
+    if (k === 0) { var h = [10, 450, 3000, 8848][j]; return { q: ['Di quanti nanosecondi all’anno anticipa un orologio a ' + h + ' m rispetto a uno al suolo?', 'By how many nanoseconds per year does a clock at ' + h + ' m run ahead of one on the ground?'], v: scartoQuota(h) * ANNO * 1e9, u: 'ns', s: 'Δτ = GM/c² · (1/R − 1/(R+h)) · 1 ' + 'anno' }; }
+    if (k === 1) { var f = [0.8, 0.5, 0.25, 0.1][j]; return { q: ['Un reperto conserva il ' + f * 100 + '% del carbonio-14. Quanti anni ha?', 'A find keeps ' + f * 100 + '% of its carbon-14. How old is it?'], v: etaC14(f), u: ['anni', 'years'], s: 't = 5730 · log₂(1/' + f + ')' }; }
+    if (k === 2) { var N = [6, 10, 16, 20][j]; return { q: ['Urna di Ehrenfest con ' + N + ' palline, tutte a sinistra: quanti passi in media per tornarci?', 'Ehrenfest urn with ' + N + ' balls, all on the left: how many steps on average to return?'], v: ritornoEhrenfest(N, N), u: ['passi', 'steps'], s: 't = 2^' + N }; }
+    if (k === 3) { var T = [4, 77, 310, 6000][j]; return { q: ['Quanti femtosecondi vale il tempo termico ħ/kT a ' + T + ' K?', 'What is the thermal time ħ/kT at ' + T + ' K, in femtoseconds?'], v: tempoTermico(T) * 1e15, u: 'fs', s: 't = ħ / (k_B · ' + T + ' K)' }; }
+    var d = [384400e3, 1.496e11, 4.246 * AL, 2.5e6 * AL][j], nome = [['Luna', 'Moon'], ['Sole', 'Sun'], ['stella Proxima', 'star Proxima'], ['galassia di Andromeda', 'Andromeda galaxy']][j], anni = j > 1;
+    return { q: ['Quanto dura l’«altrove» alla distanza della ' + (j === 1 ? 'nostra stella (Sole)' : nome[0]) + ', in ' + (anni ? 'anni' : 'secondi') + '?', 'How long is the «elsewhere» at the distance of the ' + nome[1] + ', in ' + (anni ? 'years' : 'seconds') + '?'], v: presenteEsteso(d) / (anni ? ANNO : 1), u: anni ? ['anni', 'years'] : 's', s: 'Δt = 2d/c' };
+  }
+
   F.calcolo.tempo = {
+    esercizio: esercizio,
     etaC14: etaC14, arrhenius: arrhenius, dimezzamento: dimezzamento, brusselator: brusselator, SCALE: SCALE,
     c: c, RT: RT, ANNO: ANNO, AL: AL, scartoQuota: scartoQuota, satellite: satellite, ritmoBucoNero: ritmoBucoNero, gamma: gamma,
     presenteEsteso: presenteEsteso, spostamentoPresente: spostamentoPresente, entropiaMeta: entropiaMeta,

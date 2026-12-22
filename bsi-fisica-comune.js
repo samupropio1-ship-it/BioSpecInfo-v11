@@ -69,6 +69,7 @@
     '.bsiFX-tab{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}',
     '.bsiFX-tab td,.bsiFX-tab th{border-bottom:1px solid #16263d;padding:4px 6px;text-align:right}',
     '.bsiFX-tab th{color:#9fb1c6;font-weight:700}.bsiFX-tab td:first-child,.bsiFX-tab th:first-child{text-align:left}',
+    '@media(max-width:420px){.bsiFX-tab{font-size:.76rem}.bsiFX-tab td,.bsiFX-tab th{padding:4px 3px}}',
     '.bsiFX-nota{font-size:.8rem;color:#9fb1c6;line-height:1.55;margin-top:8px}',
     '.bsiFX-eq{background:#081522;border:1px solid #1a3050;border-radius:8px;padding:8px 12px;margin:8px 0;font-family:"Cambria Math",Georgia,serif;color:#e6fffb;overflow-x:auto;font-size:.95rem}',
     '.bsiFX-ok{color:#5eead4}.bsiFX-ko{color:#ff8a80}'

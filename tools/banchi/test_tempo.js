@@ -54,6 +54,11 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
     vero('brusselator: si ferma con B=1,5', osc(1.5) < 0.01); }
   vero('la scala dei tempi è in ordine crescente', T.SCALE.every((r, i) => !i || r[0] > T.SCALE[i - 1][0]));
 
+  { const tutti = Array.from({ length: 20 }, (_, i) => T.esercizio(i));
+    vero('venti esercizi con risposta finita e positiva', tutti.every(e => isFinite(e.v) && e.v > 0 && e.q.length === 2));
+    att('venti domande tutte diverse', 20, new Set(tutti.map(e => e.q[0])).size);
+    circa('esercizio C-14 al 50% = 5730 anni', 5730, +T.esercizio(6).v.toFixed(0), 1); }
+
   console.log('\n── La pagina, telefono ──');
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const pg = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true })).newPage(), errs = [];
@@ -66,7 +71,7 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
   await pg.evaluate(() => BSISpectraLive.calcolo.apriSezione('stempo'));
   await pg.waitForTimeout(1500);
   const n = await pg.$$eval('#stempo .bsiFX-schede button', a => a.length);
-  att('otto schede', 8, n);
+  att('nove schede', 9, n);
   for (let i = 0; i < n; i++) {
     (await pg.$$('#stempo .bsiFX-schede button'))[i].click();
     await pg.waitForTimeout(900);
@@ -75,7 +80,17 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
       const cv = [...s.querySelectorAll('canvas')].filter(c => c.offsetParent && c.width * c.height > 60000);
       return { grandi: cv.length, sb: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
-    vero('scheda ' + (i + 1) + ': disegna una tela e non sborda', r.grandi >= 1 && r.sb === 0);
+    if (i < n - 1) vero('scheda ' + (i + 1) + ': disegna una tela e non sborda', r.grandi >= 1 && r.sb === 0);
+    else {
+      vero('scheda esercizi: non sborda', r.sb === 0);
+      await pg.fill('#stempo .bsiT-risp', 'abc'); await pg.getByRole('button', { name: '✔ Controlla' }).click();
+      vero('un testo non numerico viene rifiutato', /numero/.test(await pg.textContent('#stempo .bsiT-esito')));
+      const v = await pg.evaluate(() => BSIFisica.calcolo.tempo.esercizio(0).v);
+      await pg.fill('#stempo .bsiT-risp', String(v).replace('.', ',')); await pg.getByRole('button', { name: '✔ Controlla' }).click();
+      vero('la risposta esatta, con la virgola, è accettata', /Esatto/.test(await pg.textContent('#stempo .bsiT-esito')));
+      await pg.getByRole('button', { name: '⏭ Prossimo' }).click();
+      vero('si passa all\'esercizio 2', /2\/20/.test(await pg.textContent('#stempo .bsiT-testo')));
+    }
   }
   att('nessun errore JavaScript', 0, errs.length);
   if (errs.length) console.log('    ' + errs.slice(0, 5).join(' | '));

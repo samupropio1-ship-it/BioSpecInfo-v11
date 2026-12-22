@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v328` |
-| Commit | `2bc0a0b75b0925e08255199b128609f2b6f840b4` |
-| Generated (UTC) | `2026-12-22T21:31:59.680Z` |
+| Application version | `bsi-v329` |
+| Commit | `385de534fcc0bc61fc6d5bb8ecc9693f30fd28c9` |
+| Generated (UTC) | `2026-12-22T22:32:31.267Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -272,14 +272,14 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `5dc9bb231c0ebf7c273bc472d12f4ea729a491e15ae40e588ffe793c283997c5` |
+| `index.html` | `32cfd200e5deb78831b0cdca1918a1bc2b5994d6beba434e7ba05792b2b070a4` |
 | `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `27f727240363579fba3dba50ab3b567fbcdb26a8a9a06c0e43968b195c479db3` |
 | `bsi-nmr.js` | `881917dbb141dfcbab9a25b9c518eaa4a8c1c52dc1020cbac90985a1cf859b72` |
 | `bsi-geom3d.js` | `a616b91efa8f790388c99f22cc9f2d48630cb760d4f7fa87f92b99b9db106054` |
-| `bsi-fisica-comune.js` | `44760cd853891e01013d21747c85fbb957e523270a6872cdfce8de6366c36e18` |
+| `bsi-fisica-comune.js` | `0a61b4740141912dfb74d02268a61c1910ff3c41ae045550424a4ea88a00d44e` |
 | `bsi-fis-schrodinger.js` | `9954f7b14d9c84a2539480c2e61b468f2c37c72d03b3a6147d414c9870480d9b` |
 | `bsi-fis-hartreefock.js` | `14ed82aa2b49f594be17309fdcd3c64fafac2906de952a5e04b474e3b444710d` |
 | `bsi-fis-rotovib.js` | `0ce3ad61451a86506e9e653776d73b9e2cd21986c84a00e65db0fb6290ebbdde` |
@@ -470,7 +470,7 @@ availability.
 | `bsi-lingue.js` | `99779559beb618c43169c39d5891dcade89139ce207c6c87c88d13a7623e17ab` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `1e06e067aceadf32738b1a4487f93e2c71dd6934ce0a4af12819c06d4ca4a96d` |
+| `sw.js` | `643c2c26620ea2fb90265cdb38267453e1c5e10b96acfe80967c91e0649f3cdc` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-22T21:31:59.680Z._
+_Generated on 2026-12-22T22:32:31.267Z._
