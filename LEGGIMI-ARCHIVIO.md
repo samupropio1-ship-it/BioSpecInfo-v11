@@ -1,11 +1,11 @@
-# BioSpecInfo — archivio completo `bsi-v327`
+# BioSpecInfo — archivio completo `bsi-v328`
 
 Questo archivio contiene **l'applicazione e tutta la documentazione**, nello
 stato esatto del commit pubblicato.
 
 | | |
 |---|---|
-| **Versione** | `bsi-v327` |
+| **Versione** | `bsi-v328` |
 | **Batteria di verifica** | 85 banchi, **0 falliti** <!--ESITO-BATTERIA--> — esito CONFORME |
 | **Repository** | `github.com/samupropio1-ship-it/BioSpecInfo-v11` |
 | **Demo** | `samupropio1-ship-it.github.io/BioSpecInfo-v11/` |
@@ -73,8 +73,8 @@ git clone https://github.com/samupropio1-ship-it/BioSpecInfo-v11
 
 | Se sei… | Parti da |
 |---|---|
-| **Un'azienda che valuta** | `LEGGIMI.md` dentro `BioSpecInfo-AZIENDA-bsi-v327.zip` — percorso di lettura ordinato, circa 45 minuti |
-| **Una commissione di tesi** | `LEGGIMI.md` dentro `BioSpecInfo-TESI-bsi-v327.zip` |
+| **Un'azienda che valuta** | `LEGGIMI.md` dentro `BioSpecInfo-AZIENDA-bsi-v328.zip` — percorso di lettura ordinato, circa 45 minuti |
+| **Una commissione di tesi** | `LEGGIMI.md` dentro `BioSpecInfo-TESI-bsi-v328.zip` |
 | **Chi dovrà lavorarci** | `docs/README.md`, poi `docs/15-Test-Documentation.md` |
 | **Un revisore non italofono** | `docs/en/README.md` — tutti e sedici i documenti |
 | **Chi vuole solo un allegato** | `docs/pdf/BioSpecInfo-Dossier-Completo.it.pdf` (o `.en.pdf`) |
@@ -91,4 +91,4 @@ documentazione lo dichiara, non lo nasconde.
 
 ---
 
-_Archivio prodotto alla versione `bsi-v327`._
+_Archivio prodotto alla versione `bsi-v328`._

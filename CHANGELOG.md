@@ -7,6 +7,20 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v328] — 2026-12-22
+
+**📖 Spectra Ultra-3D: revisione scientifica della teoria**
+
+Rilette teoria e testo parlato delle 3462 schede dei lotti. Ogni segnalazione è stata giudicata da un secondo
+revisore indipendente: **372 correzioni** applicate (40 riformulate), 1 respinta, in 306 schede.
+
+In prevalenza ipotesi mancanti e precisazioni; fra gli errori netti: il cluster Au25 ha 18 leganti tiolato e non
+25; alle estremità aperte di un tubo la pressione acustica ha un nodo e non un ventre; la lunghezza di
+penetrazione di London va da decine a centinaia di nanometri.
+
+**Limiti**: la revisione è stata fatta da un'IA, non da un docente, e non comprende le 36 schede di base.
+
+---
 ## [bsi-v327] — 2026-12-22
 
 **🧊 Spectra Ultra-3D: Lotto 8 e rimozione dei doppioni (3498 argomenti) · 🎬 film 3D dentro le schede**
