@@ -7,6 +7,22 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v325] — 2026-12-22
+
+**⏳ Il tempo — nuova sezione di fisica, chimica e matematica**
+
+Sui temi di «L'ordine del tempo» di Carlo Rovelli, con testi, calcoli e disegni originali. Sei schede:
+
+- **Rallenta**: gravità e velocità sugli orologi; il caso del GPS (circa +38 µs al giorno).
+- **Il presente**: l'altrove dura 2d/c, dalla Luna ad Andromeda.
+- **La freccia**: un gas dal moto reversibile la cui entropia, vista a grana grossa, cresce (animazione).
+- **Il ritorno**: l'urna di Ehrenfest e il tempo di ritorno 2^N.
+- **Planck e calore**: tempo di Planck e scala termica ħ/kT.
+- **Gruppo o semigruppo**: moto reversibile contro diffusione del calore.
+
+Con voce di teoria nel pannello «📖 Teoria» e banco `test_tempo` (21 controlli).
+
+---
 ## [bsi-v324] — 2026-12-22
 
 **✍️ Spectra Ultra-3D — correzione dei testi (prima parte)**

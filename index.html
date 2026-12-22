@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v324';
+window.BSI_APP_VERSION='bsi-v325';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -1087,6 +1087,7 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="sfiscirc" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔌 Circuiti</button>
     <button class="nav-btn" data-s="sfistermo" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔥 Termodinamica in movimento</button>
     <button class="nav-btn" data-s="sfisrel" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">⏱️ Relatività ristretta</button>
+    <button class="nav-btn" data-s="stempo" style="border:1px solid #9d8cff;background:linear-gradient(135deg,rgba(157,140,255,.18),rgba(124,111,255,.08))">⏳ Il tempo</button>
     <button class="nav-btn" data-s="sfisfluidi" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌊 Fluidi</button>
     <button class="nav-btn" data-s="sfisem" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">⚡ Elettromagnetismo in movimento</button>
     <button class="nav-btn" data-s="sfissuono" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🔊 Suono e acustica</button>
@@ -30234,6 +30235,7 @@ window.calcMolProps = function() {
 <div id="srisolutori" class="section"></div>
 <div id="sfislagrange" class="section"></div>
 <div id="sfiscaos" class="section"></div>
+<div id="stempo" class="section"></div>
 <div id="sastroeso" class="section"></div>
 <div id="snubeism" class="section"></div>
 <div id="ssaha" class="section"></div>
@@ -32659,6 +32661,9 @@ window.addEventListener('load', init);
 <script src="./bsi-fis-meccanica.js" defer></script>
 <script src="./bsi-fis-lagrange.js" defer></script>
 <script src="./bsi-fis-caos.js" defer></script>
+<!-- bsi-tempo.js: ⏳ Il tempo (teorie di Rovelli, calcoli e animazioni) -->
+<script src="./bsi-tempo-calcoli.js" defer></script>
+<script src="./bsi-tempo.js" defer></script>
 <script src="./bsi-fis-onde.js" defer></script>
 <script src="./bsi-fis-spaccati.js" defer></script>
 <script src="./bsi-fis-circuiti.js" defer></script>

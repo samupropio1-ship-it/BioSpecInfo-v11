@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v324` |
-| Commit | `5c0c1454af71dd05d1f3d0482710a90ea4443383` |
-| Generated (UTC) | `2026-12-22T17:40:11.924Z` |
+| Application version | `bsi-v325` |
+| Commit | `8e6e46a778894d9669f9926c48b9c75dbdd0568a` |
+| Generated (UTC) | `2026-12-22T18:38:52.917Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -193,7 +193,7 @@ availability.
 | `bsi-fis-spaccati.js` | 38 kB | The physics technical cutaways: two-loop circuit with Kirchhoff and drift in copper, Nd:YAG laser with power balance and four levels, p–n junction with the field integrated from Poisson. |
 | `bsi-teoria-a.js` | 211 kB | Per-section theory data: chimica, spettroscopia, farmacologia. |
 | `bsi-teoria-b.js` | 138 kB | Per-section theory data: biochimica e chimica fisica. |
-| `bsi-teoria-c.js` | 184 kB | Per-section theory data: fisica. |
+| `bsi-teoria-c.js` | 189 kB | Per-section theory data: fisica. |
 | `bsi-teoria-d.js` | 194 kB | Per-section theory data: fisica moderna e astrofisica. |
 | `bsi-teoria-e.js` | 206 kB | Per-section theory data: matematica. |
 | `bsi-teoria-f.js` | 134 kB | Per-section theory data: chimica fisica e analitica. |
@@ -272,7 +272,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `137df714b868e861cbb97dd07278b55563fa43f85d7d91c86bb4dcbb03ff5b0e` |
+| `index.html` | `4150b030ad494c0245599a092d57c0c2a16f4e93a86c360abf5e99c1c943df22` |
 | `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -401,7 +401,7 @@ availability.
 | `bsi-fis-spaccati.js` | `d844ebe26d182fa193e1c6cf7f531241ee4d0d6038ac11bae570ea75d0c758b3` |
 | `bsi-teoria-a.js` | `0ea21919547b9ae489088c3eda370e5a8882e4ae9305a44c0bb733081a27b9ae` |
 | `bsi-teoria-b.js` | `90d286234ee20a7196d12716bab1b33d636af950051dfbf93ee859285124396e` |
-| `bsi-teoria-c.js` | `5def1921e1ef48b0201a88c9d5bb2b73f4e99a058774b0ce33a64e067b7464ef` |
+| `bsi-teoria-c.js` | `aab661e8c232b80e39c3dd68d64d65e150d8909a8c2a0d4ceb71cc036a2ad7dc` |
 | `bsi-teoria-d.js` | `378af7c3081d48414114b45c3ae5ba6d5983faf1c17cdbbb321cb0623e383097` |
 | `bsi-teoria-e.js` | `cbdd56af03008bb1b14d25693e924dcc5fd3d4d8b2d866ce80ca9ce02bf89735` |
 | `bsi-teoria-f.js` | `82de383a52f65b6f897139e36c26e4df0aac9ef7e73180e9192cafdb63fc0678` |
@@ -470,7 +470,7 @@ availability.
 | `bsi-lingue.js` | `4fec49f9037d550081e2377395005167b82e2233dd8da578b1ee9710e8257f16` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `8aaaad2120ac5ee1f7a6c09c1e0c138609bc2b2eff580fa1049898a80f76b80b` |
+| `sw.js` | `144f34cb9a70caee95f62812bc55532dc23580845ca0ad523415c076684c0912` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-22T17:40:11.924Z._
+_Generated on 2026-12-22T18:38:52.917Z._

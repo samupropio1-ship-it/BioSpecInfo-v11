@@ -83,6 +83,41 @@
     collegamenti: ['sfismecc', 'sfisrel', 'sfistermo']
   };
 
+  T['stempo'] = {
+    titolo: "Il tempo: relativita' del tempo, presente esteso, freccia entropica, ritorno di Poincare', tempo di Planck e termico, reversibilita'",
+    sintesi: "Il tempo non e' un contenitore unico e uguale per tutti. Rallenta in basso nel campo gravitazionale e con la velocita' (il GPS deve correggere entrambe); il \"presente\" comune a luoghi lontani non esiste; la direzione passato-futuro non sta nelle leggi fondamentali, reversibili, ma nella crescita statistica dell'entropia e nel nostro sfocare i dettagli; alla scala di Planck il tempo e' granulare, e quando descriviamo solo medie e' il calore a scandirlo (tempo termico). I temi seguono L'ordine del tempo di Carlo Rovelli; testi e calcoli sono originali e verificati.",
+    paragrafi: [
+      { titolo: "Non c'e' un solo tempo", testo: "Due orologi identici segnano tempi diversi: quello piu' in basso nel campo gravitazionale va piu' lento, e quello che si muove piu' veloce pure. In campo debole lo scarto di ritmo vale GM/c^2 per la differenza di 1/r, piu' il termine cinetico -v^2/2c^2. Non sono illusioni ne' difetti degli strumenti: e' il tempo stesso a scorrere a ritmi diversi. Il sistema GPS lo dimostra ogni giorno: i suoi satelliti anticipano di circa 38 microsecondi al giorno, e senza la correzione le posizioni sbaglierebbero di chilometri." },
+      { titolo: "Il presente esteso", testo: "Chiedersi che cosa accade 'adesso' su una galassia lontana non ha risposta. Fra gli eventi del mio passato (che potrebbero avermi influenzato) e quelli del mio futuro (che potrei influenzare) c'e' una vasta zona intermedia, l'altrove, di eventi con cui nessun segnale puo' connettermi in tempo: ne' prima ne' dopo. La sua durata e' 2d/c, il tempo che la luce impiega ad andare e tornare: un lampo per gli oggetti vicini, milioni di anni per le galassie. La nozione di 'ora' condiviso su tutto l'universo semplicemente non esiste." },
+      { titolo: "La freccia del tempo e' statistica", testo: "Le equazioni fondamentali della fisica non distinguono una direzione del tempo: un filmato del moto delle molecole, proiettato all'indietro, mostra un moto altrettanto lecito. Eppure il calore passa dal caldo al freddo e mai viceversa, le cose si mescolano e non si separano da sole. La differenza e' l'entropia S = k ln W, che cresce perche' le configurazioni disordinate sono enormemente piu' numerose di quelle ordinate. Ma il conteggio W dipende da quanto grossolanamente guardiamo: e' il nostro sfocare i dettagli microscopici a far emergere la freccia." },
+      { titolo: "Ritorno, Planck e tempo termico", testo: "Un sistema isolato, se aspetti abbastanza, torna vicino allo stato iniziale: e' il teorema di ricorrenza di Poincare'. Il tempo medio di ritorno pero' cresce come 2^N con il numero di particelle, e per un oggetto macroscopico supera di molto l'eta' dell'universo: reversibile in linea di principio, irreversibile in pratica. Alla scala di Planck, radice di hbar G su c^5, circa 5,4 per 10^-44 secondi, lo spazio-tempo fluttua e la sequenza prima-dopo perde senso. E quando di un sistema conosciamo solo lo stato termico medio, la scala hbar su kT lega il flusso del calore allo scorrere del tempo: e' l'idea del tempo termico." }
+    ],
+    formule: [
+      ["dtau/dt = sqrt(1 - 2GM/rc^2 - v^2/c^2)", "ritmo di un orologio: gravita' (GM/rc^2) e velocita' (v^2/c^2) lo rallentano"],
+      ["Delta(adesso) = 2d/c", "durata dell'altrove: tra passato e futuro, a distanza d, nessun prima ne' dopo"],
+      ["S = k ln W", "entropia di Boltzmann; cresce perche' gli stati 'mescolati' sono i piu' numerosi"],
+      ["t_ritorno ~ 2^N ; t_Planck = sqrt(hbar G/c^5)", "ricorrenza di Poincare'-Kac e grana minima del tempo"]
+    ],
+    ipotesi: [
+      "Campo gravitazionale debole e velocita' molto minori di c per la formula lineare del ritmo degli orologi.",
+      "Sistema isolato e numero finito di stati accessibili perche' valga la ricorrenza di Poincare'."
+    ],
+    errori: [
+      "Credere che esista un tempo universale uguale per tutti: ogni orologio segna il proprio tempo proprio lungo la sua linea di universo.",
+      "Pensare che la freccia del tempo sia una legge fondamentale: nelle equazioni di base non c'e'; emerge dall'entropia e dalla descrizione grossolana."
+    ],
+    esempio: {
+      testo: "Di quanto anticipa un orologio sul satellite GPS (20 200 km di quota, orbita a circa 3,87 km/s)? La gravita' lo fa anticipare di circa +45,7 microsecondi al giorno, la velocita' lo fa ritardare di circa -7,2; il netto e' circa +38 microsecondi al giorno. Su un giorno la luce percorre in 38 microsecondi circa 11 km: senza correzione il navigatore sbaglierebbe di chilometri.",
+      risultato: "Circa +38 microsecondi al giorno (gravita' +45,7, velocita' -7,2): il GPS deve correggerli entrambi"
+    },
+    fonti: [
+      "C. Rovelli, L'ordine del tempo, Adelphi, 2017",
+      "N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity 6, 2003",
+      "R. Penrose, La strada che porta alla realta', Rizzoli, capitoli su entropia e freccia del tempo"
+    ],
+    collegamenti: ['sfisrel', 'sfistermo', 'sfiscaos', 'sfisising']
+  };
+
   T['sfiscaos'] = {
     titolo: "Teoria del caos e sistemi dinamici: Lorenz, mappa logistica, Feigenbaum ed esponente di Lyapunov",
     sintesi: "Un sistema deterministico può essere imprevedibile: regole fisse e nessun caso, eppure il futuro lontano sfugge. È il caos, e nasce dalla dipendenza sensibile dalle condizioni iniziali, l'effetto farfalla. L'attrattore di Lorenz ne è l'immagine: traiettorie che non si ripetono mai, confinate in una regione dello spazio. La mappa logistica mostra la strada verso il caos per raddoppi di periodo; l'esponente di Lyapunov, quando è positivo, lo certifica.",
