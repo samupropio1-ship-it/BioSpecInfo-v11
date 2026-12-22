@@ -7,6 +7,34 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v324] — 2026-12-22
+
+**✍️ Spectra Ultra-3D — correzione dei testi (prima parte)**
+
+Nessun argomento nuovo: questa versione corregge difetti di qualità dei lotti precedenti.
+
+- **Accenti e apostrofi**: corretti 3542 testi (titoli, teoria, voce, quiz) in cui mancavano accenti
+  obbligatori («velocita», «piu», «perche») o apostrofi («l equazione», «un onda»).
+- **Controllo permanente**: `test_spectraultra3d` ora fallisce se ricompare una parola priva dell'accento
+  obbligatorio o una preposizione articolata senza apostrofo.
+- **Batteria in parallelo** (`BSI_PARALLELI`): stessi banchi, tutti; quelli sensibili ai tempi girano da soli.
+
+**Limiti noti, non ancora corretti**
+
+- In molte schede dei lotti 5-7 il verbo «è» è ancora scritto «e»: richiede una lettura caso per caso.
+- In circa tre quiz su quattro la risposta corretta è la più lunga delle tre.
+- Restano schede con titolo diverso ma argomento sovrapposto (134 coppie da esaminare).
+
+**Rettifica alle voci precedenti**
+
+- «Senza doppioni» (v317-v323) valeva solo per i titoli identici, non per gli argomenti.
+- «Teoria corretta» (v322-v323) non era stata verificata: i banchi controllano la struttura delle schede, non
+  la correttezza scientifica.
+- «1000 per materia» (v323) è approssimato: 999 Chimica, 1003 Fisica, 993 Matematica, 5 in altre categorie.
+- «Film 3D su tutte le sintesi e retrosintesi» (v296, v302, v307): le schede contengono disegni 2D e un
+  bottone che apre uno dei 29 film di classe (5 dei quali schemi generici), non un film della singola reazione.
+
+---
 ## [bsi-v323] — 2026-12-18
 
 **🧊 Spectra Ultra-3D — Lotto 7: 3000 argomenti (1000 per materia · 48 animazioni)**
