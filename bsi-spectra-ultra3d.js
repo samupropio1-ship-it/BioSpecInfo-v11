@@ -106,7 +106,7 @@
       title: "Frequenze Vibrazionali C=O, Coniugazione & Effetti Elettronici",
       mode: "wave3d",
       summary:
-        "Legge di Hooke: ν proporzionale a radice di (k/μ). Coniugazione abbassa C=O (~1680-1690 cm⁻¹); sistemi ciclici tesi e esteri/anidridi spostano a frequenze maggiori.",
+        "Legge di Hooke: ν proporzionale a radice di (k/μ). Nei chetoni la coniugazione abbassa C=O (~1680-1690 cm⁻¹); sistemi ciclici tesi e esteri/anidridi spostano a frequenze maggiori.",
       voice:
         "Nell'infrarosso la frequenza di stiramento dipende dalla costante di forza del legame e dalla massa ridotta. La coniugazione delocalizza la carica e riduce la costante di forza del carbonile, abbassando il numero d'onda.",
       quiz: {
@@ -406,12 +406,12 @@
       title: "Onde di Pendoli, Periodo T = 2π√(L/g) & Battimenti",
       mode: "pendulum",
       summary:
-        "Una fila di pendoli di lunghezza crescente ha periodi leggermente diversi (T = 2π√(L/g)). Partiti insieme, si sfasano progressivamente creando onde viaggianti, serpentine e momenti di ricompattamento: un effetto di battimento fra oscillatori armonici.",
+        "Una fila di pendoli di lunghezza crescente ha periodi leggermente diversi (T = 2π√(L/g), per piccole oscillazioni). Partiti insieme, si sfasano progressivamente creando onde viaggianti, serpentine e momenti di ricompattamento: un effetto di battimento fra oscillatori armonici.",
       voice:
         "Una fila di pendoli di lunghezza crescente ha periodi leggermente diversi, perché il periodo dipende dalla radice della lunghezza. Partendo insieme, i pendoli si sfasano e si ricompongono creando onde viaggianti, un effetto di battimento tra oscillatori armonici.",
       quiz: {
         q: "Da cosa dipende il periodo di un pendolo semplice secondo T = 2π√(L/g)?",
-        opts: ["Dalla lunghezza L (non dalla massa)", "Dalla massa del pendolo", "Dall'ampiezza iniziale, sempre"],
+        opts: ["Dalla lunghezza L (non dalla massa), per piccole oscillazioni", "Dalla massa del pendolo", "Dall'ampiezza iniziale, sempre"],
         ans: 0
       }
     },
@@ -586,7 +586,7 @@
       title: "Tetraedro di Sierpinski, Autosimilarità & Dimensione di Hausdorff",
       mode: "sierpinski",
       summary:
-        "Il tetraedro di Sierpinski si costruisce per iterazione: da un tetraedro si tengono le quattro copie a metà scala agli angoli e si elimina il nucleo centrale, ripetendo all'infinito. È un frattale autosimile — ogni parte è una copia ridotta del tutto. La sua dimensione di Hausdorff è D = log4/log2 = 2 esatta, pur avendo volume nullo: un oggetto a metà strada tra superficie e solido, che mostra come la «dimensione» vada definita per scala e non per intuizione.",
+        "Il tetraedro di Sierpinski si costruisce per iterazione: da un tetraedro si tengono le quattro copie a metà scala agli angoli e si elimina il nucleo centrale, ripetendo all'infinito. È un frattale autosimile — ogni parte è una copia ridotta del tutto. La sua dimensione di Hausdorff è D = log4/log2 = 2 esatta, pur avendo volume nullo: un oggetto con la dimensione di una superficie ma volume nullo, che mostra come la «dimensione» vada definita per scala e non per intuizione.",
       voice:
         "Il tetraedro di Sierpinski si costruisce ripetendo un'operazione: da un tetraedro si tengono le quattro copie a metà grandezza agli angoli e si toglie il centro, all'infinito. È autosimile: ogni parte riproduce il tutto. La sua dimensione frattale è logaritmo di quattro diviso logaritmo di due, cioè due esatta, pur avendo volume nullo.",
       quiz: {
