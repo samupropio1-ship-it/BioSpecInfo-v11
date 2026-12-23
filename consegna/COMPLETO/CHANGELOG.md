@@ -7,6 +7,14 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v330] — 2026-12-23
+
+**📖 Revisione delle 36 schede di base di Spectra Ultra-3D** (non erano state rilette nelle versioni precedenti).
+Quattro precisazioni: il tetraedro di Sierpinski ha la dimensione di una superficie (non «a metà strada» fra
+superficie e solido); l'abbassamento del C=O per coniugazione vale per i chetoni; il periodo del pendolo
+T = 2π√(L/g) vale per piccole oscillazioni.
+
+---
 ## [bsi-v329] — 2026-12-22
 
 - **⏳ Il tempo**: nona scheda «✏️ Esercizi», venti esercizi con controllo del risultato e soluzione.
