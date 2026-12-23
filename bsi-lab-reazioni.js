@@ -64,7 +64,8 @@
     return Object.keys(tot).length ? tot : null;
   }
   function leggiSpecie(str) {
-    var s = String(str).trim(); if (!s) return null;
+    str = String(str).trim().replace(/^\d+\s*(?=[A-Z(\[])/, '');   /* un coefficiente gia' scritto non fa parte della formula */
+    var s = str; if (!s) return null;
     var carica = 0;
     var mc = s.match(/\^?(\d*)\s*([+-])\s*$/);
     if (mc && (mc[1] !== '' || /\^/.test(s) || /[+-]\s*$/.test(s))) {
@@ -209,7 +210,17 @@
     var okEl = Object.keys(el).every(function (e) { return Math.abs(el[e]) < 1e-6; });
     return { ok: okEl && Math.abs(qL - qR) < 1e-6, atomi: el, caricaSx: qL, caricaDx: qR };
   }
-  function bilancia(reag, prod, ambiente) { var r = eRedox(reag, prod) ? bilanciaRedox(reag, prod, ambiente || 'acido') : bilanciaGenerale(reag, prod); if (!r) r = bilanciaGenerale(reag, prod); return r; }
+  function bilancia(reag, prod, ambiente) { var r = eRedox(reag, prod) ? bilanciaRedox(reag, prod, ambiente || 'acido') : null;
+    if (r) {
+      /* le semireazioni non vedono gli ioni spettatori e il reagente che fa anche da acido (KMnO4 + HCl):
+         se il conto non chiude o una specie scritta e' sparita, vale il bilanciamento generale */
+      var usate = {}; r.reagenti.concat(r.prodotti).forEach(function (x) { usate[x.sp.raw] = 1; });
+      var sparite = reag.concat(prod).some(function (sp) { return !usate[sp.raw] && Object.keys(sp.atomi).some(function (e) { return e !== 'H' && e !== 'O'; }); });
+      var chiude = verificaBilancio(r).ok;
+      if (chiude && !sparite) return r;
+      return bilanciaGenerale(reag, prod) || (chiude ? r : null);
+    }
+    return bilanciaGenerale(reag, prod); }
 
   /* legge "A + B -> C + D" (frecce: -> => → ⟶ ⇌ =). Le specie si separano
      con un «+» tra spazi, così la carica attaccata (Fe^2+, H+) resta intatta. */
@@ -270,7 +281,7 @@
     { l: 'MnO₄⁻ + I⁻ (basico)', v: 'MnO4^- + I^- -> MnO2 + I2', amb: 'basico' },
     { l: 'Cu + HNO₃ dil. (acido)', v: 'Cu + NO3^- -> Cu^2+ + NO', amb: 'acido' },
     { l: 'Combustione C₃H₈', v: 'C3H8 + O2 -> CO2 + H2O', amb: 'acido' },
-    { l: 'Al + Cl₂ (non redox? sì)', v: 'Al + Cl2 -> AlCl3', amb: 'acido' },
+    { l: 'Al + Cl₂ (redox, bilancio generale)', v: 'Al + Cl2 -> AlCl3', amb: 'acido' },
     { l: 'Neutralizzazione', v: 'H2SO4 + NaOH -> Na2SO4 + H2O', amb: 'acido' }
   ];
 

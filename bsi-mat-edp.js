@@ -360,7 +360,7 @@
     for (var q = 0; q < idx.length; q += 3) {
       var tagli = [];
       for (var e = 0; e < 3; e++) {
-        var a = idx[q + e], b = idx[q + (e + 1) % 3], va = val[a], vb = val[b];
+        var a = idx[q + e], b = idx[q + (e + 1) % 3], va = Math.abs(val[a]) < 1e-12 ? 1e-12 : val[a], vb = Math.abs(val[b]) < 1e-12 ? 1e-12 : val[b];
         if ((va < 0 && vb > 0) || (va > 0 && vb < 0)) { var f = va / (va - vb); tagli.push([xy[2 * a] + (xy[2 * b] - xy[2 * a]) * f, xy[2 * a + 1] + (xy[2 * b + 1] - xy[2 * a + 1]) * f]); }
       }
       if (tagli.length === 2) seg.push(tagli[0], tagli[1]);
@@ -401,7 +401,7 @@
     for (var i = 0; i <= 300; i++) X.push(i / 300);
     function forma() {
       if (st.forma === 'pizzicata') return function (x) { return x < st.p ? x / st.p : (1 - x) / (1 - st.p); };
-      if (st.forma === 'gauss') return function (x) { return Math.exp(-Math.pow((x - st.p) / 0.06, 2)); };
+      if (st.forma === 'gauss') { var largG = Math.min(0.06, Math.min(st.p, 1 - st.p) / 3.5); return function (x) { return Math.exp(-Math.pow((x - st.p) / largG, 2)); }; }
       return function (x) { return Math.sin(3 * PI * x); };
     }
     function prepara() {
@@ -505,7 +505,7 @@
       aggiorna();
       S.ogniFotogramma(function (dt) { if (st.pausa) return false; fase += dt * st.vel * 2 * PI * 0.45 * rapporto; aggiorna(); });
       S.didascalia.textContent = (st.forma === 'quadrata' ? t('Membrana quadrata, modo ', 'Square membrane, mode ') : t('Membrana circolare, ', 'Circular membrane, ')) + nome + ' · ω/ω₁ = ' + rapporto.toFixed(4);
-      var nd = st.forma === 'quadrata' ? (st.comb === 'no' || st.m === st.n ? t('linee nodali: ', 'nodal lines: ') + (st.m - 1) + t(' verticali e ', ' vertical and ') + (st.n - 1) + t(' orizzontali', ' horizontal') : t('linee nodali curve: la combinazione di due modi con la stessa ω è ancora un modo', 'curved nodal lines: a combination of two modes with the same ω is still a mode'))
+      var nd = st.forma === 'quadrata' ? (st.comb === 'no' || st.m === st.n ? t('linee nodali: ', 'nodal lines: ') + (st.m - 1) + t(' verticali e ', ' vertical and ') + (st.n - 1) + t(' orizzontali', ' horizontal') : t('linee nodali diverse da quelle dei due modi di partenza (curve oppure diagonali): la combinazione di due modi con la stessa ω è ancora un modo', 'nodal lines different from those of the two starting modes (curves or diagonals): a combination of two modes with the same ω is still a mode'))
         : st.m + t(' diametri nodali e ', ' nodal diameters and ') + (st.n - 1) + t(' cerchi nodali interni, di raggio ', ' interior nodal circles, of radius ') + (function () { var o = []; for (var k = 1; k < st.n; k++) o.push((zeroBessel(st.m, k) / zeroBessel(st.m, st.n)).toFixed(3)); return o.join(', ') || '—'; })();
       info.innerHTML = 'ω = ' + (st.forma === 'quadrata' ? 'cπ√(m² + n²) = <b>' + fmt(om) + '</b>' : 'c j<sub>' + st.m + st.n + '</sub> = <b>' + fmt(om) + '</b>') + ' (c = 1)<br>' + t('Rispetto alla fondamentale: ', 'Relative to the fundamental: ') + '<b>' + rapporto.toFixed(4) + '</b><br>' + nd +
         '<br>' + t('Zeri di Bessel calcolati: ', 'Computed Bessel zeros: ') + 'j₀₁ = ' + zeroBessel(0, 1).toFixed(4) + ', j₁₁ = ' + zeroBessel(1, 1).toFixed(4) + ', j₂₁ = ' + zeroBessel(2, 1).toFixed(4) + ', j₀₂ = ' + zeroBessel(0, 2).toFixed(4);
@@ -514,8 +514,8 @@
     }
     function spettro() {
       var bq = [], bc = [], vq = [], vc = [], m, n;
-      for (m = 1; m <= 4; m++) for (n = 1; n <= 4; n++) vq.push(omegaQuadrato(m, n) / omegaQuadrato(1, 1));
-      for (m = 0; m <= 3; m++) for (n = 1; n <= 3; n++) vc.push(omegaCerchio(m, n) / omegaCerchio(0, 1));
+      for (m = 1; m <= 5; m++) for (n = 1; n <= 5; n++) vq.push(omegaQuadrato(m, n) / omegaQuadrato(1, 1));
+      for (m = 0; m <= 5; m++) for (n = 1; n <= 3; n++) vc.push(omegaCerchio(m, n) / omegaCerchio(0, 1));
       vq.filter(function (v) { return v <= 4.05; }).forEach(function (v) { bq.push({ x: v, y: 1, col: '#5eead4', larg: 2.5 }); });
       vc.filter(function (v) { return v <= 4.05; }).forEach(function (v) { bc.push({ x: v, y: 0.7, col: '#ffd24a', larg: 2.5 }); });
       var pt = [1, 2, 3, 4].map(function (k) { return { x: k, y: 0.35, col: '#ff8a80', r: 5 }; });
@@ -547,7 +547,7 @@
       var ef = C.err[C.err.length - 1], ef2 = C2.err[C2.err.length - 1], stab = st.r <= 0.5;
       info.innerHTML = 'Δt = rΔx² = <b>' + dt.toExponential(2) + '</b> · ' + t('passi fino a t = 0,12: ', 'steps to t = 0.12: ') + '<b>' + C.passi + '</b><br>' +
         (stab ? '<span class="bsiFX-ok">' + t('stabile', 'stable') + '</span> (r ≤ ½)' : '<span class="bsiFX-ko">' + t('instabile: il modo a zig-zag cresce come |1 − 4r|ⁿ = ', 'unstable: the zig-zag mode grows as |1 − 4r|ⁿ = ') + Math.abs(1 - 4 * st.r).toFixed(2) + 'ⁿ</span>') + '<br>' +
-        t('Errore a t = 0,12: ', 'Error at t = 0.12: ') + '<b>' + fmt(ef) + '</b>; ' + t('con Δx doppio ', 'with Δx doubled ') + '<b>' + fmt(ef2) + '</b>' + (stab ? ' (' + t('rapporto ', 'ratio ') + fmt(ef2 / ef) + t(', atteso ≈ 4: ordine 2 in Δx a r fisso', ', expected ≈ 4: second order in Δx at fixed r') + ')' : '') +
+        t('Errore a t = 0,12: ', 'Error at t = 0.12: ') + '<b>' + fmt(ef) + '</b>; ' + t('con Δx doppio ', 'with Δx doubled ') + '<b>' + fmt(ef2) + '</b>' + (stab ? ' (' + t('rapporto ', 'ratio ') + fmt(ef2 / ef) + t(', atteso ≈ 4, ordine 2 in Δx a r fisso, se gli spigoli del dato iniziale cadono sui nodi di entrambe le griglie; altrimenti domina l’errore sul dato', ', expected ≈ 4, second order in Δx at fixed r, if the corners of the initial data fall on nodes of both grids; otherwise the error on the data dominates') + ')' : '') +
         '<br>' + t('Ampiezza del modo fondamentale: ', 'Fundamental mode amplitude: ') + 'b₁ = ' + fmt(b[0]) + ' → ' + t('a t = 0,12 ', 'at t = 0.12 ') + fmt(b[0] * Math.exp(-PI * PI * 0.12));
     }
     prepara();
@@ -616,7 +616,7 @@
     var T = S.T, lab = globale.BSILab3D, L = 2.5, st = { bordo: 'costante', metodo: 'sor', N: 29, omega: omegaOttimale(29), passi: 2, pausa: false, vel: 1, ottimo: true };
     F.scelta(pan, ['Bordo superiore u(x, 1)', 'Top edge u(x, 1)'], [['costante', ['1 (costante)', '1 (constant)']], ['seno', 'sin πx'], ['parabola', '4x(1 − x)'], ['tenda', ['tenda', 'tent']]], st.bordo, function (v) { st.bordo = v; tutto(); });
     F.scelta(pan, ['Metodo iterativo', 'Iterative method'], [['jacobi', 'Jacobi'], ['gs', 'Gauss–Seidel'], ['sor', 'SOR']], st.metodo, function (v) { st.metodo = v; ricomincia(); });
-    F.cursore(pan, ['punti interni per lato N', 'interior points per side N'], 9, 39, 2, st.N, function (v) { st.N = v; if (st.ottimo) st.omega = omegaOttimale(v); tutto(); });
+    F.cursore(pan, ['punti interni per lato N', 'interior points per side N'], 9, 39, 2, st.N, function (v) { st.N = v; if (st.ottimo) { cw.value = omegaOttimale(v); cw.dispatchEvent(new Event('input')); st.omega = omegaOttimale(v); st.ottimo = true; } tutto(); });
     var cw = F.cursore(pan, ['ω (SOR)', 'ω (SOR)'], 1, 1.98, 0.01, st.omega, function (v) { st.omega = v; st.ottimo = false; ricomincia(); }, function (v) { return v.toFixed(2); });
     F.bottone(pan, ['ω = ω ottimale', 'ω = optimal ω'], function () { st.omega = omegaOttimale(st.N); st.ottimo = true; cw.value = st.omega; cw.dispatchEvent(new Event('input')); st.ottimo = true; });
     comandiTempo(pan, st, function () { ricomincia(); }, S);
@@ -738,7 +738,7 @@
       var tt = Math.min(D0.tmax, tempo * 0.4);
       while (tNum < tt - 1e-12) {
         var vmax = 1; if (st.eq === 'burgers') { vmax = 0; for (var i = 0; i < U.length; i++) vmax = Math.max(vmax, Math.abs(U[i])); vmax = Math.max(vmax, 1e-6); }
-        var dt = Math.min(st.nu * dx / vmax, tt - tNum);
+        var dt = st.nu * dx / vmax; if (tNum + dt > tt + 1e-9) break;
         U = st.eq === 'burgers' ? godunovPasso(U, dx, dt, D0.per) : upwindPasso(U, dt / dx, D0.per);
         tNum += dt;
       }
@@ -763,7 +763,7 @@
       q.fillStyle = '#ffd24a'; q.fillText(st.eq === 'burgers' ? t('caratteristiche', 'characteristics') : t('esatta u₀(x − t)', 'exact u₀(x − t)'), 10, H - 8); q.fillStyle = '#5eead4'; q.fillText(st.eq === 'burgers' ? 'Godunov' : 'upwind', 150, H - 8);
       var mEl = info.querySelector('[data-massa]'); if (mEl) mEl.textContent = fmt(somma(U) * dx);
       ca.setAttribute('aria-label', (st.eq === 'burgers' ? t('Equazione di Burgers', 'Burgers equation') : t('Equazione del trasporto', 'Transport equation')) + ', t = ' + tNum.toFixed(3));
-      if (tNum >= D0.tmax - 1e-9) return false;
+      if (tt >= D0.tmax - 1e-9) return false;
     }, { ricomincia: function () { var c = celle(st.dato, st.N); U = c.u; tNum = 0; } });
   }
 

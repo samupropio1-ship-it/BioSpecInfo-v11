@@ -33,9 +33,11 @@
     heun: function (f, x, y, h) { var k1 = f(x, y), k2 = f(x + h, y + h * k1); return y + h / 2 * (k1 + k2); },
     rk4: function (f, x, y, h) { var k1 = f(x, y), k2 = f(x + h / 2, y + h / 2 * k1), k3 = f(x + h / 2, y + h / 2 * k2), k4 = f(x + h, y + h * k3); return y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); }
   };
-  function integra1(f, x0, y0, x1, n, metodo) {
+  /* con «sorveglia» si ferma dove il passo intero e due mezzi passi non concordano: la soluzione finisce li'
+     (y′ = −x/y arriva a y = 0 con tangente verticale) e andare oltre disegnerebbe una curva inventata */
+  function integra1(f, x0, y0, x1, n, metodo, sorveglia) {
     var h = (x1 - x0) / n, x = x0, y = y0, xs = [x], ys = [y], m = METODI[metodo || 'rk4'];
-    for (var i = 0; i < n; i++) { y = m(f, x, y, h); x = x0 + (i + 1) * h; if (!isFinite(y) || Math.abs(y) > 1e6) break; xs.push(x); ys.push(y); }
+    for (var i = 0; i < n; i++) { if (sorveglia) { var y1 = m(f, x, y, h), y2 = m(f, x + h / 2, m(f, x, y, h / 2), h / 2); if (!(Math.abs(y1 - y2) < 0.01 * (1 + Math.abs(y1)))) break; y = y1; } else y = m(f, x, y, h); x = x0 + (i + 1) * h; if (!isFinite(y) || Math.abs(y) > 1e6) break; xs.push(x); ys.push(y); }
     return { x: xs, y: ys };
   }
   /* sistema 2D con RK4 */
@@ -137,7 +139,7 @@
       var COL = ['#5eead4', '#ffd24a', '#ff8a80', '#7c6fff', '#6bcfff', '#c9b6ff'];
       curve.forEach(function (p, k) {
         q.strokeStyle = COL[k % COL.length]; q.lineWidth = 2.4;
-        [integra1(f, p[0], p[1], B[1], 600), integra1(f, p[0], p[1], B[0], 600)].forEach(function (s) {
+        [integra1(f, p[0], p[1], B[1], 600, 'rk4', true), integra1(f, p[0], p[1], B[0], 600, 'rk4', true)].forEach(function (s) {
           q.beginPath(); s.x.forEach(function (x, i) { var Y = o.Y(s.y[i]); if (i) q.lineTo(o.X(x), Y); else q.moveTo(o.X(x), Y); }); q.stroke();
         });
         q.fillStyle = COL[k % COL.length]; q.beginPath(); q.arc(o.X(p[0]), o.Y(p[1]), 4, 0, 7); q.fill();
@@ -324,7 +326,7 @@
       var eps = Math.pow(10, st.eps); A = D.v0.slice(); Bt = [D.v0[0] + eps, D.v0[1], D.v0[2]]; tempo = 0; n = 0; serie = { t: [], d: [] };
       var dv = divergenza3(f, D.v0), dv2 = divergenza3(f, [D.v0[0] + 1.3, D.v0[1] - 0.7, D.v0[2] + 2.1]), costante = Math.abs(dv - dv2) < 1e-6 * (1 + Math.abs(dv));
       var fissi = st.tipo === 'lorenz' ? puntiFissiLorenz(st.p) : st.tipo === 'rossler' ? puntiFissiRossler(st.p) : [];
-      info.innerHTML = t('ε = ', 'ε = ') + eps.toExponential(0) + ' · ' + t('passo h = ', 'step h = ') + D.h + '<br>div F ' + (costante ? '= <b class="bsiFX-num">' + C.fmtNum(+dv.toPrecision(8)) + '</b> ' + t('ovunque: un volume si riduce del fattore e^(' + C.fmtNum(+dv.toPrecision(4)) + '·t)', 'everywhere: a volume shrinks by the factor e^(' + C.fmtNum(+dv.toPrecision(4)) + '·t)') : t('varia da punto a punto (nel punto di partenza ', 'varies from point to point (at the starting point ') + C.fmtNum(+dv.toPrecision(5)) + ')') +
+      info.innerHTML = t('ε = ', 'ε = ') + eps.toExponential(0) + ' · ' + t('passo h = ', 'step h = ') + D.h + '<br>div F ' + (costante ? '= <b class="bsiFX-num">' + C.fmtNum(+dv.toPrecision(8)) + '</b> ' + t('ovunque: un volume si moltiplica per e^(' + C.fmtNum(+dv.toPrecision(4)) + '·t)', 'everywhere: a volume is multiplied by e^(' + C.fmtNum(+dv.toPrecision(4)) + '·t)') : t('varia da punto a punto (nel punto di partenza ', 'varies from point to point (at the starting point ') + C.fmtNum(+dv.toPrecision(5)) + ')') +
         (fissi.length ? '<br>' + t('punti fissi: ', 'fixed points: ') + fissi.map(function (q) { return '(' + q.map(function (x) { return (+x.toFixed(3)).toString(); }).join(', ') + ')'; }).join(' ') : '');
       /* λ₁ di Benettin, a lotti fuori dal ciclo dei fotogrammi */
       var Tl = st.tipo === 'rossler' ? 1500 : 300;

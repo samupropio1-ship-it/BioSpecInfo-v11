@@ -27,7 +27,7 @@
 
   /* ── cifre significative ──────────────────────────────────────────────── */
   function cifre(testo) {
-    var s = String(testo).trim().replace(',', '.').replace(/[−–]/g, '-').replace(/\s/g, '').replace(/[×x·*]10\^?/i, 'e');
+    var s = String(testo).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, function (c) { return '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]; }).trim().replace(',', '.').replace(/[−–]/g, '-').replace(/\s/g, '').replace(/[×x·*]10\^?/i, 'e');
     var m = /^[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s);
     if (!m || (!m[1] && !m[2])) return null;
     var intp = m[1] || '', frac = m[2], esp = +(m[3] || 0), haPunto = frac !== undefined;
@@ -42,9 +42,11 @@
     }
     return { n: n, decimali: frac.length - esp, ambiguo: ambiguo, valore: parseFloat(s) };
   }
+  /* toFixed arrotonda il binario, non il decimale scritto: (4.35).toFixed(1) = 4.3; un soffio relativo rimette a posto i mezzi */
+  function fissa(v, d) { return (v * (1 + 1e-14)).toFixed(d); }
   function arrotondaSig(v, n) {
     if (v === 0) return '0';
-    var e = Math.floor(Math.log10(Math.abs(v))), r = +(v / Math.pow(10, e)).toFixed(n - 1);
+    var e = Math.floor(Math.log10(Math.abs(v))), r = +fissa(v / Math.pow(10, e), n - 1);
     if (Math.abs(r) >= 10) { r /= 10; e += 1; r = +r.toFixed(n - 1); }
     var mant = r.toFixed(n - 1);
     if (e >= -3 && e <= 5) {
@@ -57,17 +59,17 @@
   function scientifica(v, n) {
     if (v === 0) return '0';
     var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
-    if (+Math.abs(m).toFixed(n - 1) >= 10) { m /= 10; e++; }
-    return m.toFixed(n - 1) + '·10' + apice(e);
+    if (+fissa(Math.abs(m), n - 1) >= 10) { m /= 10; e++; }
+    return fissa(m, n - 1) + '·10' + apice(e);
   }
   function arrotondaDec(v, d) {
-    if (d >= 0) return v.toFixed(d);
+    if (d >= 0) return fissa(v, d);
     var p = Math.pow(10, -d); return String(Math.round(v / p) * p);
   }
   /* il risultato di a op b con le regole delle misure */
   function operaMisure(a, op, b) {
     var A = cifre(a), B = cifre(b);
-    if (!A || !B) return null;
+    if (!A || !B || (op === '/' && B.valore === 0)) return null;
     var v;
     if (op === '+') v = A.valore + B.valore; else if (op === '-') v = A.valore - B.valore;
     else if (op === '*') v = A.valore * B.valore; else v = A.valore / B.valore;
@@ -111,7 +113,7 @@
     dx.appendChild(ris); dx.appendChild(sp);
     function calcola() {
       var r = operaMisure(a.value, op.value, b.value);
-      if (!r) { ris.textContent = t('Inserisci due numeri.', 'Enter two numbers.'); sp.textContent = ''; return; }
+      if (!r) { ris.textContent = t('Inserisci due numeri (il divisore deve essere diverso da 0).', 'Enter two numbers (the divisor must not be 0).'); sp.textContent = ''; return; }
       ris.textContent = t('calcolatrice: ', 'calculator: ') + (+r.grezzo.toPrecision(12)) + '   →   ' + t('risultato: ', 'result: ') + r.testo;
       sp.innerHTML = r.regola === 'cifre' ? t('Moltiplicazioni e divisioni: il risultato ha tante cifre significative quante il dato che ne ha <b>meno</b> (qui ', 'Multiplication and division: the result has as many significant figures as the datum with the <b>fewest</b> (here ') + r.limite + ').'
         : t('Somme e sottrazioni: il risultato ha tanti decimali quanti il dato che ne ha <b>meno</b> (qui ', 'Addition and subtraction: the result has as many decimal places as the datum with the <b>fewest</b> (here ') + r.limite + ').';
@@ -157,6 +159,86 @@
     else if (e.t === '+' || e.t === '*') e.a.forEach(function (f) { denominatori(f, acc); });
     return acc;
   }
+  /* polinomi come vettori di coefficienti (dal termine noto) */
+  function pTaglia(p) { var m = Math.max.apply(null, p.map(Math.abs)); p = p.slice(); while (p.length > 1 && Math.abs(p[p.length - 1]) <= 1e-14 * m) p.pop(); return p; }
+  function pSomma(p, q) { var o = []; for (var i = 0; i < Math.max(p.length, q.length); i++) o.push((p[i] || 0) + (q[i] || 0)); return o; }
+  function pMolt(p, q) { var o = []; for (var i = 0; i < p.length + q.length - 1; i++) o.push(0); p.forEach(function (u, i) { q.forEach(function (w, j) { o[i + j] += u * w; }); }); return o; }
+  function pPotenza(p, k) { var o = [1]; for (var i = 0; i < k; i++) o = pMolt(o, p); return o; }
+  function pValuta(p, x) { return p.reduceRight(function (s, c) { return s * x + c; }, 0); }
+  function pModulo(p, x) { return p.reduceRight(function (s, c) { return s * Math.abs(x) + Math.abs(c); }, 0); }
+  /* p/d se la divisione è esatta (d monico), altrimenti null */
+  function pDividi(p, d) { var r = p.slice(), q = [], m = Math.max.apply(null, p.map(Math.abs)); if (r.length < d.length) return null; for (var i = r.length - d.length; i >= 0; i--) { var c = r[i + d.length - 1]; q[i] = c; for (var j = 0; j < d.length; j++) r[i + j] -= c * d[j]; } return r.every(function (v) { return Math.abs(v) <= 1e-12 * m; }) ? q : null; }
+  /* un'espressione razionale in x come numeratore e denominatori {chiave, p monico, k, e}; null se non è razionale */
+  function razionale(e, x) {
+    function unisci(A, B, f) { var o = {}; Object.keys(A).concat(Object.keys(B)).forEach(function (c) { var a = A[c], b = B[c], s = a || b; o[c] = { p: s.p, e: s.e, k: f(a ? a.k : 0, b ? b.k : 0) }; }); return o; }
+    if (!C.dipende(e, x)) { var v = C.valuta(e); return isFinite(v) ? { n: [v], d: {} } : null; }
+    if (e.t === 's') return { n: [0, 1], d: {} };
+    if (e.t === '+' || e.t === '*') {
+      var R = e.a.map(function (f) { return razionale(f, x); });
+      if (R.some(function (r) { return !r; })) return null;
+      return R.reduce(function (A, B) {
+        if (e.t === '*') return { n: pMolt(A.n, B.n), d: unisci(A.d, B.d, function (a, b) { return a + b; }) };
+        var D = unisci(A.d, B.d, Math.max), porta = function (Q) { return Object.keys(D).reduce(function (p, c) { return pMolt(p, pPotenza(D[c].p, D[c].k - (Q.d[c] ? Q.d[c].k : 0))); }, Q.n); };
+        return { n: pSomma(porta(A), porta(B)), d: D };
+      });
+    }
+    if (e.t === '^' && e.a[1].t === 'n') {
+      var k = C.valuta(e.a[1]), b = razionale(e.a[0], x); if (!b || k % 1 || Math.abs(k) > 40) return null;
+      var m = Math.abs(k), dk = {}; Object.keys(b.d).forEach(function (c) { dk[c] = { p: b.d[c].p, e: b.d[c].e, k: b.d[c].k * m }; });
+      if (k >= 0) return { n: pPotenza(b.n, m), d: dk };
+      var bn = pTaglia(b.n), g = bn[bn.length - 1], num = Object.keys(dk).reduce(function (p, c) { return pMolt(p, pPotenza(dk[c].p, dk[c].k)); }, [Math.pow(g, -m)]);
+      if (!g) return null; if (bn.length === 1) return { n: num, d: {} };
+      var mon = bn.map(function (c) { return c / g; }), ch = mon.map(function (c) { return c.toPrecision(12); }).join(','), o = {}; o[ch] = { p: mon, e: e.a[0], k: m };
+      return { n: num, d: o };
+    }
+    return null;
+  }
+  /* radici di un polinomio: formule per i gradi 1 e 2; oltre, Durand-Kerner dopo aver portato le radici vicino a 1
+     (C.radiciPolinomio considera coincidenti le radici più vicine di 0,002) */
+  function radiciDi(c) {
+    var n = c.length - 1, a = c[n], b = c[n - 1];
+    if (n === 1) return [{ re: -b / a, im: 0 }];
+    if (n === 2) {
+      var D = discriminante(c), s = Math.sqrt(Math.abs(D)), r1, r2;
+      if (D < 0) return [{ re: -b / (2 * a), im: -s / Math.abs(2 * a) }, { re: -b / (2 * a), im: s / Math.abs(2 * a) }];
+      if (D === 0) { r1 = b === 0 ? 0 : -b / (2 * a); return [{ re: r1, im: 0 }, { re: r1, im: 0 }]; }
+      var q = -0.5 * (b + (b < 0 ? -s : s)); r1 = q / a; r2 = c[0] / q; if (c[0] === 0) r2 = 0;
+      return [{ re: Math.min(r1, r2), im: 0 }, { re: Math.max(r1, r2), im: 0 }];
+    }
+    var z = 0; while (z < n && c[z] === 0) z++;
+    if (z) { var nulle = []; for (var i = 0; i < z; i++) nulle.push({ re: 0, im: 0 }); return nulle.concat(z < n ? radiciDi(c.slice(z)) : []).sort(function (u, w) { return u.re - w.re || u.im - w.im; }); }
+    var sc = 0; for (var k = 0; k < n; k++) if (c[k]) sc = Math.max(sc, Math.pow(Math.abs(c[k] / a), 1 / (n - k)));
+    var h = c.map(function (v, k) { return v * Math.pow(sc, k - n) / a; }), R = C.radiciPolinomio(h);
+    /* gruppi falsi (radici distinte ma piccole, come ±10⁻⁴ accanto a 1): lì il polinomio non si annulla */
+    if (R.some(function (w) { return !w.im && Math.abs(pValuta(h, w.re)) > 1e-10 * pModulo(h, w.re); })) R = durandKerner(h);
+    return R.map(function (w) { return { re: w.re * sc, im: w.im * sc }; });
+  }
+  function durandKerner(h) {
+    var n = h.length - 1, z = [], i, j, k;
+    for (i = 0; i < n; i++) z.push([1.3 * Math.cos(2 * Math.PI * i / n + 0.4), 1.3 * Math.sin(2 * Math.PI * i / n + 0.4)]);
+    for (var it = 0; it < 3000; it++) {
+      var fermo = true;
+      for (i = 0; i < n; i++) {
+        var x = z[i][0], y = z[i][1], pr = 1, pi = 0, dr = 1, di = 0, w;
+        for (k = n - 1; k >= 0; k--) { w = pr * x - pi * y + h[k]; pi = pr * y + pi * x; pr = w; }
+        for (j = 0; j < n; j++) if (j !== i) { var u = x - z[j][0], v = y - z[j][1]; w = dr * u - di * v; di = dr * v + di * u; dr = w; }
+        var m = dr * dr + di * di || 1e-300, qr = (pr * dr + pi * di) / m, qi = (pi * dr - pr * di) / m;
+        z[i] = [x - qr, y - qi]; if (Math.hypot(qr, qi) > 1e-14 * Math.hypot(x, y)) fermo = false;
+      }
+      if (fermo) break;
+    }
+    return z.map(function (q) { return { re: Math.abs(q[0]) < 1e-11 * Math.abs(q[1]) ? 0 : q[0], im: Math.abs(q[1]) < 1e-9 * Math.abs(q[0]) ? 0 : q[1] }; }).sort(function (u, v) { return u.re - v.re || u.im - v.im; });
+  }
+  function discriminante(c) { var u = c[1] * c[1], w = 4 * c[2] * c[0], D = u - w; return Math.abs(D) <= 1e-13 * (u + Math.abs(w)) ? 0 : D; }
+  /* gli zeri numerici «veri»: dove f si annulla solo per il limite dei numeri di macchina (e^x per x < −745)
+     è nulla anche accanto, e quei punti si scartano; le radici piccole si cercano su scala logaritmica */
+  function zeriNumerici(f) {
+    var zs = C.zeri(f, -10, 10, 20000).concat(C.zeri(f, -1000, -10, 20000), C.zeri(f, 10, 1000, 20000)).filter(function (v) { return f(v - 1e-3) !== 0 && f(v + 1e-3) !== 0; });
+    [1, -1].forEach(function (s) {
+      C.zeri(function (u) { return f(s * Math.pow(10, u)); }, -20, -2, 3600).forEach(function (u) { var v = s * Math.pow(10, u), p = f(v * 0.9), q = f(v * 1.1); if (p * q < 0 && Math.abs(p) > 1e-12 && Math.abs(q) > 1e-12) zs.push(v); });
+    });
+    return zs.sort(function (p, q) { return p - q; }).filter(function (v, i) { return !i || Math.abs(v - zs[i - 1]) > 1e-9 * Math.abs(v); });
+  }
   function risolvi(testo) {
     var parti = String(testo).split('=');
     if (parti.length > 2) throw new Error(t('troppi segni =', 'too many = signs'));
@@ -165,25 +247,25 @@
     var vs = C.simboli(e), x = vs.indexOf('x') >= 0 ? 'x' : vs[0];
     if (!x) throw new Error(t('manca l’incognita', 'no unknown'));
     if (vs.length > 1) throw new Error(t('usa una sola incognita (trovate: ', 'use a single unknown (found: ') + vs.join(', ') + ')');
-    var dens = denominatori(e), lavoro = e;
-    if (dens.length) lavoro = C.espandi(C.costruisci.mul.apply(null, [e].concat(dens)));
-    var coeff = C.coeffPolinomio(lavoro, x);
-    var r = { x: x, espr: e, dens: dens, fratta: dens.length > 0 };
-    if (coeff && coeff.length > 1 && coeff.every(isFinite)) {
+    var dens = denominatori(e), coeff = dens.length ? null : C.coeffPolinomio(e, x), Q = coeff ? null : razionale(e, x);
+    var r = { x: x, espr: e, dens: dens, fratta: dens.length > 0 && !!Q };
+    if (Q) {
+      /* si semplifica con i denominatori finché la divisione è esatta */
+      coeff = pTaglia(Q.n);
+      r.dens = Object.keys(Q.d).map(function (c) { var d = Q.d[c]; for (var i = 0, q; i < d.k && (q = pDividi(coeff, d.p)); i++) coeff = pTaglia(q); return d.k === 1 ? d.e : C.semplifica({ t: '^', a: [d.e, C.Q(d.k)] }); });
+    }
+    if (coeff && coeff.every(isFinite) && (coeff.length > 1 || Q)) {
       r.coeff = coeff; r.grado = coeff.length - 1;
-      r.radici = C.radiciPolinomio(coeff).filter(function (z) {
-        if (z.im) return true;
-        return dens.every(function (d) { return Math.abs(C.valuta(d, (function () { var o = {}; o[x] = z.re; return o; })())) > 1e-12; });
+      if (!r.grado && !coeff[0]) throw new Error(t('è un’identità: vera per ogni valore ammesso', 'it is an identity: true for every admissible value'));
+      var tutte = r.grado ? radiciDi(coeff) : [];
+      r.radici = tutte.filter(function (z) {
+        return z.im || !Q || Object.keys(Q.d).every(function (c) { return Math.abs(pValuta(Q.d[c].p, z.re)) > 1e-12 * pModulo(Q.d[c].p, z.re); });
       });
-      if (r.grado === 2) {
-        var a = coeff[2], b = coeff[1], c = coeff[0];
-        r.delta = b * b - 4 * a * c;
-      }
+      r.escluse = tutte.length - r.radici.length;
+      if (r.grado === 2) r.delta = discriminante(coeff);
     } else {
-      var f = C.funzione(e, x);
       r.numerica = true;
-      var zs = C.zeri(f, -10, 10, 20000).concat(C.zeri(f, -1000, -10, 20000), C.zeri(f, 10, 1000, 20000));
-      r.radici = zs.sort(function (p, q) { return p - q; }).map(function (v) { return { re: v, im: 0 }; });
+      r.radici = zeriNumerici(C.funzione(e, x)).map(function (v) { return { re: v, im: 0 }; });
     }
     return r;
   }
@@ -211,14 +293,14 @@
       } else if (r.grado === 2) {
         var A = r.coeff[2], B = r.coeff[1], Cc = r.coeff[0], D = r.delta;
         h += t('Secondo grado: a = ', 'Quadratic: a = ') + C.numeroBello(A).replace(/^-/, '−') + ', b = ' + C.numeroBello(B).replace(/^-/, '−') + ', c = ' + C.numeroBello(Cc).replace(/^-/, '−') + '<br>Δ = b² − 4ac = <b class="bsiFX-num">' + C.numeroBello(D).replace(/^-/, '−') + '</b> → ' +
-          (D > 1e-15 ? t('due soluzioni reali', 'two real solutions') : Math.abs(D) <= 1e-15 ? t('due soluzioni coincidenti', 'a double root') : t('nessuna soluzione reale, due complesse coniugate', 'no real solution, two complex conjugates')) +
+          (D > 0 ? t('due soluzioni reali', 'two real solutions') : D === 0 ? t('due soluzioni coincidenti', 'a double root') : t('nessuna soluzione reale, due complesse coniugate', 'no real solution, two complex conjugates')) +
           '<br>' + x + ' = (−b ± √Δ)/(2a) = (' + C.numeroBello(-B).replace(/^-/, '−') + ' ± √' + (D < 0 ? '(' + C.numeroBello(D).replace(/^-/, '−') + ')' : C.numeroBello(D)) + ')/' + C.numeroBello(2 * A).replace(/^-/, '−') + '<br>';
       } else if (r.grado > 2) {
         h += t('Polinomio di grado ', 'Polynomial of degree ') + r.grado + t(': radici con il metodo di Durand-Kerner (tutte, anche complesse).<br>', ': roots by the Durand-Kerner method (all of them, complex ones too).<br>');
       } else if (r.numerica) {
         h += t('Equazione non polinomiale: zeri cercati numericamente (bisezione) fra −1000 e 1000.<br>', 'Non-polynomial equation: zeros searched numerically (bisection) between −1000 and 1000.<br>');
       }
-      if (!r.radici || !r.radici.length) h += '<br><b>' + t('Nessuna soluzione trovata.', 'No solution found.') + '</b>';
+      if (!r.radici || !r.radici.length) h += '<br><b>' + (r.fratta ? t('Nessuna soluzione: le radici del numeratore annullano il denominatore, oppure il numeratore è una costante.', 'No solution: the roots of the numerator make the denominator vanish, or the numerator is a constant.') : t('Nessuna soluzione trovata.', 'No solution found.')) + '</b>';
       else {
         h += '<table class="bsiFX-tab"><tr><th>' + x + '</th><th>' + t('valore', 'value') + '</th></tr>';
         r.radici.forEach(function (z, i) {
@@ -226,6 +308,7 @@
           h += '<tr><td>' + x + '<sub>' + (i + 1) + '</sub></td><td class="bsiFX-num">' + v + (r.fratta && !z.im && z.re > 0 ? ' ✓' : '') + '</td></tr>';
         });
         h += '</table>';
+        if (r.escluse) h += t('Radici scartate perché annullano un denominatore: ', 'Roots discarded because they make a denominator vanish: ') + r.escluse + '.';
         if (r.fratta) h += '<div class="bsiFX-nota">' + t('In un problema di equilibrio ha senso chimico solo la radice positiva e minore della concentrazione iniziale (✓ = positiva).', 'In an equilibrium problem only the positive root smaller than the initial concentration makes chemical sense (✓ = positive).') + '</div>';
       }
       out.innerHTML = h;
@@ -282,7 +365,7 @@
     if (!risp) return false;
     try {
       if (es.tipo === 'intero') return +risp === +es.risposta;
-      if (es.tipo === 'numero') { var v = C.valuta(C.leggi(risp.replace(/·10\^?/, 'e'))), r = +es.risposta; return Math.abs(v - r) <= (es.tol || 1e-3 * Math.abs(r) + 1e-12); }
+      if (es.tipo === 'numero') { var v = C.valuta(C.leggi(risp.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, function (c) { return '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]; }).replace(/\s*[·×*]\s*10\s*\^?\s*/, 'e'))), r = +es.risposta; return Math.abs(v - r) <= (es.tol || 1e-3 * Math.abs(r) + 1e-12); }
       if (es.tipo === 'coppia') { var p = risp.split(';').map(function (z) { return +z.trim(); }).sort(function (a, b) { return a - b; }), q = es.risposta.split(';').map(Number); return p.length === 2 && p[0] === q[0] && p[1] === q[1]; }
       if (es.tipo === 'espressione') return C.uguali(C.leggi(risp), C.leggi(es.risposta), ['x']);
     } catch (e) { return false; }

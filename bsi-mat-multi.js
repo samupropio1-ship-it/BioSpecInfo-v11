@@ -34,18 +34,23 @@
     r.critici = [];
     for (var i = 0; i <= 10; i++) for (var j = 0; j <= 10; j++) {
       var x = box[0] + (box[1] - box[0]) * i / 10, y = box[2] + (box[3] - box[2]) * j / 10;
-      for (var k = 0; k < 50; k++) {
+      for (var k = 0; k < 80; k++) {
         var g1 = r.gx(x, y), g2 = r.gy(x, y), a = r.hxx(x, y), b = r.hxy(x, y), d = r.hyy(x, y), det = a * d - b * b;
-        if (!isFinite(det) || Math.abs(det) < 1e-14) break;
-        var dx = (d * g1 - b * g2) / det, dy = (a * g2 - b * g1) / det;
+        if (!isFinite(det)) break;
+        var dx, dy, tr = a + d;
+        /* hessiana singolare: passo con la pseudoinversa di rango 1, H⁺g = g/tr H */
+        if (Math.abs(det) < 1e-14) { if (Math.abs(tr) < 1e-14) break; dx = g1 / tr; dy = g2 / tr; }
+        else { dx = (d * g1 - b * g2) / det; dy = (a * g2 - b * g1) / det; }
         x -= dx; y -= dy;
         if (Math.abs(dx) + Math.abs(dy) < 1e-13) break;
       }
-      if (!isFinite(x) || !isFinite(y) || Math.hypot(r.gx(x, y), r.gy(x, y)) > 1e-8) continue;
+      if (!isFinite(x) || !isFinite(y)) continue;
+      /* gradiente nullo davvero, non solo piccolo perché la funzione è piatta: |∇f|/|H| stima la distanza dal punto critico */
+      var gr = Math.hypot(r.gx(x, y), r.gy(x, y)); if (!(gr <= 1e-8) || gr > 1e-4 * (Math.abs(r.hxx(x, y)) + Math.abs(r.hxy(x, y)) + Math.abs(r.hyy(x, y)))) continue;
       if (x < box[0] - 1e-9 || x > box[1] + 1e-9 || y < box[2] - 1e-9 || y > box[3] + 1e-9) continue;
       if (r.critici.some(function (p) { return Math.hypot(p.x - x, p.y - y) < 1e-6; })) continue;
       var H = r.hxx(x, y) * r.hyy(x, y) - r.hxy(x, y) * r.hxy(x, y), tipo = H > 1e-10 ? (r.hxx(x, y) > 0 ? 'minimo' : 'massimo') : H < -1e-10 ? 'sella' : 'indeciso';
-      r.critici.push({ x: Math.abs(x) < 1e-12 ? 0 : x, y: Math.abs(y) < 1e-12 ? 0 : y, z: r.f(x, y), detH: H, tipo: tipo });
+      r.critici.push({ x: Math.abs(x) < 1e-7 ? 0 : x, y: Math.abs(y) < 1e-7 ? 0 : y, z: r.f(x, y), detH: H, tipo: tipo });
     }
     return r;
   }
@@ -54,7 +59,10 @@
     for (var i = 0; i < (passi || 2000); i++) {
       var g1 = R.gx(x, y), g2 = R.gy(x, y), n = Math.hypot(g1, g2);
       if (!isFinite(n) || n < 1e-6) break;
-      var s = Math.min(h, n * 0.05) / n; x -= g1 * s; y -= g2 * s; cammino.push([x, y]);
+      var s = Math.min(h, n * 0.05) / n, f0 = R.f(x, y);
+      while (s > 1e-12 && R.f(x - g1 * s, y - g2 * s) > f0) s /= 2;                 /* mai in salita */
+      x -= g1 * s; y -= g2 * s; cammino.push([x, y]);
+      if (Math.abs(x) > 2.2 || Math.abs(y) > 2.2) break;                             /* uscita dal riquadro disegnato */
     }
     return cammino;
   }
@@ -110,7 +118,7 @@
       var P = F.grafico(c3, { serie: [], xmin: 0, xmax: 1, ymin: 0, ymax: 1 }), q = P.q, W = P.W, H = P.H;
       q.clearRect(0, 0, W, H); q.fillStyle = '#081522'; q.fillRect(0, 0, W, H);
       var n = 34, G = griglia(n), ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), sc = Math.min(W, H) * 0.3;
-      function proj(u, v, w) { var x = u * ca - v * sa, y = u * sa + v * ca; return [W / 2 + sc * x, H * 0.55 - sc * (w * ce - y * se), y * ce + w * se]; }
+      function proj(u, v, w) { v = -v; var x = u * ca - v * sa, y = u * sa + v * ca; return [W / 2 + sc * x, H * 0.55 - sc * (w * ce - y * se), y * ce + w * se]; }
       function Zn(z) { return isFinite(z) ? (Math.max(G.min, Math.min(G.max, z)) - (G.min + G.max) / 2) / (G.max - G.min) * 1.6 : NaN; }
       var quad = [];
       for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
@@ -189,7 +197,7 @@
     F.cursore(pan, ['Temperatura (K)', 'Temperature (K)'], 200, 700, 5, T, function (v) { T = v; disegna(); });
     var mx = maxwellVdW();
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Relazione di Maxwell, simbolica', 'Maxwell relation, symbolic') + '</b><div class="bsiFX-eq">A = ' + C.html(mx.A) + '<br>S = −(∂A/∂T)<sub>V</sub> = ' + C.html(mx.S) + '<br>p = −(∂A/∂V)<sub>T</sub> = ' + C.html(mx.p) + '<br>(∂S/∂V)<sub>T</sub> = ' + C.html(mx.dSdV) + '<br>(∂p/∂T)<sub>V</sub> = ' + C.html(mx.dpdT) + '</div>' + (mx.uguali ? '✓ ' + t('Uguali: le derivate seconde miste di A commutano (Schwarz), e la termodinamica ne ricava una relazione misurabile.', 'Equal: the mixed second derivatives of A commute (Schwarz), and thermodynamics turns that into a measurable relation.') : '✗') }));
-    pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Differenziale esatto?', 'Exact differential?') + '</b> ' + t('M du + N dv: esatto se ∂M/∂v = ∂N/∂u.', 'M du + N dv: exact if ∂M/∂v = ∂N/∂u.') }));
+    pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Differenziale esatto?', 'Exact differential?') + '</b> ' + t('M du + N dv: esatto se ∂M/∂v = ∂N/∂u in un dominio senza buchi (semplicemente connesso). Se c’è un buco non basta: (−y dx + x dy)/(x² + y²) ha le derivate incrociate uguali, ma lungo un giro attorno all’origine l’integrale fa 2π.', 'M du + N dv: exact if ∂M/∂v = ∂N/∂u on a domain without holes (simply connected). With a hole it is not enough: (−y dx + x dy)/(x² + y²) has equal cross derivatives, but around the origin its integral is 2π.') }));
     var vars = F.el('input', { type: 'text', value: 'T V', 'aria-label': t('variabili', 'variables') }), inM = F.el('input', { type: 'text', value: 'Cv', 'aria-label': 'M' }), inN = F.el('input', { type: 'text', value: 'R*T/V', 'aria-label': 'N' });
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: t('variabili u v:', 'variables u v:') })); pan.appendChild(vars);
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: 'M =' })); pan.appendChild(inM);
@@ -204,7 +212,7 @@
       try {
         var uv = vars.value.trim().split(/[\s,;]+/); if (uv.length !== 2) throw new Error(t('servono due variabili', 'two variables are needed'));
         var r = esatto(C.leggi(inM.value), C.leggi(inN.value), uv[0], uv[1]);
-        outE.innerHTML = '∂M/∂' + esc(uv[1]) + ' = ' + C.html(r.My) + ' · ∂N/∂' + esc(uv[0]) + ' = ' + C.html(r.Nx) + '<br>' + (r.esatto ? '<span class="bsiFX-ok">✓ ' + t('esatto: è il differenziale di una funzione di stato', 'exact: it is the differential of a state function') + '</span>' + (r.potenziale ? ' φ = ' + C.html(r.potenziale) + ' + cost.' : '') : '<span class="bsiFX-ko">✗ ' + t('non esatto: dipende dal cammino (come il calore e il lavoro)', 'not exact: path-dependent (like heat and work)') + '</span>');
+        outE.innerHTML = '∂M/∂' + esc(uv[1]) + ' = ' + C.html(r.My) + ' · ∂N/∂' + esc(uv[0]) + ' = ' + C.html(r.Nx) + '<br>' + (r.esatto ? '<span class="bsiFX-ok">✓ ' + t('derivate incrociate uguali: esatto, è il differenziale di una funzione di stato (se il dominio non ha buchi)', 'equal cross derivatives: exact, it is the differential of a state function (if the domain has no holes)') + '</span>' + (r.potenziale ? ' φ = ' + C.html(r.potenziale) + ' + cost.' : '') : '<span class="bsiFX-ko">✗ ' + t('non esatto: dipende dal cammino (come il calore e il lavoro)', 'not exact: path-dependent (like heat and work)') + '</span>');
       } catch (err) { outE.innerHTML = '<span class="bsiFX-ko">⚠ ' + esc(err.message) + '</span>'; }
     }
     var c = F.tela(dx, 0.62), info = F.el('div', { 'class': 'bsiFX-nota' }); dx.appendChild(info);
@@ -223,7 +231,7 @@
       info.innerHTML = 'T<sub>c</sub> = 8a/(27Rb) = <b class="bsiFX-num">' + Tc.toFixed(1) + ' K</b> · p<sub>c</sub> = ' + pc.toFixed(1) + ' bar · V<sub>c</sub> = 3b = ' + Vc.toFixed(4) + ' L/mol' +
         (T < Tc ? '<br>' + t('Sotto Tc l’isoterma ha un tratto con (∂p/∂V)<sub>T</sub> > 0: è instabile, il gas si separa in liquido e vapore.', 'Below Tc the isotherm has a stretch with (∂p/∂V)<sub>T</sub> > 0: it is unstable, the gas splits into liquid and vapour.') : '') +
         '<br><br>' + t('In V = 2V<sub>c</sub>: ', 'At V = 2V<sub>c</sub>: ') + '(∂p/∂V)<sub>T</sub> = ' + dpdV.toFixed(3) + ', (∂p/∂T)<sub>V</sub> = ' + dpdT.toFixed(4) + '<br>' + t('Regola ciclica: ', 'Cyclic rule: ') + '(∂p/∂V)<sub>T</sub>(∂V/∂T)<sub>p</sub>(∂T/∂p)<sub>V</sub> = <b class="bsiFX-num">' + (dpdV * dVdT * dTdp).toFixed(6) + '</b> (' + t('sempre −1', 'always −1') + ')' +
-        '<br>' + t('Dilatazione termica α = (1/V)(∂V/∂T)<sub>p</sub> = ', 'Thermal expansion α = (1/V)(∂V/∂T)<sub>p</sub> = ') + (dVdT / V0).toExponential(3) + ' K⁻¹ (' + t('gas perfetto: 1/T = ', 'ideal gas: 1/T = ') + (1 / T).toExponential(3) + ') · p = ' + p0.toFixed(2) + ' bar';
+        '<br>' + t('Dilatazione termica α = (1/V)(∂V/∂T)<sub>p</sub> = ', 'Thermal expansion α = (1/V)(∂V/∂T)<sub>p</sub> = ') + (dVdT / V0).toExponential(3) + ' K⁻¹ (' + t('gas perfetto: 1/T = ', 'ideal gas: 1/T = ') + (1 / T).toExponential(3) + ') · p = ' + p0.toFixed(2) + ' bar' + (dpdV > 0 ? '<br><span class="bsiFX-ko">' + t('Qui (∂p/∂V)<sub>T</sub> > 0: lo stato è instabile, α non ha significato fisico (il fluido è separato in liquido e vapore).', 'Here (∂p/∂V)<sub>T</sub> > 0: the state is unstable and α has no physical meaning (the fluid is split into liquid and vapour).') + '</span>' : '');
     }
     prova(); disegna(); F.alRidimensiona(disegna);
   }

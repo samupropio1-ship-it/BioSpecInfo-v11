@@ -26,7 +26,7 @@
 
   /* ═══ calcoli ═══════════════════════════════════════════════════════════ */
   function autovalori2(a, b, c, d) {
-    var tr = a + d, det = a * d - b * c, disc = tr * tr / 4 - det;
+    var tr = a + d, det = +(a * d - b * c).toFixed(12) || 0, disc = tr * tr / 4 - det;
     if (disc < -1e-12) return { reali: false, re: tr / 2, im: Math.sqrt(-disc), det: det };
     var s = Math.sqrt(Math.max(0, disc)), l1 = tr / 2 + s, l2 = tr / 2 - s;
     function vec(l) { if (Math.abs(b) > 1e-12) return [b, l - a]; if (Math.abs(c) > 1e-12) return [l - d, c]; return Math.abs(l - a) < 1e-12 ? [1, 0] : [0, 1]; }
@@ -43,7 +43,7 @@
   function julia(zx, zy, cx, cy, max) { var x = zx, y = zy, i = 0; while (i < max && x * x + y * y <= 4) { var xn = x * x - y * y + cx; y = 2 * x * y + cy; x = xn; i++; } return i < max ? i + 1 - Math.log(Math.log(Math.sqrt(x * x + y * y))) / Math.LN2 : max; }
   /* attrattore della mappa logistica: valori dopo il transiente */
   function attrattore(r, x0, scarto, n) { var x = x0, out = []; for (var i = 0; i < scarto; i++) x = r * x * (1 - x); for (i = 0; i < n; i++) { x = r * x * (1 - x); out.push(x); } return out; }
-  function periodo(r) { var a = attrattore(r, 0.3, 4000, 256); for (var p = 1; p <= 64; p++) { var ok = true; for (var i = 0; i + p < a.length; i++) if (Math.abs(a[i] - a[i + p]) > 1e-6) { ok = false; break; } if (ok) return p; } return Infinity; }
+  function periodo(r) { if (r > 1 && r <= 3) return 1; /* 1 − 1/r attrae tutte le orbite, a r = 3 lentissimo */ var a = attrattore(r, 0.3, 200000, 512); for (var p = 1; p <= 128; p++) { var ok = true; for (var i = 0; i + p < a.length; i++) if (Math.abs(a[i] - a[i + p]) > 1e-6) { ok = false; break; } if (ok) return p; } return Infinity; }
   /* forme predefinite: punti di una curva chiusa */
   var FORME = {
     cuore: function (s) { return [16 * Math.pow(Math.sin(s), 3) / 17, (13 * Math.cos(s) - 5 * Math.cos(2 * s) - 2 * Math.cos(3 * s) - Math.cos(4 * s)) / 17]; },
@@ -63,7 +63,7 @@
     var cv = F.tela(G.dx, 0.8);
     function testo() {
       var E = autovalori2(st.a, st.b, st.c, st.d);
-      info.innerHTML = 'A = [[' + fmt(st.a) + ', ' + fmt(st.b) + '], [' + fmt(st.c) + ', ' + fmt(st.d) + ']] · det A = <b class="bsiFX-num">' + fmt(E.det) + '</b> (' + t('area del quadrato unitario trasformato', 'area of the transformed unit square') + (E.det < 0 ? t('; negativo: l’orientazione si capovolge', '; negative: orientation flips') : E.det === 0 ? t('; nullo: il piano collassa su una retta', '; zero: the plane collapses onto a line') : '') + ')<br>' +
+      info.innerHTML = 'A = [[' + fmt(st.a) + ', ' + fmt(st.b) + '], [' + fmt(st.c) + ', ' + fmt(st.d) + ']] · det A = <b class="bsiFX-num">' + fmt(E.det) + '</b> (' + t('area del quadrato unitario trasformato', 'area of the transformed unit square') + (E.det < 0 ? t('; negativo: l’orientazione si capovolge', '; negative: orientation flips') : E.det === 0 ? (st.a || st.b || st.c || st.d ? t('; nullo: il piano collassa su una retta', '; zero: the plane collapses onto a line') : t('; matrice nulla: il piano collassa in un punto', '; zero matrix: the plane collapses to a point')) : '') + ')<br>' +
         (E.reali ? t('Autovalori ', 'Eigenvalues ') + 'λ₁ = <b>' + fmt(E.l1) + '</b>, λ₂ = <b>' + fmt(E.l2) + '</b>: ' + t('le rette tratteggiate (autovettori) non ruotano, si allungano di λ.', 'the dashed lines (eigenvectors) do not turn, they stretch by λ.') : t('Autovalori complessi ', 'Complex eigenvalues ') + fmt(E.re) + ' ± ' + fmt(E.im) + 'i: ' + t('nessuna retta resta ferma, la trasformazione contiene una rotazione.', 'no line stays put, the map contains a rotation.')) + '<br>' + t('Le colonne di A sono le immagini dei vettori di base (verde e rosso).', 'The columns of A are the images of the basis vectors (green and red).');
     }
     costruisci(); testo();
@@ -156,9 +156,9 @@
     function biforcazione() {
       var P = F.pennello(cb), q = P.q, W = P.W, H = P.H;
       q.fillStyle = 'rgba(94,234,212,.35)';
-      for (var i = 0; i < W; i++) { var r = 2.5 + 1.5 * i / W, a = attrattore(r, 0.3, 300, 120); a.forEach(function (x) { q.fillRect(i, H - 6 - x * (H - 12), 1, 1); }); }
+      for (var i = 6; i <= W - 6; i++) { var r = Math.min(4, 2.5 + 1.5 * (i - 6) / (W - 12)), a = attrattore(r, 0.3, 300, 120); a.forEach(function (x) { q.fillRect(i, H - 6 - x * (H - 12), 1, 1); }); }
       var xr = 6 + (st.r - 2.5) / 1.5 * (W - 12); q.strokeStyle = '#ffd24a'; q.beginPath(); q.moveTo(xr, 0); q.lineTo(xr, H); q.stroke();
-      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.fillText('r = 2,5', 4, H - 2); q.fillText('r = 4', W - 34, H - 2); q.fillText('3', 6 + 0.5 / 1.5 * (W - 12) - 3, 12); q.fillText('3,449', 6 + 0.949 / 1.5 * (W - 12) - 12, 24); q.fillText('3,5699 (caos)', 6 + 1.0699 / 1.5 * (W - 12) - 30, 36);
+      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.fillText(t('r = 2,5', 'r = 2.5'), 4, H - 2); q.fillText('r = 4', W - 34, H - 2); q.fillText('3', 6 + 0.5 / 1.5 * (W - 12) - 3, 12); q.fillText(t('3,449', '3.449'), 6 + 0.949 / 1.5 * (W - 12) - 12, 24); q.fillText(t('3,5699 (caos)', '3.5699 (chaos)'), 6 + 1.0699 / 1.5 * (W - 12) - 30, 36);
       cb.setAttribute('aria-label', t('diagramma di biforcazione della mappa logistica', 'logistic map bifurcation diagram'));
     }
     function testo() {

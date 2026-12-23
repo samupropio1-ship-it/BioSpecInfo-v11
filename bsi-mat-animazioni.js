@@ -71,8 +71,8 @@
       /* in basso: lo spettro delle ampiezze */
       var by = H * 0.8, bw = W * 0.8 / 25; for (k = 1; k <= 49; k += 2) { var a = 4 / (PI * k), on = k <= Nh; q.fillStyle = on ? COL.azz : 'rgba(107,207,255,.15)'; q.fillRect(W * 0.1 + (k - 1) / 2 * bw, by - a * H * 0.12, bw * 0.7, a * H * 0.12); }
       testo(q, t('ampiezze 4/(πk) delle armoniche', 'harmonic amplitudes 4/(πk)'), W * 0.1, by + 14, COL.grigio, '500 10px ui-monospace,monospace');
-      var pk = piccoGibbs(Nh); h.innerHTML = 'N = ' + Nh + t(' armoniche dispari', ' odd harmonics') + '<br>' + t('picco ', 'peak ') + pk.toFixed(3).replace('.', t(',', '.')) + ' (' + t('Gibbs: → 1,179', 'Gibbs: → 1.179') + ')';
-      return Nh >= 25 ? t('Più cerchi, più spigoli. Ma il 9 % di troppo vicino al salto non sparisce mai: è il fenomeno di Gibbs.', 'More circles, sharper corners. But the 9 % overshoot near the jump never goes away: the Gibbs phenomenon.') : t('Ogni cerchio gira al doppio, al triplo… della velocità: sommati, disegnano un\'onda quadra.', 'Each circle spins 3, 5, 7… times faster: added up, they draw a square wave.');
+      var pk = piccoGibbs(Nh); h.innerHTML = (Nh + 1) / 2 + (Nh === 1 ? t(' armonica', ' harmonic') : t(' armoniche dispari', ' odd harmonics')) + t(' (fino a k = ', ' (up to k = ') + Nh + ')<br>' + t('picco ', 'peak ') + pk.toFixed(3).replace('.', t(',', '.')) + ' (' + t('Gibbs: → 1,179', 'Gibbs: → 1.179') + ')';
+      return Nh >= 25 ? t('Più cerchi, più spigoli. Ma vicino al salto resta sempre un eccesso pari al 9 % del salto (da −1 a +1): è il fenomeno di Gibbs.', 'More circles, sharper corners. But near the jump an overshoot of 9 % of the jump (from −1 to +1) never goes away: the Gibbs phenomenon.') : t('Ogni cerchio gira 3, 5, 7… volte più veloce: sommati, disegnano un\'onda quadra.', 'Each circle spins 3, 5, 7… times faster: added up, they draw a square wave.');
     }, conti: function () { return { gibbs: piccoGibbs(199) }; } });
 
   A.push({ id: 'riemann', titolo: ['Dai rettangoli all\'integrale', 'From rectangles to the integral'], formula: '∫₀^π (sin x + 1,2) dx = 2 + 1,2π', durata: 18,
@@ -149,7 +149,7 @@
       var arrivate = Math.min(nTot, Math.floor(tt / 16 * nTot)), conta = new Array(righe + 1).fill(0);
       for (var b = 0; b < arrivate; b++) { var k = 0; GAL.cammini[b].forEach(function (d) { k += d; }); conta[k]++; }
       /* le palline in volo */
-      for (b = arrivate; b < Math.min(nTot, arrivate + 14); b++) { var fz = (tt / 16 * nTot - b) / -14 + 1; if (fz < 0) continue; var liv = Math.min(righe, Math.floor(fz * righe)), kk = 0; for (var i = 0; i < liv; i++) kk += GAL.cammini[b][i]; puntoLuce(q, W / 2 + (kk - liv / 2) * dx, top + liv * dy - dy * 0.5, COL.oro, 2.5); }
+      for (b = arrivate; b < Math.min(nTot, arrivate + 14); b++) { var fz = Math.min(1, (tt / 16 * nTot - b) / 14 + 1); if (fz < 0) continue; var liv = Math.min(righe, Math.floor(fz * righe)), kk = 0; for (var i = 0; i < liv; i++) kk += GAL.cammini[b][i]; puntoLuce(q, W / 2 + (kk - liv / 2) * dx, top + liv * dy - dy * 0.5, COL.oro, 2.5); }
       var mx = 0; conta.forEach(function (v) { mx = Math.max(mx, v); }); var esp = nTot * binom(righe, righe / 2) / 4096, scala = (base - chiodi - 20) / Math.max(esp * 1.15, mx);
       conta.forEach(function (v, k2) { var x = W / 2 + (k2 - righe / 2) * dx; q.fillStyle = 'rgba(95,227,214,.55)'; q.fillRect(x - dx * 0.38, base - v * scala, dx * 0.76, v * scala); });
       var mu = righe / 2, sig = Math.sqrt(righe / 4), pts = [], frac = arrivate / nTot; for (i = 0; i <= 160; i++) { var xk = -0.5 + i / 160 * (righe + 1), dens = Math.exp(-Math.pow(xk - mu, 2) / (2 * sig * sig)) / (sig * Math.sqrt(2 * PI)); pts.push([W / 2 + (xk - righe / 2) * dx, base - dens * nTot * frac * scala]); }

@@ -265,7 +265,7 @@
     var g = griglia(div), pan = g.pan, perpl = 10, dist = 3, metodo = 'tsne';
     F.scelta(pan, ['Proiezione', 'Projection'], [['tsne', ['t-SNE', 't-SNE']], ['pca', ['PCA', 'PCA']]], metodo, function (v) { metodo = v; calcola(); });
     F.cursore(pan, ['Perplessità', 'Perplexity'], 2, 25, 1, perpl, function (v) { perpl = v; if (metodo === 'tsne') calcola(); });
-    F.cursore(pan, ['Distanza fra i gruppi (in deviazioni standard)', 'Distance between groups (standard deviations)'], 0.5, 6, 0.5, dist, function (v) { dist = v; calcola(); });
+    F.cursore(pan, ['Dispersione dei centri su ogni asse (in deviazioni standard)', 'Spread of the centres along each axis (standard deviations)'], 0.5, 6, 0.5, dist, function (v) { dist = v; calcola(); });
     var info = nota(pan), c = F.tela(g.dx, 0.8), c2 = F.tela(g.dx, 0.35), ult = null;
     function mostra() {
       if (!ult) return;
@@ -437,7 +437,7 @@
     F.bottone(pan, ['Usa i miei dati', 'Use my data'], function () { quale = 'mio'; leggi(); calcola(); });
     var out = F.el('div'); pan.appendChild(out);
     var c = F.tela(g.dx, 0.62), c2 = F.tela(g.dx, 0.28);
-    function leggi() { var L = leggiXY(ta.value); if (L.x.length >= 12) { dati = L; inverti = false; asse = ['x', 'x']; } }
+    function leggi() { var L = leggiXY(ta.value); if (L.x.length >= 12) { dati = L; inverti = false; asse = ['x', 'x']; } else { dati = { x: [], y: [] }; ris = null; } }
     function mostra() {
       if (!ris) return;
       var xs = dati.x, serie = [{ x: xs, y: xs.map(function (x) { return modello(x, ris.p, ris.picchi.length, ris.tipo); }), col: '#ffffff', larg: 2 }];
@@ -499,8 +499,8 @@
       var ta = F.el('textarea', { rows: 6, style: 'width:100%;box-sizing:border-box;background:#0d1b2e;color:#e9eef6;border:1px solid #1a3550;border-radius:8px;padding:8px;font:12px ui-monospace,monospace', 'aria-label': etic });
       ta.value = valore; box.appendChild(ta); return { box: box, ta: ta };
     }
-    var A = area(t('Libreria A', 'Library A'), 'CC(=O)Oc1ccccc1C(=O)O aspirina\nOC(=O)c1ccccc1O ac.salicilico\nCC(C)Cc1ccc(cc1)C(C)C(=O)O ibuprofene\nCC(C)Cc1ccc(cc1)C(=O)C chetoprofene-sim\nOC(=O)c1cc(ccc1O)N diamminobenzoico\nCC(=O)Oc1ccccc1C(=O)OC metil-salicilato');
-    var B = area(t('Libreria B', 'Library B'), 'Cn1cnc2c1c(=O)n(C)c(=O)n2C caffeina\nCn1cnc2c1c(=O)[nH]c(=O)n2C teobromina\nCn1cnc2[nH]c(=O)n(C)c(=O)c12 teofillina\nc1ccc2[nH]cnc2c1 benzimidazolo\nn1cnc2nc[nH]c2c1 purina\nCn1cnc2c1ncn2C dimetilpurina');
+    var A = area(t('Libreria A', 'Library A'), 'CC(=O)Oc1ccccc1C(=O)O aspirina\nOC(=O)c1ccccc1O ac.salicilico\nCC(C)Cc1ccc(cc1)C(C)C(=O)O ibuprofene\nCC(C)Cc1ccc(cc1)C(=O)C 4-isobutilacetofenone\nOC(=O)c1cc(ccc1O)N mesalazina\nCC(=O)Oc1ccccc1C(=O)OC metil-acetilsalicilato');
+    var B = area(t('Libreria B', 'Library B'), 'Cn1cnc2c1c(=O)n(C)c(=O)n2C caffeina\nCn1cnc2c1c(=O)[nH]c(=O)n2C teobromina\nCn1c(=O)c2[nH]cnc2n(C)c1=O teofillina\nc1ccc2[nH]cnc2c1 benzimidazolo\nn1cnc2nc[nH]c2c1 purina\nCc1ncc2[nH]c(C)nc2n1 2,8-dimetilpurina');
     var riga = F.el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin:6px 0' }, [A.box, B.box]);
     pan.appendChild(riga);
     var info = nota(pan), tab = nota(pan), c = F.tela(div, 0.55);

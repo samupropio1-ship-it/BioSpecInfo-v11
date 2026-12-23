@@ -130,13 +130,17 @@
     var H = matrice(sistema.n, sistema.legami, sistema.alfa), E = jacobi(H), n = sistema.n;
     var orb = E.val.map(function (v, i) { var vettore = E.vec.map(function (r) { return r[i]; }), norma = Math.sqrt(vettore.reduce(function (s, x) { return s + x * x; }, 0)) || 1;
       return { x: arr(v, 4), coeff: vettore.map(function (c) { return arr(c / norma, 4); }) }; }).sort(function (a, b) { return b.x - a.x; });   /* energia bassa = x grande (E = α + xβ, β<0) */
-    var rem = sistema.elettroni, totX = 0; orb.forEach(function (o) { var occ = Math.min(2, rem); o.occ = occ; totX += occ * o.x; rem -= Math.max(0, occ); });
+    var rem = sistema.elettroni, totX = 0; for (var io = 0; io < orb.length;) {   /* Hund: gli orbitali degeneri si riempiono prima con un elettrone ciascuno */
+      var jo = io; while (jo < orb.length && Math.abs(orb[jo].x - orb[io].x) < 1e-3) { orb[jo].occ = 0; jo++; }
+      for (var giro = 0; giro < 2; giro++) for (var ko = io; ko < jo; ko++) if (rem > 0) { orb[ko].occ++; totX += orb[ko].x; rem--; }
+      io = jo;
+    }
     var ref = sistema.rifLocalizzato;   /* energia π del riferimento localizzato, in unità di β (coeff) */
     return { nome: sistema.nome, n: n, elettroni: sistema.elettroni, orbitali: orb, Epi_coeffBeta: arr(totX, 4), rifLoc_coeffBeta: ref != null ? ref : null, deloc_coeffBeta: ref != null ? arr(totX - ref, 4) : null, note: sistema.note };
   }
   var HUCKEL = {
-    allile:        { nome: 'Allile / O₃ / NO₂ (3 centri)', n: 3, elettroni: 4, legami: [[0, 1], [1, 2]], rifLocalizzato: 2 * Math.SQRT2, note: ['E = α + √2β, α, α − √2β', 'anione allilico / O₃: 4 elettroni π'] },
-    ciclopropenile:{ nome: 'Ciclopropenile⁺ / CO₃²⁻ (anello 3)', n: 3, elettroni: 2, legami: [[0, 1], [1, 2], [2, 0]], rifLocalizzato: 2, note: ['E = α + 2β, α − β (×2)', 'catione aromatico (2 e⁻ π), E_deloc = 2β'] },
+    allile:        { nome: 'Allile / O₃ / NO₂ (3 centri)', n: 3, elettroni: 4, legami: [[0, 1], [1, 2]], rifLocalizzato: 2, note: ['E = α + √2β, α, α − √2β', 'anione allilico / O₃: 4 elettroni π'] },
+    ciclopropenile:{ nome: 'Ciclopropenile⁺ (anello 3)', n: 3, elettroni: 2, legami: [[0, 1], [1, 2], [2, 0]], rifLocalizzato: 2, note: ['E = α + 2β, α − β (×2)', 'catione aromatico (2 e⁻ π), E_deloc = 2β'] },
     butadiene:     { nome: '1,3-butadiene (catena 4)', n: 4, elettroni: 4, legami: [[0, 1], [1, 2], [2, 3]], rifLocalizzato: 4.0, note: ['E = α ± 1,618β, α ± 0,618β', 'E_deloc = 0,472β'] },
     ciclobutadiene:{ nome: 'Ciclobutadiene (anello 4)', n: 4, elettroni: 4, legami: [[0, 1], [1, 2], [2, 3], [3, 0]], rifLocalizzato: 4.0, note: ['E = α + 2β, α, α, α − 2β', 'E_deloc = 0: diradicale, antiaromatico'] },
     benzene:       { nome: 'Benzene (anello 6)', n: 6, elettroni: 6, legami: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]], rifLocalizzato: 6.0, note: ['E = α ± 2β, α ± β (×2)', 'E_deloc = 2β: aromatico'] },
@@ -157,7 +161,7 @@
   /** analisi SALC: interazioni centrale↔legante filtrate per ΔE ≤ soglia (σ e π), conteggio OA → OM */
   function salc(key, cutS, cutP) {
     var m = MOLECOLE[key] || MOLECOLE.XeOF4, c = EO[m.centrale], eS = cutS != null ? cutS : m.cutS, eP = cutP != null ? cutP : m.cutP, inter = [];
-    ['ns', 'np', 'nd'].forEach(function (cs) { if (c[cs] == null) return; m.leganti.forEach(function (lig) { var L = EO[lig.el]; ['ns', 'np'].forEach(function (ls) { if (L[ls] == null) return; var dE = Math.abs(c[cs] - L[ls]), pi = cs === 'nd' || (cs === 'np' && ls === 'np');
+    ['ns', 'np', 'nd'].forEach(function (cs) { if (c[cs] == null) return; m.leganti.forEach(function (lig) { var L = EO[lig.el]; ['ns', 'np'].forEach(function (ls) { if (L[ls] == null) return; var dE = Math.abs(c[cs] - L[ls]), pi = ls === 'np' && (cs === 'np' || cs === 'nd');
       inter.push({ coppia: c.n + cs.slice(1) + '(' + m.centrale + ')↔' + L.n + ls.slice(1) + '(' + lig.el + ')', dE: arr(dE, 1), sigma: dE <= eS, pi: pi && dE <= eP }); }); }); });
     var attiveS = inter.filter(function (x) { return x.sigma; }).length, attiveP = inter.filter(function (x) { return x.pi; }).length;
     var oaCentrale = 9, oaLeganti = m.leganti.reduce(function (s, l) { return s + l.n * 4; }, 0), oaTot = oaCentrale + oaLeganti;
@@ -177,6 +181,7 @@
       var spaiati = bassoSpin ? (dn % 2) : (dn <= 5 ? dn : 10 - dn);
       return { cfse: null, spaiati: spaiati, occ: dn === 8 ? 'd⁸ (dx²₋y² vuoto)' : 'd' + dn, nt2g: 0, neg: dn >= 8 ? dn - 8 : 0 };
     }
+    if (geom === 'Dinfh') return { cfse: dn === 10 ? 0 : null, spaiati: dn <= 5 ? dn : 10 - dn, occ: 'd' + dn + (dn === 10 ? ' (tutti i d pieni)' : ''), nt2g: 0, neg: 0 };
     /* Oh: t2g (×3, −0,4Δo) poi eg (×2, +0,6Δo) */
     var r = riempiLivelli(dn, [3, 2], bassoSpin), nt2g = r[0], neg = r[1];
     return { cfse: arr(nt2g * -0.4 + neg * 0.6, 2), spaiati: spaiatiDa([{ cap: 3, n: nt2g }, { cap: 2, n: neg }]), occ: 't₂g' + nt2g + ' eg' + neg, nt2g: nt2g, neg: neg };
@@ -205,7 +210,7 @@
   /** EAN (regola dei 18/effettivo): Z_met − carica + 2·n_leganti (donatori a 2 e⁻) */
   function ean(c) { return c.Zmet - c.carica + 2 * c.nLeg; }
   function complesso(key) {
-    var c = COMPLESSI[key] || COMPLESSI['IrCl6-2'], geom = c.geom === 'Td' ? 'Td' : c.geom === 'D4h' ? 'D4h' : 'Oh';
+    var c = COMPLESSI[key] || COMPLESSI['IrCl6-2'], geom = c.geom === 'Td' ? 'Td' : c.geom === 'D4h' ? 'D4h' : c.geom === 'Dinfh' ? 'Dinfh' : 'Oh';
     var r = riempi(c.dn, geom, c.bassoSpin), mu = arr(Math.sqrt(r.spaiati * (r.spaiati + 2)), 2);
     var jt = (c.geom === 'Oh') ? jahnTeller(r.nt2g, r.neg) : 'no';
     return { formula: c.formula, metallo: c.metallo, dn: 'd' + c.dn, geom: c.geom, leg: c.leg, nLeg: c.nLeg, pi: c.pi, ibr: c.ibr, bassoSpin: c.bassoSpin, EAN: ean(c), occ: r.occ, cfse_Delta: r.cfse, spaiati: r.spaiati, mu_BM: mu, jahnTeller: jt, omTot: c.omTot, note: c.note };

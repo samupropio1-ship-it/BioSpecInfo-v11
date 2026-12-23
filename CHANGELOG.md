@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v332] — 2026-12-23
+
+### 🔍 Riletti matematica, chimica, Esame e Studio di Fisica, «Il tempo»: 465 correzioni
+Dieci revisori automatici hanno riletto circa 3,7 MB di codice, rifacendo i conti (italiano e inglese contati a parte).
+**Fino alla v331 l'app dava alcuni risultati falsi con sicurezza, con tutti i banchi verdi.** I più gravi, ora corretti:
+- **Integrali, limiti, serie**: ∫₋₁² dx/x² = −3/2 (diverge); ∫₀^{4π} sin²x = 0 (è 2π); lim 1/ln x = −∞ (è 0);
+  Σ 1/n^1,1 dichiarata divergente; soluzioni particolari inventate in alcune equazioni differenziali.
+- **Studio di funzione**: flessi inventati (x⁴, le rette), asintoti verticali mancanti (ln x). **Autovalori**
+  irrazionali scambiati per frazioni: matrici simmetriche dette non diagonalizzabili.
+- **Esame di Analisi**: per massimi e minimi il grafico era sempre x² + y². **Equazioni**: radici perse o inventate.
+- **Scanner di Fisica e Chimica**: tracce lette male (arresto 50 m invece di 40, 80 Ω invece di 60, «s^-1» preso per un
+  dato). I valori non presenti nella traccia ora sono dichiarati come supposti.
+- **Chimica**: saccarosio C₁₁H₂₂O₁₁; KMnO₄, K₂Cr₂O₇ e MnO₂ con HCl non bilanciati; curva di sublimazione dell'acqua;
+  HMBC spostato di un legame; JCAMP compressi letti male; orbitali p e d disegnati come solidi di rotazione.
+- **Simulatore di equilibrio**: a bassa temperatura le concentrazioni diventavano NaN; ora il calcolo è stabile.
+- **Il tempo**: la griglia 1×1 è lo sfocare massimo, non nullo; un γ di troppo; una soluzione che il controllo rifiutava.
+
+Nuovo banco `test_controprova` (46 controlli): risultati calcolati a mano contro le risposte dell'app.
+**Limiti**: la revisione è di agenti AI, non di un esperto; diversi disegni 3D sono stati controllati solo leggendo il
+codice. Non riletti: meccanismi e sintesi, astronomia, biologia.
+
+---
+
 ## [bsi-v331] — 2026-12-23
 
 ### ⏳ Il tempo: da nove a diciotto schede

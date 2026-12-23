@@ -45,7 +45,7 @@
     ['matrici', 1, 'Matrici e sistemi lineari', 'Matrices and linear systems', ['algebra', 'vettori'], ['smatlin'], ['sfiscirc']],
     ['autoval', 1, 'Autovalori e diagonalizzazione', 'Eigenvalues and diagonalisation', ['matrici'], ['smatlin'], ['smo', 'shf']],
     ['multivar', 1, 'Funzioni di più variabili', 'Functions of several variables', ['derivate', 'vettori'], ['smatmulti'], ['sfistermo']],
-    ['intmulti', 1, 'Integrali doppi e tripli', 'Double and triple integrals', ['integrali', 'multivar'], ['smatmulti'], ['sorbitali']],
+    ['intmulti', 1, 'Integrali doppi e tripli', 'Double and triple integrals', ['integrali', 'multivar'], ['smatesame'], ['sorbitali']],
     ['complessi', 1, 'Numeri complessi', 'Complex numbers', ['trig', 'explog'], ['smatcompl'], ['sfiscirc']],
     ['statlab', 1, 'Statistica di laboratorio e incertezze', 'Laboratory statistics and uncertainties', ['probbase', 'derivate'], ['smatstat'], ['slabcalc']],
     ['numerici', 1, 'Metodi numerici', 'Numerical methods', ['derivate', 'matrici'], ['smatnum'], ['sdinmol']],

@@ -72,14 +72,20 @@
       var cx = (B * E - 2 * Cq * Dl) / (4 * A * Cq - B * B), cy = (B * Dl - 2 * A * E) / (4 * A * Cq - B * B);
       out.centro = [cx, cy]; var k = Delta / delta; out.k = k; /* forma canonica l1 X² + l2 Y² + k = 0 */
       if (out.tipo === 'ellisse' || out.tipo === 'circonferenza') {
-        var a2 = -k / l2, b2 = -k / l1; /* l2 <= l1: il semiasse maggiore e' lungo l'autovettore di l2 */
-        out.a = Math.sqrt(a2); out.b = Math.sqrt(b2); out.e = Math.sqrt(1 - b2 / a2); out.c = Math.sqrt(a2 - b2); out.asseMagg = 2;
+        /* il semiasse maggiore e' lungo l'autovettore dell'autovalore piu' piccolo in modulo (l1 se A e C sono negativi) */
+        var lp = Math.abs(l2) <= Math.abs(l1) ? l2 : l1, lg = lp === l2 ? l1 : l2, a2 = -k / lp, b2 = -k / lg;
+        out.a = Math.sqrt(a2); out.b = Math.sqrt(b2); out.e = Math.sqrt(Math.max(0, 1 - b2 / a2)); out.c = Math.sqrt(Math.max(0, a2 - b2)); out.asseMagg = lp === l1 ? 1 : 2;
       } else if (out.tipo === 'iperbole') {
         /* il semiasse trasverso sta lungo l'autovalore di segno opposto a k */
         var lt = -k / l1 > 0 ? l1 : l2, lc = lt === l1 ? l2 : l1; out.a = Math.sqrt(-k / lt); out.b = Math.sqrt(k / lc); out.c = Math.sqrt(out.a * out.a + out.b * out.b); out.e = out.c / out.a; out.asseMagg = lt === l1 ? 1 : 2;
       }
     } else if (out.tipo === 'parabola') {
       var l = Math.abs(l1) > Math.abs(l2) ? l1 : l2; out.p = Math.sqrt(Math.abs(Delta / (l * l * l))); out.e = 1;
+      var vp = assiNulli(A, B, Cq, Dl, E, l); out.vertice = [vp.s0 * vp.e[0], vp.s0 * vp.e[1]]; var rv = (vp.ps * vp.ps / (4 * l) - Fc) / vp.pr; out.vertice[0] += rv * vp.n[0]; out.vertice[1] += rv * vp.n[1];
+    } else if (Math.abs(delta) <= eps && Math.abs(Delta) < eps && Math.abs(I) > eps) {
+      /* l s² + p s + F = 0 nella direzione s: due rette, una doppia, o nessun punto reale */
+      var vq = assiNulli(A, B, Cq, Dl, E, I), dq = vq.ps * vq.ps - 4 * I * Fc, sg2 = eps * (1 + Math.abs(I)); out.rette = dq > sg2 ? 'parallele' : dq < -sg2 ? 'immaginarie' : 'coincidenti';
+      out.mezzo = [vq.s0 * vq.e[0], vq.s0 * vq.e[1]]; out.dirRetta = vq.n; out.semi = Math.sqrt(Math.max(0, dq)) / (2 * Math.abs(I));
     }
     /* direzione dell'autovettore di l1 */
     var ang1 = Math.abs(B) < 1e-14 ? (A >= Cq ? 0 : Math.PI / 2) : Math.atan2(l1 - A, B / 2);
@@ -90,6 +96,8 @@
     }
     return out;
   }
+  /* parte quadratica di rango 1: e = versore dell'autovalore l ≠ 0, n = direzione nulla, termini lineari ps e pr lungo i due */
+  function assiNulli(A, B, Cq, Dl, E, l) { var e = Math.abs(A) >= Math.abs(Cq) ? [A, B / 2] : [B / 2, Cq], m = Math.hypot(e[0], e[1]); e = [e[0] / m, e[1] / m]; var n = [-e[1], e[0]], ps = Dl * e[0] + E * e[1]; return { e: e, n: n, ps: ps, pr: Dl * n[0] + E * n[1], s0: -ps / (2 * l) }; }
   F.calcolo.geometria = { vettori: vettori, piano3: piano3, distPuntoPiano: distPuntoPiano, distPuntoRetta: distPuntoRetta, rettaPiano: rettaPiano, dueRette: dueRette, conica: conica, cross: cross, dot: dot };
 
   /* ── l'interfaccia ─────────────────────────────────────────────────────── */
@@ -127,7 +135,7 @@
         S.aggiungi(new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.18, side: T.DoubleSide, depthWrite: false })));
         if (w) { var spig = []; [[0, 0, 0], u, v, somma(u, v)].forEach(function (b) { spig.push([P(b), P(somma(b, w))]); }); [[0, 0, 0], w].forEach(function (b) { spig.push([P(b), P(somma(b, u))], [P(b), P(somma(b, v))], [P(somma(b, u)), P(somma(somma(b, u), v))], [P(somma(b, v)), P(somma(somma(b, u), v))]); }); spig.forEach(function (s) { S.aggiungi(L.linea(T, s, 0x6bcfff, 0.45)); }); }
         [['u', u, '#5eead4'], ['v', v, '#ff8a80'], ['u×v', xs, '#ffd24a']].concat(w ? [['w', w, '#6bcfff']] : []).forEach(function (e) { if (norma(e[1]) < 1e-12) return; var s = L.testo3d(T, e[0], e[2], 0.32), p = P(e[1]); s.position.set(p[0] * 1.08, p[1] * 1.08, p[2] * 1.08 + 0.15); S.aggiungi(s); });
-        S.didascalia.textContent = 'u ' + vt(u) + ' · v ' + vt(v);
+        S.didascalia.textContent = 'u ' + vt(u) + ' · v ' + vt(v) + (norma(x) > M ? t(' · u × v accorciato nel disegno', ' · u × v shortened in the drawing') : '');
         if (!S.vistaIniziale) S.inquadra(11, 0.7, 1.15);
       } catch (e) { info.textContent = '⚠ ' + e.message; }
     }
@@ -148,6 +156,7 @@
     function disegna() {
       try {
         var A = leggiVettore(st.A), B = leggiVettore(st.B), Cc = leggiVettore(st.C), Q = leggiVettore(st.Q), d = leggiVettore(st.d), P = leggiVettore(st.P), Q2 = leggiVettore(st.Q2), d2 = leggiVettore(st.d2);
+        if (norma(d) < 1e-12 || norma(d2) < 1e-12) throw new Error(t('la direzione di una retta non può essere il vettore nullo', 'the direction of a line cannot be the zero vector'));
         var pi = piano3(A, B, Cc), ip = rettaPiano(Q, d, pi), rr = dueRette(Q, d, Q2, d2), eq = function (n, dd) { var g = 0, nn = n.concat([dd]); /* semplifica per un fattore comune se sono interi */ return fmt(n[0]) + 'x ' + (n[1] < 0 ? '− ' : '+ ') + fmt(Math.abs(n[1])) + 'y ' + (n[2] < 0 ? '− ' : '+ ') + fmt(Math.abs(n[2])) + 'z ' + (dd < 0 ? '− ' : '+ ') + fmt(Math.abs(dd)) + ' = 0'; };
         var TIPI = { incidenti: t('incidenti', 'intersecting'), parallele: t('parallele', 'parallel'), coincidenti: t('coincidenti', 'coincident'), sghembe: t('sghembe', 'skew') };
         info.innerHTML = t('Piano π: ', 'Plane π: ') + '<b>' + eq(pi.n, pi.d) + '</b> · n = ' + vt(pi.n) + '<br>' + t('distanza di P da π: ', 'distance of P from π: ') + '|n·P + d|/|n| = <b class="bsiFX-num">' + fmt(distPuntoPiano(P, pi)) + '</b><br>' +
@@ -179,7 +188,7 @@
   }
 
   var CONICHE = [['5, 4, 2, 0, 0, -6', ['ellisse ruotata', 'rotated ellipse']], ['1, 0, 1, -2, -4, -4', ['circonferenza', 'circle']], ['1, 0, -1, 0, 0, -1', ['iperbole equilatera', 'rectangular hyperbola']], ['0, 2, 0, 0, 0, -1', ['iperbole xy = ½', 'hyperbola xy = ½']], ['1, 2, 1, -4, 4, 0', ['parabola ruotata', 'rotated parabola']], ['1, 0, -1, 0, 0, 0', ['coppia di rette', 'pair of lines']], ['3, -2, 3, -4, 4, -6', ['ellisse traslata', 'translated ellipse']]];
-  var NOMI_CON = { circonferenza: ['circonferenza', 'circle'], ellisse: ['ellisse', 'ellipse'], 'ellisse immaginaria': ['ellisse immaginaria (nessun punto reale)', 'imaginary ellipse (no real point)'], iperbole: ['iperbole', 'hyperbola'], parabola: ['parabola', 'parabola'], punto: ['un solo punto (degenere)', 'a single point (degenerate)'], 'rette incidenti': ['due rette incidenti (degenere)', 'two intersecting lines (degenerate)'], 'rette parallele o coincidenti': ['rette parallele o coincidenti (degenere)', 'parallel or coincident lines (degenerate)'] };
+  var NOMI_CON = { circonferenza: ['circonferenza', 'circle'], ellisse: ['ellisse', 'ellipse'], 'ellisse immaginaria': ['ellisse immaginaria (nessun punto reale)', 'imaginary ellipse (no real point)'], iperbole: ['iperbole', 'hyperbola'], parabola: ['parabola', 'parabola'], punto: ['un solo punto (degenere)', 'a single point (degenerate)'], 'rette incidenti': ['due rette incidenti (degenere)', 'two intersecting lines (degenerate)'], 'rette parallele o coincidenti': ['rette parallele o coincidenti (degenere)', 'parallel or coincident lines (degenerate)'], parallele: ['due rette parallele (degenere)', 'two parallel lines (degenerate)'], coincidenti: ['due rette coincidenti (degenere)', 'two coincident lines (degenerate)'], immaginarie: ['rette parallele immaginarie: nessun punto reale (degenere)', 'imaginary parallel lines: no real point (degenerate)'] };
   function schedaConiche(div) {
     var G = griglia(div), st = { c: CONICHE[0][0] }, info = F.el('div', { 'class': 'bsiFX-nota' }), inp;
     F.scelta(G.pan, ['Esempi', 'Examples'], CONICHE.map(function (c) { return [c[0], F.tt(c[1])]; }), st.c, function (v) { st.c = v; inp.value = v; disegna(); });
@@ -190,9 +199,12 @@
     function disegna() {
       try {
         var k = st.c.split(/[,;\s]+/).filter(Boolean).map(Number); if (k.length !== 6 || k.some(function (x) { return !isFinite(x); })) throw new Error(t('servono sei coefficienti', 'six coefficients needed'));
+        if (!k[0] && !k[1] && !k[2]) throw new Error(t('A, B e C non possono essere tutti nulli: non è una conica', 'A, B and C cannot all be zero: it is not a conic'));
         var r = conica(k[0], k[1], k[2], k[3], k[4], k[5]), R = 6, N = 240, Z = [];
-        if (r.centro) R = Math.max(3, Math.min(30, Math.abs(r.centro[0]) + Math.abs(r.centro[1]) + 2 * Math.max(r.a || 2, r.b || 2, 2)));
-        var x0 = r.centro ? r.centro[0] : 0, y0 = r.centro ? r.centro[1] : 0;
+        /* la finestra e' centrata sulla conica (centro, vertice o asse delle due rette) e grande quanto serve */
+        if (r.centro) R = Math.max(3, 2 * Math.max(r.a || 2, Math.min(r.b || 2, 3 * (r.a || 2)), r.a ? 0 : 2));
+        else if (r.vertice) R = Math.max(1, 6 * r.p); else if (r.semi) R = Math.max(6, 2 * r.semi);
+        var O0 = r.centro || r.vertice || r.mezzo || [0, 0], x0 = O0[0], y0 = O0[1];
         var f = function (x, y) { return k[0] * x * x + k[1] * x * y + k[2] * y * y + k[3] * x + k[4] * y + k[5]; };
         var o = F.grafico(c, { serie: [], xmin: x0 - R, xmax: x0 + R, ymin: y0 - R * 0.75, ymax: y0 + R * 0.75, xl: ['x', 'x'], yl: ['y', 'y'] }), q = o.q;
         /* quadrati in marcia sul riquadro */
@@ -200,14 +212,16 @@
         var nx = N, ny = Math.round(N * 0.75), hx = 2 * R / nx, hy = 1.5 * R / ny;
         for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {
           var X = x0 - R + i * hx, Y = y0 - 0.75 * R + j * hy, v = [f(X, Y), f(X + hx, Y), f(X + hx, Y + hy), f(X, Y + hy)], cc = [[X, Y], [X + hx, Y], [X + hx, Y + hy], [X, Y + hy]], tg = [];
-          for (var s = 0; s < 4; s++) { var a = v[s], b = v[(s + 1) % 4]; if (a * b < 0) { var u = a / (a - b), A = cc[s], B = cc[(s + 1) % 4]; tg.push([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]); } }
+          for (var s = 0; s < 4; s++) { var a = v[s], b = v[(s + 1) % 4]; if ((a > 0) !== (b > 0)) { var u = a / (a - b), A = cc[s], B = cc[(s + 1) % 4]; tg.push([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]); } }
           for (s = 0; s + 1 < tg.length; s += 2) { q.moveTo(o.X(tg[s][0]), o.Y(tg[s][1])); q.lineTo(o.X(tg[s + 1][0]), o.Y(tg[s + 1][1])); }
         }
+        /* la retta doppia: f non cambia segno e i quadrati in marcia non la vedono */
+        if (r.rette === 'coincidenti') { q.moveTo(o.X(x0 - 3 * R * r.dirRetta[0]), o.Y(y0 - 3 * R * r.dirRetta[1])); q.lineTo(o.X(x0 + 3 * R * r.dirRetta[0]), o.Y(y0 + 3 * R * r.dirRetta[1])); }
         q.stroke();
         if (r.centro) { q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(o.X(r.centro[0]), o.Y(r.centro[1]), 4, 0, Math.PI * 2); q.fill(); /* gli assi di simmetria */ q.strokeStyle = 'rgba(255,210,74,.5)'; q.setLineDash([5, 4]); [r.ang1, r.ang1 + Math.PI / 2].forEach(function (a) { q.beginPath(); q.moveTo(o.X(r.centro[0] - 3 * R * Math.cos(a)), o.Y(r.centro[1] - 3 * R * Math.sin(a))); q.lineTo(o.X(r.centro[0] + 3 * R * Math.cos(a)), o.Y(r.centro[1] + 3 * R * Math.sin(a))); q.stroke(); }); q.setLineDash([]); }
         (r.fuochi || []).forEach(function (p) { q.fillStyle = '#ff8a80'; q.beginPath(); q.arc(o.X(p[0]), o.Y(p[1]), 4.5, 0, Math.PI * 2); q.fill(); });
-        c.setAttribute('aria-label', F.tt(NOMI_CON[r.tipo] || [r.tipo, r.tipo]));
-        info.innerHTML = '<b>' + F.tt(NOMI_CON[r.tipo] || [r.tipo, r.tipo]) + '</b><br>Δ = ' + fmt(r.Delta) + ' · δ = AC − B²/4 = ' + fmt(r.delta) + ' · ' + t('autovalori ', 'eigenvalues ') + 'λ₁ = ' + fmt(r.l1) + ', λ₂ = ' + fmt(r.l2) +
+        c.setAttribute('aria-label', F.tt(NOMI_CON[r.rette || r.tipo] || [r.tipo, r.tipo]));
+        info.innerHTML = '<b>' + F.tt(NOMI_CON[r.rette || r.tipo] || [r.tipo, r.tipo]) + '</b><br>Δ = ' + fmt(r.Delta) + ' · δ = AC − B²/4 = ' + fmt(r.delta) + ' · ' + t('autovalori ', 'eigenvalues ') + 'λ₁ = ' + fmt(r.l1) + ', λ₂ = ' + fmt(r.l2) +
           (r.centro ? '<br>' + t('centro ', 'centre ') + '(' + fmt(r.centro[0]) + ', ' + fmt(r.centro[1]) + ') · ' + t('rotazione degli assi ', 'axis rotation ') + 'θ = ½ arctan(B/(A − C)) = ' + fmt(r.theta) + '°<br>' + t('forma canonica ', 'canonical form ') + fmt(r.l1) + ' X² ' + (r.l2 < 0 ? '− ' : '+ ') + fmt(Math.abs(r.l2)) + ' Y² ' + (r.k < 0 ? '− ' : '+ ') + fmt(Math.abs(r.k)) + ' = 0' : '') +
           (r.a ? '<br>' + t('semiassi ', 'semi-axes ') + 'a = ' + fmt(r.a) + ', b = ' + fmt(r.b) + ' · c = ' + fmt(r.c) + ' · ' + t('eccentricità ', 'eccentricity ') + '<b>e = ' + fmt(r.e) + '</b>' + (r.fuochi ? '<br>' + t('fuochi ', 'foci ') + r.fuochi.map(function (p) { return '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')'; }).join(', ') : '') : '') +
           (r.tipo === 'parabola' ? '<br>' + t('parametro ', 'parameter ') + 'p = √|Δ/λ³| = ' + fmt(r.p) + ' · e = 1' : '') +

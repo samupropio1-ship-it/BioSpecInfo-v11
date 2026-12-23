@@ -79,8 +79,9 @@
     var U = zeri(m, n), V = zeri(n, n), sig = [];
     ord.forEach(function (o, c) { var sj = o[0], j0 = o[1]; sig.push(sj); for (var i = 0; i < m; i++) U[i][c] = sj > 0 ? S.W[j0][i] / sj : 0; for (i = 0; i < n; i++) V[i][c] = S.V[j0][i]; });
     /* colonne nulle (rango basso): si completano a una base ortonormale con Gram–Schmidt */
-    for (var c = 0; c < n; c++) if (!(sig[c] > 1e-300)) {
-      for (var e = 0; e < m; e++) { var v = []; for (i = 0; i < m; i++) v.push(i === e ? 1 : 0); for (var q = 0; q < n; q++) if (q !== c && (sig[q] > 1e-300 || q < c)) { var d = 0; for (i = 0; i < m; i++) d += v[i] * U[i][q]; for (i = 0; i < m; i++) v[i] -= d * U[i][q]; } var nn = Math.sqrt(v.reduce(function (s, x) { return s + x * x; }, 0)); if (nn > 1e-8) { for (i = 0; i < m; i++) U[i][c] = v[i] / nn; break; } }
+    var nulla = Math.max(1e-300, 1e-15 * (sig[0] || 0));   /* sotto questa soglia la colonna e' solo arrotondamento */
+    for (var c = 0; c < n; c++) if (!(sig[c] > nulla)) {
+      for (var e = 0; e < m; e++) { var v = []; for (i = 0; i < m; i++) v.push(i === e ? 1 : 0); for (var q = 0; q < n; q++) if (q !== c && (sig[q] > nulla || q < c)) { var d = 0; for (i = 0; i < m; i++) d += v[i] * U[i][q]; for (i = 0; i < m; i++) v[i] -= d * U[i][q]; } var nn = Math.sqrt(v.reduce(function (s, x) { return s + x * x; }, 0)); if (nn > 0.5 / Math.sqrt(m)) { for (i = 0; i < m; i++) U[i][c] = v[i] / nn; break; } }
     }
     return { U: U, S: sig, V: V, passate: S.passate };
   }
@@ -367,7 +368,7 @@
       if (!R) { F.grafico(ce, { serie: [{ x: [0, 96], y: [0, 0], col: '#34465f' }], xmin: 0, xmax: 96, ymin: -6, ymax: 0, xl: ['k', 'k'], yl: ['log₁₀', 'log₁₀'], descr: ['Errore di approssimazione (in calcolo)', 'Approximation error (computing)'] }); return; }
       var K = [], m = [], tt = [], sg = [];
       for (var k = 0; k <= 96; k++) { K.push(k); m.push(Math.log10(Math.max(1e-16, err.misurato[k]))); tt.push(Math.log10(Math.max(1e-16, err.teorico[k]))); sg.push(Math.log10(Math.max(1e-16, (R.S[k] || 1e-16) / R.S[0]))); }
-      F.grafico(ce, { serie: [{ x: K, y: tt, col: '#ffd24a', larg: 3, etich: ['previsto', 'predicted'] }, { x: K, y: m, col: '#5eead4', tratt: true, etich: ['misurato', 'measured'] }, { x: K, y: sg, col: '#c9a0ff', larg: 1.5, etich: ['σ_k/σ₁', 'σ_k/σ₁'] }], punti: [{ x: st.k, y: Math.log10(Math.max(1e-16, err.misurato[st.k])), col: '#ffffff', r: 5 }], xmin: 0, xmax: 96, ymin: -16, ymax: 0.3, xl: ['k', 'k'], yl: ['log₁₀', 'log₁₀'], legenda: [{ col: '#ffd24a', etich: ['√(Σ_{i>k} σ_i²)/‖A‖ (Eckart–Young)', '√(Σ_{i>k} σ_i²)/‖A‖ (Eckart–Young)'] }, { col: '#5eead4', etich: ['‖A − A_k‖_F/‖A‖ misurato', 'measured ‖A − A_k‖_F/‖A‖'] }, { col: '#c9a0ff', etich: ['σ_k/σ₁', 'σ_k/σ₁'] }], descr: ['Errore relativo contro il rango k', 'Relative error against the rank k'] });
+      F.grafico(ce, { serie: [{ x: K, y: tt, col: '#ffd24a', larg: 3, etich: ['previsto', 'predicted'] }, { x: K, y: m, col: '#5eead4', tratt: true, etich: ['misurato', 'measured'] }, { x: K, y: sg, col: '#c9a0ff', larg: 1.5, etich: ['σ_{k+1}/σ₁', 'σ_{k+1}/σ₁'] }], punti: [{ x: st.k, y: Math.log10(Math.max(1e-16, err.misurato[st.k])), col: '#ffffff', r: 5 }], xmin: 0, xmax: 96, ymin: -16, ymax: 0.3, xl: ['k', 'k'], yl: ['log₁₀', 'log₁₀'], legenda: [{ col: '#ffd24a', etich: ['√(Σ_{i>k} σ_i²)/‖A‖ (Eckart–Young)', '√(Σ_{i>k} σ_i²)/‖A‖ (Eckart–Young)'] }, { col: '#5eead4', etich: ['‖A − A_k‖_F/‖A‖ misurato', 'measured ‖A − A_k‖_F/‖A‖'] }, { col: '#c9a0ff', etich: ['σ_{k+1}/σ₁', 'σ_{k+1}/σ₁'] }], descr: ['Errore relativo contro il rango k', 'Relative error against the rank k'] });
     }
     disegna(); grafico();
     ck.addEventListener('input', function () { if (R) grafico(); });
@@ -427,7 +428,7 @@
         var u = morbido(frazione); for (var i = 0; i < pos.length; i++) pos[i] = orig[i] + (proiez[i] - orig[i]) * u; punti.geometry.attributes.position.needsUpdate = true;
       });
       /* confronto con la covarianza e con gli assi veri */
-      var cosMax = C.assi.map(function (a, i) { return Math.abs(a[0] * E.vettori[i][0] + a[1] * E.vettori[i][1] + a[2] * E.vettori[i][2]); }), veri = [0, 1, 2].map(function (k) { return [Rm[0][k], Rm[1][k], Rm[2][k]]; });
+      var cosMax = C.assi.map(function (a, i) { return Math.abs(a[0] * E.vettori[i][0] + a[1] * E.vettori[i][1] + a[2] * E.vettori[i][2]); }), veri = [0, 1, 2].sort(function (a, b) { return [st.s1, st.s2, st.s3][b] - [st.s1, st.s2, st.s3][a]; }).map(function (k) { return [Rm[0][k], Rm[1][k], Rm[2][k]]; });
       var ang = C.assi.map(function (a, i) { return Math.acos(Math.min(1, Math.abs(a[0] * veri[i][0] + a[1] * veri[i][1] + a[2] * veri[i][2]))) * 180 / PI; });
       info.innerHTML = t('Varianza spiegata: ', 'Explained variance: ') + C.spiegata.map(function (v, i) { return 'PC' + (i + 1) + ' <b>' + (100 * v).toFixed(2) + ' %</b>'; }).join(', ') + '<br>' +
         t('Deviazioni (SVD): ', 'Deviations (SVD): ') + C.dev.map(function (v) { return v.toFixed(4); }).join(', ') + ' · ' + t('dalla covarianza: ', 'from the covariance: ') + E.valori.map(function (v) { return Math.sqrt(v).toFixed(4); }).join(', ') + '<br>' +

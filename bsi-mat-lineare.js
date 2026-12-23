@@ -210,7 +210,9 @@
     distinti.forEach(function (d) {
       if (d.im) return;
       var q = null;
-      for (var den = 1; den <= 1000 && !q; den++) { var nn = Math.round(d.re * den); if (Math.abs(d.re - nn / den) < 1e-7 * Math.max(1, Math.abs(d.re))) q = [nn, den]; }
+      for (var den = 1; den <= 1000 && !q; den++) { var nn = Math.round(d.re * den); if (Math.abs(d.re - nn / den) < (K === Qf ? 1e-7 : 1e-11) * Math.max(1, Math.abs(d.re))) q = [nn, den]; }
+      /* con frazioni fino a 1/1000 quasi ogni irrazionale e' a meno di 1e-7 relativo da una di esse: si accetta solo se e' davvero una radice esatta */
+      if (q && K === Qf) { var lq = fr(BigInt(q[0]), BigInt(q[1])), pv = K.zero; for (var ic = c.length - 1; ic >= 0; ic--) pv = K.add(K.mul(pv, lq), c[ic]); if (!K.nullo(pv)) q = null; }
       var lam = q ? (K === Qf ? fr(BigInt(q[0]), BigInt(q[1])) : q[0] / q[1]) : null;
       var Km = lam !== null ? K : Rf, L = lam !== null ? lam : d.re;
       if (lam !== null) d.re = q[0] / q[1];

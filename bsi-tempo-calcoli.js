@@ -29,8 +29,8 @@
   /* ── il presente ──────────────────────────────────────────────────────── */
   /* durata dell'intervallo che non e' ne' passato ne' futuro, a distanza d */
   function presenteEsteso(d) { return 2 * d / c; }
-  /* di quanto si sposta il «contemporaneo» lontano per chi si muove a v */
-  function spostamentoPresente(d, v) { return gamma(v / c) * v * d / (c * c); }
+  /* di quanto si sposta il «contemporaneo» lontano per chi si muove a v: t' = 0 dà t = vd/c² sull'orologio di laggiu' */
+  function spostamentoPresente(d, v) { return v * d / (c * c); }
 
   /* ── la freccia ───────────────────────────────────────────────────────── */
   function lnFatt(n) { var s = 0; for (var i = 2; i <= n; i++) s += Math.log(i); return s; }

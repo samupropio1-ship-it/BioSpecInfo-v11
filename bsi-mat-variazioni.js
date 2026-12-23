@@ -76,7 +76,7 @@
      La catena discreta: N maglie lunghe ℓ = L/N, angoli φₖ; massa al centro di ogni maglia. */
   function catenaCrea(N, d, h, L) {
     var l = L / N, phi = new Float64Array(N), b = Math.acos(Math.min(0.999, d / L));
-    for (var k = 0; k < N; k++) phi[k] = k < N / 2 ? -b : b;
+    for (var k = 0; k < N; k++) phi[k] = b * (2 * (k + 0.5) / N - 1);
     var C = { N: N, d: d, h: h, L: L, l: l, phi: phi, v: new Float64Array(N), passi: 0, residuo: 1 };
     catenaVincoli(C, 30); return C;
   }
@@ -252,7 +252,7 @@
       for (var i = 0; i < 4 && C.residuo > 1e-12; i++) catenaPasso(C, 1, 0.9);
       var pts = catenaPunti(C), P = F.pennello(cv), q = P.q, W = P.W, H = P.H, ymin = 0, ymax = Math.max(0, C.h);
       pts.forEach(function (p) { ymin = Math.min(ymin, p[1]); });
-      var dmax = 0; for (var k = 1; k < pts.length - 1; k++) dmax = Math.max(dmax, Math.abs(pts[k][1] - K.y(pts[k][0])));
+      var dmax = 0; for (var k = 1; k < pts.length - 1; k++) { var sk = k * C.l - K.a * Math.sinh(K.x0 / K.a), xk = K.x0 + K.a * Math.asinh(sk / K.a); dmax = Math.max(dmax, Math.hypot(pts[k][0] - xk, pts[k][1] - K.y(xk))); }  /* contro il punto della catenaria alla stessa lunghezza d'arco */
       var sc = Math.min((W - 40) / st.d, (H - 40) / (ymax - ymin + 0.6)), ox = (W - sc * st.d) / 2, oy = 20 + sc * (ymax + 0.3 - ymax) + sc * ymax, X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
       q.strokeStyle = '#ffd24a'; q.setLineDash([5, 4]); q.lineWidth = 2; q.beginPath(); for (k = 0; k <= 200; k++) { var x = st.d * k / 200; if (k) q.lineTo(X(x), Y(K.y(x))); else q.moveTo(X(x), Y(K.y(x))); } q.stroke(); q.setLineDash([]);
       q.strokeStyle = '#6bcfff'; q.lineWidth = 3; q.beginPath(); pts.forEach(function (p, i) { if (i) q.lineTo(X(p[0]), Y(p[1])); else q.moveTo(X(p[0]), Y(p[1])); }); q.stroke();

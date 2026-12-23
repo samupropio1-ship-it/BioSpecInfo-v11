@@ -102,7 +102,7 @@
     var R = null;
     function calcola() {
       var e, x, a, b;
-      try { e = C.leggi(inp.value); x = variabile(e); a = leggiNum(ra.value); b = leggiNum(rb.value); } catch (err) { out.innerHTML = '<div class="bsiFX-nota bsiFX-ko">⚠ ' + esc(err.message) + '</div>'; return; }
+      try { e = C.leggi(inp.value); x = variabile(e); a = leggiNum(ra.value); b = leggiNum(rb.value); if (!isFinite(a) || !isFinite(b)) throw new Error(t('servono estremi finiti', 'finite limits are needed')); } catch (err) { out.innerHTML = '<div class="bsiFX-nota bsiFX-ko">⚠ ' + esc(err.message) + '</div>'; return; }
       var f = C.funzione(e, x), Fp = C.integra(e, x), num = C.integraleDefinito(f, a, b);
       R = { e: e, x: x, f: f, a: a, b: b, num: num.valore };
       var h = '<div class="bsiFX-eq">∫ ' + C.html(e) + ' d' + x + ' = ' + (Fp ? '<b>' + C.html(Fp) + ' + C</b>' : '<span style="color:#9fb1c6">' + t('nessuna primitiva elementare trovata', 'no elementary antiderivative found') + '</span>') + '</div>';
@@ -140,16 +140,20 @@
 
   /* ── Taylor ───────────────────────────────────────────────────────────── */
   function taylor(e, x, a, n) {
-    var c = C.serie(e, x, a, n);
+    /* qualche termine in piu': una divisione 0/0 come sin(x)/x consuma gli ultimi ordini */
+    var c = C.serie(e, x, a, n + 8).slice(0, n + 1);
+    if (!c.every(isFinite)) throw new Error('potenza non analitica in questo punto');
     return { coeff: c, poli: function (v) { var s = 0, p = 1; for (var k = 0; k <= n; k++) { s += c[k] * p; p *= (v - a); } return s; } };
   }
   function stampaTaylor(c, x, a) {
     var parti = [];
     c.forEach(function (v, k) {
-      if (Math.abs(v) < 1e-13) return;
+      /* rumore di arrotondamento, giudicato su f⁽ᵏ⁾(a) = cₖ·k!: 1/16! ≈ 4,8·10⁻¹⁴ e' un coefficiente vero */
+      var fk = 1; for (var q = 2; q <= k; q++) fk *= q;
+      if (Math.abs(v) * fk < 1e-9) return;
       var base = a === 0 ? x : '(' + x + (a > 0 ? ' − ' + nb(a) : ' + ' + nb(-a)) + ')';
       var mon = k === 0 ? '' : k === 1 ? base : base + String(k).split('').map(function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]; }).join('');
-      var cv = C.numeroBello(+v.toPrecision(12)), neg = cv.charAt(0) === '−';
+      var cv = Math.abs(v) < 1e-6 ? C.fmtNum(v).replace(/^-/, '−') : C.numeroBello(+v.toPrecision(12)), neg = cv.charAt(0) === '−';
       cv = neg ? cv.slice(1) : cv;
       var termine = k === 0 ? cv : (cv === '1' ? mon : (cv.indexOf('/') > 0 ? '(' + cv + ')' : cv) + '·' + mon);
       parti.push({ neg: neg, s: termine });
@@ -203,9 +207,9 @@
       try { e = C.leggi(inp.value); x = variabile(e); a = leggiNum(ca.value); r = C.limite(e, x, a); } catch (err) { out.innerHTML = '<div class="bsiFX-nota bsiFX-ko">⚠ ' + esc(err.message) + '</div>'; return; }
       var freccia = isFinite(a) ? nb(a) : (a > 0 ? '+∞' : '−∞'), h = '<div class="bsiFX-eq">lim<sub>' + x + '→' + freccia + (r.lato === '+' ? '⁺' : r.lato === '-' ? '⁻' : '') + '</sub> ' + C.html(e) + ' = <b>';
       if (isNaN(r.valore) && r.sinistro !== undefined && (isFinite(r.sinistro) || !isNaN(r.sinistro)) && r.sinistro !== r.destro) h += t('non esiste', 'does not exist') + '</b><br>' + t('da sinistra: ', 'from the left: ') + nb(r.sinistro) + ' · ' + t('da destra: ', 'from the right: ') + nb(r.destro);
-      else h += nb(r.valore) + '</b>';
+      else h += (isNaN(r.valore) && !r.oscilla ? t('non determinato', 'undetermined') : nb(r.valore)) + '</b>';
       h += '</div><div class="bsiFX-nota">' + (r.metodo === 'serie' ? t('Calcolato con lo sviluppo in serie attorno al punto (esatto: le forme 0/0 si risolvono confrontando gli ordini).', 'Computed from the series expansion about the point (exact: 0/0 forms are resolved by comparing orders).') : t('Stima numerica dalla successione dei valori qui a destra (con estrapolazione di Richardson quando l’errore cala con regolarità).', 'Numerical estimate from the sequence of values on the right (with Richardson extrapolation when the error shrinks regularly).')) +
-        (isNaN(r.valore) && (r.sinistro === undefined || isNaN(r.sinistro)) ? '<br>' + t('La funzione oscilla o non si stabilizza: il limite non esiste.', 'The function oscillates or does not settle: the limit does not exist.') : '') + '</div>';
+        (isNaN(r.valore) && (r.sinistro === undefined || isNaN(r.sinistro)) ? '<br>' + (r.oscilla ? t('La funzione oscilla senza stabilizzarsi: il limite non esiste.', 'The function oscillates without settling: the limit does not exist.') : t('Il calcolo numerico non riesce a decidere: il limite può non esistere, oppure va trovato per via analitica.', 'The numerical computation cannot decide: the limit may not exist, or it must be found analytically.')) : '') + '</div>';
       out.innerHTML = h;
       var f = C.funzione(e, x), lo, hi;
       if (isFinite(a)) { lo = a - 2; hi = a + 2; } else if (a > 0) { lo = 0.1; hi = 60; } else { lo = -60; hi = -0.1; }

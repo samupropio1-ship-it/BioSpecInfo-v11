@@ -133,9 +133,9 @@
     function calcola() {
       try {
         A = analizzaCampo(st.P, st.Q); K = curva(st.tipo, st.a, st.b, st.cx, st.cy); var Lc = lungoCurva(A, K), rotI = suRegione(A.frot, K), divI = suRegione(A.fdiv, K);
-        var buco = /x\^2\+y\^2/.test(st.P + st.Q) && K.dentro(0, 0);
+        var buco = K.dentro(0, 0) && !(isFinite(A.fP({ x: 0, y: 0 })) && isFinite(A.fQ({ x: 0, y: 0 })));
         R = { circ: Lc.circ, rotI: rotI, flusso: Lc.flusso, divI: divI };
-        info.innerHTML = t('Circuitazione ', 'Circulation ') + '∮F·dr = <b class="bsiFX-num">' + fmt(Lc.circ) + '</b> · ∬ rot F dA = <b class="bsiFX-num">' + fmt(rotI) + '</b><br>' + t('Flusso uscente ', 'Outward flux ') + '∮F·n ds = <b class="bsiFX-num">' + fmt(Lc.flusso) + '</b> · ∬ div F dA = <b class="bsiFX-num">' + fmt(divI) + '</b><br>' + (buco ? '⚠ ' + t('Il campo non è definito nell’origine, che sta dentro la curva: Green NON si applica. Il rotore è 0 ovunque altrove ma la circuitazione vale 2π = 6,2832: il «buco» conta.', 'The field is undefined at the origin, which lies inside the curve: Green does NOT apply. The curl is 0 everywhere else but the circulation is 2π = 6.2832: the «hole» matters.') : t('Teorema di Green: i due membri coincidono (a meno dell’errore della griglia del doppio integrale). Con il campo (−y, x) la circuitazione è il doppio dell’area: ', 'Green’s theorem: both sides agree (up to the grid error of the double integral). With the field (−y, x) the circulation is twice the area: ') + '2·' + fmt(K.area) + ' = ' + fmt(2 * K.area));
+        info.innerHTML = t('Circuitazione ', 'Circulation ') + '∮F·dr = <b class="bsiFX-num">' + fmt(Lc.circ) + '</b> · ∬ rot F dA = <b class="bsiFX-num">' + fmt(rotI) + '</b><br>' + t('Flusso uscente ', 'Outward flux ') + '∮F·n ds = <b class="bsiFX-num">' + fmt(Lc.flusso) + '</b> · ∬ div F dA = <b class="bsiFX-num">' + fmt(divI) + '</b><br>' + (buco ? '⚠ ' + t('Il campo non è definito nell’origine, che sta dentro la curva: Green NON si applica. Gli integrali doppi non «vedono» il buco, quelli lungo la curva sì: per il vortice (−y, x)/r² il rotore è 0 ovunque altrove ma la circuitazione vale 2π = 6,2832; per la sorgente (x, y)/r² è il flusso a valere 2π.', 'The field is undefined at the origin, which lies inside the curve: Green does NOT apply. The double integrals do not «see» the hole, the ones along the curve do: for the vortex (−y, x)/r² the curl is 0 everywhere else but the circulation is 2π = 6.2832; for the source (x, y)/r² it is the flux that equals 2π.') : t('Teorema di Green: i due membri coincidono (a meno dell’errore della griglia del doppio integrale). Con il campo (−y, x) la circuitazione è il doppio dell’area: ', 'Green’s theorem: both sides agree (up to the grid error of the double integral). With the field (−y, x) the circulation is twice the area: ') + '2·' + fmt(K.area) + ' = ' + fmt(2 * K.area));
         s0 = 0;
       } catch (e) { info.textContent = '⚠ ' + e.message; A = null; }
     }
@@ -166,7 +166,11 @@
     var cv = F.tela(G.dx, 0.8);
     function disegna() {
       try {
-        var e = C.leggi(st.f), fx = C.deriva(e, 'x'), fy = C.deriva(e, 'y'), lap = C.semplifica(C.costruisci.add(C.deriva(fx, 'x'), C.deriva(fy, 'y'))), f = C.compila(e), gx = C.compila(fx), gy = C.compila(fy);
+        var e = C.leggi(st.f), fx = C.deriva(e, 'x'), fy = C.deriva(e, 'y'), lap = C.semplifica(C.costruisci.add(C.deriva(fx, 'x'), C.deriva(fy, 'y'))), fl = C.compila(lap), nz = 0, tutti0 = true;
+        /* il semplificatore non sempre riduce a 0 un'espressione nulla: si prova in 40 punti */
+        for (var iz = 0; iz < 40; iz++) { var lz = fl({ x: Math.cos(iz * 2.39996) * (0.3 + iz * 0.07), y: Math.sin(iz * 2.39996) * (0.3 + iz * 0.07) }); if (!isFinite(lz)) continue; nz++; if (Math.abs(lz) > 1e-9) tutti0 = false; }
+        if (tutti0 && nz > 10) lap = C.Q(0);
+        var f = C.compila(e), gx = C.compila(fx), gy = C.compila(fy);
         var L = 3, P = F.pennello(cv), q = P.q, W = P.W, H = P.H, Ly = L * H / W, X = function (x) { return W / 2 + x / L * W / 2; }, Y = function (y) { return H / 2 - y / Ly * H / 2; }, N = 120, Z = [], tutti = [];
         for (var i = 0; i <= N; i++) { Z.push([]); for (var j = 0; j <= N; j++) { var v = f({ x: -L + 2 * L * i / N, y: -Ly + 2 * Ly * j / N }); Z[i].push(v); if (isFinite(v)) tutti.push(v); } }
         tutti.sort(function (a, b) { return a - b; }); var lo = tutti[Math.floor(tutti.length * 0.02)], hi = tutti[Math.floor(tutti.length * 0.98)];
@@ -315,9 +319,11 @@
       clearTimeout(attesaConti);
       attesaConti = setTimeout(function () {
         if (!A) return;
-        var zero = function (v) { return Math.abs(v) < 1e-12 ? 0 : v; }, fl = zero(flussoSfera(A, st.c, st.r, 24)), dv = zero(divergenzaPalla(A, st.c, st.r, 16)), diff = Math.abs(fl - dv), ok = isFinite(fl) && isFinite(dv) && diff <= 1e-6 * Math.max(1, Math.abs(fl));
+        var zero = function (v) { return Math.abs(v) < 1e-12 ? 0 : v; }, fl = zero(flussoSfera(A, st.c, st.r, 24)), or = A.F(0, 0, 0), dentroSing = !(isFinite(or[0]) && isFinite(or[1]) && isFinite(or[2])) && Math.hypot(st.c[0], st.c[1], st.c[2]) <= st.r + 1e-9, dv = zero(divergenzaPalla(A, st.c, st.r, 16)), diff = Math.abs(fl - dv), ok = isFinite(fl) && isFinite(dv) && diff <= 1e-6 * Math.max(1, Math.abs(fl));
+        /* la superficie passa vicino a una singolarita' esterna: servono piu' nodi, non un altro teorema */
+        [96, 200].forEach(function (nn) { if (ok || dentroSing) return; fl = zero(flussoSfera(A, st.c, st.r, nn)); diff = Math.abs(fl - dv); ok = isFinite(fl) && isFinite(dv) && diff <= 1e-6 * Math.max(1, Math.abs(fl)); });
         conti.innerHTML = t('Flusso uscente ', 'Outward flux ') + '∯ F·n dS = <b class="bsiFX-num">' + C.fmtNum(fl) + '</b><br>∭ div F dV = <b class="bsiFX-num">' + (isFinite(dv) ? C.fmtNum(dv) : t('non definito', 'undefined')) + '</b> · ' + t('scarto ', 'gap ') + (isFinite(diff) ? diff.toExponential(1) : '—') + '<br>' +
-          (ok ? '<span class="bsiFX-ok">' + t('Teorema della divergenza verificato: i due membri coincidono.', 'Divergence theorem verified: both sides agree.') + '</span>' : '<span class="bsiFX-ko">' + t('I due membri non coincidono: il campo ha una singolarità dentro la sfera (una carica puntiforme, 4π = 12,566) e il teorema non si applica. Sposta la sfera finché l’origine resta fuori.', 'The two sides disagree: the field has a singularity inside the sphere (a point charge, 4π = 12.566) and the theorem does not apply. Move the sphere until the origin is outside.') + '</span>');
+          (ok ? '<span class="bsiFX-ok">' + t('Teorema della divergenza verificato: i due membri coincidono.', 'Divergence theorem verified: both sides agree.') + '</span>' : '<span class="bsiFX-ko">' + (dentroSing ? t('I due membri non coincidono: il campo ha una singolarità dentro la sfera o sulla sua superficie (una carica puntiforme all’interno dà 4π = 12,566) e il teorema non si applica. Sposta la sfera finché l’origine resta fuori.', 'The two sides disagree: the field has a singularity inside the sphere or on its surface (a point charge inside gives 4π = 12.566) and the theorem does not apply. Move the sphere until the origin is outside.') : t('I due membri non coincidono numericamente: la sfera passa troppo vicino a una singolarità, o il campo varia troppo in fretta, per il numero di nodi usato.', 'The two sides disagree numerically: the sphere passes too close to a singularity, or the field varies too fast, for the number of nodes used.')) + '</span>');
       }, 30);
     }
     function vec(p) { return new T.Vector3(p[0] * sc, p[1] * sc, p[2] * sc); }

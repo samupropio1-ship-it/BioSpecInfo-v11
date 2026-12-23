@@ -37,39 +37,81 @@
     var d1 = C.deriva(e, x), d2 = C.deriva(d1, x);
     var f = C.funzione(e, x), f1 = C.funzione(d1, x), f2 = C.funzione(d2, x);
     var r = { x: x, e: e, d1: d1, d2: d2, f: f, f1: f1, f2: f2 };
-    /* dominio sull'intervallo: i tratti dove f e' finita */
-    var N = 4000, h = (b - a) / N, tratti = [], dentro = false, ini = 0;
-    for (var i = 0; i <= N; i++) {
-      var xv = a + i * h, ok = isFinite(f(xv));
-      if (ok && !dentro) { dentro = true; ini = xv; }
-      if (!ok && dentro) { dentro = false; tratti.push([ini, xv - h]); }
+    /* dominio sull'intervallo: i tratti dove f e' finita; si provano anche gli interi (i buchi come x = 2 in (x² − 4)/(x − 2))
+       e ogni confine si affina per bisezione: aperti[k] = [aperto a sinistra, aperto a destra] */
+    var N = 4000, h = (b - a) / N, tratti = [], aperti = [], prove = [], i;
+    for (i = 0; i <= N; i++) prove.push(a + i * h);
+    if (b - a <= 2000) for (i = Math.ceil(a); i <= b; i++) prove.push(i);
+    prove.sort(function (p, q) { return p - q; });
+    /* definita: finita, oppure un trabocco (e^(1/x) con x piccolo da' Infinity in tutto un tratto) */
+    /* parti interne infinite proprio in x (e non attorno, che sarebbe un trabocco): 1/ln x in 0 vale 0 per la macchina ma non esiste */
+    var parti = []; (function giu(q) { (q.a || []).forEach(function (w) { if (w.a && w.a.length) parti.push(C.funzione(w, x)); giu(w); }); })(e);
+    function parteInf(z) { return parti.some(function (p) { return Math.abs(p(z)) === Infinity && Math.abs(p(z + 1e-7)) !== Infinity && Math.abs(p(z - 1e-7)) !== Infinity; }); }
+    function def(x) { var v = f(x); if (isFinite(v) && parteInf(x)) return false; return isFinite(v) || (x !== 0 && Math.abs(v) === Infinity && Math.abs(f(x * (1 - 1e-9))) === Infinity && Math.abs(f(x * (1 + 1e-9))) === Infinity); }
+    function confine(si, no) { for (var k = 0; k < 200; k++) { var m = (si + no) / 2; if (m === si || m === no) break; if (def(m)) si = m; else no = m; } var c = Math.abs(no) < 1e-12 ? 0 : +no.toPrecision(12); if (Math.abs(c * 5040 - Math.round(c * 5040)) < 1e-6) return { x: c, aperto: !def(c) }; /* confine irrazionale: aperto se |f| vi esplode */ return { x: si, aperto: esplode(si, si > no ? 1 : -1) }; }
+    var dentro = def(a), ini = { x: a, aperto: false };
+    for (i = 1; i < prove.length; i++) {
+      var ok = def(prove[i]), fine;
+      if (ok && !dentro) { dentro = true; ini = confine(prove[i], prove[i - 1]); }
+      else if (!ok && dentro) { dentro = false; fine = confine(prove[i - 1], prove[i]); tratti.push([ini.x, fine.x]); aperti.push([ini.aperto, fine.aperto]); }
     }
-    if (dentro) tratti.push([ini, b]);
-    r.dominio = tratti;
-    r.zeri = C.zeri(f, a, b, N);
+    if (dentro) { tratti.push([ini.x, b]); aperti.push([ini.aperto, false]); }
+    r.dominio = tratti; r.aperti = aperti;
+    /* uno zero «largo» e' un numero troppo piccolo per la macchina (e^(−1/x²) vicino a 0), non una radice */
+    var nulla = prove.every(function (p) { return !(Math.abs(f(p)) > 0); });
+    r.zeri = C.zeri(f, a, b, N).filter(function (z) { return !parteInf(Math.abs(z) < 1e-9 ? 0 : z) && (nulla || !(f(z) === 0 && f(z + h / 50) === 0 && f(z - h / 50) === 0)); });
+    /* zeri al bordo del dominio, come ±2 per √(4 − x²) */
+    tratti.forEach(function (p, k) { [0, 1].forEach(function (j) { if (!aperti[k][j] && p[j] !== a && p[j] !== b && Math.abs(f(p[j])) < 1e-7 && !r.zeri.some(function (z) { return Math.abs(z - p[j]) < h; })) r.zeri.push(p[j]); }); });
+    r.zeri.sort(function (p, q) { return p - q; });
     var critici = C.zeri(f1, a, b, N);
     r.estremi = critici.map(function (c) {
       var s = Math.max(1e-6, Math.abs(c) * 1e-6), sx = f1(c - s * 50), dx = f1(c + s * 50);
       var tipo = sx > 0 && dx < 0 ? 'max' : sx < 0 && dx > 0 ? 'min' : 'sella';
       return { x: c, y: f(c), tipo: tipo };
-    }).filter(function (p) { return isFinite(p.y); });
-    r.flessi = C.zeri(f2, a, b, N).map(function (c) { return { x: c, y: f(c) }; }).filter(function (p) { return isFinite(p.y) && Math.abs(f2(p.x - 1e-4) * f2(p.x + 1e-4)) >= 0; });
-    /* asintoti verticali: dove |f| esplode */
-    r.verticali = [];
-    var prev = Math.abs(f(a));
-    for (i = 1; i < N; i++) {
-      var x0 = a + i * h, y0 = Math.abs(f(x0)), y1 = Math.abs(f(x0 + h));
-      if ((y0 >= prev && y0 >= y1 && y0 > 50) || (!isFinite(y0) && isFinite(prev))) {
-        var c = isFinite(y0) ? massimoAbs(f, x0 - h, x0 + h) : x0;
-        var v = Math.abs(f(c + 1e-9)), w = Math.abs(f(c - 1e-9));
-        if ((v > 1e6 || w > 1e6) && !r.verticali.some(function (q) { return Math.abs(q - c) < h * 3; })) {
-          var cr = +c.toPrecision(9);
-          if (Math.abs(cr - Math.round(cr)) < 1e-6) cr = Math.round(cr);
-          r.verticali.push(cr);
-        }
+    }).filter(function (p) { return isFinite(p.y) && (p.tipo !== 'sella' || f1(p.x + 1e-3) !== 0 || f1(p.x - 1e-3) !== 0); });
+    /* estremi dove f′ non esiste ma cambia segno e f e' continua: |x|, |x² − 1| */
+    var xp = a, dp = f1(a);
+    for (i = 1; i <= N; i++) {
+      var xq = a + i * h, dq = f1(xq);
+      if (!isFinite(dq) || dq === 0) { if (dq === 0 || !isFinite(f(xq))) dp = NaN; continue; }
+      if (dp * dq < 0) {
+        var s1 = xp, s2 = xq;
+        for (var kb = 0; kb < 80; kb++) { var sm = (s1 + s2) / 2, dm = f1(sm); if (isFinite(dm) ? dm * dp > 0 : sm < 0) s1 = sm; else s2 = sm; }
+        var ca = (s1 + s2) / 2; ca = Math.abs(ca) < 1e-9 ? 0 : +ca.toPrecision(12);
+        var ya = f(ca);
+        if (isFinite(ya) && Math.abs(f(ca + 1e-9) - ya) + Math.abs(f(ca - 1e-9) - ya) < 1e-4 * (1 + Math.abs(ya)) && !r.estremi.some(function (p) { return Math.abs(p.x - ca) < h; })) r.estremi.push({ x: ca, y: ya, tipo: dp > 0 ? 'max' : 'min' });
       }
-      prev = y0;
+      xp = xq; dp = dq;
     }
+    r.estremi.sort(function (p, q) { return p.x - q.x; });
+    /* zeri dove f tocca l'asse senza attraversarlo, come (x − 1/2)² */
+    r.estremi.forEach(function (p) { if (p.tipo !== 'sella' && Math.abs(p.y) < 1e-11 && !r.zeri.some(function (z) { return Math.abs(z - p.x) < h; })) r.zeri.push(p.x); });
+    r.zeri.sort(function (p, q) { return p - q; });
+    /* flesso solo se f″ cambia davvero segno: x⁴ in 0 no, una retta (f″ = 0 o rumore) no */
+    r.flessi = C.zeri(f2, a, b, N).map(function (c) { return { x: c, y: f(c) }; }).filter(function (p) {
+      if (!isFinite(p.y)) return false;
+      var sx = f2(p.x - h), dx = f2(p.x + h), sg = 1e-9 * (1 + Math.abs(f1(p.x)));
+      if (!(sx * dx < 0) || !(f2(p.x - h / 2) * sx > 0) || !(f2(p.x + h / 2) * dx > 0)) return false;
+      return [1, 3, 10].some(function (k) { var u = f2(p.x - k * h), v = f2(p.x + k * h); return u * sx > 0 && v * dx > 0 && Math.min(Math.abs(u), Math.abs(v)) > sg; });
+    });
+    /* asintoti verticali: dove |f| esplode, da almeno un lato; per ln x cresce di una quantita' fissa a ogni decade */
+    r.verticali = [];
+    function esplode(c, s) {
+      var g = [2, 4, 6].map(function (k) { return Math.abs(f(c + s * h * Math.pow(10, -k))); });
+      if (g[2] === Infinity) return true;
+      return g[1] - g[0] > 0 && g[2] - g[1] > 0.8 * (g[1] - g[0]) && g[2] - g[1] > 1e-6 * (1 + g[0]);
+    }
+    function provaV(c) {
+      if (!(c >= a && c <= b) || !(esplode(c, 1) || esplode(c, -1))) return;
+      var cr = +c.toPrecision(9); if (Math.abs(cr - Math.round(cr)) < 1e-6) cr = Math.round(cr);
+      if (!r.verticali.some(function (q) { return Math.abs(q - cr) < h * 3; })) r.verticali.push(cr);
+    }
+    tratti.forEach(function (p, k) { if (aperti[k][0]) provaV(p[0]); if (aperti[k][1]) provaV(p[1]); });
+    for (i = 1; i < N; i++) {
+      var x0 = a + i * h, y0 = Math.abs(f(x0)), yp = Math.abs(f(x0 - h)), y1 = Math.abs(f(x0 + h));
+      if (y0 >= yp && y0 >= y1 && (y0 > yp || y0 > y1)) provaV(massimoAbs(f, x0 - h, x0 + h));
+    }
+    r.verticali.sort(function (p, q) { return p - q; });
     /* orizzontali / obliqui a ±∞ */
     r.infinito = [Infinity, -Infinity].map(function (s) {
       var m = C.aggancia(C.limite(C.semplifica(C.costruisci.div(e, C.simbolo(x))), x, s).valore);
@@ -117,7 +159,7 @@
       h += '<div class="bsiFX-eq">f(' + x + ') = ' + C.html(R.e) + '<br>f′(' + x + ') = ' + C.html(R.d1) + '<br>f″(' + x + ') = ' + C.html(R.d2) + '</div>';
       out.innerHTML = h;
       var T = '<table class="bsiFX-tab">';
-      T += '<tr><td>' + t('Dominio (in [', 'Domain (in [') + a + ', ' + b + '])</td><td>' + (R.dominio.length ? R.dominio.map(function (p) { return '[' + n4(p[0]) + ', ' + n4(p[1]) + ']'; }).join(' ∪ ') : '∅') + (R.verticali.length ? ' ' + t('esclusi ', 'excluding ') + R.verticali.map(n4).join(', ') : '') + '</td></tr>';
+      T += '<tr><td>' + t('Dominio (in [', 'Domain (in [') + a + ', ' + b + '])</td><td>' + (R.dominio.length ? R.dominio.map(function (p) { var k = R.dominio.indexOf(p); return (R.aperti[k][0] ? '(' : '[') + n4(p[0]) + ', ' + n4(p[1]) + (R.aperti[k][1] ? ')' : ']'); }).join(' ∪ ') : '∅') + (R.verticali.length ? ' ' + t('esclusi ', 'excluding ') + R.verticali.map(n4).join(', ') : '') + '</td></tr>';
       T += '<tr><td>' + t('Simmetria', 'Symmetry') + '</td><td>' + (R.simmetria === 'pari' ? t('pari: f(−x) = f(x)', 'even: f(−x) = f(x)') : R.simmetria === 'dispari' ? t('dispari: f(−x) = −f(x)', 'odd: f(−x) = −f(x)') : t('né pari né dispari', 'neither even nor odd')) + '</td></tr>';
       T += '<tr><td>' + t('Zeri', 'Zeros') + '</td><td class="bsiFX-num">' + (R.zeri.length ? R.zeri.map(n4).join(' · ') : '—') + '</td></tr>';
       T += '<tr><td>' + t('Massimi', 'Maxima') + '</td><td class="bsiFX-num">' + (R.estremi.filter(function (p) { return p.tipo === 'max'; }).map(function (p) { return '(' + n4(p.x) + '; ' + n4(p.y) + ')'; }).join(' · ') || '—') + '</td></tr>';
@@ -160,11 +202,11 @@
     ['x', 'x', ['retta: pendenza a·b, intercetta d − a·b·c', 'line: slope a·b, intercept d − a·b·c']],
     ['x^2', 'x²', ['parabola: vertice in (c, d), apertura a·b²', 'parabola: vertex at (c, d), opening a·b²']],
     ['x^3', 'x³', ['cubica: flesso in (c, d)', 'cubic: inflection at (c, d)']],
-    ['sqrt(x)', '√x', ['radice: definita per x ≥ c', 'square root: defined for x ≥ c']],
+    ['sqrt(x)', '√x', ['radice: definita per x ≥ c se b > 0, per x ≤ c se b < 0', 'square root: defined for x ≥ c if b > 0, for x ≤ c if b < 0']],
     ['1/x', '1/x', ['iperbole: asintoti x = c e y = d', 'hyperbola: asymptotes x = c and y = d']],
     ['abs(x)', '|x|', ['valore assoluto: punta in (c, d)', 'absolute value: corner at (c, d)']],
-    ['e^x', 'eˣ', ['esponenziale: asintoto y = d; con b < 0 decresce (decadimento)', 'exponential: asymptote y = d; with b < 0 it decays']],
-    ['ln(x)', 'ln x', ['logaritmo: asintoto x = c; ln(b·…) = ln b + ln(…), quindi b trasla in verticale', 'logarithm: asymptote x = c; ln(b·…) = ln b + ln(…), so b shifts vertically']],
+    ['e^x', 'eˣ', ['esponenziale: asintoto y = d; con a > 0 e b < 0 decresce (decadimento)', 'exponential: asymptote y = d; with a > 0 and b < 0 it decays']],
+    ['ln(x)', 'ln x', ['logaritmo: asintoto x = c; per b > 0 ln(b·…) = ln b + ln(…), quindi b trasla in verticale; con b < 0 il grafico sta in x < c', 'logarithm: asymptote x = c; for b > 0 ln(b·…) = ln b + ln(…), so b shifts vertically; with b < 0 the graph lies in x < c']],
     ['sin(x)', 'sin x', ['seno: ampiezza |a|, periodo 2π/|b|, fase c, linea media d', 'sine: amplitude |a|, period 2π/|b|, phase c, midline d']],
     ['1/(1+e^(-x))', ['logistica', 'logistic'], ['logistica (curva di titolazione, crescita): metà altezza in x = c, ripidità b', 'logistic (titration curve, growth): half height at x = c, steepness b']],
     ['e^(-x^2)', ['gaussiana', 'Gaussian'], ['gaussiana (riga di uno spettro): centro c, larghezza 1/|b|', 'Gaussian (a spectral line): centre c, width 1/|b|']]

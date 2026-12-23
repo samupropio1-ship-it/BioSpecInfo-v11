@@ -345,7 +345,7 @@
       lineaC = new T.Line(gc, new T.LineBasicMaterial({ vertexColors: true, depthTest: false })); lineaC.renderOrder = 6; S.aggiungi(lineaC);
       var z0 = [st.cx, st.cy], Z = 0, P = 0;
       Fz.zeri.forEach(function (p) { if (Math.hypot(p[0] - z0[0], p[1] - z0[1]) < st.r) Z += p[2]; }); Fz.poli.forEach(function (p) { if (Math.hypot(p[0] - z0[0], p[1] - z0[1]) < st.r) P += p[2]; });
-      var vicino = Fz.zeri.concat(Fz.poli).some(function (p) { return Math.abs(Math.hypot(p[0] - z0[0], p[1] - z0[1]) - st.r) < 0.03; }), taglio = Fz.taglio && (st.cx - st.r < 0 && Math.abs(st.cy) < st.r);
+      var vicino = Fz.zeri.concat(Fz.poli).some(function (p) { return Math.abs(Math.hypot(p[0] - z0[0], p[1] - z0[1]) - st.r) < 0.03; }), taglio = Fz.taglio && (Math.abs(st.cy) < st.r && st.cx - Math.sqrt(st.r * st.r - st.cy * st.cy) < 0);
       var giri = numeroGiri(Fz.f, z0, st.r, 3000);
       info.innerHTML = 'f(z) = <b>' + Fz.nome + '</b><br>' + t('Cammino |z − (', 'Path |z − (') + fz(z0) + ')| = ' + st.r.toFixed(2) + '<br>' + t('Zeri dentro Z = ', 'Zeros inside Z = ') + Z + ', ' + t('poli dentro P = ', 'poles inside P = ') + P + ' → Z − P = <b>' + (Z - P) + '</b><br>' +
         t('Giri di arg f lungo γ (misurati): ', 'Turns of arg f along γ (measured): ') + '<b>' + giri.toFixed(4) + '</b>' + (vicino ? '<br><span class="bsiFX-ko">' + t('Il cammino passa vicino a uno zero o a un polo: il conteggio è instabile.', 'The path passes close to a zero or pole: the count is unstable.') + '</span>' : '') + (taglio ? '<br><span class="bsiFX-ko">' + t('Il cammino attraversa il taglio: f non è continua lungo γ e il teorema non si applica.', 'The path crosses the branch cut: f is not continuous along γ and the theorem does not apply.') + '</span>' : '');
@@ -420,6 +420,7 @@
       c1.setAttribute('aria-label', t('Griglia nel piano z e punto z₀', 'Grid in the z-plane and point z₀'));
       c2.setAttribute('aria-label', t('Immagine della griglia con ', 'Image of the grid under ') + M.nome);
       var ang = Math.abs(A.angolo) * 180 / PI, d = derivata(M.f, p, 1e-6);
+      if (!isFinite(M.f(p)[0]) || !isFinite(M.f(p)[1])) { info.innerHTML = M.nome + ' · z₀ = ' + fz(p) + '<br><span class="bsiFX-ko">' + t('z₀ è un polo: qui la funzione non è definita (|w| → ∞) e l’angolo non si può misurare.', 'z₀ is a pole: the function is undefined here (|w| → ∞) and the angle cannot be measured.') + '</span>'; return; }
       info.innerHTML = M.nome + ' · z₀ = ' + fz(p) + '<br>' + t('Angolo fra le immagini (misurato): ', 'Angle between the images (measured): ') + '<b>' + ang.toFixed(6) + '°</b> · ' + t('rapporto delle lunghezze ', 'length ratio ') + '<b>' + A.rapporto.toFixed(6) + '</b><br>' +
         "|f′(z₀)| = " + fmt(cabs(d)) + ' (' + t('ingrandimento', 'magnification') + '), arg f′(z₀) = ' + (carg(d) * 180 / PI).toFixed(2) + '° (' + t('rotazione', 'rotation') + ')' +
         (cabs(d) < 0.05 ? '<br><span class="bsiFX-ko">' + t('Vicino a un punto critico (f′ ≈ 0): la mappa smette di essere conforme, gli angoli si raddoppiano.', 'Near a critical point (f′ ≈ 0): the map stops being conformal, angles double.') + '</span>' : '');
@@ -487,7 +488,7 @@
       var Bl = blasius(P, 4000), ch = corda(P), te = cabs(velocitaZeta(P, [1, 0]));
       info.innerHTML = 'R = ' + P.R.toFixed(4) + ' · β = ' + (P.beta * 180 / PI).toFixed(3) + '° · ' + t('corda ', 'chord ') + ch.toFixed(4) + '<br>' + t('Circolazione di Kutta ', 'Kutta circulation ') + 'Γ = 4πUR sin(α + β) = <b>' + P.G.toFixed(5) + '</b><br>' +
         t('|dF/dζ| sul bordo d’uscita: ', '|dF/dζ| at the trailing edge: ') + te.toExponential(1) + ' (' + t('Kutta: zero', 'Kutta: zero') + ')<br>' +
-        t('Portanza ρUΓ = ', 'Lift ρUΓ = ') + '<b>' + Math.abs(P.G).toFixed(5) + '</b> · Blasius |X − iY| = <b>' + Bl.modulo.toFixed(5) + '</b><br>' +
+        t('Portanza ρUΓ = ', 'Lift ρUΓ = ') + '<b>' + P.G.toFixed(5) + '</b> · Blasius |X − iY| = <b>' + Bl.modulo.toFixed(5) + '</b><br>' +
         'C_L = 2Γ/(U c) = <b>' + (2 * P.G / ch).toFixed(4) + '</b> · ' + t('lastra sottile: ', 'thin plate: ') + '2π sin α = ' + (2 * PI * Math.sin(st.alfa * PI / 180)).toFixed(4) + '<br>' + t('Angolo di portanza nulla: α = −β = ', 'Zero-lift angle: α = −β = ') + (-P.beta * 180 / PI).toFixed(2) + '°';
     }
     disegna();

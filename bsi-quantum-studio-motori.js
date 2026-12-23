@@ -147,7 +147,7 @@
     return { vista: [10, -1.4, 1.15, 0.4],
       passo: function (dt) {
         var n = Q().nmr(p.b0, p.jCoupling); ang += dt * (0.6 + Math.log(1 + p.b0) * 0.9);
-        spin.forEach(function (s) { var th = 0.45, a = ang * (s.g === 'CH₃' ? 1 : s.g === 'OH' ? 1.015 : 1.03) + s.fase; s.f.imposta([s.x, 0, 0], [s.x + Math.sin(th) * Math.cos(a), Math.sin(th) * Math.sin(a), Math.cos(th) * 1.3], 0.045); });
+        spin.forEach(function (s) { var th = 0.45, a = -ang * (s.g === 'CH₃' ? 1 : s.g === 'OH' ? 1.015 : 1.03) + s.fase; s.f.imposta([s.x, 0, 0], [s.x + Math.sin(th) * Math.cos(a), Math.sin(th) * Math.sin(a), Math.cos(th) * 1.3], 0.045); });
         return [['ν₀ (¹H)', fmt(n.nu0, 1) + ' MHz'], ['J', fmt(p.jCoupling, 1) + ' Hz'], ['J ' + t('in ppm', 'in ppm'), fmt(p.jCoupling / n.nu0, 4)], [t('quartetto CH₂', 'CH₂ quartet'), fmt(3 * p.jCoupling / n.nu0 * 1000, 1) + ' mppm']];
       },
       grafico: function (q, W, H) {

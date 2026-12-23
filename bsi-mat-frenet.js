@@ -61,8 +61,8 @@
     function prendi(c) { if (s[i] === c) { i++; return true; } return false; }
     function somma() { var n = prodotto(); for (;;) { if (prendi('+')) { var a = n, b = prodotto(); n = (function (a, b) { return function (u) { return a(u) + b(u); }; })(a, b); } else if (prendi('-')) { var a2 = n, b2 = prodotto(); n = (function (a, b) { return function (u) { return a(u) - b(u); }; })(a2, b2); } else return n; } }
     function prodotto() { var n = potenza(); for (;;) { if (prendi('*')) { var a = n, b = potenza(); n = (function (a, b) { return function (u) { return a(u) * b(u); }; })(a, b); } else if (prendi('/')) { var a2 = n, b2 = potenza(); n = (function (a, b) { return function (u) { return a(u) / b(u); }; })(a2, b2); } else if (/[0-9a-z(.]/.test(vedi() || '')) { var a3 = n, b3 = potenza(); n = (function (a, b) { return function (u) { return a(u) * b(u); }; })(a3, b3); } else return n; } }
-    function potenza() { var b = unario(); if (prendi('^')) { var e = potenza(); return function (u) { return Math.pow(b(u), e(u)); }; } return b; }
-    function unario() { if (prendi('-')) { var x = unario(); return function (u) { return -x(u); }; } if (prendi('+')) return unario(); return atomo(); }
+    /* il segno lega meno della potenza: −t^2 = −(t^2) */
+    function potenza() { if (prendi('-')) { var x = potenza(); return function (u) { return -x(u); }; } if (prendi('+')) return potenza(); var b = atomo(); if (prendi('^')) { var e = potenza(); return function (u) { return Math.pow(b(u), e(u)); }; } return b; }
     function atomo() {
       var m;
       if (prendi('(')) { var e = somma(); if (!prendi(')')) throw new Error('manca una parentesi chiusa'); return e; }
@@ -97,7 +97,7 @@
   /** Tutto ciò che si sa della curva in un punto. */
   function geometria(r, u) {
     var D = derivate(r, u), v = D[0], a = D[1], j = D[2], c = cross(v, a), nv = norma(v), nc = norma(c);
-    var piatta = nc < 1e-9 * Math.max(1, nv * nv);
+    var p0 = r(u), piatta = nc < 1e-9 * Math.max(1, nv * nv) + 4e-9 * nv * norma(p0);   /* il secondo termine e' il rumore di r″ ≈ 16ε|r|/h² */
     var T = unit(v), B = piatta ? null : unit(c), N = piatta ? null : cross(B, T);
     return { p: r(u), v: v, T: T, N: N, B: B, k: piatta ? 0 : nc / Math.pow(nv, 3), tau: piatta ? null : dot(c, j) / (nc * nc), velocita: nv, definito: !piatta };
   }
@@ -155,6 +155,7 @@
       catch (e) { err.textContent = e.message; var C2 = CURVE.elica; return { r: C2.r, da: C2.da, a: C2.a }; }
     };
   }
+  function pianaOvunque(C) { for (var i = 1; i < 40; i++) { var g = geometria(C.r, C.da + (C.a - C.da) * (i + 0.137) / 40.3); if (g.definito && !(Math.abs(g.tau) < 1e-5)) return false; } return true; }
   function schedaTriedro(div) {
     var g = griglia(div), st = { chiave: 'elica', yaw: 0.7, pitch: 0.45 }, frazione = 0.3;
     sceltaCurva(g.pan, st, disegna);
@@ -186,7 +187,7 @@
         't = <b class="bsiFX-num">' + u.toFixed(3) + '</b>, s = <b class="bsiFX-num">' + Ls.toFixed(3) + '</b> ' + t('di', 'of') + ' ' + Ltot.toFixed(3) + '<br>' +
         (G.definito ? 'κ = <b class="bsiFX-num">' + G.k.toFixed(5) + '</b> (' + t('raggio', 'radius') + ' ' + (1 / G.k).toFixed(3) + '), τ = <b class="bsiFX-num">' + G.tau.toFixed(5) + '</b>' : '<b>' + t('Qui r′ × r″ = 0: la curva è localmente dritta, N, B e τ non sono definiti.', 'Here r′ × r″ = 0: the curve is locally straight, N, B and τ are not defined.') + '</b>') +
         (E ? '<br><small>' + t('Valori esatti', 'Exact values') + ': κ = ' + E.k.toFixed(5) + ', τ = ' + E.tau.toFixed(5) + '</small>' : '') +
-        '<br><small>' + (G.definito && Math.abs(G.tau) < 1e-6 ? t('τ = 0: la curva resta in un piano (B è sempre lo stesso).', 'τ = 0: the curve stays in a plane (B never changes).') : t('τ ≠ 0: la curva esce dal piano osculatore, e B ruota.', 'τ ≠ 0: the curve leaves the osculating plane, and B turns.')) + '</small>';
+        '<br><small>' + (!G.definito ? '' : Math.abs(G.tau) < 1e-6 ? (pianaOvunque(C) ? t('τ = 0: la curva resta in un piano (B è sempre lo stesso).', 'τ = 0: the curve stays in a plane (B never changes).') : t('τ = 0 solo in questo punto: la curva non è piana, lo sarebbe se τ fosse nulla ovunque.', 'τ = 0 only at this point: the curve is not plane, it would be if τ vanished everywhere.')) : t('τ ≠ 0: la curva esce dal piano osculatore, e B ruota.', 'τ ≠ 0: the curve leaves the osculating plane, and B turns.')) + '</small>';
     }
     disegna(); F.alRidimensiona(disegna);
   }

@@ -244,6 +244,16 @@
      vince, e gli altri non vengono piu' provati su quell'atomo.
      ═════════════════════════════════════════════════════════════════════════ */
   var BASE_C = [
+    /* l'atomo e' legato a DUE eteroatomi oltre all'ossigeno del carbonile, oppure e' un formile:
+       molto piu' schermato di un estere (carbonato di dimetile 156,9; Boc ~155; DMF 162,6) */
+    ['[CX3;$([CX3](=[OX1])([OX2,NX3])[OX2,NX3])]', 156, 'C=O carbonato, carbammato o urea', 'carbonate, carbamate or urea C=O'],
+    ['[CX3H1;$([CX3H1](=[OX1])[OX2,NX3])]',        162, 'C=O formiato o formammide', 'formate or formamide C=O'],
+    ['[CX3;$([CX3](=[OX1])([c])[c])]',             196.5, 'C=O chetone diarilico', 'diaryl ketone C=O'],
+    ['[CX3;$([CX3](=[OX1])([#6])[CX3]=[CX3])]',    198, 'C=O chetone coniugato', 'conjugated ketone C=O'],
+    ['[CX3;$([CX3]=[NX2])]',                       160, 'C=N', 'C=N'],
+    ['[CX2;$([CX2](=[NX2])=[O,S])]',               127, 'N=C=O / N=C=S', 'N=C=O / N=C=S'],
+    ['[CX2;$([CX2](=[CX3])=[CX3])]',               210, 'C centrale di un allene', 'central allene C'],
+    ['[CX3;$([CX3]=[CX2]=[CX3])]',                  80, '=C terminale di un allene', 'terminal allene =C'],
     /* carbonili e affini.
        Un acido o un estere ARILICO sta 5-6 ppm piu' a monte di quello
        alifatico: l'acido benzoico ha il COOH a 172,6 e l'acido acetico a
@@ -751,6 +761,9 @@
      aromatici di piu' di mezzo ppm. */
   var BASE_H = [
     ['[OX2H1;$([OX2H1][CX3]=[OX1])]',           11.6, '–COOH', '–COOH'],
+    ['[CX3H1;$([CX3H1](=[OX1])[OX2,NX3])]',     8.05, 'H–C=O di formiato o formammide', 'formate or formamide H–C=O'],
+    ['[CX3H1;$([CX3H1]=[NX2])]',                8.20, 'H–C=N', 'H–C=N'],
+    ['[nX3H1]',                                 8.20, 'N–H del pirrolo', 'pyrrole N–H'],
     /* un aldeide ARILICA sta piu' a valle di una alifatica: la benzaldeide a
        10,02, l'acetaldeide a 9,80. Valori di letteratura, non stimati. */
     ['[CX3H1;$([CX3H1](=[OX1])[c])]',           9.98, '–CHO arilica', 'aryl –CHO'],
@@ -759,6 +772,7 @@
     ['[OX2H1;$([OX2H1][c])]',                   5.20, 'O–H fenolico', 'phenolic O–H'],
     ['[OX2H1;$([OX2H1][CX4])]',                 2.00, 'O–H alcolico', 'alcoholic O–H'],
     ['[NX3H2;$([NX3H2][CX4])]',                 1.45, 'N–H₂', 'N–H₂'],
+    ['[NX3;H1,H2;$([NX3;H1,H2][c])]',           3.60, 'N–H di anilina', 'aniline N–H'],
     ['[CX4H2;r3]',                              0.22, 'CH₂ ciclopropano', 'cyclopropane CH₂'],
     ['[CX4H3;$([CX4H3][Si])]',                  0.00, 'Si–CH₃ (TMS)', 'Si–CH₃ (TMS)']
   ];
@@ -803,10 +817,11 @@
     gr.atomi[i].vicini.forEach(function (v) {
       if (gr.atomi[v].sim === 'H') return;
       var k = qualeAlcano[v];
-      if (k === undefined) return;
+      if (k === undefined) { note.push(t('sostituente α non tabulato: contributo omesso', 'α substituent not tabulated: contribution omitted')); return; }
       var riga = P.ALCANI1H[k], nome = riga[riga.length - 1];
       somma += riga[col];
       if (riga[col]) note.push('α ' + nome);
+      else if (h === 1 && (nome === 'CO-' || nome === 'COCl')) note.push('α ' + nome + t(' (incremento per CH non tabulato: contributo omesso)', ' (increment for CH not tabulated: contribution omitted)'));
       if (nome !== 'C≤') return;
       gr.atomi[v].vicini.forEach(function (w) {
         if (w === i || gr.atomi[w].sim === 'H') return;
@@ -846,10 +861,17 @@
 
     /* 2 · gli H aromatici: 7,34 + Σ Zi, per posizione nell'anello */
     var cicli = anelli(gr);
-    var ppmAr = {}, notaAr = {};
+    var ppmAr = {}, notaAr = {}, eteroH = {};
+    /* come per il ¹³C, gli eteroaromatici partono dal valore del composto non sostituito:
+       il 7,34 del benzene sbagliava l'H α della piridina di 1,3 ppm e il β del furano di 1 ppm */
+    [['[c;r5;$(c:o)]', 7.42], ['[c;r5;$(c:c:o)]', 6.37], ['[c;r5;$(c:s)]', 7.33], ['[c;r5;$(c:c:s)]', 7.10],
+     ['[c;r5;$(c:[nX3H1])]', 6.80], ['[c;r5;$(c:c:[nX3H1])]', 6.24],
+     ['[c;r6;$(c:[nX2])]', 8.60], ['[c;r6;$(c:c:[nX2])]', 7.28], ['[c;r6;$(c:c:c:[nX2])]', 7.67]].forEach(function (riga) {
+      corrisponde(R, mol, riga[0]).forEach(function (x) { if (eteroH[x[0]] === undefined) eteroH[x[0]] = riga[1]; });
+    });
     for (var a = 0; a < n; a++) {
       if (gr.atomi[a].aro && gr.atomi[a].h && !fatto[a]) {
-        ppmAr[a] = P.BASE_AR1H; notaAr[a] = [];
+        ppmAr[a] = eteroH[a] !== undefined ? eteroH[a] : P.BASE_AR1H; notaAr[a] = [];
       }
     }
     incrementiDiAnello(R, mol, gr, cicli, P.AR1H, 0, function (c, z, perche) {
@@ -974,7 +996,19 @@
       }
       /* i due protoni di un =CH₂ si accoppiano fra loro (²J geminale ~1-3 Hz)
          e con quello dell'altro carbonio: sono sempre almeno un doppietto */
-      if (voce.sotto) { mol_ = 'dd'; J = [17.0, 1.5]; }
+      var dop = -1;
+      if (gr.atomi[i].sim === 'C' && !gr.atomi[i].aro) gr.atomi[i].vicini.forEach(function (v, q) {
+        if (gr.atomi[i].ordini[q] === 2 && gr.atomi[v].sim === 'C') dop = v;
+      });
+      /* «cis» e' riferito al SOSTITUENTE di fronte: quel protone e' trans
+         all'H di fronte (J ~17), l'altro gli e' cis (J ~10,5). Se di fronte
+         non c'e' un H (metacrilati) resta solo la geminale. */
+      if (voce.sotto) {
+        if (dop >= 0 && gr.atomi[dop].h) { mol_ = 'dd'; J = [voce.sotto === 'cis' ? 17.0 : 10.5, 1.5]; }
+        else { mol_ = 'd'; J = [1.5]; }
+      } else if (dop >= 0 && gr.atomi[dop].h === 2 && gr.atomi[i].h === 1 && chiavi.length === 1) {
+        mol_ = 'dd'; J = [17.0, 10.5];
+      }
       /* gli H scambiabili si vedono come singoletti larghi */
       if (gr.atomi[i].sim === 'O' || gr.atomi[i].sim === 'N') { mol_ = 'br s'; J = []; }
       voce.molteplicita = mol_;

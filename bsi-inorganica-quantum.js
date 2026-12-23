@@ -110,8 +110,10 @@
         var rvis = cl(e.rmp_a0 * 0.9, 1.1, 4.2);
         K.sfera(rvis, '#38bdf8', [0, 0, 0], { wire: true, op: 0.3, doppio: true });   /* guscio al r_mp */
         /* lobo angolare |Y|² come superficie di rivoluzione */
-        var A = Q().ANGOLARI[st.orb]; if (A) { var pts = []; for (var i = 0; i <= 40; i++) { var th = i / 40 * PI, rr = Math.sqrt(Math.max(0, A.f(th))) * rvis * 0.9; pts.push(new T.Vector2(Math.sin(th) * rr, Math.cos(th) * rr)); }
-          var lathe = new T.Mesh(new T.LatheGeometry(pts, 48), K.mat('#f5c451', { op: 0.45, ei: 0.35, doppio: true })); G.add(lathe); }
+        var A = Q().ANGOLARI[st.orb]; if (A) { var pts = []; for (var i = 0; i <= 40; i++) { var th = i / 40 * PI, rr = A.f(th) / A.f(A.max * PI / 180) * rvis * 0.9; pts.push(new T.Vector2(Math.sin(th) * rr, Math.cos(th) * rr)); }
+          var geoL = new T.LatheGeometry(pts, 96), fz = st.orb === 'px' || st.orb === 'dxz' ? function (p) { return Math.pow(Math.cos(p), 2); } : st.orb === 'dx2y2' ? function (p) { return Math.pow(Math.cos(2 * p), 2); } : null;
+          if (fz) { var PL = geoL.attributes.position; for (var iv = 0; iv < PL.count; iv++) { var kf = fz(Math.atan2(PL.getZ(iv), PL.getX(iv))); PL.setXYZ(iv, PL.getX(iv) * kf, PL.getY(iv) * kf, PL.getZ(iv) * kf); } geoL.computeVertexNormals(); }   /* la dipendenza da φ: cos²φ o cos²2φ */
+          var lathe = new T.Mesh(geoL, K.mat('#f5c451', { op: 0.45, ei: 0.35, doppio: true })); G.add(lathe); }
         var et = testi.sprite(st.sym, '#ffffff', 0.6); et.position.set(0, 0, rvis + 0.6); G.add(et);
         return { vista: rvis + 1.5, th: 0.9, ph: 1.0 };
       },
@@ -119,7 +121,7 @@
         var e = Q().elemento(st.sym), a = Q().angolo(st.orb) || {};
         return '<h4>' + st.sym + ' — ' + e.conf + '</h4><div class="bsiIQ-grid"><div>σ (schermo)<b>' + fmt(e.sigma, 2) + '</b></div><div>ζ = Z − σ<b>' + fmt(e.zeta, 2) + '</b></div><div>n*<b>' + fmt(e.nStar, 1) + '</b></div><div>r_mp<b>' + fmt(e.rmp_a0, 2) + ' a₀</b></div><div>r_mp<b>' + fmt(e.rmp_pm, 0) + ' pm</b></div><div>⟨r⟩<b>' + fmt(e.rmedio_a0, 2) + ' a₀</b></div></div>' +
           '<div class="bsiIQ-eq">gruppo di valenza ' + e.gruppo + ' · l = ' + e.l + '</div>' +
-          '<div class="bsiIQ-box bsiIQ-cft"><b>' + ORB_ANG[st.orb] + '</b>: massimo di |Y|² a θ = ' + fmt(a.thetaMax, 1) + '° (cos²θ = ' + fmt(a.cos2, 3) + ')' + (a.nodi && a.nodi.length ? ', piani/coni nodali a ' + a.nodi.map(function (x) { return fmt(x, 1) + '°'; }).join(', ') : '') + '</div>' +
+          '<div class="bsiIQ-box bsiIQ-cft"><b>' + ORB_ANG[st.orb] + '</b>: ' + (st.orb === 's' ? t('|Y|² uguale in tutte le direzioni, nessun nodo angolare', '|Y|² the same in every direction, no angular node') : t('massimo di |Y|² a θ = ', 'maximum of |Y|² at θ = ') + fmt(a.thetaMax, 1) + '° (cos²θ = ' + fmt(a.cos2, 3) + '), ' + { pz: t('piano nodale xy (θ = 90°)', 'nodal plane xy (θ = 90°)'), px: t('piano nodale yz (φ = 90°)', 'nodal plane yz (φ = 90°)'), dz2: t('coni nodali a θ = 54,7° e 125,3°', 'nodal cones at θ = 54.7° and 125.3°'), 'dx2y2': t('piani nodali x = ±y (φ = ±45°)', 'nodal planes x = ±y (φ = ±45°)'), dxz: t('piani nodali xy (θ = 90°) e yz (φ = 90°)', 'nodal planes xy (θ = 90°) and yz (φ = 90°)') }[st.orb]) + '</div>' +
           '<div class="bsiFX-nota">' + t('Regole di Slater standard (1930). I raggi vengono dalle formule idrogenoidi con ζ e n*; sono INDICATIVI dove un esame usa convenzioni diverse.', 'Standard Slater rules (1930). Radii from hydrogenic formulas with ζ and n*; INDICATIVE where a course uses different conventions.') + '</div>';
       }
     });
@@ -143,8 +145,10 @@
         var pos = []; for (var i = 0; i < n; i++) { var ang = i * 2 * PI / n, rad = n <= 2 ? 1.4 : n === 3 ? 2.0 : 2.4; pos.push(n === 2 ? [i * 2.4 - 1.2, 0, 0] : [Math.cos(ang) * rad, 0, Math.sin(ang) * rad]); }
         Q().HUCKEL[st.sys].legami.forEach(function (l) { K.bastone(pos[l[0]], pos[l[1]], 0.07, '#64748b'); });
         pos.forEach(function (p, i) { K.sfera(0.33, '#94a3b8', p, { ei: 0.1 }); var c = orb.coeff[i] || 0, sz = cl(Math.abs(c) * 2.2, 0.35, 1.2);
+          if (st.sys === 'LiH') K.sfera(sz * 0.8, c >= 0 ? '#38bdf8' : '#a855f7', p, { op: 0.6, ei: 0.3 });   /* σ da orbitali s: una sfera, non due lobi */
+          else {
           K.sfera(sz * 0.5, c >= 0 ? '#38bdf8' : '#a855f7', [p[0], sz * 0.7, p[2]], { op: 0.8, ei: 0.3 });
-          K.sfera(sz * 0.5, c >= 0 ? '#a855f7' : '#38bdf8', [p[0], -sz * 0.7, p[2]], { op: 0.8, ei: 0.3 });
+          K.sfera(sz * 0.5, c >= 0 ? '#a855f7' : '#38bdf8', [p[0], -sz * 0.7, p[2]], { op: 0.8, ei: 0.3 }); }
           var et = testi.sprite((c >= 0 ? '+' : '−') + fmt(Math.abs(c), 2), '#e6f2ff', 0.3); et.position.set(p[0], sz * 0.7 + 0.5, p[2]); G.add(et); });
         return { vista: (n <= 2 ? 2.2 : 2.6) + 2.2, th: -1.0, ph: 1.15 };
       },
@@ -176,7 +180,7 @@
         var m = Q().MOLECOLE[st.mol]; K.sfera(0.7, '#8b5cf6', [0, 0, 0], { ei: 0.2 }); var et = testi.sprite(m.centrale, '#fff', 0.5); et.position.set(0, 0, 0.95); G.add(et);
         var dirs = geometriaSALC(m), i = 0;
         m.leganti.forEach(function (lig) { for (var k = 0; k < lig.n; k++) { var dconf = dirs[i++] || [0, 0, 2.6]; var p = [dconf[0], dconf[1], dconf[2]]; K.bastone([0, 0, 0], p, 0.06, '#334155'); K.sfera(0.46, lig.el === 'O' ? '#ef4444' : lig.el === 'F' ? '#22c55e' : '#a3e635', p, { ei: 0.2 }); } });
-        if (m.solitari > 0) { var cone = new T.Mesh(new T.ConeGeometry(0.7, 2.0, 24), K.mat('#facc15', { op: 0.4, ei: 0.2 })); cone.position.set(0, -1.3, 0); cone.rotation.x = PI; G.add(cone); }
+        solitariSALC(m).forEach(function (d) { var cone = new T.Mesh(new T.ConeGeometry(0.7, 2.0, 24), K.mat('#facc15', { op: 0.4, ei: 0.2 })); cone.position.set(d[0] * 1.3, d[1] * 1.3, d[2] * 1.3); cone.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-d[0], -d[1], -d[2])); G.add(cone); });
         return { vista: 4.4, th: 0.7, ph: 1.05 };
       },
       report: function (st) {
@@ -189,11 +193,16 @@
       }
     });
   }
+  /* i doppietti solitari (versori): equatoriali nella bipiramide trigonale, opposti nell'ottaedro */
+  function solitariSALC(m) {
+    var r3 = Math.sqrt(3) / 2;
+    return { 'XeOF₄': [[0, -1, 0]], 'XeF₄': [[0, 1, 0], [0, -1, 0]], 'SF₄': [[0, 0, -1]], 'BrF₃': [[-0.5, 0, r3], [-0.5, 0, -r3]], 'SO₂': [[0, -1, 0]], 'I₃⁻': [[1, 0, 0], [-0.5, 0, r3], [-0.5, 0, -r3]] }[m.formula] || [];
+  }
   function geometriaSALC(m) {
     if (m.formula === 'XeOF₄') return [[0, 2.8, 0], [2.6, 0, 0], [-2.6, 0, 0], [0, 0, 2.6], [0, 0, -2.6]];
     if (m.formula === 'IOF₅') return [[0, 2.8, 0], [0, -2.8, 0], [2.6, 0, 0], [-2.6, 0, 0], [0, 0, 2.6], [0, 0, -2.6]];
     if (m.formula === 'XeF₄') return [[2.6, 0, 0], [-2.6, 0, 0], [0, 0, 2.6], [0, 0, -2.6]];
-    if (m.formula === 'SF₄') return [[0, 2.7, 0], [0, -2.7, 0], [2.3, 0.6, 0], [-2.3, 0.6, 0]];
+    if (m.formula === 'SF₄') return [[0, 2.7, 0], [0, -2.7, 0], [2.0, 0, 1.65], [-2.0, 0, 1.65]];
     if (m.formula === 'BrF₃') return [[0, 2.7, 0], [0, -2.7, 0], [2.6, 0, 0]];
     if (m.formula === 'SO₂') return [[2.3, 1.4, 0], [-2.3, 1.4, 0]];
     if (m.formula === 'SO₃') return [[2.6, 0, 0], [-1.3, 0, 2.25], [-1.3, 0, -2.25]];
@@ -221,7 +230,7 @@
         var c = Q().complesso(st.key);
         return '<h4>' + c.formula + ' — ' + c.metallo + ' (' + c.dn + '), ' + c.geom + '</h4><div class="bsiIQ-grid"><div>' + t('spaiati', 'unpaired') + '<b>' + c.spaiati + '</b></div><div>μ (BM)<b>' + fmt(c.mu_BM, 2) + '</b></div><div>CFSE<b>' + (c.cfse_Delta == null ? '—' : fmt(c.cfse_Delta, 1) + 'Δ') + '</b></div><div>EAN<b>' + c.EAN + '</b></div><div>' + t('config.', 'config.') + '<b style="font-size:.8rem">' + c.occ + '</b></div><div>Jahn–Teller<b style="font-size:.78rem">' + c.jahnTeller + '</b></div></div>' +
           '<div class="bsiIQ-box bsiIQ-vbt"><b>VBT</b> · ' + t('ibridazione', 'hybridisation') + ' ' + c.ibr + '; EAN = ' + c.EAN + ' e⁻</div>' +
-          '<div class="bsiIQ-box bsiIQ-cft"><b>CFT</b> · ' + (c.bassoSpin ? t('basso spin', 'low spin') : t('alto spin', 'high spin')) + ', ' + c.occ + ', ' + c.spaiati + ' e⁻ spaiati, μ = ' + fmt(c.mu_BM, 2) + ' BM, CFSE = ' + (c.cfse_Delta == null ? '—' : fmt(c.cfse_Delta, 1) + 'Δ') + '; Jahn–Teller ' + c.jahnTeller + '</div>' +
+          '<div class="bsiIQ-box bsiIQ-cft"><b>CFT</b> · ' + (c.bassoSpin ? t('basso spin', 'low spin') : (c.dn === 'd10' || (c.geom === 'Oh' && c.dn === 'd8')) ? t('alto e basso spin coincidono', 'high and low spin coincide') : t('alto spin', 'high spin')) + ', ' + c.occ + ', ' + c.spaiati + ' e⁻ spaiati, μ = ' + fmt(c.mu_BM, 2) + ' BM, CFSE = ' + (c.cfse_Delta == null ? '—' : fmt(c.cfse_Delta, 1) + 'Δ') + '; Jahn–Teller ' + c.jahnTeller + '</div>' +
           '<div class="bsiIQ-box bsiIQ-lft"><b>LFT/MO</b> · ' + c.pi + '; ≈ ' + c.omTot + ' orbitali molecolari. ' + (c.note || []).join('. ') + '</div>' +
           '<div class="bsiFX-nota">' + t('μ è il momento di spin (√(n(n+2))). Splitting e spin dalle regole del campo dei leganti; valori INDICATIVI per il carattere π.', 'μ is the spin-only moment (√(n(n+2))). Splitting and spin from ligand-field rules; π character is INDICATIVE.') + '</div>';
       }

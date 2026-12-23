@@ -81,12 +81,15 @@
       else if (DIFP[c] !== undefined) { cifre = String(DIFP[c]); tipo = 'diff'; i++; }
       else if (DIFM[c] !== undefined) { cifre = String(DIFM[c]); segno = -1; tipo = 'diff'; i++; }
       else if (DUP[c] !== undefined)  { cifre = String(DUP[c]); tipo = 'dup'; i++; }
-      else if (c === '-' || c === '+') { segno = (c === '-') ? -1 : 1; i++; continue; }
-      else if (c >= '0' && c <= '9') { tipo = 'normale'; }
+      else if ((c === '-' || c === '+') && /[0-9.]/.test(riga[i + 1] || '')) { segno = (c === '-') ? -1 : 1; i++; }
+      else if ((c >= '0' && c <= '9') || c === '.') { tipo = 'normale'; }
       else { i++; continue; }
       while (i < n && ((riga[i] >= '0' && riga[i] <= '9') || riga[i] === '.')) {
         cifre += riga[i]; i++;
       }
+      /* esponente (1.2E-05): il segno dopo la E lo distingue dalla cifra-lettera SQZ «E» */
+      var esp = /^[Ee][+-]\d+/.exec(riga.slice(i));
+      if (esp && tipo === 'normale' && cifre) { cifre += esp[0]; i += esp[0].length; }
       if (!cifre) continue;
       fuori.push(segno * parseFloat(cifre));
       tipi.push(tipo);
@@ -122,34 +125,34 @@
 
     if (forma === 'XYDATA' && /X\+\+/.test(meta.forma || '')) {
       /* forma compressa: la prima colonna è x, il resto sono y in ASDF */
-      var ultimoY = null;
+      var ultimoY = null, fineDiff = false;
       datiRighe.forEach(function (riga) {
         var d = decodificaASDF(riga);
         if (!d.valori.length) return;
         var xr = d.valori[0];
         var vals = d.valori.slice(1), tipi = d.tipi.slice(1);
-        var corrente = null;
+        var corrente = null, inDiff = false, passoDiff = 0;
         for (var k = 0; k < vals.length; k++) {
           if (tipi[k] === 'dup') {
-            /* DUP ripete l'ultimo valore prodotto */
-            for (var q = 1; q < vals[k]; q++) { y.push(corrente); }
+            /* DUP ripete l'ultimo elemento: il valore, o la DIFFERENZA se si è in DIF */
+            for (var q = 1; q < vals[k]; q++) { if (inDiff) corrente += passoDiff; y.push(corrente); }
             continue;
           }
           if (tipi[k] === 'diff') {
-            if (corrente === null) { corrente = vals[k]; }
-            else corrente = corrente + vals[k];
+            corrente = (corrente === null ? (ultimoY || 0) : corrente) + vals[k];
+            inDiff = true; passoDiff = vals[k];
           } else {
+            inDiff = false;
             /* un valore normale dopo una serie DIF è il CONTROLLO: deve
                coincidere con quello già calcolato, e se coincide non si
                aggiunge due volte. È il controllo di integrità che il formato
                prevede e che quasi nessun lettore fa. */
-            if (corrente !== null && k > 0 && tipi[k - 1] === 'diff' &&
-                Math.abs(vals[k] - corrente) < 1e-6) { continue; }
             corrente = vals[k];
+            if (k === 0 && fineDiff) continue;   /* dopo una riga finita in DIF: è l'ultimo valore, già presente */
           }
           y.push(corrente);
         }
-        ultimoY = corrente;
+        ultimoY = corrente; fineDiff = inDiff;
         if (x.length === 0) x.push(xr);
       });
       /* le x si ricostruiscono dall'intervallo dichiarato: è così che il
@@ -158,7 +161,7 @@
       x = [];
       if (isFinite(primo) && isFinite(ultimo) && N > 1) {
         var passo = (ultimo - primo) / (N - 1);
-        for (var j = 0; j < N; j++) x.push((primo + passo * j) * fattoreX);
+        for (var j = 0; j < N; j++) x.push(primo + passo * j);
       } else {
         for (var j2 = 0; j2 < N; j2++) x.push(j2);
       }
@@ -174,6 +177,10 @@
       });
     }
     if (!x.length) return null;
+    /* NMR in hertz → ppm; IR in micrometri → cm⁻¹: le tabelle qui sotto ragionano in ppm e cm⁻¹ */
+    var tipoD = (meta.DATATYPE || '').toUpperCase(), uX = (meta.XUNITS || '').toUpperCase(), nu0 = parseFloat(meta.OBSERVEFREQUENCY);
+    if (/NMR/.test(tipoD) && /^HZ|HERTZ/.test(uX) && nu0 > 0) { x = x.map(function (v) { return v / nu0; }); meta.XUNITS = 'PPM'; }
+    else if (/INFRARED/.test(tipoD) && /MICROM/.test(uX)) { x = x.map(function (v) { return 1e4 / v; }); meta.XUNITS = '1/CM'; }
     return {
       formato: 'JCAMP-DX', x: x, y: y,
       titolo: meta.TITLE || '', tipo: (meta.DATATYPE || '').toUpperCase(),
@@ -190,6 +197,8 @@
     var x = [], y = [];
     String(testo).split(/\r?\n/).forEach(function (r) {
       if (/^\s*(#|\/\/|;)/.test(r)) return;
+      /* virgola DECIMALE: se le colonne sono separate da spazi, tabulazioni o punto e virgola */
+      if (/\d,\d/.test(r) && /[;\t]|\d\s+[-+.\d]/.test(r.trim()) && !/,\s/.test(r)) r = r.replace(/(\d),(?=\d)/g, '$1.');
       var p = r.trim().split(/[,;\t\s]+/).filter(function (q) { return q !== ''; });
       if (p.length < 2) return;
       var a = parseFloat(p[0]), b = parseFloat(p[1]);
@@ -205,6 +214,8 @@
     if (/##\s*(TITLE|JCAMP)/i.test(testo)) {
       var j = leggiJCAMP(testo);
       if (j) return j;
+      /* NTUPLES (FID, più pagine): non è gestito, e le sue righe lette come «due colonne» darebbero una curva falsa */
+      if (/##\s*(NTUPLES|DATA\s*TABLE)/i.test(testo)) return null;
     }
     return leggiColonne(testo);
   }
@@ -345,9 +356,9 @@
     [1850, 1740, 'C=O',  t('cloruro acilico o anidride (due bande)',
                            'acyl chloride or anhydride (two bands)')],
     /* allargata a 1760 per il lattame β della tabella di riferimento */
-    [1760, 1735, 'C=O',  t('estere o lattame β', 'ester or β-lactam')],
-    [1740, 1720, 'C=O',  t('aldeide', 'aldehyde')],
-    [1725, 1700, 'C=O',  t('chetone', 'ketone')],
+    [1760, 1715, 'C=O',  t('estere (coniugato fino a 1715) o lattame β', 'ester (conjugated down to 1715) or β-lactam')],
+    [1740, 1685, 'C=O',  t('aldeide (coniugata fino a 1685)', 'aldehyde (conjugated down to 1685)')],
+    [1725, 1665, 'C=O',  t('chetone (coniugato fino a 1665)', 'ketone (conjugated down to 1665)')],
     /* allargata a 1725: la tabella di riferimento dà l'acido a 1700–1725, e
        fermandosi a 1720 una banda a 1723 non lo proponeva */
     [1725, 1680, 'C=O',  t('acido carbossilico', 'carboxylic acid')],
@@ -443,6 +454,8 @@
     var passi = [];
     for (var i = 1; i < x.length; i++) passi.push(Math.abs(x[i] - x[i - 1]));
     var med = mediana(passi);
+    /* passo rigorosamente costante su tanti punti: è un campionamento, anche se il passo è largo (UV ogni 1, 2 o 5 nm) */
+    if (x.length >= 40 && passi.every(function (v) { return Math.abs(v - med) <= 1e-3 * med; })) return false;
     if (med >= 0.9) return true;
     var dev = mediana(passi.map(function (v) { return Math.abs(v - med); }));
     return med > 0 && dev > med * 0.5;
@@ -460,7 +473,7 @@
     /* una lista di picchi con m/z interi è uno spettro di massa: è la forma in
        cui gli spettri di massa circolano quasi sempre */
     if (eListaDiPicchi(spettro.x) && max > 20 && min >= 0) return 'ms';
-    if (min >= 350 && max <= 4500) return 'ir';
+    if (min >= 350 && max > 1000 && max <= 4500) return 'ir';
     if (min >= -2 && max <= 15) return 'nmr';
     if (min >= 180 && max <= 900) return 'uv';
     if (max > 4500) return 'ms';
@@ -473,7 +486,10 @@
     var tipo = tipoDa(spettro, opz.tipo);
     /* L'IR si misura in trasmittanza: i picchi puntano in GIÙ. Cercare massimi
        su una trasmittanza vorrebbe dire trovare il fondo, non le bande. */
-    var versoIlBasso = (tipo === 'ir' && /TRANSMITTANCE|%T/i.test(spettro.unitaY || '')) ||
+    var uy = String(spettro.unitaY || '').trim(), yMax = Math.max.apply(null, spettro.y), yMin = Math.min.apply(null, spettro.y);
+    /* senza unità dichiarata: se la mediana sta nella metà alta, la linea di base è in alto e le bande scendono */
+    var versoIlBasso = (tipo === 'ir' && (/TRANSM|%\s*T|^T$/i.test(uy) ||
+                        (!/ABS|^A$/i.test(uy) && spettro.y.length >= 30 && mediana(spettro.y) > (yMax + yMin) / 2))) ||
                        (opz.versoIlBasso === true);
     var lista = eListaDiPicchi(spettro.x);
     var r;
@@ -528,10 +544,10 @@
       /* l'integrazione: l'area sotto ogni picco, normalizzata al più piccolo.
          È il numero che in un protone si legge davvero. */
       var aree = esito.picchi.map(function (p) {
-        var a = 0;
-        for (var k = Math.max(0, p.i - 6); k < Math.min(spettro.x.length, p.i + 7); k++) {
-          a += Math.max(0, spettro.y[k] - r.base[k]);
-        }
+        var a = 0, lim = Math.max(0.01 * (spettro.y[p.i] - r.base[p.i]), 2 * (r.sigma || 0)), k;
+        /* si integra finché il segnale resta sopra l'1 % dell'altezza (o due volte il rumore), da una parte e dall'altra */
+        for (k = p.i; k >= 0 && spettro.y[k] - r.base[k] > lim; k--) a += spettro.y[k] - r.base[k];
+        for (k = p.i + 1; k < spettro.x.length && spettro.y[k] - r.base[k] > lim; k++) a += spettro.y[k] - r.base[k];
         return { x: p.x, area: a };
       });
       var minArea = aree.reduce(function (m, v) {
@@ -1037,7 +1053,7 @@ t('Non deduce la struttura. Un insieme di bande è compatibile con molte ' +
     /* l'IR si guarda con i numeri d'onda che DECRESCONO: è la convenzione, e
        disegnarlo al contrario rende lo spettro irriconoscibile a chi lo sa
        leggere */
-    var invertiX = (an && an.tipo === 'ir');
+    var invertiX = (an && (an.tipo === 'ir' || an.tipo === 'nmr'));
     var mx = 44, my = 22;
     function px(v) {
       var f = (v - xmin) / (xmax - xmin);

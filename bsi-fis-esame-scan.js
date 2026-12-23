@@ -94,6 +94,8 @@
         continue;
       }
       var m = r.match(APRE);
+      /* «…a 40°.» a capo «Calcolare la gittata.»: finché il problema aperto non ha ancora una domanda, la riga lo continua */
+      if (m && !m[1] && cur && !/\?|\b(?:calcol|determin|trov|risolv|stabili|discut|verific|quant|qual)/i.test(cur.testo)) { cur.testo += ' ' + r.trim(); continue; }
       if (m) {
         if (cur) problemi.push(cur);
         num++;
@@ -144,6 +146,7 @@
       tipo: r.tipo, titolo: r.titolo || (F.tt ? F.tt(cat.et) : cat.et[0]),
       passi: r.passi || [], risultati: r.risultati || [],
       dati: (r.dati && r.dati.dati) ? r.dati.dati : {},
+      origine: (r.dati && r.dati.origine) ? r.dati.origine : {},
       alternative: (r.alternative || []).filter(function (a) { return a && a.materia === 'fisica' && a.id !== r.tipo; }).slice(0, 4)
     };
   }
@@ -355,7 +358,7 @@
   function stile() { if (D.getElementById('fsS-css')) return; var s = D.createElement('style'); s.id = 'fsS-css'; s.textContent = CSS; D.head.appendChild(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
-  function fmtv(v) { if (typeof v !== 'number' || !isFinite(v)) return String(v); var a = Math.abs(v); return (a >= 1e-3 && a < 1e6) || v === 0 ? String(+v.toPrecision(5)) : v.toExponential(3); }
+  function fmtv(v) { if (typeof v === 'number' && !isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—'; if (typeof v !== 'number') return String(v); var a = Math.abs(v); return (a >= 1e-3 && a < 1e6) || v === 0 ? String(+v.toPrecision(5)) : v.toExponential(3); }
   function datiTxt(d) { var ks = Object.keys(d || {}); if (!ks.length) return ''; return ks.map(function (k) { return k + '=' + fmtv(d[k]); }).join('  ·  '); }
 
   function renderSoluzione(box, sol) {
@@ -368,7 +371,12 @@
         h += '<div class="fsS-ris">' + t('Risultati: ', 'Results: ') +
           sol.risultati.map(function (r) { return esc(r.nome) + ' = ' + fmtv(r.v) + (r.u ? ' ' + esc(r.u) : ''); }).join('  ·  ') + '</div>';
       }
-      if (sol.dati && Object.keys(sol.dati).length) h += '<div class="fsS-dati">' + t('Dati letti: ', 'Read data: ') + esc(datiTxt(sol.dati)) + '</div>';
+      if (sol.dati && Object.keys(sol.dati).length) {
+        var or = sol.origine || {}, letti = {}, supposti = {};
+        Object.keys(sol.dati).forEach(function (k) { if (or[k] === 'predefinito') supposti[k] = sol.dati[k]; else if (or[k] !== 'assente') letti[k] = sol.dati[k]; });
+        if (Object.keys(letti).length) h += '<div class="fsS-dati">' + t('Dati letti: ', 'Read data: ') + esc(datiTxt(letti)) + '</div>';
+        if (Object.keys(supposti).length) h += '<div class="fsS-nota" style="color:#ff8a80">⚠ ' + t('Valori NON trovati nella traccia, messi d’ufficio: ', 'Values NOT found in the trace, filled in by default: ') + esc(datiTxt(supposti)) + t('. I risultati che ne dipendono non sono quelli del tuo problema: aggiungi il dato al testo e premi «Risolvi».', '. Results that depend on them are not those of your problem: add the datum to the text and press “Solve”.') + '</div>';
+      }
     } else {
       h += '<div class="fsS-nota">' + t('Il motore esatto non ha riconosciuto questa traccia: aprine il testo nel «Risolutore dei problemi» scegliendo il tipo, oppure chiedi a Spectra dalla chat. La categoria qui sopra resta indicativa.',
         'The exact engine did not recognise this trace: open its text in the “Problem solver” choosing the type, or ask Spectra in the chat. The category above is indicative.') + '</div>';
@@ -402,7 +410,10 @@
         ar.appendChild(F.el('span', { 'class': 'fsS-nota', style: 'margin:0', testo: t('Non è questo? Prova: ', 'Not this one? Try: ') }));
         s.alternative.forEach(function (a) {
           ar.appendChild(F.el('button', { 'class': 'fsS-alt', type: 'button', testo: a.nome, onclick: function () {
-            var alt = risolviId(a.id, s.dati) || risolviProblema(espr.value);
+            /* i dati si rileggono dal testo per il NUOVO modello: le stesse sigle (T, m, V…) altrove vogliono dire altro */
+            var A = g.BSIAssistente, ef = EF(), md = ((ef && ef.MODELLI) || []).filter(function (m) { return m.id === a.id; })[0], est = md && A && A.estraiDati ? A.estraiDati(espr.value, md) : null;
+            var alt = risolviId(a.id, est ? est.dati : s.dati) || risolviProblema(espr.value);
+            if (est) alt.origine = est.origine;
             alt.alternative = s.alternative; alt.risolta = true; mostraSol(alt);
           } }));
         });

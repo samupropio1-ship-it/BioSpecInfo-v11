@@ -50,14 +50,16 @@
   function xEq(S, y, xmax) { var lo = 0, hi = xmax || 1; for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (yEq(S, m) < y) lo = m; else hi = m; } return (lo + hi) / 2; }
   /* McCabe-Thiele con alimentazione liquida satura (q = 1): gradini dalla testa */
   function mccabe(S, xD, xB, zF, R) {
+    if (!(xB < zF && zF < xD)) return { gradini: [], piatti: NaN, incoerente: true, az: azeotropo(S) };
     var az = azeotropo(S), xmax = az ? az.x : 1, rett = function (x) { return R / (R + 1) * x + xD / (R + 1); }, yF = rett(zF), esau = function (x) { return xB + (yF - xB) / (zF - xB) * (x - xB); };
     var gradini = [], x = xD, y = xD, n = 0;
-    while (n < 80) {
+    while (n < 400) {
       var xn = xEq(S, y, xmax); gradini.push([x, y, xn, y]); n++;
       if (xn <= xB) break;
       if (Math.abs(xn - x) < 1e-6) { return { gradini: gradini, piatti: Infinity, pinch: true, az: az }; }
       var yn = xn >= zF ? rett(xn) : esau(xn); gradini.push([xn, y, xn, yn]); x = xn; y = yn;
     }
+    if (x > xB && gradini[gradini.length - 1][2] > xB) return { gradini: gradini.slice(0, 160), piatti: Infinity, pinch: true, az: az };
     return { gradini: gradini, piatti: n, az: az, alimentazione: gradini.filter(function (g, i) { return i % 2 === 0; }).findIndex(function (g) { return g[2] < zF; }) + 1 };
   }
   /* volatilita' relativa media e riflusso minimo (Underwood, q = 1), Fenske */
@@ -98,7 +100,7 @@
     function calcola() {
       var S = SISTEMI[st.s]; M = mccabe(S, st.xD, st.xB, st.zF, st.R); n = 0; ctl.sveglia();
       var a = alfaMedia(S), Rmin = riflussoMinimo(a, st.xD, st.zF), Nmin = fenske(a, st.xD, st.xB);
-      info.innerHTML = (M.pinch ? '⚠ <b>' + t('Separazione impossibile', 'Separation impossible') + '</b>: ' + (M.az && st.xD > M.az.x ? t('x_D supera l’azeotropo (', 'x_D is beyond the azeotrope (') + fmt(M.az.x) + t('): nessuna colonna ci arriva.', '): no column gets there.') : t('il riflusso è sotto il minimo: i gradini si bloccano (punto di pinch).', 'reflux is below the minimum: the steps stall (pinch point).')) : t('Piatti teorici: ', 'Theoretical stages: ') + '<b class="bsiFX-num">' + M.piatti + '</b> (' + t('compreso il ribollitore', 'including the reboiler') + ')') + '<br>' + (S.vl ? '' : t('Volatilità relativa media ', 'Mean relative volatility ') + 'α = ' + fmt(a) + ' · ' + t('riflusso minimo (Underwood) ', 'minimum reflux (Underwood) ') + 'R_min = <b>' + fmt(Rmin) + '</b> · ' + t('piatti minimi a riflusso totale (Fenske) ', 'minimum stages at total reflux (Fenske) ') + 'N_min = <b>' + fmt(Nmin) + '</b><br>') + t('Più riflusso = meno piatti ma più energia al ribollitore: di solito si lavora a R ≈ 1,2–1,5 R_min.', 'More reflux = fewer stages but more reboiler energy: one usually works at R ≈ 1.2–1.5 R_min.');
+      info.innerHTML = M.incoerente ? '⚠ ' + t('Composizioni incoerenti: deve essere x_B < z_F < x_D.', 'Inconsistent compositions: x_B < z_F < x_D is required.') : (M.pinch ? '⚠ <b>' + t('Separazione impossibile', 'Separation impossible') + '</b>: ' + (M.az && st.xD > M.az.x ? t('x_D supera l’azeotropo (', 'x_D is beyond the azeotrope (') + fmt(M.az.x) + t('): nessuna colonna ci arriva.', '): no column gets there.') : t('il riflusso è sotto il minimo: i gradini si bloccano (punto di pinch).', 'reflux is below the minimum: the steps stall (pinch point).')) : t('Piatti teorici: ', 'Theoretical stages: ') + '<b class="bsiFX-num">' + M.piatti + '</b> (' + t('compreso il ribollitore', 'including the reboiler') + ')') + '<br>' + (S.vl ? '' : t('Volatilità relativa media ', 'Mean relative volatility ') + 'α = ' + fmt(a) + ' · ' + t('riflusso minimo (Underwood) ', 'minimum reflux (Underwood) ') + 'R_min = <b>' + fmt(Rmin) + '</b> · ' + t('piatti minimi a riflusso totale (Fenske) ', 'minimum stages at total reflux (Fenske) ') + 'N_min = <b>' + fmt(Nmin) + '</b><br>') + t('Più riflusso = meno piatti ma più energia al ribollitore: di solito si lavora a R ≈ 1,2–1,5 R_min.', 'More reflux = fewer stages but more reboiler energy: one usually works at R ≈ 1.2–1.5 R_min.');
     }
     var ctl = F.anima(cv, function (dt) {
       n = Math.min(M.gradini.length, n + dt * 6);
@@ -127,7 +129,12 @@
     var cv = F.tela(G.dx, 0.6);
     function disegna() {
       var S = SISTEMI[st.s], fr = [], xw = [], xd = [];
-      for (var i = 0; i <= 120; i++) { var x = st.xF * (1 - i / 121), W = rayleigh(S, st.xF, x), dist = 1 - W; if (dist > 0.97) break; fr.push(dist * 100); xw.push(x); xd.push(dist > 1e-6 ? (st.xF - W * x) / dist : yEq(S, st.xF)); }
+      /* dx/d(ln W) = y − x, integrata a passi uguali di frazione distillata (Runge-Kutta): vale anche vicino e oltre l'azeotropo */
+      var x = st.xF, der = function (u) { return yEq(S, u) - u; };
+      for (var i = 0; i <= 97; i++) {
+        var W = 1 - i / 100; fr.push(i); xw.push(x); xd.push(i ? (st.xF - W * x) / (1 - W) : yEq(S, st.xF));
+        var hL = Math.log((W - 0.01) / W) / 4; for (var j = 0; j < 4; j++) { var k1 = der(x), k2 = der(x + hL * k1 / 2), k3 = der(x + hL * k2 / 2), k4 = der(x + hL * k3); x += hL * (k1 + 2 * k2 + 2 * k3 + k4) / 6; }
+      }
       F.grafico(cv, { serie: [{ x: fr, y: xw, col: '#ff8a80', larg: 2.2, etich: ['residuo nel pallone', 'residue in the flask'] }, { x: fr, y: xd, col: '#5eead4', larg: 2.2, etich: ['distillato raccolto (media)', 'collected distillate (average)'] }], xl: ['frazione distillata (%)', 'fraction distilled (%)'], yl: ['frazione molare del più volatile', 'mole fraction of the more volatile'], ymin: 0, ymax: 1, legenda: [{ col: '#ff8a80', etich: ['residuo', 'residue'] }, { col: '#5eead4', etich: ['distillato', 'distillate'] }] });
       var k = fr.findIndex(function (v) { return v >= 50; });
       info.innerHTML = 'ln(W/F) = −∫ dx/(y − x) ' + t('(equazione di Rayleigh)', '(Rayleigh equation)') + '<br>' + t('Distillando metà della miscela il distillato contiene ', 'Distilling half of the mixture the distillate contains ') + '<b class="bsiFX-num">' + fmt((k >= 0 ? xd[k] : xd[xd.length - 1]) * 100) + ' %</b> ' + t('del più volatile, il residuo ', 'of the more volatile, the residue ') + fmt((k >= 0 ? xw[k] : xw[xw.length - 1]) * 100) + ' %.<br>' + t('Una sola distillazione separa poco: una colonna equivale a molte distillazioni in serie (i piatti di McCabe-Thiele).', 'A single distillation separates little: a column is equivalent to many distillations in series (the McCabe-Thiele stages).');

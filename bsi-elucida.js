@@ -140,7 +140,7 @@
   var M2 = [
     ['Cl', 32.5, 'un cloro', 'one chlorine'],
     ['Cl₂', 65.0, 'due clori (e un M+4 a ~10,6 %)', 'two chlorines (plus M+4 at ~10.6%)'],
-    ['Br', 97.3, 'un bromo (M e M+2 quasi uguali)', 'one bromine (M and M+2 nearly equal)'],
+    ['Br', 97.3, 'un bromo (M e M+2 quasi uguali), oppure tre clori se c’è anche M+4 a ~31 %', 'one bromine (M and M+2 nearly equal), or three chlorines if M+4 at ~31% is also present'],
     ['Br₂', 195, 'due bromi', 'two bromines'],
     ['S', 4.4, 'uno zolfo', 'one sulfur'],
     ['Si', 3.4, 'un silicio', 'one silicon']
@@ -192,7 +192,7 @@
     [73, 'COOC₂H₅',  'etossicarbonile'],
     [77, 'C₆H₅',     'fenile — aromatici monosostituiti'],
     [79, 'Br',       'bromo'],
-    [81, 'HBr',      'acido bromidrico'],
+    [80, 'HBr',      'acido bromidrico'],
     [91, 'C₇H₇',     'tropilio — benzilici (è un FRAMMENTO, non una perdita)'],
     [127,'I',        'iodio'],
     [128,'HI',       'acido iodidrico']
@@ -229,7 +229,7 @@
      ═════════════════════════════════════════════════════════════════════════ */
   var INTERVALLI_C = [
     [205, 225, 'C=O chetone', 'ketone C=O'],
-    [195, 205, 'C=O aldeide / chetone arilico', 'aldehyde / aryl ketone C=O'],
+    [185, 205, 'C=O aldeide / chetone arilico o coniugato', 'aldehyde / aryl or conjugated ketone C=O'],
     [165, 185, 'C=O acido, estere o ammide', 'acid, ester or amide C=O'],
     [155, 170, 'C aromatico legato a O o N; C=N', 'aromatic C–O/N; C=N'],
     [140, 160, 'C aromatico sostituito; C del furano in α all’O',
@@ -239,6 +239,7 @@
                'shielded aromatic/alkenic C; nitrile; furan β-C'],
     [100, 115, 'C aromatico molto schermato (orto/para a O o N); =CH₂',
                'strongly shielded aromatic C; =CH₂'],
+    [88, 112, 'C acetalico (O–C–O)', 'acetal C (O–C–O)'],
     [70, 90,  'C–O di etere/alcol secondario o terziario; C di alchino',
               'ether/secondary or tertiary alcohol C–O; alkyne C'],
     [55, 75,  'C–O primario (CH₂–O, CH₃–O)', 'primary C–O'],
@@ -252,7 +253,7 @@
     [9.0, 10.5, 'H aldeidico', 'aldehyde H'],
     [10.0, 13.5, 'H di acido carbossilico (largo, scambiabile)',
                  'carboxylic acid H (broad, exchangeable)'],
-    [6.5, 8.5, 'H aromatico o eteroaromatico', 'aromatic or heteroaromatic H'],
+    [6.5, 9.0, 'H aromatico o eteroaromatico', 'aromatic or heteroaromatic H'],
     [5.8, 7.0, 'H del furano in β; H vinilico coniugato',
                'furan β-H; conjugated vinylic H'],
     [4.5, 6.5, 'H vinilico; H–C–O di estere allilico', 'vinylic H; allylic ester H–C–O'],
@@ -468,11 +469,16 @@
         nota: (F && F.conta.C)
           ? (c13.length < F.conta.C
              ? t('meno dei ' + F.conta.C + ' carboni della formula: ci sono carboni ' +
-                 'EQUIVALENTI, quindi un elemento di simmetria',
+                 'EQUIVALENTI (per simmetria o per rotazione rapida, come i tre CH₃ di un terz-butile) ' +
+                 'oppure segnali sovrapposti',
                  'fewer than the ' + F.conta.C + ' carbons in the formula: there are ' +
-                 'EQUIVALENT carbons, hence a symmetry element')
-             : t('quanti i carboni della formula: nessuna equivalenza',
-                 'as many as the formula’s carbons: no equivalence'))
+                 'EQUIVALENT carbons (by symmetry or fast rotation, like the three CH₃ of a tert-butyl) ' +
+                 'or overlapping signals')
+             : c13.length === F.conta.C
+             ? t('quanti i carboni della formula: nessuna equivalenza',
+                 'as many as the formula’s carbons: no equivalence')
+             : t('PIÙ dei ' + F.conta.C + ' carboni della formula: c’è un solvente, un’impurezza o la formula è sbagliata',
+                 'MORE than the ' + F.conta.C + ' carbons in the formula: a solvent, an impurity, or a wrong formula'))
           : ''
       });
     }
@@ -497,7 +503,7 @@
                  classi: classiPer(s.ppm, INTERVALLI_H) };
       });
       var tot = 0, noti = 0;
-      h1.forEach(function (s) { if (isFinite(s.nH)) { tot += s.nH; noti++; } });
+      h1.forEach(function (s) { if (s.nH != null && isFinite(s.nH)) { tot += s.nH; noti++; } });
       if (noti === h1.length && tot > 0) {
         r.protoniTotali = tot;
         r.deduzioni.push({

@@ -77,7 +77,7 @@
                'Describe the domain as normal (or in polar coordinates, with dx dy = ρ dρ dθ) and reduce to two nested single integrals (reduction formulas).'],
       grafico: 'superficie' },
     { id: 'forma-differenziale', et: ['Forma differenziale', 'Differential form'],
-      re: /forma\s+differenziale|chiusa\s+ed?\s+esatta|\bprimitiv|integrale\s+curvilineo|campo\s+(vettoriale|conservativo)/i,
+      re: /forma\s+differenziale|chiusa\s+ed?\s+esatta|integrale\s+curvilineo|campo\s+(vettoriale|conservativo)/i,
       metodo: ['Si verifica se è chiusa (∂M/∂y = ∂N/∂x); su un dominio semplicemente connesso è anche esatta, se ne trova il potenziale U; l’integrale curvilineo si calcola lungo la curva o, se esatta, come U(fine) − U(inizio).',
                'Check if closed (∂M/∂y = ∂N/∂x); on a simply connected domain it is exact, find the potential U; the line integral is computed along the curve or, if exact, as U(end) − U(start).'],
       grafico: 'campo' },
@@ -112,7 +112,7 @@
                'Impose the existence of each piece: argument ≥ 0 under an even-index root, argument > 0 in a logarithm, denominator ≠ 0, argument in [−1, 1] for arcsine/arccosine; the intersection of the conditions is the domain, written as a union of intervals.'],
       grafico: 'nessuno' },
     { id: 'integrale', et: ['Integrale', 'Integral'],
-      re: /calcolare[^]*integrale|integrale\s+(indefinito|definito|improprio|generalizzato)|primitiva\s+di/i,
+      re: /calcolare[^]*integrale|integrale\s+(indefinito|definito|improprio|generalizzato)|primitiv[ae]\s+di/i,
       metodo: ['Si sceglie la tecnica (sostituzione, per parti, fratti semplici) e si calcola la primitiva; per il definito si applica la formula fondamentale; per l’improprio si studia la convergenza.',
                'Choose the technique (substitution, by parts, partial fractions) and compute the antiderivative; for definite integrals apply the fundamental theorem; for improper ones study convergence.'],
       grafico: 'nessuno' }
@@ -152,7 +152,7 @@
       .replace(/[−]/g, '-')      /* meno unicode → - */
       .replace(/[·⋅]/g, '*')/* · ⋅ → * */
       .replace(/\bX\b(?=\s*\n|\s*[∞n])/g, 'Σ') /* la X isolata da Σ nell'estrazione */
-      .replace(/6=/g, '≠')
+      .replace(/([A-Za-zα-ωΑ-Ω\d)\]])[ \t]+6=/g, '$1 ≠')
       .replace(/[ \t]{2,}/g, ' ')
       .replace(/[ \t]+$/gm, '')
       .trim();
@@ -192,9 +192,9 @@
   function lagrangeNum(f, vincolo) {
     var G = parametrizza(vincolo), phi = function (u) { var p = G.p(u); return f(p[0], p[1]); };
     var dphi = function (u) { var h = 1e-6; return (phi(u + h) - phi(u - h)) / (2 * h); };
-    var us = zeriDi(dphi, G.a, G.b - (G.periodica ? (G.b - G.a) / 2880 : 0), 2880);
-    if (!G.periodica) { us.push(G.a); us.push(G.b); }
-    var punti = [];
+    var bordo = G.periodica ? (G.b - G.a) / 5760 : 0, us = zeriDi(dphi, G.a - bordo, G.b + bordo, 2880);
+    if (!G.periodica && !vincolo.intera) { us.push(G.a); us.push(G.b); }
+    var punti = [], scalaF = us.reduce(function (a, u) { var w = Math.abs(phi(u)); return isFinite(w) && w > a ? w : a; }, 0);
     us.forEach(function (u) {
       var p = G.p(u), x = p[0], y = p[1], z = f(x, y);
       if (!isFinite(z)) return;
@@ -202,6 +202,8 @@
       var lam = ng > 1e-12 ? (gf[0] * gg[0] + gf[1] * gg[1]) / ng : NaN;
       /* dedup di punti vicini */
       if (punti.some(function (q) { return Math.hypot(q.x - x, q.y - y) < 1e-4; })) return;
+      /* su una retta intera: dove f è piatta solo per i limiti dei numeri di macchina (e^(−x²) lontano) non c'è un punto stazionario */
+      if (vincolo.intera && Math.abs(phi(u + 0.01) - z) + Math.abs(phi(u - 0.01) - z) <= 1e-9 * scalaF) return;
       punti.push({ x: +x.toPrecision(10), y: +y.toPrecision(10), z: z, lam: lam, u: u });
     });
     if (!punti.length) return { punti: [], max: null, min: null };
@@ -229,18 +231,41 @@
       .trim();
   }
 
-  /* vincolo dal testo: cerchio x²+y²=R, ellisse x²/a²+y²/b²=1, retta ax+by=c */
+  /* vincolo dal testo, «primo membro = secondo membro»: cerchio, ellisse (anche non centrati nell'origine) o retta.
+     Si leggono i coefficienti di g = A x² + B y² + D x + E y + K dai valori in cinque punti e si controllano
+     in altri; se g non ha questa forma si restituisce null. */
   function parseVincolo(s) {
-    s = String(s || ''); var m;
-    if ((m = /x\s*\^?\s*2\s*\+\s*y\s*\^?\s*2\s*=\s*([0-9]+(?:\.[0-9]+)?)/i.exec(s))) { var R2 = parseFloat(m[1]); if (R2 > 0) return { tipo: 'cerchio', cx: 0, cy: 0, r: Math.sqrt(R2) }; }
-    if ((m = /x\s*\^?\s*2\s*\/\s*([0-9]+(?:\.[0-9]+)?)\s*\+\s*y\s*\^?\s*2\s*\/\s*([0-9]+(?:\.[0-9]+)?)\s*=\s*1\b/i.exec(s))) { var a2 = parseFloat(m[1]), b2 = parseFloat(m[2]); if (a2 > 0 && b2 > 0) return { tipo: 'ellisse', cx: 0, cy: 0, a: Math.sqrt(a2), b: Math.sqrt(b2) }; }
-    if ((m = /(-?\d*(?:\.\d+)?)\s*\*?\s*x\s*([+-]\s*\d*(?:\.\d+)?)\s*\*?\s*y\s*=\s*(-?\d+(?:\.\d+)?)/i.exec(s))) {
-      var sa = m[1].replace(/\s/g, ''), sb = m[2].replace(/\s/g, '');
-      var a = sa === '' || sa === '+' ? 1 : sa === '-' ? -1 : parseFloat(sa);
-      var b = sb === '+' ? 1 : sb === '-' ? -1 : parseFloat(sb);
-      var c = parseFloat(m[3]);
-      if (isFinite(a) && isFinite(b) && isFinite(c) && (a || b)) return { tipo: 'retta', a: a, b: b, c: c, s0: -20, s1: 20 };
+    s = String(s || '').replace(/[−–]/g, '-').replace(/²/g, '^2').trim();
+    if (/[<>≤≥]/.test(s)) return null;
+    var lati = s.split('='); if (lati.length !== 2) return null;
+    var PAR = '(?!sqrt|sin|cos|tan|exp|log|abs)[A-Za-zà-ù]{3,}';
+    var sx = lati[0].replace(new RegExp('^[\\s\\S]*(?:[:;]|(?:^|\\s)' + PAR + '\\s)'), '').trim(), dx = lati[1].replace(new RegExp('(?:[,;:]|\\.(?!\\d)|\\s[A-Za-zà-ù]{3,}|\\s+e\\s)[\\s\\S]*$'), '').trim();
+    var A, B, D1, E1, K;
+    if (C) {
+      var h, k; try { h = C.compila(C.leggi(sx)); k = C.compila(C.leggi(dx)); } catch (e) { return null; }
+      var g1 = function (x, y) { try { return h({ x: x, y: y }) - k({ x: x, y: y }); } catch (e) { return NaN; } };
+      K = g1(0, 0); A = (g1(1, 0) + g1(-1, 0)) / 2 - K; D1 = (g1(1, 0) - g1(-1, 0)) / 2; B = (g1(0, 1) + g1(0, -1)) / 2 - K; E1 = (g1(0, 1) - g1(0, -1)) / 2;
+      if (![[2, 3], [-1.7, 0.6], [0.3, -2.9], [3.1, 1.9]].every(function (p) { var a = g1(p[0], p[1]), b = A * p[0] * p[0] + B * p[1] * p[1] + D1 * p[0] + E1 * p[1] + K; return Math.abs(a - b) <= 1e-9 * (1 + Math.abs(a) + Math.abs(b)); })) return null;
+    } else {
+      /* senza il motore simbolico: somma di termini c x², c y², c x, c y, c */
+      var co = { x2: 0, y2: 0, x: 0, y: 0, k: 0 }, ok = true;
+      [[sx, 1], [dx, -1]].forEach(function (L) {
+        var tt = L[0].replace(/\s/g, '').replace(/^([^+-])/, '+$1'), re = /([+-])(?:(\d+(?:\.\d+)?)\*?)?(?:([xy])(\^2)?)?(?:\/(\d+(?:\.\d+)?))?/g, m, letti = '';
+        while ((m = re.exec(tt)) && m[0].length > 1) { letti += m[0]; co[m[3] ? m[3] + (m[4] ? '2' : '') : 'k'] += L[1] * (m[1] === '-' ? -1 : 1) * (m[2] ? +m[2] : 1) / (m[5] ? +m[5] : 1); }
+        if (letti !== tt) ok = false;
+      });
+      if (!ok) return null; A = co.x2; B = co.y2; D1 = co.x; E1 = co.y; K = co.k;
     }
+    function pulito(v) { return Math.abs(v) < 1e-12 ? 0 : +v.toPrecision(13); }
+    A = pulito(A); B = pulito(B); D1 = pulito(D1); E1 = pulito(E1); K = pulito(K);
+    var testo = sx + ' = ' + dx;
+    if (A * B > 0) {
+      var cx = D1 ? -D1 / (2 * A) : 0, cy = E1 ? -E1 / (2 * B) : 0, r = A * cx * cx + B * cy * cy - K;
+      if (!(r / A > 0)) return null;
+      if (A === B) return { tipo: 'cerchio', cx: cx, cy: cy, r: Math.sqrt(r / A), testo: testo };
+      return { tipo: 'ellisse', cx: cx, cy: cy, a: Math.sqrt(r / A), b: Math.sqrt(r / B), testo: testo };
+    }
+    if (!A && !B && (D1 || E1)) return { tipo: 'retta', a: D1, b: E1, c: K ? -K : 0, s0: -20, s1: 20, intera: true, testo: testo };
     return null;
   }
 
@@ -248,22 +273,40 @@
     if (!C) return null;
     var e, f; try { e = C.leggi(fTxt); f = C.compila(e); } catch (err) { return null; }
     var fn = function (x, y) { try { var v = f({ x: x, y: y }); return typeof v === 'number' ? v : NaN; } catch (er) { return NaN; } };
-    var res = lagrangeNum(fn, vinc); if (!res.punti.length) return null;
-    var gtxt = vinc.tipo === 'cerchio' ? ('x² + y² = ' + +(vinc.r * vinc.r).toFixed(6)) : vinc.tipo === 'ellisse' ? ('x²/' + +(vinc.a * vinc.a).toFixed(4) + ' + y²/' + +(vinc.b * vinc.b).toFixed(4) + ' = 1') : (fmt(vinc.a) + 'x + ' + fmt(vinc.b) + 'y = ' + fmt(vinc.c));
+    var res = lagrangeNum(fn, vinc), Gv = parametrizza(vinc), camp = [], ku;
+    for (ku = 0; ku <= 40; ku++) { var pv = Gv.p(vinc.intera ? -20 + ku : Gv.a + (Gv.b - Gv.a) * ku / 40), zv = fn(pv[0], pv[1]); if (isFinite(zv)) camp.push(zv); }
+    if (!camp.length) return null;
+    var cMin = Math.min.apply(null, camp), cMax = Math.max.apply(null, camp), costante = cMax - cMin <= 1e-10 * (1 + Math.abs(cMax));
+    /* su una retta intera il valore va confrontato con quelli lontani: il massimo o il minimo può non esistere */
+    var lontani = vinc.intera ? [1e2, 1e3, 1e4, 1e5].reduce(function (a, s) { return a.concat([s, -s]); }, []).map(function (s) { var p = Gv.p(s); return fn(p[0], p[1]); }) : [];
+    var haMax = !!res.max && !lontani.some(function (z) { return z > res.max.z + 1e-9 * (1 + Math.abs(res.max.z)); }), haMin = !!res.min && !lontani.some(function (z) { return z < res.min.z - 1e-9 * (1 + Math.abs(res.min.z)); });
+    if (!costante && !vinc.intera && !res.punti.length) return null;
+    var gtxt = vinc.testo ? esc(vinc.testo) : vinc.tipo === 'cerchio' ? ('x² + y² = ' + +(vinc.r * vinc.r).toFixed(6)) : vinc.tipo === 'ellisse' ? ('x²/' + +(vinc.a * vinc.a).toFixed(4) + ' + y²/' + +(vinc.b * vinc.b).toFixed(4) + ' = 1') : (fmt(vinc.a) + 'x + ' + fmt(vinc.b) + 'y = ' + fmt(vinc.c));
     var passi = [];
     passi.push({ titolo: t('Vincolo e metodo', 'Constraint and method'), html: t('Si cercano gli estremi di f sul vincolo g = 0, con ', 'Extrema of f on the constraint g = 0, with ') + '<b>' + gtxt + '</b>. ' + t('Condizione dei moltiplicatori di Lagrange: ∇f = λ∇g con g = 0.', 'Lagrange multipliers condition: ∇f = λ∇g with g = 0.') });
     try { passi.push({ titolo: t('Gradiente di f', 'Gradient of f'), html: '∇f = (' + C.html(C.deriva(e, 'x')) + ', ' + C.html(C.deriva(e, 'y')) + ')' }); } catch (er) { }
+    if (costante) {
+      passi.push({ titolo: t('f è costante sul vincolo', 'f is constant on the constraint'), html: t('In ogni punto del vincolo f vale ', 'At every point of the constraint f equals ') + '<b>' + fmt(camp[0]) + '</b>' + t(': tutti i punti sono insieme di massimo e di minimo.', ': every point is both a maximum and a minimum.') });
+      return { passi: passi, risultato: t('f costante = ', 'f constant = ') + fmt(camp[0]) };
+    }
+    if (!res.punti.length) {
+      passi.push({ titolo: t('Nessun punto stazionario', 'No stationary point'), html: t('Il sistema ∇f = λ∇g, g = 0 non ha soluzioni trovate sulla retta, che è illimitata: nessun massimo né minimo.', 'The system ∇f = λ∇g, g = 0 has no solutions found on the line, which is unbounded: no maximum or minimum.') });
+      return { passi: passi, risultato: t('nessun estremo sul vincolo', 'no extremum on the constraint') };
+    }
     passi.push({ titolo: t('Punti stazionari sul vincolo', 'Stationary points on the constraint'), html: '<div class="anEs-scroll"><table><tr><td><b>(x, y)</b></td><td><b>f</b></td><td><b>λ</b></td></tr>' + res.punti.map(function (p) { return '<tr><td>(' + fmt(p.x) + ', ' + fmt(p.y) + ')</td><td>' + fmt(p.z) + '</td><td>' + fmt(p.lam) + '</td></tr>'; }).join('') + '</table></div>' });
-    passi.push({ titolo: t('Estremi assoluti sul vincolo', 'Absolute extrema on the constraint'), html: t('Massimo ', 'Maximum ') + '<b>' + fmt(res.max.z) + '</b> ' + t('in', 'at') + ' (' + fmt(res.max.x) + ', ' + fmt(res.max.y) + ') · ' + t('minimo ', 'minimum ') + '<b>' + fmt(res.min.z) + '</b> ' + t('in', 'at') + ' (' + fmt(res.min.x) + ', ' + fmt(res.min.y) + ')' });
-    return { passi: passi, risultato: 'max ' + fmt(res.max.z) + ', min ' + fmt(res.min.z) };
+    passi.push({ titolo: t('Estremi assoluti sul vincolo', 'Absolute extrema on the constraint'), html: (haMax ? t('Massimo ', 'Maximum ') + '<b>' + fmt(res.max.z) + '</b> ' + t('in', 'at') + ' (' + fmt(res.max.x) + ', ' + fmt(res.max.y) + ')' : t('Massimo assoluto: non esiste', 'Absolute maximum: does not exist')) + ' · ' + (haMin ? t('minimo ', 'minimum ') + '<b>' + fmt(res.min.z) + '</b> ' + t('in', 'at') + ' (' + fmt(res.min.x) + ', ' + fmt(res.min.y) + ')' : t('minimo assoluto: non esiste', 'absolute minimum: does not exist')) + (haMax && haMin ? '' : t(' (la retta è illimitata e lontano f assume valori oltre quelli dei punti stazionari).', ' (the line is unbounded and far away f takes values beyond those at the stationary points).')) });
+    return { passi: passi, risultato: 'max ' + (haMax ? fmt(res.max.z) : t('non esiste', 'does not exist')) + ', min ' + (haMin ? fmt(res.min.z) : t('non esiste', 'does not exist')) };
   }
 
   function estremiSvolgimento(espr) {
     var R = RIS(); if (!R || !R.dueVariabili) return null;
-    var parti = String(espr).split(/\s*;\s*|\s+\bsu\b\s+|\s+con\s+vincolo\s+/i);
-    var fTxt = estraiFunzione(parti[0]) || parti[0].trim();
-    var vinc = (parti[1] ? parseVincolo(parti[1]) : null) || parseVincolo(espr);
-    if (vinc) { var L = lagrangeSvolgimento(fTxt, vinc); if (L) return L; }
+    var parti = String(espr).split(/\s*;\s*|\s+(?:con\s+(?:il\s+)?vincolo|sul?\s+vincolo|soggett[ao]\s+al?(?:\s+vincolo)?|su)\s*:?\s+/i);
+    var fTxt = soloEspressione(estraiFunzione(parti[0]) || parti[0].trim());
+    var conVincolo = !!parti[1] && /[=<>≤≥]/.test(parti[1]), vinc = conVincolo ? parseVincolo(parti[1]) : null, L = vinc ? lagrangeSvolgimento(fTxt, vinc) : null;
+    if (L) return L;
+    if (conVincolo) return { risultato: null, passi: [{ titolo: t('Vincolo non riconosciuto', 'Constraint not recognised'), html: t('Qui si risolvono i vincoli di uguaglianza che sono rette, cerchi o ellissi con assi paralleli a quelli coordinati, e f deve usare solo x e y. Gli estremi liberi di f non risponderebbero alla domanda. Per un dominio con ≤ (disco, rettangolo, triangolo) usa «Massimi e minimi assoluti» in 🎓 Esame di Matematica.', 'This solver handles equality constraints that are lines, circles or ellipses with axes parallel to the coordinate ones, and f must use only x and y. The free extrema of f would not answer the question. For a domain with ≤ (disc, rectangle, triangle) use “Absolute extrema” in 🎓 Mathematics exam.') }] };
+    try { if (C && !C.dipende(C.leggi(fTxt), 'y')) { var S1 = R.studio(fTxt); return { passi: S1.passi, risultato: S1.risultato }; } } catch (e1) { return null; }
+    try { if (C && C.simboli(C.leggi(fTxt)).some(function (v) { return v !== 'x' && v !== 'y'; })) return null; } catch (e2) { return null; }
     try { var o = R.dueVariabili(fTxt); return { passi: o.passi, risultato: o.risultato }; } catch (e) { return null; }
   }
 
@@ -271,9 +314,13 @@
     classe = classe || classifica(espr);
     var passi = null, risultato = null, via = '';
     if (classe.id === 'estremi') { var e = estremiSvolgimento(espr); if (e) { passi = e.passi; risultato = e.risultato; via = 'risolutore'; } }
-    if (!passi) {
+    if (!passi && classe.id === 'forma-differenziale') {
+      var MN = estraiCampo(espr), Rf = RIS();
+      if (MN && Rf && Rf.formeDifferenziali) { try { var ff = Rf.formeDifferenziali({ M: MN[0], N: MN[1] }); passi = ff.passi; risultato = ff.risultato + (ff.potenziale ? '; U = ' + C.stampa(ff.potenziale) + ' + c' : ''); via = 'risolutore'; } catch (e3) { passi = null; } }
+    }
+    if (!passi && AMMESSI[classe.id] !== null) {
       var A = g.BSIAssistente;
-      if (A && A.rispondi) { try { var r = A.rispondi(pulisciQuery(espr), 'matematica'); if (r && r.passi && r.passi.length) { passi = r.passi; risultato = r.risultato; via = 'assistente'; } } catch (er) { } }
+      if (A && A.rispondi) { try { var r = A.rispondi(domanda(espr, classe), 'matematica'); if (r && r.passi && r.passi.length && affidabile(r, classe)) { passi = r.passi; risultato = r.risultato; via = 'assistente'; } } catch (er) { } }
     }
     return { classe: classe, passi: passi, risultato: risultato, risolta: !!(passi && passi.length), via: via };
   }
@@ -497,13 +544,13 @@
       bG.addEventListener('click', function () {
         g3dDiv.innerHTML = '<div class="anEs-nota">' + t('disegno…', 'drawing…') + '</div>';
         if (cl.grafico === 'superficie') {
-          var fx = estraiFunzione(espr.value); disegnaSuperficie(g3dDiv, fx || 'x^2 + y^2', 2);
+          var fx = soloEspressione(estraiFunzione(espr.value) || (suggEstremi ? espr.value : '')); if (!fx) { g3dDiv.innerHTML = '<div class="anEs-nota">' + t('Scrivi la funzione come f(x,y) = … per disegnarla.', 'Write the function as f(x,y) = … to plot it.') + '</div>'; return; } disegnaSuperficie(g3dDiv, fx, 2);
         } else if (cl.grafico === 'campo') {
-          var mn = estraiCampo(espr.value); disegnaCampo(g3dDiv, mn[0], mn[1], 2.2);
+          var mn = estraiCampo(espr.value); if (!mn) { g3dDiv.innerHTML = '<div class="anEs-nota">' + t('Scrivi la forma come M dx + N dy per disegnare il campo.', 'Write the form as M dx + N dy to plot the field.') + '</div>'; return; } disegnaCampo(g3dDiv, mn[0], mn[1], 2.2);
         } else if (cl.grafico === 'direzioni') {
-          var fe = estraiEDO(espr.value); disegnaDirezioni(g3dDiv, fe || 'x - y', 2.4);
+          var fe = estraiEDO(espr.value); if (!fe) { g3dDiv.innerHTML = '<div class="anEs-nota">' + t('Scrivi l’equazione come y\' = f(x, y) per disegnare il campo di direzioni.', 'Write the equation as y\' = f(x, y) to plot the direction field.') + '</div>'; return; } disegnaDirezioni(g3dDiv, fe, 2.4);
         } else if (cl.grafico === 'curva3d') {
-          var cu = estraiCurva(espr.value); disegnaCurva(g3dDiv, cu, cu.t0, cu.t1);
+          var cu = estraiCurva(espr.value); if (cu.riserva && /(?:r|γ|gamma)\s*\(\s*t\s*\)\s*=/i.test(espr.value)) { g3dDiv.innerHTML = '<div class="anEs-nota">' + t('Curva non interpretabile: scrivila come r(t) = (x(t), y(t), z(t)).', 'Curve not interpretable: write it as r(t) = (x(t), y(t), z(t)).') + '</div>'; return; } disegnaCurva(g3dDiv, cu, cu.t0, cu.t1);
         }
       });
       riga.appendChild(bG);
@@ -515,30 +562,68 @@
   /* estrazioni best-effort per il grafico: prendono la prima funzione/coppia
      plausibile dalla traccia; in mancanza, lasciano un default modificabile */
   function estraiFunzione(s) {
-    var m = String(s).match(/f\s*\(\s*x\s*,\s*y\s*\)\s*=\s*([^;.\n]+)/i); if (m) return m[1].trim();
-    m = String(s).match(/z\s*=\s*([^;.\n]+)/i); if (m) return m[1].trim();
+    var m = String(s).match(/f\s*\(\s*x\s*,\s*y\s*\)\s*=\s*((?:[^;.\n]|\.(?=\d))+)/i); if (m) return m[1].trim();
+    m = String(s).match(/z\s*=\s*((?:[^;.\n]|\.(?=\d))+)/i); if (m) return m[1].trim();
     return null;
   }
+  /* l'espressione senza le parole che la seguono: «x*y sul dominio D» → «x*y» */
+  function soloEspressione(s) {
+    return String(s || '').split(';')[0].replace(/(?:^|[\s,]+)(?!(?:sqrt|sin|cos|tan|cot|sec|csc|ln|log|exp|abs|asin|acos|atan|arcsin|arccos|arctan|arctg|sinh|cosh|tanh|sen|tg|pi)\b)(?:e(?=\s+[a-zà-ù]{3})|su|in|se|[a-zà-ù]{3,})(?![a-zà-ù(^*\/])[\s\S]*$/i, '').replace(/[,\s]+$/, '').trim();
+  }
+  /* M dx + N dy (o M dx − N dy): prima di dx si toglie tutto fino all'ultima parola, ai due punti o all'uguale */
   function estraiCampo(s) {
-    var m = String(s).match(/([^,()]+)\s*dx\s*\+\s*([^,()]+)\s*dy/i);
-    if (m) return [m[1].trim(), m[2].trim()];
-    return ['-y', 'x'];
+    var m = String(s).replace(/−/g, '-').match(/^([\s\S]*?)\s*\*?\s*dx\s*([+-])\s*([^;:=]*?)\s*\*?\s*dy/i);
+    if (!m) return null;
+    var M = m[1].replace(/^\s*\d+[.)]\s+/, '').replace(/^[\s\S]*(?:[:;=]|(?:^|[^a-zà-ù])(?!sqrt|sinh|cosh|tanh|asin|acos|atan|arcsin|arccos|arctan|arctg)[a-zà-ù]{4,}(?![a-zà-ù]))/i, '').trim(), N = m[3].trim();
+    if (!M || !N) return null;
+    return [M, m[2] === '-' ? '-(' + N + ')' : N];
   }
   /* EDO del primo ordine: prende il secondo membro di y' = f(x,y). */
   function estraiEDO(s) {
-    var m = String(s).match(/y\s*['′’]\s*=\s*([^;,\n.]+)/i); if (m) return m[1].trim();
-    m = String(s).match(/dy\s*\/\s*dx\s*=\s*([^;,\n.]+)/i); if (m) return m[1].trim();
-    return null;
+    var m = String(s).match(/y\s*['′’]\s*=\s*((?:[^;,\n.]|\.(?=\d))+)/i) || String(s).match(/dy\s*\/\s*dx\s*=\s*((?:[^;,\n.]|\.(?=\d))+)/i);
+    return m ? soloEspressione(m[1]) || null : null;
+  }
+  /* quali risposte dell'assistente valgono per ogni tipo di traccia (null: nessuna) */
+  var AMMESSI = { 'fourier': ['fourier'], 'serie-funzioni': ['seriePotenze'], 'serie-numerica': ['serieNumerica', 'seriePotenze'], 'successione': ['limite'], 'taylor': ['taylor'], 'complessi': ['complessi'], 'estremi': ['studio'],
+    'integrale-triplo': null, 'integrale-doppio': null, 'forma-differenziale': null, 'sistema-lineare': null, 'curva': null, 'edo': ['secondoOrdine', 'lineare1', 'separabile'],
+    'limite': ['limite'], 'studio': ['studio'], 'dominio': ['dominio'], 'integrale': ['integraleIndefinito', 'integraleDefinito', 'residui'] };
+  /* la domanda per l'assistente, senza le parole della traccia che leggerebbe come prodotti di lettere */
+  function domanda(espr, classe) {
+    var s = pulisciQuery(espr), m;
+    if (classe.id === 'edo') {
+      s = s.replace(/[′’]/g, "'").replace(/−/g, '-');
+      var i = s.search(/y\s*'/); if (i < 0) return s;
+      return s.slice(0, i).replace(/^[\s\S]*(?:[:;]|(?:^|[^a-zà-ù])[a-zà-ù]{3,}(?![a-zà-ù(]))/i, '').replace(/^[\s\S]*,/, '') + s.slice(i).replace(/\s+(?:con|e|with|and)\s+(?=(?:[a-zà-ù]+\s+)*y\s*'?\s*\()/gi, ', ').replace(/,\s*[a-zà-ù\s]+(?=y\s*'?\s*\()/gi, ', ').replace(/\.\s*$/, '');
+    }
+    if (classe.id === 'taylor') {
+      var ord = /ordine\s+(\d+)/i.exec(s) || /(\d+)[°º]?\s*ordine/i.exec(s), f = /f\s*\(\s*x\s*\)\s*=\s*([\s\S]+)/i.exec(s) || /ordine\s+\d+\s+(?:di|della\s+funzione)\s+([\s\S]+)/i.exec(s) || /(?:taylor|mac\s?laurin)\s+(?:di|della\s+funzione)\s+(?!ordine)([\s\S]+)/i.exec(s);
+      if (f) { m = /x\s*[₀0]?\s*=\s*(-?\d+(?:\.\d+)?)/i.exec(f[1]) || /\s(?:in|a|nel\s+punto)\s+(-?\d+(?:\.\d+)?)/i.exec(f[1]); return 'taylor di ' + f[1].replace(/\s*,?\s+(?:in|nel|centrat[oa]|attorno|intorno|fino|di\s+ordine|di\s+punto|arrestat[oa]|con)\s[\s\S]*$/i, '') + ' in ' + (m ? m[1] : '0') + (ord ? ' ordine ' + ord[1] : ''); }
+    }
+    return s;
+  }
+  function affidabile(r, classe) {
+    var tipi = AMMESSI[classe.id];
+    if (tipi && tipi.indexOf(r.tipo) < 0) return false;
+    if (/NaN|undefined/.test(String(r.risultato) + r.passi.map(function (p) { return p.html; }).join(' '))) return false;
+    var parole = String(r.capito || '').replace(/<[^>]+>/g, '').match(/[a-zà-ù]{3,}/gi) || [];
+    return parole.every(function (w) { return /^(sqrt|sin|cos|tan|cot|sec|csc|log|exp|abs|asin|acos|atan|arcsin|arccos|arctan|arctg|sinh|cosh|tanh|sen|inf|lim|centro|centre|ordine|order|from|over)$/i.test(w); });
   }
   /* Curva parametrica: r(t)=(x,y,z) o γ(t)=(x,y) + intervallo t∈[a,b]. */
   function estraiCurva(s) {
-    var txt = String(s), comps = null;
-    var m = txt.match(/(?:r|γ|gamma)\s*\(\s*t\s*\)\s*=\s*\(([^)]*)\)/i);
-    if (m) { var parti = m[1].split(/\s*,\s*/).map(function (x) { return x.trim(); }).filter(Boolean); if (parti.length >= 2) comps = [parti[0], parti[1], parti[2] || '0']; }
-    var t0 = 0, t1 = 2 * Math.PI, r = txt.match(/t\s*(?:∈|in|appartiene a)?\s*\[\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*\]/i);
-    if (!r) r = txt.match(/t\s+(?:da|from)\s+(-?[0-9.]+)\s+(?:a|to)\s+(-?[0-9.]+)/i);
-    if (r) { var a = parseFloat(r[1]), b = parseFloat(r[2]); if (isFinite(a) && isFinite(b) && b > a) { t0 = a; t1 = b; } }
-    return { comps: comps || ['cos(t)', 'sin(t)', 't'], t0: t0, t1: comps ? t1 : 4 * Math.PI };
+    var txt = String(s).replace(/−/g, '-'), comps = null;
+    var m = /(?:r|γ|gamma)\s*\(\s*t\s*\)\s*=\s*\(/i.exec(txt);
+    if (m) {
+      var parti = [''], liv = 1;
+      for (var i = m.index + m[0].length; i < txt.length && liv; i++) { var c = txt[i]; if (c === '(') liv++; if (c === ')' && !--liv) break; if (c === ',' && liv === 1) parti.push(''); else parti[parti.length - 1] += c; }
+      parti = parti.map(function (x) { return x.trim(); }).filter(Boolean);
+      if (!liv && parti.length >= 2) comps = [parti[0], parti[1], parti[2] || '0'];
+    }
+    function numero(q) { try { if (C) return C.valuta(C.leggi(q)); } catch (e) { return NaN; } return parseFloat(q); }
+    var t0 = 0, t1 = 2 * Math.PI, r = txt.match(/t\s*(?:∈|in|appartiene a)?\s*\[\s*([^,;\]]+?)\s*[,;]\s*([^\]]+?)\s*\]/i);
+    if (!r) r = txt.match(/t\s+(?:da|from)\s+(\S+)\s+(?:a|to)\s+(\S+?)(?=[.,;]?(?:\s|$))/i);
+    if (!r) { r = txt.match(/([-\w.*\/π]+)\s*(?:≤|<=)\s*t\s*(?:≤|<=)\s*([-\w.*\/π]+)/); }
+    if (r) { var a = numero(r[1]), b = numero(r[2]); if (isFinite(a) && isFinite(b) && b > a) { t0 = a; t1 = b; } }
+    return { comps: comps || ['cos(t)', 'sin(t)', 't'], t0: t0, t1: comps ? t1 : 4 * Math.PI, riserva: !comps };
   }
 
   /* ════════════════════════════════════════════════════════════════════

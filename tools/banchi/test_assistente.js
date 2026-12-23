@@ -111,7 +111,7 @@ function carica() {
   r = M('taylor di e^x*sin(x) ordine 5'); att('Taylor di eˣ sin x al quinto ordine (SymPy)', 'x + x² + (1/3)·x³ − (1/30)·x⁵', r.risultato);
   r = M('residui 1/(x^4+1)'); att('∫ 1/(x⁴ + 1) su ℝ = π/√2 con i residui', '√2/2·π', r.risultato);
   r = M('laplace di t*e^(2t)'); att('L{t e^{2t}} = 1/(s − 2)²', '1/(s − 2)²', r.risultato);
-  r = M('dominio di sqrt(4-x^2)/ln(x)'); att('dominio √(4 − x²)/ln x', '[0, 1) ∪ (1, 2]', r.risultato);
+  r = M('dominio di sqrt(4-x^2)/ln(x)'); att('dominio √(4 − x²)/ln x', '(0, 1) ∪ (1, 2]', r.risultato);
   r = M('semplifica (x^2-1)/(x-1)'); att('(x² − 1)/(x − 1) = x + 1 (MCD di Euclide)', 'x + 1', r.risultato);
   r = M('semplifica (x^2-1)/(x^2-2x+1)'); att('(x² − 1)/(x − 1)² = (x + 1)/(x − 1)', '(x + 1)/(x − 1)', r.risultato);
   r = M('2^10'); att('un numero: 2¹⁰', '1024', r.risultato);

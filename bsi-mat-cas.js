@@ -157,7 +157,12 @@
             p++; var esp = numeroEsatto(tok[p++].v); prendi('('); arg = somma(); prendi(')');
             return pow(costruisciF(nome, arg), esp);
           }
-          if (e_op('(')) { p++; arg = somma(); prendi(')'); } else arg = potenza();
+          if (e_op('(')) { p++; arg = somma(); prendi(')'); } else {
+            /* «sin 2x» e «sin πx» senza parentesi: l'argomento e' tutto il monomio */
+            var primo = vedi(), costanteT = !!primo && (primo.k === 'num' || (primo.k === 'id' && (primo.v === 'pi' || primo.v === 'PI')));
+            arg = potenza();
+            while (costanteT && vedi() && vedi().k === 'id' && !FUNZ[ALIAS[vedi().v] || vedi().v]) { costanteT = vedi().v === 'pi' || vedi().v === 'PI'; arg = mul(arg, potenza()); }
+          }
           return costruisciF(nome, arg);
         }
         if (nome === 'pi' || nome === 'PI') return S_('π');
@@ -914,7 +919,7 @@
         if (!esiste(sx) && esiste(dx)) { dx.lato = '+'; return dx; }
         if (!esiste(dx) && esiste(sx)) { sx.lato = '-'; return sx; }
         if (dx.valore === sx.valore || Math.abs(dx.valore - sx.valore) < 1e-6 * (1 + Math.abs(dx.valore))) return dx;
-        return { valore: NaN, sinistro: sx.valore, destro: dx.valore, metodo: 'numerico', successione: dx.successione, successioneSx: sx.successione };
+        return { valore: NaN, sinistro: sx.valore, destro: dx.valore, metodo: 'numerico', successione: dx.successione, successioneSx: sx.successione, oscilla: !!(dx.oscilla || sx.oscilla) };
       }
     }
     return numerico(f, a, lato, kmax);
@@ -926,34 +931,76 @@
       if (xv === a) break;
       seq.push([xv, f(xv)]);
     }
-    var ys = seq.map(function (p) { return p[1]; }).filter(isFinite), n = ys.length;
+    var validi = seq.map(function (p, i) { return [p[1], i + 1]; }).filter(function (p) { return isFinite(p[0]); });
+    var ys = validi.map(function (p) { return p[0]; }), ks = validi.map(function (p) { return p[1]; }), n = ys.length;
     var ultimo = seq.length ? seq[seq.length - 1][1] : NaN;
+    /* f al livello k (h = m·10^(−k), oppure x = m·10^k): i moltiplicatori m «storti» delle sonde smascherano
+       le oscillazioni che i soli punti 10^k non vedono (sin(πx), sin(π/x), x·cos x) */
+    function livello(k, m) { return isFinite(a) ? f(a + (lato === '-' ? -1 : 1) * m * Math.pow(10, -k) * Math.max(1, Math.abs(a))) : f(Math.sign(a) * m * Math.pow(10, k)); }
+    var SONDE = [0.6180339887, 1.2345678, 2.3456789, 5.4321];
+    function vicine(L, k, tol) { return SONDE.every(function (m) { var v = livello(k, m); return !isFinite(v) || Math.abs(v - L) <= tol; }); }
+    function stessoSegno(s) { var kf = ks[n - 1]; if (isFinite(a) && a !== 0) kf = Math.min(kf, 12); return [kf, kf - 0.5, kf - 1].every(function (k) { return SONDE.every(function (m) { var v = livello(k, m); return isNaN(v) || Math.sign(v) === s; }); }); }
     /* l'esponenziale trabocca: e^(1/x) per x → 0⁺ arriva a Infinity dopo valori crescenti */
-    if ((ultimo === Infinity || ultimo === -Infinity) && n >= 1 && Math.sign(ys[n - 1]) === Math.sign(ultimo) && (n < 2 || Math.abs(ys[n - 1]) > Math.abs(ys[n - 2])))
+    if ((ultimo === Infinity || ultimo === -Infinity) && n >= 1 && Math.sign(ys[n - 1]) === Math.sign(ultimo) && (n < 2 || Math.abs(ys[n - 1]) > Math.abs(ys[n - 2])) && stessoSegno(Math.sign(ultimo)))
       return { valore: ultimo, metodo: 'numerico', successione: seq };
-    if (n < 3) return { valore: NaN, metodo: 'numerico', successione: seq };
+    if (n < 3) {
+      /* pochi valori prima che l'esponenziale trabocchi (sinh x/eˣ): si infittisce, x = 2^k */
+      var fitti = []; for (var kf = 2; kf <= 40; kf++) { var yf = livello(kf * 0.30103, 1); if (isFinite(yf)) fitti.push(yf); }
+      var nf = fitti.length;
+      if (nf >= 5 && [1, 2, 3].every(function (q) { return Math.abs(fitti[nf - q] - fitti[nf - q - 1]) <= 1e-9 * (1 + Math.abs(fitti[nf - 1])); })) return { valore: aggancia(fitti[nf - 1]), metodo: 'numerico', successione: seq };
+      return { valore: NaN, metodo: 'numerico', successione: seq };
+    }
     var scala = Math.max(1, Math.abs(ys[0]), Math.abs(ys[1]));
     /* convergente: il primo punto della successione dove gli scarti diventano piccoli
        (piu' avanti l'arrotondamento puo' guastare, come in (1 + 1/x)^x per x = 10¹⁵) */
     for (var j = 2; j < n; j++) {
       var y = ys[j], d1 = Math.abs(y - ys[j - 1]), d2 = Math.abs(ys[j - 1] - ys[j - 2]);
-      if (d1 <= 1e-6 * (1 + Math.abs(y)) && d2 <= 1e-3 * (1 + Math.abs(y))) {
+      if (d1 <= 1e-6 * (1 + Math.abs(y)) && d2 <= 1e-3 * (1 + Math.abs(y)) && vicine(y, ks[j], 10 * d2 + 1e-5 * (1 + Math.abs(y)))) {
         /* se lo scarto cala di 10 a ogni passo l'errore va come 1/x (o come h): Richardson lo toglie */
         if (d1 > 0 && d2 / d1 > 8 && d2 / d1 < 12) y = (10 * y - ys[j - 1]) / 9;
+        else for (var j2 = j + 1; j2 < n && Math.abs(ys[j2] - ys[j2 - 1]) < d1; j2++) { d1 = Math.abs(ys[j2] - ys[j2 - 1]); y = ys[j2]; }
         if (Math.abs(y) < 1e-6 * scala) y = 0;
         return { valore: aggancia(y), metodo: 'numerico', successione: seq };
       }
+      /* ferma sui punti 10^k ma non altrove: oscillazione in passo con la successione, come cos(πx) */
+      if (d1 <= 1e-6 * (1 + Math.abs(y)) && d2 <= 1e-6 * (1 + Math.abs(y)) && !vicine(y, ks[j], 1e-2 * (1 + Math.abs(y)))) break;
+    }
+    /* convergenza lenta come una potenza (∛x in 0, 1/x^0,1 all'infinito): scarti in progressione
+       geometrica, il limite con la formula di Aitken quando tre stime di fila coincidono */
+    var ait = [];
+    for (j = 2; j < n; j++) { var e1 = ys[j] - ys[j - 1], e0 = ys[j - 1] - ys[j - 2], ro = e1 / e0; ait.push(ro > 0 && ro < 0.97 ? { L: ys[j] + e1 * ro / (1 - ro), ro: ro, j: j } : null); }
+    for (j = 2; j < ait.length; j++) {
+      var A0 = ait[j - 2], A1 = ait[j - 1], A2 = ait[j]; if (!A0 || !A1 || !A2) continue;
+      if (Math.abs(A2.L - A1.L) + Math.abs(A1.L - A0.L) <= 1e-6 * (1 + Math.abs(A2.L)) && Math.abs(A2.ro - A1.ro) < 0.01 && vicine(A2.L, ks[A2.j], 2 * Math.abs(ys[A2.j - 1] - A2.L) + 1e-6)) return { valore: Math.abs(A2.L) < 1e-6 ? 0 : aggancia(A2.L), metodo: 'numerico', successione: seq };
+    }
+    /* convergenza o divergenza logaritmica (1/ln x, ln x, ln x/√x): si raddoppia l'ESPONENTE k; se f va
+       come L + A·k^(−s) gli scarti calano in progressione geometrica e Aitken da' L, se non calano f diverge.
+       Due successioni indipendenti devono dire la stessa cosa */
+    function diadica(kk) {
+      var v = []; for (var i = 0; i < kk.length; i++) { var w = livello(kk[i], 1); if (!isFinite(w)) break; v.push(w); }
+      var m = v.length; if (m < 4) return null;
+      var g2 = v[m - 1] - v[m - 2], g1 = v[m - 2] - v[m - 3], g0 = v[m - 3] - v[m - 4], r2 = g2 / g1, r1 = g1 / g0, L;
+      if (Math.abs(g2) <= 1e-9 * (1 + Math.abs(v[m - 1])) && Math.abs(g1) <= 1e-3 * (1 + Math.abs(v[m - 1]))) L = v[m - 1];
+      else if (r2 > 0 && r2 < 0.9 && Math.abs(r2 - r1) < 0.01) L = v[m - 1] + g2 * r2 / (1 - r2);
+      else if (r2 >= 0.999 && r1 >= 0.999) return { L: Math.sign(g2) * Infinity };
+      else return null;
+      return { L: L, k: kk[m - 1], err: Math.abs(v[m - 1] - L) };
+    }
+    var DD = kmax ? [[1, 2, 4, 8], [1.1, 2.2, 4.4, 8.8]] : isFinite(a) && a !== 0 ? [[1.5, 3, 6, 12], [1.6, 3.2, 6.4, 12.8]] : [[1, 2, 4, 8, 16, 32, 64, 128, 256], [1.5, 3, 6, 12, 24, 48, 96, 192]];
+    var P1 = diadica(DD[0]), P2 = diadica(DD[1]);
+    if (P1 && P2) {
+      if (!isFinite(P1.L) && P1.L === P2.L && stessoSegno(Math.sign(P1.L))) return { valore: P1.L, metodo: 'numerico', successione: seq };
+      if (isFinite(P1.L) && isFinite(P2.L) && Math.abs(P1.L - P2.L) <= 1e-5 * (1 + Math.abs(P1.L)) && vicine(P1.L, P1.k, 3 * P1.err + 1e-6 * (1 + Math.abs(P1.L)))) return { valore: Math.abs(P1.L) < 1e-6 ? 0 : aggancia(P1.L), metodo: 'numerico', successione: seq };
     }
     var u = ys[n - 1], v1 = ys[n - 2], v2 = ys[n - 3];
-    /* divergenza lenta (ln x): incrementi dello stesso segno che non si riducono */
-    if (n >= 6) {
-      var dd = []; for (var q = n - 5; q < n; q++) dd.push(ys[q] - ys[q - 1]);
-      if (dd.every(function (d) { return d > 0; }) && dd.every(function (d, i) { return i === 0 || d >= 0.8 * dd[i - 1]; })) return { valore: Infinity, metodo: 'numerico', successione: seq };
-      if (dd.every(function (d) { return d < 0; }) && dd.every(function (d, i) { return i === 0 || d <= 0.8 * dd[i - 1]; })) return { valore: -Infinity, metodo: 'numerico', successione: seq };
-    }
     /* divergente: valori enormi, monotoni nel modulo, di segno costante */
-    if (Math.abs(u) > 1e6 && Math.abs(u) > Math.abs(v1) && Math.abs(v1) > Math.abs(v2) && Math.sign(u) === Math.sign(v1)) return { valore: Math.sign(u) * Infinity, metodo: 'numerico', successione: seq };
-    return { valore: NaN, metodo: 'numerico', successione: seq };
+    if (Math.abs(u) > 1e6 && Math.abs(u) > Math.abs(v1) && Math.abs(v1) > Math.abs(v2) && Math.sign(u) === Math.sign(v1) && stessoSegno(Math.sign(u))) return { valore: Math.sign(u) * Infinity, metodo: 'numerico', successione: seq };
+    /* oscilla davvero? i valori vicini al punto cambiano verso piu' volte senza stringersi */
+    var kv = ks[n - 1]; if (isFinite(a) && a !== 0) kv = Math.min(kv, 10);
+    var vv = []; for (var iv = 0; iv < 24; iv++) { var yv = livello(kv - 1 + iv / 24, 1); if (isFinite(yv)) vv.push(yv); }
+    var giri = 0; for (iv = 2; iv < vv.length; iv++) if ((vv[iv] - vv[iv - 1]) * (vv[iv - 1] - vv[iv - 2]) < 0) giri++;
+    var ampiezza = vv.length ? Math.max.apply(null, vv) - Math.min.apply(null, vv) : 0;
+    return { valore: NaN, metodo: 'numerico', successione: seq, oscilla: giri >= 6 && ampiezza > 1e-3 };
   }
   /* un valore numerico vicinissimo a una frazione semplice e' quella frazione */
   function aggancia(v) {
@@ -982,7 +1029,8 @@
   }
   function numeroBello(v) {
     var r = rationalizza(v, 5040);
-    if (r) return r[1] === 1 ? String(r[0]) : (r[0] < 0 ? '−' : '') + Math.abs(r[0]) + '/' + r[1];
+    /* una frazione vale solo se non puo' essere un caso: con denominatori grandi e v grande quasi ogni decimale ne ha una vicina */
+    if (r && (r[1] === 1 || r[1] * r[1] * 1e-11 * Math.max(1, Math.abs(v)) < 1e-3)) return r[1] === 1 ? String(r[0]) : (r[0] < 0 ? '−' : '') + Math.abs(r[0]) + '/' + r[1];
     return fmtNum(v).replace(/^-/, '−');
   }
 
@@ -1031,7 +1079,7 @@
     var gruppi = [];
     z.forEach(function (w) {
       var g = gruppi.filter(function (q) { return Math.hypot(q.re / q.n - w[0], q.im / q.n - w[1]) < 2e-3 * Math.max(1, Math.hypot(w[0], w[1])); })[0];
-      if (g) { g.re += w[0]; g.im += w[1]; g.n++; } else gruppi.push({ re: w[0], im: w[1], n: 1 });
+      if (g) { g.re += w[0]; g.im += w[1]; g.n++; g.w.push(w); } else gruppi.push({ re: w[0], im: w[1], n: 1, w: [w] });
     });
     var out = [];
     gruppi.forEach(function (g) {
@@ -1050,6 +1098,8 @@
           if (Math.abs(sr) + Math.abs(si) < 1e-16 * (1 + Math.abs(w[0]))) break;
         }
       }
+      /* se la media non annulla il polinomio le radici erano vicine ma DISTINTE: si tengono quelle trovate */
+      if (g.n > 1) { var pv = valP(w[0], w[1]), mz = Math.hypot(w[0], w[1]), gr = 1; for (var k3 = n - 1; k3 >= 0; k3--) gr = gr * mz + Math.abs(a[k3]); if (Math.hypot(pv[0], pv[1]) > 1e-12 * gr) { g.w.forEach(function (z0) { out.push(z0); }); return; } }
       for (var k2 = 0; k2 < g.n; k2++) out.push(w);
     });
     return out.map(function (w) {
@@ -1097,7 +1147,14 @@
     var fa = f(a), fb = f(b);
     if (!isFinite(fa)) fa = f(a + (b - a) * 1e-9);
     if (!isFinite(fb)) fb = f(b - (b - a) * 1e-9);
-    var v = ric(a, fa, b, fb, simp(a, fa, b, fb), tol, 0);
+    /* l'intervallo si divide prima in 24 strisce DISUGUALI: con tre soli punti equidistanti una funzione
+       periodica puo' sembrare nulla (sin²x su [0, 4π]); la tolleranza e' relativa alla grandezza dell'integrale */
+    var NS = 24, xs = [a], fs = [fa], somma = 0, k;
+    for (k = 1; k < NS; k++) { xs.push(a + (b - a) * (k + 0.35 * Math.sin(k * k + 1)) / NS); fs.push(f(xs[k])); }
+    xs.push(b); fs.push(fb);
+    var pezzi = []; for (k = 0; k < NS; k++) { pezzi.push(simp(xs[k], fs[k], xs[k + 1], fs[k + 1])); if (isFinite(pezzi[k].s)) somma += Math.abs(pezzi[k].s); }
+    var eps = Math.max(tol, 1e-13 * somma) / NS, v = 0;
+    for (k = 0; k < NS; k++) v += ric(xs[k], fs[k], xs[k + 1], fs[k + 1], pezzi[k], eps, 0);
     return { valore: v, valutazioni: cont.n, affidabile: cont.ok && isFinite(v) };
   }
 

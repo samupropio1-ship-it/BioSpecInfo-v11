@@ -100,7 +100,7 @@
       var s = Z.add(z1, z2), p = Z.mul(z1, z2), q = Z.div(z1, z2), R = radici(z1, n);
       out.innerHTML = '<table class="bsiFX-tab">' +
         '<tr><td>z₁</td><td class="bsiFX-num">' + strZ(z1) + '</td></tr><tr><td>z₂</td><td class="bsiFX-num">' + strZ(z2) + '</td></tr>' +
-        '<tr><td>z₁ + z₂</td><td class="bsiFX-num">' + strZ(s) + '</td></tr><tr><td>z₁ · z₂</td><td class="bsiFX-num">' + strZ(p) + '</td></tr><tr><td>z₁ / z₂</td><td class="bsiFX-num">' + strZ(q) + '</td></tr>' +
+        '<tr><td>z₁ + z₂</td><td class="bsiFX-num">' + strZ(s) + '</td></tr><tr><td>z₁ · z₂</td><td class="bsiFX-num">' + strZ(p) + '</td></tr><tr><td>z₁ / z₂</td><td class="bsiFX-num">' + (Z.abs(z2) ? strZ(q) : t('non definito (z₂ = 0)', 'undefined (z₂ = 0)')) + '</td></tr>' +
         '<tr><td>z̄₁</td><td class="bsiFX-num">' + strZ([z1[0], -z1[1]]) + '</td></tr>' +
         '<tr><td>|z₁|, arg z₁</td><td class="bsiFX-num">' + C.numeroBello(+Z.abs(z1).toPrecision(10)) + ', ' + strArg(Z.arg(z1)) + ' (' + (Z.arg(z1) * 180 / Math.PI).toFixed(2) + '°)</td></tr>' +
         '<tr><td>' + t('forma polare', 'polar form') + '</td><td class="bsiFX-num">' + C.numeroBello(+Z.abs(z1).toPrecision(8)) + '·e^(i·' + strArg(Z.arg(z1)) + ')</td></tr></table>' +
@@ -134,6 +134,7 @@
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: t('e<sup>iθ</sup> è un punto sul cerchio unitario: la sua ombra sull’asse reale è cos θ, sull’asse immaginario sin θ. Per θ = π: e<sup>iπ</sup> + 1 = 0. Le funzioni d’onda stazionarie oscillano come e<sup>−iEt/ħ</sup>, e un FID di risonanza magnetica è proprio questa rotazione vista di fianco.', 'e<sup>iθ</sup> is a point on the unit circle: its shadow on the real axis is cos θ, on the imaginary axis sin θ. For θ = π: e<sup>iπ</sup> + 1 = 0. Stationary wave functions oscillate as e<sup>−iEt/ħ</sup>, and an NMR FID is exactly this rotation seen side-on.') }));
     var c = F.tela(dx, 0.5);
     function disegna() {
+      var lw = Math.max(280, c.clientWidth || (c.parentNode && c.parentNode.clientWidth) || 600); c._rapporto = (54 + (lw - 68) * 2.6 / 9.4) / lw;   /* stessa scala sui due assi */
       var o = F.grafico(c, { serie: [{ x: [0, 0], y: [0, 0], col: '#34465f' }], xmin: -1.4, xmax: 8, ymin: -1.3, ymax: 1.3 }), q = o.q;
       var X0 = o.X(0), Y0 = o.Y(0), r = o.X(1) - o.X(0), ry = o.Y(0) - o.Y(1);
       q.strokeStyle = '#34465f'; q.beginPath(); q.ellipse(X0, Y0, r, ry, 0, 0, 7); q.stroke();
@@ -189,7 +190,7 @@
     var c = F.tela(dx, 0.5), c2 = F.tela(dx, 0.32);
     function prepara() {
       if (k === 'libera') {
-        try { var fx = C.funzione(C.leggi(inp.value), 'x'); f = fx; cf = coefficienti(fx, 60); } catch (err) { info.innerHTML = '<span class="bsiFX-ko">⚠ ' + esc(err.message) + '</span>'; return; }
+        try { var fx = C.funzione(C.leggi(inp.value), 'x'); var cfx = coefficienti(fx, 60); if (!cfx.a.concat(cfx.b).every(isFinite)) throw new Error(t('f(x) deve essere definita e integrabile su tutto [−π, π]', 'f(x) must be defined and integrable on the whole of [−π, π]')); f = fx; cf = cfx; } catch (err) { info.innerHTML = '<span class="bsiFX-ko">⚠ ' + esc(err.message) + '</span>'; return; }
       } else { f = ONDE[k].f; cf = coeffOnda(k, 60); }
       disegna();
     }

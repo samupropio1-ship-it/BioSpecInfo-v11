@@ -231,7 +231,7 @@
         q.fillStyle = '#ffffff'; q.font = 'bold ' + Math.round(Math.max(13, R * 0.17)) + 'px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(String(c[i - 1]), x, y + Math.max(13, R * 0.17) * 0.36);
         q.fillStyle = '#9fb1c6'; q.font = '10px system-ui,sans-serif'; q.fillText((i & (i - 1)) ? 'd' + (POS_DATI.indexOf(i) + 1) + '·' + i : 'p' + i, x, y + Math.max(13, R * 0.17) + 11);
       }
-      var testi = [t('1. parola di codice: ogni cerchio ha un numero pari di 1', '1. codeword: each circle holds an even number of 1s'), t('2. il canale sbaglia un bit', '2. the channel flips a bit'), t('3. sindrome: i cerchi dispari indicano la posizione ', '3. syndrome: the odd circles point at position ') + dec.sindrome, t('4. il bit indicato si inverte', '4. the indicated bit is flipped'), t('5. dati estratti: ', '5. extracted data: ') + dec.dati.join('')];
+      var testi = [t('1. parola di codice: ogni cerchio ha un numero pari di 1', '1. codeword: each circle holds an even number of 1s'), st.errore === 'd' ? t('2. il canale sbaglia due bit', '2. the channel flips two bits') : st.errore ? t('2. il canale sbaglia un bit', '2. the channel flips a bit') : t('2. il canale non sbaglia nessun bit', '2. the channel flips no bit'), dec.sindrome ? t('3. sindrome: i cerchi dispari indicano la posizione ', '3. syndrome: the odd circles point at position ') + dec.sindrome : t('3. sindrome 0: tutti i cerchi sono pari', '3. syndrome 0: every circle is even'), dec.sindrome ? t('4. il bit indicato si inverte', '4. the indicated bit is flipped') : t('4. nessuna correzione', '4. no correction'), t('5. dati estratti: ', '5. extracted data: ') + dec.dati.join('')];
       q.fillStyle = '#cfe3f7'; q.font = '13px system-ui,sans-serif'; q.textAlign = 'left'; q.fillText(testi[fase], 10, 18);
       if (W > 560) {
         var x0 = W * 0.64, y0 = 50; q.font = '12px ui-monospace,monospace'; q.fillStyle = '#9fb1c6'; q.fillText(t('pos.  1 2 3 4 5 6 7', 'pos.  1 2 3 4 5 6 7'), x0, y0);
@@ -361,7 +361,7 @@
     function toro(x, y, p, h) { var u = 2 * PI * x / p, v = 2 * PI * y / p, r = rt + (h || 0); return new T.Vector3((Rt + r * Math.cos(v)) * Math.cos(u), (Rt + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)); }
     function prepara() {
       var p = st.p, a = st.a % p, b = st.b % p;
-      if ((4 * a * a * a + 27 * b * b) % p === 0) { b = (b + 1) % p; }
+      while ((4 * a * a * a + 27 * b * b) % p === 0) { b = (b + 1) % p; }
       punti = puntiCurva(a, b, p); nE = punti.length + 1; nL = ordineLegendre(a, b, p);
       cP.max = Math.max(0, punti.length - 1); cQ.max = Math.max(0, punti.length - 1); st.iP = Math.min(st.iP, punti.length - 1); st.iQ = Math.min(st.iQ, punti.length - 1);
       if (p === 17 && a === 2 && b === 2 && st.iP === 0) { var k5 = punti.findIndex(function (q) { return q[0] === 5 && q[1] === 1; }); if (k5 >= 0) st.iP = k5; }

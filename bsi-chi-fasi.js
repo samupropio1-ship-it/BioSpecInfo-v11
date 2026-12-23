@@ -31,9 +31,11 @@
     acqua: {
       nome: ['acqua', 'water'], Tt: 273.16, Pt: 611.657, Tc: 647.096, Pc: 22.064e6,
       vap: function (T) { var c = 1 - T / 647.096; return 22.064e6 * Math.exp(647.096 / T * (-7.85951783 * c + 1.84408259 * Math.pow(c, 1.5) - 11.7866497 * Math.pow(c, 3) + 22.6807411 * Math.pow(c, 3.5) - 15.9618719 * Math.pow(c, 4) + 1.80122502 * Math.pow(c, 7.5))); },
-      sub: function (T) { var th = T / 273.16; return 611.657 * Math.exp((-21.2144006 * (1 - Math.pow(th, -1.5)) + 27.3203819 * (1 - Math.pow(th, -1.25))) / th); },
+      sub: function (T) { var th = T / 273.16; return 611.657 * Math.exp((-21.2144006 * Math.pow(th, 0.00333333333) + 27.3203819 * Math.pow(th, 1.20666667) - 6.1059813 * Math.pow(th, 1.70333333)) / th); },
       fus: function (T) { var th = T / 273.16; return 611.657 * (1 - 0.626000e6 * (1 - Math.pow(th, -3)) + 0.197135e6 * (1 - Math.pow(th, 21.2))); },
-      fusMin: 251.165, Tmin: 190, Tmax: 700
+      fusMin: 251.165, Tmin: 190, Tmax: 700,
+      /* sopra la curva del ghiaccio Ih il liquido risolidifica: ghiacci III, V e VI (IAPWS R14-08) */
+      fusAlta: function (T) { return T < 256.164 ? 208.566e6 * (1 - 0.299948 * (1 - Math.pow(T / 251.165, 60))) : T < 273.31 ? 350.1e6 * (1 - 1.18721 * (1 - Math.pow(T / 256.164, 8))) : 632.4e6 * (1 - 1.07476 * (1 - Math.pow(T / 273.31, 4.6))); }
     },
     co2: {
       nome: ['anidride carbonica', 'carbon dioxide'], Tt: 216.592, Pt: 0.51795e6, Tc: 304.1282, Pc: 7.3773e6,
@@ -47,6 +49,7 @@
   function fase(s, T, P) {
     var S = SOST[s];
     if (T >= S.Tc && P >= S.Pc) return 'supercritico';
+    if (s === 'acqua' && T >= S.fusMin && T < 355 && P > S.fusAlta(T)) return 'solido';
     if (T < S.Tt) {
       if (s === 'acqua' && T >= S.fusMin && P > S.fus(T)) return 'liquido';
       return P > S.sub(T) ? 'solido' : 'gas';
@@ -177,14 +180,14 @@
       xs = []; ys = []; for (T = S.Tt; T <= S.Tc; T += (S.Tc - S.Tt) / 300) { xs.push(T); ys.push(Math.log10(S.vap(T))); } serie.push({ x: xs, y: ys, col: '#6bcfff', larg: 2.5, etich: t('vaporizzazione', 'vaporisation') });
       xs = []; ys = []; for (T = S.Tmin; T <= S.Tt; T += (S.Tt - S.Tmin) / 200) { var ps = S.sub(T); if (ps > 10) { xs.push(T); ys.push(Math.log10(ps)); } } serie.push({ x: xs, y: ys, col: '#c9b9ff', larg: 2.5, etich: t('sublimazione', 'sublimation') });
       xs = []; ys = [];
-      if (st.s === 'acqua') { for (T = S.Tt; T >= S.fusMin; T -= 0.05) { xs.push(T); ys.push(Math.log10(S.fus(T))); } }
+      if (st.s === 'acqua') { for (T = S.Tt; T >= S.fusMin; T -= 0.05) { xs.push(T); ys.push(Math.log10(S.fus(T))); } for (T = S.fusMin; T < 355 && S.fusAlta(T) <= 1e9; T += 0.25) { xs.push(T); ys.push(Math.log10(S.fusAlta(T))); } }
       else { for (T = S.Tt; T <= S.Tmax; T += 0.5) { var pf = S.fus(T); if (pf > 1e9) break; xs.push(T); ys.push(Math.log10(pf)); } }
       serie.push({ x: xs, y: ys, col: '#ffd24a', larg: 2.5, etich: t('fusione', 'melting') });
       var P = Math.pow(10, st.lp), fa = fase(st.s, st.T, P);
       F.grafico(cv, { serie: serie, punti: [{ x: S.Tt, y: Math.log10(S.Pt), col: '#5eead4', r: 5 }, { x: S.Tc, y: Math.log10(S.Pc), col: '#ff8a80', r: 5 }, { x: st.T, y: st.lp, col: '#ffffff', r: 6 }], linee: [{ y: 5.0057, col: '#46607a', etich: '1 atm' }], xmin: S.Tmin, xmax: S.Tmax, ymin: 1, ymax: 9, xl: ['T (K)', 'T (K)'], yl: ['log₁₀ P (Pa)', 'log₁₀ P (Pa)'], legenda: [{ col: '#6bcfff', etich: ['liquido ⇄ gas', 'liquid ⇄ gas'] }, { col: '#c9b9ff', etich: ['solido ⇄ gas', 'solid ⇄ gas'] }, { col: '#ffd24a', etich: ['solido ⇄ liquido', 'solid ⇄ liquid'] }, { col: '#5eead4', etich: ['punto triplo', 'triple point'] }, { col: '#ff8a80', etich: ['punto critico', 'critical point'] }] });
       var dh = st.T > S.Tt && st.T < S.Tc - 5 ? dHvap(st.s, st.T) : null;
       info.innerHTML = t('Al punto scelto: ', 'At the chosen point: ') + '<b class="bsiFX-num">' + F.tt(NOMEFASE[fa]) + '</b><br>' + t('Punto triplo ', 'Triple point ') + S.Tt + ' K, ' + fmtP(S.Pt) + ' · ' + t('punto critico ', 'critical point ') + S.Tc + ' K, ' + fmtP(S.Pc) +
-        (dh ? '<br>' + t('Pendenza della curva di vapore (Clausius–Clapeyron): ', 'Slope of the vapour curve (Clausius–Clapeyron): ') + 'ΔH_vap ≈ ' + fmt(dh / 1000) + ' kJ/mol' : '') + '<br>' +
+        (dh ? '<br>' + t('Pendenza della curva di vapore (Clausius–Clapeyron): ', 'Slope of the vapour curve (Clausius–Clapeyron): ') + 'ΔH_vap ≈ ' + fmt(dh / 1000) + ' kJ/mol' + t(' (apparente: vapore trattato da gas ideale, vale solo lontano dal punto critico)', ' (apparent: vapour treated as an ideal gas, valid only far from the critical point)') : '') + '<br>' +
         (st.s === 'acqua' ? t('La curva di fusione dell’acqua pende all’indietro: il ghiaccio è meno denso del liquido, quindi la pressione lo fa fondere. A 1 atm il ghiaccio fonde a 0 °C e l’acqua bolle a 100 °C.', 'Water’s melting curve leans backwards: ice is less dense than the liquid, so pressure melts it. At 1 atm ice melts at 0 °C and water boils at 100 °C.') : t('Il punto triplo della CO₂ è sopra 1 atm: a pressione ambiente il ghiaccio secco sublima a −78,5 °C senza mai diventare liquido. Sopra 31 °C e 74 bar è un fluido supercritico, usato per decaffeinare il caffè.', 'The CO₂ triple point is above 1 atm: at ambient pressure dry ice sublimes at −78.5 °C without ever becoming liquid. Above 31 °C and 74 bar it is a supercritical fluid, used to decaffeinate coffee.'));
     }
     disegna(); F.alRidimensiona(disegna);
@@ -207,7 +210,7 @@
       F.grafico(cv, { serie: serie, punti: [{ x: st.x, y: st.T, col: '#ffffff', r: 6 }, { x: E.x, y: E.T, col: '#ff8a80', r: 5 }, { x: c.sper[0], y: c.sper[1], col: '#5eead4', r: 4 }], xmin: 0, xmax: 1, ymin: ymin, ymax: ymax, xl: ['x_B (' + F.tt(c.B[0]) + ')', 'x_B'], yl: ['T (K)', 'T (K)'], legenda: [{ col: '#ff8a80', etich: ['eutettico ideale', 'ideal eutectic'] }, { col: '#5eead4', etich: ['eutettico misurato', 'measured eutectic'] }] });
       var curva = raffreddamento(c, st.x, ymax, ymin - 40, 400, 800);
       F.grafico(cr, { serie: [{ x: curva.map(function (p) { return p[0]; }), y: curva.map(function (p) { return p[1]; }), col: '#ff8a80', larg: 2.5, etich: 'T(t)' }], linee: [{ y: E.T, col: '#46607a', etich: 'T_e' }], xl: [t('tempo (u.a.)', 'time (a.u.)'), 'time (a.u.)'], yl: ['T (K)', 'T (K)'], descr: ['curva di raffreddamento', 'cooling curve'] });
-      var s = lv.stato === 'liquido' ? t('tutto liquido', 'all liquid') : lv.stato === 'solido' ? t('tutto solido (cristalli di A e B mescolati)', 'all solid (mixed crystals of A and B)') : t('liquido ', 'liquid ') + '<b class="bsiFX-num">' + (100 * lv.fl).toFixed(1) + ' %</b> (x_B = ' + lv.xl.toFixed(3) + ') + ' + t('solido ', 'solid ') + F.tt(lv.lato === 'A' ? c.A[0] : c.B[0]) + ' ' + (100 * lv.fs).toFixed(1) + ' %';
+      var s = lv.stato === 'liquido' ? t('tutto liquido', 'all liquid') : lv.stato === 'solido' ? t('tutto solido (cristalli di A e B mescolati)', 'all solid (a mixture of crystals of A and crystals of B)') : t('liquido ', 'liquid ') + '<b class="bsiFX-num">' + (100 * lv.fl).toFixed(1) + ' %</b> (x_B = ' + lv.xl.toFixed(3) + ') + ' + t('solido ', 'solid ') + F.tt(lv.lato === 'A' ? c.A[0] : c.B[0]) + ' ' + (100 * lv.fs).toFixed(1) + ' %';
       info.innerHTML = s + '<br>' + t('Eutettico ideale: ', 'Ideal eutectic: ') + 'x_B = ' + E.x.toFixed(3) + ', T = ' + E.T.toFixed(1) + ' K · ' + t('misurato: ', 'measured: ') + c.sper[0] + ', ' + c.sper[1] + ' K<br>' + t('Il liquidus viene da Schröder–van Laar, ln x = −ΔH_fus/R (1/T − 1/T_fus): è l’abbassamento crioscopico portato fino in fondo. Nella curva di raffreddamento il liquidus è un ginocchio, l’eutettico una sosta orizzontale: così si costruiscono i diagrammi in laboratorio. Le leghe per saldature e il sale sulle strade sfruttano lo stesso fenomeno.', 'The liquidus comes from Schröder–van Laar, ln x = −ΔH_fus/R (1/T − 1/T_fus): it is freezing-point depression carried all the way. In the cooling curve the liquidus is a knee and the eutectic a horizontal arrest: that is how the diagrams are built in the lab. Solder alloys and road salt use the same phenomenon.');
     }
     disegna(); F.alRidimensiona(disegna);
@@ -271,6 +274,7 @@
     function modello() {
       var S = SOST[st.s], p = parametriPR(st.s), satT = saturazione(st.s, S.Tt);
       mod = { p: p, S: S, satT: satT, lvmin: Math.log10(1.12 * p.b), lvmax: Math.log10(R * S.Tt / (0.5 * satT.P)), lpmin: Math.log10(0.5 * satT.P), lpmax: Math.log10(4 * S.Pc), Tmin: S.Tt, Tmax: 1.3 * S.Tc };
+      cT.min = Math.ceil(S.Tt / S.Tc * 100) / 100;   /* sotto il punto triplo il liquido non c'è */
       cT.dispatchEvent(new Event('input'));
       isoterma();
     }

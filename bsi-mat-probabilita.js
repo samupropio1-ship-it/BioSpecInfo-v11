@@ -93,7 +93,10 @@
         var s = 0; for (var i = 0; i < st.n; i++) { var x = D[1](rnd); s += x; conteggio++; corrente += (x - corrente) / conteggio; if (conteggio % 5 === 0 && storia.x.length < 3000) { storia.x.push(conteggio); storia.y.push(corrente); } }
         medie.push(s / st.n);
       }
-      var mu = D[2], sg = D[3] / Math.sqrt(st.n), lo = mu - 4.5 * sg, hi = mu + 4.5 * sg, nb = 40, h = new Array(nb).fill(0);
+      var mu = D[2], sg = D[3] / Math.sqrt(st.n), lo = mu - 4.5 * sg, hi = mu + 4.5 * sg, nb = 40;
+      /* dado e moneta: la media sta sui multipli di 1/n; classi larghe un numero intero di passi, col bordo a meta' passo, altrimenti l'istogramma non segue la densita' */
+      if (st.d === 'dado' || st.d === 'moneta') { var ps = 1 / st.n, lc = Math.max(1, Math.round((hi - lo) / nb / ps)) * ps; lo = (Math.floor(lo / ps) + 0.5) * ps; nb = Math.ceil((hi - lo) / lc); hi = lo + nb * lc; }
+      var h = new Array(nb).fill(0);
       medie.forEach(function (m) { var b = Math.floor((m - lo) / (hi - lo) * nb); if (b >= 0 && b < nb) h[b]++; });
       var w = (hi - lo) / nb, xs = [], gs = [];
       for (var j = 0; j <= 200; j++) { var x2 = lo + (hi - lo) * j / 200; xs.push(x2); gs.push(normale(x2, mu, sg)); }
@@ -145,7 +148,7 @@
       }
       q.font = '11px system-ui'; [['#ff8a80', t('malato, positivo', 'ill, positive')], ['#8a3a3a', t('malato, negativo', 'ill, negative')], ['#ffd24a', t('sano, positivo (falso allarme)', 'healthy, positive (false alarm)')], ['#2a4a6e', t('sano, negativo', 'healthy, negative')]].forEach(function (l, k) { q.fillStyle = l[0]; q.fillRect(10 + k * (W - 20) / 4, H - 14, 10, 10); q.fillStyle = '#c9d3df'; q.fillText(l[1], 24 + k * (W - 20) / 4, H - 5); });
       cv.setAttribute('aria-label', t('mille persone sottoposte al test', 'a thousand people tested'));
-      info.innerHTML = t('Su 1000 persone: ', 'Out of 1000 people: ') + malati + t(' malate, ', ' ill, ') + vp + t(' veri positivi, ', ' true positives, ') + fp + t(' falsi positivi', ' false positives') + '<br>' + t('Valore predittivo positivo ', 'Positive predictive value ') + 'P(malato | +) = <b class="bsiFX-num">' + fmt(B.ppv * 100) + ' %</b><br>' + t('Valore predittivo negativo ', 'Negative predictive value ') + 'P(sano | −) = ' + fmt(B.npv * 100) + ' %<br>' + t('Teorema di Bayes: P(M|+) = P(+|M)P(M) / [P(+|M)P(M) + P(+|S)P(S)]. Con una malattia rara anche un ottimo test produce più falsi positivi che veri: per questo un positivo di screening si conferma con un secondo esame.', 'Bayes’ theorem: P(I|+) = P(+|I)P(I) / [P(+|I)P(I) + P(+|H)P(H)]. With a rare disease even an excellent test gives more false positives than true ones: this is why a screening positive is confirmed with a second test.');
+      info.innerHTML = t('Su 1000 persone: ', 'Out of 1000 people: ') + malati + t(' malate, ', ' ill, ') + vp + t(' veri positivi, ', ' true positives, ') + fp + t(' falsi positivi', ' false positives') + '<br>' + t('Valore predittivo positivo ', 'Positive predictive value ') + t('P(malato | +)', 'P(ill | +)') + ' = <b class="bsiFX-num">' + fmt(B.ppv * 100) + ' %</b><br>' + t('Valore predittivo negativo ', 'Negative predictive value ') + t('P(sano | −)', 'P(healthy | −)') + ' = ' + fmt(B.npv * 100) + ' %<br>' + t('Teorema di Bayes: P(M|+) = P(+|M)P(M) / [P(+|M)P(M) + P(+|S)P(S)]. Con una malattia rara anche un ottimo test produce più falsi positivi che veri: per questo un positivo di screening si conferma con un secondo esame.', 'Bayes’ theorem: P(I|+) = P(+|I)P(I) / [P(+|I)P(I) + P(+|H)P(H)]. With a rare disease even an excellent test gives more false positives than true ones: this is why a screening positive is confirmed with a second test.');
     }
     disegna(); F.alRidimensiona(disegna);
   }

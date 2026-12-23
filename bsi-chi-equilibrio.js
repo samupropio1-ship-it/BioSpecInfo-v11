@@ -60,7 +60,20 @@
   function passo(Rx, c, K, k, dt) {
     function v(cc) { var a = 1, b = 1; Rx.nu.forEach(function (n, i) { if (n < 0) a *= Math.pow(Math.max(cc[i], 0), -n); else b *= Math.pow(Math.max(cc[i], 0), n); }); return k * (a - b / K); }
     /* Runge-Kutta 4 sull'avanzamento */
-    var k1 = v(c), c2 = c.map(function (x, i) { return x + Rx.nu[i] * k1 * dt / 2; }), k2 = v(c2), c3 = c.map(function (x, i) { return x + Rx.nu[i] * k2 * dt / 2; }), k3 = v(c3), c4 = c.map(function (x, i) { return x + Rx.nu[i] * k3 * dt; }), k4 = v(c4);
+    /* problema rigido (K molto piccola o molto grande): RK4 esploderebbe fino a NaN; Eulero implicito sull'avanzamento e' sempre stabile.
+       ξ = dt·v(c + νξ) ha una sola soluzione, perche' v cala al crescere di ξ: si trova per bisezione fra 0 e dt·v(c) */
+    var v0 = v(c), lo = -Infinity, hi = Infinity;
+    Rx.nu.forEach(function (n, i) { if (n < 0) hi = Math.min(hi, c[i] / -n); else if (n > 0) lo = Math.max(lo, -c[i] / n); });
+    function sposta(x) { return c.map(function (q, i) { return Math.max(0, q + Rx.nu[i] * x); }); }
+    if (v0 === 0) return c.slice();
+    /* rigido se, dopo il passo esplicito, la velocita' cambierebbe di oltre meta' */
+    var rig = Math.abs(v(sposta(Math.max(lo, Math.min(hi, dt * v0)))) - v0) / Math.abs(v0);
+    if (rig > 0.5) {
+      var A = v0 > 0 ? 0 : Math.max(lo, dt * v0), B = v0 > 0 ? Math.min(hi, dt * v0) : 0;
+      for (var it = 0; it < 80; it++) { var m = (A + B) / 2; if (m - dt * v(sposta(m)) > 0) B = m; else A = m; }
+      return sposta((A + B) / 2);
+    }
+    var k1 = v0, c2 = c.map(function (x, i) { return x + Rx.nu[i] * k1 * dt / 2; }), k2 = v(c2), c3 = c.map(function (x, i) { return x + Rx.nu[i] * k2 * dt / 2; }), k3 = v(c3), c4 = c.map(function (x, i) { return x + Rx.nu[i] * k3 * dt; }), k4 = v(c4);
     var dx = dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
     return c.map(function (x, i) { return Math.max(0, x + Rx.nu[i] * dx); });
   }

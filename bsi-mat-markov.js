@@ -144,7 +144,7 @@
     for (i = 0; i < n; i++) if (!usc[i]) for (j = 0; j < n; j++) S[i][j] = 1 / n;
     return S.map(function (r) { return r.map(function (v) { return d * v + (1 - d) / n; }); });
   }
-  function pagerankPotenze(n, archi, d, tol) { var G = matriceGoogle(n, archi, d), v = []; for (var i = 0; i < n; i++) v.push(1 / n); var storia = []; for (var k = 0; k < 1000; k++) { var w = vettMat(v, G), e = scarto1(v, w); storia.push(e); v = w; if (e < (tol || 1e-14)) break; } return { r: v, iter: k + 1, storia: storia }; }
+  function pagerankPotenze(n, archi, d, tol) { var G = matriceGoogle(n, archi, d), v = []; for (var i = 0; i < n; i++) v.push(1 / n); var storia = []; for (var k = 0; k < 5000; k++) { var w = vettMat(v, G), e = scarto1(v, w); storia.push(e); v = w; if (e < (tol || 1e-13)) break; } return { r: v, iter: k + 1, storia: storia }; }
   /* metodo indipendente: (I − d Sᵀ) r = (1 − d)/n · 1, poi normalizzazione */
   function pagerankLineare(n, archi, d) {
     var S = matriceGoogle(n, archi, 1), A = [], b = [];
@@ -289,11 +289,11 @@
       lam = autovalori(st.P);
       var irr = irriducibile(st.P), per = periodo(st.P), lam2 = lam.length > 1 ? Math.hypot(lam[1][0], lam[1][1]) : 0;
       var res = pil ? scarto1(vettMat(pil, st.P), pil) : NaN, sim = simulaCatena(st.P, 0, 200000, 99);
-      info.innerHTML = (irr ? t('Irriducibile', 'Irreducible') : '<span class="bsiFX-ko">' + t('Non irriducibile: π può non essere unica', 'Not irreducible: π may not be unique') + '</span>') + ' · ' + t('periodo ', 'period ') + '<b>' + per + '</b>' + (per > 1 ? t(' (periodica: π_k oscilla)', ' (periodic: π_k oscillates)') : '') + '<br>' +
+      info.innerHTML = (irr ? t('Irriducibile', 'Irreducible') : '<span class="bsiFX-ko">' + t('Non irriducibile: π può non essere unica', 'Not irreducible: π may not be unique') + '</span>') + ' · ' + t('periodo ', 'period ') + '<b>' + (irr ? per : '—') + '</b>' + (irr && per > 1 ? t(' (periodica: π_k oscilla)', ' (periodic: π_k oscillates)') : '') + '<br>' +
         t('π (sistema lineare): ', 'π (linear system): ') + (pil ? '<b>' + pil.map(f4).join(', ') + '</b> · |πP − π|₁ = ' + res.toExponential(1) : t('sistema singolare', 'singular system')) + '<br>' +
         t('π (potenze da 0): ', 'π (powers from 0): ') + pot.pi.map(f4).join(', ') + ' · ' + (pot.converge ? t('convergenza in ', 'converged in ') + pot.iter + t(' passi', ' steps') : '<span class="bsiFX-ko">' + t('non converge', 'does not converge') + '</span>') + '<br>' +
         t('Autovalori: ', 'Eigenvalues: ') + lam.map(function (z) { return Math.abs(z[1]) < 1e-9 ? fmt(z[0]) : fmt(z[0]) + (z[1] < 0 ? '−' : '+') + fmt(Math.abs(z[1])) + 'i'; }).join(', ') + ' · |λ₂| = <b>' + lam2.toFixed(4) + '</b><br>' +
-        t('Tempi di ritorno (200 000 passi simulati) contro 1/π_i: ', 'Return times (200,000 simulated steps) against 1/π_i: ') + sim.ritorno.map(function (v, i) { return fmt(v) + '/' + fmt(1 / pis[i]); }).join(', ');
+        t('Tempi di ritorno (200 000 passi simulati) contro 1/π_i: ', 'Return times (200,000 simulated steps) against 1/π_i: ') + sim.ritorno.map(function (v, i) { return (isFinite(v) ? fmt(v) : '—') + '/' + (pis[i] > 1e-12 ? fmt(1 / pis[i]) : '∞'); }).join(', ');
       /* convergenza: |π_k − π|₁ e |λ₂|^k */
       var K = [], E = [], Lk = [], v = []; for (i = 0; i < n; i++) v.push(i === 0 ? 1 : 0);
       for (var k = 0; k <= 40; k++) { K.push(k); E.push(Math.log10(Math.max(1e-16, scarto1(v, pis)))); Lk.push(Math.log10(Math.max(1e-16, Math.pow(lam2, k)))); v = vettMat(v, st.P); }
@@ -331,7 +331,7 @@
     function calcola() {
       R0 = RETI[st.rete]; rp = pagerankPotenze(R0.n, R0.archi, st.d); rl = pagerankLineare(R0.n, R0.archi, st.d); sim = navigatore(R0.n, R0.archi, st.d, 200000, 77);
       var ord = rp.r.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
-      info.innerHTML = t('Potenze: ', 'Powers: ') + rp.iter + t(' iterazioni (tolleranza 10⁻¹⁴)', ' iterations (tolerance 10⁻¹⁴)') + '<br>' + t('Scarto potenze − sistema lineare: ', 'Power − linear system gap: ') + '<b>' + scarto1(rp.r, rl).toExponential(1) + '</b><br>' +
+      info.innerHTML = t('Potenze: ', 'Powers: ') + rp.iter + t(' iterazioni (tolleranza 10⁻¹³)', ' iterations (tolerance 10⁻¹³)') + '<br>' + t('Scarto potenze − sistema lineare: ', 'Power − linear system gap: ') + '<b>' + scarto1(rp.r, rl).toExponential(1) + '</b><br>' +
         t('Classifica: ', 'Ranking: ') + ord.map(function (o) { return o[1] + ' (' + f4(o[0]) + ')'; }).join(', ') + '<br>' + t('Navigatore simulato (200 000 clic) contro PageRank: scarto ', 'Simulated surfer (200,000 clicks) against PageRank: gap ') + scarto1(sim, rp.r).toExponential(1);
       var K = rp.storia.map(function (_, k) { return k + 1; });
       F.grafico(cc, { serie: [{ x: K, y: rp.storia.map(function (v) { return Math.log10(Math.max(v, 1e-17)); }), col: '#5eead4', etich: ['|r_{k+1} − r_k|₁', '|r_{k+1} − r_k|₁'] }, { x: K, y: K.map(function (k) { return Math.log10(Math.max(1e-17, Math.pow(st.d, k))); }), col: '#ffd24a', tratt: true, etich: ['d^k', 'd^k'] }], ymin: -16, xl: ['iterazione', 'iteration'], yl: ['log₁₀', 'log₁₀'], legenda: [{ col: '#5eead4', etich: ['passo del metodo delle potenze', 'power-method step'] }, { col: '#ffd24a', etich: ['d^k', 'd^k'] }], descr: ['Convergenza del PageRank', 'PageRank convergence'] });
@@ -366,10 +366,11 @@
     var percorsi = [], rnd = mulberry32(8), simPunti = [], lavoro = 0;
     function calcola() {
       var N = st.N, i0 = Math.min(st.i, N - 1), rec = rovinaRicorsione(st.p, N), X = [], Y = [];
+      ci.value = i0; var ei = ci.parentNode && ci.parentNode.querySelector('b'); if (ei) ei.textContent = String(i0);
       for (var i = 0; i <= N; i++) { X.push(i); Y.push(probVittoria(st.p, i, N)); }
       simPunti = []; var mio = ++lavoro;
       function grafico() {
-        F.grafico(cc, { serie: [{ x: X, y: Y, col: '#5eead4', etich: ['formula', 'formula'] }], punti: rec.P.map(function (v, i) { return { x: i, y: v, col: '#ffd24a', r: 3 }; }).concat(simPunti.map(function (s) { return { x: s[0], y: s[1], col: '#ff8a80', r: 4 }; })), ymin: 0, ymax: 1, xl: ['capitale iniziale i', 'initial capital i'], yl: ['P(arrivare a N)', 'P(reach N)'], legenda: [{ col: '#5eead4', etich: ['formula chiusa', 'closed form'] }, { col: '#ffd24a', etich: ['ricorrenza (Thomas)', 'recurrence (Thomas)'] }, { col: '#ff8a80', etich: ['simulazione (4000 partite)', 'simulation (4000 games)'] }], descr: ['Probabilità di vittoria nella rovina del giocatore', 'Winning probability in gambler’s ruin'] });
+        F.grafico(cc, { serie: [{ x: X, y: Y, col: '#5eead4', etich: ['formula', 'formula'] }], punti: rec.P.map(function (v, i) { return { x: i, y: v, col: '#ffd24a', r: 3 }; }).concat(simPunti.map(function (s) { return { x: s[0], y: s[1], col: '#ff8a80', r: 4 }; })), ymin: 0, ymax: 1, xl: ['capitale iniziale i', 'initial capital i'], yl: ['P(arrivare a N)', 'P(reach N)'], legenda: [{ col: '#5eead4', etich: ['formula chiusa', 'closed form'] }, { col: '#ffd24a', etich: ['ricorrenza (Thomas)', 'recurrence (Thomas)'] }, { col: '#ff8a80', etich: ['simulazione (1500 partite)', 'simulation (1500 games)'] }], descr: ['Probabilità di vittoria nella rovina del giocatore', 'Winning probability in gambler’s ruin'] });
       }
       grafico();
       var S = simulaRovina(st.p, i0, N, 4000, 13);
@@ -405,7 +406,7 @@
       'Each walker takes a random ±1 step at each instant. The position after t steps is a sum of t independent variables with mean 0 and variance 1: by the central limit theorem it is distributed like a Gaussian of variance t (on the lattice only positions with the parity of t are possible, which is why the density per site is 2/√(2πt)·e^(−x²/2t)). The mean square displacement ⟨x²⟩ = t grows linearly: the typical distance √t, not t, is the signature of diffusion (Einstein: ⟨x²⟩ = 2Dt). In 2D the same holds for ⟨r²⟩ and the path fills the plane like a fractal of dimension 2.'));
     var c2 = F.tela(G.dx, 0.6), ch = F.tela(G.dx, 0.45);
     var rnd, X1, tt, cam2, ultimoGrafico = 0;
-    function ricomincia() { rnd = mulberry32(42); X1 = new Int32Array(st.W); tt = 0; cam2 = [0, 1, 2, 3, 4].map(function () { return [[0, 0]]; }); }
+    function ricomincia() { rnd = mulberry32(42); X1 = new Int32Array(st.W); tt = 0; ultimoGrafico = 0; cam2 = [0, 1, 2, 3, 4].map(function () { return [[0, 0]]; }); }
     ricomincia();
     F.anima(c2, function (dt) {
       var n = Math.max(1, Math.round(dt * 60)); if (tt >= 1600) return false;
@@ -474,7 +475,7 @@
         var rr = Math.sqrt(k) * sc; sfera.scale.set(rr, rr, st.d === 3 ? rr : 0.02);
         var m = 0; linee.forEach(function (l) { var x = l.pos[3 * k] / sc, y = st.d === 1 ? 0 : l.pos[3 * k + 1] / sc, z = st.d === 3 ? l.pos[3 * k + 2] / sc : 0; m += x * x + y * y + z * z; });
         info.innerHTML = 't = <b>' + k + '</b> · ' + t('media di r² sui ', 'mean r² over the ') + st.K + t(' camminatori: ', ' walkers: ') + '<b>' + (m / st.K).toFixed(0) + '</b> (' + t('teoria ', 'theory ') + k + ')';
-        S.didascalia.textContent = t('Passeggiata aleatoria in ', 'Random walk in ') + st.d + 'D · t = ' + k + ' · ' + t('sfera di raggio √t', 'sphere of radius √t');
+        S.didascalia.textContent = t('Passeggiata aleatoria in ', 'Random walk in ') + st.d + 'D · t = ' + k + (st.d === 1 ? '' : ' · ' + (st.d === 2 ? t('disco di raggio √t', 'disc of radius √t') : t('sfera di raggio √t', 'sphere of radius √t')));
       });
       S.didascalia.textContent = t('Passeggiata aleatoria in ', 'Random walk in ') + st.d + 'D';
       if (!S.vistaIniziale) S.inquadra(8.5, 0.7, 1.15);

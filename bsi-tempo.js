@@ -44,8 +44,8 @@
   function schedaPresente(div) {
     var G = griglia(div);
     nota(G.pan,
-      'Il «<b>presente</b>» comune a tutto l’universo non esiste. Fra il tuo passato e il tuo futuro c’è una zona — l’<b>altrove</b> — di eventi né prima né dopo: dura tanto quanto la luce impiega ad andare e tornare, <b>2d/c</b>. Vicino è un lampo; lontano è enorme. E per chi si muove, la linea del «contemporaneo» laggiù si sposta di <b>γvd/c²</b>.',
-      'A single <b>present</b> shared by the whole universe does not exist. Between your past and future lies a zone — the <b>elsewhere</b> — of events neither before nor after: it lasts as long as light takes to go and return, <b>2d/c</b>. Near, an instant; far, enormous. And for someone moving, the line of the «now» out there shifts by <b>γvd/c²</b>.');
+      'Il «<b>presente</b>» comune a tutto l’universo non esiste. Fra il tuo passato e il tuo futuro c’è una zona — l’<b>altrove</b> — di eventi né prima né dopo: dura tanto quanto la luce impiega ad andare e tornare, <b>2d/c</b>. Vicino è un lampo; lontano è enorme. E per chi si muove, la linea del «contemporaneo» laggiù si sposta di <b>vd/c²</b>.',
+      'A single <b>present</b> shared by the whole universe does not exist. Between your past and future lies a zone — the <b>elsewhere</b> — of events neither before nor after: it lasts as long as light takes to go and return, <b>2d/c</b>. Near, an instant; far, enormous. And for someone moving, the line of the «now» out there shifts by <b>vd/c²</b>.');
     var cv = F.tela(G.dx, 0.72); var d = 384400e3;
     var out = nota(G.pan, '', '');
     function distanze() { return [['Luna', 384400e3], ['Sole', 1.496e11], ['Marte', 2.25e11], ['Proxima', 4.246 * K.AL], ['Andromeda', 2.5e6 * K.AL]]; }
@@ -91,8 +91,8 @@
       return true;
     }, { ricomincia: function () { tempo = 0; verso = 1; } });
     F.bottone(G.pan, ['⏪ Inverti tutte le velocità', '⏪ Reverse all velocities'], function () { verso = -verso; });
-    out.innerHTML = t('Il moto è reversibile: premi «Inverti tutte le velocità» e le particelle ripercorrono la strada, S scende, a t = 0 l’ordine è tornato. Poi S <b>risale</b> anche dall’altra parte: la freccia parte sempre dallo stato speciale. Con una griglia 1×1 (nessuno sfocare) S resta 0: la freccia nasce dal grossolano.',
-      'Motion is reversible: press “Reverse all velocities” and the particles retrace their paths, S falls, at t = 0 order is back. Then S <b>rises again</b> on the other side too: the arrow always starts from the special state. With a 1×1 grid (no blur) S stays 0: the arrow comes from coarse-graining.');
+    out.innerHTML = t('Il moto è reversibile: premi «Inverti tutte le velocità» e le particelle ripercorrono la strada, S scende, a t = 0 l’ordine è tornato. Poi S <b>risale</b> anche dall’altra parte: la freccia parte sempre dallo stato speciale. Con una griglia finissima, che separa ogni particella (nessuno sfocare), S resta costante a ln 160 ≈ 5,08: la freccia nasce dal grossolano.',
+      'Motion is reversible: press “Reverse all velocities” and the particles retrace their paths, S falls, at t = 0 order is back. Then S <b>rises again</b> on the other side too: the arrow always starts from the special state. With an extremely fine grid that separates every particle (no blur), S stays constant at ln 160 ≈ 5.08: the arrow comes from coarse-graining.');
     (div._ferma = div._ferma || []).push(function () { ctl && ctl.ferma && ctl.ferma(); });
   }
 
@@ -240,7 +240,7 @@
       if (!inp.value.trim() || !isFinite(v)) { esito.textContent = t('Scrivi un numero.', 'Type a number.'); return; }
       esito.textContent = Math.abs(v - e.v) <= 0.02 * Math.abs(e.v) ? t('✅ Esatto!', '✅ Correct!') : t('❌ Non ancora: riprova o guarda la soluzione.', '❌ Not yet: try again or see the solution.');
     });
-    F.bottone(pan, ['💡 Soluzione', '💡 Solution'], function () { var e = K.esercizio(n); esito.textContent = e.s + ' = ' + fmt(e.v) + ' ' + tt(e.u); });
+    F.bottone(pan, ['💡 Soluzione', '💡 Solution'], function () { var e = K.esercizio(n); esito.textContent = e.s + ' = ' + (+e.v.toPrecision(4)) + ' ' + tt(e.u); });
     F.bottone(pan, ['⏭ Prossimo', '⏭ Next'], function () { n = (n + 1) % 40; mostra(); });
     pan.appendChild(esito); mostra();
   }
@@ -319,7 +319,7 @@
     var out = nota(G.pan, '', ''), b = 0, cv = F.tela(G.dx, 0.85);
     var E = [['A', 0, -1.4], ['B', -1.2, 0.1], ['C', 1.3, 0.3], ['D', 0.1, 1.6], ['E', 2.1, -0.6]];
     function ridisegna() {
-      var P = F.pennello(cv), q = P.q, u = Math.min(P.W / 8, P.H / 6.4), cx = P.W / 2, cy = P.H / 2;
+      var P = F.pennello(cv), q = P.q, u = Math.min(P.W / 9.4, P.H / 8.2), cx = P.W / 2, cy = P.H / 2;
       var Z = E.map(function (e) { var z = K.boost([e[1], e[2]], b); return { n: e[0], x: z[0], t: z[1], X: cx + z[0] * u, Y: cy - z[1] * u }; });
       q.lineWidth = 1.6; var coppie = 0;
       Z.forEach(function (a, i) { Z.forEach(function (d, j) {

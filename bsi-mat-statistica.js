@@ -25,6 +25,8 @@
   var t = F.t;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function g4(v) { return isFinite(v) ? String(+v.toPrecision(4)) : '—'; }
+  /* un valore con i decimali che la sua incertezza u richiede (2 cifre di u) */
+  function conU(v, u) { if (!isFinite(v) || !(u > 0) || !isFinite(u)) return g4(v); return v.toFixed(Math.max(0, Math.min(12, 1 - Math.floor(Math.log10(u))))); }
 
   /* ── le distribuzioni ─────────────────────────────────────────────────── */
   function lgamma(x) {
@@ -51,7 +53,7 @@
     return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
   }
   function tCDF(x, nu) { var p = 0.5 * ibeta(nu / (nu + x * x), nu / 2, 0.5); return x >= 0 ? 1 - p : p; }
-  function fCDF(x, d1, d2) { return x <= 0 ? 0 : ibeta(d1 * x / (d1 * x + d2), d1 / 2, d2 / 2); }
+  function fCDF(x, d1, d2) { return x <= 0 ? 0 : x === Infinity ? 1 : ibeta(d1 * x / (d1 * x + d2), d1 / 2, d2 / 2); }
   function inversa(cdf, p, lo, hi) { for (var i = 0; i < 200; i++) { var m = (lo + hi) / 2; if (cdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
   function tInv(p, nu) { return inversa(function (x) { return tCDF(x, nu); }, p, -1e4, 1e4); }
   function fInv(p, d1, d2) { return inversa(function (x) { return fCDF(x, d1, d2); }, p, 0, 1e5); }
@@ -72,7 +74,7 @@
   }
   var DIXON95 = { 3: 0.970, 4: 0.829, 5: 0.710, 6: 0.625, 7: 0.568, 8: 0.526, 9: 0.493, 10: 0.466 };
   function dixon(x) {
-    var o = x.slice().sort(function (a, b) { return a - b; }), n = o.length, R = o[n - 1] - o[0];
+    var o = x.slice().sort(function (a, b) { return a - b; }), n = o.length, R = o[n - 1] - o[0] || 1;
     var qb = (o[1] - o[0]) / R, qa = (o[n - 1] - o[n - 2]) / R, alto = qa > qb;
     return { Q: Math.max(qa, qb), Qc: DIXON95[n], sospetto: alto ? o[n - 1] : o[0], anomalo: DIXON95[n] ? Math.max(qa, qb) > DIXON95[n] : null };
   }
@@ -109,7 +111,7 @@
   }
   function monteCarlo(e, valori, N, seme) {
     var c = C.compila(e), vs = C.simboli(e), s = seme || 12345, xs = [];
-    function rnd() { s = (s * 1103515245 + 12345) % 2147483648; return (s + 0.5) / 2147483648; }
+    function rnd() { s |= 0; s = s + 0x6D2B79F5 | 0; var r = Math.imul(s ^ s >>> 15, 1 | s); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return (((r ^ r >>> 14) >>> 0) + 0.5) / 4294967296; }
     function gauss() { return Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd()); }
     for (var i = 0; i < N; i++) { var amb = {}; vs.forEach(function (v) { amb[v] = valori[v][0] + valori[v][1] * gauss(); }); var y = c(amb); if (isFinite(y)) xs.push(y); }
     var d = descrittiva(xs); return { media: d.media, s: d.s, n: xs.length };
@@ -129,7 +131,7 @@
     var Sxx = 0, Sxy = 0, Syy = 0; for (var i = 0; i < n; i++) { Sxx += (x[i] - mx) * (x[i] - mx); Sxy += (x[i] - mx) * (y[i] - my); Syy += (y[i] - my) * (y[i] - my); }
     var b = Sxy / Sxx, a = my - b * mx, res = 0; for (i = 0; i < n; i++) res += Math.pow(y[i] - a - b * x[i], 2);
     var syx = Math.sqrt(res / (n - 2)), sb = syx / Math.sqrt(Sxx), sa = syx * Math.sqrt(x.reduce(function (s, v) { return s + v * v; }, 0) / (n * Sxx));
-    return { n: n, b: b, a: a, r: Sxy / Math.sqrt(Sxx * Syy), syx: syx, sb: sb, sa: sa, mx: mx, my: my, Sxx: Sxx, LOD: 3.3 * syx / b, LOQ: 10 * syx / b, t: tInv(0.975, n - 2) };
+    return { n: n, b: b, a: a, r: Sxy / Math.sqrt(Sxx * Syy), syx: syx, sb: sb, sa: sa, mx: mx, my: my, Sxx: Sxx, LOD: 3.3 * syx / Math.abs(b), LOQ: 10 * syx / Math.abs(b), t: tInv(0.975, n - 2) };
   }
   function inverso(T, y0, m) {
     var x0 = (y0 - T.a) / T.b, s = T.syx / Math.abs(T.b) * Math.sqrt(1 / (m || 1) + 1 / T.n + Math.pow(y0 - T.my, 2) / (T.b * T.b * T.Sxx));
@@ -151,9 +153,9 @@
       var x = numeri(ta.value);
       if (x.length < 3) { out.innerHTML = '<div class="bsiFX-nota bsiFX-ko">' + t('Servono almeno 3 valori.', 'At least 3 values are needed.') + '</div>'; return; }
       var d = descrittiva(x), gr = grubbs(x), dq = dixon(x);
-      out.innerHTML = '<table class="bsiFX-tab"><tr><td>n</td><td class="bsiFX-num">' + d.n + '</td></tr><tr><td>' + t('media', 'mean') + ' x̄</td><td class="bsiFX-num">' + g4(d.media) + '</td></tr><tr><td>' + t('deviazione standard', 'standard deviation') + ' s</td><td class="bsiFX-num">' + g4(d.s) + '</td></tr>' +
-        '<tr><td>' + t('errore standard', 'standard error') + ' s/√n</td><td class="bsiFX-num">' + g4(d.sem) + '</td></tr><tr><td>CV</td><td class="bsiFX-num">' + d.cv.toFixed(2) + ' %</td></tr><tr><td>' + t('mediana', 'median') + '</td><td class="bsiFX-num">' + g4(d.mediana) + '</td></tr>' +
-        '<tr><td>t(95 %, ' + (d.n - 1) + ')</td><td class="bsiFX-num">' + d.t.toFixed(3) + '</td></tr><tr><td><b>' + t('IC 95 %', '95 % CI') + '</b></td><td class="bsiFX-num"><b>' + g4(d.media) + ' ± ' + g4(d.ic) + '</b></td></tr></table>';
+      out.innerHTML = '<table class="bsiFX-tab"><tr><td>n</td><td class="bsiFX-num">' + d.n + '</td></tr><tr><td>' + t('media', 'mean') + ' x̄</td><td class="bsiFX-num">' + conU(d.media, d.ic) + '</td></tr><tr><td>' + t('deviazione standard', 'standard deviation') + ' s</td><td class="bsiFX-num">' + g4(d.s) + '</td></tr>' +
+        '<tr><td>' + t('errore standard', 'standard error') + ' s/√n</td><td class="bsiFX-num">' + g4(d.sem) + '</td></tr><tr><td>CV</td><td class="bsiFX-num">' + d.cv.toFixed(2) + ' %</td></tr><tr><td>' + t('mediana', 'median') + '</td><td class="bsiFX-num">' + conU(d.mediana, d.ic) + '</td></tr>' +
+        '<tr><td>t(95 %, ' + (d.n - 1) + ')</td><td class="bsiFX-num">' + d.t.toFixed(3) + '</td></tr><tr><td><b>' + t('IC 95 %', '95 % CI') + '</b></td><td class="bsiFX-num"><b>' + conU(d.media, d.ic) + ' ± ' + conU(d.ic, d.ic) + '</b></td></tr></table>';
       oc.innerHTML = '<b>' + t('Valori anomali', 'Outliers') + '</b><br>Grubbs: G = ' + gr.G.toFixed(3) + ' · G<sub>crit</sub>(n = ' + d.n + ', 95 %) = ' + gr.Gc.toFixed(3) + ' → ' + (gr.anomalo ? '<span class="bsiFX-ko">' + gr.sospetto + t(' è anomalo', ' is an outlier') + '</span>' : '<span class="bsiFX-ok">' + t('nessun anomalo', 'no outlier') + '</span>') +
         '<br>Dixon: Q = ' + dq.Q.toFixed(3) + (dq.Qc ? ' · Q<sub>crit</sub> = ' + dq.Qc + ' → ' + (dq.anomalo ? '<span class="bsiFX-ko">' + dq.sospetto + t(' è anomalo', ' is an outlier') + '</span>' : '<span class="bsiFX-ok">' + t('nessun anomalo', 'no outlier') + '</span>') : ' (' + t('tabella solo per 3 ≤ n ≤ 10', 'table only for 3 ≤ n ≤ 10') + ')') +
         '<br>' + t('Un anomalo si scarta solo con una ragione sperimentale o con un test come questi, mai «a occhio» — e va dichiarato nella relazione.', 'An outlier is discarded only with an experimental reason or a test like these, never “by eye” — and it must be stated in the report.');
@@ -183,6 +185,7 @@
         if (tipo === 'uno') { r = tUnCampione(x, +mu.value.replace(',', '.')); h += 'H₀: μ = μ₀<br>t = (x̄ − μ₀)/(s/√n) = <b>' + r.t.toFixed(3) + '</b>, ν = ' + r.nu; }
         else if (tipo === 'due') { r = tDueCampioni(x, y); h += t('Test F sulle varianze: F = ', 'F test on the variances: F = ') + r.F.F.toFixed(3) + ' (F<sub>crit</sub> = ' + r.F.Fc.toFixed(3) + ', p = ' + r.F.p.toFixed(4) + ') → ' + (r.tipo === 'combinata' ? t('varianze compatibili: t con varianza combinata', 'compatible variances: t with pooled variance') : t('varianze diverse: t di Welch', 'different variances: Welch’s t')) + '<br>H₀: μ_A = μ_B<br>t = <b>' + r.t.toFixed(3) + '</b>, ν = ' + (+r.nu.toFixed(2)); }
         else { r = tAppaiato(x, y); h += t('Sulle differenze A − B: ', 'On the differences A − B: ') + 'H₀: μ_d = 0<br>t = <b>' + r.t.toFixed(3) + '</b>, ν = ' + r.nu; }
+        if (!isFinite(r.t)) throw new Error(t('test non calcolabile: un dato non è un numero oppure le misure sono tutte uguali (s = 0)', 'the test cannot be computed: some input is not a number or all the measurements are equal (s = 0)'));
         h += '<br>t<sub>crit</sub>(95 %, ' + t('due code', 'two-tailed') + ') = ' + r.tc.toFixed(3) + ' · p = <b>' + (r.p < 1e-4 ? r.p.toExponential(2) : r.p.toFixed(4)) + '</b><div class="bsiFX-eq">' +
           (r.p < 0.05 ? '<span class="bsiFX-ko">' + t('Differenza significativa al 95 %: H₀ si rifiuta (errore sistematico probabile).', 'Significant difference at 95 %: H₀ is rejected (a systematic error is likely).') + '</span>' : '<span class="bsiFX-ok">' + t('Nessuna differenza significativa al 95 %: i dati sono compatibili con H₀.', 'No significant difference at 95 %: the data are compatible with H₀.') + '</span>') + '</div>';
         out.innerHTML = h;
@@ -243,9 +246,9 @@
       var righe = ta.value.replace(/,/g, '.').split(/\n/).map(function (l) { return l.trim().split(/[\s;]+/).map(Number); }).filter(function (p) { return p.length >= 2 && isFinite(p[0]) && isFinite(p[1]); });
       if (righe.length < 3) { out.innerHTML = '<div class="bsiFX-nota bsiFX-ko">' + t('Servono almeno 3 standard.', 'At least 3 standards are needed.') + '</div>'; return; }
       var x = righe.map(function (p) { return p[0]; }), y = righe.map(function (p) { return p[1]; }), T = taratura(x, y), Y0 = +y0.value.replace(',', '.'), inv = inverso(T, Y0, Math.max(1, +mm.value || 1));
-      out.innerHTML = '<table class="bsiFX-tab"><tr><td>' + t('pendenza', 'slope') + ' b</td><td class="bsiFX-num">' + g4(T.b) + ' ± ' + g4(T.sb) + '</td></tr><tr><td>' + t('intercetta', 'intercept') + ' a</td><td class="bsiFX-num">' + g4(T.a) + ' ± ' + g4(T.sa) + '</td></tr>' +
+      out.innerHTML = '<table class="bsiFX-tab"><tr><td>' + t('pendenza', 'slope') + ' b</td><td class="bsiFX-num">' + conU(T.b, T.sb) + ' ± ' + conU(T.sb, T.sb) + '</td></tr><tr><td>' + t('intercetta', 'intercept') + ' a</td><td class="bsiFX-num">' + conU(T.a, T.sa) + ' ± ' + conU(T.sa, T.sa) + '</td></tr>' +
         '<tr><td>r</td><td class="bsiFX-num">' + T.r.toFixed(5) + '</td></tr><tr><td>s<sub>y/x</sub></td><td class="bsiFX-num">' + g4(T.syx) + '</td></tr><tr><td>LOD = 3,3·s<sub>y/x</sub>/b</td><td class="bsiFX-num">' + g4(T.LOD) + '</td></tr><tr><td>LOQ = 10·s<sub>y/x</sub>/b</td><td class="bsiFX-num">' + g4(T.LOQ) + '</td></tr>' +
-        '<tr><td><b>x₀ ' + t('del campione', 'of the sample') + '</b></td><td class="bsiFX-num"><b>' + g4(inv.x0) + ' ± ' + g4(inv.ic) + '</b> (IC 95 %)</td></tr></table>' +
+        '<tr><td><b>x₀ ' + t('del campione', 'of the sample') + '</b></td><td class="bsiFX-num"><b>' + conU(inv.x0, inv.ic) + ' ± ' + conU(inv.ic, inv.ic) + '</b> (IC 95 %)</td></tr></table>' +
         '<div class="bsiFX-nota">s<sub>x₀</sub> = (s<sub>y/x</sub>/b)·√(1/m + 1/n + (y₀ − ȳ)²/(b²Σ(xᵢ − x̄)²)) = ' + g4(inv.s) + t('. L’incertezza è minima al centro della retta: conviene che i campioni cadano vicino a ȳ. r vicino a 1 non basta: guarda i residui.', '. The uncertainty is smallest at the centre of the line: samples should fall near ȳ. r close to 1 is not enough: look at the residuals.') + '</div>';
       var xs = [Math.min.apply(null, x), Math.max.apply(null, x)], band = [], bx = [];
       for (var i = 0; i <= 60; i++) { var xv = xs[0] + (xs[1] - xs[0]) * i / 60; bx.push(xv); band.push(T.t * T.syx * Math.sqrt(1 / T.n + Math.pow(xv - T.mx, 2) / T.Sxx)); }

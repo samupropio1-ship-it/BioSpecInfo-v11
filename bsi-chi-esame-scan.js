@@ -130,7 +130,16 @@
   }
 
   function pulisciQuery(s) {
-    return String(s || '').replace(/^\s*\d+[.)]\s*/, '').trim();
+    s = String(s || '').replace(/^\s*\d+[.)]\s*/, '');
+    /* gli esponenti delle unità («s^-1») e gli ordinali verrebbero letti come numeri liberi: s^-1 dava t = −1, ordine = −1 */
+    s = s.replace(/(^|[^A-Za-z])(s|M|min|h|K|mol|L|cm|m)\s*\^\s*\(?\s*[-−]\s*([123])\)?/g, function (m, p, u, e) { return p + u + '⁻' + { 1: '¹', 2: '²', 3: '³' }[e]; });
+    s = s.replace(/\b(primo|secondo|zero|zeresimo|first|second)[-\s]+(ordine|order)\b/gi, function (m, o, w) { return w + ' ' + (/^[pf]/i.test(o) ? 1 : /^s/i.test(o) ? 2 : 0); });
+    s = s.replace(/\b(ordine|order)\s+zero\b/gi, '$1 0').replace(/\b(ordine|order)\s+(?:uno|one)\b/gi, '$1 1').replace(/\b(ordine|order)\s+(?:due|two)\b/gi, '$1 2');
+    /* k in min⁻¹ o h⁻¹: i tempi vengono convertiti in secondi, la costante no */
+    s = s.replace(/(\bk[₁₂12]?\s*=\s*)(\d+(?:[.,]\d+)?(?:e[-+]?\d+)?)\s*(min|h)⁻¹/g, function (m, a, n, u) { return a + String(+(parseFloat(n.replace(',', '.')) / (u === 'h' ? 3600 : 60)).toPrecision(8)) + ' s⁻¹'; });
+    /* due volte «k = »: sono k₁ e k₂ */
+    if ((s.match(/\bk\s*=/g) || []).length === 2) { var nk = 0; s = s.replace(/\bk(\s*=)/g, function (m, a) { return 'k' + (++nk) + a; }); }
+    return s.trim();
   }
 
   /* ════════════════════════════════════════════════════════════════════
@@ -150,17 +159,19 @@
       tipo: r.tipo, titolo: r.titolo || (F.tt ? F.tt(cat.et) : cat.et[0]),
       passi: r.passi || [], risultati: r.risultati || [],
       dati: (r.dati && r.dati.dati) ? r.dati.dati : {},
+      origine: (r.dati && r.dati.origine) || {},
       alternative: (r.alternative || []).filter(function (a) { return a && a.materia === 'chimica' && a.id !== r.tipo; }).slice(0, 4)
     };
   }
 
   /* risoluzione per modello scelto (quando l'utente clicca un'alternativa) */
-  function risolviId(id, dati) {
+  function risolviId(id, dati, testo) {
     var ec = EC(); if (!ec || !ec.risolvi) return null;
     try {
-      var o = ec.risolvi(id, dati || {});
-      var mod = (ec.MODELLI || []).filter(function (m) { return m.id === id; })[0];
-      return { tipo: id, titolo: mod ? (F.tt ? F.tt(mod.nome) : mod.nome[0]) : id, passi: o.passi || [], risultati: o.risultati || [], dati: o.dati || {} };
+      var mod = (ec.MODELLI || []).filter(function (m) { return m.id === id; })[0], A = g.BSIAssistente, est = null;
+      if (testo && mod && A && A.estraiDati) { try { est = A.estraiDati(pulisciQuery(testo), mod); } catch (e) { est = null; } }
+      var o = ec.risolvi(id, (est && est.dati) || dati || {});
+      return { tipo: id, titolo: mod ? (F.tt ? F.tt(mod.nome) : mod.nome[0]) : id, passi: o.passi || [], risultati: o.risultati || [], dati: o.dati || {}, origine: (est && est.origine) || {} };
     } catch (e) { return null; }
   }
 
@@ -221,9 +232,11 @@
     },
     michaelis: function (d) {
       var Vmax = nums(d, ['Vmax'], 50), Km = nums(d, ['Km'], 20), S = nums(d, ['S'], 10);
-      var smax = Math.max(S, Km) * 5, X = lin(0, smax, 80), f = function (s) { return Vmax * s / (Km + s); };
-      return { serie: [{ x: X, y: mappa(X, f), col: '#5eead4', larg: 2.4, etich: 'v([S])' }],
-        punti: [{ x: S, y: f(S), col: '#ffd24a', r: 5 }, { x: Km, y: Vmax / 2, col: '#7c6fff', r: 4 }], linee: [{ y: Vmax, col: '#51607a', etich: 'V_max' }],
+      var I = nums(d, ['I'], 0), Ki = nums(d, ['Ki'], 1), tp = String((d && d.tipo) || 'competitiva'), al = Ki > 0 ? 1 + I / Ki : 1;
+      var Va = tp === 'competitiva' ? Vmax : Vmax / al, Kap = tp === 'competitiva' ? Km * al : tp === 'noncompetitiva' ? Km : Km / al;
+      var smax = Math.max(S, Km, I > 0 ? Kap : 0) * 5, X = lin(0, smax, 80), f = function (s) { return Vmax * s / (Km + s); }, fI = function (s) { return Va * s / (Kap + s); };
+      return { serie: [{ x: X, y: mappa(X, f), col: '#5eead4', larg: 2.4, etich: 'v([S])' }].concat(I > 0 ? [{ x: X, y: mappa(X, fI), col: '#ff8a80', larg: 2.4, etich: t('con inibitore', 'with inhibitor') }] : []),
+        punti: [{ x: S, y: f(S), col: '#ffd24a', r: 5 }, { x: Km, y: Vmax / 2, col: '#7c6fff', r: 4 }].concat(I > 0 ? [{ x: S, y: fI(S), col: '#ff8a80', r: 5 }] : []), linee: [{ y: Vmax, col: '#51607a', etich: 'V_max' }],
         xl: ['[S] (μM)', '[S] (μM)'], yl: ['v (μM/s)', 'v (μM/s)'],
         descr: t('Cinetica di Michaelis-Menten: iperbole saturante (K_M a metà di V_max).', 'Michaelis-Menten kinetics: saturating hyperbola (K_M at half V_max).') };
     },
@@ -336,7 +349,12 @@
         h += '<div class="csS-ris">' + t('Risultati: ', 'Results: ') +
           sol.risultati.map(function (r) { return esc(r.nome) + ' = ' + fmtv(r.v) + (r.u ? ' ' + esc(r.u) : ''); }).join('  ·  ') + '</div>';
       }
-      if (sol.dati && Object.keys(sol.dati).length) h += '<div class="csS-dati">' + t('Dati letti: ', 'Read data: ') + esc(datiTxt(sol.dati)) + '</div>';
+      if (sol.dati && Object.keys(sol.dati).length) {
+        var or = sol.origine || {}, letti = {}, supposti = {};
+        Object.keys(sol.dati).forEach(function (k) { (or[k] === 'predefinito' ? supposti : letti)[k] = sol.dati[k]; });
+        if (Object.keys(letti).length) h += '<div class="csS-dati">' + t('Dati letti: ', 'Read data: ') + esc(datiTxt(letti)) + '</div>';
+        if (Object.keys(supposti).length) h += '<div class="csS-dati" style="color:#ffb86b">⚠ ' + t('Dati NON trovati nella traccia, sostituiti da un valore d’esempio (il risultato vale solo se sono giusti): ', 'Data NOT found in the trace, replaced by an example value (the result holds only if they are right): ') + esc(datiTxt(supposti)) + '</div>';
+      }
     } else {
       h += '<div class="csS-nota">' + t('Il motore esatto non ha riconosciuto questa traccia: aprine il testo nel «Risolutore dei problemi» scegliendo il tipo, oppure chiedi a Spectra dalla chat. L’area qui sopra resta indicativa.',
         'The exact engine did not recognise this trace: open its text in the “Problem solver” choosing the type, or ask Spectra in the chat. The area above is indicative.') + '</div>';
@@ -368,7 +386,7 @@
         ar.appendChild(F.el('span', { 'class': 'csS-nota', style: 'margin:0', testo: t('Non è questo? Prova: ', 'Not this one? Try: ') }));
         s.alternative.forEach(function (a) {
           ar.appendChild(F.el('button', { 'class': 'csS-alt', type: 'button', testo: a.nome, onclick: function () {
-            var alt = risolviId(a.id, s.dati) || risolviProblema(espr.value);
+            var alt = risolviId(a.id, s.dati, espr.value) || risolviProblema(espr.value);
             alt.alternative = s.alternative; alt.risolta = true; mostraSol(alt);
           } }));
         });
@@ -521,6 +539,8 @@
           var o = { numero: pr.num, categoria: cat.id, tipo: s.tipo, titolo: s.titolo || cat.et[0], risolto: s.risolta };
           if (s.risolta) {
             o.risultati = (s.risultati || []).map(function (r) { return { nome: r.nome, v: r.v, u: r.u }; });
+            var sup = Object.keys(s.origine || {}).filter(function (k) { return s.origine[k] === 'predefinito'; });
+            if (sup.length) o.datiSupposti = sup;
             o.passi = (s.passi || []).slice(0, 12).map(function (p) { return { titolo: p.titolo, html: (p.html || '').replace(/<[^>]+>/g, '').slice(0, 600) }; });
           }
           return o;

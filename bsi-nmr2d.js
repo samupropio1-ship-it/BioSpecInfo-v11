@@ -199,9 +199,9 @@
     Object.keys(mH).forEach(function (k) {
       var i = +k;
       if (scambiabile(gr, i) || !gr.atomi[i].h) return;
-      var d = distanze(gr, i, 3);
+      var d = distanze(gr, i, 2);
       Object.keys(d).forEach(function (k2) {
-        var c = +k2, n = d[c];
+        var c = +k2, n = d[c] + 1;   /* dall'H: il legame H–C più i legami fra atomi pesanti */
         /* un legame solo è ¹J, e quello lo dice l'HSQC: qui si guarda a due
            e tre legami, che è dove l'HMBC serve */
         if (n < 2 || n > 3) return;

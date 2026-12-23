@@ -57,6 +57,7 @@
     for (var n = 0; n * p.tau <= tt && n < p.ndosi; n++) {
       var s = tt - n * p.tau;
       if (!isFinite(p.ka)) c += p.F * p.D / p.V * Math.exp(-k * s);
+      else if (Math.abs(p.ka - k) < 1e-9) c += p.F * p.D / p.V * k * s * Math.exp(-k * s);
       else c += p.F * p.D * p.ka / (p.V * (p.ka - k)) * (Math.exp(-k * s) - Math.exp(-p.ka * s));
     }
     return c;

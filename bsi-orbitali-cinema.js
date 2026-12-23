@@ -66,6 +66,12 @@
     var r = O().radialeInfo(o.n, o.l, o.Z || 1).rPiuProbabile;
     return { theta: th, r: r, z: r * Math.cos(th), rho: r * Math.sin(th) };
   }
+  /** Il piano su cui si disegna il foglio: l'equatore quando li' c'e' densita', altrimenti quello del massimo. */
+  function pianoFoglio(o) {
+    var PM = pianoMassimo(o), Aeq = O().angolare(o.l, o.m, false, PI / 2, 0), Am = O().angolare(o.l, o.m, false, PM.theta, 0);
+    if (Aeq.re * Aeq.re + Aeq.im * Aeq.im > 0.25 * (Am.re * Am.re + Am.im * Am.im)) PM = { theta: PI / 2, r: PM.r, z: 0, rho: PM.r };   /* come nel riferimento */
+    return PM;
+  }
   function energia(o) { return -0.5 * Math.pow(o.Z || 1, 2) / (o.n * o.n); }   /* hartree */
   F.calcolo.orbitaliCinema = { densitaRZ: densitaRZ, corrente: corrente, contorno: contorno, pianoMassimo: pianoMassimo };
 
@@ -89,8 +95,8 @@
     var G = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), dx = F.el('div', { style: 'min-width:0' }); G.appendChild(pan); G.appendChild(dx); div.appendChild(G);
     var livello = qualitaAuto(), o = { n: 4, l: 3, m: 1, Z: 1 }, mostra = { superficie: true, scie: true, fase: true, anello: true }, S = null, T = null, stato = null, tempo = 0;
     var ferma = globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var PRESET = [['4f3', '4f, m = 3 (anello, tre lunghezze d\'onda)', [4, 3, 3]], ['3d1', '3d, m = 1 (due lobi e un toro)', [3, 2, 1]], ['3d2', '3d, m = 2', [3, 2, 2]], ['2p1', '2p, m = 1 (una ciambella)', [2, 1, 1]], ['5g4', '5g, m = 4', [5, 4, 4]], ['3d0', '3dz², m = 0 (nessuna corrente)', [3, 2, 0]], ['4f1', '4f, m = 1 (due lobi e un toro, come nel riferimento)', [4, 3, 1]]];
-    F.scelta(pan, ['Orbitale', 'Orbital'], PRESET.map(function (p) { return [p[0], p[1]]; }), '4f1', function (v) { var p = PRESET.filter(function (x) { return x[0] === v; })[0][2]; o.n = p[0]; o.l = p[1]; o.m = p[2]; costruisci(); });
+    var PRESET = [['4f3', '4f, m = 3 (anello, tre lunghezze d\'onda)', [4, 3, 3]], ['3d1', '3d, m = 1 (due anelli, sopra e sotto il piano)', [3, 2, 1]], ['3d2', '3d, m = 2', [3, 2, 2]], ['2p1', '2p, m = 1 (una ciambella)', [2, 1, 1]], ['5g4', '5g, m = 4', [5, 4, 4]], ['3d0', '3dz², m = 0 (nessuna corrente)', [3, 2, 0]], ['4f1', '4f, m = 1 (tre anelli, come nel riferimento)', [4, 3, 1]]];
+    F.scelta(pan, ['Orbitale', 'Orbital'], PRESET.map(function (p) { return [p[0], p[1]]; }), '4f1', function (v) { var p = PRESET.filter(function (x) { return x[0] === v; })[0][2]; o.n = p[0]; o.l = p[1]; o.m = p[2] * (segno.value === '-' && p[2] ? -1 : 1); costruisci(); });
     var segno = F.scelta(pan, ['Verso della rotazione', 'Sense of rotation'], [['+', ['m positivo (antiorario visto da +z)', 'positive m (counter-clockwise from +z)']], ['-', ['m negativo (orario)', 'negative m (clockwise)']]], '+', function (v) { o.m = Math.abs(o.m) * (v === '-' ? -1 : 1); costruisci(); });
     F.scelta(pan, ['Qualità', 'Quality'], [['2', ['massima (più scie, superficie più fine)', 'maximum (more streaks, finer surface)']], ['1', ['normale', 'normal']], ['0', ['leggera (telefoni lenti)', 'light (slow phones)']]], String(livello), function (v) { livello = +v; costruisci(); });
     var sv = F.el('div', { style: 'display:grid;gap:2px;margin:8px 0' }); pan.appendChild(sv);
@@ -101,14 +107,14 @@
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
     var formule = F.el('div', { 'class': 'bsiOC-formule', 'aria-hidden': 'true' });
     function testo() {
-      var nm = O().nome({ n: o.n, l: o.l, m: o.m, reale: false }), PM = pianoMassimo(o), ac = Math.abs(o.m);
+      var nm = O().nome({ n: o.n, l: o.l, m: o.m, reale: false }), PM = pianoFoglio(o), ac = Math.abs(o.m);
       formule.innerHTML = '<div class="bsiOC-titolo">' + (o.m ? t('L\'orbitale porta onde di fase che circolano.', 'The orbital carries circulating phase waves.') : t('Con m = 0 la fase non gira: l\'onda respira.', 'With m = 0 the phase does not wind: the wave breathes.')) + '</div>' +
         '<div>ψ<sub>nlm</sub>(r, t) = |ψ<sub>nlm</sub>| e<sup>i(mφ − E<sub>n</sub>t/ħ)</sup> &nbsp;&nbsp; <b>J</b> = (ħ/mₑ) Im(ψ*∇ψ) = ħm|ψ|²/(mₑ r sin θ) φ̂</div>' +
         (ac ? '<div>∮ <b>p</b>·d<b>l</b> = 2πmħ &nbsp; (m = ' + o.m + ', 2πρ = ' + ac + 'λ<sub>dB</sub>)</div>' : '');
       info.innerHTML = '<b>' + nm + '</b> · E = ' + num(energia(o) * 27.2114, 3) + ' eV<br>' +
         (ac ? t('Corrente attorno all\'asse z: v = ħ|m|/(mₑ ρ). Sul piano a z = ', 'Current around the z axis: v = ħ|m|/(mₑ ρ). On the plane at z = ') + num(PM.z, 1) + ' a₀, ' + t('a ρ = ', 'at ρ = ') + num(PM.rho, 1) + ' a₀: v = <b class="bsiFX-num">' + num(ac / PM.rho * 2.18769e6 / 1e3, 0) + ' km/s</b>, λ = 2πρ/|m| = <b class="bsiFX-num">' + num(2 * PI * PM.rho / ac, 1) + ' a₀</b>.'
           : t('Con m = 0 la funzione ha la stessa fase in ogni punto di un parallelo: J = 0, nessuna scia si muove. Il foglio sale e scende tutto insieme.', 'With m = 0 the function has the same phase along each parallel: J = 0, no streak moves. The sheet rises and falls all together.')) +
-        '<br><small>' + t('Reticolo: isosuperficie vera (contorno al 90 % ruotato attorno a z); colori del reticolo: segno della parte polare P_l^m(cos θ). Anelli sul piano sotto: nodi radiali e raggio più probabile. Scie: velocità esagerata, l\'animazione è rallentata di circa 10¹⁵ volte; la fase gira con ω ∝ |E_n| ∝ 1/n², nel rapporto vero fra i livelli. L\'anello di de Broglie è l\'immagine semiclassica di Bohr–Sommerfeld: nella meccanica quantistica l\'elettrone non sta su un cerchio.', 'Wireframe: true isosurface (90 % contour revolved around z); wireframe colours: sign of the polar part P_l^m(cos θ). Streaks: exaggerated speed, the animation is slowed about 10¹⁵ times. The de Broglie ring is the Bohr–Sommerfeld semiclassical picture: in quantum mechanics the electron is not on a circle.') + '</small>';
+        '<br><small>' + t('Reticolo: isosuperficie vera (contorno al 90 % ruotato attorno a z); colori del reticolo: segno della parte polare P_l^m(cos θ). Anelli sul piano sotto: nodi radiali e raggio più probabile. Scie: velocità esagerata, l\'animazione è rallentata di circa 10¹⁵ volte; la fase gira con ω ∝ |E_n| ∝ 1/n², nel rapporto vero fra i livelli (disegnata con |E_n|: con E_n negativa, come scritta qui, il motivo di fase girerebbe al contrario; il verso osservabile è quello di J). L\'anello di de Broglie è l\'immagine semiclassica di Bohr–Sommerfeld: nella meccanica quantistica l\'elettrone non sta su un cerchio.', 'Wireframe: true isosurface (90 % contour revolved around z); wireframe colours: sign of the polar part P_l^m(cos θ). Streaks: exaggerated speed, the animation is slowed about 10¹⁵ times; the phase turns with ω ∝ |E_n| ∝ 1/n² (drawn with |E_n|: with E_n negative, as written here, the phase pattern would turn the other way; the observable sense is that of J). The de Broglie ring is the Bohr–Sommerfeld semiclassical picture: in quantum mechanics the electron is not on a circle.') + '</small>';
     }
     function costruisci() {
       testo(); if (!S) return;
@@ -162,7 +168,7 @@
       }
       aggiornaScie();
       /* 3. l'onda di fase sul piano della densità massima */
-      var PM = pianoMassimo(o), Aeq = O().angolare(o.l, o.m, false, PI / 2, 0), Am = O().angolare(o.l, o.m, false, PM.theta, 0); if (Aeq.re * Aeq.re + Aeq.im * Aeq.im > 0.25 * (Am.re * Am.re + Am.im * Am.im)) PM = { theta: PI / 2, r: PM.r, z: 0, rho: PM.r };   /* il foglio sull'equatore quando lì c'è densità (come nel riferimento) */
+      var PM = pianoFoglio(o);
       var NRf = [50, 80, 120][Q], NFf = [160, 240, 360][Q], Rmax = L * 1.35, ampiezza = L * 0.16, posF = new Float32Array((NRf + 1) * (NFf + 1) * 3), colF = new Float32Array((NRf + 1) * (NFf + 1) * 3), idx = [], base = [];
       var maxA = 0; for (var i2 = 0; i2 <= NRf; i2++) for (var j2 = 0; j2 <= NFf; j2++) { var Rr = Rmax * i2 / NRf, ff = 2 * PI * j2 / NFf, ps = O().psi({ n: o.n, l: o.l, m: o.m, reale: false, Z: o.Z || 1 }, Rr * Math.cos(ff), Rr * Math.sin(ff), PM.z); base.push(ps); maxA = Math.max(maxA, Math.hypot(ps.re, ps.im)); }
       for (var i3 = 0; i3 < NRf; i3++) for (var j3 = 0; j3 < NFf; j3++) { var a0 = i3 * (NFf + 1) + j3; idx.push(a0, a0 + NFf + 1, a0 + 1, a0 + 1, a0 + NFf + 1, a0 + NFf + 2); }

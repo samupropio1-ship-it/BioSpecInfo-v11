@@ -120,7 +120,7 @@
     var righe = String(testo || '').split(/\n+/), grezzi = [], errori = [];
     righe.forEach(function (r, i) {
       var z = r.trim(); if (!z || /^#/.test(z)) return;
-      var m = /^(?:([mp])\s*[-–]\s*)?([A-Za-z0-9()₀-₉-]+)\s+([-+−]?\d+(?:[.,]\d+)?(?:e[-+]?\d+)?)/i.exec(z.replace('−', '-'));
+      var m = /^(?:([mp])\s*[-–]\s*)?([A-Za-z0-9()₀-₉-]+)\s+([-+−]?\d+(?:[.,]\d+)?(?:e[-+]?\d+)?)\s*(?:#.*)?$/i.exec(z.replace('−', '-'));
       if (!m) { errori.push('riga ' + (i + 1) + ': non capisco «' + z + '»'); return; }
       var x = trovaSost(m[2]); if (!x) { errori.push('riga ' + (i + 1) + ': sostituente «' + m[2] + '» non in tabella'); return; }
       var pos = (m[1] || 'p').toLowerCase(); if (x.sim === 'H') pos = 'p';
@@ -174,7 +174,7 @@
       info.innerHTML = '<div class="bsiFX-eq">log(k/k₀) = ρ·σ</div>' + t(R.nome[0], R.nome[1]) + '<br>ρ = <b class="bsiFX-num">' + f2(R.rho) + '</b>, ' + p.usato + '(' + nomeS + ') = <b class="bsiFX-num">' + f2(p.sigma) + '</b>' + (p.ripiego ? ' <small>(' + t('σ⁺/σ⁻ non tabulato: uso σp', 'σ⁺/σ⁻ not tabulated: using σp') + ')</small>' : '') +
         '<br>log(k/k₀) = <b class="bsiFX-num">' + f2(p.logRel) + '</b> → ' + (R.grandezza === 'pKa' ? 'K/K₀' : 'k/k₀') + ' = <b class="bsiFX-num">' + (p.rel >= 100 || p.rel < 0.01 ? p.rel.toExponential(2) : p.rel.toFixed(p.rel < 1 ? 3 : 2)) + '</b>' +
         (p.pKa != null ? '<br>pKa ' + t('previsto', 'predicted') + ' = ' + R.pK0.toFixed(2) + ' − ' + p.logRel.toFixed(2) + ' = <b class="bsiFX-num">' + p.pKa.toFixed(2) + '</b>' : '') +
-        '<br><small>' + (R.rho > 0 ? t('ρ > 0: nello stato di transizione (o nel prodotto) si accumula carica negativa, e chi attira elettroni accelera.', 'ρ > 0: negative charge builds up in the transition state (or product), and withdrawing groups speed it up.') : t('ρ < 0: si forma carica positiva (qui un carbocatione benzilico), e chi dona elettroni accelera: per questo serve σ⁺.', 'ρ < 0: positive charge forms (here a benzylic carbocation), and donors speed it up: hence σ⁺.')) + '</small>';
+        '<br><small>' + (R.rho > 0 ? t('ρ > 0: nello stato di transizione (o nel prodotto) si accumula carica negativa, o se ne perde una positiva come negli ioni anilinio: chi attira elettroni favorisce la reazione.', 'ρ > 0: negative charge builds up in the transition state (or product), or a positive one is lost as in anilinium ions: withdrawing groups favour the reaction.') : t('ρ < 0: si forma carica positiva (qui un carbocatione benzilico), e chi dona elettroni accelera: per questo serve σ⁺.', 'ρ < 0: positive charge forms (here a benzylic carbocation), and donors speed it up: hence σ⁺.')) + '</small>';
     }
     disegna(); F.alRidimensiona(disegna);
   }

@@ -40,6 +40,10 @@
     /* 1,8·10⁻⁵  1.8x10^-5  1.8*10^-5  → 1.8e-5 */
     s = s.replace(/(\d)\s*[·x×*]\s*10\s*\^?\s*([-+]?\d+|[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (m, a, e) { return a + 'e' + e.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return APICI[c]; }); });
     s = s.replace(/\b10\s*\^\s*([-+]?\d+)/g, '1e$1').replace(/\b10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (m, e) { return '1e' + e.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return APICI[c]; }); });
+    /* m/s^2, kg/m^3, cm^2 → m/s², kg/m³, cm² */
+    s = s.replace(/(\d\s*(?:(?:kg|g|N|W)\/)?(?:[cdmk]?m\/s|[cdmk]?m))\s?\^\s?([23])(?!\d)/g, function (m0, a, e) { return a + (e === '2' ? '²' : '³'); });
+    /* s^-1, M^-1 s^-1 → s⁻¹, M⁻¹ s⁻¹: l'esponente di un'unita' non e' un dato */
+    s = s.replace(/(^|[^A-Za-z^])(s|min|h|M|mol|L|K|cm|m)\s?\^\s?\(?\s?-\s?([123])\)?(?![\d.])/g, function (m0, p, u, e) { return p + u + '⁻' + '¹²³'[e - 1]; });
     /* virgola decimale fra cifre */
     s = s.replace(/(\d),(\d)/g, '$1.$2');
     s = s.replace(/\b(masse|massa)\s+solar[ei]\b|\bsolar\s+mass(es)?\b/gi, 'M☉').replace(/\b(raggi|raggio)\s+solar[ei]\b|\bsolar\s+radi(i|us)\b/gi, 'R☉').replace(/\bluminosit[aà]\s+solar[ei]\b/gi, 'L☉');
@@ -85,7 +89,7 @@
   /* ── estrazione delle quantita' dal testo ──────────────────────────────── */
   var NUM = '(-?\\d+(?:\\.\\d+)?(?:e[-+]?\\d+)?)';
   function quantita(testo) {
-    var s = normalizza(testo), out = [], re = new RegExp(NUM + '\\s*(°c|°|[a-zA-Zμ°Å☉Ωω²³⁻¹/%.]+(?:/[a-zA-Z²³μ]+)?)?', 'g'), m;
+    var s = normalizza(testo), out = [], re = new RegExp(NUM + '\\s*(°[cC]|°|[a-zA-Zμ°Å☉Ωω²³⁻¹/%.]+(?:/[a-zA-Z²³μ]+)?)?', 'g'), m;
     while ((m = re.exec(s))) {
       var v = parseFloat(m[1]), u = (m[2] || '').replace(/\.$/, ''), ul = u.toLowerCase(), info = null;
       /* M maiuscola dopo un numero = molare; m minuscola = metri */
@@ -95,11 +99,15 @@
       else info = U[ul] || null;
       if (/^(e|di|a|in|al|del|con|per|da|il|lo|la|of|at|to|and)$/.test(u)) { info = null; u = ''; }
       /* una lettera singola dopo un numero che non e' un'unita' nota (es. «2 x») non e' un'unita' */
-      out.push({ v: v, u: info ? u : '', dim: info ? info[0] : null, fat: info ? info[1] : null, pos: m.index, usato: false, testo: m[0] });
+      out.push({ v: v, u: info ? u : '', dim: info ? info[0] : null, fat: info ? info[1] : null, pos: m.index, usato: false, testo: m[0], fine: m.index + m[1].length });
     }
+    /* «10, 20 e 30 ohm»: l'unita' scritta in fondo vale per tutta la lista */
+    for (var k = out.length - 2; k >= 0; k--) if (!out[k].dim && out[k + 1].dim && /^\s*(?:,|;|e|ed|and)\s*$/.test(s.slice(out[k].fine, out[k + 1].pos))) { out[k].dim = out[k + 1].dim; out[k].fat = out[k + 1].fat; out[k].u = out[k + 1].u; }
     return out;
   }
   function converti(q, uc) {
+    if (uc && q.dim === 'TC' && uc[0] === 'T') return +(q.v + 273.15).toFixed(6);
+    if (uc && q.dim === 'T' && uc[0] === 'TC') return +(q.v - 273.15).toFixed(6);
     if (!uc || q.dim !== uc[0]) return null;
     if (q.dim === 'TC') return q.v;
     return q.fat * q.v / uc[1];
@@ -264,6 +272,9 @@
       sin = sin.replace(/[^a-z0-9+ ]/g, ' ').split(/\s+/);
       for (var i = 0; i < sin.length - 1; i++) if (sin[i].length > 2 && sin[i + 1].length > 2 && l.indexOf(' ' + sin[i] + ' ' + sin[i + 1] + ' ') >= 0) p += 2;
       if (l.indexOf(' ' + c0.m.id.toLowerCase() + ' ') >= 0) p += 2;
+      /* la trasformazione nominata nel testo («isotermicamente», «si espande adiabaticamente») vince su «gas perfetto» */
+      var TR = { isoterma: /\bisoterm|\bisothermal/, isobara: /\bisobar|pressione costante|constant pressure/, isocora: /\bisocor|\bisochor|volume costante|constant volume/, adiabatica: /\badiabaticamente|\badiabatically|(?:trasformazione|espansione|compressione|modo|processo) adiabatic|\badiabatic (?:process|expansion|compression)/ }[c0.m.id];
+      if (TR && c0.materia === 'fisica' && TR.test(l)) p += 6;
       if (p > 0) migliori.push({ c: { materia: c0.materia, m: c0.m, sorg: c0.sorg }, p: p * peso });
     });
     migliori.sort(function (a, b) { return b.p - a.p; });
@@ -296,7 +307,41 @@
   function particella(l) { for (var k in PARTICELLE) if (l.indexOf(k) >= 0 || l.indexOf(k.replace(/n$/, 'ne')) >= 0) return PARTICELLE[k]; return null; }
   function manca(o, k) { return o[k] !== 'testo' && o[k] !== 'dedotto'; }
   var RITOCCHI = {
-    mua: function (d, o, l) { if (/fren|deceler|si ferma|arrest|brak|decelerat|stops/.test(l)) { if (d.a > 0) d.a = -d.a; if (manca(o, 't') && d.a < 0) { d.t = d.v0 / -d.a; o.t = 'dedotto'; } } },
+    mua: function (d, o, l, q) {
+      if (manca(o, 'v0') && /da ferm[oaie]|dalla quiete|from rest/.test(l)) { d.v0 = 0; o.v0 = 'dedotto'; }
+      if (manca(o, 'a') && o.v0 === 'testo' && /fren|deceler|si ferma|arrest|brak|decelerat|stops/.test(l)) { var sp = q.filter(function (x) { return !x.usato && x.dim === 'L'; })[0]; if (sp) { sp.usato = true; d.a = -d.v0 * d.v0 / (2 * sp.v * sp.fat); o.a = 'dedotto'; } else if (o.t === 'testo' && /si ferma|arrest|stops/.test(l)) { d.a = -d.v0 / d.t; o.a = 'dedotto'; } }
+      if (/fren|deceler|si ferma|arrest|brak|decelerat|stops/.test(l)) { if (d.a > 0) d.a = -d.a; if (manca(o, 't') && d.a < 0) { d.t = d.v0 / -d.a; o.t = 'dedotto'; } } },
+    proiettile: function (d, o, l) { if (manca(o, 'th') && /orizzontalmente|horizontally/.test(l)) { d.th = 0; o.th = 'dedotto'; } },
+    circolare: function (d, o, l, q) { if (manca(o, 'T') && o.r === 'testo') { var x = q.filter(function (y) { return !y.usato && y.dim === 'v' && y.v > 0; })[0]; if (x) { x.usato = true; d.T = 2 * Math.PI * d.r / (x.v * x.fat); o.T = 'dedotto'; } } },
+    piano: function (d, o, l) {
+      if (/senza attrito|privo di attrito|liscio|attrito trascurabile|frictionless|without friction/.test(l)) { d.ms = d.md = 0; o.ms = o.md = 'dedotto'; }
+      else if (d.ms !== undefined && d.md === undefined) { d.md = d.ms; o.md = 'dedotto'; }   /* un solo coefficiente nel testo */
+    },
+    tavolo: function (d, o, l) { if (/senza attrito|privo di attrito|liscio|attrito trascurabile|frictionless|without friction/.test(l)) { d.md = 0; o.md = 'dedotto'; } },
+    energia: function (d, o, l) { if (manca(o, 'La') && (/senza attrito|privo di attrito|attrito trascurabile|frictionless|without friction/.test(l) || !/attrito|friction|dissip/.test(l))) { d.La = 0; o.La = 'dedotto'; } },
+    anelastico: function (d, o, l) { if (manca(o, 'v2') && /\bferm[oaie]\b|a riposo|in quiete|at rest|stationary/.test(l)) { d.v2 = 0; o.v2 = 'dedotto'; } },
+    carnot: function (d, o) { if (o.T1 === 'testo' && o.T2 === 'testo' && d.T2 > d.T1) { var x = d.T1; d.T1 = d.T2; d.T2 = x; } },
+    ghiaccio: function (d, o, l, q) {
+      var tc = q.filter(function (x) { return x.dim === 'TC' || x.dim === 'T'; }).map(function (x) { return x.dim === 'T' ? x.v - 273.15 : x.v; });
+      if (tc.length) { d.Ta = Math.max.apply(null, tc); o.Ta = 'testo'; }
+      var ms = q.filter(function (x) { return x.dim === 'M'; }).map(function (x) { return /^\S*\s*k?g\s+(?:di|of)\s+(?:ghiaccio|ice)\b/.test(l.slice(x.pos)); });
+      if (ms.length === 2 && ms[1] && !ms[0] && o.mg === 'testo' && o.ma === 'testo') { var m = d.mg; d.mg = d.ma; d.ma = m; }
+    },
+    orbita: function (d, o, l, q) {
+      if (o.r !== 'testo' || !/quota|altezza|altitud|sopra la superficie|above the/.test(l)) return;
+      var L = q.filter(function (x) { return x.dim === 'L'; });
+      if (L.length >= 2) { d.r = L[0].v * L[0].fat + L[1].v * L[1].fat; o.r = 'dedotto'; }                      /* quota + raggio del pianeta */
+      else if (d.M === undefined || Math.abs(d.M - 5.972e24) < 1e23) { d.r += 6.371e6; o.r = 'dedotto'; }          /* quota sulla Terra */
+    },
+    lente: function (d, o, l, q) {
+      var L = q.filter(function (x) { return x.dim === 'L' && !/(?:alt[oa]|altezza(?: di)?|tall|height(?: of)?)\s*$/.test(l.slice(Math.max(0, x.pos - 16), x.pos)); }), m = /(?:focale|focal length)[^\d.;]{0,24}?-?\d/.exec(l);
+      if (m && L.length >= 2) { var pf = m.index + m[0].length - 1, i = L[0].pos <= pf && pf <= L[0].pos + 1 ? 0 : L[1].pos <= pf && pf <= L[1].pos + 1 ? 1 : -1; if (i >= 0) { d.f = L[i].v * L[i].fat / 0.01; d.p = L[1 - i].v * L[1 - i].fat / 0.01; o.f = o.p = 'testo'; } }
+      if (/divergent|diverging/.test(l) && d.f > 0) d.f = -d.f;
+    },
+    doppler: function (d, o, l) {
+      if (o.vs === 'testo' && manca(o, 'vo') && /(?:osservator|ascoltator|observer|listener)[^.;]{0,40}(?:si muov|avvicin|allontan|mov|approach|reced)/.test(l) && !/(?:sirena|ambulanza|treno|siren|ambulance|train)[^.;]{0,30}(?:si muov|avvicin|allontan|mov|approach|reced)/.test(l)) { d.vo = d.vs; d.vs = 0; o.vo = 'testo'; o.vs = 'dedotto'; }
+      if (/allontan|reced|away/.test(l) && !/avvicin|approach/.test(l)) { if (d.vs > 0) d.vs = -d.vs; if (d.vo > 0) d.vo = -d.vo; }
+    },
     caduta: function (d, o, l) { if (manca(o, 'v0') && /\bcade|lasciat[oa] cadere|da fermo|\bdropped|falls|from rest|abbandonat/.test(l)) { d.v0 = 0; o.v0 = 'dedotto'; } },
     lorentz: function (d, o, l) { var p = particella(l); if (p) { if (manca(o, 'q')) { d.q = p[0]; o.q = 'dedotto'; } if (manca(o, 'm')) { d.m = p[1]; o.m = 'dedotto'; } } },
     relativita: function (d, o, l) { var p = particella(l); if (p && manca(o, 'm')) { d.m = p[1]; o.m = 'dedotto'; } },
@@ -334,7 +379,7 @@
     modello.dati.forEach(function (c) {
       if (typeof c[3] === 'number') return;
       var def = String(c[3]), op = opzioni(c), lab = minuscolo(F.tt(c[1]));
-      if (op) { var o = op.filter(function (x) { return new RegExp('\\b' + x, 'i').test(l); })[0]; if (o) { dati[c[0]] = o; origine[c[0]] = 'testo'; } return; }
+      if (op) { var o = op.filter(function (x) { return new RegExp('\\b' + x.replace(/^parallelo$/, 'parallel'), 'i').test(l); })[0]; if (o) { dati[c[0]] = o; origine[c[0]] = 'testo'; } return; }
       if (/->|→/.test(def)) { if (reazione) { dati[c[0]] = reazione[1].trim().replace(/→|=>|⟶/g, '->'); origine[c[0]] = 'testo'; } return; }
       if (/^[^:,]+:\s*-?[\d.]/.test(def)) { if (coppie.length && !coppieUsate) { coppieUsate = true; dati[c[0]] = coppie.map(function (p) { usa(p.da, p.a); return p.k + ': ' + p.v; }).join(', '); origine[c[0]] = 'testo'; } return; }
       if (/^-?[\d.e+-]+\s*,/.test(def)) { var L = liste[li++]; if (L) { dati[c[0]] = L.t; origine[c[0]] = 'testo'; usa(L.da, L.a); } return; }
@@ -354,8 +399,8 @@
           var pn = m.index + m[0].lastIndexOf(m[1]), qq = q.filter(function (x) { return Math.abs(x.pos - pn) <= 1; })[0];
           if (qq && qq.usato) continue;
           var v = parseFloat(m[1]), uc = unitaCampo(c[2]), qu = quantita(m[1] + ' ' + m[2])[0];
-          if (uc && qu && qu.dim && qu.dim !== uc[0]) continue;
-          if (uc && qu && qu.dim === uc[0]) v = converti(qu, uc);
+          if (uc && qu && qu.dim && converti(qu, uc) === null) continue;
+          if (uc && qu && qu.dim) v = converti(qu, uc);
           dati[c[0]] = v; origine[c[0]] = 'testo'; if (qq) qq.usato = true;
         }
       });
@@ -364,7 +409,7 @@
     modello.dati.forEach(function (c) {
       if (dati[c[0]] !== undefined || typeof c[3] !== 'number') return;
       var uc = unitaCampo(c[2]); if (!uc) return;
-      for (var i = 0; i < q.length; i++) if (!q[i].usato && q[i].dim === uc[0]) { var v = converti(q[i], uc); if (v === null) continue; dati[c[0]] = v; origine[c[0]] = 'testo'; q[i].usato = true; break; }
+      for (var i = 0; i < q.length; i++) if (!q[i].usato && q[i].dim) { var v = converti(q[i], uc); if (v === null) continue; dati[c[0]] = v; origine[c[0]] = 'testo'; q[i].usato = true; break; }
     });
     /* percentuali nei campi adimensionali che sono frazioni (default < 1) */
     modello.dati.forEach(function (c) {

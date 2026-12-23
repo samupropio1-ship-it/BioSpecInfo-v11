@@ -99,7 +99,7 @@
       ["dtau/dt = sqrt(1 - 2GM/rc^2 - v^2/c^2)", "ritmo di un orologio: gravità (GM/rc^2) e velocità (v^2/c^2) lo rallentano"],
       ["Delta(adesso) = 2d/c", "durata dell'altrove: tra passato e futuro, a distanza d, nessun prima né dopo"],
       ["S = k ln W", "entropia di Boltzmann; cresce perché gli stati 'mescolati' sono i più numerosi"],
-      ["t_ritorno ~ 2^N ; t_Planck = sqrt(hbar G/c^5)", "ricorrenza di Poincaré-Kac e grana minima del tempo"]
+      ["t_ritorno ~ 2^N ; t_Planck = sqrt(hbar G/c^5)", "ricorrenza di Poincaré-Kac (urna di Ehrenfest) e tempo di Planck: la scala a cui si ipotizza una grana minima del tempo"]
     ],
     ipotesi: [
       "Campo gravitazionale debole e velocità molto minori di c per la formula lineare del ritmo degli orologi.",
