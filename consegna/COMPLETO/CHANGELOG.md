@@ -7,6 +7,42 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v335] — 2026-12-23
+
+### ✨ Nuova sezione: Articoli vivi
+Qualunque articolo — un PDF, un DOI, un testo incollato, o una scheda della sezione «Articoli» con il nuovo pulsante
+**✨ Dagli vita** (anche i Nobel e i premi di matematica) — diventa:
+- un **film** in 3D con le frasi chiave dell'articolo; i **concetti** (82) con la frase che li ha fatti riconoscere;
+  una **mappa** animata di ciò che compare insieme; i **numeri** su scala logaritmica con riferimenti noti; le **leggi**
+  (16) con i cursori, in cui si possono mettere i valori dell'articolo; le **curve estratte dalle figure**, con CSV; un
+  **quiz**.
+- **Regola**: riconosce parole, non significati, e lo dice. Ogni collegamento mostra la sua frase; dove non c'è una scena
+  adatta non se ne mostra una a caso.
+- **Riservatezza**: PDF e testo restano nel dispositivo. Con un DOI si interrogano Crossref ed Europe PMC (nuova fonte):
+  esce solo il DOI.
+
+### 🕳️ Nuova sezione: Wormhole quantistico
+L'articolo «Traversable wormhole dynamics on a quantum processor» (Jafferis e colleghi, Nature 612, 51, 2022) reso
+vivo: il protocollo è **calcolato** nel browser sullo stato quantistico completo, non disegnato.
+- **Otto schede**: l'idea (diagramma causale animato), il circuito passo per passo con l'informazione che si sposta,
+  il simulatore, da 210 termini a 5 (con modelli SYK casuali), le firme, l'esperimento su Sycamore con le barre
+  d'errore, che cosa dimostra e il dibattito, quiz. Teoria con fonti, in tutte le lingue il pulsante.
+- **Verifica**: 80 punti della figura 2a riprodotti con scarto quadratico medio 0,001; fasi della figura 3d 1,41 e 2,65 contro
+  1,40 e 2,64.
+- **Dichiarato nella pagina**: la pendenza dopo l'accoppiamento (3d) e l'accoppiamento prolungato (3f) non sono
+  riprodotti, il ritardo di Shapiro (3e) non è trattato: i dettagli sono nel materiale supplementare.
+- **Onestà**: nessun wormhole creato nello spazio; esposta la critica di Kobrin, Schuster e Yao (arXiv:2302.07897), con
+  le rinascite calcolate qui, e la replica degli autori (arXiv:2303.15423).
+
+Riletta da un revisore indipendente, che ha rifatto il calcolo per un'altra strada (stessi valori a 6 decimali) e ha
+trovato 9 difetti nei testi e nell'interfaccia, corretti.
+
+**Grafici in inglese**: in 14 moduli, compreso «Il tempo», il nome di un asse poteva sparire o ridursi all'unità.
+
+Nuovi banchi `test_olografia` (35 controlli) e `test_articolivivi` (44).
+
+---
+
 ## [bsi-v334] — 2026-12-23
 
 ### 🧊 Spectra Ultra-3D: quattro modalità nuove (52 in tutto)
