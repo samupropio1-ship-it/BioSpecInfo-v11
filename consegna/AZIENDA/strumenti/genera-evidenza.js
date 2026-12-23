@@ -78,7 +78,7 @@ const FAMIGLIE = [
     scopo: 'I pannelli e i comandi rispondono come documentato.',
     banchi: ['browser_reset', 'browser_proxy', 'browser_proxyui', 'browser_rdkit',
              'browser_lab', 'browser_frontiera', 'test_aggiorna', 'test_controllaagg', 'test_spectra238', 'test_lezione', 'test_spectra_studio', 'test_spectra_rig', 'test_spectra_figura', 'test_spectra_esplora', 'test_spectra_olo', 'test_impronta', 'test_voce', 'test_agenda', 'test_risveglio', 'test_potenzia252', 'test_teoria', 'test_spaziotempo', 'test_correzioni', 'test_memoria', 'test_orbitali', 'test_ar', 'test_eliosfera', 'test_medfarm', 'test_matmappa', 'test_motore', 'test_cinema', 'test_materiaoscura', 'test_elementi3d', 'test_sentinella', 'test_costruttore', 'test_spaccati', 'test_spectra_ponte', 'test_cosmo', 'test_nasa', 'test_lagrange', 'test_caos', 'test_spaccato', 'test_voce_microfono', 'test_meccanismi3d', 'test_animmat', 'test_voce_elevenlabs', 'test_pronuncia', 'test_voce_integrata', 'test_biolab3d', 'test_risoluzione', 'test_quantumstudio', 'test_vocelive', 'test_inorganica', 'test_arrowlab', 'test_lab_reazioni', 'test_analisi_esame', 'test_fis_esame_scan', 'test_chi_esame_scan', 'test_metodi', 'test_animmech', 'test_hub', 'test_spectra_nucleo', 'test_spectra_ragiona', 'test_avvio', 'test_giro', 'test_guidaproxy',
-             'test_fluidita', 'test_lingue', 'test_sellingua', 'test_mol3d', 'test_menu', 'test_spectraultra3d', 'test_tempo'] },
+             'test_fluidita', 'test_lingue', 'test_sellingua', 'test_mol3d', 'test_menu', 'test_spectraultra3d', 'test_tempo', 'test_controprova'] },
   { nome: 'Sicurezza e accessibilita',
     scopo: 'Nessuna credenziale pubblicata; le pagine restano usabili con una tecnologia assistiva.',
     banchi: ['@verifica-sicurezza', 'audit_storia', 'audit_rete',
@@ -282,7 +282,7 @@ async function main(){
       if (r && r.ripreso) ripresi++; else if (!r) { r = esegui(b); salvaMemo(r); }
       fam.esiti.push(r);
       risultati.push(r);
-      console.log(r.stato + '  (' + (r.ms / 1000).toFixed(1) + 's)' + (r.ripreso ? '  [dalla corsa interrotta, stesso commit]' : ''));
+      console.log(r.stato + '  (' + (r.ms / 1000).toFixed(1) + 's)' + (r.ripreso ? '  [dalla corsa precedente, stesso commit]' : ''));
     });
   });
   amb.ripresi = ripresi;
@@ -342,7 +342,7 @@ async function main(){
   m += '| Istante (UTC) | `' + amb.istante + '` |\n';
   m += '| Commit | `' + amb.commit + '` |\n';
   if (PARALLELI > 1) m += '| Esecuzione | ' + par.insieme + ' banchi in ' + PARALLELI + ' corsie parallele; i banchi sensibili ai tempi eseguiti da soli; ripetuti da soli dopo un fallimento in parallelo: ' + (par.ripetuti.length ? par.ripetuti.join(', ') : 'nessuno') + ' |\n';
-  if (amb.ripresi) m += '| Ripresa | ' + amb.ripresi + ' banchi superati riusati dalla corsa interrotta da un riavvio del contenitore, sullo stesso commit e con l\'albero pulito; gli altri eseguiti in questa corsa |\n';
+  if (amb.ripresi) m += '| Ripresa | ' + amb.ripresi + ' banchi superati riusati da una corsa precedente (interrotta, o con altri banchi da ripetere), sullo stesso commit e con l\'albero pulito; gli altri eseguiti in questa corsa |\n';
   m += '| Ramo | `' + amb.ramo + '` |\n';
   m += '| Albero di lavoro pulito | ' + amb.pulito + ' |\n';
   m += '| Versione applicazione | `' + amb.versione + '` |\n';
