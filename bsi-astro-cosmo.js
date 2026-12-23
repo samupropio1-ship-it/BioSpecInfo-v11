@@ -414,7 +414,7 @@
       testo();
     }
     function testo() {
-      var a = aDi(st.t), q = norm(p), H = hGyr(q) * E(a, q) * GYR_H, za = zAccelerazione(p);
+      var a = aDi(st.t), q = norm(p), H = hGyr(q) * E(a, q) * GYR_H * (aDi(st.t + 0.01) < aDi(st.t - 0.01) ? -1 : 1), za = zAccelerazione(p);
       info.innerHTML = 't = <b>' + st.t.toFixed(2) + ' Gyr</b>, a = ' + a.toFixed(3) + ' (z = ' + (1 / a - 1).toFixed(2) + '), H = ' + H.toFixed(1) + ' km/s/Mpc, q = ' + decelerazione(a, p).toFixed(2) + '<br>' +
         (tab.t0 ? t('Età dell’universo oggi: ', 'Age of the universe today: ') + '<b>' + tab.t0.toFixed(2) + ' Gyr</b> (EdS 2/3H₀ = ' + etaEdS(p.H0).toFixed(2) + ' Gyr). ' : '') + descrizione(p) + '. ' + (za != null ? t('Accelera da z = ', 'Accelerating since z = ') + za.toFixed(2) + '. ' : '') + (tab.ricollasso ? t('Destino: ricollasso (Big Crunch).', 'Fate: recollapse (Big Crunch).') : '') +
         (ultimiZ.length ? '<br>' + t('Fotoni arrivati: ', 'Photons received: ') + ultimiZ.map(function (u) { return 'z = ' + u[0].toFixed(2); }).join(', ') : '');
@@ -447,8 +447,8 @@
     cursoriCosmo(pan, p, function () { clearTimeout(st.tm); st.tm = setTimeout(tutto, 80); }, { senzaOr: true });
     F.cursore(pan, ['Redshift z dell’oggetto', 'Object redshift z'], 0.01, 10, 0.01, st.z, function (v) { st.z = v; testo(); marcatore(); }, function (v) { return v.toFixed(2); });
     F.scelta(pan, ['Asse del grafico', 'Chart axis'], [['3', 'z ≤ 3'], ['10', 'z ≤ 10'], ['1100', t('log₁₀(1+z), fino a z = 1100', 'log₁₀(1+z), up to z = 1100')]], st.zmax, function (v) { st.zmax = v; grafici(); });
-    nota(pan, t('<b>Distanze</b> (Hogg 1999): D_C = (c/H₀)∫₀^z dz′/E(z′) è la distanza comovente (quella di oggi lungo la linea di vista); D_M = D_C se Ω_k = 0, altrimenti (c/H₀)/√|Ω_k| · sinh o sin. La distanza di luminosità D_L = (1+z) D_M dà il flusso F = L/(4πD_L²): un fattore (1+z) per l’energia di ogni fotone arrossata, uno per il ritmo di arrivo rallentato. La distanza di diametro angolare D_A = D_M/(1+z) dà l’angolo θ = ℓ/D_A: ha un <b>massimo</b> (z ≈ 1,6 per Planck), oltre il quale un oggetto più lontano appare più grande, perché la luce è partita quando l’universo era piccolo. Vale sempre D_L = (1+z)² D_A (relazione di Etherington). Tempo di ritorno t_L = ∫ dz/[(1+z)H]. <b>In 3D</b>: in verticale il tempo cosmico, in orizzontale la distanza propria. La «goccia» è il nostro cono di luce passato: la sua larghezza a ogni tempo è proprio D_A. La sfera di Hubble (viola) ha raggio c/H: le galassie fuori si allontanano più veloci della luce, eppure la loro luce di oggi a volte ci raggiungerà. Le linee grigie sono galassie a χ fisso.',
-      '<b>Distances</b> (Hogg 1999): D_C = (c/H₀)∫₀^z dz′/E(z′) is the comoving distance (today’s, along the line of sight); D_M = D_C if Ω_k = 0, otherwise (c/H₀)/√|Ω_k| · sinh or sin. The luminosity distance D_L = (1+z) D_M gives the flux F = L/(4πD_L²): one factor (1+z) for the redshifted energy of each photon, one for the slower arrival rate. The angular-diameter distance D_A = D_M/(1+z) gives the angle θ = ℓ/D_A: it has a <b>maximum</b> (z ≈ 1.6 for Planck), beyond which a farther object looks larger, because the light left when the universe was small. Always D_L = (1+z)² D_A (Etherington relation). Lookback time t_L = ∫ dz/[(1+z)H]. <b>In 3D</b>: vertically cosmic time, horizontally proper distance. The «teardrop» is our past light cone: its width at each time is exactly D_A. The Hubble sphere (violet) has radius c/H: galaxies outside it recede faster than light, yet some of their light emitted today will reach us. Grey lines are galaxies at fixed χ.'));
+    nota(pan, t('<b>Distanze</b> (Hogg 1999): D_C = (c/H₀)∫₀^z dz′/E(z′) è la distanza comovente (quella di oggi lungo la linea di vista); D_M = D_C se Ω_k = 0, altrimenti (c/H₀)/√|Ω_k| · sinh o sin. La distanza di luminosità D_L = (1+z) D_M dà il flusso F = L/(4πD_L²): un fattore (1+z) per l’energia di ogni fotone arrossata, uno per il ritmo di arrivo rallentato. La distanza di diametro angolare D_A = D_M/(1+z) dà l’angolo θ = ℓ/D_A: ha un <b>massimo</b> (z ≈ 1,6 per Planck), oltre il quale un oggetto più lontano appare più grande, perché la luce è partita quando l’universo era piccolo. Vale sempre D_L = (1+z)² D_A (relazione di Etherington). Tempo di ritorno t_L = ∫ dz/[(1+z)H]. <b>In 3D</b>: in verticale il tempo cosmico, in orizzontale la distanza propria. La «goccia» è il nostro cono di luce passato: il suo raggio a ogni tempo è la distanza propria a·χ, che in un universo piatto è proprio D_A. La sfera di Hubble (viola) ha raggio c/H: le galassie fuori si allontanano più veloci della luce, eppure la loro luce di oggi a volte ci raggiungerà. Le linee grigie sono galassie a χ fisso.',
+      '<b>Distances</b> (Hogg 1999): D_C = (c/H₀)∫₀^z dz′/E(z′) is the comoving distance (today’s, along the line of sight); D_M = D_C if Ω_k = 0, otherwise (c/H₀)/√|Ω_k| · sinh or sin. The luminosity distance D_L = (1+z) D_M gives the flux F = L/(4πD_L²): one factor (1+z) for the redshifted energy of each photon, one for the slower arrival rate. The angular-diameter distance D_A = D_M/(1+z) gives the angle θ = ℓ/D_A: it has a <b>maximum</b> (z ≈ 1.6 for Planck), beyond which a farther object looks larger, because the light left when the universe was small. Always D_L = (1+z)² D_A (Etherington relation). Lookback time t_L = ∫ dz/[(1+z)H]. <b>In 3D</b>: vertically cosmic time, horizontally proper distance. The «teardrop» is our past light cone: its radius at each time is the proper distance a·χ, which in a flat universe is exactly D_A. The Hubble sphere (violet) has radius c/H: galaxies outside it recede faster than light, yet some of their light emitted today will reach us. Grey lines are galaxies at fixed χ.'));
     var cv1 = F.tela(destra, 0.5), cv2 = F.tela(destra, 0.36);
     var KX = 1.2, KT = 0.9, mk = null;
     function tutto() {
@@ -501,7 +501,7 @@
     }
     function marcatore() {
       if (!mk || !st.tab) return;
-      var a = 1 / (1 + st.z), tt = interp(st.tab.a, st.tab.t, a), dA = diametro(st.z, p);
+      var a = 1 / (1 + st.z), tt = st.t0 - ritorno(st.z, p), dA = comovente(st.z, p) / (1 + st.z);
       mk.position.set(dA / 1000 * KX, 0, tt * KT); S.sporca = true; S.avvia();
     }
     function grafici() {
@@ -534,8 +534,8 @@
     F.bottone(pan, ['🎲 Un altro cielo', '🎲 Another sky'], function () { st.seme++; rigenera(); });
     casella(pan, ['Aggiungi il dipolo (moto del Sole, 3,36 mK)', 'Add the dipole (Sun’s motion, 3.36 mK)'], st.dipolo, function (v) { st.dipolo = v; colora(); });
     casella(pan, ['Guarda dall’interno (siamo al centro)', 'View from inside (we are at the centre)'], st.dentro, function (v) { st.dentro = v; vista(); });
-    nota(pan, t('La CMB è la luce della ricombinazione (z* ≈ 1090, t ≈ 380 000 anni, T ≈ 3000 K), oggi un corpo nero perfetto a 2,7255 K (FIRAS: picco a 160 GHz, 1,06 mm). Le anisotropie ΔT/T ~ 10⁻⁵ sono un campo gaussiano: T(n̂) = Σ a_ℓm Y_ℓm(n̂) con ⟨|a_ℓm|²⟩ = C_ℓ, qui sintetizzato davvero con le armoniche sferiche fino a ℓ = 300 (riga per riga, polinomi di Legendre normalizzati). Lo spettro D_ℓ = ℓ(ℓ+1)C_ℓ/2π ha il plateau di Sachs-Wolfe a ℓ piccoli e poi i <b>picchi acustici</b>: il plasma fotoni-barioni oscillava come un suono, e alla ricombinazione i modi che avevano appena raggiunto la prima compressione massima avevano lunghezza pari all’orizzonte sonoro r_s ≈ 147 Mpc. Visto a D_M(z*) ≈ 14 Gpc sottende θ ≈ 0,6°: ℓ_A = π D_M/r_s ≈ 300 e il primo picco a ℓ ≈ 0,73 ℓ_A ≈ 220 (lo spostamento viene dalla fase dell’oscillazione). Se l’universo fosse chiuso o aperto D_M cambierebbe e il picco si sposterebbe: misurarlo a ℓ ≈ 220 dice che Ω_k ≈ 0. Più barioni rendono i picchi dispari (compressioni) più alti dei pari. Lo spettro disegnato è un modello illustrativo, non un calcolo di Boltzmann.',
-      'The CMB is light from recombination (z* ≈ 1090, t ≈ 380,000 years, T ≈ 3000 K), today a perfect black body at 2.7255 K (FIRAS: peak at 160 GHz, 1.06 mm). The anisotropies ΔT/T ~ 10⁻⁵ are a Gaussian field: T(n̂) = Σ a_ℓm Y_ℓm(n̂) with ⟨|a_ℓm|²⟩ = C_ℓ, really synthesised here with spherical harmonics up to ℓ = 300 (row by row, normalised Legendre polynomials). The spectrum D_ℓ = ℓ(ℓ+1)C_ℓ/2π shows the Sachs-Wolfe plateau at low ℓ and then the <b>acoustic peaks</b>: the photon-baryon plasma oscillated like sound, and at recombination the modes that had just reached their first maximum compression had a wavelength equal to the sound horizon r_s ≈ 147 Mpc. Seen at D_M(z*) ≈ 14 Gpc it subtends θ ≈ 0.6°: ℓ_A = π D_M/r_s ≈ 300 and the first peak at ℓ ≈ 0.73 ℓ_A ≈ 220 (the shift comes from the oscillation phase). If the universe were closed or open D_M would change and the peak would move: measuring it at ℓ ≈ 220 says Ω_k ≈ 0. More baryons make the odd peaks (compressions) higher than the even ones. The drawn spectrum is an illustrative model, not a Boltzmann computation.'));
+    nota(pan, t('La CMB è la luce della ricombinazione (z* ≈ 1090, t ≈ 380 000 anni, T ≈ 3000 K), oggi un corpo nero perfetto a 2,7255 K (FIRAS: picco di B_ν a 160 GHz, cioè 1,87 mm; il picco di B_λ cade invece a 1,06 mm). Le anisotropie ΔT/T ~ 10⁻⁵ sono un campo gaussiano: T(n̂) = Σ a_ℓm Y_ℓm(n̂) con ⟨|a_ℓm|²⟩ = C_ℓ, qui sintetizzato davvero con le armoniche sferiche fino a ℓ = 300 (riga per riga, polinomi di Legendre normalizzati). Lo spettro D_ℓ = ℓ(ℓ+1)C_ℓ/2π ha il plateau di Sachs-Wolfe a ℓ piccoli e poi i <b>picchi acustici</b>: il plasma fotoni-barioni oscillava come un suono, e alla ricombinazione i modi che avevano appena raggiunto la prima compressione massima avevano <b>mezza</b> lunghezza d’onda pari all’orizzonte sonoro r_s ≈ 145 Mpc. Visto a D_M(z*) ≈ 14 Gpc sottende θ ≈ 0,6°: ℓ_A = π D_M/r_s ≈ 300 e il primo picco a ℓ ≈ 0,73 ℓ_A ≈ 220 (lo spostamento viene dalla fase dell’oscillazione). Se l’universo fosse chiuso o aperto D_M cambierebbe e il picco si sposterebbe: misurarlo a ℓ ≈ 220 dice che Ω_k ≈ 0. Più barioni rendono i picchi dispari (compressioni) più alti dei pari. Lo spettro disegnato è un modello illustrativo, non un calcolo di Boltzmann.',
+      'The CMB is light from recombination (z* ≈ 1090, t ≈ 380,000 years, T ≈ 3000 K), today a perfect black body at 2.7255 K (FIRAS: B_ν peaks at 160 GHz, i.e. 1.87 mm; B_λ peaks instead at 1.06 mm). The anisotropies ΔT/T ~ 10⁻⁵ are a Gaussian field: T(n̂) = Σ a_ℓm Y_ℓm(n̂) with ⟨|a_ℓm|²⟩ = C_ℓ, really synthesised here with spherical harmonics up to ℓ = 300 (row by row, normalised Legendre polynomials). The spectrum D_ℓ = ℓ(ℓ+1)C_ℓ/2π shows the Sachs-Wolfe plateau at low ℓ and then the <b>acoustic peaks</b>: the photon-baryon plasma oscillated like sound, and at recombination the modes that had just reached their first maximum compression had <b>half</b> a wavelength equal to the sound horizon r_s ≈ 145 Mpc. Seen at D_M(z*) ≈ 14 Gpc it subtends θ ≈ 0.6°: ℓ_A = π D_M/r_s ≈ 300 and the first peak at ℓ ≈ 0.73 ℓ_A ≈ 220 (the shift comes from the oscillation phase). If the universe were closed or open D_M would change and the peak would move: measuring it at ℓ ≈ 220 says Ω_k ≈ 0. More baryons make the odd peaks (compressions) higher than the even ones. The drawn spectrum is an illustrative model, not a Boltzmann computation.'));
     var cvM = F.tela(destra, 0.5), cvS = F.tela(destra, 0.42), cvB = F.tela(destra, 0.36);
     var NP = 600, NT = 300, tela = globale.document.createElement('canvas'); tela.width = NP; tela.height = NT;
     var q2 = tela.getContext('2d'), img = q2.createImageData(NP, NT);
@@ -575,7 +575,7 @@
         for (var k = 0; k < NP; k++) {
           var v = M.map[j * NP + k], ph = 2 * Math.PI * k / NP;
           if (st.dipolo) v += 3362 * (stt * Math.cos(ph) * dx + stt * Math.sin(ph) * dy + ct * dz);
-          var c = mappaColore(0.5 + v / (st.dipolo ? 3362 * 2.2 : 3 * s * 2)), n = 4 * ((NT - 1 - j) * NP + k);
+          var c = mappaColore(0.5 + v / (st.dipolo ? 3362 * 2.2 : 3 * s * 2)), n = 4 * (j * NP + k);
           d[n] = 255 * c[0]; d[n + 1] = 255 * c[1]; d[n + 2] = 255 * c[2]; d[n + 3] = 255;
         }
       }
@@ -592,14 +592,14 @@
         for (var x = 0; x < w; x++) {
           var X = 2 * (x + 0.5) / w - 1, lon = Math.PI * X / Math.cos(th);
           if (Math.abs(lon) > Math.PI) continue;
-          var k = Math.floor(((Math.PI - lon) / (2 * Math.PI)) * NP) % NP, s = 4 * ((NT - 1 - j) * NP + k), n = 4 * (y * w + x);
+          var k = Math.floor(((Math.PI - lon) / (2 * Math.PI)) * NP) % NP, s = 4 * (j * NP + k), n = 4 * (y * w + x);
           id.data[n] = img.data[s]; id.data[n + 1] = img.data[s + 1]; id.data[n + 2] = img.data[s + 2]; id.data[n + 3] = 255;
         }
       }
       var tmp = globale.document.createElement('canvas'); tmp.width = w; tmp.height = h; tmp.getContext('2d').putImageData(id, 0, 0);
       q.drawImage(tmp, cx - Rx, cy - Ry, 2 * Rx, 2 * Ry);
       q.fillStyle = '#9fb1c6'; q.font = '11px system-ui,sans-serif'; q.textAlign = 'left';
-      q.fillText(t('Proiezione di Mollweide (tutto il cielo), ±3σ = ±', 'Mollweide projection (whole sky), ±3σ = ±') + Math.round(3 * M.sigma) + ' μK' + (st.dipolo ? t(' — con il dipolo', ' — with the dipole') : ''), 8, 14);
+      q.fillText(t('Proiezione di Mollweide (tutto il cielo), ±3σ = ±', 'Mollweide projection (whole sky), ±3σ = ±') + Math.round(3 * M.sigma) + ' μK' + (st.dipolo ? t(' — con il dipolo la scala dei colori è ±3,7 mK', ' — with the dipole the colour scale is ±3.7 mK') : ''), 8, 14);
       cvM.setAttribute('aria-label', t('Mappa della CMB in proiezione di Mollweide', 'CMB map in Mollweide projection'));
     }
     function spettro() {
@@ -629,7 +629,7 @@
 
   /* ─── scheda 4: la storia termica ─────────────────────────────────────── */
   var EPOCHE = [
-    [-43.3, ['Era di Planck', 'Planck era'], 1.2e32, ['gravità quantistica: la fisica nota non vale', 'quantum gravity: known physics breaks down']],
+    [-43.3, ['Era di Planck', 'Planck era'], 1.4e32, ['gravità quantistica: la fisica nota non vale', 'quantum gravity: known physics breaks down']],
     [-34, ['Inflazione', 'Inflation'], 1e28, ['espansione esponenziale di un fattore e⁶⁰, fluttuazioni quantistiche → semi delle strutture', 'exponential expansion by e⁶⁰, quantum fluctuations → seeds of structure']],
     [-11, ['Transizione elettrodebole', 'Electroweak transition'], 1.5e15, ['T ≈ 100 GeV: il campo di Higgs dà massa a W, Z e fermioni', 'T ≈ 100 GeV: the Higgs field gives mass to W, Z and fermions']],
     [-4.7, ['Adronizzazione', 'Hadronisation'], 1.7e12, ['T ≈ 150 MeV: quark e gluoni si chiudono in protoni e neutroni', 'T ≈ 150 MeV: quarks and gluons confine into protons and neutrons']],
@@ -638,9 +638,9 @@
     [2.3, ['Nucleosintesi', 'Nucleosynthesis'], 9e8, ['3 minuti: si formano ²H, ³He, ⁴He (Y ≈ 0,25), ⁷Li', '3 minutes: ²H, ³He, ⁴He (Y ≈ 0.25), ⁷Li form']],
     [12.2, ['Equivalenza materia-radiazione', 'Matter-radiation equality'], 9300, ['z ≈ 3400, t ≈ 50 000 anni', 'z ≈ 3400, t ≈ 50,000 years']],
     [13.08, ['Ricombinazione — CMB', 'Recombination — CMB'], 2970, ['z ≈ 1100, t ≈ 380 000 anni: si formano gli atomi, l’universo diventa trasparente', 'z ≈ 1100, t ≈ 380,000 years: atoms form, the universe becomes transparent']],
-    [15.0, ['Prime stelle', 'First stars'], 60, ['z ≈ 20, t ≈ 180 Myr: fine dei secoli bui (popolazione III)', 'z ≈ 20, t ≈ 180 Myr: end of the dark ages (population III)']],
+    [15.75, ['Prime stelle', 'First stars'], 57, ['z ≈ 20, t ≈ 180 Myr: fine dei secoli bui (popolazione III)', 'z ≈ 20, t ≈ 180 Myr: end of the dark ages (population III)']],
     [16.35, ['Reionizzazione', 'Reionisation'], 24, ['z ≈ 7–8, t ≈ 700 Myr: la luce UV ionizza di nuovo l’idrogeno', 'z ≈ 7–8, t ≈ 700 Myr: UV light ionises hydrogen again']],
-    [17.46, ['Nasce il Sole', 'The Sun forms'], 3.6, ['t ≈ 9,2 Gyr (4,6 miliardi di anni fa)', 't ≈ 9.2 Gyr (4.6 billion years ago)']],
+    [17.46, ['Nasce il Sole', 'The Sun forms'], 3.9, ['t ≈ 9,2 Gyr (4,6 miliardi di anni fa)', 't ≈ 9.2 Gyr (4.6 billion years ago)']],
     [17.64, ['Oggi', 'Today'], 2.7255, ['t ≈ 13,8 Gyr, T = 2,7255 K, domina l’energia oscura', 't ≈ 13.8 Gyr, T = 2.7255 K, dark energy dominates']]
   ];
   function schedaStoria(pan, S, destra) {
@@ -678,7 +678,7 @@
     S.aggiungi(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })));
     /* stelle e galassie dentro l'imbuto dopo le prime stelle */
     var rnd = mulberry32(17), gp = [], gc = [];
-    for (i = 0; i < 2200; i++) { var lt2 = 15 + 2.64 * Math.pow(rnd(), 0.6), r2 = raggio(lt2) * Math.sqrt(rnd()) * 0.95, a2 = 2 * Math.PI * rnd(), cc = [0.8 + 0.2 * rnd(), 0.8 + 0.2 * rnd(), 1]; gp.push((lt2 - x0) * KX - 19, r2 * Math.cos(a2), r2 * Math.sin(a2)); gc.push(cc[0], cc[1], cc[2]); }
+    for (i = 0; i < 2200; i++) { var lt2 = 15.75 + 1.89 * Math.pow(rnd(), 0.6), r2 = raggio(lt2) * Math.sqrt(rnd()) * 0.95, a2 = 2 * Math.PI * rnd(), cc = [0.8 + 0.2 * rnd(), 0.8 + 0.2 * rnd(), 1]; gp.push((lt2 - x0) * KX - 19, r2 * Math.cos(a2), r2 * Math.sin(a2)); gc.push(cc[0], cc[1], cc[2]); }
     for (i = 0; i < 2500; i++) { var lt3 = -32 + 45 * rnd(), r3 = raggio(lt3) * Math.sqrt(rnd()) * 0.9, a3 = 2 * Math.PI * rnd(), c3 = coloreT(Math.min(30000, TdiLog(lt3))); gp.push((lt3 - x0) * KX - 19, r3 * Math.cos(a3), r3 * Math.sin(a3)); gc.push(c3[0] * 0.7, c3[1] * 0.7, c3[2] * 0.7); }
     var pg = new T.BufferGeometry(); pg.setAttribute('position', new T.Float32BufferAttribute(gp, 3)); pg.setAttribute('color', new T.Float32BufferAttribute(gc, 3));
     var stelle = new T.Points(pg, new T.PointsMaterial({ size: 0.28, map: texBagliore(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); S.aggiungi(stelle);

@@ -29,7 +29,7 @@
   var VICINE = [['Proxima Cen', 4.246, 217.43, -62.68, 0.15], ['α Cen A', 4.37, 219.90, -60.83, 1.22], ['α Cen B', 4.37, 219.90, -60.84, 0.86], ['Barnard', 5.96, 269.45, 4.69, 0.19],
     ['Wolf 359', 7.86, 164.12, 7.01, 0.16], ['Lalande 21185', 8.31, 165.83, 35.97, 0.39], ['Sirio A', 8.60, 101.29, -16.72, 1.71], ['Sirio B', 8.60, 101.29, -16.72, 0.008],
     ['Luyten 726-8', 8.73, 24.76, -17.95, 0.14], ['Ross 154', 9.69, 282.46, -23.84, 0.24], ['Ross 248', 10.30, 355.48, 44.18, 0.16], ['ε Eridani', 10.47, 53.23, -9.46, 0.74],
-    ['Lacaille 9352', 10.72, 346.47, -35.85, 0.47], ['Ross 128', 11.01, 176.94, 0.80, 0.20], ['EZ Aquarii', 11.11, 334.21, -15.30, 0.11], ['Procione A', 11.46, 114.83, 5.22, 2.05],
+    ['Lacaille 9352', 10.72, 346.47, -35.85, 0.47], ['Ross 128', 11.01, 176.94, 0.80, 0.20], ['EZ Aquarii', 11.11, 339.64, -15.30, 0.11], ['Procione A', 11.46, 114.83, 5.22, 2.05],
     ['61 Cygni A', 11.40, 316.72, 38.75, 0.67], ['61 Cygni B', 11.40, 316.73, 38.74, 0.60], ['τ Ceti', 11.91, 26.02, -15.94, 0.79]];
   function vuoto() {
     var r = 12 * CONST.AL, somma = Math.pow(CONST.Rsole, 3); VICINE.forEach(function (s) { somma += Math.pow(s[4] * CONST.Rsole, 3); });   /* più il Sole */
@@ -57,7 +57,7 @@
       function galassia(tMyr) {
         var Op = CONST.Op * CONST.kmskpc_Myr * tMyr, pitch = Math.tan(13 * PI / 180);
         for (var k = 0; k < NS; k++) {
-          var R = R0[k], th = th0[k] + (CONST.v / R) * CONST.kmskpc_Myr * tMyr, fase = 4 * (th - Op - Math.log(R / 0.5) / pitch), d = 0.5 + 0.5 * Math.cos(fase), b = Math.pow(d, 6) * Math.exp(-R / 9);   /* vicino ai bracci le stelle brillano */
+          var R = R0[k], th = th0[k] + (CONST.v / R) * CONST.kmskpc_Myr * tMyr, fase = 4 * (th - Op + Math.log(R / 0.5) / pitch), d = 0.5 + 0.5 * Math.cos(fase), b = Math.pow(d, 6) * Math.exp(-R / 9);   /* vicino ai bracci le stelle brillano */
           gp[3 * k] = R * Math.cos(th); gp[3 * k + 1] = R * Math.sin(th); gp[3 * k + 2] = 0;
           var w = R < 2 ? 1 : 0.35 + 0.65 * b; gc[3 * k] = 1 * w; gc[3 * k + 1] = (0.66 + 0.15 * b) * w; gc[3 * k + 2] = (0.38 + 0.4 * b) * w;
         }

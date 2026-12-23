@@ -94,7 +94,7 @@
   /* Peters e Mathews 1963: Ṗ_b per un'orbita eccentrica */
   function fEcc(e) { return (1 + 73 / 24 * e * e + 37 / 96 * Math.pow(e, 4)) / Math.pow(1 - e * e, 3.5); }
   function pbDot(Pb, e, mp, mc) { return -192 * Math.PI * Math.pow(G, 5 / 3) / (5 * Math.pow(c, 5)) * Math.pow(Pb / (2 * Math.PI), -5 / 3) * fEcc(e) * mp * mc * Math.pow(mp + mc, -1 / 3); }
-  var HT = { Pb: 0.322997448918 * GIORNO, e: 0.6171340, mp: 1.438 * MSOLE, mc: 1.390 * MSOLE, x: 2.341776, osservato: -2.423e-12 };
+  var HT = { Pb: 0.322997448918 * GIORNO, e: 0.6171340, mp: 1.438 * MSOLE, mc: 1.390 * MSOLE, x: 2.341776, osservato: -2.398e-12 };
   /* spostamento cumulativo del periastro dopo un tempo T: ΔT = ½ (Ṗ_b/P_b) T² */
   function spostamento(T, Pb, Pd) { return 0.5 * Pd / Pb * T * T; }
   /* secondo metodo: somma orbita per orbita dei ritardi accumulati */
@@ -301,7 +301,7 @@
       sig = segnale(st.m1, st.m2, st.d, st.fmin, 24);
       var Mc = sig.Mc;
       info.innerHTML = 'ℳ = <b class="bsiFX-num">' + (Mc / MSOLE).toFixed(2) + ' M☉</b> · M = ' + (st.m1 + st.m2).toFixed(1) + ' M☉' +
-        '<br>' + t('da ', 'from ') + st.fmin + ' Hz ' + t('al picco: ', 'to the peak: ') + '<b class="bsiFX-num">' + (sig.durata < 1 ? (sig.durata * 1000).toFixed(0) + ' ms' : sig.durata.toFixed(1) + ' s') + '</b>, ' + Math.round(sig.durata * 0.5 * (st.fmin + sig.fPicco) / 2) + t(' cicli circa', ' cycles roughly') +
+        '<br>' + t('da ', 'from ') + st.fmin + ' Hz ' + t('al picco: ', 'to the peak: ') + '<b class="bsiFX-num">' + (sig.durata < 1 ? (sig.durata * 1000).toFixed(0) + ' ms' : sig.durata.toFixed(1) + ' s') + '</b>, ' + Math.round((fase(Mc, tempoDaFrequenza(Mc, sig.fPicco)) - fase(Mc, tempoDaFrequenza(Mc, st.fmin))) / (2 * Math.PI)) + t(' cicli circa', ' cycles roughly') +
         '<br>f_ISCO = ' + fISCO(sig.M).toFixed(0) + ' Hz · f_' + t('picco', 'peak') + ' ≈ <b class="bsiFX-num">' + sig.fPicco.toFixed(0) + ' Hz</b>' +
         '<br>' + t('buco nero finale: f_ring = ', 'final black hole: f_ring = ') + sig.ring.f.toFixed(0) + ' Hz, τ = ' + (sig.ring.tau * 1000).toFixed(1) + ' ms' +
         '<br>h_' + t('picco', 'peak') + ' (' + t('di faccia', 'face-on') + ') ≈ <b class="bsiFX-num">' + sig.hPicco.toExponential(2) + '</b> → ΔL = h·L/2 = ' + (sig.hPicco * 4000 / 2).toExponential(1) + ' m ' + t('su un braccio di 4 km', 'on a 4 km arm');
@@ -347,7 +347,7 @@
     var s2 = F.cursore(ctl, ['m₂ (M☉)', 'm₂ (M☉)'], 1, 100, 0.01, st.m2, function (v) { st.m2 = v; presto(); }, function (v) { return v.toFixed(2); });
     var s3 = F.cursore(ctl, ['distanza (Mpc)', 'distance (Mpc)'], 10, 6000, 10, st.d, function (v) { st.d = v; presto(); });
     var bA = F.bottone(ctl, ['🔊 Ascolta il chirp', '🔊 Listen to the chirp'], function () { suona(); });
-    nota(ctl, t('Il suono è il segnale con la frequenza moltiplicata per 4 e il tempo dilatato perché la salita duri circa 2 s; il volume segue l’ampiezza.', 'The sound is the signal with frequency multiplied by 4 and time stretched so that the rise lasts about 2 s; the volume follows the amplitude.'));
+    nota(ctl, t('Il suono è il segnale con la frequenza moltiplicata per 4 e il tempo riscalato (dilatato o compresso) perché la salita duri circa 2 s; il volume segue l’ampiezza.', 'The sound is the signal with frequency multiplied by 4 and time rescaled (stretched or compressed) so that the rise lasts about 2 s; the volume follows the amplitude.'));
     function suona() {
       var AC = globale.AudioContext || globale.webkitAudioContext; if (!AC || !sig) return;
       try {
@@ -372,8 +372,8 @@
   function schedaRivelatore(pan, destra) {
     var st = { pol: 'piu', amp: 0.18, freq: 0.6, vista: 'tutto', th: 0, ph: 0 };
     eq(pan, 'δL/L = h/2 · (F₊h₊ + F×h×)/h    F₊² + F×² = ¼(1+cos²θ)²cos²2φ + cos²θ sin²2φ');
-    nota(pan, t('Un’onda + che arriva dall’alto allunga un braccio e accorcia l’altro, poi viceversa: la differenza dei cammini cambia l’interferenza al fotorivelatore. Con h ~ 10⁻²¹ e bracci di 4 km la variazione è 4·10⁻¹⁸ m, un millesimo del raggio del protone; LIGO la vede perché la luce rimbalza ~300 volte nelle cavità Fabry-Pérot e la potenza circolante è di centinaia di kW. Un’onda × fa la stessa cosa sulle diagonali: per il rivelatore a L la sua risposta è nulla quando arriva dall’alto. Il rivelatore è quasi omnidirezionale: è cieco solo in quattro direzioni nel suo piano, a 45° dai bracci.',
-      'A + wave arriving from above stretches one arm and squeezes the other, then vice versa: the path difference changes the interference at the photodetector. With h ~ 10⁻²¹ and 4 km arms the change is 4·10⁻¹⁸ m, a thousandth of a proton radius; LIGO sees it because light bounces ~300 times in the Fabry–Pérot cavities and the circulating power is hundreds of kW. A × wave does the same on the diagonals: an L-shaped detector does not respond to it from overhead. The detector is almost omnidirectional: it is blind only in four directions in its plane, at 45° from the arms.'));
+    nota(pan, t('Un’onda + che arriva dall’alto allunga un braccio e accorcia l’altro, poi viceversa: la differenza dei cammini cambia l’interferenza al fotorivelatore. Con h ~ 10⁻²¹ e bracci di 4 km la variazione è 4·10⁻¹⁸ m, circa un duecentesimo del raggio del protone; LIGO la vede perché la luce rimbalza ~300 volte nelle cavità Fabry-Pérot e la potenza circolante è di centinaia di kW. Un’onda × fa la stessa cosa sulle diagonali: per il rivelatore a L la sua risposta è nulla quando arriva dall’alto. Il rivelatore è quasi omnidirezionale: è cieco solo in quattro direzioni nel suo piano, a 45° dai bracci.',
+      'A + wave arriving from above stretches one arm and squeezes the other, then vice versa: the path difference changes the interference at the photodetector. With h ~ 10⁻²¹ and 4 km arms the change is 4·10⁻¹⁸ m, about one two-hundredth of a proton radius; LIGO sees it because light bounces ~300 times in the Fabry–Pérot cavities and the circulating power is hundreds of kW. A × wave does the same on the diagonals: an L-shaped detector does not respond to it from overhead. The detector is almost omnidirectional: it is blind only in four directions in its plane, at 45° from the arms.'));
     var ctl = F.el('div'); pan.appendChild(ctl);
     var info = nota(pan);
     var cv = null, segn = { t: [], y: [] };
@@ -389,7 +389,7 @@
         var Lb = 3.2, metallo = new T.MeshStandardMaterial({ color: 0x9fb1c6, metalness: 0.6, roughness: 0.35 });
         /* il laser, il divisore, i due tubi, gli specchi terminali, il fotorivelatore */
         var laser = new T.Mesh(new T.BoxGeometry(0.5, 0.25, 0.25), new T.MeshStandardMaterial({ color: 0xc0392b, emissive: 0x401010 })); laser.position.set(-1.0, 0, 0); gRiv.add(laser);
-        var bs = new T.Mesh(new T.BoxGeometry(0.28, 0.03, 0.28), new T.MeshStandardMaterial({ color: 0x88ccff, transparent: true, opacity: 0.6, metalness: 0.2 })); bs.rotation.z = -Math.PI / 4; gRiv.add(bs);
+        var bs = new T.Mesh(new T.BoxGeometry(0.28, 0.03, 0.28), new T.MeshStandardMaterial({ color: 0x88ccff, transparent: true, opacity: 0.6, metalness: 0.2 })); bs.rotation.z = Math.PI / 4; gRiv.add(bs);
         var foto = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.12, 24), new T.MeshStandardMaterial({ color: 0x222222, emissive: 0x000000 })); foto.position.set(0, -0.8, 0); gRiv.add(foto);
         var tubi = [], specchi = [], raggi = [];
         [0, 1].forEach(function (k) {
@@ -462,7 +462,7 @@
         S.didascalia.textContent = t('Interferometro di Michelson a L con i bracci deformati dall’onda, e la superficie F₊² + F×²', 'L-shaped Michelson interferometer with arms deformed by the wave, and the F₊² + F×² surface');
         disponi(); fotogramma(0.2);
         cv = telo(destra, 0.3);
-        function grafico() { F.grafico(cv, { serie: [{ x: segn.t, y: segn.y.map(function (v) { return v * 1e-20 / 1e-21; }), col: '#ff8a80', larg: 2 }], ymin: -0.45 * 10, ymax: 0.45 * 10, xl: ['t (s)', 't (s)'], yl: ['δL/L (× 10⁻²¹)', 'δL/L (× 10⁻²¹)'], descr: ['Segnale del rivelatore: allungamento relativo dei bracci', 'Detector signal: relative arm stretch'] }); }
+        function grafico() { F.grafico(cv, { serie: [{ x: segn.t, y: segn.y.map(function (v) { return v * 0.5 * 1e-20 / 1e-21; }), col: '#ff8a80', larg: 2 }], ymin: -0.45 * 10, ymax: 0.45 * 10, xl: ['t (s)', 't (s)'], yl: ['δL/L (× 10⁻²¹)', 'δL/L (× 10⁻²¹)'], descr: ['Segnale del rivelatore: allungamento relativo dei bracci', 'Detector signal: relative arm stretch'] }); }
         grafico();
       }
     };

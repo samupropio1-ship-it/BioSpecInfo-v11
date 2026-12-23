@@ -210,7 +210,7 @@
           come: ['La cisteina dell\'enzima attacca il carbonile del Cβ, il legame Cα–Cβ (fra due carbonili) si rompe, poi un nuovo CoA–S⁻ riprende l\'acile. Acetil-CoA alto inibisce la tiolasi.', 'The enzyme cysteine attacks the Cβ carbonyl, the Cα–Cβ bond (between two carbonyls) breaks, then a new CoA–S⁻ takes the acyl. High acetyl-CoA inhibits thiolase.'] })
       ] },
     { id: 'gluconeo', nome: ['Gluconeogenesi (le deviazioni)', 'Gluconeogenesis (the bypasses)'], dove: ['fegato e rene: mitocondrio, citosol, RE', 'liver and kidney: mitochondrion, cytosol, ER'], cap: 8, sezione: 'sgluco',
-      bilancio: ['2 piruvato + 4 ATP + 2 GTP + 2 NADH → glucosio · ΔG′ ≈ −38 kJ/mol', '2 pyruvate + 4 ATP + 2 GTP + 2 NADH → glucose · ΔG′ ≈ −38 kJ/mol'],
+      bilancio: ['2 piruvato + 4 ATP + 2 GTP + 2 NADH → glucosio · ΔG′° ≈ −38 kJ/mol', '2 pyruvate + 4 ATP + 2 GTP + 2 NADH → glucose · ΔG′° ≈ −38 kJ/mol'],
       passi: [
         P({ n: 1, enz: ['Piruvato carbossilasi', 'Pyruvate carboxylase'], cl: 'lg', cof: 'biotina, ATP', dG: null, rev: false, reg: true, volte: 2, prima: [PIR], dopo: [OAAg], in: ['HCO₃⁻', 'ATP'], out: ['ADP', 'Pi'], mod: ['t3'],
           car: ['Il bicarbonato aggiunge un carbonio (x) al metile: 3 C → 4 C.', 'Bicarbonate adds a carbon (x) to the methyl: 3 C → 4 C.'],
@@ -464,7 +464,7 @@
       sintesi: ['A digiuno il fegato (e un po\' il rene) costruisce glucosio da lattato, alanina, glicerolo e propionil-CoA. Usa 7 enzimi della glicolisi al contrario e aggira le 3 tappe irreversibili con 4 enzimi diversi.', 'When fasting the liver (and some kidney) builds glucose from lactate, alanine, glycerol and propionyl-CoA. It runs 7 glycolytic enzymes backwards and bypasses the 3 irreversible steps with 4 different enzymes.'],
       punti: [['Piruvato chinasi → piruvato carbossilasi (biotina, ATP, mitocondrio, + acetil-CoA) + PEPCK (GTP). PFK-1 → FBPasi-1 (− F-2,6-BP, AMP). Esochinasi → glucosio-6-fosfatasi (RE, solo fegato e rene).', 'Pyruvate kinase → pyruvate carboxylase (biotin, ATP, mitochondrion, + acetyl-CoA) + PEPCK (GTP). PFK-1 → FBPase-1 (− F-2,6-BP, AMP). Hexokinase → glucose 6-phosphatase (ER, liver and kidney only).'],
         ['L\'ossalacetato non attraversa la membrana interna: esce come malato e nel citosol torna ossalacetato liberando il NADH che servirà alla GAPDH.', 'Oxaloacetate cannot cross the inner membrane: it leaves as malate and becomes oxaloacetate again in the cytosol, releasing the NADH that GAPDH will need.'],
-        ['Costo: 4 ATP + 2 GTP + 2 NADH per glucosio (la glicolisi ne restituisce 2): ΔG′ ≈ −38 kJ/mol.', 'Cost: 4 ATP + 2 GTP + 2 NADH per glucose (glycolysis gives back 2): ΔG′ ≈ −38 kJ/mol.']],
+        ['Costo: 4 ATP + 2 GTP + 2 NADH per glucosio (la glicolisi ne restituisce 2): ΔG′° ≈ −38 kJ/mol.', 'Cost: 4 ATP + 2 GTP + 2 NADH per glucose (glycolysis gives back 2): ΔG′° ≈ −38 kJ/mol.']],
       perche: [['Perché la regolazione opposta? Glicolisi e gluconeogenesi insieme sarebbero un ciclo futile (F6P → F-1,6-BP → F6P) che consuma ATP e fa calore. Lo stesso segnale accende una via e spegne l\'altra.', 'Why opposite regulation? Both together would be a futile cycle (F6P → F-1,6-BP → F6P) burning ATP into heat. The same signal turns one on and the other off.']],
       nonDire: [],
       domande: [Q('Gli enzimi diversi dalla glicolisi?', 'Piruvato carbossilasi, PEPCK, fruttosio-1,6-bisfosfatasi, glucosio-6-fosfatasi.', 'The enzymes not shared with glycolysis?', 'Pyruvate carboxylase, PEPCK, fructose 1,6-bisphosphatase, glucose 6-phosphatase.'),

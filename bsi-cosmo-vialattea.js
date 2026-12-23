@@ -59,7 +59,7 @@
         var sc = stato.scena || 'sole'; tS += dt;
         sis.visible = sc === 'sole'; gal.visible = sc !== 'sole';
         pl.forEach(function (p) { var a = tS * p.w * 0.8; p.m.position.set(p.R * Math.cos(a), p.R * Math.sin(a), 0); });
-        var obiettivo = sc === 'pozzo' ? 1 : 0; prof += (obiettivo - prof) * Math.min(1, dt * 1.2); if (gal.visible) { deforma(prof); gal.rotation.z += dt * 0.04; }
+        var obiettivo = sc === 'pozzo' ? 1 : 0; prof += (obiettivo - prof) * Math.min(1, dt * 1.2); if (gal.visible) { deforma(prof); gal.rotation.z -= dt * 0.04; }
         var o = ctx.overlay(), q = o.q; q.clearRect(0, 0, o.w, o.h);
         if (sc === 'sole') pl.forEach(function (p) { var v = p.m.position.clone(); v.project(S.cam); if (v.z > 1) return; var x = (v.x + 1) / 2 * o.w, y = (1 - v.y) / 2 * o.h; q.fillStyle = 'rgba(220,232,248,.9)'; q.font = '600 9px ui-monospace,Menlo,monospace'; q.fillText(p.nome, x + 6, y - 6); });
         ctx.hud.innerHTML = sc === 'sole' ? t('semiassi veri (JPL) compressi con √a · oscillazione verticale del Sole ingrandita', 'true semi-major axes (JPL) compressed with √a · Sun\'s vertical oscillation enlarged') : t('profilo del pozzo = potenziale del modello (Hernquist + Freeman + NFW)', 'well profile = model potential (Hernquist + Freeman + NFW)') + '<br>' + t('ANALOGIA del telo: z ∝ Φ(R)', 'sheet ANALOGY: z ∝ Φ(R)');

@@ -481,7 +481,7 @@
           if (v === 'taglio') S.inquadra(30, S.vista.th, 1.47); else if (v === '30') S.inquadra(30, S.vista.th, 0.52); else if (v === 'polo') S.inquadra(30, S.vista.th, 0.06); else S.inquadra(10, S.vista.th, 1.4);
         });
         casella(ctl, ['Disco di accrescimento', 'Accretion disk'], st.disco, function (v) { st.disco = v; aggiorna(); });
-        casella(ctl, ['Effetto Doppler (g = 1/(1 − Ωλ))', 'Doppler effect (g = 1/(1 − Ωλ))'], st.doppler, function (v) { st.doppler = v; aggiorna(); });
+        casella(ctl, ['Effetto Doppler (g = 1/[γ(1 − Ωλ)])', 'Doppler effect (g = 1/[γ(1 − Ωλ)])'], st.doppler, function (v) { st.doppler = v; aggiorna(); });
         casella(ctl, ['Redshift gravitazionale', 'Gravitational redshift'], st.rosso, function (v) { st.rosso = v; aggiorna(); });
         casella(ctl, ['Griglia sul cielo (lenti)', 'Sky grid (lensing)'], st.griglia, function (v) { st.griglia = v; aggiorna(); });
         casella(ctl, ['Il disco ruota (Ω = √(M/r³))', 'Disk rotates (Ω = √(M/r³))'], st.gira, function (v) { st.gira = v; S.avvia(); });
@@ -490,8 +490,8 @@
         aggiorna();
         cv = telo(destra, 0.56);
         disegnaVentaglio(); F.alRidimensiona(disegnaVentaglio);
-        nota(destra, t('Sotto: gli stessi raggi nel loro piano, calcolati in JavaScript con lo stesso integratore dello shader. Sotto b = 3√3 M ≈ 5,196 M (giallo) il fotone cade; appena sopra gira attorno alla sfera dei fotoni (r = 3M, tratteggiata) prima di ripartire.',
-          'Below: the same rays in their plane, computed in JavaScript with the same integrator as the shader. Below b = 3√3 M ≈ 5.196 M (yellow) the photon falls in; just above it circles the photon sphere (r = 3M, dashed) before leaving.'));
+        nota(destra, t('Nel grafico qui sopra: gli stessi raggi nel loro piano, calcolati in JavaScript con lo stesso integratore dello shader. Sotto b = 3√3 M ≈ 5,196 M (giallo) il fotone cade; appena sopra gira attorno alla sfera dei fotoni (r = 3M, tratteggiata) prima di ripartire.',
+          'In the chart just above: the same rays in their plane, computed in JavaScript with the same integrator as the shader. Below b = 3√3 M ≈ 5.196 M (yellow) the photon falls in; just above it circles the photon sphere (r = 3M, dashed) before leaving.'));
       }
     };
   }
@@ -500,7 +500,7 @@
   var PRESET = {
     rosetta: function () { var o = orbitaDaPA(10, 30); return [o.L, o.E]; },
     whirl: function () { var L = 3.85, r = orbiteCircolari(L).instabile; return [L, Math.sqrt(veff(r, L)) - 2e-5]; },
-    isco: function () { return [Math.sqrt(12), Math.sqrt(8 / 9) + 1e-5]; },
+    isco: function () { return [3.465, 0.94287]; },
     marginale: function () { return [4.002, 1]; },
     tuffo: function () { return [3.6, 0.97]; },
     diffusione: function () { return [4.6, 1.02]; }
@@ -583,7 +583,7 @@
         S.didascalia.textContent = t('Orbite di una particella attorno a un buco nero di Schwarzschild, con ISCO (6M), orbita marginale (4M) e sfera dei fotoni (3M)', 'Particle orbits around a Schwarzschild black hole, with ISCO (6M), marginal orbit (4M) and photon sphere (3M)');
         S.inquadra(7.2, -0.8, 1.0);
         var sL, sE;
-        F.scelta(ctl, ['Esempio', 'Example'], [['rosetta', t('rosetta (p = 10M, a = 30M)', 'rosette (p = 10M, a = 30M)')], ['whirl', 'zoom-whirl'], ['isco', t('circolare all’ISCO (6M)', 'circular at the ISCO (6M)')], ['marginale', t('E = 1, L = 4M: gira attorno a 4M', 'E = 1, L = 4M: whirls at 4M')], ['tuffo', t('tuffo (L = 3,6M)', 'plunge (L = 3.6M)')], ['diffusione', t('diffusione (E > 1)', 'scattering (E > 1)')]], 'rosetta', function (v) {
+        F.scelta(ctl, ['Esempio', 'Example'], [['rosetta', t('rosetta (p = 10M, a = 30M)', 'rosette (p = 10M, a = 30M)')], ['whirl', 'zoom-whirl'], ['isco', t('quasi circolare vicino all’ISCO (6M)', 'nearly circular close to the ISCO (6M)')], ['marginale', t('E = 1, L = 4M: gira attorno a 4M', 'E = 1, L = 4M: whirls at 4M')], ['tuffo', t('tuffo (L = 3,6M)', 'plunge (L = 3.6M)')], ['diffusione', t('diffusione (E > 1)', 'scattering (E > 1)')]], 'rosetta', function (v) {
           var p = PRESET[v](); st.L = p[0]; st.E = p[1]; sL.value = st.L; sE.value = st.E; sL.dispatchEvent(new Event('input')); sE.dispatchEvent(new Event('input'));
         });
         sL = F.cursore(ctl, ['L (momento angolare, M)', 'L (angular momentum, M)'], 3, 6, 0.0005, st.L, function (v) { st.L = v; riparti(); }, function (v) { return v.toFixed(3); });

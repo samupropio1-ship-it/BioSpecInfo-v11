@@ -63,7 +63,7 @@
   var APICI = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   function sci(x) {
     if (!x) return '0'; var e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e);
-    if (e >= -2 && e <= 4) return num(x, x < 10 ? 1 : 0);
+    if (e >= -2 && e <= 4) return num(x, x < 0.1 ? 3 : x < 1 ? 2 : x < 10 ? 1 : 0);
     var mm = Math.round(m * 10) / 10, me = String(e).split('').map(function (c) { return c === '-' ? '⁻' : APICI[+c]; }).join('');
     return (mm === 1 ? '' : num(mm, mm % 1 ? 1 : 0) + '·') + '10' + me;
   }
@@ -105,14 +105,14 @@
   var SPIEGA_VIVO = {
     hr: ['<b>Il grafico nel palco è il diagramma H-R</b>: temperatura della superficie in orizzontale (le stelle calde a sinistra), luce emessa in verticale. Il punto luminoso è la stella di questa simulazione e si muove mentre cambia: lungo la fascia verde finché brucia idrogeno, poi verso le giganti o le nane bianche. I puntini sono stelle vere (Sole, Sirio, Betelgeuse…). Il percorso è schematico.', '<b>The chart in the frame is the H-R diagram</b>: surface temperature horizontally (hot stars on the left), emitted light vertically. The bright dot is this simulation\'s star and moves as it changes: along the green band while it burns hydrogen, then towards the giants or the white dwarfs. The small dots are real stars (Sun, Sirius, Betelgeuse…). The path is schematic.'],
     legame: ['<b>Il grafico nel palco è l\'energia di legame per nucleone</b> (AME2020): il punto luminoso è il nucleo che la stella sta fabbricando. Sale finché si arriva al ferro: ogni fusione libera energia. Al ferro la curva ha il massimo e la fusione smette di rendere: è per questo che il nucleo collassa.', '<b>The chart in the frame is the binding energy per nucleon</b> (AME2020): the bright dot is the nucleus the star is making. It rises up to iron: every fusion releases energy. At iron the curve peaks and fusion stops paying: that is why the core collapses.'],
-    luceIa: ['<b>Il grafico nel palco è la curva di luce</b> calcolata dai decadimenti del nichel e del cobalto (Nadyozhin 1994): il punto è l\'istante della simulazione.', '<b>The chart in the frame is the light curve</b> computed from nickel and cobalt decays (Nadyozhin 1994): the dot is the simulation\'s instant.'],
+    luceIa: ['<b>Il grafico nel palco è la potenza liberata dai decadimenti</b> del nichel e del cobalto (Nadyozhin 1994): cala dal primo istante. La luce che esce sale invece fino al picco (~18 giorni), dove è circa uguale a questa potenza (regola di Arnett). Il punto è l\'istante della simulazione.', '<b>The chart in the frame is the power released by the decays</b> of nickel and cobalt (Nadyozhin 1994): it falls from the first instant. The light that escapes rises instead to the peak (~18 days), where it roughly equals this power (Arnett\'s rule). The dot is the simulation\'s instant.'],
     luceKN: ['<b>Il grafico nel palco è il calore radioattivo della kilonova</b>, ∝ t^−1,3: il punto è l\'istante della simulazione.', '<b>The chart in the frame is the kilonova\'s radioactive heating</b>, ∝ t^−1.3: the dot is the simulation\'s instant.'],
     bbn: ['<b>Il grafico nel palco segue i neutroni liberi</b>, che decadono finché non vengono chiusi nell\'elio: il punto è l\'istante della simulazione; la riga verde è l\'elio misurato.', '<b>The chart in the frame follows the free neutrons</b>, which decay until they are locked into helium: the dot is the simulation\'s instant; the green line is the measured helium.'],
     calore: ['<b>Il grafico nel palco è il calore radioattivo</b> che fonde la Terra giovane: il punto è l\'istante della simulazione.', '<b>The chart in the frame is the radioactive heat</b> that melts the young Earth: the dot is the simulation\'s instant.'],
     metalli: ['<b>Il grafico nel palco è la metallicità del gas</b>: il punto è l\'istante della simulazione, quello giallo è il Sole.', '<b>The chart in the frame is the gas metallicity</b>: the dot is the simulation\'s instant, the yellow one is the Sun.'],
     leavitt: ['<b>Il grafico nel palco è la luminosità della Cefeide</b> mentre pulsa: il punto segue la stella. Il periodo dà la luminosità (legge di Leavitt), e da lì la distanza.', '<b>The chart in the frame is the Cepheid\'s brightness</b> as it pulsates: the dot follows the star. The period gives the luminosity (Leavitt law), and from that the distance.'],
-    ppdot: ['<b>Il grafico nel palco è il diagramma P–Ṗ</b> delle pulsar: periodo e rallentamento di pulsar vere; il punto è la stella di neutroni della simulazione che invecchia.', '<b>The chart in the frame is the P–Ṗ diagram</b> of pulsars: period and slowdown of real pulsars; the dot is the simulation\'s neutron star ageing.'],
-    tde: ['<b>Il grafico nel palco è il gas che ricade</b> sul buco nero, ∝ t^−5/3: per mesi supera il limite di Eddington.', '<b>The chart in the frame is the gas falling back</b> onto the black hole, ∝ t^−5/3: for months it exceeds the Eddington limit.'],
+    ppdot: ['<b>Il grafico nel palco è il diagramma P–Ṗ</b> delle pulsar: periodo e rallentamento di pulsar vere. Il punto passa per stelle diverse (il Granchio, la magnetar SGR 1935+2154, la vecchia PSR B1919+21): non è una sola stella che invecchia.', '<b>The chart in the frame is the P–Ṗ diagram</b> of pulsars: period and slowdown of real pulsars. The dot passes through different stars (the Crab, the magnetar SGR 1935+2154, the old PSR B1919+21): it is not one star ageing.'],
+    tde: ['<b>Il grafico nel palco è il gas che ricade</b> sul buco nero, ∝ t^−5/3: per circa due anni supera il limite di Eddington.', '<b>The chart in the frame is the gas falling back</b> onto the black hole, ∝ t^−5/3: for about two years it exceeds the Eddington limit.'],
     chirp: ['<b>Il grafico nel palco è l\'onda gravitazionale</b>: sempre più veloce e più forte fino alla fusione (chirp), poi lo smorzamento. La riga verticale è l\'istante della simulazione.', '<b>The chart in the frame is the gravitational wave</b>: faster and stronger up to the merger (chirp), then the ringdown. The vertical line is the simulation\'s instant.'],
     quasar: ['<b>Il grafico nel palco è la massa del buco nero</b> che cresce al limite di Eddington; il punto azzurro è un quasar osservato.', '<b>The chart in the frame is the black hole\'s mass</b> growing at the Eddington limit; the blue dot is an observed quasar.'],
     saha: ['<b>Il grafico nel palco è la frazione di idrogeno ionizzato</b> secondo Saha: il punto scende mentre l\'universo si raffredda.', '<b>The chart in the frame is the ionised hydrogen fraction</b> according to Saha: the dot drops as the universe cools.'],
@@ -268,7 +268,7 @@
         'void main(){ float r = length(vQ); if (r < uRin || r > uRout) discard; float a = atan(vQ.y, vQ.x); float x = (r - uRin)/(uRout - uRin);',
         '  float Tn = pow(uRin/r, 0.75)*uCaldo; vec3 hot = vec3(0.86, 0.92, 1.), warm = vec3(1., 0.72, 0.38), cool = vec3(0.75, 0.22, 0.1);',
         '  vec3 c = mix(cool, warm, smoothstep(0.25, 0.6, Tn)); c = mix(c, hot, smoothstep(0.62, 1., Tn));',
-        '  float om = pow(r/uRin, -1.5); float aa = a + uT*om*0.9; float n = vn2(vec2(aa*4., r*14.)) *0.6 + vn2(vec2(aa*11., r*35.))*0.4;',
+        '  float om = pow(r/uRin, -1.5); float aa = a - uT*om*0.9; float n = vn2(vec2(aa*4., r*14.)) *0.6 + vn2(vec2(aa*11., r*35.))*0.4;',
         '  float dop = 1. + 0.5*dot(vec2(-sin(a), cos(a)), uCam);',
         '  float bordo = smoothstep(0., 0.06, x)*(1. - smoothstep(0.7, 1., x));',
         '  gl_FragColor = vec4(min(c*(0.5 + 0.7*n)*dop*(0.4 + 0.9*Tn), vec3(0.95)), bordo*uOp*(0.55 + 0.45*n)); }'].join('\n'),
@@ -526,7 +526,7 @@
       scala *= valStadio('scala', s, 1);
       var nasc = valStadio('nascondiCorpo', s, 0); if (nasc > 0.99) corpoVis = false; scala *= 1 - 0.55 * nasc;
       var fP = fxVal('pulsa', s); mPar.uniforms.uPulsa.value = 0;
-      if (fP > 0) { var ph = Math.sin(2 * PI * (s.fin ? 0 : s.u)); scala *= 1 + 0.08 * ph * fP; mSup.uniforms.uCol.value.lerp(new T.Color(1, 1, 1), Math.max(0, -ph) * 0.18); mPar.uniforms.uPulsa.value = 0.5 + 0.5 * ph; }
+      if (fP > 0) { var ph = Math.sin(2 * PI * (s.fin ? 0 : s.u)); scala *= 1 + 0.08 * ph * fP; mSup.uniforms.uCol.value.lerp(new T.Color(1, 1, 1), Math.max(0, -ph) * 0.18); mPar.uniforms.uPulsa.value = 0.5 - 0.5 * ph; }
       mPar.uniforms.uCrist.value = valStadio('cristallo', s, 0);
       if (sc.id === 'ricombinazione') { var nb = fxVal('nebbia', s), bl = fxVal('bolle', s); mSup.uniforms.uOpac.value = 0.08 + 0.85 * nb; mSup.uniforms.uCol.value.setRGB(0.4 + 0.6 * nb, 0.25 + 0.45 * nb, 0.2 + 0.15 * nb); mPar.uniforms.uRame.value.setRGB(0.18 + 0.8 * nb, 0.2 + 0.35 * nb, 0.36 - 0.1 * nb); mPar.uniforms.uStrati.value = 0;
         bolle.forEach(function (b) { var on = s.i >= 3 || s.fin; b.visible = on; var rr = b.userData.s * bl * (0.6 + 0.4 * Math.sin((MENO_MOTO ? 0 : tempo) * 0.5 + b.userData.f * 6)); b.userData.bo.scale.set(rr, rr, 1); b.userData.bo.material.opacity = 0.3 * Math.min(1, bl * 2); }); }
@@ -636,6 +636,7 @@
     var infoG = F.el('div', { 'class': 'bsiFX-nota' });
     var tipoG = sc.grafico === 'protostella' ? 'hr' : sc.grafico || ({ supernova: 'legame', buconero: 'hr', galassia: 'metalli', sole: 'hr', nanarossa: 'hr', grb: 'hr', nanabianca: 'hr', nova: 'hr', pisn: 'hr', nanabruna: 'teff', lampox: 'burst' })[sc.id] || null;
     if (tipoG) { infoG.innerHTML = SPIEGA_VIVO[tipoG] ? F.tt(SPIEGA_VIVO[tipoG]) : ''; radice.appendChild(infoG); }
+    if (sc.nota) radice.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: F.tt(sc.nota) }));
     var fo = F.el('ol', { 'class': 'bsiSP-fonti' }); (sc.fonti || []).forEach(function (k) { if (Dd.FONTI[k]) fo.appendChild(F.el('li', { testo: Dd.FONTI[k] })); });
     radice.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Fonti', 'Sources') + '</b> · ' + t('MISURATO dove citato; i raggi degli strati NON sono in scala; le composizioni a fine stadio delle stelle massicce sono INDICATIVE (lette dai profili pubblicati).', 'MEASURED where cited; layer radii are NOT to scale; end-of-stage compositions of massive stars are INDICATIVE (read from published profiles).') }));
     radice.appendChild(fo);
@@ -752,7 +753,7 @@
           for (var d0 = ia2 ? 0 : 0.1; d0 <= gm; d0 += gm / 160) { lx.push(d0); ly.push(Math.log10(fn(d0 * 86400))); }
           o.xmin = 0; o.xmax = gm; o.ymin = ia2 ? 40.5 : 39.5; o.ymax = ia2 ? 44 : 43; o.xl = t('giorni', 'days'); o.yl = 'log L (erg/s)';
           o.serie.push({ x: lx, y: ly, col: ia2 ? '#ffc64a' : '#e8a05a', larg: 2.2, glow: 1 }); var ora = (st.tFis - T0) / 86400; if (ora >= 0) o.marc = { x: Math.min(gm, ora), y: Math.log10(fn(Math.max(ia2 ? 0 : 0.1, Math.min(gm, ora)) * 86400)), col: '#fff3c8', et: 'L ≈ ' + sci(fn(Math.max(0.1, ora) * 86400)) + ' erg/s' };
-          o.leg = [[ia2 ? '#ffc64a' : '#e8a05a', ia2 ? t('luce di ⁵⁶Ni → ⁵⁶Co → ⁵⁶Fe', 'light from ⁵⁶Ni → ⁵⁶Co → ⁵⁶Fe') : t('riscaldamento del processo r', 'r-process heating')]];
+          o.leg = [[ia2 ? '#ffc64a' : '#e8a05a', ia2 ? t('potenza di ⁵⁶Ni → ⁵⁶Co → ⁵⁶Fe', 'power from ⁵⁶Ni → ⁵⁶Co → ⁵⁶Fe') : t('riscaldamento del processo r', 'r-process heating')]];
         } else if (tipoV === 'bbn') {
           var xx = [], yn = [], yh = []; for (var lt = 0; lt <= 3.1; lt += 0.02) { var tt2 = Math.pow(10, lt); xx.push(lt); yn.push(tt2 < Dd.BBN.tNuc ? Dd.Xn(tt2) : 0); yh.push(tt2 < Dd.BBN.tNuc ? 0 : Dd.Ymod()); }
           o.xmin = 0; o.xmax = 3.1; o.ymin = 0; o.ymax = 0.3; o.xl = 'log t (s)'; o.yl = t('frazione', 'fraction');
@@ -820,7 +821,7 @@
         return o;
       }
       function interpB(A) { var P = Dd.LEGAME; for (var k = 1; k < P.length; k++) if (A <= P[k][0]) { var u = (A - P[k - 1][0]) / (P[k][0] - P[k - 1][0]); return P[k - 1][1] + (P[k][1] - P[k - 1][1]) * u; } return P[P.length - 1][1]; }
-      function magCef(f) { return 3.95 + 0.42 * (-Math.cos(2 * PI * f) - 0.35 * Math.sin(2 * PI * f) + 0.12 * Math.cos(4 * PI * f)) / 1.05; }
+      function magCef(f) { var x = 2 * PI * f + 1.118; return 3.925 - 0.445 * (Math.sin(x) + 0.35 * Math.sin(2 * x)) / 1.1746; }
       function burst(tb) { return tb < 1 ? tb : Math.exp(-(tb - 1) / 14); }
       function disegnaVivo(st) {
         if (!tipoV) return; var o = datiVivo(st), q = qV; misuraVivo(); var W = Wv, H = Hv;

@@ -142,8 +142,8 @@
 
   /* ── tracce evolutive (schematiche): [log T, log L, fase, durata in frazioni di t_MS] ── */
   var TRACCE = {
-    1: [[3.751, -0.15, 'ms', 0], [3.762, 0.32, 'ms', 1], [3.72, 0.42, 'sub', 0.12], [3.66, 0.6, 'rgb', 0.05], [3.6, 1.6, 'rgb', 0.04], [3.53, 3.35, 'rgb', 0.01], [3.70, 1.7, 'hb', 0.001], [3.69, 1.75, 'hb', 0.012], [3.6, 2.7, 'agb', 0.002], [3.5, 3.6, 'agb', 0.0005], [4.3, 3.65, 'pn', 0.00002], [5.0, 3.3, 'pn', 0.00002], [5.05, 2.0, 'wd', 0.00005], [4.6, 0, 'wd', 0.05], [4.0, -2.8, 'wd', 1]],
-    5: [[4.24, 2.75, 'ms', 0], [4.18, 3.0, 'ms', 1], [4.22, 3.05, 'ms', 0.01], [3.9, 2.95, 'sub', 0.004], [3.65, 2.9, 'rgb', 0.003], [3.6, 3.1, 'rgb', 0.01], [4.05, 3.18, 'loop', 0.06], [3.63, 3.25, 'loop', 0.06], [3.55, 3.7, 'agb', 0.01], [3.5, 4.1, 'agb', 0.002], [4.4, 4.15, 'pn', 0.00001], [5.1, 3.9, 'pn', 0.00001], [5.15, 2.5, 'wd', 0.00005], [4.7, 0, 'wd', 0.5], [4.2, -2.0, 'wd', 5]],
+    1: [[3.751, -0.15, 'ms', 0], [3.762, 0.32, 'ms', 1], [3.72, 0.42, 'sub', 0.12], [3.66, 0.6, 'rgb', 0.05], [3.6, 1.6, 'rgb', 0.04], [3.53, 3.35, 'rgb', 0.01], [3.70, 1.7, 'hb', 0.001], [3.69, 1.75, 'hb', 0.012], [3.6, 2.7, 'agb', 0.002], [3.5, 3.6, 'agb', 0.0005], [4.3, 3.65, 'pn', 0.00002], [5.0, 3.3, 'pn', 0.00002], [5.05, 2.0, 'wd', 0.00005], [4.6, 0, 'wd', 0.0005], [4.0, -2.8, 'wd', 0.06]],
+    5: [[4.24, 2.75, 'ms', 0], [4.18, 3.0, 'ms', 1], [4.22, 3.05, 'ms', 0.01], [3.9, 2.95, 'sub', 0.004], [3.65, 2.9, 'rgb', 0.003], [3.6, 3.1, 'rgb', 0.01], [4.05, 3.18, 'loop', 0.06], [3.63, 3.25, 'loop', 0.06], [3.55, 3.7, 'agb', 0.01], [3.5, 4.1, 'agb', 0.002], [4.4, 4.15, 'pn', 0.00001], [5.1, 3.9, 'pn', 0.00001], [5.15, 2.5, 'wd', 0.00005], [4.7, 0, 'wd', 0.01], [4.2, -2.0, 'wd', 5]],
     15: [[4.49, 4.3, 'ms', 0], [4.44, 4.6, 'ms', 1], [4.46, 4.65, 'ms', 0.005], [4.1, 4.75, 'sub', 0.004], [3.7, 4.85, 'rsg', 0.01], [3.55, 4.95, 'rsg', 0.08], [3.54, 5.0, 'rsg', 0.01], [3.54, 5.0, 'sn', 0.000001], [5.6, -1.0, 'ns', 0.0001]]
   };
   F.calcolo.stelle = {
@@ -291,7 +291,7 @@
     }
     F.cursore(ctl, ['Massa (M☉)', 'Mass (M☉)'], 0.2, 20, 0.1, st.M, function (v) { st.M = v; aggiorna(); });
     var es = F.el('div', { style: 'display:flex;flex-wrap:wrap;gap:2px' }); ctl.appendChild(es);
-    [[t('nana rossa 0,3', 'red dwarf 0.3'), 0.3], [t('Sole', 'Sun'), 1], ['Sirio A 2,1', 2.1], ['Rigel 18', 18]].forEach(function (p) { F.bottone(es, [p[0], p[0]], function () { st.M = p[1]; var inp = ctl.querySelector('input[type=range]'); inp.value = p[1]; inp.dispatchEvent(new Event('input')); }); });
+    [[t('nana rossa 0,3', 'red dwarf 0.3'), 0.3], [t('Sole', 'Sun'), 1], ['Sirio A 2,1', 2.1], [t('stella O 18', 'O star 18'), 18]].forEach(function (p) { F.bottone(es, [p[0], p[0]], function () { st.M = p[1]; var inp = ctl.querySelector('input[type=range]'); inp.value = p[1]; inp.dispatchEvent(new Event('input')); }); });
     casella(ctl, ['Cammino dell’energia', 'Energy path'], st.percorso, function (v) { st.percorso = v; aggiorna(); });
     return {
       tre: function (S0, T0) {

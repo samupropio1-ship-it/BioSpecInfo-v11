@@ -91,7 +91,7 @@
         timeline: [
           { t: 0, cam: { pos: [0, -30, 4], target: [0, 0, -3], fov: 48 }, didascalia: t('Caduta libera verso un oggetto massiccio.', 'Free fall toward a massive object.') },
           { t: 9, cam: { pos: [0, -2, 42], target: [0, 0, -2], fov: 50 }, didascalia: t('Viste dall\'alto, le orbite sono cerchi e rosette.', 'Seen from above, orbits are circles and rosettes.') },
-          { t: 19, cam: { pos: [-28, -8, 6], target: [0, 4, -2], fov: 48 }, didascalia: t('Il Sole si muove: le orbite diventano eliche.', 'The Sun moves: the orbits become helices.') },
+          { t: 19, cam: { pos: [-28, -8, 6], target: [0, 4, -2], fov: 48 }, didascalia: t('Il Sole si muove: le tracce dei pianeti non si richiudono più.', 'The Sun moves: the planets\' tracks no longer close.') },
           { t: 31, cam: { pos: [0, -30, 4], target: [0, 0, -3], fov: 48 }, didascalia: '' }
         ],
         conti: function () { return { dE: Math.abs((energia(corpi) - E0) / E0), corpi: corpi.length }; }

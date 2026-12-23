@@ -158,7 +158,7 @@
     stato.galassie = gruppoGal;
 
     /* cupola immersiva (vuota finché non arriva un'immagine) */
-    var domeGeo = new T.SphereGeometry(950, 48, 32);
+    var domeGeo = new T.SphereGeometry(950, 48, 32); domeGeo.rotateX(PI / 2);
     var domeMat = new T.MeshBasicMaterial({ color: 0x0a1428, side: T.BackSide, transparent: true, opacity: 0 });
     var dome = new T.Mesh(domeGeo, domeMat); radice.add(dome); stato.dome = dome; stato.domeMat = domeMat;
 
@@ -167,7 +167,7 @@
 
     S.ogniFotogramma(function (dt) {
       if (stato.morto) return false;
-      if (!stato.pausa) { radice.rotation.y += dt * 0.012; punti.rotation.y += dt * 0.003; }
+      if (!stato.pausa) { radice.rotation.z += dt * 0.012; punti.rotation.z += dt * 0.003; }
       return true;
     });
     S.avvia && S.avvia();
@@ -179,6 +179,7 @@
     loader.load(url, function (tex) {
       if (stato.morto) return;
       if (tex.colorSpace !== undefined && T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace;
+      tex.wrapS = T.RepeatWrapping; tex.repeat.x = -1;
       stato.domeMat.map = tex; stato.domeMat.opacity = 1; stato.domeMat.color.set(0xffffff); stato.domeMat.needsUpdate = true;
       stato.conImmagine = true;
       if (stato.galassie) stato.galassie.visible = false;
@@ -236,7 +237,7 @@
     var info = F.el('div', { 'class': 'bsiFX-nota', style: 'min-height:48px', testo: t('Pronto. Campo profondo locale in mostra.', 'Ready. Showing the local deep field.') });
 
     function mostraInfo(d) {
-      if (!d) { info.innerHTML = '<b>' + t('Immagine non raggiungibile ora', 'Image not reachable right now') + '</b> — ' + t('resta il campo profondo locale. Riprova quando c\'è rete, oppure imposta una chiave NASA tua nelle impostazioni.', 'the local deep field stays. Retry when online, or set your own NASA key in settings.'); stato.ultimaLettura = ''; return; }
+      if (!d) { info.innerHTML = '<b>' + t('Immagine non raggiungibile ora', 'Image not reachable right now') + '</b> — ' + t('resta il campo profondo locale. Riprova quando c\'è rete; la chiave dimostrativa della NASA ha un numero limitato di richieste.', 'the local deep field stays. Retry when online; NASA\'s demo key allows a limited number of requests.'); stato.ultimaLettura = ''; return; }
       var testo = (d.testo || '').trim();
       info.innerHTML = '<b>' + (d.titolo || '—') + '</b>' + (d.data ? ' · <span style="color:#8fb3d9">' + d.data + '</span>' : '') +
         '<div style="margin-top:5px;font-size:.82rem;line-height:1.45">' + (testo.length > 320 ? testo.slice(0, 320) + '…' : testo) + '</div>' +
@@ -288,7 +289,7 @@
     var tab = F.el('div', { 'class': 'bsiFX-nota', style: 'margin-top:8px' });
     var righe = TELESCOPI.map(function (tel) {
       var r = risoluzioneAngolare(tel.lambda, tel.D);
-      return '<tr><td style="padding:2px 8px 2px 0;font-weight:700">' + F.tt(tel.nome) + '</td><td style="padding:2px 8px;color:#8fb3d9">' + tel.D.toFixed(1) + ' m</td><td style="padding:2px 8px;color:#8fb3d9">' + F.tt(tel.banda) + '</td><td style="padding:2px 0;color:#7fe7ff">' + r.arcsec.toFixed(3) + '″</td></tr>';
+      return '<tr><td style="padding:2px 8px 2px 0;font-weight:700">' + F.tt(tel.nome) + '</td><td style="padding:2px 8px;color:#8fb3d9">' + tel.D.toFixed(1) + ' m</td><td style="padding:2px 8px;color:#8fb3d9">' + F.tt(tel.banda) + '</td><td style="padding:2px 0;color:#7fe7ff">' + (tel.id === 'chandra' ? t('≈ 0,5″ (limite degli specchi, non della diffrazione)', '≈ 0.5″ (limited by the mirrors, not by diffraction)') : r.arcsec.toFixed(3) + '″') + '</td></tr>';
     }).join('');
     tab.innerHTML = '<b>' + t('Potere risolutivo (θ ≈ 1,22 λ/D)', 'Resolving power (θ ≈ 1.22 λ/D)') + '</b><table style="margin-top:4px;border-collapse:collapse;font-size:.8rem"><tr style="color:#9fb3c8"><td></td><td style="padding:0 8px">' + t('specchio', 'mirror') + '</td><td style="padding:0 8px">' + t('banda', 'band') + '</td><td>' + t('risoluzione', 'resolution') + '</td></tr>' + righe + '</table>';
     pan.appendChild(tab);

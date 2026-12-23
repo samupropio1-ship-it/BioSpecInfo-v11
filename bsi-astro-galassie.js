@@ -490,7 +490,7 @@
     if (P.ell != null) return t('Ellittica ' + tipo + ': ellitticità ε = 1 − b/a = ' + P.ell.toFixed(1) + ' (rapporto assiale apparente b/a = ' + (1 - P.ell).toFixed(1) + '). Profilo di Hernquist ρ ∝ 1/[r(r+a)³], che proiettato somiglia alla legge R^¼ di de Vaucouleurs. Stelle vecchie e rosse (B − V ≈ 0,9–1,1), quasi niente gas né formazione stellare; sostenute dalla dispersione delle velocità più che dalla rotazione.', 'Elliptical ' + tipo + ': ellipticity ε = 1 − b/a = ' + P.ell.toFixed(1) + ' (apparent axis ratio b/a = ' + (1 - P.ell).toFixed(1) + '). Hernquist profile ρ ∝ 1/[r(r+a)³], which in projection resembles the de Vaucouleurs R^¼ law. Old red stars (B − V ≈ 0.9–1.1), almost no gas or star formation; supported by velocity dispersion more than by rotation.');
     if (P.irr) return t('Irregolare (tipo Nubi di Magellano): niente simmetria, grumi di formazione stellare con stelle blu e regioni HII rosa, disco esponenziale piccolo e rotazione lenta.', 'Irregular (Magellanic-Cloud-like): no symmetry, clumps of star formation with blue stars and pink HII regions, a small exponential disc and slow rotation.');
     if (!P.m) return t('Lenticolare S0: disco e bulge come una spirale, ma senza bracci né gas: una popolazione vecchia e uniforme, a metà tra ellittiche e spirali.', 'Lenticular S0: disc and bulge like a spiral, but no arms or gas: an old, uniform population halfway between ellipticals and spirals.');
-    return t('Spirale ' + tipo + ': bulge ' + Math.round(P.fb * 100) + ' % delle stelle, angolo di avvolgimento i = ' + P.pitch + '° (bracci φ = −cot i · ln(R/R₀))' + (P.barra ? ', barra lunga ' + (P.barra * 3).toFixed(1) + ' kpc che ruota con il disegno' : '') + '. Dalla a alla c il bulge si rimpicciolisce, i bracci si aprono e cresce la formazione stellare.', 'Spiral ' + tipo + ': bulge ' + Math.round(P.fb * 100) + ' % of the stars, pitch angle i = ' + P.pitch + '° (arms φ = −cot i · ln(R/R₀))' + (P.barra ? ', a ' + (P.barra * 3).toFixed(1) + ' kpc bar rotating with the pattern' : '') + '. From a to c the bulge shrinks, the arms open up and star formation increases.');
+    return t('Spirale ' + tipo + ': bulge ' + Math.round(P.fb * 100) + ' % delle stelle, angolo di avvolgimento i = ' + P.pitch + '° (bracci φ = −cot i · ln(R/R₀))' + (P.barra ? ', barra di semilunghezza ' + (P.barra * 3).toFixed(1) + ' kpc che ruota con il disegno' : '') + '. Dalla a alla c il bulge si rimpicciolisce, i bracci si aprono e cresce la formazione stellare.', 'Spiral ' + tipo + ': bulge ' + Math.round(P.fb * 100) + ' % of the stars, pitch angle i = ' + P.pitch + '° (arms φ = −cot i · ln(R/R₀))' + (P.barra ? ', a bar of half-length ' + (P.barra * 3).toFixed(1) + ' kpc rotating with the pattern' : '') + '. From a to c the bulge shrinks, the arms open up and star formation increases.');
   }
 
   /* ─── scheda 1: la sequenza di Hubble ─────────────────────────────────── */
@@ -727,8 +727,8 @@
     F.bottone(vista, ['Tutto il Gruppo', 'Whole Group'], function () { S.inquadra(st.log ? 190 : 1500, -0.6, 1.0); });
     var ctl = controlliTempo(pan, st);
     var tab = F.el('div', { style: 'max-height:260px;overflow:auto' }); pan.appendChild(tab);
-    nota(pan, t('Il Sole sta a R₀ ≈ 8,2 kpc dal centro galattico (misura diretta dalle orbite delle stelle attorno a Sgr A*, GRAVITY 2019), circa 20 pc sopra il piano, e gira a v₀ ≈ 230 km/s: un giro in 2πR₀/v₀ ≈ 220 milioni di anni (un «anno galattico»), mentre oscilla su e giù attraverso il disco ogni ~70–90 Myr. La Via Lattea è una spirale barrata (SBbc) di ~10¹¹ stelle; con l’alone la massa entro 200 kpc è ~10¹² M☉. Andromeda, a ~765 kpc, si avvicina a ~110 km/s: incontro previsto fra ~4–5 miliardi di anni. Le coordinate galattiche: l è la longitudine misurata dal centro (l = 0°) nel verso della rotazione (l = 90°), b la latitudine.',
-      'The Sun lies R₀ ≈ 8.2 kpc from the Galactic centre (directly measured from stellar orbits around Sgr A*, GRAVITY 2019), about 20 pc above the plane, and moves at v₀ ≈ 230 km/s: one turn in 2πR₀/v₀ ≈ 220 million years (a «galactic year»), while it bobs up and down through the disc every ~70–90 Myr. The Milky Way is a barred spiral (SBbc) of ~10¹¹ stars; with the halo the mass within 200 kpc is ~10¹² M☉. Andromeda, at ~765 kpc, approaches at ~110 km/s: an encounter is expected in ~4–5 billion years. Galactic coordinates: l is the longitude from the centre (l = 0°) towards the rotation (l = 90°), b the latitude.'));
+    nota(pan, t('Il Sole sta a R₀ ≈ 8,2 kpc dal centro galattico (misura diretta dalle orbite delle stelle attorno a Sgr A*, GRAVITY 2019), circa 20 pc sopra il piano, e gira a v₀ ≈ 230 km/s: un giro in 2πR₀/v₀ ≈ 220 milioni di anni (un «anno galattico»), mentre oscilla su e giù attraverso il disco ogni ~70–90 Myr. La Via Lattea è una spirale barrata (SBbc) di ~10¹¹ stelle; con l’alone la massa entro 200 kpc è ~10¹² M☉. Andromeda, a ~765 kpc, si avvicina a ~110 km/s: un incontro ravvicinato è possibile fra ~4–5 miliardi di anni, ma la fusione non è certa (simulazioni del 2025 le danno circa il 50% di probabilità entro 10 miliardi di anni). Le coordinate galattiche: l è la longitudine misurata dal centro (l = 0°) nel verso della rotazione (l = 90°), b la latitudine.',
+      'The Sun lies R₀ ≈ 8.2 kpc from the Galactic centre (directly measured from stellar orbits around Sgr A*, GRAVITY 2019), about 20 pc above the plane, and moves at v₀ ≈ 230 km/s: one turn in 2πR₀/v₀ ≈ 220 million years (a «galactic year»), while it bobs up and down through the disc every ~70–90 Myr. The Milky Way is a barred spiral (SBbc) of ~10¹¹ stars; with the halo the mass within 200 kpc is ~10¹² M☉. Andromeda, at ~765 kpc, approaches at ~110 km/s: a close encounter is possible in ~4–5 billion years, but a merger is not certain (2025 simulations give about a 50% chance within 10 billion years). Galactic coordinates: l is the longitude from the centre (l = 0°) towards the rotation (l = 90°), b the latitude.'));
     S.sc.add(fondoStelle(T, 3000, 5000, 3));
     var vl = null, sole = null, orbitaSole = null, oggetti = [], fv = function (R) { return curva(R).vt; };
     function scala(p) {
@@ -737,7 +737,7 @@
     }
     function costruisci() {
       S.pulisci(); oggetti = [];
-      vl = galassia3D(T, generaGalassia('SBb', 30000, 1977, { Rd: 2.6 }), fv); S.aggiungi(vl);
+      vl = galassia3D(T, generaGalassia('SBb', 30000, 1977, { Rd: 2.6 }), fv); vl.scale.y = -1; S.aggiungi(vl);
       vl.uniformi('uPx', pxScala(S)); vl.uniformi('uT', st.t); vl.uniformi('uOmP', 30 * OM_MYR);
       /* l'orbita del Sole e il Sole */
       var pts = []; for (var i = 0; i <= 128; i++) { var a = 2 * Math.PI * i / 128; pts.push([SOLE.R0 * Math.cos(a), SOLE.R0 * Math.sin(a), 0]); }
@@ -775,7 +775,7 @@
       posSole();
     }
     function posSole() {
-      var Om = SOLE.v0 / SOLE.R0 * OM_MYR, a = Math.PI + Om * st.t, z = SOLE.z0 + 0.08 * Math.sin(2 * Math.PI * st.t / 80);
+      var Om = SOLE.v0 / SOLE.R0 * OM_MYR, a = Math.PI - Om * st.t, z = SOLE.z0 + 0.08 * Math.sin(2 * Math.PI * st.t / 80);
       sole.position.set(SOLE.R0 * Math.cos(a), SOLE.R0 * Math.sin(a), z);
       S.radice.children.forEach(function (o) { if (o.name === 'etSole') o.position.set(SOLE.R0 * Math.cos(a), SOLE.R0 * Math.sin(a), z + 1.6); });
     }

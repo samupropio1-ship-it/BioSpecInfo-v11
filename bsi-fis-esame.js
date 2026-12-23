@@ -91,16 +91,22 @@
         var a = S.f(t('Accelerazione centripeta', 'Centripetal acceleration'), 'a_c = v²/r = ω²r', '', v * v / d.r, 'm/s²'), Fc = S.f(t('Forza centripeta', 'Centripetal force'), 'F = m·a_c', '', d.m * a, 'N');
         S.r('ω', w, 'rad/s'); S.r('v', v, 'm/s'); S.r('a_c', a, 'm/s²'); S.r('F', Fc, 'N');
       } },
-    { id: 'piano', corso: 'I', arg: 'din', nome: ['Piano inclinato con attrito', 'Inclined plane with friction'], dati: [['m', 'm', 'kg', 5], ['th', 'θ', '°', 30], ['ms', 'μ_s', '', 0.4], ['md', 'μ_d', '', 0.3]],
-      testo: function (d) { return [ 'Un blocco di ' + d.m + ' kg è posato su un piano inclinato di ' + d.th + '° (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). Il blocco scivola? Se sì, con quale accelerazione?', 'A ' + d.m + ' kg block rests on a ' + d.th + '° incline (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). Does it slide? If so, with what acceleration?' ]; },
+    { id: 'piano', corso: 'I', arg: 'din', nome: ['Piano inclinato con attrito', 'Inclined plane with friction'], dati: [['m', 'm', 'kg', 5], ['th', 'θ', '°', 30], ['ms', 'μ_s', '', 0.4], ['md', 'μ_d', '', 0.3], ['v0', ['v₀ verso l’alto', 'v₀ up the plane'], 'm/s', 0]],
+      testo: function (d) { return d.v0 > 0 ? [ 'Un blocco di ' + d.m + ' kg è lanciato verso l’alto con velocità ' + d.v0 + ' m/s lungo un piano inclinato di ' + d.th + '° (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). Quanto sale, e poi torna giù?', 'A ' + d.m + ' kg block is launched at ' + d.v0 + ' m/s up a ' + d.th + '° incline (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). How far does it go, and does it slide back?' ] : [ 'Un blocco di ' + d.m + ' kg è posato su un piano inclinato di ' + d.th + '° (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). Il blocco scivola? Se sì, con quale accelerazione?', 'A ' + d.m + ' kg block rests on a ' + d.th + '° incline (μ_s = ' + d.ms + ', μ_d = ' + d.md + '). Does it slide? If so, with what acceleration?' ]; },
       risolvi: function (d, S) {
         var th = rad(d.th);
         S.p(t('Diagramma delle forze', 'Free-body diagram'), t('Peso mg, reazione normale N, attrito parallelo al piano. Assi lungo il piano e perpendicolare.', 'Weight mg, normal force N, friction along the plane. Axes along and perpendicular to the plane.'));
         var N = S.f('N', 'N = mg cos θ', n4(d.m) + '·9,81·cos ' + d.th + '°', d.m * g * Math.cos(th), 'N');
         var Pp = S.f(t('Componente parallela del peso', 'Parallel weight component'), 'P∥ = mg sin θ', '', d.m * g * Math.sin(th), 'N');
         var scivola = Math.tan(th) > d.ms;
+        if (d.v0 > 0) {   /* in salita l'attrito si oppone al moto: punta verso il basso, come il peso */
+          var as = S.f(t('Decelerazione in salita (attrito verso il basso)', 'Deceleration going up (friction points down)'), 'a = g(sin θ + μ_d cos θ)', '', g * (Math.sin(th) + d.md * Math.cos(th)), 'm/s²');
+          var ts = S.f(t('Tempo per fermarsi', 'Time to stop'), 't = v₀/a', n4(d.v0) + '/' + n4(as), d.v0 / as, 's'), L = S.f(t('Distanza percorsa sul piano', 'Distance along the plane'), 'L = v₀²/(2a)', '', d.v0 * d.v0 / (2 * as), 'm');
+          S.r(t('a in salita', 'a going up'), as, 'm/s²'); S.r('L', L, 'm'); S.r('t', ts, 's');
+          S.p(t('E poi?', 'And then?'), t('Da fermo riparte verso il basso solo se tan θ > μ_s.', 'From rest it slides back only if tan θ > μ_s.'));
+        }
         S.p(t('Scivola?', 'Does it slide?'), t('Serve P∥ > μ_s N, cioè tan θ > μ_s: ', 'It needs P∥ > μ_s N, i.e. tan θ > μ_s: ') + 'tan θ = ' + n4(Math.tan(th)) + (scivola ? ' > ' : ' ≤ ') + 'μ_s = ' + d.ms + ' ⇒ <b>' + (scivola ? t('scivola', 'it slides') : t('resta fermo (attrito statico ', 'it stays put (static friction ') + q(Pp, 'N') + ')') + '</b>');
-        if (scivola) { var a = S.f(t('Accelerazione', 'Acceleration'), 'a = g(sin θ − μ_d cos θ)', '', g * (Math.sin(th) - d.md * Math.cos(th)), 'm/s²'); S.r('a', a, 'm/s²'); } else S.r('a', 0, 'm/s²');
+        if (scivola) { var a = S.f(t('Accelerazione', 'Acceleration'), 'a = g(sin θ − μ_d cos θ)', '', g * (Math.sin(th) - d.md * Math.cos(th)), 'm/s²'); S.r(d.v0 > 0 ? t('a in discesa', 'a going down') : 'a', a, 'm/s²'); if (d.v0 > 0) { var vr = S.f(t('Velocità al ritorno in basso', 'Speed back at the bottom'), 'v = √(2aL)', '', Math.sqrt(2 * a * L), 'm/s'); S.r(t('v al ritorno', 'return speed'), vr, 'm/s'); } } else S.r(d.v0 > 0 ? t('a in discesa', 'a going down') : 'a', 0, 'm/s²');
         S.r('N', N, 'N');
       } },
     { id: 'atwood', corso: 'I', arg: 'din', nome: ['Macchina di Atwood', 'Atwood machine'], dati: [['m1', 'm₁', 'kg', 2], ['m2', 'm₂', 'kg', 3]],

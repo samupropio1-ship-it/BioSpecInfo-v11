@@ -80,7 +80,7 @@
           et(t('Sole', 'Sun'), new T.Vector3(0, 0, 0), -50, -10);
           et(t('Nettuno (30 UA)', 'Neptune (30 AU)'), pianeti[2][0].position, 40, 26);   /* Giove e Saturno, a questa scala, cadono sul Sole */
           sonde.forEach(function (s) { et(s[1] + ' · ' + Math.round(s[2]) + t(' UA', ' AU'), s[0].position, -40, 20); });
-          var pN = proietta(n.clone().multiplyScalar(160)); if (pN) { q.strokeStyle = '#ffd24a'; q.fillStyle = '#ffd24a'; q.beginPath(); q.moveTo(pN[0] - 20, pN[1]); q.lineTo(pN[0] + 20, pN[1]); q.stroke(); q.font = '600 10px system-ui,sans-serif'; q.fillText(t('→ direzione del moto del Sole', '→ Direction of Sun\'s motion'), Math.min(W * 0.6, pN[0] - 20), pN[1] - 8); }
+          var pN = proietta(n.clone().multiplyScalar(160)); if (pN) { q.strokeStyle = '#ffd24a'; q.fillStyle = '#ffd24a'; q.beginPath(); q.moveTo(pN[0] - 20, pN[1]); q.lineTo(pN[0] + 20, pN[1]); q.stroke(); q.font = '600 10px system-ui,sans-serif'; q.fillText(t('← direzione del moto del Sole', '← Direction of Sun\'s motion'), Math.min(W * 0.6, pN[0] - 20), pN[1] - 8); }
         } else if (scena === 'galassia') { et('Sgr A*', new T.Vector3(0, 0, 0), 40, -30); et(t('Sole e la bolla (ingranditi) · Sirio a 2,6 pc', 'Sun and the bubble (enlarged) · Sirius at 2.6 pc'), marcatore.position, -20, 40); }
         q.fillStyle = 'rgba(169,191,214,.75)'; q.font = '500 9px ui-monospace,Menlo,monospace'; q.fillText(scena === 'bolla' ? t('FORMA: MODELLO ADATTATO ALLE VOYAGER', 'SHAPE: MODEL FIT TO THE VOYAGERS') : t('NON IN SCALA', 'NOT TO SCALE'), 10, H * 0.84);
       }
@@ -95,9 +95,9 @@
           if (r > Math.min(CONST.rMax * 0.8, rhp * 1.05) && (x * naso[0] + y * naso[1] + z * naso[2]) > -0.2 * r || r > CONST.rMax * 0.8) nasci(k);
         }
         gv.attributes.position.needsUpdate = true;
-        if (sc === 'galassia') gal.rotation.z += dt * 0.03;
+        if (sc === 'galassia') gal.rotation.z -= dt * 0.03; /* oraria vista da nord: i bracci seguono */
         etichette(sc);
-        ctx.hud.innerHTML = sc === 'bolla' ? (t('Voyager 1: shock a 94 UA, eliopausa a 121,6 UA', 'Voyager 1: shock at 94 AU, heliopause at 121.6 AU') + '<br>' + t('Voyager 2: shock a 84 UA, eliopausa a 119 UA', 'Voyager 2: shock at 84 AU, heliopause at 119 AU')) : sc === 'eliche' ? t('Il Sole avanza a 26 km/s: i pianeti tracciano eliche · passo compresso, NON IN SCALA', 'The Sun moves at 26 km/s: the planets trace helices · pitch compressed, NOT TO SCALE') : t('Il Sole a 8,2 kpc da Sgr A*, un giro ogni ~230 milioni di anni', 'The Sun 8.2 kpc from Sgr A*, one orbit every ~230 million years');
+        ctx.hud.innerHTML = sc === 'bolla' ? (t('Voyager 1: shock a 94 UA, eliopausa a 121,6 UA', 'Voyager 1: shock at 94 AU, heliopause at 121.6 AU') + '<br>' + t('Voyager 2: shock a 84 UA, eliopausa a 119 UA', 'Voyager 2: shock at 84 AU, heliopause at 119 AU')) : sc === 'eliche' ? t('Il Sole gira attorno al centro della Galassia a circa 230 km/s, in una direzione inclinata di circa 60° sul piano delle orbite: i pianeti tracciano eliche · passo compresso, NON IN SCALA', 'The Sun orbits the Galactic centre at about 230 km/s, in a direction tilted about 60° to the plane of the orbits: the planets trace helices · pitch compressed, NOT TO SCALE') : t('Il Sole a 8,2 kpc da Sgr A*, un giro ogni ~230 milioni di anni', 'The Sun 8.2 kpc from Sgr A*, one orbit every ~230 million years');
         ctx.stato.innerHTML = '';
       }
       var n0 = naso, pl = Math.hypot(naso[0], naso[1]) || 1, lat = [-naso[1] / pl, naso[0] / pl, 0];   /* di lato rispetto al moto: si vede la forma a proiettile */

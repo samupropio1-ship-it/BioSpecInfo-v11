@@ -314,6 +314,7 @@
     proiettile: function (d, o, l) { if (manca(o, 'th') && /orizzontalmente|horizontally/.test(l)) { d.th = 0; o.th = 'dedotto'; } },
     circolare: function (d, o, l, q) { if (manca(o, 'T') && o.r === 'testo') { var x = q.filter(function (y) { return !y.usato && y.dim === 'v' && y.v > 0; })[0]; if (x) { x.usato = true; d.T = 2 * Math.PI * d.r / (x.v * x.fat); o.T = 'dedotto'; } } },
     piano: function (d, o, l) {
+      if (o.v0 === 'testo' && !/\bsal[ei]|salita|verso l.alto|lanciat|spint|risal|\bup\b|launch|push/.test(l)) { d.v0 = 0; o.v0 = 'predefinito'; }
       if (/senza attrito|privo di attrito|liscio|attrito trascurabile|frictionless|without friction/.test(l)) { d.ms = d.md = 0; o.ms = o.md = 'dedotto'; }
       else if (d.ms !== undefined && d.md === undefined) { d.md = d.ms; o.md = 'dedotto'; }   /* un solo coefficiente nel testo */
     },

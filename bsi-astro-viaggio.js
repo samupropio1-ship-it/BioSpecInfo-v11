@@ -80,7 +80,7 @@
     [180, ['Lo shock di terminazione (Voyager 1 a 94 UA) e l\'eliopausa (121,6 UA): la bolla del vento solare.', 'The termination shock (Voyager 1 at 94 AU) and the heliopause (121.6 AU): the bubble of the solar wind.']],
     [900, ['Muro di idrogeno (modello) e onda di prua (dibattuta): il gas interstellare arriva a 26 km/s e gira attorno all\'eliopausa.', 'Hydrogen wall (model) and bow wave (debated): the interstellar gas arrives at 26 km/s and flows around the heliopause.']],
     [1.5e5, ['La nube di Oort, 2 000–100 000 UA: un\'ipotesi, dedotta dalle orbite delle comete di lungo periodo.', 'The Oort cloud, 2,000–100,000 AU: a hypothesis, inferred from the orbits of long-period comets.']],
-    [3e6, ['Alfa Centauri, la stella più vicina dopo il Sole: 4,37 anni luce.', 'Alpha Centauri, the nearest star after the Sun: 4.37 light years.']],
+    [3e6, ['Alfa Centauri, il sistema stellare più vicino al Sole: A e B a 4,37 anni luce, la compagna Proxima a 4,25.', 'Alpha Centauri, the nearest star system to the Sun: A and B at 4.37 light years, their companion Proxima at 4.25.']],
     [4e8, ['Il disco della Via Lattea: il Sole a 8,2 kpc (26 700 anni luce) dal centro, nel braccio di Orione. Il disco è inclinato di 60° sull\'eclittica.', 'The Milky Way disc: the Sun 8.2 kpc (26,700 light years) from the centre, in the Orion arm. The disc is tilted 60° to the ecliptic.']],
     [Infinity, ['Sopra e sotto il centro: le bolle di Fermi (raggi gamma, ~8 kpc) e le bolle di eROSITA (raggi X, ~14 kpc).', 'Above and below the centre: the Fermi bubbles (gamma rays, ~8 kpc) and the eROSITA bubbles (X-rays, ~14 kpc).']]
   ];
@@ -170,7 +170,7 @@
       for (var g = 0; g < NG; g++) {
         var tipo = rnd(), rg, th, zg, xg, yg, colr;
         if (tipo < 0.10) { rg = Math.abs(gauss(rnd) * 0.9); th = 2 * PI * rnd(); zg = gauss(rnd) * 0.45; colr = [1, 0.82, 0.55]; xg = RGC - rg * KPC * Math.cos(th); yg = -rg * KPC * Math.sin(th); }   /* rigonfiamento: stelle vecchie, giallastre */
-        else if (tipo < 0.22) { var lb = (rnd() * 2 - 1) * 5, wb = gauss(rnd) * 0.6, ab = 27 * RAD; xg = RGC - (lb * Math.cos(ab) - wb * Math.sin(ab)) * KPC; yg = -(lb * Math.sin(ab) + wb * Math.cos(ab)) * KPC; zg = gauss(rnd) * 0.25; colr = [1, 0.8, 0.55]; rg = Math.hypot(lb, wb); }   /* la barra: 5 kpc, 27° dalla linea Sole–centro */
+        else if (tipo < 0.22) { var lb = (rnd() * 2 - 1) * 5, wb = gauss(rnd) * 0.6, ab = 27 * RAD; xg = RGC - (lb * Math.cos(ab) - wb * Math.sin(ab)) * KPC; yg = (lb * Math.sin(ab) + wb * Math.cos(ab)) * KPC; zg = gauss(rnd) * 0.25; colr = [1, 0.8, 0.55]; rg = Math.hypot(lb, wb); }   /* la barra: 5 kpc, 27° dalla linea Sole–centro */
         else if (tipo < 0.80) { var braccio = Math.floor(rnd() * 4), s0 = rnd(); rg = 3.5 + 11.5 * Math.pow(s0, 0.9); th = braccio * PI / 2 + Math.log(rg / 3.5) / kpitch + gauss(rnd) * 0.16; zg = gauss(rnd) * 0.1; xg = RGC - rg * KPC * Math.cos(th); yg = -rg * KPC * Math.sin(th); colr = rnd() < 0.05 ? [1, 0.45, 0.65] : [0.68, 0.82, 1]; }   /* bracci: stelle giovani azzurre, regioni HII rosa */
         else { rg = 15 * Math.sqrt(rnd()); th = 2 * PI * rnd(); zg = gauss(rnd) * 0.3; xg = RGC - rg * KPC * Math.cos(th); yg = -rg * KPC * Math.sin(th); colr = [0.85, 0.85, 0.9]; }   /* disco diffuso */
         var p3 = galEcl([xg, yg, zg * KPC]);

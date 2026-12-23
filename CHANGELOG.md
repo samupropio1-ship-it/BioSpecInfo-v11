@@ -7,6 +7,30 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v333] — 2026-12-23
+
+### 🧬💊🔭 Riletti biologia, farmaci e astronomia: 973 correzioni, ciascuna verificata due volte
+Un revisore per disciplina propone, un secondo revisore indipendente prova a smontare ogni correzione; i punti
+dubbi sono stati chiusi su fonti (OMS, EMA, AIFA, NHS, PubMed, ChEMBL, arXiv) o attenuati.
+- **⚠️ Farmaci, errori potenzialmente pericolosi**: metotrexato senza l'avviso «una volta a settimana» e con acido
+  folico «al giorno»; torsione di punta fra le indicazioni dell'amiodarone; tacrolimus con «ampio range terapeutico»;
+  tramadolo «300 volte meno potente» della morfina; protamina data come antidoto del fondaparinux; calcitonina per
+  l'osteoporosi; controlli della clozapina non aggiornati. Corrette decine di strutture (vancomicina, sofosbuvir,
+  lattosio, saccarosio, vitamina D₃, ATP…).
+- **Biologia**: catena respiratoria (il NADH accendeva il complesso II), masse molari con parentesi (Ca(OH)₂ = 57),
+  ora anche ioni e idrati; doppio strato lipidico rovesciato; gusci elettronici del ferro.
+- **Astronomia**: Sole nel fuoco sbagliato dell'orbita di Keplero, eclissi mancanti, Sole a 3200 K, Orione a 450 anni
+  luce, 20 molecole 3D su 30 ridotte a un atomo, Saturno in 3 anni; versi di getti, bracci e colori Doppler.
+- **Catalogo celeste**: 68 doppioni fusi, due schede non identificabili tolte; restano 889 schede, uguali nella copia
+  statica. Nel quiz di astronomia le opzioni ora sono mescolate (la giusta era sempre la prima).
+- **Esame di Fisica**: il blocco lanciato in salita sul piano inclinato non è più risolto come se scendesse.
+- `test_controprova` passa da 46 a 57 controlli.
+
+**Limiti**: la revisione è di agenti AI, non di esperti. L'app serve per studiare: per terapie e dosi valgono la scheda
+tecnica, il medico e il farmacista. Non riletti con questo metodo: meccanismi e sintesi, quiz generali e teoria.
+
+---
+
 ## [bsi-v332] — 2026-12-23
 
 ### 🔍 Riletti matematica, chimica, Esame e Studio di Fisica, «Il tempo»: 465 correzioni

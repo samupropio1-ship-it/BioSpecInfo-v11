@@ -95,13 +95,13 @@
       var gB = gruppo('B'); for (var d = 0; d < 24; d++) fascio([0.5, 2, 4, 5.0, 5.3, 6.5, 9], d * 2 * PI / 24, [0.75, 0.78, 0.82], 0.45, gB);
       /* C: fasci paralleli colorati dai quattro lati */
       var gC = gruppo('C'), bsC = []; for (var i = 0; i <= 24; i++) bsC.push(-9 + i * 0.75);
-      [[PI / 2, [0.2, 0.95, 0.85]], [-PI / 2, [1, 0.3, 0.75]], [0, [1, 0.75, 0.2]], [PI, [1, 0.35, 0.25]]].forEach(function (x) { fascio(bsC, x[0], x[1], 0.7, gC, 26); });   /* turchese dall'alto, magenta dal basso, giallo e rosso dai lati */
+      [[PI / 2, [0.2, 0.95, 0.85]], [-PI / 2, [1, 0.3, 0.75]], [0, [1, 0.75, 0.2]], [PI, [1, 0.35, 0.25]]].forEach(function (x) { fascio(bsC, x[0], null, 0.7, gC, 26); });   /* colore secondo l'esito: catturato, critico, sfugge */
       /* D: rosette vicino alla sfera dei fotoni */
       var gD = gruppo('D'), bsD = []; for (var k = 1; k <= 7; k++) { bsD.push(CONST.bcrit * (1 + Math.pow(10, -k))); }
       for (var d2 = 0; d2 < 6; d2++) fascio(bsD, d2 * PI / 3, [0.6, 0.85, 0.9], 0.5, gD);
       /* E: il fascio piano rosso e il raggio che si avvicina a b_crit */
       var gE = gruppo('E'), bsE = []; for (var j = 0; j <= 120; j++) bsE.push(-9 + 18 * j / 120);
-      fascio(bsE, 0, [1, 0.18, 0.15], 0.35, gE);
+      fascio(bsE, 0, null, 0.35, gE);
       var critico = null, giri = 0;
       function aggiornaCritico(sE) {
         var eps = Math.pow(10, -1 - 8 * Math.min(1, Math.max(0, sE))), r = raggio(CONST.bcrit * (1 + eps), { maxGiri: 8 }); errMax = Math.max(errMax, r.errore); giri = r.giri;
@@ -117,7 +117,7 @@
         gruppi[sc].children.forEach(function (l) { if (l.userData.n && l !== critico) l.geometry.setDrawRange(0, Math.max(2, Math.floor(l.userData.n * pr))); });
         if (sc === 'E') { var sE = Math.floor(Math.min(1, (tt - 28) / 5) * 24) / 24; if (sE !== ultimoSE) { aggiornaCritico(sE); ultimoSE = sE; } }
         ctx.hud.innerHTML = '<span class="ac">ΔE/E</span> ' + esp(Math.max(errMax, 1e-16)) + '<br>b<sub>crit</sub> = 3√3 M = ' + num(CONST.bcrit, 3) + ' M<br>' + t('sfera dei fotoni r = 3M · orizzonte r = 2M', 'photon sphere r = 3M · horizon r = 2M') + (sc === 'E' ? '<br><span class="gr">' + t('Giri ', 'Orbits ') + num(giri, 1) + '</span>' : '') + (sc === 'A' ? '<br>' + t('cielo: equazione della lente con α(b) integrato, D = 30 M', 'sky: lens equation with integrated α(b), D = 30 M') : '');
-        ctx.stato.innerHTML = '<span style="color:#ff5a4a">●</span> ' + t('catturato', 'captured') + '<br><span style="color:#ffd24a">●</span> ' + t('critico', 'critical') + '<br><span style="background:linear-gradient(90deg,#4a7bff,#3fe0a0,#ffd24a,#ff5a4a);-webkit-background-clip:text;color:transparent">●●</span> ' + t('sfugge', 'escapes');
+        ctx.stato.innerHTML = sc !== 'C' && sc !== 'E' ? '' : '<span style="color:#ff5a4a">●</span> ' + t('catturato', 'captured') + '<br><span style="color:#ffd24a">●</span> ' + t('critico', 'critical') + '<br><span style="background:linear-gradient(90deg,#4a7bff,#3fe0a0,#ffd24a,#ff5a4a);-webkit-background-clip:text;color:transparent">●●</span> ' + t('sfugge', 'escapes');
       }
       S.inquadra(60, -PI / 2, PI / 2);
       return {

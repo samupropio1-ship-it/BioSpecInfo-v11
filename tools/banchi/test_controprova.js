@@ -96,5 +96,22 @@ circa('lente f = 10 cm, oggetto a 30 cm: immagine a 15 cm', 15, F('Una lente ha 
   const s = C('Una reazione del primo ordine ha k = 0.0231 s^-1. Calcolare la concentrazione dopo 90 s.');
   att('un dato mancante è marcato come predefinito, non come letto', 'predefinito', s.origine.A0); }
 
+console.log('\n── v333: piano in salita, formule, catalogo, farmaci ──');
+{ const g = 9.81, r = Math.PI / 180, a = g * (Math.sin(30 * r) + 0.3 * Math.cos(30 * r)), z = F('Un blocco di 5 kg è lanciato verso l’alto a 6 m/s lungo un piano inclinato di 30° con μ_s = 0,4 e μ_d = 0,3. Quanto sale?');
+  circa('blocco lanciato in salita: L = v₀²/2a con l’attrito verso il basso', 36 / (2 * a), z.risultati.find(x => x.nome === 'L').v, 1e-9);
+  const l = F('Un corpo di 2 kg sale su un piano inclinato di 20° senza attrito con velocità iniziale 4 m/s'); circa('  · senza attrito torna giù con la velocità di partenza', 4, l.risultati.find(x => /ritorno|return/.test(x.nome)).v, 1e-9); }
+const IDX = fs.readFileSync(path.join(RADICE, 'index.html'), 'utf8'), AST = fs.readFileSync(path.join(RADICE, 'astro.html'), 'utf8');
+{ const i = IDX.indexOf('function parseFormula(f){'), pf = vm.runInNewContext('(' + IDX.slice(i, IDX.indexOf('\n}', i) + 2) + ')');
+  const M = { H: 1.008, N: 14.007, O: 15.999, S: 32.06, Ca: 40.078, Cu: 63.546 }, m = f => { const q = pf(f); return Object.keys(q).reduce((t, e) => t + q[e] * M[e], 0); };
+  circa('massa molare di Ca(OH)2', 74.09, m('Ca(OH)2'), 0.01); circa('massa molare di CuSO4·5H2O', 249.68, m('CuSO4·5H2O'), 0.02); circa('massa molare di NH4+', 18.04, m('NH4+'), 0.01);
+  att('SO42- è ambigua: rifiutata, non calcolata', '?', Object.keys(pf('SO42-')).join()); }
+{ const i = AST.indexOf('var UNIVERSE_DB=['), DB = vm.runInNewContext(AST.slice(i + 16, AST.indexOf('\n];', i) + 2)), nomi = DB.map(o => o.n);
+  att('catalogo celeste: nessun nome ripetuto', 0, nomi.length - new Set(nomi).size);
+  const el = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), i2 = AST.indexOf('id="cat-grid-static"'), stat = (AST.slice(i2, AST.indexOf('\n', i2)).match(/font-size:\.95rem">([^<]+)</g) || []).map(x => el(x.replace(/^.*>([^<]+)<$/, '$1')));
+  vero('la copia statica del catalogo coincide col database (' + nomi.length + ' schede)', nomi.join('|') === stat.join('|')); }
+vero('amiodarone: la torsione di punta non è fra le indicazioni', !/torsade de pointes \(unico/.test(IDX));
+vero('metotrexato: c’è l’avviso «una volta a settimana»', /UNA VOLTA A SETTIMANA/.test(IDX));
+vero('tacrolimus: mai «ampio range terapeutico»', !/ampio range terapeutico, monitoraggio/.test(IDX));
+
 console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' + ok + ' passati' : ok + ' controlli passati'));
 process.exit(ko ? 1 : 0);
