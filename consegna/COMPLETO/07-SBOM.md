@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v332` |
-| Commit | `8e4e880d3a9c28928a64f6163447ad1ec7220f4a` |
-| Generato (UTC) | `2026-12-23T09:13:33.942Z` |
+| Versione applicazione | `bsi-v333` |
+| Commit | `9a1370a0799cc445c44de8b8ea12472d8c645d15` |
+| Generato (UTC) | `2026-12-23T13:40:30.247Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4788 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4800 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 464 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -91,7 +91,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-risolutore.js` | 134 kB | Risolutore d’esame di matematica: svolgimento passo per passo di 16 tipi di esercizio. |
 | `bsi-analisi-esame.js` | 72 kB | Esame di Analisi: scansione della traccia (scrittura, PDF, foto, fotocamera), classificazione dei problemi (serie, estremi, integrali doppi, forme differenziali, EDO, sistemi), svolgimento passo per passo riusando il risolutore, moltiplicatori di Lagrange e grafici 3D; strumento esame_analisi. Offline per scrittura/PDF. |
 | `bsi-mat-esame.js` | 56 kB | Esame di Istituzioni di Matematiche I e II: programma, risolutore, appelli svolti, simulazione. |
-| `bsi-fis-esame.js` | 137 kB | Esame di Fisica Generale I e II: programma, 48 modelli di problema, prove svolte. |
+| `bsi-fis-esame.js` | 139 kB | Esame di Fisica Generale I e II: programma, 48 modelli di problema, prove svolte. |
 | `bsi-fis-esame-scan.js` | 43 kB | Esame di Fisica · scanner della traccia: scansione (scrittura, PDF, foto, fotocamera), pre-classificazione per categoria, svolgimento passo per passo riusando il motore esameFisica (BSIAssistente) e grafici 2D/3D (velocità-tempo, traiettoria, P–V, onda, decadimento, orbita 3D); aggiunge una scheda a sfisesame; strumento esame_fisica_scan. Offline per scrittura/PDF. |
 | `bsi-chi-esame-scan.js` | 45 kB | Esame di Chimica · scanner della traccia: scansione (scrittura, PDF, foto, fotocamera), pre-classificazione per area (18 aree dalla mole alla termodinamica statistica), svolgimento passo per passo riusando il motore esameChimica (BSIAssistente, reazioni bilanciate da sole e masse molari IUPAC) e grafici 2D (curva di titolazione, cinetica, Arrhenius, van 't Hoff, Clausius-Clapeyron, Lambert-Beer, Michaelis-Menten, distribuzione delle specie col pH, Nernst, livelli di Bohr); aggiunge una scheda a schiesame; strumento esame_chimica_scan. Offline per scrittura/PDF. |
 | `bsi-percorsi.js` | 9 kB | Percorsi di studio dalle superiori al dottorato per chimica, fisica e matematica. |
@@ -133,16 +133,16 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-studio-matematica.js` | 290 kB | Dati del kit di studio di matematica (nessun codice). |
 | `bsi-risorse-materie.js` | 149 kB | Risorse web, bibliografia e citazioni per le tre materie; costanti CODATA e unità; tavole matematiche con le prove. |
 | `bsi-astro-sistemasolare.js` | 110 kB | Sistema solare 3D alla data: elementi JPL di Standish, Keplero, Terra, Luna ed eclissi, Giove e Saturno. |
-| `bsi-astro-orbite.js` | 69 kB | Meccanica orbitale 3D: elementi e stato, manovre, satelliti, Lambert. |
-| `bsi-astro-matcelesti.js` | 60 kB | Matematica celeste: equazione di Keplero, rotazioni e quaternioni, integratori a N corpi, periodogrammi. |
+| `bsi-astro-orbite.js` | 70 kB | Meccanica orbitale 3D: elementi e stato, manovre, satelliti, Lambert. |
+| `bsi-astro-matcelesti.js` | 61 kB | Matematica celeste: equazione di Keplero, rotazioni e quaternioni, integratori a N corpi, periodogrammi. |
 | `bsi-astro-stelle.js` | 63 kB | Vita delle stelle 3D: Lane-Emden, evoluzione, nucleosintesi. |
 | `bsi-astro-buchineri.js` | 72 kB | Buchi neri e relatività generale: ray tracing di Schwarzschild, geodetiche, curvatura, Hawking. |
 | `bsi-astro-ondegrav.js` | 55 kB | Onde gravitazionali: spirale, chirp, rivelatore, pulsar di Hulse-Taylor. |
 | `bsi-astro-galassie.js` | 70 kB | Galassie 3D: tipi di Hubble, curve di rotazione, collisione, Gruppo Locale. |
 | `bsi-astro-cosmo.js` | 70 kB | Cosmologia 3D: Friedmann-Lemaître, distanze, CMB, storia termica. |
-| `bsi-astro-cielo.js` | 75 kB | Planetario 3D: cielo da un luogo e un'ora, coordinate, precessione, analemma. |
-| `bsi-astro-esopianeti.js` | 57 kB | Esopianeti 3D: zona abitabile, transito, velocità radiale, immagine diretta. |
-| `bsi-astro-wormhole.js` | 33 kB | Spaziotempo curvo e wormhole: curvatura e maree, metrica di Morris–Thorne, materia esotica, Casimir, dilatazione del tempo. |
+| `bsi-astro-cielo.js` | 76 kB | Planetario 3D: cielo da un luogo e un'ora, coordinate, precessione, analemma. |
+| `bsi-astro-esopianeti.js` | 58 kB | Esopianeti 3D: zona abitabile, transito, velocità radiale, immagine diretta. |
+| `bsi-astro-wormhole.js` | 34 kB | Spaziotempo curvo e wormhole: curvatura e maree, metrica di Morris–Thorne, materia esotica, Casimir, dilatazione del tempo. |
 | `bsi-orbitali.js` | 39 kB | Laboratorio degli orbitali: funzioni d'onda idrogenoidi esatte, isosuperficie al 90 %, fase come colore, sovrapposizioni nel tempo, corrente di probabilità, H₂⁺ LCAO. |
 | `bsi-elementi3d.js` | 36 kB | Gli elementi in 3D: nuvola elettronica di Slater per sottoguscio, nucleo con protoni e neutroni, configurazioni della tabella, righe di emissione NIST, tavola periodica e sequenza. |
 | `bsi-astro-materiaoscura.js` | 53 kB | Materia oscura e lenti gravitazionali: rete cosmica 3D, lente calcolata per pixel sulla GPU, rete neurale addestrata nel browser con fit fisico, curve di rotazione. |
@@ -264,7 +264,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-pannelli-lingua.js` | 66 kB | Pannelli delle lingue e dei linguaggi chimici. |
 | `sw.js` | 11 kB | Service Worker: funzionamento offline e strategia di rete. |
 | `rdkit_lab.html` | 260 kB | Laboratorio di chemioinformatica. |
-| `astro.html` | 2661 kB | Modulo di astrochimica. |
+| `astro.html` | 2565 kB | Modulo di astrochimica. |
 | `chimorga.html` | 195 kB | Modulo di chimica organica. |
 | `proxy/spectra-proxy.js` | 15 kB | Proxy opzionale (Cloudflare Worker) per le chiamate all'AI. |
 
@@ -272,7 +272,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `12344fce7d41c702611582616cd9a3ef304e3dc535f4bdb534520e1263eea710` |
+| `index.html` | `00cedadd1f3f5321bbcfb13c36fbed6776eb40f8ae6d1f0f3465bf48f3e5ac02` |
 | `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -299,7 +299,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-risolutore.js` | `34a4f13a0ef00ecc5e6c35e5455bcd19d7c9ff1f1359212bd36ec58f0940ad8b` |
 | `bsi-analisi-esame.js` | `2e91318ef10b04962781c99f3eabc0f96ccf91663a687b086ce512e2f0fbaf17` |
 | `bsi-mat-esame.js` | `9e714c5f2675dfc546e1e21623561352b6bf9e422a0951213d8c27a4a69ae8a1` |
-| `bsi-fis-esame.js` | `5c491a4ac4e885cebf187a89e716c2956d1a40806c28d72fe95158ef1a85ae70` |
+| `bsi-fis-esame.js` | `25b15508d1b29a2a254c2444de21e128bfcba98bd1e6d76582cea156d1326338` |
 | `bsi-fis-esame-scan.js` | `999de9f73326ffd707138a1982a157f2effab8a2517caf92baf60c0c892c7f68` |
 | `bsi-chi-esame-scan.js` | `8c78aee1aa9564a7a7c56310133c3ddc705e00318b6174ca90dfed2bf9142bb6` |
 | `bsi-percorsi.js` | `950c686202f2934009827bc300c787063b325528b7d5ab5385a8ab3b6706345c` |
@@ -340,22 +340,22 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-studio-fisica.js` | `83a8eedae0fc68e4308b9447e3d68dfdb9a78ddba14bf155402abd13fed7aa18` |
 | `bsi-studio-matematica.js` | `98b85421a05e3109d867d4c78f6b840a12746e554224f77cca7d2589716ca9e7` |
 | `bsi-risorse-materie.js` | `03e2fa89af1157985cdab1a08c60153ed57d8c648a5f7b67cd3f5d910c43e417` |
-| `bsi-astro-sistemasolare.js` | `d59c52b7135d020d67a8163e9bc4d0cecea2446df93aa66389f0477a2a908ef7` |
-| `bsi-astro-orbite.js` | `32c8123ac5a7b39a9a4a816713d0305a9d90ddb8fb714614fcbba3eb3e834c4b` |
-| `bsi-astro-matcelesti.js` | `b2ee40c8a53fb25baf42020693539d91dc5278a14436115c69643470d57cda56` |
-| `bsi-astro-stelle.js` | `84064a5bdf8fdc1111011201cf97a11a47396acbd3c7442d52e2c5ba74a388a3` |
-| `bsi-astro-buchineri.js` | `25180d5dad3142dc823c67781930a061749e6f6d8777b3619e24713b1bce6e38` |
-| `bsi-astro-ondegrav.js` | `dcbc8ea2e45f55a463ea344c26e0de8e0aa6a14f6adc73d6b2a2e43aee9736db` |
-| `bsi-astro-galassie.js` | `893eee603ec4af64ceaf440f3a22da3dab77a55333911e80e06212459e5f7125` |
-| `bsi-astro-cosmo.js` | `356152c5251593c68e8dd66b1182f5ee3f7c5f4f1cb26c722bdd384f8fe66d47` |
-| `bsi-astro-cielo.js` | `26b3e33cefe7d1606d0abf8d47be6d7d9b412891ab193d386835d4e40f9fdcf6` |
-| `bsi-astro-esopianeti.js` | `5a540d026927fc13f0081f3ba4cbfcb6de4c44056530571c77574e71f9003a49` |
-| `bsi-astro-wormhole.js` | `8a3501b1cda54586eb626d760dbf6f095c302851f0cd8d045b51a2287114bfb9` |
+| `bsi-astro-sistemasolare.js` | `de3e12120bd92846ef5c12c6be1e5b1f54249b7aa99100e97084c31174b29f1f` |
+| `bsi-astro-orbite.js` | `fe18ea1c96c054ec846f2c9275391b4184392282654229e03248818d510805b5` |
+| `bsi-astro-matcelesti.js` | `c047b9e1755aa94aff50e6a7dae8858873ff176d8763bdc06e345e0afaef1619` |
+| `bsi-astro-stelle.js` | `3172e531cae951871cb47c6d8b976b663c114ec4d5a033c388e687f910e40396` |
+| `bsi-astro-buchineri.js` | `549e1a3b0c25a539022f7a71e10f8e0789b0f0225fd3a722b823f6505882be48` |
+| `bsi-astro-ondegrav.js` | `f0234be7fbf20bfe272a995c0c52f7fbb26a71960767ba36c0d236b9b99e6a27` |
+| `bsi-astro-galassie.js` | `da8bfc87b015a7e55ace75df172e55903c2000046e1377b134646a04beb49413` |
+| `bsi-astro-cosmo.js` | `ddeeac973f95f982004b3f69df3151e541f4a67b589942bacc8bea3b27599be5` |
+| `bsi-astro-cielo.js` | `47ecbb5ab3888e2c16a01aeb36693182cef5db11407f889d70040b7471c20160` |
+| `bsi-astro-esopianeti.js` | `9fd18b7ede17e5a0c122234eb2de6440819e49ab80d0328e1d76fc19b70d5f25` |
+| `bsi-astro-wormhole.js` | `23983f6aad4755a307274b6d6fe5623629249700da616df8798e8df8c6e3aa37` |
 | `bsi-orbitali.js` | `52cdd6a8ed949ea7b5d9849e0606bdbaa67700b856bbf5655c3f5219e34d42be` |
 | `bsi-elementi3d.js` | `e8cc052e17f6dde9026341704ebc98542a3fb7770f0589f0a5c848def2af2775` |
-| `bsi-astro-materiaoscura.js` | `c2afb8668ef5f9a219c975285ce3530432fb06fbadd1ed5d90282fe88d09d24e` |
+| `bsi-astro-materiaoscura.js` | `7bb9f91aa9493bb2bd0d20ef5dc9228673e9099ef4eab69c34ceb99f1d4ed64d` |
 | `bsi-astro-materiaoscura-fisica.js` | `cf2aafd6a31d157487da6c810be87a3da455a3e57e691cdebeb79ccf2df35f59` |
-| `bsi-astro-viaggio.js` | `ffe4571f8ddc703748d04bba1d72f8453964c2ffeb89b92c4716204947287a1a` |
+| `bsi-astro-viaggio.js` | `86300649f4a5613251f4f94bca104702e22928fa91c3273ae04e44c76f4de691` |
 | `bsi-orbitali-cinema.js` | `cb16e70bee8da2760f377f03e1d3f84af4983fc157db9352b2cc46d323cc891a` |
 | `bsi-ar.js` | `d271fdbcf9ef0cfe0c92f34eeb4cb61a749340e10f6beaff1b584e60e13240e0` |
 | `bsi-astro-eliosfera.js` | `9f1eef05b2f55b5305bf1e8f0e387e73a3345af08a392ec07d5b9ab0c73edb1e` |
@@ -368,20 +368,20 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-cervello.js` | `63256150f3f8d592b3e807dfbd49f204ede84946cad1d768c0ad895503df0ba7` |
 | `bsi-cosmo-core.js` | `47894f1a6f592477196878a3122fef69a58cc72695b60e874392a828da1368b3` |
 | `bsi-cosmo-h2.js` | `e4b6605e11026675df475965a527631a45b21873037acaae88428e058c802334` |
-| `bsi-cosmo-geodetiche.js` | `7f4d7c28d7b885bfbc4f975204a8e1fde25725831fe6e49e1ab00dc4736dcaee` |
+| `bsi-cosmo-geodetiche.js` | `a323203ca25552aa9cc37f823d195a5c5409281cff64d1339df0bb2ff1d353f6` |
 | `bsi-cosmo-galassia.js` | `710507b978cfbfda6c47e0d4c5e17e243f8e17c57187e6c28afaf796883716de` |
 | `bsi-cosmo-reticolo.js` | `ddfbd1b57fb6006d3769d666ac49e242ca8cc30bb9b3d7fb28bd46a904f0e605` |
-| `bsi-cosmo-telo.js` | `de06734502cfdb87690a42e50703a83a7cc27937809b9941871d3949d4e30829` |
-| `bsi-cosmo-eliosfera.js` | `e465be9eb3f90e104cde6d61df459a2b3f64e5341de6889f6fdf7c4fe4cd975d` |
-| `bsi-cosmo-vialattea.js` | `8779043478333f22f11cc6f7dd3b221a8c25ac965abd1743a78ac60e3895e1ca` |
-| `bsi-cosmo-scala.js` | `dafa8333109408c5c3c27602e2c072188d1c96bfbc9a2e160ee112d94abb5438` |
+| `bsi-cosmo-telo.js` | `e5ce3aeb032245c0b4e6da288b76c497a42ecad38667b9cb966679d3a3c5b091` |
+| `bsi-cosmo-eliosfera.js` | `eeacadfb9837a1f5d3792e000e1a47c695782b1267bc198ca30c9af578a19061` |
+| `bsi-cosmo-vialattea.js` | `7977ca092b46dc48e2ddc3716eeab4fa178cc31f386a46cf877e67aac134df3d` |
+| `bsi-cosmo-scala.js` | `5a32d8d09167feacdfb852a891183079fdaaf2b063cd7864cf575f3b91381d26` |
 | `bsi-cosmo-sole.js` | `914cd12a6b11a5fa65a1f77ba1e3e2de0f788d04d9bc3f7198940b1db186fce9` |
-| `bsi-astro-spaccato-scenari.js` | `a4022dcc6b6ea9aaec48c0438757ea918399acf2e6c7bb833567342d0471e18b` |
-| `bsi-astro-spaccato-eventi.js` | `17874d4997fe2d2f29dac8e7d0d3d0f8daa20656f0eb94a51a32225e0e141b50` |
+| `bsi-astro-spaccato-scenari.js` | `9e9f9ad20ddc667360c24ae58b96f33265aa3e6b8bb79e2242e6c8c17083e452` |
+| `bsi-astro-spaccato-eventi.js` | `8a224b512a8a76f0fa319b8e3b30df995cf2ec1fbdf93296c7dd1fe50ce884f9` |
 | `bsi-chim-meccanismi3d.js` | `7c7bab2f374640ab6b5d5b2a81745cb5fb7d87b197cd80cd3a6170522fd3f8d6` |
 | `bsi-mat-animazioni.js` | `b11f4d33b57055dfd00a58b55d6773dd16f8189c62c8ec6f7ed23de9a396aa1c` |
 | `bsi-spectra-elevenlabs.js` | `c7cb71401ca0352435844966076ad293cf5a60c2e3c0df3a3bba79622c293ff9` |
-| `bsi-bio-lab3d-dati.js` | `672a11a6d5f19ce174f78cb870023b238050026325a6ea3aab758ce8a5e296f2` |
+| `bsi-bio-lab3d-dati.js` | `5d3226e9ed2f029cbde817b634add0ed48bfe393d4d557506a2f4b2dbc9e7595` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
 | `bsi-risoluzione.js` | `7b7595c2e794fe0c438c987de54f50311976a6e341a7346e03854bcd77770b58` |
 | `bsi-quantum-studio-dati.js` | `8fda6aa46d3c26a7cc894f7310250158628508932d78cf9c8b8f615ef04fa1ab` |
@@ -394,7 +394,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-inorganica-quantum.js` | `6f07873d96b449986f458c054bd71a304c873238cee1bcb973655d2847de6873` |
 | `bsi-arrowlab.js` | `a0bd203a9c827db5e22ef379530744f6835184c91d60d74595cbf65ae43f0bee` |
 | `bsi-lab-reazioni.js` | `8df83ac95886132159da4a7a11400cb5705bd2e95edbe9e063b505eb0934326f` |
-| `bsi-astro-spaccato.js` | `84996d27c77c0aaf2cf2774914d62787b318467a1ce543f0be877046ffdff88e` |
+| `bsi-astro-spaccato.js` | `0a985ea82c1076212e287133513493317f3fcbeed953b6a55c220c58b549db21` |
 | `bsi-cosmo-sezione.js` | `41ff5ee439c53082972eb3ddf8cce1aa0cec6eff84ea909a922fedcce0c5021a` |
 | `bsi-costruttore.js` | `69425b32b8041e94e4d031bde46b648a163b2258894083892fcbd9d6dad251e3` |
 | `bsi-fis-motore.js` | `ea1fc78972b6bb1fe95c784b3876cdc45bce32d43f5765bb6de6114fa7342ac3` |
@@ -411,7 +411,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-chim-hammett.js` | `e738f1fe11556acffaf2d20424bffc2d0574be64152186933dd924e3fc67727c` |
 | `bsi-fis-foucault.js` | `c4ddd93939cf0756de4506b898ce6d4f9142c3d41b5e263580f5f010db3e3f85` |
 | `bsi-mat-frenet.js` | `ae0163931eef33999b0b25534024a72646d49baa1ed5d42a56170fdfe41f9413` |
-| `bsi-astro-chimica.js` | `28d88175973c82e3736e24e231efa1a2b67db0c6bd4b52e358f189b3d4b4c464` |
+| `bsi-astro-chimica.js` | `94cd7f3a5eccc50da6c7cef9a70908cbaab2abbfa4f2a2e13cc2e37f4cd17a57` |
 | `bsi-chem-mappe.js` | `3a3d676069611d882e42f3b4c17488d88e4017e5b6cb77ee183bebb9228f0224` |
 | `bsi-fis-spin.js` | `96d1b04280ea7054548be009ed7da9ac6d87b2f8bf6a7e188579006738b4dc5c` |
 | `bsi-fis-statistica.js` | `b4fd532901c0ed72d0d104c85d686d534cc90b59eacd8eaaed98255cfea553b2` |
@@ -456,7 +456,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
 | `bsi-lab3d.js` | `28dd9e987c2b2982a4888ba6f90fd95aef8af461ac1fa81f24f63dc0e78bb4f7` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
-| `bsi-assistente.js` | `ecaee0aa6c69df244657c2266a11fed24964bbb1055076bd42924e5b4e08f5a1` |
+| `bsi-assistente.js` | `89dc8b994e2957d245bdba99137a39ba8178070a7817d279432efa9a71c584b0` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
 | `bsi-fis-elettrodi.js` | `fc66f84d629100a491eed990f80929c916affd66c2b847c43f22fa1705fc689b` |
 | `bsi-fis-superfici.js` | `3daec64d2c4755e70279b8ef2f433e4c98d6e90ff7d8c7d9c0689a24f080abd8` |
@@ -470,9 +470,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `99779559beb618c43169c39d5891dcade89139ce207c6c87c88d13a7623e17ab` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `005e4ebf7cf10c457648eb35b9381fa7dd4fd3d434dae69263ccfc074b468717` |
+| `sw.js` | `dc49be1c8402bce3c0eb8ac291c8a34a444c1eb7f7d4265acebba9b83cff8782` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
-| `astro.html` | `c5e7cd6a133c6e1dc4e3014086980c99bbb24dff5149a2881f8d6f26aa513b43` |
+| `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
 | `proxy/spectra-proxy.js` | `d8d65875a19da8357180c4ac079ce36835b95c2c993c8aec9d97b3f88690b499` |
 
@@ -530,4 +530,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-23T09:13:33.942Z._
+_Generato il 2026-12-23T13:40:30.247Z._

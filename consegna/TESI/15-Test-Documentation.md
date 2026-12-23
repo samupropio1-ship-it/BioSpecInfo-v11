@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v332` |
+| **Versione descritta** | `bsi-v333` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -346,7 +346,7 @@ controlli già presenti prima della v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_controprova` — 46 controlli (v332).** Risultati noti, calcolati a mano, contro ciò che l'app risponde: limiti, integrali impropri, serie, studio di funzione, equazioni, autovalori, formule minime, bilanciamenti, pH, equilibri e tracce d'esame scritte a parole. Raccoglie i casi trovati nella revisione di dicembre 2026, quando tutti gli altri banchi erano verdi.
+**`test_controprova` — 57 controlli (v333).** Risultati noti, calcolati a mano, contro ciò che l'app risponde: limiti, integrali impropri, serie, studio di funzione, equazioni, autovalori, formule minime, bilanciamenti, pH, equilibri, tracce d'esame scritte a parole, masse molari di ioni e idrati, catalogo celeste senza doppioni e avvertenze di sicurezza dei farmaci. Raccoglie i casi trovati nella revisione di dicembre 2026, quando tutti gli altri banchi erano verdi.
 
 **`test_tempo` — 63 controlli (v331).** La sezione «⏳ Il tempo»: i numeri affermati (GPS, tempo di Planck, ritorno di Ehrenfest, entropia sfocata, gruppo e semigruppo, datazione al carbonio-14, Arrhenius, orologio chimico, gemelli e muoni, caduta in un buco nero, ordine causale, rotazioni che non commutano, limite di Landauer, età dell’universo, Eyring, pendolo) e le diciotto schede sul telefono.
 
@@ -1113,4 +1113,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v332`._
+_Documento aggiornato alla versione `bsi-v333`._

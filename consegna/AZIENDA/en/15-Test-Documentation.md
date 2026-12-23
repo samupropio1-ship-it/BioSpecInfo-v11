@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v332` |
+| **Version described** | `bsi-v333` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -332,7 +332,7 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_controprova` — 46 checks (v332).** Known results, worked out by hand, against what the app answers: limits, improper integrals, series, curve sketching, equations, eigenvalues, empirical formulas, balancing, pH, equilibria and exam problems written in words. It gathers the cases found in the December 2026 review, when every other bench was green.
+**`test_controprova` — 57 checks (v333).** Known results, worked out by hand, against what the app answers: limits, improper integrals, series, curve sketching, equations, eigenvalues, empirical formulas, balancing, pH, equilibria, exam problems written in words, molar masses of ions and hydrates, a sky catalogue without duplicates and drug safety warnings. It gathers the cases found in the December 2026 review, when every other bench was green.
 
 **`test_tempo` — 63 checks (v331).** The «⏳ Time» section: the stated figures (GPS, Planck time, Ehrenfest recurrence, coarse-grained entropy, group and semigroup, carbon-14 dating, Arrhenius, chemical clock, twins and muons, falling into a black hole, causal order, non-commuting rotations, Landauer limit, age of the universe, Eyring, pendulum) and its eighteen tabs on a phone.
 
@@ -1087,4 +1087,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v332`._
+_Document updated to version `bsi-v333`._
