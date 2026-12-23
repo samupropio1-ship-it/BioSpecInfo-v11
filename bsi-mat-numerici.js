@@ -8,7 +8,7 @@
 
    · ZERI di una funzione: bisezione (lineare, sicura), Newton (quadratica,
      se parte vicino), secanti (ordine aureo 1,618), punto fisso; la tabella
-     delle iterazioni e l'ordine stimato da log|e_{n+1}| / log|e_n|;
+     delle iterazioni e l'ordine stimato da log(e_{n+1}/e_n) / log(e_n/e_{n-1});
    · INTEGRAZIONE: rettangoli, trapezi, Simpson, Gauss-Legendre; l'errore
      contro il numero di intervalli in scala log-log, con la pendenza che
      dice l'ordine (2 per i trapezi, 4 per Simpson);

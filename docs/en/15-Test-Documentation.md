@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v333` |
+| **Version described** | `bsi-v334` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -332,11 +332,11 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_controprova` — 57 checks (v333).** Known results, worked out by hand, against what the app answers: limits, improper integrals, series, curve sketching, equations, eigenvalues, empirical formulas, balancing, pH, equilibria, exam problems written in words, molar masses of ions and hydrates, a sky catalogue without duplicates and drug safety warnings. It gathers the cases found in the December 2026 review, when every other bench was green.
+**`test_controprova` — 59 checks (v334).** Known results, worked out by hand, against what the app answers: limits, improper integrals, series, curve sketching, equations, eigenvalues, empirical formulas, balancing, pH, equilibria, exam problems written in words, molar masses of ions and hydrates, a sky catalogue without duplicates and drug safety warnings. It gathers the cases found in the December 2026 review, when every other bench was green.
 
 **`test_tempo` — 63 checks (v331).** The «⏳ Time» section: the stated figures (GPS, Planck time, Ehrenfest recurrence, coarse-grained entropy, group and semigroup, carbon-14 dating, Arrhenius, chemical clock, twins and muons, falling into a black hole, causal order, non-commuting rotations, Landauer limit, age of the universe, Eyring, pendulum) and its eighteen tabs on a phone.
 
-**`test_spectraultra3d` — 28 checks (v304).** The «🧊 Spectra Ultra-3D»
+**`test_spectraultra3d` — 129 checks (v334).** The «🧊 Spectra Ultra-3D»
 section: a 3D canvas engine with five modes (orbital, 3D wave, jets/flow,
 potential-energy surface, 3D spectrum), five spectroscopy topics (NMR/Karplus,
 IR/Hooke, MS/McLafferty, selectivity, FID) and a quiz. The bench requires the
@@ -1087,4 +1087,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v333`._
+_Document updated to version `bsi-v334`._

@@ -22,7 +22,7 @@
       ['Δa = 2GM·L/r³', 'accelerazione di marea radiale fra gli estremi di un corpo lungo L a distanza r: è la parte della gravità che nessun sistema in caduta libera elimina'],
       ['ds² = −e^(2Φ)c²dt² + dr²/(1 − b(r)/r) + r²dΩ²', 'metrica del wormhole di Morris e Thorne: Φ(r) funzione di spostamento verso il rosso, b(r) funzione di forma, gola in b(r₀) = r₀'],
       ['ρc² + p_r = c⁴(b′r − b)/(8πG r³) < 0 alla gola', 'violazione della condizione di energia nulla (con Φ = 0): densità di energia più pressione radiale negativa, cioè materia esotica'],
-      ['ρ_Casimir = −π²ħc/(720 a⁴)', 'densità di energia del vuoto fra due lastre conduttrici ideali a distanza a, rispetto al vuoto libero: negativa e misurata, ma piccolissima']
+      ['ρ_Casimir = −π²ħc/(720 a⁴)', 'densità di energia del vuoto fra due lastre conduttrici ideali a distanza a, rispetto al vuoto libero: negativa e piccolissima; ciò che si misura è la forza fra le lastre']
     ],
     ipotesi: [
       'La relatività generale è una teoria classica: vicino alla singolarità o su scale della lunghezza di Planck, 1,6×10⁻³⁵ m, servirebbe una teoria quantistica della gravità che ancora non c\'è.',

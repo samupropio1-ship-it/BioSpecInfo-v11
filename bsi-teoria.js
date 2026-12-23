@@ -204,7 +204,7 @@
       if (sez && apri(sez.id)) return { testo: 'Ecco la teoria di ' + nomeSezione(sez.id).replace(/^[^\wÀ-ÿ]+/, '') + '.' };
       indice(); return { testo: 'Questa pagina non ha una scheda di teoria: ti apro l\'indice.' };
     }
-    if ((m = /^(?:teoria (?:di|del|della|dello|dei|degli|delle|sul|sulla|sui|sulle)|la teoria (?:di|del|della|dello|dei|degli|delle))\s+(.+)$/.exec(t))) {
+    if ((m = /^(?:mostrami |apri )?(?:la )?teoria (?:(?:di|del|della|dello|dei|degli|delle|sul|sulla|sui|sulle)\s+|(?:dell|sull)['’]\s*)(?!questa (?:sezione|pagina|scheda)$)(.+)$/.exec(t))) {
       var r = cerca(m[1]); if (r.length && apri(r[0].id)) return { testo: 'Ecco la teoria: ' + dati()[r[0].id].titolo + '.' };
       return { testo: 'Non ho una scheda di teoria su «' + m[1] + '». Prova con l\'indice: «indice della teoria».' };
     }

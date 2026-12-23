@@ -31,8 +31,8 @@
    3. IL RETICOLO DEFORMABILE
       Soluzione di Kelvin (1848) per una forza puntuale F in un solido
       elastico infinito e isotropo:
-        u = F/(8πμ(1−ν)r) · [(3 − 4ν) ê_F + (ê_F·r̂) r̂],
-        ∇·u = −(1 − 2ν)(F·r)/(4πμ(1−ν) r³);
+        u = F/(16πμ(1−ν)r) · [(3 − 4ν) ê_F + (ê_F·r̂) r̂],
+        ∇·u = −(1 − 2ν)(F·r)/(8πμ(1−ν) r³);
       il nucleo è regolarizzato (r → √(r² + c²), c dichiarato), lo
       spostamento è amplificato per vederlo (fattore scritto). Il colore è la
       dilatazione volumica: blu compresso, rosso dilatato.
@@ -124,10 +124,10 @@
   /* ═══ 3. KELVIN ═════════════════════════════════════════════════════════ */
   /** spostamento (con μ = 1 e F = |F|) nel punto r, forza lungo e (versore); c = nucleo */
   function kelvin(x, y, z, e, nu, c) {
-    var r = Math.sqrt(x * x + y * y + z * z + c * c), er = (e[0] * x + e[1] * y + e[2] * z) / r, k = 1 / (8 * PI * (1 - nu) * r);
+    var r = Math.sqrt(x * x + y * y + z * z + c * c), er = (e[0] * x + e[1] * y + e[2] * z) / r, k = 1 / (16 * PI * (1 - nu) * r);
     return [k * ((3 - 4 * nu) * e[0] + er * x / r), k * ((3 - 4 * nu) * e[1] + er * y / r), k * ((3 - 4 * nu) * e[2] + er * z / r)];
   }
-  function dilatazione(x, y, z, e, nu, c) { var r = Math.sqrt(x * x + y * y + z * z + c * c); return -(1 - 2 * nu) * (e[0] * x + e[1] * y + e[2] * z) / (4 * PI * (1 - nu) * r * r * r); }
+  function dilatazione(x, y, z, e, nu, c) { var r = Math.sqrt(x * x + y * y + z * z + c * c); return -(1 - 2 * nu) * (e[0] * x + e[1] * y + e[2] * z) / (8 * PI * (1 - nu) * r * r * r); }
 
   /* ═══ 4. LE SCHEDE ═══════════════════════════════════════════════════════ */
   function griglia(div) { var G = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), dx = F.el('div', { style: 'min-width:0' }); G.appendChild(pan); G.appendChild(dx); div.appendChild(G); return { pan: pan, dx: dx }; }
@@ -309,9 +309,9 @@
     function costruisci() {
       var mu = 79.3e9, nu = st.nu, Fn = 1e5, Lm = 1;     /* acciaio, 100 kN, cubo di 2 m */
       var u02 = kelvin(0, 0, -0.2, [0, 0, -1], nu, 0)[2] * Fn / (mu * Lm);
-      info.innerHTML = '<div class="bsiFX-eq">u = F/(8πμ(1−ν)r) · [(3 − 4ν) ê + (ê·r̂) r̂]</div>' + t('Forza puntuale nel centro di un solido elastico infinito (Kelvin 1848). ', 'Point force at the centre of an infinite elastic solid (Kelvin 1848). ') +
+      info.innerHTML = '<div class="bsiFX-eq">u = F/(16πμ(1−ν)r) · [(3 − 4ν) ê + (ê·r̂) r̂]</div>' + t('Forza puntuale nel centro di un solido elastico infinito (Kelvin 1848). ', 'Point force at the centre of an infinite elastic solid (Kelvin 1848). ') +
         t('Per acciaio (μ = 79,3 GPa) e F = 100 kN, a 20 cm sotto la forza: ', 'For steel (μ = 79.3 GPa) and F = 100 kN, 20 cm below the force: ') + '<b class="bsiFX-num">u = ' + num(Math.abs(u02) * 1e6, 2) + ' µm</b>' + t(' — per questo lo spostamento è amplificato.', ' — that is why the displacement is amplified.') + '<br>' +
-        '∇·u = −(1 − 2ν)(F·r)/(4πμ(1−ν)r³): ' + t('compressione davanti alla forza, dilatazione dietro; con ν = 0,5 il materiale è incomprimibile e la dilatazione si annulla.', 'compression ahead of the force, dilatation behind; at ν = 0.5 the material is incompressible and the dilatation vanishes.') +
+        '∇·u = −(1 − 2ν)(F·r)/(8πμ(1−ν)r³): ' + t('compressione davanti alla forza, dilatazione dietro; con ν = 0,5 il materiale è incomprimibile e la dilatazione si annulla.', 'compression ahead of the force, dilatation behind; at ν = 0.5 the material is incompressible and the dilatation vanishes.') +
         '<br><small>' + t('Nucleo regolarizzato di raggio ' + num(NUCLEO, 2) + ' (la soluzione vera diverge nel punto di applicazione); spostamento × ' + st.amp + ' e normalizzato, la forza pulsa per mostrare il carico.', 'Core regularised with radius ' + num(NUCLEO, 2) + ' (the true solution diverges at the load point); displacement × ' + st.amp + ' and normalised, the force pulses to show the loading.') + '</small>';
       if (!S) return;
       S.pulisci();

@@ -88,7 +88,7 @@ function vero(d, c) { att(d, true, !!c); }
   });
   vero('la sezione #sultra3d è visibile dopo il clic', vis.shown);
   vero('la tela (canvas.u3d-stage) è presente', vis.canvas);
-  att('ci sono 48 pulsanti di modalità', 48, vis.nModi);
+  att('ci sono 52 pulsanti di modalità', 52, vis.nModi);
   vero("l'engine è stato creato", vis.hasEngine);
 
   await pg.waitForTimeout(700);
@@ -137,6 +137,34 @@ function vero(d, c) { att(d, true, !!c); }
   att('il cursore aggiorna engine.curvature', '1.9', worm.curv);
   att("il 6º argomento è lo Spaziotempo/Wormhole", 'wormhole3d', worm.topicMode);
   att("…con id spacetime_wormhole_3d", 'spacetime_wormhole_3d', worm.topicId);
+
+  // ── v334: buco nero, transizioni, cammini di Feynman, cavità — la fisica con i numeri ──
+  const fi = await pg.evaluate(() => {
+    const F = BSISpectraUltra3D.fisica, T = BSISpectraUltra3D.transizioni, o = {};
+    o.lya = F.lambda(F.energia(2, 1)); o.ha = F.lambda(F.energia(3, 2)); o.e72 = F.energia(7, 2);
+    o.regole = T.map(t => F.permessa(t[2], t[4]) ? 1 : 0).join('');
+    o.norme = [[1, 0], [2, 1], [3, 2], [5, 3], [6, 1], [7, 1]].map(q => { let I = 0; const h = 0.02; for (let r = h / 2; r < 260; r += h) { const R = F.radiale(q[0], q[1], r); I += R * R * r * r * h; } return I; });
+    o.r1s = (() => { let I = 0; const h = 0.01; for (let r = h / 2; r < 60; r += h) { const R = F.radiale(2, 1, r); I += R * R * r * r * r * h; } return I; })();
+    /* parametro d'impatto critico: bisezione fra cattura e fuga */
+    let a = 2, b = 3.5; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (F.raggio(m, 60, 40000).catturato) a = m; else b = m; } o.bc = (a + b) / 2;
+    o.defl = -F.raggio(60, 4000, 60000).angolo;
+    o.quanti = F.cammini(0.01, 2000).modulo; o.classico = F.cammini(200, 20000).modulo;
+    const n = [1, 1, 1], f = (x, y, z) => F.modo(n, x, y, z), e = 1e-3, x = 0.2, y = 0.3, z = 0.4;
+    o.lap = (f(x + e, y, z) + f(x - e, y, z) + f(x, y + e, z) + f(x, y - e, z) + f(x, y, z + e) + f(x, y, z - e) - 6 * f(x, y, z)) / (e * e) / f(x, y, z); o.f111 = F.frequenza(n);
+    const eng = BSISpectraUltra3D._engine; o.disegna = ['blackhole3d', 'transizioni', 'pathintegral', 'resonance3d'].map(m => { document.querySelector('.u3d-m[data-m="' + m + '"]').click(); eng.time = 5; for (let i = 0; i < 3; i++) eng.passo(0.016); const d = eng.ctx.getImageData(0, 0, eng.canvas.width, eng.canvas.height).data; let mn = 255, mx = 0; for (let i = 0; i < d.length; i += 404) { mn = Math.min(mn, d[i]); mx = Math.max(mx, d[i]); } return eng.mode === m && mx - mn > 60; }).join();
+    o.solo = [...document.querySelectorAll('.u3d-solo')].map(q => q.style.display).join('|');
+    return o; });
+  const circa = (d, atteso, avuto, tol) => vero(d + ' (atteso ' + atteso + ', avuto ' + (+avuto).toPrecision(6) + ')', Math.abs(avuto - atteso) <= tol);
+  circa('Lyman α: 121,57 nm', 121.57, fi.lya, 0.01); circa('Hα nel vuoto: 656,47 nm', 656.47, fi.ha, 0.02); circa('7p → 2s: 3,12 eV (la proposta diceva 3,32)', 3.122, fi.e72, 0.002);
+  att('regola di selezione: solo 3d → 1s è proibita', '11111110', fi.regole);
+  fi.norme.forEach((v, i) => circa('funzione radiale ' + ['1s', '2p', '3d', '5f', '6p', '7p'][i] + ' normalizzata', 1, v, 1e-3));
+  circa('⟨r⟩ di 2p = 5 a₀', 5, fi.r1s, 0.01);
+  circa('raggio di cattura della luce: 3√3/2 r_s', 2.598, fi.bc, 0.006); circa('deflessione in campo debole ≈ 2 r_s/b (con la correzione del secondo ordine)', 2 / 60 + 15 * Math.PI / 16 / 3600, fi.defl, 6e-4);
+  circa('regime quantistico: i fasori si sommano tutti', 1, fi.quanti, 1e-3); circa('regime classico: |Σ| ≈ ½√(π/κ)', 0.5 * Math.sqrt(Math.PI / 200), fi.classico, 0.004);
+  circa('il modo (1,1,1) risolve l’equazione delle onde: ∇²p = −3π² p', -3 * Math.PI * Math.PI, fi.lap, 0.01); circa('f₁₁₁/f₁₀₀ = √3', Math.sqrt(3), fi.f111, 1e-9);
+  att('le quattro modalità nuove disegnano', 'true,true,true,true', fi.disegna);
+  att('cursore e selettore compaiono solo nella loro modalità', 'none|none', fi.solo);
+  att('nessuna scheda mostra o legge «summary:» e «voice:»', 0, await pg.evaluate(() => BSISpectraUltra3D.topics.filter(t => /^(summary|voice)\s*:/i.test(t.summary) || /^(summary|voice)\s*:/i.test(t.voice)).length));
 
   // Tre nuove modalità, una per ciascuna materia: chimica (reticolo), fisica (onda EM), matematica (sella)
   const tre = await pg.evaluate(() => {
