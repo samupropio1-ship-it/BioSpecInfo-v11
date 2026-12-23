@@ -303,7 +303,7 @@
       q.strokeStyle = '#ffd24a'; q.setLineDash([4, 3]); q.beginPath(); q.moveTo(W * 0.18 + w, y1); q.lineTo(W * 0.62 + w + 10, y1); q.stroke(); q.setLineDash([]);
       q.fillStyle = '#ffd24a'; q.font = 'bold 13px system-ui,sans-serif'; q.textAlign = 'left';
       q.fillText('Q = ' + Q.toFixed(3) + ' MeV', Math.min(W - 130, W * 0.62 + w + 14), (y1 + y2) / 2 + 4);
-      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui,sans-serif'; q.fillText(t('altezze proporzionali alle masse; il salto (esagerato dal disegno) è Δm = ', 'heights proportional to masses; the gap is Δm = ') + ((Ms - Md) * 1000).toFixed(3) + ' mu', 8, 14);
+      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui,sans-serif'; q.fillText(t('altezze proporzionali alle masse; il salto è Δm = ', 'heights proportional to masses; the gap is Δm = ') + ((Ms - Md) * 1000).toFixed(3) + ' mu', 8, 14);
       tela.setAttribute('aria-label', t('Bilancio delle masse della reazione e valore Q', 'Mass balance of the reaction and Q value'));
       var testo = '<b>' + F.tt(R.nome) + '</b><br>Q = <b>' + Q.toFixed(3) + ' MeV</b> (Δm = ' + ((Ms - Md) * 1e6).toFixed(1) + ' μu)';
       if (R.dx.length === 2) { var m1 = MASSE[R.dx[0]][0], m2 = MASSE[R.dx[1]][0], dc = dueCorpi(Q, m1, m2); testo += '<br>' + MASSE[R.dx[0]][3] + ': ' + dc.T1.toFixed(3) + ' MeV · ' + MASSE[R.dx[1]][3] + ': ' + dc.T2.toFixed(3) + ' MeV'; }

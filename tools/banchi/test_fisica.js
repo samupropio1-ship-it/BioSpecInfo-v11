@@ -89,6 +89,11 @@ function carica() {
 
   console.log('\n── Hartree-Fock STO-3G ──');
   const H = C.hartreefock;
+  { /* v331: dal nucleo nudo N₂ convergeva a uno stato piu' alto di 0,73 Eh e la curva saltava */
+    const E = R => H.scf(H.MOL.N2.atomi(R), 0).E;
+    vicino('N₂ a 2,074 bohr: −107,496 Eh (RHF/STO-3G)', -107.4958, E(2.074), 1e-3);
+    const c = [2.2, 2.6, 3.0, 3.4, 3.8].map(E);
+    att('N₂: oltre il minimo la curva sale sempre, senza salti', true, c.every((e, i) => !i || (e > c[i - 1] && e - c[i - 1] < 0.3))); }
   const h2 = H.scf(H.MOL.H2.atomi(1.4), 0), hehs = H.scf(H.MOL.HeHs.atomi(1.4632), 1), h2o = H.scf(H.MOL.H2O.atomi(), 0);
   vicino('H₂ a 1,4 bohr (Szabo-Ostlund −1,116714 Eh)', -1.116714, h2.E, 2e-6);
   vicino('HeH⁺ a 1,4632 bohr (Szabo-Ostlund −2,860662 Eh)', -2.860662, hehs.E, 1e-5);

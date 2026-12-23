@@ -92,7 +92,7 @@
   function deriva(I, A) { return I / (N_CU * Q_E * A); }
   /** le fasce del codice colori (due cifre e moltiplicatore) per un valore in ohm */
   var COLORI_R = ['#111', '#7a4a1e', '#d22', '#f08a24', '#f3d21b', '#2fa84f', '#2f6fd8', '#8a45c9', '#888', '#eee'];
-  function fasce(R) { var e = Math.floor(Math.log10(R)) - 1, m = Math.round(R / Math.pow(10, e)); if (m >= 100) { m = Math.round(m / 10); e++; } return [Math.floor(m / 10), m % 10, Math.max(0, e)]; }
+  function fasce(R) { var e = Math.floor(Math.log10(R)) - 1, m = Math.round(R / Math.pow(10, e)); if (m >= 100) { m = Math.round(m / 10); e++; } return [Math.floor(m / 10), m % 10, e]; }
 
   function schedaCircuito(div) {
     var I = impianto(div, t('Spaccato del circuito a due maglie: due generatori, tre resistori, le correnti nei rami e il nodo', 'Cutaway of the two-loop circuit: two sources, three resistors, the branch currents and the node'));
@@ -107,7 +107,7 @@
     function resistore(q, x, y, vert, R, nome) {
       var L = 46, s = 14; q.save(); q.translate(x, y); if (vert) q.rotate(PI / 2);
       q.fillStyle = '#d9c7a0'; q.strokeStyle = '#8c7a55'; q.lineWidth = 1; q.beginPath(); q.moveTo(-L / 2 + 6, -s / 2); q.lineTo(L / 2 - 6, -s / 2); q.quadraticCurveTo(L / 2, -s / 2, L / 2, 0); q.quadraticCurveTo(L / 2, s / 2, L / 2 - 6, s / 2); q.lineTo(-L / 2 + 6, s / 2); q.quadraticCurveTo(-L / 2, s / 2, -L / 2, 0); q.quadraticCurveTo(-L / 2, -s / 2, -L / 2 + 6, -s / 2); q.fill(); q.stroke();
-      var f = fasce(R); [f[0], f[1], f[2]].forEach(function (c, i) { q.fillStyle = COLORI_R[c]; q.fillRect(-14 + i * 8, -s / 2, 4, s); }); q.fillStyle = '#c9a227'; q.fillRect(12, -s / 2, 3, s);
+      var f = fasce(R); [f[0], f[1], f[2]].forEach(function (c, i) { q.fillStyle = c < 0 ? '#c9a227' : COLORI_R[c]; q.fillRect(-14 + i * 8, -s / 2, 4, s); }); q.fillStyle = '#c9a227'; q.fillRect(12, -s / 2, 3, s);
       q.restore();
       q.fillStyle = '#dbe8f5'; q.font = '700 12px system-ui,sans-serif'; q.textBaseline = 'middle'; var aDx = x > q.canvas.clientWidth * 0.7 && q.canvas.clientWidth < 520; q.textAlign = aDx ? 'right' : 'left'; q.fillText(nome + ' = ' + R + ' Ω', aDx ? x - 14 : x + (vert ? 14 : -22), y + (vert ? 0 : -16)); q.textAlign = 'left';   /* il ramo destro scrive a sinistra: sul telefono non esce dalla tela */
     }
@@ -239,7 +239,7 @@
         t('Soglia ', 'Threshold ') + '<b class="bsiFX-num">P_th = (T + L_i)/κ = ' + num(M.Pth, 2) + ' W</b>' + (p.Pp < M.Pth ? ' · ' + t('sotto soglia: niente fascio, solo fluorescenza', 'below threshold: no beam, only fluorescence') : '') + '<br>' +
         t('Efficienza differenziale ', 'Slope efficiency ') + '<b class="bsiFX-num">η_s = ' + num(M.pendenza * 100, 1) + ' %</b> = η_ass·η_q·T/(T + L_i), ' + t('con il difetto quantico ', 'with quantum defect ') + 'η_q = 808/1064 = ' + num(M.etaQ, 3) + '<br>' +
         t('Potenza che circola nella cavità ', 'Power circulating in the cavity ') + '<b class="bsiFX-num">' + num(M.Pcirc, 1) + ' W</b> = P_out/T' +
-        '<br><small>' + t('Modello a soglia lineare (fascio e pompa uniformi, η_ass = 0,90, κ = 0,025 W⁻¹ tipico di un Nd:YAG pompato in testa): un laser vero si scosta per lente termica e sovrapposizione dei modi.', 'Linear threshold model (uniform beam and pump, η_abs = 0.90, κ = 0.025 W⁻¹ typical of an end-pumped Nd:YAG): a real laser deviates through thermal lensing and mode overlap.') + '</small>';
+        '<br><small>' + t('Modello a soglia lineare (fascio e pompa uniformi, η_ass = 0,90, κ = 0,025 W⁻¹ tipico di un Nd:YAG pompato in testa; qui i diodi sono disegnati di lato solo per chiarezza): un laser vero si scosta per lente termica e sovrapposizione dei modi.', 'Linear threshold model (uniform beam and pump, η_abs = 0.90, κ = 0.025 W⁻¹ typical of an end-pumped Nd:YAG; the diodes are drawn at the side only for clarity): a real laser deviates through thermal lensing and mode overlap.') + '</small>';
     }
     I.anima(disegna);
     div._spaccato = { calcolo: function () { return laser(p); }, p: p };
@@ -250,7 +250,7 @@
   /** Na, Nd in m⁻³, V in volt, area A in m² */
   function giunzione(Na, Nd, V, A) {
     var Vbi = KT_Q * Math.log(Na * Nd / (NI * NI)), Vv = Math.min(V, Vbi - 0.05), W = Math.sqrt(2 * EPS_SI * (Vbi - Vv) / Q_E * (1 / Na + 1 / Nd)), xp = W * Nd / (Na + Nd), xn = W * Na / (Na + Nd);
-    var Emax = Q_E * Na * xp / EPS_SI, Ln = Math.sqrt(SI.Dn * SI.tau), Lp = Math.sqrt(SI.Dp * SI.tau), J0 = Q_E * NI * NI * (SI.Dp / (Lp * Nd) + SI.Dn / (Ln * Na)), I0 = J0 * (A || 1e-6), Icorr = I0 * (Math.exp(V / KT_Q) - 1);
+    var Emax = Q_E * Na * xp / EPS_SI, Ln = Math.sqrt(SI.Dn * SI.tau), Lp = Math.sqrt(SI.Dp * SI.tau), J0 = Q_E * NI * NI * (SI.Dp / (Lp * Nd) + SI.Dn / (Ln * Na)), I0 = J0 * (A || 1e-6), Icorr = I0 * (Math.exp(Vv / KT_Q) - 1);
     return { Vbi: Vbi, V: Vv, W: W, xp: xp, xn: xn, Emax: Emax, I0: I0, I: Icorr, limitata: V > Vbi - 0.05 };
   }
   /** il campo E(x) integrando Poisson dE/dx = ρ/ε sulla carica fissa (−qNa in [−xp,0], +qNd in [0,xn]); restituisce i campioni e il potenziale */
@@ -292,7 +292,7 @@
       var fl = Math.max(-1, Math.min(1, Math.sign(g.I) * Math.log10(1 + Math.abs(g.I) / 1e-12) / 10));
       port.forEach(function (o) {
         var lac = o[2] === 0, dentro = lac ? (x0 + 4 + o[0] * (xL - x0 - 8)) : (xR + 4 + o[0] * (x1 - xR - 8));
-        if (!I.calmo && fl > 0.05) { o[0] = (o[0] + dt * 0.25 * fl) % 1; }
+        if (!I.calmo && fl > 0.05) { o[0] = (o[0] + (lac ? 1 : -1) * dt * 0.25 * fl + 1) % 1; }
         var x = dentro, y = yT + 6 + o[1] * (yB - yT - 12) + Math.sin(ph * 5 + o[1] * 30) * 1.5;
         q.fillStyle = lac ? '#ffc0cc' : '#bcd0ff'; q.beginPath(); q.arc(x, y, 3.4, 0, 2 * PI); q.fill(); q.fillStyle = '#06111d'; q.fillText(lac ? '+' : '−', x, y + 0.5);
       });
@@ -323,7 +323,7 @@
       var gx = function (xv) { return ix + 8 + (xv + g.xp) / (g.W) * (iw - 16); };
       q.strokeStyle = '#ffd24a'; q.lineWidth = 1.6; q.beginPath(); P.X.forEach(function (xv, i) { var yy = iy + 20 + (-P.E[i] / P.Emax) * (ih - 30); if (!i) q.moveTo(gx(xv), yy); else q.lineTo(gx(xv), yy); }); q.stroke();
       q.strokeStyle = '#5eead4'; q.beginPath(); P.X.forEach(function (xv, i) { var yy = iy + ih - 8 - (P.V[i] / (P.dV || 1)) * (ih - 30); if (!i) q.moveTo(gx(xv), yy); else q.lineTo(gx(xv), yy); }); q.stroke();
-      q.fillStyle = '#ffd24a'; q.font = '9px system-ui,sans-serif'; q.fillText('|E|', ix + iw - 22, iy + 24); q.fillStyle = '#5eead4'; q.fillText('V', ix + iw - 14, iy + ih - 10);
+      q.fillStyle = '#ffd24a'; q.font = '9px system-ui,sans-serif'; q.fillText('E', ix + iw - 22, iy + 24); q.fillStyle = '#5eead4'; q.fillText('V', ix + iw - 14, iy + ih - 10);
       q.fillStyle = '#9fb3c8'; q.font = '10px system-ui,sans-serif'; q.textBaseline = 'top'; q.fillText(t('silicio a 300 K · larghezze in scala (barra) · frecce del campo ∝ |E(x)| integrato', 'silicon at 300 K · widths to scale (bar) · field arrows ∝ integrated |E(x)|'), 8, H - 16);
       /* il bilancio */
       bil.innerHTML = '<div class="bsiFX-eq">N_A·x_p = N_D·x_n</div><b class="bsiFX-num">' + sci(Na * g.xp * 1e-4, 3) + ' = ' + sci(Nd * g.xn * 1e-4, 3) + ' cm⁻²</b> ' + t('(neutralità della carica)', '(charge neutrality)') + '<br>' +

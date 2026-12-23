@@ -135,7 +135,7 @@
     return { t: ts, y: ys };
   }
   function consecutiveEsatta(k1, k2, A0, tt) {
-    var A = A0 * Math.exp(-k1 * tt), B = A0 * k1 / (k2 - k1) * (Math.exp(-k1 * tt) - Math.exp(-k2 * tt));
+    var A = A0 * Math.exp(-k1 * tt), B = Math.abs(k2 - k1) < 1e-9 ? A0 * k1 * tt * Math.exp(-k1 * tt) : A0 * k1 / (k2 - k1) * (Math.exp(-k1 * tt) - Math.exp(-k2 * tt));
     return [A, B, A0 - A - B];
   }
   /* ── minimi quadrati con gli errori ───────────────────────────────────── */
@@ -191,7 +191,7 @@
       var P = c.getContext('2d'), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(280, c.clientWidth || 500), H = Math.round(W * c._rapporto);
       c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); P.setTransform(dpr, 0, 0, dpr, 0, 0);
       P.fillStyle = '#081522'; P.fillRect(0, 0, W, H);
-      var Y = function (x) { return H / 2 - x * (H * 0.2); };
+      var Y = function (x) { return H / 2 + x * (H * 0.2); };
       P.strokeStyle = '#34465f'; P.setLineDash([4, 4]); P.beginPath(); P.moveTo(40, Y(0)); P.lineTo(W - 10, Y(0)); P.stroke(); P.setLineDash([]);
       P.fillStyle = '#8494a8'; P.font = '12px system-ui'; P.fillText('α', 12, Y(0) + 4);
       [-2, -1, 1, 2].forEach(function (x) { P.fillText((x > 0 ? 'α+' : 'α') + (x > 0 ? x : x) + 'β', 4, Y(x) + 4); });
@@ -245,7 +245,7 @@
       } else if (mec === 'enzima') {
         var kc = k2, km1 = 1, E0 = 0.05;
         r = rk4(function (tt, y) { var v1 = 10 * k1 * y[0] * y[1], v2 = km1 * y[2], v3 = kc * y[2]; return [-v1 + v2 + v3, -v1 + v2, v1 - v2 - v3, v3]; }, [E0, 1, 0, 0], 0, tmax * 5, 1500); nomi = ['E', 'S', 'ES', 'P'];
-        nota = 'K_M = (k₋₁ + k_cat)/k₁ = ' + ((km1 + kc) / (10 * k1)).toFixed(3) + ' · v_max = k_cat [E]₀ = ' + (kc * E0).toFixed(4) + '<br>' + t('Dopo un istante [ES] resta quasi costante: è l’approssimazione dello stato stazionario di Briggs-Haldane.', 'After an instant [ES] stays almost constant: it is the Briggs-Haldane steady-state approximation.');
+        nota = 'k_on = 10·k₁, k₋₁ = 1, k_cat = k₂, [E]₀ = 0.05<br>K_M = (k₋₁ + k_cat)/k_on = ' + ((km1 + kc) / (10 * k1)).toFixed(3) + ' · v_max = k_cat [E]₀ = ' + (kc * E0).toFixed(4) + '<br>' + t('Dopo un istante [ES] resta quasi costante: è l’approssimazione dello stato stazionario di Briggs-Haldane.', 'After an instant [ES] stays almost constant: it is the Briggs-Haldane steady-state approximation.');
       } else {
         var A = 1, B = 1.5 + k2;
         r = rk4(function (tt, y) { return [A - (B + 1) * y[0] + y[0] * y[0] * y[1], B * y[0] - y[0] * y[0] * y[1]]; }, [1, 1], 0, 40, 4000); nomi = ['X', 'Y'];

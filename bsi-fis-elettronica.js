@@ -303,7 +303,7 @@
         F.grafico(tela2, { serie: [{ x: xr, y: yr, col: '#c49bff', etich: 'V_out' }], xl: ['log₁₀ R_L (Ω)', 'log₁₀ R_L (Ω)'], yl: ['V_out (V)', 'V_out (V)'], ymin: 0, descr: ['Regolazione di carico', 'Load regulation'] });
         var dV = zener(st.Vinz + 0.5, st.Rs, st.RL, st.Vz, 5e-3, 1.5).V - zener(st.Vinz - 0.5, st.Rs, st.RL, st.Vz, 5e-3, 1.5).V;
         info.innerHTML = 'V<sub>Z</sub> = ' + st.Vz + ' V a 5 mA, n = 1,5<br>V<sub>out</sub> = <b>' + z.V.toFixed(4) + ' V</b>, I<sub>Z</sub> = <b>' + fmt(z.Iz * 1000) + ' mA</b>, I<sub>L</sub> = ' + fmt(z.IL * 1000) + ' mA<br>' +
-          'r<sub>z</sub> = ' + fmt(z.rz) + ' Ω · ' + t('regolazione di linea ΔV_out/ΔV_in = ', 'line regulation ΔV_out/ΔV_in = ') + fmt(dV) + ' (≈ r_z/(R_s + r_z) = ' + fmt(z.rz / (st.Rs + z.rz)) + ')<br>' + t('Potenza nello Zener: ', 'Zener power: ') + fmt(z.V * z.Iz * 1000) + ' mW · ' + t('residuo KVL ', 'KVL residual ') + z.residuo.toExponential(1) + ' A' + (z.Iz < 1e-4 ? '<br>' + t('Zener spento: la corrente non basta, V_out segue il partitore.', 'Zener off: not enough current, V_out follows the divider.') : '');
+          'r<sub>z</sub> = ' + fmt(z.rz) + ' Ω · ' + t('regolazione di linea ΔV_out/ΔV_in = ', 'line regulation ΔV_out/ΔV_in = ') + fmt(dV) + ' (≈ r_z/(R_s + r_z) = ' + fmt(z.rz / (st.Rs + z.rz)) + ')<br>' + t('Potenza nello Zener: ', 'Zener power: ') + fmt(z.V * z.Iz * 1000) + ' mW · ' + t('residuo KCL ', 'KCL residual ') + z.residuo.toExponential(1) + ' A' + (z.Iz < 1e-4 ? '<br>' + t('Zener spento: la corrente non basta, V_out segue il partitore.', 'Zener off: not enough current, V_out follows the divider.') : '');
       }
     }
     calcola(); F.alRidimensiona(calcola);
@@ -327,7 +327,7 @@
       var Av = guadagnoCE(p, st.RL), xs = [], yi = [], yo = [], i;
       for (i = 0; i <= 400; i++) { var tt = 2 * i / 400 / st.f, vin = st.amp / 1000 * Math.sin(2 * PI * st.f * tt); xs.push(tt * 1000); yi.push(vin * 1000); yo.push(Math.max(-Q.Vce + 0.1, Math.min(p.Vcc - Q.Vce - (Q.Ic + Q.Ib) * p.RE, ceUscita(p, Q, vin, st.RL)))); }
       var mxo = Math.max.apply(null, yo), mno = Math.min.apply(null, yo);
-      F.grafico(tela, { serie: [{ x: xs, y: yo, col: '#5eead4', etich: 'v_out (V)' }, { x: xs, y: yi.map(function (v) { return v * Math.abs(Av) / 1000; }), col: '#34465f', tratt: true, etich: '|A_v|·v_in' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['v_out (V)', 'v_out (V)'], legenda: [{ col: '#5eead4', etich: ['uscita (grande segnale)', 'output (large signal)'] }, { col: '#34465f', etich: ['ingresso × |A_v|, invertito', 'input × |A_v|, inverted'] }], descr: ['Uscita dell’amplificatore a emettitore comune', 'Common-emitter amplifier output'] });
+      F.grafico(tela, { serie: [{ x: xs, y: yo, col: '#5eead4', etich: 'v_out (V)' }, { x: xs, y: yi.map(function (v) { return v * Math.abs(Av) / 1000; }), col: '#34465f', tratt: true, etich: '|A_v|·v_in' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['v_out (V)', 'v_out (V)'], legenda: [{ col: '#5eead4', etich: ['uscita (grande segnale)', 'output (large signal)'] }, { col: '#34465f', etich: ['ingresso × |A_v| (non invertito)', 'input × |A_v| (not inverted)'] }], descr: ['Uscita dell’amplificatore a emettitore comune', 'Common-emitter amplifier output'] });
       var vce = [], cur = [], ser = [], cols = ['#34465f', '#4a6385', '#6b88b0', '#8fb0d8', '#b6d4f5'];
       for (var k = 1; k <= 5; k++) { var Ib = Q.Ib * k / 3, yy = []; vce = []; for (i = 0; i <= 120; i++) { var v = p.Vcc * i / 120; vce.push(v); yy.push(1000 * caratteristica(Ib, v, p.beta, 100)); } ser.push({ x: vce, y: yy, col: cols[k - 1], etich: 'I_B = ' + fmt(Ib * 1e6) + ' μA' }); }
       ser.push({ x: [0, p.Vcc], y: [1000 * p.Vcc / (p.RC + p.RE), 0], col: '#ffd24a', etich: t('retta di carico DC', 'DC load line') });
@@ -385,7 +385,7 @@
 
   /* ─── 4. Operazionali ──────────────────────────────────────────────────── */
   function schedaOpamp(div) {
-    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 30 };
+    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 100 };
     eq(pan, 'invertente −R_f/R_in · non invertente 1 + R_f/R₁ · integratore −1/(RC)∫v dt');
     F.scelta(pan, ['Configurazione', 'Configuration'], [['inv', t('invertente', 'inverting')], ['noninv', t('non invertente', 'non-inverting')], ['integ', t('integratore (onda quadra in ingresso)', 'integrator (square-wave input)')], ['schmitt', t('trigger di Schmitt (onda triangolare)', 'Schmitt trigger (triangle input)')]], st.tipo, function (v) { st.tipo = v; calcola(); });
     F.cursore(pan, ['R_f (kΩ) · nel trigger R₂', 'R_f (kΩ) · in the trigger R₂'], 1, 200, 1, st.Rf, function (v) { st.Rf = v; st.R2 = v; calcola(); });

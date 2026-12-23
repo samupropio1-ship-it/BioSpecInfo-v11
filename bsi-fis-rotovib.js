@@ -185,8 +185,8 @@
         'B₀ = ' + Bv(m, 0).toFixed(4) + ', B₁ = ' + Bv(m, 1).toFixed(4) + ' cm⁻¹<br>' +
         t('rₑ dalla costante rotazionale', 'rₑ from the rotational constant') + ': <b class="bsiFX-num">' + lunghezza(m.mu, m.Be).toFixed(4) + ' Å</b><br>' +
         t('J più popolato a ' + T + ' K', 'Most populated J at ' + T + ' K') + ': <b>' + Math.max(0, Jpicco) + '</b><br><br>' +
-        t('Nessuna riga a ν₀: la transizione J = 0 → 0 è proibita (ΔJ = ±1). Il ramo R si stringe e il P si allarga perché B₁ < B₀. Alzando la temperatura si popolano J più alti e i rami si allargano.',
-          'No line at ν₀: the J = 0 → 0 transition is forbidden (ΔJ = ±1). The R branch closes up and the P branch spreads because B₁ < B₀. Raising the temperature populates higher J and the branches widen.');
+        t('Nessuna riga a ν₀: la transizione J = 0 → 0 è proibita (ΔJ = ±1; NO vero, ²Π, fa eccezione: J semintero e un debole ramo Q). Il ramo R si stringe e il P si allarga perché B₁ < B₀. Alzando la temperatura si popolano J più alti e i rami si allargano.',
+          'No line at ν₀: the J = 0 → 0 transition is forbidden (ΔJ = ±1; real NO, ²Π, is an exception: half-integer J and a weak Q branch). The R branch closes up and the P branch spreads because B₁ < B₀. Raising the temperature populates higher J and the branches widen.');
       var h = '<table class="bsiFX-tab"><tr><th>' + t('riga', 'line') + '</th><th>ν (cm⁻¹)</th><th>' + t('intensità rel.', 'rel. intensity') + '</th></tr>';
       var princ = a.righe.filter(function (r) { return r.J <= 6; }).sort(function (x, y) { return x.nu - y.nu; }), imx = Math.max.apply(null, a.righe.map(function (r) { return r.I; }));
       princ.forEach(function (r) { h += '<tr><td>' + r.ramo + '(' + r.J + ')</td><td class="bsiFX-num">' + r.nu.toFixed(2) + '</td><td class="bsiFX-num">' + (r.I / imx).toFixed(3) + '</td></tr>'; });
@@ -205,11 +205,11 @@
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
     var c = F.tela(destra, 0.5);
     function disegna() {
-      var m = RAMAN[mol], l = raman(m, T, 60), mx = Math.max.apply(null, l.map(function (r) { return r.I; }));
-      var lim = Math.min(400, 4 * m.Be * 30);
+      var m = RAMAN[mol], l = raman(m, T, Math.min(60, Math.floor(Math.sqrt(m.Be / (2 * m.D))) - 2)), mx = Math.max.apply(null, l.map(function (r) { return r.I; }));
+      var lim = Math.max(20 * m.Be, Math.min(400, 4 * m.Be * 30));
       F.grafico(c, { barre: l.map(function (r) { return { x: r.nu, y: r.I / mx, col: r.tipo === 'S' ? '#5eead4' : '#ffd24a' }; }), xmin: -lim, xmax: lim, ymin: 0, ymax: 1.05,
                      xl: ['spostamento Raman (cm⁻¹) — Stokes a sinistra, anti-Stokes a destra', 'Raman shift (cm⁻¹) — Stokes left, anti-Stokes right'], yl: ['intensità', 'intensity'] });
-      info.innerHTML = t(m.nota[0], m.nota[1]) + '<br><br>' + t('Le righe distano 4B = ', 'Lines are 4B = ') + (4 * Bv(m, 0)).toFixed(3) + ' cm⁻¹' + t(' l’una dall’altra; la prima a 6B = ', ' apart; the first at 6B = ') + (6 * Bv(m, 0)).toFixed(3) + ' cm⁻¹.<br>' +
+      info.innerHTML = t(m.nota[0], m.nota[1]) + '<br><br>' + t('Le righe distano ', 'Lines are ') + (m.pari && m.dispari ? 4 : 8) + 'B = ' + ((m.pari && m.dispari ? 4 : 8) * Bv(m, 0)).toFixed(3) + ' cm⁻¹' + t(' l’una dall’altra; la prima a ', ' apart; the first at ') + (m.pari ? 6 : 10) + 'B = ' + ((m.pari ? 6 : 10) * Bv(m, 0)).toFixed(3) + ' cm⁻¹.<br>' +
         t('Le omonucleari non hanno spettro rotazionale in microonde né IR (nessun momento di dipolo): il Raman è il modo di vederne la rotazione.', 'Homonuclear molecules have no microwave or IR rotational spectrum (no dipole moment): Raman is the way to see them rotate.');
     }
     disegna();

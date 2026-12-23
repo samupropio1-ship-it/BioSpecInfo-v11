@@ -137,8 +137,8 @@
   function schedaBiforcazione(div) {
     var pan = F.el('div', { 'class': 'bsiFX-pannello' }); div.appendChild(pan);
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: t(
-      'La <b>mappa logistica</b> xₙ₊₁ = r x(1−x): al crescere di r l’orbita passa da un punto fisso ai <b>raddoppi di periodo</b> (2, 4, 8…) e poi al <b>caos</b>. Il diagramma di biforcazione mostra i valori visitati per ogni r; le finestre bianche sono isole di ordine dentro il caos.',
-      'The <b>logistic map</b> xₙ₊₁ = r x(1−x): as r grows the orbit goes from a fixed point to <b>period doublings</b> (2, 4, 8…) and then to <b>chaos</b>. The bifurcation diagram shows the visited values for each r; the white windows are islands of order inside chaos.') }));
+      'La <b>mappa logistica</b> xₙ₊₁ = r x(1−x): al crescere di r l’orbita passa da un punto fisso ai <b>raddoppi di periodo</b> (2, 4, 8…) e poi al <b>caos</b>. Il diagramma di biforcazione mostra i valori visitati per ogni r; le finestre quasi vuote (scure) sono isole di ordine dentro il caos.',
+      'The <b>logistic map</b> xₙ₊₁ = r x(1−x): as r grows the orbit goes from a fixed point to <b>period doublings</b> (2, 4, 8…) and then to <b>chaos</b>. The bifurcation diagram shows the visited values for each r; the nearly empty (dark) windows are islands of order inside chaos.') }));
     var c = F.tela(div, 0.62);
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
     function disegna() {

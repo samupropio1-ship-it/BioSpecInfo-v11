@@ -224,8 +224,8 @@
     F.scelta(pan, ['Curva', 'Curve'], [['nom', t('nominale (ingegneristica)', 'engineering')], ['vera', t('vera', 'true')]], 'nom', function (v) { st.vera = v === 'vera'; disegna(); });
     F.bottone(pan, ['▶ Tira il provino', '▶ Pull the specimen'], function () { st.eps = 0; st.gioca = true; if (cb.sveglia) cb.sveglia(); });
     var info = nota(pan);
-    nota(pan, t('Nel tratto elastico la deformazione si recupera e σ = Eε (Hooke); il diametro cala di ν volte l’allungamento. Oltre lo snervamento le dislocazioni scorrono: la deformazione resta, il volume si conserva e il metallo si incrudisce. Al carico massimo inizia la strizione: la deformazione si concentra nel collo, la forza cala (curva nominale) ma lo sforzo vero continua a salire. La gomma è un altro mondo: modulo di 1–2 MPa, allungamenti del 500 %, elasticità entropica delle catene.',
-      'In the elastic range the strain is recovered and σ = Eε (Hooke); the diameter shrinks by ν times the elongation. Beyond yield, dislocations glide: the strain stays, volume is conserved and the metal work-hardens. At maximum load necking begins: strain concentrates in the neck, the force drops (engineering curve) but the true stress keeps rising. Rubber is another world: a modulus of 1–2 MPa, 500 % elongations, entropic elasticity of the chains.'));
+    nota(pan, t('Nel tratto elastico la deformazione si recupera e σ = Eε (Hooke); il diametro cala di ν volte l’allungamento. Oltre lo snervamento le dislocazioni scorrono: la deformazione resta, il volume si conserva e il metallo si incrudisce. Al carico massimo inizia la strizione: la deformazione si concentra nel collo, la forza cala (curva nominale) ma lo sforzo vero nel collo continua a salire (la curva «vera» del grafico usa σ(1+ε), che vale solo fino al carico massimo: oltre, il suo calo non è reale). La gomma è un altro mondo: modulo di 1–2 MPa, allungamenti del 500 %, elasticità entropica delle catene.',
+      'In the elastic range the strain is recovered and σ = Eε (Hooke); the diameter shrinks by ν times the elongation. Beyond yield, dislocations glide: the strain stays, volume is conserved and the metal work-hardens. At maximum load necking begins: strain concentrates in the neck, the force drops (engineering curve) but the true stress in the neck keeps rising (the “true” curve in the chart uses σ(1+ε), valid only up to maximum load: beyond it, its drop is not real). Rubber is another world: a modulus of 1–2 MPa, 500 % elongations, entropic elasticity of the chains.'));
     var tela = F.tela(destra, 0.5), cb = {};
     function disegna() {
       var m = MAT[st.m], em = deformazioneMax(m), xs = [], ys = [], yv = [], xv = [], i;
@@ -330,7 +330,7 @@
       info.innerHTML = 'I = <b>' + fmt(d.s.I / 1e6) + '·10⁶ mm⁴</b>, A = ' + fmt(d.s.A) + ' mm², EI = ' + fmt(d.EI / 1e6) + ' MN·m²<br>' +
         t('Freccia massima: ', 'Max deflection: ') + '<b>' + fmt(R.freccia * 1000) + ' mm</b> ' + t('in x = ', 'at x = ') + fmt(R.xFreccia) + ' m' + (isFinite(fc) ? ' (' + t('formula chiusa ', 'closed form ') + fmt(fc * 1000) + ' mm)' : '') + '<br>' +
         '|M|<sub>max</sub> = ' + fmt(Math.abs(R.Mmax) / 1000) + ' kN·m → σ<sub>max</sub> = M c/I = <b>' + fmt(sm) + ' MPa</b> · ' + t('sicurezza allo snervamento ', 'safety factor to yield ') + (sm > 0 ? fmt(sy / sm) : '∞') + '<br>' +
-        t('Rapporto freccia/luce: L/', 'Deflection/span: L/') + (R.freccia > 0 ? Math.round(st.L / R.freccia) : '∞') + t(' (in edilizia si chiede di solito ≥ L/250)', ' (building codes usually ask ≥ L/250)');
+        t('Rapporto freccia/luce: L/', 'Deflection/span: L/') + (R.freccia > 0 ? Math.round(st.L / R.freccia) : '∞') + t(' (in edilizia si chiede di solito una freccia ≤ L/250)', ' (building codes usually ask for a deflection ≤ L/250)');
       if (cb.aggiorna) cb.aggiorna();
     }
     calcola(); F.alRidimensiona(calcola);
@@ -394,7 +394,7 @@
     eq(pan, 'P_cr = π² E I / (K L)²');
     F.cursore(pan, ['Carico P / P_cr (cerniere)', 'Load P / P_cr (pinned)'], 0, 5, 0.02, st.P, function (v) { st.P = v; testo(); if (cb.aggiorna) cb.aggiorna(); });
     F.cursore(pan, ['Lunghezza L (m)', 'Length L (m)'], 0.5, 6, 0.1, st.L, function (v) { st.L = v; testo(); });
-    F.cursore(pan, ['Sezione: lato minore b (mm)', 'Section: short side b (mm)'], 10, 100, 1, st.b, function (v) { st.b = v; testo(); });
+    F.cursore(pan, ['Sezione: lato minore b (mm), l’altro è 60', 'Section: short side b (mm), the other is 60'], 10, 60, 1, st.b, function (v) { st.b = v; testo(); });
     F.scelta(pan, ['Materiale', 'Material'], [['acciaio', t('acciaio', 'steel')], ['alluminio', t('alluminio', 'aluminium')]], st.mat, function (v) { st.mat = v; testo(); });
     var info = nota(pan);
     nota(pan, t('Una colonna snella compressa resta dritta finché P < P_cr, poi l’equilibrio rettilineo diventa instabile e si inflette di colpo. K L è la lunghezza libera di inflessione, la distanza fra due flessi della deformata: incastrare gli estremi la accorcia. Le quattro colonne hanno stesso materiale, sezione e lunghezza: con il cursore si sale col carico e si vede l’ordine in cui cedono. Se P_cr supera σ_y A la colonna snerva prima di inflettersi (colonne tozze).',

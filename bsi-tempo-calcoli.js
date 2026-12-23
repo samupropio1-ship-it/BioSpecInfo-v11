@@ -78,16 +78,76 @@
   }
   /* la scala dei tempi: [secondi, italiano, inglese] */
   var SCALE = [
-    [5.39e-44, 'tempo di Planck', 'Planck time'], [1e-24, 'la luce attraversa un protone (circa)', 'light crosses a proton (about)'],
+    [5.39e-44, 'tempo di Planck', 'Planck time'], [5.6e-24, 'la luce attraversa un protone (circa)', 'light crosses a proton (about)'],
     [2.4e-17, 'tempo atomico: ħ/E di Hartree', 'atomic time: ħ/Hartree'], [1e-14, 'vibrazione di un legame chimico', 'vibration of a chemical bond'],
     [1e-9, 'vita di uno stato eccitato fluorescente', 'fluorescent excited-state lifetime'], [1e-3, 'un potenziale d’azione', 'an action potential'],
     [1, 'un battito del cuore', 'a heartbeat'], [86400, 'un giorno', 'a day'], [5730 * ANNO, 'emivita del carbonio-14', 'carbon-14 half-life'],
     [4.54e9 * ANNO, 'età della Terra', 'age of the Earth'], [13.8e9 * ANNO, 'età dell’universo', 'age of the universe']
   ];
 
+  /* ── gemelli, muoni, buchi neri ───────────────────────────────────────── */
+  /* andata e ritorno a velocita' b·c verso una meta a D anni luce: anni sulla Terra e a bordo */
+  function gemelli(b, D) { var T = 2 * D / b; return { terra: T, bordo: T / gamma(b) }; }
+  /* frazione di muoni (vita media 2,197 µs) che percorre h metri a velocita' b·c */
+  function muoni(b, h) { var x = h / (b * c * 2.197e-6); return { senza: Math.exp(-x), con: Math.exp(-x / gamma(b)) }; }
+  var MSOLE = 1.98841e30;
+  function raggioS(m) { return 2 * G * m * MSOLE / (c * c); }
+  /* caduta libera radiale partita da ferma all'infinito (x = r/r_s).
+     tempo proprio da x al centro, e tempo dell'osservatore lontano: unita' r_s/c */
+  function cadutaPropria(x) { return 2 / 3 * Math.pow(x, 1.5); }
+  function cadutaLontana(x) { var u = Math.sqrt(x); return 2 / 3 * u * u * u + 2 * u + Math.log((u - 1) / (u + 1)); }
+  /* dove vede il corpo chi sta lontano, a tempo t dalla partenza in x0 */
+  function posizioneLontana(x0, t) {
+    var a = 1e-15, b = x0 - 1, f0 = cadutaLontana(x0);
+    for (var i = 0; i < 200; i++) { var m = Math.sqrt(a * b); if (f0 - cadutaLontana(1 + m) > t) a = m; else b = m; }
+    return 1 + b;
+  }
+
+  /* ── prima e dopo: l'ordine causale (c = 1) ───────────────────────────── */
+  function boost(e, b) { var y = gamma(b); return [y * (e[0] - b * e[1]), y * (e[1] - b * e[0])]; }   /* e = [x, t] */
+  /* +1: B e' nel futuro di A; −1: nel passato; 0: ne' prima ne' dopo */
+  function ordine(A, B) { var dx = Math.abs(B[0] - A[0]), dt = B[1] - A[1]; return dt !== 0 && Math.abs(dt) >= dx ? (dt > 0 ? 1 : -1) : 0; }
+
+  /* ── quanti: l'ordine delle operazioni conta ──────────────────────────── */
+  /* rotazione di un vettore attorno all'asse k (0 = x, 1 = y, 2 = z) */
+  function ruota(v, k, a) {
+    var C = Math.cos(a), S = Math.sin(a), i = (k + 1) % 3, j = (k + 2) % 3, w = v.slice();
+    w[i] = C * v[i] - S * v[j]; w[j] = S * v[i] + C * v[j]; return w;
+  }
+  /* larghezza naturale di una riga (Hz) di uno stato con vita media τ: Δν = 1/(2πτ) */
+  function larghezzaRiga(tau) { return 1 / (2 * Math.PI * tau); }
+
+  /* ── Sole, vita, memoria ──────────────────────────────────────────────── */
+  /* fotoni termici riemessi per ognuno ricevuto: energia media ∝ T */
+  function fotoniResi(Tsole, Tterra) { return Tsole / Tterra; }
+  /* limite di Landauer: calore minimo per cancellare un bit */
+  function landauer(Tk) { return kB * Tk * Math.LN2; }
+
+  /* ── l'eta' dell'universo: ΛCDM piatto, senza radiazione (Planck 2018) ─── */
+  var H0 = 67.4e3 / 3.0856775814914e22, OM = 0.315, OL = 1 - OM;
+  function etaUniverso(z) { return 2 / (3 * H0 * Math.sqrt(OL)) * Math.asinh(Math.sqrt(OL / OM) * Math.pow(1 + z, -1.5)) / ANNO / 1e9; }  /* miliardi di anni */
+  function fattoreScala(tGa) { return Math.pow(OM / OL, 1 / 3) * Math.pow(Math.sinh(1.5 * H0 * Math.sqrt(OL) * tGa * 1e9 * ANNO), 2 / 3); }
+
+  /* ── Eyring: k = (k_B T/h)·exp(−ΔG‡/RT), ΔG‡ in J/mol ─────────────────── */
+  function frequenzaEyring(Tk) { return kB * Tk / (2 * Math.PI * hb); }
+  function eyring(dG, Tk) { return frequenzaEyring(Tk) * Math.exp(-dG / (R * Tk)); }
+
+  /* ── orologi ──────────────────────────────────────────────────────────── */
+  /* periodo vero del pendolo / 2π√(L/g), per ampiezza a (rad): media aritmetico-geometrica di Gauss */
+  function periodoPendolo(a) { var x = 1, y = Math.cos(a / 2); for (var i = 0; i < 12; i++) { var m = (x + y) / 2; y = Math.sqrt(x * y); x = m; } return 1 / x; }
+  /* un passo del pendolo vero (Runge-Kutta), tempo in unita' di √(L/g) */
+  function passoPendolo(s, h) {
+    function f(q) { return [q[1], -Math.sin(q[0])]; }
+    var a = f(s), b = f([s[0] + h / 2 * a[0], s[1] + h / 2 * a[1]]), d = f([s[0] + h / 2 * b[0], s[1] + h / 2 * b[1]]), e = f([s[0] + h * d[0], s[1] + h * d[1]]);
+    return [s[0] + h / 6 * (a[0] + 2 * b[0] + 2 * d[0] + e[0]), s[1] + h / 6 * (a[1] + 2 * b[1] + 2 * d[1] + e[1])];
+  }
+  /* dislivello (m) che un orologio di incertezza relativa u riesce a distinguere */
+  function dislivello(u) { return u * c * c / 9.80665; }
+
   /* ── esercizi: dati scelti da un indice, risposta calcolata dalle formule di sopra ── */
   function esercizio(n) {
     var k = ((n % 5) + 5) % 5, j = Math.floor(Math.abs(n) / 5) % 4;
+    if (n >= 20) return esercizioAltro(k, j);
     if (k === 0) { var h = [10, 450, 3000, 8848][j]; return { q: ['Di quanti nanosecondi all’anno anticipa un orologio a ' + h + ' m rispetto a uno al suolo?', 'By how many nanoseconds per year does a clock at ' + h + ' m run ahead of one on the ground?'], v: scartoQuota(h) * ANNO * 1e9, u: 'ns', s: 'Δτ = GM/c² · (1/R − 1/(R+h)) · 1 ' + 'anno' }; }
     if (k === 1) { var f = [0.8, 0.5, 0.25, 0.1][j]; return { q: ['Un reperto conserva il ' + f * 100 + '% del carbonio-14. Quanti anni ha?', 'A find keeps ' + f * 100 + '% of its carbon-14. How old is it?'], v: etaC14(f), u: ['anni', 'years'], s: 't = 5730 · log₂(1/' + f + ')' }; }
     if (k === 2) { var N = [6, 10, 16, 20][j]; return { q: ['Urna di Ehrenfest con ' + N + ' palline, tutte a sinistra: quanti passi in media per tornarci?', 'Ehrenfest urn with ' + N + ' balls, all on the left: how many steps on average to return?'], v: ritornoEhrenfest(N, N), u: ['passi', 'steps'], s: 't = 2^' + N }; }
@@ -96,7 +156,20 @@
     return { q: ['Quanto dura l’«altrove» alla distanza della ' + (j === 1 ? 'nostra stella (Sole)' : nome[0]) + ', in ' + (anni ? 'anni' : 'secondi') + '?', 'How long is the «elsewhere» at the distance of the ' + nome[1] + ', in ' + (anni ? 'years' : 'seconds') + '?'], v: presenteEsteso(d) / (anni ? ANNO : 1), u: anni ? ['anni', 'years'] : 's', s: 'Δt = 2d/c' };
   }
 
+  function esercizioAltro(k, j) {
+    if (k === 0) { var b = [0.5, 0.8, 0.9, 0.99][j], D = [4.246, 10, 25, 100][j]; return { q: ['Viaggio di andata e ritorno a ' + b + 'c verso una stella a ' + D + ' anni luce: quanti anni passano per chi viaggia?', 'Round trip at ' + b + 'c to a star ' + D + ' light years away: how many years pass for the traveller?'], v: gemelli(b, D).bordo, u: ['anni', 'years'], s: 'τ = (2·' + D + '/' + b + ') · √(1 − ' + b + '²)' }; }
+    if (k === 1) { var x = [1.1, 1.5, 3, 10][j]; return { q: ['Fermo a ' + x + ' raggi di Schwarzschild da un buco nero: quanti minuti segna il tuo orologio mentre lontano passa un’ora?', 'Hovering at ' + x + ' Schwarzschild radii from a black hole: how many minutes does your clock show while one hour passes far away?'], v: 60 * ritmoBucoNero(x), u: ['minuti', 'minutes'], s: 'τ = 60 · √(1 − 1/' + x + ')' }; }
+    if (k === 2) { var dg = [60, 80, 90, 100][j]; return { q: ['Una reazione del primo ordine ha ΔG‡ = ' + dg + ' kJ/mol. Qual è il tempo di dimezzamento a 298 K?', 'A first-order reaction has ΔG‡ = ' + dg + ' kJ/mol. What is its half-life at 298 K?'], v: dimezzamento(eyring(dg * 1e3, 298)), u: 's', s: 't½ = ln 2 / [(k_B T/h) · exp(−ΔG‡/RT)]' }; }
+    if (k === 3) { var z = [0.5, 1, 3, 6][j]; return { q: ['Quanti miliardi di anni aveva l’universo quando partì la luce che oggi vediamo con redshift z = ' + z + '? (H₀ = 67,4 km/s/Mpc; Ωm = 0,315; ΩΛ = 0,685)', 'How many billion years old was the universe when the light we now see at redshift z = ' + z + ' set out? (H₀ = 67.4 km/s/Mpc; Ωm = 0.315; ΩΛ = 0.685)'], v: etaUniverso(z), u: ['miliardi di anni', 'billion years'], s: 't = 2/(3H₀√ΩΛ) · arsinh[√(ΩΛ/Ωm) · (1+z)^(−3/2)]' }; }
+    var e = [15, 16, 17, 18][j];
+    return { q: ['Un orologio ha incertezza relativa 10^−' + e + '. Quale dislivello, in centimetri, riesce appena a distinguere vicino al suolo?', 'A clock has relative uncertainty 10^−' + e + '. What height difference, in centimetres, can it just resolve near the ground?'], v: dislivello(Math.pow(10, -e)) * 100, u: 'cm', s: 'h = u · c² / g' };
+  }
+
   F.calcolo.tempo = {
+    gemelli: gemelli, muoni: muoni, raggioS: raggioS, cadutaPropria: cadutaPropria, cadutaLontana: cadutaLontana, posizioneLontana: posizioneLontana,
+    boost: boost, ordine: ordine, ruota: ruota, larghezzaRiga: larghezzaRiga, fotoniResi: fotoniResi, landauer: landauer,
+    etaUniverso: etaUniverso, fattoreScala: fattoreScala, frequenzaEyring: frequenzaEyring, eyring: eyring,
+    periodoPendolo: periodoPendolo, passoPendolo: passoPendolo, dislivello: dislivello,
     esercizio: esercizio,
     etaC14: etaC14, arrhenius: arrhenius, dimezzamento: dimezzamento, brusselator: brusselator, SCALE: SCALE,
     c: c, RT: RT, ANNO: ANNO, AL: AL, scartoQuota: scartoQuota, satellite: satellite, ritmoBucoNero: ritmoBucoNero, gamma: gamma,

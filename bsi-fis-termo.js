@@ -57,7 +57,7 @@
       var a2 = trasf(t('espansione adiabatica', 'adiabatic expansion'), 'adiabatica', B, Cc, cv, s); s = a2.S1;
       var a3 = trasf(t('compressione isoterma a T_f', 'isothermal compression at T_c'), 'isoterma', Cc, D, cv, s); s = a3.S1;
       var a4 = trasf(t('compressione adiabatica', 'adiabatic compression'), 'adiabatica', D, A, cv, s);
-      out = [a1, a2, a3, a4]; out.teorico = 1 - Tf / Tc; out.formula = '1 − T_f/T_c';
+      out = [a1, a2, a3, a4]; out.teorico = 1 - Tf / Tc; out.formula = t('1 − T_f/T_c', '1 − T_c/T_h');
     } else if (tipo === 'otto') {
       var V1o = 0.024, V2o = V1o / P.r, A1 = stato(1e5, V1o), B1 = [A1[0] * Math.pow(P.r, g), V2o, 0]; B1[2] = B1[0] * V2o / R;
       /* la combustione scalda: la temperatura massima non puo' stare sotto quella di fine compressione */
@@ -83,7 +83,7 @@
       var d2 = trasf(t('raffreddamento isocoro (nel rigeneratore)', 'isochoric cooling (in the regenerator)'), 'isocora', Bs, Cs, cv, s4); s4 = d2.S1;
       var d3 = trasf(t('compressione isoterma a T_f', 'isothermal compression at T_c'), 'isoterma', Cs, Ds, cv, s4); s4 = d3.S1;
       var d4 = trasf(t('riscaldamento isocoro (dal rigeneratore)', 'isochoric heating (from the regenerator)'), 'isocora', Ds, As, cv, s4);
-      out = [d1, d2, d3, d4]; out.rigenera = true; out.teorico = 1 - P.Tf / P.Tc; out.formula = '1 − T_f/T_c ' + t('(con rigeneratore)', '(with regenerator)');
+      out = [d1, d2, d3, d4]; out.rigenera = true; out.teorico = 1 - P.Tf / P.Tc; out.formula = t('1 − T_f/T_c (con rigeneratore)', '1 − T_c/T_h (with regenerator)');
     }
     var Lt = 0, Qass = 0; out.forEach(function (x, i) { Lt += x.L; if (x.Q > 0 && !(out.rigenera && x.tipo === 'isocora')) Qass += x.Q; });
     out.lavoro = Lt; out.Qass = Qass; out.eta = Lt / Qass; out.gamma = g;
@@ -197,8 +197,8 @@
       for (b = 0; b <= 200; b++) { var v = vM * b / 200; xm.push(v); ym.push(maxwell2D(v, kT)); }
       F.grafico(ch, { barre: xs.map(function (x, i) { return { x: x, y: ys[i], col: '#5eead4', larg: Math.max(2, (ch.clientWidth || 400) / nb * 0.7) }; }), serie: [{ x: xm, y: ym, col: '#ffd24a', larg: 2, etich: 'Maxwell-Boltzmann 2D' }], xmin: 0, xmax: vM, ymin: 0, xl: ['v', 'v'], yl: ['f(v)', 'f(v)'], legenda: [{ col: '#ffd24a', etich: 'Maxwell-Boltzmann 2D' }] });
       /* pressione: impulso per unita' di tempo e di perimetro (in 2D la «pressione» e' forza per lunghezza) */
-      var pMis = gas.tempo > 0 ? gas.impulso / gas.tempo / (4 * gas.L) : 0, pId = gas.P.length * kT / (gas.L * gas.L), eta = gas.P.length * Math.PI * gas.r * gas.r / (gas.L * gas.L), pDD = pId * (1 + 2 * eta + 2.7826 * eta * eta);
-      info.innerHTML = 'kT = ⟨½ m v²⟩ = ' + fmt(kT) + ' · ' + t('pressione misurata dagli urti sulle pareti ', 'pressure measured from wall hits ') + '<b class="bsiFX-num">' + fmt(pMis) + '</b> · ' + t('gas ideale ', 'ideal gas ') + 'N kT / A = <b class="bsiFX-num">' + fmt(pId) + '</b> (' + t('differenza ', 'difference ') + fmt(pId ? (pMis / pId - 1) * 100 : 0) + ' %)<br>' + t('Correzione dei dischi duri (sviluppo del viriale) ', 'Hard-disc correction (virial expansion) ') + 'N kT/A·(1 + 2η + 2,78η²) = <b class="bsiFX-num">' + fmt(pDD) + '</b>, η = ' + fmt(eta) + '<br>' +
+      var pMis = gas.tempo > 0 ? gas.impulso / gas.tempo / (4 * gas.L) : 0, pId = gas.P.length * kT / (gas.L * gas.L), eta = gas.P.length * Math.PI * gas.r * gas.r / (gas.L * gas.L), pDD = pId * (1 + 2 * eta + 3.128 * eta * eta);
+      info.innerHTML = 'kT = ⟨½ m v²⟩ = ' + fmt(kT) + ' · ' + t('pressione misurata dagli urti sulle pareti ', 'pressure measured from wall hits ') + '<b class="bsiFX-num">' + fmt(pMis) + '</b> · ' + t('gas ideale ', 'ideal gas ') + 'N kT / A = <b class="bsiFX-num">' + fmt(pId) + '</b> (' + t('differenza ', 'difference ') + fmt(pId ? (pMis / pId - 1) * 100 : 0) + ' %)<br>' + t('Correzione dei dischi duri (sviluppo del viriale) ', 'Hard-disc correction (virial expansion) ') + 'N kT/A·(1 + 2η + 3,13η²) = <b class="bsiFX-num">' + fmt(pDD) + '</b>, η = ' + fmt(eta) + '<br>' +
         t('Tutte le particelle partono con la stessa velocità: gli urti la ridistribuiscono finché l’istogramma diventa la curva di Maxwell-Boltzmann, la distribuzione di massima entropia a energia fissata. Lo scarto di pressione rispetto al gas ideale viene dalla superficie occupata dai dischi stessi (gas reale, come il termine b di van der Waals): la correzione del viriale lo spiega.', 'All particles start at the same speed: collisions redistribute it until the histogram becomes the Maxwell-Boltzmann curve, the maximum-entropy distribution at fixed energy. The pressure excess over the ideal gas comes from the area taken by the discs themselves (real gas, like the van der Waals b term): the virial correction accounts for it.');
     }, { ricomincia: function () { nuovo(); } });
   }

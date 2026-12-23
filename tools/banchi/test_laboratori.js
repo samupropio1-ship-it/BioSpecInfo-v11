@@ -147,7 +147,7 @@ function carica() {
   const kT = T.energiaCinetica(G) / 200; let vm = 0; G.P.forEach(q => { vm += Math.hypot(q.vx, q.vy); }); vm /= 200;
   vicino('velocità media = √(πkT/2) (Maxwell-Boltzmann 2D)', Math.sqrt(Math.PI * kT / 2), vm, 0.03 * vm);
   const eta = 200 * Math.PI * 1.44 / 1e4, pmis = G.impulso / G.tempo / 400, pid = 200 * kT / 1e4;
-  vicino('pressione: gas di dischi duri N kT/A (1 + 2η + 2,78η²)', pid * (1 + 2 * eta + 2.7826 * eta * eta), pmis, 0.05 * pid);
+  vicino('pressione: gas di dischi duri N kT/A (1 + 2η + 3,13η²)', pid * (1 + 2 * eta + 3.128 * eta * eta), pmis, 0.05 * pid);
   let integ = 0; for (let k = 0; k < 4000; k++) { const v = (k + 0.5) * 0.02; integ += T.maxwell2D(v, 3) * 0.02; } vicino('la distribuzione 2D è normalizzata', 1, integ, 1e-3);
 
   console.log('\n── Metodi numerici ──');

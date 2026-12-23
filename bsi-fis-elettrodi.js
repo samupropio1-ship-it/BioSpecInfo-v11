@@ -58,7 +58,7 @@
     F.cursore(G.pan, ['Temperatura (K)', 'Temperature (K)'], 273, 373, 1, 298, function (v) { p.T = v; disegna(); });
     F.scelta(G.pan, ['Grafico', 'Plot'], [['lin', ['i contro η', 'i versus η']], ['log', ['log|i| contro η (Tafel)', 'log|i| versus η (Tafel)']]], 'lin', function (v) { logscala = v === 'log'; disegna(); });
     var c1 = F.el('input', { type: 'checkbox' }); c1.addEventListener('change', function () { massa = c1.checked; disegna(); });
-    G.pan.appendChild(F.el('label', { style: 'display:flex;gap:6px;font-size:.82rem;color:#aebccd;margin:6px 0' }, [c1, t('limite di trasporto di massa (|i_lim| = 10 i₀·…)', 'mass-transport limit (|i_lim| = 10 i₀·…)')]));
+    G.pan.appendChild(F.el('label', { style: 'display:flex;gap:6px;font-size:.82rem;color:#aebccd;margin:6px 0' }, [c1, t('limite di trasporto di massa (|i_lim| = 50 i₀, almeno 0,1 mA/cm²)', 'mass-transport limit (|i_lim| = 50 i₀, at least 0.1 mA/cm²)')]));
     var info = F.el('div', { 'class': 'bsiFX-nota' }); G.pan.appendChild(info);
     var c = F.tela(G.dx, 0.6);
     function disegna() {
@@ -77,7 +77,7 @@
         legenda: logscala ? [{ col: '#5eead4', etich: 'Butler-Volmer' }, { col: '#ffd24a', etich: t('Tafel anodica', 'anodic Tafel') }, { col: '#ff8a80', etich: t('Tafel catodica', 'cathodic Tafel') }] : null });
       var fa2 = Fa / (R * p.T), bA = Math.LN10 / (p.aa * fa2) * 1000, bC = Math.LN10 / (p.ac * fa2) * 1000, Rct = R * p.T / (Fa * p.i0);
       info.innerHTML = t('Pendenze di Tafel: ', 'Tafel slopes: ') + '<b class="bsiFX-num">' + bA.toFixed(1) + '</b> ' + t('e', 'and') + ' <b class="bsiFX-num">' + bC.toFixed(1) + ' mV/decade</b> (2,303RT/αF)' +
-        '<br>R<sub>ct</sub> = RT/(F i₀) = <b class="bsiFX-num">' + (Rct < 1e4 ? Rct.toPrecision(3) : Rct.toExponential(2)) + ' Ω·cm²</b> ' + t('(pendenza vicino a η = 0, dove i ≈ i₀Fη/RT)', '(slope near η = 0, where i ≈ i₀Fη/RT)') +
+        '<br>R<sub>ct</sub> = RT/(F i₀) = <b class="bsiFX-num">' + (Rct < 1e4 ? Rct.toPrecision(3) : Rct.toExponential(2)) + ' Ω·cm²</b> ' + t('(inverso della pendenza di i contro η vicino a η = 0, dove i ≈ i₀Fη/RT)', '(inverse of the slope of i versus η near η = 0, where i ≈ i₀Fη/RT)') +
         '<br>' + t('Un i₀ grande è un elettrodo «reversibile» (Pt per H⁺/H₂, ~10⁻³ A/cm²): basta poca sovratensione. Un i₀ piccolo (Hg per H₂, ~10⁻¹² A/cm²) richiede centinaia di mV.', 'A large i₀ means a “reversible” electrode (Pt for H⁺/H₂, ~10⁻³ A/cm²): little overpotential is needed. A small i₀ (Hg for H₂, ~10⁻¹² A/cm²) needs hundreds of mV.') +
         (massa ? '<br>' + t('Con il trasporto di massa la corrente si appiattisce sulla corrente limite: la diffusione non tiene il passo.', 'With mass transport the current flattens at the limiting current: diffusion cannot keep up.') : '');
     }

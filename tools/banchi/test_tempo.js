@@ -6,7 +6,7 @@
    La sezione afferma numeri precisi sulla natura del tempo. Qui si pretende
    che ciascuno sia vero (GPS +38 µs/giorno, ritorno di Ehrenfest = 2^N,
    tempo di Planck, entropia che sale) e che la pagina, sul telefono, apra le
-   otto schede e disegni senza errori.
+   diciotto schede e disegni senza errori.
 
    USO   node tools/banchi/test_tempo.js   (serve un server su :8899)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -59,6 +59,36 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
     att('venti domande tutte diverse', 20, new Set(tutti.map(e => e.q[0])).size);
     circa('esercizio C-14 al 50% = 5730 anni', 5730, +T.esercizio(6).v.toFixed(0), 1); }
 
+  { const tutti = Array.from({ length: 40 }, (_, i) => T.esercizio(i));
+    vero('quaranta esercizi, tutti diversi, risposta finita e positiva', new Set(tutti.map(e => e.q[0])).size === 40 && tutti.every(e => isFinite(e.v) && e.v > 0 && e.s)); }
+
+  console.log('\n── I calcoli delle schede aggiunte ──');
+  circa('gemelli a 0,8c, meta a 10 anni luce: 25 anni a terra, 15 a bordo', 15, +T.gemelli(0.8, 10).bordo.toFixed(6), 1e-6);
+  { const m = T.muoni(0.995, 15000); vero('muoni: con la dilatazione arriva circa il 10%, senza quasi nessuno', m.con > 0.09 && m.con < 0.11 && m.senza < 1e-9); }
+  circa('orizzonte di un buco nero di massa solare (km)', 2.953, +(T.raggioS(1) / 1000).toFixed(3), 0.002);
+  { /* la formula chiusa contro l'integrale numerico di dt = dr / [(1−1/x)·√(1/x)] */
+    let I = 0; const n = 200000, a = 1.5, b = 6, h = (b - a) / n, f = x => Math.pow(x, 1.5) / (x - 1);
+    for (let i = 0; i < n; i++) I += f(a + (i + 0.5) * h) * h;
+    circa('caduta vista da lontano: formula = integrale', +I.toFixed(6), +(T.cadutaLontana(6) - T.cadutaLontana(1.5)).toFixed(6), 1e-5);
+    circa('la posizione si inverte: a quel tempo il corpo è a 1,5 r_s', 1.5, +T.posizioneLontana(6, I).toFixed(5), 1e-4);
+    vero('da lontano non attraversa mai l\'orizzonte', T.posizioneLontana(6, 30) > 1); }
+  { const P = [[0, -1.4], [-1.2, 0.1], [1.3, 0.3], [0.1, 1.6], [2.1, -0.6]]; let uguali = true, scambi = 0;
+    for (let b = -0.95; b < 0.96; b += 0.05) P.forEach((A, i) => P.forEach((B, j) => { if (i === j) return;
+      const o = T.ordine(A, B), a2 = T.boost(A, b), b2 = T.boost(B, b); if (T.ordine(a2, b2) !== o) uguali = false; if (!o && (b2[1] - a2[1]) * (B[1] - A[1]) < 0) scambi++; }));
+    vero('l\'ordine causale è lo stesso per ogni osservatore, le coppie non ordinate si scambiano', uguali && scambi > 0); }
+  { const q = Math.PI / 2, a = T.ruota(T.ruota([0, 0, 1], 0, q), 2, q), b = T.ruota(T.ruota([0, 0, 1], 2, q), 0, q);
+    vero('le rotazioni non commutano', Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 1); }
+  circa('Landauer a 300 K (×1e-21 J)', 2.87, +(T.landauer(300) * 1e21).toFixed(2), 0.01);
+  circa('fotoni resi dalla Terra per ognuno ricevuto', 22.6, +T.fotoniResi(5772, 255).toFixed(1), 0.1);
+  circa('età dell\'universo (miliardi di anni)', 13.8, +T.etaUniverso(0).toFixed(2), 0.03);
+  circa('fattore di scala ed età sono uno l\'inverso dell\'altra (z = 3)', 0.25, +T.fattoreScala(T.etaUniverso(3)).toFixed(9), 1e-8);
+  circa('k_B·T/h a 298 K (×1e12 s⁻¹)', 6.21, +(T.frequenzaEyring(298) / 1e12).toFixed(2), 0.01);
+  circa('k_B·T/h = 1/(2π · tempo termico)', 1, +(T.frequenzaEyring(298) * 2 * Math.PI * T.tempoTermico(298)).toFixed(9), 1e-8);
+  circa('5,7 kJ/mol in più a 298 K rallentano di dieci volte', 10, +(T.eyring(80e3, 298) / T.eyring(85.7e3, 298)).toFixed(2), 0.1);
+  { const amp = Math.PI / 2; let s = [amp, 0], t = 0; const h = 1e-3; while (s[0] > 0) { s = T.passoPendolo(s, h); t += h; }
+    circa('pendolo a 90°: la formula di Gauss e il moto simulato danno lo stesso periodo', +T.periodoPendolo(amp).toFixed(4), +(4 * t / (2 * Math.PI)).toFixed(4), 0.002); }
+  circa('un orologio da 1e-18 sente un dislivello di (cm)', 0.92, +(T.dislivello(1e-18) * 100).toFixed(2), 0.01);
+
   console.log('\n── La pagina, telefono ──');
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const pg = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true })).newPage(), errs = [];
@@ -71,7 +101,7 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
   await pg.evaluate(() => BSISpectraLive.calcolo.apriSezione('stempo'));
   await pg.waitForTimeout(1500);
   const n = await pg.$$eval('#stempo .bsiFX-schede button', a => a.length);
-  att('nove schede', 9, n);
+  att('diciotto schede', 18, n);
   for (let i = 0; i < n; i++) {
     (await pg.$$('#stempo .bsiFX-schede button'))[i].click();
     await pg.waitForTimeout(900);
@@ -80,7 +110,8 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
       const cv = [...s.querySelectorAll('canvas')].filter(c => c.offsetParent && c.width * c.height > 60000);
       return { grandi: cv.length, sb: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
-    if (i < n - 1) vero('scheda ' + (i + 1) + ': disegna una tela e non sborda', r.grandi >= 1 && r.sb === 0);
+    if (i === n - 2) vero('scheda certo/ipotesi: otto voci, non sborda', r.sb === 0 && await pg.$$eval('#stempo .bsiT-stato', a => a.length) === 8);
+    else if (i < n - 1) vero('scheda ' + (i + 1) + ': disegna una tela e non sborda', r.grandi >= 1 && r.sb === 0);
     else {
       vero('scheda esercizi: non sborda', r.sb === 0);
       await pg.fill('#stempo .bsiT-risp', 'abc'); await pg.getByRole('button', { name: '✔ Controlla' }).click();
@@ -89,7 +120,7 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
       await pg.fill('#stempo .bsiT-risp', String(v).replace('.', ',')); await pg.getByRole('button', { name: '✔ Controlla' }).click();
       vero('la risposta esatta, con la virgola, è accettata', /Esatto/.test(await pg.textContent('#stempo .bsiT-esito')));
       await pg.getByRole('button', { name: '⏭ Prossimo' }).click();
-      vero('si passa all\'esercizio 2', /2\/20/.test(await pg.textContent('#stempo .bsiT-testo')));
+      vero('si passa all\'esercizio 2', /2\/40/.test(await pg.textContent('#stempo .bsiT-testo')));
     }
   }
   att('nessun errore JavaScript', 0, errs.length);

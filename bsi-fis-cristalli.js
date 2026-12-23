@@ -327,7 +327,7 @@
           for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) {
             if (Math.abs(vert[i][0] - vert[j][0]) + Math.abs(vert[i][1] - vert[j][1]) + Math.abs(vert[i][2] - vert[j][2]) !== 1) continue;
             var fi = h * vert[i][0] + k * vert[i][1] + l * vert[i][2] - n, fj = h * vert[j][0] + k * vert[j][1] + l * vert[j][2] - n;
-            if (fi * fj < 0 || (fi === 0 && fj !== 0)) { var s = fi / (fi - fj); pts.push([vert[i][0] + s * (vert[j][0] - vert[i][0]), vert[i][1] + s * (vert[j][1] - vert[i][1]), vert[i][2] + s * (vert[j][2] - vert[i][2])]); }
+            if (fi * fj < 0 || (fi === 0) !== (fj === 0)) { var s = fi / (fi - fj); pts.push([vert[i][0] + s * (vert[j][0] - vert[i][0]), vert[i][1] + s * (vert[j][1] - vert[i][1]), vert[i][2] + s * (vert[j][2] - vert[i][2])]); }
           }
           if (pts.length < 3) continue;
           var cx = pts.reduce(function (s2, p) { return [s2[0] + p[0] / pts.length, s2[1] + p[1] / pts.length, s2[2] + p[2] / pts.length]; }, [0, 0, 0]);

@@ -106,7 +106,7 @@
       /* a destra i segnali nel tempo */
       var x0 = 2 * cx + 10, Wd = W - x0 - 10;
       q.strokeStyle = '#1d2f49'; q.beginPath(); q.moveTo(x0, cy); q.lineTo(W - 10, cy); q.stroke();
-      [[st.V, 0, '#ffd24a'], [I * R, -Z.fase, '#5eead4']].forEach(function (s) { q.strokeStyle = s[2]; q.lineWidth = 1.8; q.beginPath(); for (var i = 0; i <= 200; i++) { var u = i / 200 * 2 * Math.PI * 2, y = cy - s[0] * sc * Math.sin(ang - u + s[1]); if (i) q.lineTo(x0 + Wd * i / 200, y); else q.moveTo(x0, y); } q.stroke(); });
+      [[st.V, 0, '#ffd24a'], [I * R, -Z.fase, '#5eead4']].forEach(function (s) { q.strokeStyle = s[2]; q.lineWidth = 1.8; q.beginPath(); for (var i = 0; i <= 200; i++) { var u = i / 200 * 2 * Math.PI * 2, y = cy - s[0] * sc * Math.sin(ang + u + s[1]); if (i) q.lineTo(x0 + Wd * i / 200, y); else q.moveTo(x0, y); } q.stroke(); });
       cf.setAttribute('aria-label', t('fasori del circuito RLC', 'RLC circuit phasors'));
     });
   }

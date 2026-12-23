@@ -206,7 +206,7 @@
     for (i = 0; i < atomi.length; i++) for (j = 0; j < i; j++) Enuc += atomi[i].Z * atomi[j].Z / Math.hypot(atomi[i].r[0] - atomi[j].r[0], atomi[i].r[1] - atomi[j].r[1], atomi[i].r[2] - atomi[j].r[2]);
     var es = jacobi(S), X = [];
     for (i = 0; i < n; i++) { X.push([]); for (j = 0; j < n; j++) { var s = 0; for (k = 0; k < n; k++) s += es.vec[i][k] * es.vec[j][k] / Math.sqrt(es.val[k]); X[i][j] = s; } }
-    var P = []; for (i = 0; i < n; i++) P.push(new Array(n).fill(0));
+    var P = []; for (i = 0; i < n; i++) { P.push(new Array(n).fill(0)); var Zi = atomi[B[i].atomo].Z, gu = B[i].nome.split(' ')[1]; P[i][i] = gu === '1s' ? Math.min(Zi, 2) : gu === '2s' ? Math.min(Zi - 2, 2) : Math.max(0, Zi - 4) / 3; }
     var storia = [], Eel = 0, Eprec = 0, C = null, eps = null, Fm = null, diisF = [], diisE = [];
     for (var it = 0; it < 120; it++) {
       Fm = [];
@@ -412,7 +412,7 @@
       var sc = Math.min(W, H) / span, passo = 4, img = P.createImageData(Math.ceil(W / passo), Math.ceil(H / passo)), mx = 1e-9, val = [];
       for (var j = 0; j < img.height; j++) for (var i = 0; i < img.width; i++) {
         var X = cx + (i * passo - W / 2) / sc, Y = cy - (j * passo - H / 2) / sc;
-        var v = lin ? valoreMO(ris, orb, Y, 0, X) : valoreMO(ris, orb, X, Y, 0);
+        var v = lin ? valoreMO(ris, orb, Y * Math.SQRT1_2, Y * Math.SQRT1_2, X) : valoreMO(ris, orb, X, Y, 0);
         val.push(v); mx = Math.max(mx, Math.abs(v));
       }
       for (var k = 0; k < val.length; k++) {
@@ -453,9 +453,9 @@
         var r0 = R[im];
         if (im > 0 && im < E.length - 1) { var h = R[1] - R[0], d = (E[im + 1] - E[im - 1]) / (2 * h), d2 = (E[im + 1] - 2 * E[im] + E[im - 1]) / (h * h); r0 = R[im] - d / d2; }
         dati = { R: R, E: E, r0: r0 };
-        var sep = scf(M.atomi(30), M.carica).E;
+        var sep = E[E.length - 1];
         info.innerHTML = t('Minimo RHF/STO-3G', 'RHF/STO-3G minimum') + ': <b class="bsiFX-num">' + r0.toFixed(3) + ' bohr = ' + (r0 * 0.529177).toFixed(3) + ' Å</b><br>' +
-          t('Energia a 30 bohr', 'Energy at 30 bohr') + ': <span class="bsiFX-num">' + sep.toFixed(4) + ' Eh</span><br><br>' +
+          t('Energia a ', 'Energy at ') + M.scan[1] + ' bohr' + ': <span class="bsiFX-num">' + sep.toFixed(4) + ' Eh</span><br><br>' +
           (mol === 'H2' ? t('Il limite di dissociazione dell’RHF è sbagliato: a distanza infinita H₂ dovrebbe dare due atomi di idrogeno (−0,9332 Eh in STO-3G), ma la funzione d’onda a guscio chiuso tiene i due elettroni insieme e ci mescola i termini ionici H⁺ H⁻. È il motivo per cui esistono i metodi a più determinanti.',
                          'The RHF dissociation limit is wrong: at infinite distance H₂ should give two hydrogen atoms (−0.9332 Eh in STO-3G), but the closed-shell wavefunction keeps the two electrons together and mixes in the ionic H⁺ H⁻ terms. This is why multi-determinant methods exist.') :
                          t('Distanza di equilibrio sperimentale: H₂ 0,741 Å · HeH⁺ 0,774 Å · LiH 1,595 Å · HF 0,917 Å · N₂ 1,098 Å.', 'Experimental equilibrium distance: H₂ 0.741 Å · HeH⁺ 0.774 Å · LiH 1.595 Å · HF 0.917 Å · N₂ 1.098 Å.'));
@@ -597,7 +597,7 @@
           for (var a = 0; a < n1; a++) for (var b = 0; b < n1; b++) {
             /* a, b sono le due coordinate del piano (le altre due dopo asseT), in modo coerente con la rotazione del piano */
             var g3 = [0, 0, 0]; g3[asseT] = i;
-            if (asseT === 0) { g3[2] = a; g3[1] = b; } else if (asseT === 1) { g3[0] = a; g3[2] = b; } else { g3[0] = a; g3[1] = b; }
+            if (asseT === 0) { g3[2] = n1 - 1 - a; g3[1] = b; } else if (asseT === 1) { g3[0] = a; g3[2] = b; } else { g3[0] = a; g3[1] = b; }
             var v = G.v[(g3[0] * n1 + g3[1]) * n1 + g3[2]], f = Math.min(1, Math.abs(v) / c), k = 4 * ((n1 - 1 - b) * n1 + a);
             var col = v >= 0 ? [94, 234, 212] : [255, 120, 144];
             d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = Math.round(235 * Math.pow(f, 0.7));

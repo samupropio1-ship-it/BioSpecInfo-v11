@@ -208,7 +208,7 @@
   /* quanti stati (n₁, n₂, n₃) hanno la stessa energia, fra quelli calcolati */
   function degenerazione(s, n) {
     var E = energia3D(s, n), K = s.assi[0].E.length, c = 0;
-    for (var a = 0; a < K; a++) for (var b = 0; b < K; b++) for (var d = 0; d < K; d++) if (Math.abs(energia3D(s, [a, b, d]) - E) < 2e-4 * Math.abs(E)) c++;
+    for (var a = 0; a < K; a++) for (var b = 0; b < K; b++) for (var d = 0; d < K; d++) if (Math.abs(energia3D(s, [a, b, d]) - E) < (s.tipo === 'doppia' ? 2e-4 : 2e-3) * Math.abs(E)) c++;
     return c;
   }
   function valore1D(A, n, x) {
@@ -426,7 +426,7 @@
     }
     function nB() { if (st.sov === 'no') return null; var m = st.n.slice(); m['xyz'.indexOf(st.sov)]++; return m; }
     function calcola() {
-      var s = stati3D(st.tipo, st.par, 6), B = nB(), EA = energia3D(s, st.n), EB = B ? energia3D(s, B) : NaN, ex = esatta3D(st.tipo, st.par, st.n);
+      var s = stati3D(st.tipo, st.par, 13), B = nB(), EA = energia3D(s, st.n), EB = B ? energia3D(s, B) : NaN, ex = esatta3D(st.tipo, st.par, st.n);
       var c = campiona3D(s, st.n, B, st.N, 11), V = s.V, fuori = 0;
       for (var i = 0; i < c.N; i++) if (V(c.p[3 * i], c.p[3 * i + 1], c.p[3 * i + 2]) > EA) fuori++;
       var ax = B ? 'xyz'.indexOf(st.sov) : -1, xab = B ? elementoX(s.assi[ax], st.n[ax], B[ax]) : 0;

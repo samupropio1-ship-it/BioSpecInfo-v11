@@ -69,7 +69,7 @@
     function disegna() {
       var C = CATENE[cat], lam = C.T.map(lambda), COL = ['#5eead4', '#ffd24a', '#7c6fff'], xs = [], ys = C.nuclidi.map(function () { return []; });
       for (var i = 0; i <= 400; i++) {
-        var tt = C.tmax * i / 400, N = bateman(lam, C.ramo, 1, tt);
+        var tt = C.tmax * i / 400, N = bateman(lam, C.ramo, 1, tt); if (cat === 'MoTc') N[2] += (1 - C.ramo[0]) * (1 - N[0]);
         xs.push(tt); N.forEach(function (v, k) { ys[k].push(mostra === 'attivita' ? v * lam[k] : v); });
       }
       var serie = ys.map(function (y, k) { return { x: xs, y: y, col: COL[k] }; }).filter(function (s, k) { return mostra === 'nuclei' || lam[k] > 0; });
@@ -142,7 +142,7 @@
                       xmin: 0, xmax: 160, ymin: 0, ymax: 110, xl: ['N (neutroni)', 'N (neutrons)'], yl: ['Z (protoni)', 'Z (protons)'], legenda: [{ col: '#7c6fff', etich: ['valle di stabilità', 'valley of stability'] }, { col: '#34465f', etich: 'N = Z' }] });
       var zs0 = zStabile(A);
       info.innerHTML = 'B(' + Z + ', ' + A + ') = <b class="bsiFX-num">' + legame(Z, A).toFixed(1) + ' MeV</b><br>B/A = <b class="bsiFX-num">' + BA.toFixed(3) + ' MeV</b><br>' +
-        t('Z più stabile per A = ', 'Most stable Z for A = ') + A + ': ' + zs0.toFixed(1) + (Z > zs0 + 0.6 ? t(' → troppi protoni: decade β⁺ o per cattura elettronica', ' → too many protons: β⁺ or electron capture') : Z < zs0 - 0.6 ? t(' → troppi neutroni: decade β⁻', ' → too many neutrons: β⁻ decay') : t(' → sulla valle', ' → on the valley')) + '<br><br>' +
+        t('Z più stabile per A = ', 'Most stable Z for A = ') + A + ': ' + zs0.toFixed(1) + (legame(Z - 1, A) - legame(Z, A) - 0.782 > Math.max(1, legame(Z + 1, A) - legame(Z, A) + 0.782) ? t(' → troppi protoni: la formula prevede β⁺ o cattura elettronica', ' → too many protons: the formula predicts β⁺ or electron capture') : legame(Z + 1, A) - legame(Z, A) + 0.782 > 1 ? t(' → troppi neutroni: la formula prevede β⁻', ' → too many neutrons: the formula predicts β⁻ decay') : t(' → sulla valle', ' → on the valley')) + '<br><br>' +
         t('Il massimo di B/A è vicino al ferro e al nichel: i nuclei più leggeri liberano energia fondendosi (le stelle), i più pesanti scindendosi (i reattori).', 'B/A peaks near iron and nickel: lighter nuclei release energy by fusing (stars), heavier ones by splitting (reactors).');
     }
     disegna();

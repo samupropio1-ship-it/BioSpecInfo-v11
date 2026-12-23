@@ -131,7 +131,7 @@
         var x = 60 + k * (W - 120) / 3, hcol = jurin(L[1], L[2], L[3], rmm / 1000), w = Math.max(3, rmm * 10);
         q.strokeStyle = '#c9d3df'; q.strokeRect(x - w / 2, 10, w, H - 20 - 10);
         var top = lv - Math.max(-lv + 12, Math.min(lv - 12, hcol * sc));
-        q.fillStyle = st.l === 'mercurio' ? 'rgba(200,205,215,.9)' : 'rgba(107,207,255,.75)'; q.fillRect(x - w / 2 + 1, Math.min(top, lv), w - 2, H - 10 - Math.min(top, lv));
+        q.fillStyle = st.l === 'mercurio' ? 'rgba(200,205,215,.9)' : 'rgba(107,207,255,.75)'; var tinta = q.fillStyle; q.fillStyle = '#081522'; q.fillRect(x - w / 2 + 1, lv, w - 2, H - 10 - lv); q.fillStyle = tinta; q.fillRect(x - w / 2 + 1, top, w - 2, H - 10 - top);
         q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.textAlign = 'center'; q.fillText(rmm + ' mm', x, H - 2); q.fillText((hcol * 1000).toFixed(1) + ' mm', x, Math.min(top, lv) - 4);
       });
       q.textAlign = 'left';

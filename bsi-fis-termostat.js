@@ -127,8 +127,8 @@
       var Jp = Math.sqrt(T / (2 * HC_K * G.B)) - 0.5;
       info.innerHTML = t('J più popolato', 'Most populated J') + ' ≈ √(kT/2hcB) − ½ = <b class="bsiFX-num">' + Jp.toFixed(1) + '</b><br>' +
         t('Molecole in v = 1', 'Molecules in v = 1') + ': <b class="bsiFX-num">' + (pv[1] * 100).toPrecision(3) + ' %</b><br><br>' +
-        t('A temperatura ambiente quasi tutte le molecole sono nello stato vibrazionale fondamentale, ma distribuite su molti livelli rotazionali: è la forma dei rami P e R dello spettro IR.',
-          'At room temperature almost all molecules are in the vibrational ground state, but spread over many rotational levels: it is the shape of the P and R branches of the IR spectrum.');
+        t('A temperatura ambiente quasi tutte le molecole sono nello stato vibrazionale fondamentale, ma distribuite su molti livelli rotazionali: è la forma dei rami P e R dello spettro IR. Il grafico ignora lo spin nucleare: in O₂ esistono solo i J dispari, in CO₂ solo i J pari.',
+          'At room temperature almost all molecules are in the vibrational ground state, but spread over many rotational levels: it is the shape of the P and R branches of the IR spectrum. The chart ignores nuclear spin: O₂ has only odd J, CO₂ only even J.');
     }
     disegna();
     F.alRidimensiona(disegna);
