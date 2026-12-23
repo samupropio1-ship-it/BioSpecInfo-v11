@@ -7,6 +7,31 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v331] — 2026-12-23
+
+### ⏳ Il tempo: da nove a diciotto schede
+- **Nuove**: i gemelli (e i muoni), il buco nero visto da chi cade e da chi guarda, l'ordine causale degli eventi,
+  l'ordine delle operazioni nei quanti, il Sole e la memoria (Landauer), l'età dell'universo, la durata di una
+  reazione (Eyring), gli orologi, e «Certo o ipotesi?», che separa ciò che è misurato da ciò che è congettura.
+- **Esercizi** da venti a quaranta. Nella «Freccia» un pulsante inverte davvero tutte le velocità.
+- **Corretti** difetti della prima versione: il tempo «granulare» e il tempo termico erano presentati come fatti e
+  sono ipotesi; l'oscillatore citato nel testo non era disegnato; la formula del calore non corrispondeva al
+  grafico; 160 particelle, non cento; il tempo della luce attraverso un protone era sbagliato di sei volte.
+
+### 🔍 Riletti 38 moduli di fisica: 98 correzioni
+Testi confrontati con ciò che il codice calcola e disegna (italiano e inglese contati a parte). Le più importanti:
+- **Hartree-Fock**: N₂ convergeva a uno stato sbagliato (−106,766 Eh; ora −107,496, il valore di letteratura) e la
+  curva di dissociazione saltava; le altre molecole non cambiano.
+- **Ottica**: specchio concavo e convesso erano disegnati scambiati; la lente divergente faceva convergere il raggio.
+- **Hückel**: il diagramma dei livelli era capovolto. **Raman**: lo spettro di H₂ era vuoto.
+- **Nuclei**: ⁵⁶Fe, stabile, era indicato come radioattivo. **Capillarità**: il mercurio non scendeva.
+- **Fionda gravitazionale**: il parametro d'impatto non era quello del cursore. **Generatore**: bobina sfasata di 90°.
+- **Dischi duri**: terzo coefficiente del viriale 3,13 e non 2,78 (lo stesso errore era nel banco).
+- La revisione è stata fatta da agenti AI, con i conti rifatti: non sostituisce quella di un esperto. Non
+  comprende la sezione «Esame di Fisica» né i moduli di matematica e chimica.
+
+---
+
 ## [bsi-v330] — 2026-12-23
 
 **📖 Revisione delle 36 schede di base di Spectra Ultra-3D** (non erano state rilette nelle versioni precedenti).

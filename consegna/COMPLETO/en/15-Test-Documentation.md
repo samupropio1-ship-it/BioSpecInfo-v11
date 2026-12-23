@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v330` |
+| **Version described** | `bsi-v331` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -332,7 +332,7 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_tempo` — 36 checks (v329).** The «⏳ Time» section: the stated figures (GPS, Planck time, Ehrenfest recurrence, coarse-grained entropy, group and semigroup, carbon-14 dating, Arrhenius, chemical clock) and its nine tabs on a phone.
+**`test_tempo` — 63 checks (v331).** The «⏳ Time» section: the stated figures (GPS, Planck time, Ehrenfest recurrence, coarse-grained entropy, group and semigroup, carbon-14 dating, Arrhenius, chemical clock, twins and muons, falling into a black hole, causal order, non-commuting rotations, Landauer limit, age of the universe, Eyring, pendulum) and its eighteen tabs on a phone.
 
 **`test_spectraultra3d` — 28 checks (v304).** The «🧊 Spectra Ultra-3D»
 section: a 3D canvas engine with five modes (orbital, 3D wave, jets/flow,
@@ -1085,4 +1085,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v330`._
+_Document updated to version `bsi-v331`._
