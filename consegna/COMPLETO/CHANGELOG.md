@@ -7,6 +7,27 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v334] — 2026-12-23
+
+### 🧊 Spectra Ultra-3D: quattro modalità nuove (52 in tutto)
+Dalla proposta «v10», integrate nel motore esistente: nessun secondo pannello né secondo motore vocale.
+- **🕳️ Buco nero**: i raggi di luce sono integrati nella metrica di Schwarzschild (WebGL2; senza, i raggi in pianta).
+- **🌈 Transizioni** dell'idrogeno con |ψ|² vera, fotone, livelli e barra UV–visibile–IR; **〰️ Cammini di Feynman** con
+  cursore quantistico ↔ classico e somma dei fasori; **🔊 Cavità risonante** con superfici nodali. Doppio tocco: vista iniziale.
+- Corretti due dati della proposta: 3d → 1s è proibita (Δl = 2); 7p → 2s vale 3,12 eV, non 3,32.
+- 87 schede mostravano e leggevano a voce «summary:» e «voice:»; 19 verbi senza accento.
+
+### 📖❓ Riletti la teoria e i quiz generali: 217 correzioni, verificate due volte
+- **⚠️ Cliniche**: arginina controindicata nel deficit di arginasi; warfarin seguito con l'INR; carvedilolo maschera
+  l'*ipo*glicemia; vincristina non è nell'ABVD; digossina 0,5–0,9 ng/mL nello scompenso; andexanet alfa ritirato negli USA
+  a fine 2025; limiti di età della codeina; artesunato prima scelta nella malaria grave.
+- **Quiz**: in 2 domande su 46 la risposta giusta non era selezionabile; «Esci» e «Torna ai quiz» non funzionavano.
+- **Teoria**: pila Daniell, soluzione di Kelvin (fattore 2, anche nella scena 3D), ΔG e ΔG°, Lambert, pendolo di Foucault.
+
+Non riletti con questo metodo: meccanismi e sintesi.
+
+---
+
 ## [bsi-v333] — 2026-12-23
 
 ### 🧬💊🔭 Riletti biologia, farmaci e astronomia: 973 correzioni, ciascuna verificata due volte
