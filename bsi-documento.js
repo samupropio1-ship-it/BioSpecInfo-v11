@@ -301,8 +301,18 @@
                       .map(function (p) { return p.s; }).join(' ')
                       .replace(/\s{2,}/g, ' ').trim();
                   }).filter(Boolean).join('\n');
-                pagine.push({ n: n, tela: tela, testo: testo,
-                              larghezza: tela.width, altezza: tela.height });
+                var pagina = { n: n, tela: tela, testo: testo,
+                               larghezza: tela.width, altezza: tela.height };
+                /* a richiesta, i frammenti con la loro posizione: servono a chi deve
+                   ricostruire le colonne di un articolo (bsi-articoli-vivi.js) */
+                if (opz.pezzi) {
+                  pagina.larghezzaPt = vp.width / scala; pagina.altezzaPt = vp.height / scala;
+                  pagina.pezzi = tc.items.filter(function (it) { return it.str; }).map(function (it) {
+                    return { x: it.transform[4] || 0, y: it.transform[5] || 0, w: it.width || 0,
+                             h: Math.hypot(it.transform[2], it.transform[3]) || it.height || 0, s: it.str };
+                  });
+                }
+                pagine.push(pagina);
               });
           });
         });

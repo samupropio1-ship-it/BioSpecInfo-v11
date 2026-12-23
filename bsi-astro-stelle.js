@@ -520,7 +520,7 @@
       var A = [], B = [];
       for (var k = 4; k <= 250; k++) { A.push(k); B.push(legameValle(k)); }
       var reali = [['H2', 1, 2], ['He4', 2, 4], ['C12', 6, 12], ['O16', 8, 16], ['Fe56', 26, 56], ['Ni62', 28, 62], ['U238', 92, 238]].map(function (r) { return { x: r[2], y: legameMasse(r[1], r[2], MASSE[r[0]]), col: r[0] === 'Fe56' || r[0] === 'Ni62' ? '#ff8a80' : '#ffd24a', r: 4 }; });
-      F.grafico(cv2, { serie: [{ x: A, y: B, col: '#5eead4', larg: 2 }], punti: reali, xmin: 0, xmax: 250, ymin: 0, ymax: 9.5, xl: [t('numero di massa A', 'mass number A'), 'mass number A'], yl: ['B/A (MeV)', 'B/A (MeV)'],
+      F.grafico(cv2, { serie: [{ x: A, y: B, col: '#5eead4', larg: 2 }], punti: reali, xmin: 0, xmax: 250, ymin: 0, ymax: 9.5, xl: ['numero di massa A', 'mass number A'], yl: ['B/A (MeV)', 'B/A (MeV)'],
         legenda: [{ col: '#5eead4', etich: ['formula semiempirica (valle di stabilità)', 'semi-empirical formula (stability valley)'] }, { col: '#ffd24a', etich: ['dalle masse atomiche', 'from atomic masses'] }],
         descr: ['Energia di legame per nucleone: massimo vicino al ferro', 'Binding energy per nucleon: maximum near iron'] });
     }

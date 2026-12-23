@@ -209,7 +209,7 @@
       var xs = [], ye = [], ys = [];
       for (var a = 1; a <= 179.5; a += 0.5) { var r = a * Math.PI / 180; xs.push(a); ye.push(periodo(-Math.cos(r)) / (2 * Math.PI)); ys.push(1 + r * r / 16); }
       var pu = st.E < 1 ? [{ x: Math.acos(-st.E) * 180 / Math.PI, y: periodo(st.E) / (2 * Math.PI), col: '#ffd24a', r: 5 }] : [];
-      F.grafico(ct, { serie: [{ x: xs, y: ye, col: '#5eead4', larg: 2.5, etich: '4K(k)/2π' }, { x: xs, y: ys, col: '#c9b9ff', tratt: true, etich: '1 + θ₀²/16' }], punti: pu, linee: [{ y: 1, col: '#8494a8', etich: t('piccole oscillazioni', 'small angles') }], xmin: 0, xmax: 180, ymin: 0.9, ymax: 3.5, xl: [t('ampiezza θ₀ (°)', 'amplitude θ₀ (°)'), 'amplitude θ₀ (°)'], yl: ['T/T₀', 'T/T₀'], descr: ['periodo del pendolo contro l’ampiezza', 'pendulum period versus amplitude'], legenda: [{ col: '#5eead4', etich: ['esatto, 4K(k)', 'exact, 4K(k)'] }, { col: '#c9b9ff', etich: ['1 + θ₀²/16', '1 + θ₀²/16'] }] });
+      F.grafico(ct, { serie: [{ x: xs, y: ye, col: '#5eead4', larg: 2.5, etich: '4K(k)/2π' }, { x: xs, y: ys, col: '#c9b9ff', tratt: true, etich: '1 + θ₀²/16' }], punti: pu, linee: [{ y: 1, col: '#8494a8', etich: t('piccole oscillazioni', 'small angles') }], xmin: 0, xmax: 180, ymin: 0.9, ymax: 3.5, xl: ['ampiezza θ₀ (°)', 'amplitude θ₀ (°)'], yl: ['T/T₀', 'T/T₀'], descr: ['periodo del pendolo contro l’ampiezza', 'pendulum period versus amplitude'], legenda: [{ col: '#5eead4', etich: ['esatto, 4K(k)', 'exact, 4K(k)'] }, { col: '#c9b9ff', etich: ['1 + θ₀²/16', '1 + θ₀²/16'] }] });
     }
     disegnaT(); F.alRidimensiona(function () { sfondo = null; disegnaT(); });
   }

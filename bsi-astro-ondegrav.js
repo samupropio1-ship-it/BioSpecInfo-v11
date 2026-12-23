@@ -489,7 +489,7 @@
       if (!cv) return;
       var xs = [], ys = [];
       for (var i = 0; i <= 200; i++) { var anni = 1975 + st.anni * i / 200; xs.push(anni); ys.push(spostamento((anni - 1975) * ANNO, HT.Pb, Pd)); }
-      F.grafico(cv, { serie: [{ x: xs, y: ys, col: '#5eead4', larg: 2.5 }], linee: [{ y: 0, col: '#34465f', etich: t('nessuna emissione', 'no emission') }], xl: [t('anno', 'year'), 'year'], yl: ['ΔT_periastro (s)', 'ΔT_periastron (s)'], descr: ['Spostamento cumulativo del periastro di PSR B1913+16 previsto dalla relatività generale', 'Cumulative periastron shift of PSR B1913+16 predicted by general relativity'] });
+      F.grafico(cv, { serie: [{ x: xs, y: ys, col: '#5eead4', larg: 2.5 }], linee: [{ y: 0, col: '#34465f', etich: t('nessuna emissione', 'no emission') }], xl: ['anno', 'year'], yl: ['ΔT_periastro (s)', 'ΔT_periastron (s)'], descr: ['Spostamento cumulativo del periastro di PSR B1913+16 previsto dalla relatività generale', 'Cumulative periastron shift of PSR B1913+16 predicted by general relativity'] });
       info2.innerHTML = t('Dopo ', 'After ') + st.anni + t(' anni: ', ' years: ') + '<b class="bsiFX-num">' + spostamento(st.anni * ANNO, HT.Pb, Pd).toFixed(1) + ' s</b>';
     }
     return {

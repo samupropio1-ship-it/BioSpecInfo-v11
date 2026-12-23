@@ -227,7 +227,7 @@
       var c = (eps * l) > 0 ? A / (eps * l) : 0, cmax = Math.max(c * 1.6, 1e-9), X = lin(0, cmax, 2);
       return { serie: [{ x: X, y: mappa(X, function (x) { return eps * l * x; }), col: '#ffd24a', larg: 2.4, etich: 'A = εlc' }],
         punti: [{ x: c, y: A, col: '#5eead4', r: 5 }], linee: [{ y: A, col: '#51607a' }],
-        xl: ['c (mol/L)', 'c (mol/L)'], yl: [t('assorbanza A', 'absorbance A'), 'A'],
+        xl: ['c (mol/L)', 'c (mol/L)'], yl: ['assorbanza A', 'absorbance A'],
         descr: t('Retta di Lambert-Beer: l’assorbanza è proporzionale alla concentrazione.', 'Beer-Lambert line: absorbance is proportional to concentration.') };
     },
     michaelis: function (d) {
@@ -265,7 +265,7 @@
       function alphas(ph) { var H = Math.pow(10, -ph), terms = [1], prod = 1; for (var i = 0; i < kas.length; i++) { prod *= kas[i] / H; terms.push(prod); } var tot = terms.reduce(function (a, b) { return a + b; }, 0); return terms.map(function (v) { return v / tot; }); }
       var serie = []; for (var i = 0; i < n; i++) (function (i) { serie.push({ x: X, y: mappa(X, function (ph) { return alphas(ph)[i]; }), col: cols[i % cols.length], larg: 2, etich: 'H' + (kas.length - i) + 'A' }); })(i);
       var pts = alphas(ph0).map(function (a) { return { x: ph0, y: a, col: '#ffffff', r: 4 }; });
-      return { serie: serie, punti: pts, xmin: 0, xmax: 14, ymin: 0, ymax: 1, xl: ['pH', 'pH'], yl: [t('frazione α', 'fraction α'), 'α'],
+      return { serie: serie, punti: pts, xmin: 0, xmax: 14, ymin: 0, ymax: 1, xl: ['pH', 'pH'], yl: ['frazione α', 'fraction α'],
         descr: t('Diagramma di distribuzione delle specie col pH; i punti sono al pH richiesto.', 'Species distribution diagram versus pH; dots are at the requested pH.') };
     },
     pila: function (d) {

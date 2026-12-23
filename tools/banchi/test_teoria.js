@@ -47,7 +47,8 @@ const ESCLUSE = /^(sarea|sespl|sdashboard|slab3d)|(riass|quiz|flash|form|gloss|r
   console.log('── Copertura e forma ──');
   const c = await pg.evaluate(src => {
     const ESC = new RegExp(src), T = window.BSITeoriaDati, cat = BSISpiega.catalogo();
-    const attese = cat.filter(x => x.materia !== 'comune' && !ESC.test(x.id)).map(x => x.id), tutte = cat.map(x => x.id), o = { attese: attese.length, problemi: [] };
+    const attese = cat.filter(x => (x.materia !== 'comune' || x.id === 'sartvivi') && !ESC.test(x.id))   /* «Articoli vivi» e' comune alle tre materie ma ha una sua lezione: come si legge un articolo */
+      .map(x => x.id), tutte = cat.map(x => x.id), o = { attese: attese.length, problemi: [] };
     const parole = s => String(s || '').split(/\s+/).filter(Boolean).length, P = m => o.problemi.push(m);
     attese.forEach(id => { if (!T[id]) P(id + ': manca'); });
     Object.keys(T).forEach(id => {

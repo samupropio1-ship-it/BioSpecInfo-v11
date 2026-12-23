@@ -111,6 +111,9 @@ const IDX = fs.readFileSync(path.join(RADICE, 'index.html'), 'utf8'), AST = fs.r
   vero('la copia statica del catalogo coincide col database (' + nomi.length + ' schede)', nomi.join('|') === stat.join('|')); }
 vero('amiodarone: la torsione di punta non è fra le indicazioni', !/torsade de pointes \(unico/.test(IDX));
 vero('metotrexato: c’è l’avviso «una volta a settimana»', /UNA VOLTA A SETTIMANA/.test(IDX));
+{ /* F.grafico legge xl/yl come [italiano, inglese]: [testo, 'unita''] lasciava l'asse senza nome in inglese */
+  const rotti = fs.readdirSync(RADICE).filter(f => /^bsi-.*\.js$/.test(f)).filter(f => /\b[xy]l:\s*\[(?:t\([^\]]*\)\s*,\s*'[^']*'|'[^'\]]+'\s*,\s*'')\]/.test(fs.readFileSync(path.join(RADICE, f), 'utf8')));
+  att('nessun grafico con l’asse senza nome in inglese', '', rotti.join()); }
 vero('carvedilolo: maschera l’ipoglicemia, non l’iperglicemia', !/iperglicemia mascherata/.test(IDX));
 vero('il quiz non perde le opzioni con l’apostrofo: nessun onclick costruito col testo della risposta', !/selectAnswer\('\s*\+\s*(opt|o|a)\b/.test(IDX));
 vero('tacrolimus: mai «ampio range terapeutico»', !/ampio range terapeutico, monitoraggio/.test(IDX));

@@ -504,6 +504,13 @@
      «zero voci» — che somiglia a «non c'e' niente» e invece e' «non ho
      capito». Allora si mostrano le CHIAVI di quello che e' arrivato: chi
      legge vede subito se la sorgente ha risposto un'altra cosa. */
+  /* «✨ Dagli vita»: la scheda passa a bsi-articoli-vivi.js quello che ha, senza aggiungere niente */
+  function vita(d) {
+    return '<button type="button" class="bsiAV-vita" style="margin-top:8px;padding:8px 14px;border-radius:999px;' +
+      'border:1px solid #5eead4;background:rgba(94,234,212,.12);color:#d7fff6;font-weight:600;cursor:pointer" ' +
+      Object.keys(d).map(function (k) { return 'data-' + k + '="' + esc(d[k]) + '"'; }).join(' ') + '>✨ ' +
+      t('Dagli vita', 'Bring it to life') + '</button>';
+  }
   function chiaviDi(dati, quante) {
     try {
       if (!dati || typeof dati !== 'object') return String(typeof dati);
@@ -621,7 +628,7 @@
           linkRiga([
             { n: 'DOI · ' + a.doi, u: u },
             { n: '🇮🇹 ' + t('leggilo in italiano', 'read it in Italian'), u: L.tradotto(u) }
-          ]) + '</div>';
+          ]) + vita({ doi: a.doi, titolo: a.titolo, testo: a.sunto }) + '</div>';
       });
       lista.innerHTML = hh;
     }).catch(function (e) {
@@ -708,7 +715,9 @@
           { n: '🇮🇹 ' + t('leggi in italiano', 'read in Italian'), u: L.tradotto(uff) },
           { n: '🇮🇹 Wikipedia',
             u: L.wikiIt(MM.wiki + p.anno) }
-        ]) + '</div>';
+        ]) + (p.motivazione ? vita({ titolo: p.anno + (sp ? ' — ' + sp.tit : ''),
+          testo: p.motivazione + '.\n' + (sp ? String(sp.sp).replace(/<[^>]+>/g, ' ') : ''),
+          fonte: t('motivazione ufficiale e spiegazione dell’app', 'official motivation and the app’s explanation') }) : '') + '</div>';
       });
       var st = document.getElementById('bsiART-nstato');
       if (st) {
@@ -837,6 +846,9 @@
           if (x.qid) lk.push({ n: '🗂️ Wikidata', u: L.wikidata(x.qid) });
           lk.push({ n: '🇮🇹 Wikipedia', u: L.wikiIt(x.nome) });
           h += linkRiga(lk);
+          if (x.motivazione || b.sp) h += vita({ titolo: p.anno + ' — ' + np + (b.sp ? ' — ' + b.sp.tit : ''),
+            testo: (x.motivazione ? x.motivazione + '.\n' : '') + (b.sp ? String(b.sp.sp).replace(/<[^>]+>/g, ' ') : ''),
+            fonte: t('motivazione registrata e spiegazione dell’app', 'recorded motivation and the app’s explanation') });
         });
         var uff = p.premio === 'abel' ? L.abel() : L.fields();
         h += '<div style="margin-top:6px">' + linkRiga([

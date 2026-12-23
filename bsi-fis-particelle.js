@@ -391,7 +391,7 @@
       var serie = [{ x: xs, y: ys, col: '#6bcfff', larg: 1.5, riempi: 'rgba(107,207,255,.25)', etich: [t('eventi', 'events'), 'events'] }];
       if (fit) { for (var m = HMIN; m <= HMAX; m += 0.25) { fx.push(m); fy.push(modello([fit.Ns, fit.M, fit.G, fit.Nb, fit.lam], m, w)); } serie.push({ x: fx, y: fy, col: '#ffc45a', larg: 2, etich: 'fit' }); }
       var ymax = 10; for (i = 0; i < NB; i++) ymax = Math.max(ymax, h[i] * 1.15);
-      F.grafico(cv, { serie: serie, xmin: HMIN, xmax: HMAX, ymin: 0, ymax: ymax, xl: ['m(μ⁺μ⁻) (GeV)', 'm(μ⁺μ⁻) (GeV)'], yl: [t('eventi / 0,5 GeV', 'events / 0.5 GeV'), 'events / 0.5 GeV'], descr: ['istogramma della massa invariante dei due muoni', 'dimuon invariant mass histogram'], legenda: [{ col: '#6bcfff', etich: ['dati simulati', 'simulated data'] }, { col: '#ffc45a', etich: ['Breit–Wigner + fondo', 'Breit–Wigner + background'] }] });
+      F.grafico(cv, { serie: serie, xmin: HMIN, xmax: HMAX, ymin: 0, ymax: ymax, xl: ['m(μ⁺μ⁻) (GeV)', 'm(μ⁺μ⁻) (GeV)'], yl: ['eventi / 0,5 GeV', 'events / 0.5 GeV'], descr: ['istogramma della massa invariante dei due muoni', 'dimuon invariant mass histogram'], legenda: [{ col: '#6bcfff', etich: ['dati simulati', 'simulated data'] }, { col: '#ffc45a', etich: ['Breit–Wigner + fondo', 'Breit–Wigner + background'] }] });
       testo(n);
       if (n >= st.N && nfit >= n) return false;
     }, { ricomincia: azzera });

@@ -128,7 +128,7 @@
       var serie = [{ x: xs, y: ys, col: '#6bcfff', larg: 2, etich: 'Onsager' }, { x: [TC, TC], y: [0, 1.05], col: '#ff8a80', tratt: true, larg: 1, etich: 'Tc' }], punti = [];
       if (dati) punti = dati.map(function (d) { return { x: d.T, y: d.m, col: '#ffc45a' }; });
       F.grafico(cv, { serie: serie, punti: punti, xmin: 1, xmax: 4, ymin: 0, ymax: 1.05, xl: ['T (J/k)', 'T (J/k)'], yl: ['|m|', '|m|'], legenda: [{ col: '#6bcfff', etich: ['esatto (Onsager 1949, Yang 1952)', 'exact (Onsager 1949, Yang 1952)'] }, { col: '#ffc45a', etich: ['simulazione', 'simulation'] }] });
-      if (dati) F.grafico(cc, { serie: [{ x: dati.map(function (d) { return d.T; }), y: dati.map(function (d) { return d.c; }), col: '#ff8a80', larg: 2, etich: 'C' }], xmin: 1, xmax: 4, xl: ['T (J/k)', 'T (J/k)'], yl: [t('calore specifico C/N', 'specific heat C/N'), 'specific heat C/N'], descr: ['calore specifico', 'specific heat'] });
+      if (dati) F.grafico(cc, { serie: [{ x: dati.map(function (d) { return d.T; }), y: dati.map(function (d) { return d.c; }), col: '#ff8a80', larg: 2, etich: 'C' }], xmin: 1, xmax: 4, xl: ['T (J/k)', 'T (J/k)'], yl: ['calore specifico C/N', 'specific heat C/N'], descr: ['calore specifico', 'specific heat'] });
       else F.grafico(cc, { serie: [], xmin: 1, xmax: 4, ymin: 0, ymax: 2, xl: ['T (J/k)', 'T (J/k)'], yl: ['C/N', 'C/N'], descr: ['calore specifico (premi Misura)', 'specific heat (press Measure)'] });
     }
     function misura0() {
@@ -164,7 +164,7 @@
       fase += dt * 0.35; var h = 2 * Math.sin(fase);
       for (var k = 0; k < 2; k++) sweep(R, st.T, h);
       var q = misura(R, h); pts.push([h, q.m]); if (pts.length > 1500) pts.shift();
-      F.grafico(cv, { serie: [{ x: pts.map(function (p) { return p[0]; }), y: pts.map(function (p) { return p[1]; }), col: '#ffc45a', larg: 2, etich: 'm(h)' }], punti: [{ x: h, y: q.m, col: '#ff8a80', r: 5 }], xmin: -2, xmax: 2, ymin: -1.05, ymax: 1.05, xl: [t('campo h', 'field h'), 'field h'], yl: ['m', 'm'], descr: ['ciclo di isteresi', 'hysteresis loop'] });
+      F.grafico(cv, { serie: [{ x: pts.map(function (p) { return p[0]; }), y: pts.map(function (p) { return p[1]; }), col: '#ffc45a', larg: 2, etich: 'm(h)' }], punti: [{ x: h, y: q.m, col: '#ff8a80', r: 5 }], xmin: -2, xmax: 2, ymin: -1.05, ymax: 1.05, xl: ['campo h', 'field h'], yl: ['m', 'm'], descr: ['ciclo di isteresi', 'hysteresis loop'] });
       disegnaSpin(cs, R, cache);
     });
   }

@@ -50,4 +50,71 @@
     ],
     collegamenti: ['sastrobh', 'sfisrel', 'sfisgrav', 'sastrogw', 'sastrocosmo', 'smatfrenet', 'smatnoneucl']
   };
+
+  T['solografia'] = {
+    titolo: 'Wormhole attraversabile su un processore quantistico: olografia, modello SYK e teletrasporto',
+    sintesi: 'Nel 2022 un gruppo di ricerca ha eseguito su un processore di Google, con nove qubit, un protocollo di teletrasporto che, secondo la dualità olografica, si può leggere come il passaggio di un qubit attraverso un wormhole. Non è stato creato alcun wormhole nello spazio: si è simulata la dinamica di un sistema di fermioni di Majorana. La sezione ricalcola il protocollo con la stessa Hamiltoniana, lo confronta con i valori pubblicati e racconta il dibattito che ne è seguito.',
+    paragrafi: [
+      { titolo: 'Olografia ed entanglement', testo: 'Il principio olografico dice che la fisica di un volume, gravità compresa, può essere descritta da una teoria senza gravità che vive sul suo bordo. L\'esempio meglio studiato è la corrispondenza AdS/CFT di Maldacena: uno spazio anti-de Sitter da una parte, una teoria quantistica di campo dall\'altra. In questo dizionario due sistemi entangled nello stato termofield double corrispondono a due buchi neri uniti da un ponte di Einstein-Rosen: è l\'idea riassunta nella formula ER = EPR, entanglement uguale geometria. La corrispondenza è sostenuta da moltissime verifiche ma non ha una dimostrazione generale, e il nostro universo non ha la geometria anti-de Sitter.' },
+      { titolo: 'Perché il ponte si può attraversare', testo: 'Nella relatività classica il ponte si chiude prima che qualcosa possa percorrerlo, perché la materia ordinaria rispetta la condizione di energia nulla. Nel 2017 Gao, Jafferis e Wall mostrarono che un accoppiamento quantistico fra i due lati, acceso per un istante, può generare energia negativa: un messaggero che cade da un lato viene spostato quel tanto che basta per uscire dall\'altro. Il segno dell\'accoppiamento μ è decisivo: negativo apre la strada, positivo spinge verso la singolarità. Nel linguaggio del bordo questo è un teletrasporto: prima dell\'accoppiamento nessuna informazione può essere passata, perché i due sistemi evolvono separati, e infatti il calcolo dà esattamente zero.' },
+      { titolo: 'Il modello SYK e la sua riduzione', testo: 'Il modello di Sachdev, Ye e Kitaev descrive N fermioni di Majorana che interagiscono a gruppi di quattro con intensità casuali. Per N grande e bassa temperatura si comporta come un buco nero in due dimensioni. Con N = 10 le interazioni sono 210, troppe per un processore rumoroso. Gli autori hanno cercato con tecniche di apprendimento automatico un\'Hamiltoniana con pochi termini che riproducesse la curva di informazione mutua, arrivando a 5 termini e 7 fermioni per lato: un circuito di 9 qubit con 164 porte a due qubit.' },
+      { titolo: 'Le firme cercate', testo: 'Il segnale è l\'informazione mutua fra un qubit di riferimento e quello letto a destra. Tre indizi sono compatibili con la lettura gravitazionale: il segnale dipende dal segno di μ e l\'asimmetria si attenua scaldando il sistema; l\'operatore inserito mostra l\'avvolgimento delle taglie, cioè una fase che cresce in linea retta con il numero di fermioni coinvolti; con un accoppiamento prolungato i segnali tendono a uscire nell\'ordine in cui sono entrati. Sul processore il picco misurato è di pochi millesimi di bit, decine di volte più basso del valore ideale, a causa del rumore.' },
+      { titolo: 'Che cosa dimostra e che cosa no', testo: 'L\'esperimento mostra che un protocollo ispirato alla gravità quantistica si può eseguire e controllare su un processore reale. Non crea un wormhole nello spazio e non fa nulla che un computer normale non possa calcolare: questa sezione lo rifà in una frazione di secondo. Nel 2023 Kobrin, Schuster e Yao hanno osservato che i cinque termini commutano fra loro, quindi il sistema non è caotico e le sue correlazioni rinascono invece di spegnersi; gli autori hanno replicato che l\'obiezione riguarda situazioni diverse dal protocollo eseguito. Se un sistema così piccolo meriti il nome di wormhole resta una questione aperta.' }
+    ],
+    formule: [
+      ['H = Σ J_{jklm} ψ^j ψ^k ψ^l ψ^m', 'modello SYK con q = 4: ψ fermioni di Majorana, {ψ^j, ψ^k} = δ_jk; J casuali con media zero e varianza 3!J²/N³'],
+      ['|TFD⟩ = Z^(−1/2) Σ_n e^(−βE_n/2) |n⟩_L|n⟩_R', 'stato termofield double: ogni lato da solo è termico a temperatura 1/β, insieme sono uno stato puro'],
+      ['V = (1/qN) Σ_j ψ_L^j ψ_R^j', 'operatore di accoppiamento fra i due lati (con un fattore i che lo rende hermitiano); si applica exp(iμV) a t = 0'],
+      ['I(P:T) = S_P + S_T − S_PT', 'informazione mutua fra riferimento P e lettura T; S è l\'entropia di von Neumann, qui in bit']
+    ],
+    ipotesi: [
+      'La lettura in termini di wormhole presuppone la dualità olografica, che è una congettura, e vale nel limite di molti fermioni: con 7 per lato è solo un\'analogia controllata.',
+      'Il simulatore usa i coefficienti dell\'articolo, arrotondati a due cifre, e un modello di rumore molto semplice (depolarizzante globale) per il confronto con le misure.'
+    ],
+    errori: [
+      'Dire che è stato aperto un passaggio nello spazio: nessun oggetto ha attraversato nulla, si è manipolato lo stato di nove qubit superconduttori.',
+      'Pensare che l\'informazione viaggi più veloce della luce: senza l\'accoppiamento fra i due lati, che è un\'operazione ordinaria, a destra non arriva nulla.',
+      'Credere che l\'esperimento provi la gravità quantistica: mostra una dinamica compatibile con una descrizione gravitazionale, e proprio su questa interpretazione c\'è dibattito.'
+    ],
+    esempio: { testo: 'Quanti gruppi di quattro fermioni diversi si possono formare con N = 10? Si contano le combinazioni: 10·9·8·7/(4·3·2·1) = 210. Con N = 7 sarebbero 35, e l\'Hamiltoniana appresa ne usa solo 5. Due termini commutano se hanno in comune un numero pari di fermioni: ψ¹ψ²ψ⁴ψ⁵ e ψ¹ψ³ψ⁴ψ⁷ condividono ψ¹ e ψ⁴, quindi commutano; controllando le 10 coppie si trova che succede sempre.', risultato: '210 termini nel modello completo, 5 in quello appreso, e tutti commutano fra loro' },
+    fonti: [
+      'D. Jafferis, A. Zlokapa, J. D. Lykken, D. K. Kolchmeyer, S. I. Davis, N. Lauk, H. Neven, M. Spiropulu, «Traversable wormhole dynamics on a quantum processor», Nature 612 (2022) 51, DOI 10.1038/s41586-022-05424-3',
+      'P. Gao, D. L. Jafferis, A. C. Wall, «Traversable wormholes via a double trace deformation», Journal of High Energy Physics 2017, 151',
+      'B. Kobrin, T. Schuster, N. Y. Yao, «Comment on Traversable wormhole dynamics on a quantum processor», arXiv:2302.07897',
+      'D. Jafferis e colleghi, replica al commento, arXiv:2303.15423',
+      'J. Maldacena, L. Susskind, «Cool horizons for entangled black holes», Fortschritte der Physik 61 (2013) 781'
+    ],
+    collegamenti: ['sastrowh', 'sastrobh', 'sfisspin', 'sfisstat', 'squantum']
+  };
+
+  T['sartvivi'] = {
+    titolo: 'Leggere un articolo scientifico: struttura, prove e come questa sezione lo anima',
+    sintesi: 'Un articolo scientifico è il modo in cui un gruppo di ricerca racconta che cosa ha fatto, come e con quale incertezza, dopo il giudizio di altri esperti. Questa sezione ne prende il testo e lo trasforma in film, mappa, numeri, leggi e quiz. Riconosce parole, non significati: per questo mostra sempre la frase da cui nasce ogni collegamento, e lascia a chi legge il compito di giudicare.',
+    paragrafi: [
+      { titolo: 'Come è fatto un articolo', testo: 'La struttura più comune si ricorda con la sigla IMRaD: introduzione, metodi, risultati e discussione. Il riassunto anticipa tutto in poche righe; l\'introduzione dice qual è la domanda; i metodi permettono a un altro laboratorio di ripetere il lavoro; i risultati riportano le misure; la discussione le interpreta e ne dichiara i limiti. Alcune riviste mettono i metodi in fondo. Le figure con le loro didascalie sono spesso la via più rapida per capire.' },
+      { titolo: 'La revisione fra pari e i suoi limiti', testo: 'Prima della pubblicazione altri esperti leggono il manoscritto e chiedono chiarimenti o nuove prove. La revisione migliora un lavoro ma non ne garantisce la verità: un risultato diventa solido quando altri gruppi lo ripetono. Un preprint è un manoscritto reso pubblico prima di questo passaggio. Un articolo può essere corretto o ritirato, e può ricevere un commento critico con la replica degli autori: conviene sempre controllare la pagina del DOI.' },
+      { titolo: 'Che cosa fa la sezione', testo: 'Dal PDF ricostruisce le colonne e separa le frasi. Cerca le parole dei concetti che l\'app conosce e collega a ciascuno la sua spiegazione e, quando ce n\'è una adatta, una scena 3D. Conta quali termini compaiono nella stessa frase e ne fa una mappa. Estrae le misure con la loro unità e le mette su una scala logaritmica con riferimenti noti. Per le figure, segue i pixel della curva che tocchi e li trasforma in coordinate a partire dagli estremi degli assi.' },
+      { titolo: 'Che cosa non fa', testo: 'Non capisce il ragionamento dell\'articolo e non ne giudica la qualità. Le frasi chiave sono scelte contando le parole ricorrenti e i modi di dire con cui si annuncia un risultato: possono sfuggirne di importanti. Le scene 3D mostrano il concetto generale, non l\'esperimento. Le scansioni senza testo non si possono leggere, ma dalle loro figure si possono ancora ricavare i dati.' }
+    ],
+    formule: [
+      ['x = x₀ + (x₁ − x₀)·p/(L − 1)', 'lettura di una curva: p è la colonna del pixel, L la larghezza del riquadro in pixel, x₀ e x₁ i valori ai bordi dell\'asse (lineare)'],
+      ['posizione ∝ log₁₀(valore)', 'scala logaritmica: distanze uguali corrispondono a rapporti uguali, così un atomo e la Terra stanno sulla stessa riga']
+    ],
+    ipotesi: [
+      'Un concetto è collegato all\'articolo se una sua parola compare nel testo: è un indizio, non una prova che l\'articolo parli proprio di quello.',
+      'La lettura delle curve presuppone assi lineari e un riquadro toccato con precisione; per assi logaritmici bisogna scrivere gli esponenti.'
+    ],
+    errori: [
+      'Leggere solo il riassunto e citarlo come se fosse il risultato: i limiti stanno di solito nella discussione e nei metodi.',
+      'Scambiare correlazione e causa: due grandezze che variano insieme possono dipendere entrambe da una terza.',
+      'Credere che «statisticamente significativo» voglia dire «grande» o «importante»: conta anche la dimensione dell\'effetto con la sua incertezza.'
+    ],
+    esempio: { testo: 'In una figura il riquadro degli assi è largo 501 pixel, con 0 a sinistra e 10 a destra. La curva ha il massimo nella colonna 125, contando da zero. Quanto vale x? Si applica la proporzione: x = 0 + (10 − 0)·125/(501 − 1) = 2,5.', risultato: 'x = 2,5; un errore di 2 pixel nel tocco sposterebbe il valore di 0,04' },
+    fonti: [
+      'International Committee of Medical Journal Editors, «Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals» (struttura IMRaD)',
+      'Crossref, documentazione dell\'interfaccia REST (schede bibliografiche a partire dal DOI)',
+      'Europe PMC, documentazione dei servizi RESTful (riassunti e testi ad accesso aperto)'
+    ],
+    collegamenti: ['solografia', 'smatstat', 'smatprob', 'sultra3d']
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

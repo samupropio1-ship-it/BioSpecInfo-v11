@@ -252,7 +252,7 @@
     carnot: function (d) {
       var T1 = nums(d, ['T1'], 500), T2 = nums(d, ['T2'], 300);
       return { serie: [{ x: [0, 1, 1, 0, 0], y: [T1, T1, T2, T2, T1], col: '#ff8a80', larg: 2.4, etich: t('ciclo', 'cycle') }],
-        xl: [t('entropia S (schem.)', 'entropy S (schem.)'), 'S'], yl: ['T (K)', 'T (K)'],
+        xl: ['entropia S (schem.)', 'entropy S (schem.)'], yl: ['T (K)', 'T (K)'],
         ymin: Math.min(T2, T1) - (T1 - T2) * 0.2, ymax: T1 + (T1 - T2) * 0.2,
         descr: t('Ciclo di Carnot sul piano T–S (rettangolo).', 'Carnot cycle on the T–S plane (rectangle).') };
     },
@@ -282,7 +282,7 @@
       var th = nums(d, ['th'], 1), tt = nums(d, ['t'], th), tmax = Math.max(tt, th) * 3;
       var X = lin(0, tmax, 60);
       return { serie: [{ x: X, y: mappa(X, function (x) { return Math.pow(0.5, x / th); }), col: '#ff8a80', larg: 2.4, etich: 'N/N₀' }],
-        punti: [{ x: tt, y: Math.pow(0.5, tt / th), col: '#5eead4', r: 5 }], xl: [t('t (stesse unità di t½)', 't (same units as t½)'), 't'], yl: ['N/N₀', 'N/N₀'],
+        punti: [{ x: tt, y: Math.pow(0.5, tt / th), col: '#5eead4', r: 5 }], xl: ['t (stesse unità di t½)', 't (same units as t½)'], yl: ['N/N₀', 'N/N₀'],
         descr: t('Decadimento radioattivo: frazione rimasta N/N₀ = (½)^(t/t½).', 'Radioactive decay: remaining fraction N/N₀ = (½)^(t/t½).') };
     }
   };

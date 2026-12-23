@@ -30,7 +30,7 @@
       var qg = K.scartoQuota(h) * K.ANNO * 1e9;
       var xs = [], y = []; for (var hh = 0; hh <= 20000; hh += 200) { xs.push(hh / 1000); y.push(K.scartoQuota(hh) * K.ANNO * 1e9); }
       F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: h / 1000, y: qg, col: '#ff8f6b' }],
-        xl: [t('quota (km)', 'altitude (km)'), 'km'], yl: [t('anticipo (ns/anno)', 'gain (ns/year)'), 'ns'] });
+        xl: ['quota (km)', 'altitude (km)'], yl: ['anticipo (ns/anno)', 'gain (ns/year)'] });
       var s = K.satellite(K.RT + 20200e3);
       out.innerHTML = t('A ', 'At ') + fmt(h) + ' m un orologio anticipa <b>' + fmt(qg) + ' ns/anno</b>.<br>' +
         t('Satellite GPS (20 200 km): gravità +', 'GPS satellite (20,200 km): gravity +') + s.gravita.toFixed(1) +
@@ -106,7 +106,7 @@
     function ridisegna() {
       var xs = [], y = []; for (var n = 4; n <= 100; n += 2) { xs.push(n); y.push(K.ritornoEhrenfest(n, n) > 0 ? Math.log10(K.ritornoEhrenfest(n, n)) : 0); }
       F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: N, y: N * Math.log10(2), col: '#ff8f6b' }],
-        xl: ['N', 'N'], yl: [t('log₁₀ passi al ritorno', 'log₁₀ steps to return'), ''] });
+        xl: ['N', 'N'], yl: ['log₁₀ passi al ritorno', 'log₁₀ steps to return'] });
       var passi = K.ritornoEhrenfest(N, N), anni = passi * 1e-9 / K.ANNO;
       out.innerHTML = 'N = ' + N + ': ' + t('ritorno medio <b>2', 'mean return <b>2') + '^' + N + '</b> ≈ 10<sup>' + (N * Math.log10(2)).toFixed(0) + '</sup> ' + t('passi', 'steps') +
         (N >= 40 ? '.<br>' + t('A un passo per nanosecondo: ', 'At one step per nanosecond: ') + '≈ 10<sup>' + Math.log10(anni).toFixed(0) + '</sup> ' + t('anni', 'yr') + ' (' + t('l’universo ha ~10¹⁰', 'the universe is ~10¹⁰') + ').' : '.');
@@ -125,7 +125,7 @@
     function ridisegna() {
       var xs = [], y = []; for (var TT = 3; TT <= 1000; TT += 5) { xs.push(TT); y.push(K.tempoTermico(TT) * 1e15); }
       F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: Temp, y: K.tempoTermico(Temp) * 1e15, col: '#ff8f6b' }],
-        xl: [t('temperatura (K)', 'temperature (K)'), 'K'], yl: ['ħ/kT (fs)', 'fs'] });
+        xl: ['temperatura (K)', 'temperature (K)'], yl: ['ħ/kT (fs)', 'fs'] });
       var pl = K.planck();
       out.innerHTML = t('Tempo termico a ', 'Thermal time at ') + Temp + ' K: <b>' + (K.tempoTermico(Temp) * 1e15).toFixed(1) + ' fs</b>.<br>' +
         t('Tempo di Planck ', 'Planck time ') + fmt(pl.t) + ' s · ' + t('lunghezza ', 'length ') + fmt(pl.l) + ' m.';
@@ -402,7 +402,7 @@
       var xs = [], y = []; for (var i = 0; i <= 120; i++) { var T = 0.01 + i * 0.2; xs.push(T); y.push(K.fattoreScala(T)); }
       var oggi = K.etaUniverso(0), tz = K.etaUniverso(z);
       F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: oggi, y: 1, col: '#ffd24a' }, { x: tz, y: 1 / (1 + z), col: '#ff8f6b' }],
-        xl: [t('tempo cosmico (miliardi di anni)', 'cosmic time (billion years)'), ''], yl: [t('scala a(t), oggi = 1', 'scale a(t), today = 1'), ''] });
+        xl: ['tempo cosmico (miliardi di anni)', 'cosmic time (billion years)'], yl: ['scala a(t), oggi = 1', 'scale a(t), today = 1'] });
       out.innerHTML = t('Oggi (punto giallo): <b>', 'Today (yellow dot): <b>') + oggi.toFixed(2) + t(' miliardi di anni</b>.', ' billion years</b>.') + '<br>z = ' + z.toFixed(1) + ': ' + t('la luce partì a <b>', 'light left at <b>') + tz.toFixed(2) + '</b>, ' + t('ha viaggiato ', 'it travelled for ') + (oggi - tz).toFixed(2) + t(' miliardi di anni.', ' billion years.') +
         '<br>' + t('Dati Planck 2018: H₀ = 67,4 km/s/Mpc, Ωm = 0,315. La radiazione è trascurata: il conto non vale per i primi milioni di anni.', 'Planck 2018 data: H₀ = 67.4 km/s/Mpc, Ωm = 0.315. Radiation is neglected: not valid for the first million years.');
     }
@@ -421,7 +421,7 @@
     function ridisegna() {
       var xs = [], y = []; for (var g1 = 20; g1 <= 200; g1 += 3) { xs.push(g1); y.push(Math.log10(K.dimezzamento(K.eyring(g1 * 1e3, Tk)))); }
       var h = K.dimezzamento(K.eyring(dG * 1e3, Tk));
-      F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: dG, y: Math.log10(h), col: '#ff8f6b' }], xmin: 20, xmax: 200, xl: ['ΔG‡ (kJ/mol)', ''], yl: ['log₁₀ t½ (s)', ''] });
+      F.grafico(cv, { serie: [{ x: xs, y: y, col: '#5eead4', larg: 2.5 }], punti: [{ x: dG, y: Math.log10(h), col: '#ff8f6b' }], xmin: 20, xmax: 200, xl: ['ΔG‡ (kJ/mol)', 'ΔG‡ (kJ/mol)'], yl: ['log₁₀ t½ (s)', 'log₁₀ t½ (s)'] });
       out.innerHTML = 'ΔG‡ = ' + dG + ' kJ/mol, ' + Tk + ' K: t½ = <b>' + durata(h) + '</b>.<br>k_B·T/h = ' + fmt(K.frequenzaEyring(Tk)) + ' s⁻¹.<br>' +
         t('Reazione del primo ordine, senza effetto tunnel né ricrossing.', 'First-order reaction, no tunnelling and no recrossing.');
     }

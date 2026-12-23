@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v334';
+window.BSI_APP_VERSION='bsi-v335';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -1049,6 +1049,7 @@ window.BSI_TELEMETRY_URL='';</script>
   </div>
   <div id="navGroup6" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sai"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:middle;flex-shrink:0" aria-hidden="true"><defs><linearGradient id="spGradNav" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#00c9b7"/></linearGradient></defs><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(120 24 24)"/><path d="M24 16.5 L26.6 21.4 L31.5 24 L26.6 26.6 L24 31.5 L21.4 26.6 L16.5 24 L21.4 21.4 Z" fill="url(#spGradNav)"/><circle cx="42.5" cy="24" r="2.6" fill="#5eead4"/></svg> Spectra</button>
+    <button class="nav-btn" data-s="sartvivi" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.18),rgba(124,111,255,.10))">✨ Articoli vivi</button>
     <button class="nav-btn" data-s="sghs">⚠️ GHS</button>
     <button class="nav-btn" data-s="smap">🗺️ Mappa Concett.</button>
     <button class="nav-btn" data-s="scompare">⚖️ Confronto Mol.</button>
@@ -1181,6 +1182,7 @@ window.BSI_TELEMETRY_URL='';</script>
     <button class="nav-btn" data-s="sastrobh" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🕳️ Buchi neri e relatività generale</button>
     <button class="nav-btn" data-s="sastroelio" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌞 L'eliosfera</button>
     <button class="nav-btn" data-s="sastrowh" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌀 Spaziotempo e wormhole</button>
+    <button class="nav-btn" data-s="solografia" style="border:1px solid #a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(56,189,248,.08))">🕳️ Wormhole quantistico</button>
     <button class="nav-btn" data-s="sastrogw" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">〰️ Onde gravitazionali</button>
     <button class="nav-btn" data-s="sastrooscura" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">🌑 Materia oscura e lenti</button>
     <button class="nav-btn" data-s="snubeism" style="border:1px solid #6bcfff;background:linear-gradient(135deg,rgba(107,207,255,.16),rgba(124,111,255,.08))">☁️ Nube interstellare</button>
@@ -30268,6 +30270,8 @@ window.calcMolProps = function() {
 <div id="sfoucault" class="section"></div>
 <div id="smatfrenet" class="section"></div>
 <div id="sastrowh" class="section"></div>
+<div id="solografia" class="section"></div>
+<div id="sartvivi" class="section"></div>
 <div id="sorbitali" class="section"></div>
 <div id="sastrooscura" class="section"></div>
 <div id="smatmappa" class="section"></div>
@@ -32745,6 +32749,7 @@ window.addEventListener('load', init);
 <script src="./bsi-fis-foucault.js" defer></script>
 <script src="./bsi-mat-frenet.js" defer></script>
 <script src="./bsi-astro-wormhole.js" defer></script>
+<script src="./bsi-fis-olografia.js" defer></script>
 <script src="./bsi-orbitali-cinema.js" defer></script>
 <script src="./bsi-orbitali.js" defer></script>
 <script src="./bsi-elementi3d.js" defer></script>
@@ -32832,6 +32837,7 @@ window.addEventListener('load', init);
 <script src="./bsi-articoli-nobel-fisica.js" defer></script>
 <script src="./bsi-articoli-premi-matematica.js" defer></script>
 <script src="./bsi-articoli.js" defer></script>
+<script src="./bsi-articoli-vivi.js" defer></script>
 <!-- i pulsanti per cambiare materia, sopra Spectra e ✨ -->
 <script src="./bsi-materie.js" defer></script>
 <script src="./bsi-attrezzi.js" defer></script>

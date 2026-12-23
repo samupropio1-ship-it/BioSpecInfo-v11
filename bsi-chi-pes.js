@@ -189,7 +189,7 @@
       for (var i = C.length - 1; i >= 0; i--) { xs.push(-C[i][0]); ys.push(C[i][1] + De); }
       for (i = 1; i < C.length; i++) { xs.push(C[i][0]); ys.push(C[i][1] + De); }
       var zpe = Evib(0);
-      F.grafico(cv, { serie: [{ x: xs, y: ys, col: '#ffc45a', larg: 2.5, etich: 'V(s)' }], linee: [{ y: zpe, col: '#6bcfff', etich: t('punto zero di H₂', 'H₂ zero point') }, { y: S.Ea, col: '#ff8a80', etich: '‡' }], xl: [t('coordinata di reazione s (Å)', 'reaction coordinate s (Å)'), 'reaction coordinate s (Å)'], yl: ['V (eV)', 'V (eV)'], descr: ['profilo del cammino di reazione', 'reaction path profile'] });
+      F.grafico(cv, { serie: [{ x: xs, y: ys, col: '#ffc45a', larg: 2.5, etich: 'V(s)' }], linee: [{ y: zpe, col: '#6bcfff', etich: t('punto zero di H₂', 'H₂ zero point') }, { y: S.Ea, col: '#ff8a80', etich: '‡' }], xl: ['coordinata di reazione s (Å)', 'reaction coordinate s (Å)'], yl: ['V (eV)', 'V (eV)'], descr: ['profilo del cammino di reazione', 'reaction path profile'] });
       info.innerHTML = t('Barriera classica ', 'Classical barrier ') + '<b class="bsiFX-num">' + fmt(S.Ea) + ' eV = ' + fmt(S.Ea * 96.485) + ' kJ/mol</b><br>' + t('Energia di punto zero di H₂ ', 'H₂ zero-point energy ') + fmt(Evib(0)) + ' eV (ħω = ' + fmt(HBAR * OMEGA * 8065.54) + ' cm⁻¹, ' + t('misurato 4401', 'measured 4401') + ')<br>' + t('Sella simmetrica: r_AB = r_BC = ', 'Symmetric saddle: r_AB = r_BC = ') + S.r.toFixed(3) + ' Å (' + t('più lungo di r_e = 0,742 Å: nel complesso attivato i legami sono a metà', 'longer than r_e = 0.742 Å: in the activated complex bonds are half-formed') + ')<br>' + t('La LEPS con k = 0,135 dà una barriera vicina a quella di H + H₂ calcolata ab initio (0,42 eV); l’energia di attivazione misurata è circa 0,33 eV perché il complesso conserva parte del punto zero e c’è effetto tunnel.', 'LEPS with k = 0.135 gives a barrier close to the ab initio H + H₂ one (0.42 eV); the measured activation energy is about 0.33 eV because the complex keeps part of the zero point and there is tunnelling.');
     }
     disegna(); F.alRidimensiona(disegna);
@@ -204,7 +204,7 @@
     function disegna() {
       var Es = [], i; for (i = 0; i < 25; i++) Es.push(0.1 + i * 0.05);
       var serie = dati ? [{ x: Es, y: dati[0], col: '#6bcfff', larg: 2.5, etich: 'v = 0' }, { x: Es, y: dati[1], col: '#ffc45a', larg: 2.5, etich: 'v = 1' }] : [];
-      F.grafico(cv, { serie: serie, linee: [{ y: 0.5, col: '#34465f' }], xmin: 0.1, xmax: 1.3, ymin: 0, ymax: 1.05, xl: [t('energia di collisione (eV)', 'collision energy (eV)'), 'collision energy (eV)'], yl: [t('probabilità di reazione', 'reaction probability'), 'reaction probability'], legenda: [{ col: '#6bcfff', etich: ['H₂ a riposo (v = 0)', 'H₂ at rest (v = 0)'] }, { col: '#ffc45a', etich: ['H₂ vibrante (v = 1)', 'vibrating H₂ (v = 1)'] }], descr: ['probabilità di reazione', 'reaction probability'] });
+      F.grafico(cv, { serie: serie, linee: [{ y: 0.5, col: '#34465f' }], xmin: 0.1, xmax: 1.3, ymin: 0, ymax: 1.05, xl: ['energia di collisione (eV)', 'collision energy (eV)'], yl: ['probabilità di reazione', 'reaction probability'], legenda: [{ col: '#6bcfff', etich: ['H₂ a riposo (v = 0)', 'H₂ at rest (v = 0)'] }, { col: '#ffc45a', etich: ['H₂ vibrante (v = 1)', 'vibrating H₂ (v = 1)'] }], descr: ['probabilità di reazione', 'reaction probability'] });
     }
     function calcola() {
       var Es = [], i; for (i = 0; i < 25; i++) Es.push(0.1 + i * 0.05);

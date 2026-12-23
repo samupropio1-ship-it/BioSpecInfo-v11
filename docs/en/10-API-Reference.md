@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v334` |
+| **Version described** | `bsi-v335` |
 | **Purpose** | Document the project's HTTP interfaces and the external APIs the application consumes. |
 
 ---
@@ -304,6 +304,7 @@ local data, and says so to the user.
 | **NASA / ESA** | Public images and data | Astrochemistry module | The module shows the tabulated data |
 | **AI providers** | At the user's choice, or via the proxy | Assistant answers | The assistant declares it and offers a reachable alternative |
 | **Crossref REST** | `https://api.crossref.org/works/{doi}` | A work's record for citations (APA 7, IEEE, ISO 690, BibTeX) in the Resources and bibliography sections | Says so, with the request address; the hand-filled form remains |
+| **Europe PMC REST** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:…` and `/{PMCID}/fullTextXML` | «Living articles»: abstract and open-access text of a DOI chosen by the user. Only the DOI is sent | The Crossref record remains; the notice is shown, and the PDF can be uploaded |
 | **The app's own site** | `./sw.js?controllo=<time>` with `cache: 'no-store'` | «Check for updates»: the `var CACHE = 'bsi-vNNN'` line is the published version | The GitHub fallback is tried |
 | **GitHub (fallback)** | `https://raw.githubusercontent.com/samupropio1-ship-it/BioSpecInfo-v11/main/sw.js` | Same reading, only if the own site does not answer | «Cannot check now», the app keeps working offline |
 
@@ -619,4 +620,4 @@ loop (the host calls `passo(dt)` and attaches `radice` to the body); with
 
 ---
 
-_Document updated to version `bsi-v334`._
+_Document updated to version `bsi-v335`._

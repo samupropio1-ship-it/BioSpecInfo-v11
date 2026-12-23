@@ -58,6 +58,9 @@ const OSPITI_DICHIARATI = [
   'api.crossref.org',
   'api.nobelprize.org',
   'eutils.ncbi.nlm.nih.gov',
+  /* «Articoli vivi»: dato un DOI, il riassunto o il testo ad accesso aperto.
+     Parte il DOI e nient'altro. */
+  'www.ebi.ac.uk',
   'cdn.jsdelivr.net',                 // solo se qualcosa vi ricadesse: va visto
   'api.nasa.gov', 'images-api.nasa.gov', 'www.nasa.gov', 'esahubble.org',
   'raw.githubusercontent.com',        // controllo aggiornamenti (sw.js)
