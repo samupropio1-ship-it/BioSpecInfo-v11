@@ -181,6 +181,7 @@ var PRECACHE = [
   './bsi-arrowlab.js',
   './bsi-nmr-palestra.js',
   './bsi-dispense-vive.js',
+  './bsi-dispense-campi.js',
   './bsi-metodi-fisici.js',
   './bsi-hub.js',
   './bsi-centro-organica.js',
