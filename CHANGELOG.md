@@ -7,6 +7,34 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v340] — 2026-12-24
+
+### 🔬 Rilettura esperta di fisica, matematica e chimica (generale, inorganica, analitica, fisica, spettroscopia)
+Tre materie riviste con lo stesso metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col
+calcolo», con la regola d'oro: seguire solo dati scientificamente accurati, attenuare l'incerto, non inventare.
+Quindici specialisti in tutto hanno ricalcolato da zero ogni valore verificabile.
+
+- **Fisica (5 blocchi): 0 correzioni.** Meccanica/lagrangiana/caos/onde/fluidi/acustica, elettromagnetismo/circuiti/
+  ottica/laser/stato solido, termodinamica/statistica/clima, relatività/quantistica/particelle/nucleare, e i moduli
+  risolutori. Costanti CODATA/PDG/NIST, formule e quiz tutti verificati (pendolo con integrale ellittico, Lorenz/
+  Feigenbaum, Onsager Tc=2,269 J/k, Carnot, GW150914, masse PDG 2024, CHSH/Tsirelson, GPS +38 μs/giorno): corretti.
+- **Matematica (5 blocchi): 0 correzioni.** Analisi (teoremi con ipotesi complete e controesempi), algebra lineare/
+  SVD/algebra astratta/geometria/Frenet/topologia, probabilità/statistica/teoria dei numeri/analisi complessa, logica/
+  grafi/giochi/codici, e i moduli CAS/EDP/risolutori. Identità, enunciati e costanti verificati con aritmetica esatta
+  (brachistocrona, zeri di Bessel, ∫dx/(1+x⁴)=π/√2, Gibbs 8,95%, RSA, curve ellittiche su F₁₇): corretti.
+- **Chimica (5 blocchi): 1 correzione.** Struttura/legame/MO/VSEPR/simmetria/inorganica/quantistica, chimica fisica
+  (termo/cinetica/equilibri/elettrochimica), analitica/stechiometria, spettroscopia (NMR/IR/MS/UV) + chemioinformatica,
+  e i moduli + Hammett. Tutto verificato con python ed RDKit (Nernst, Hess −890,3 kJ/mol, titolazioni, chemical shift,
+  costanti σ/ρ di Hammett, riflessi di Bragg).
+  - **Correzione:** nella sezione sui diagrammi di fase, l'elenco «errori comuni» segnalava come errore
+    un'affermazione in realtà **vera** della regola della leva («la fase più vicina alla composizione globale è la
+    più abbondante»). Riformulata con la lettura effettivamente sbagliata («la fase più lontana…»), così l'elenco
+    mette in guardia dall'errore reale invece di bollare come errore un fatto corretto.
+
+Nota onesta: la chimica organica (meccanismi/sintesi, v336) e la biochimica/farmacologia (v337) erano già state riviste
+e non rientravano in questa tornata. Revisione svolta da IA con metodo rigoroso, non da specialisti umani.
+
+---
 ## [bsi-v338] — 2026-12-24
 
 ### 🔭 Rilettura esperta di astronomia e cosmologia

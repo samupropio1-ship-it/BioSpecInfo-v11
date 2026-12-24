@@ -874,7 +874,7 @@
     errori: [
       "Pensare che all'eutettico cristallizzi un composto: si separano due solidi distinti finemente mescolati.",
       "Applicare Clausius–Clapeyron alla fusione.",
-      "Leggere la regola della leva al contrario: la fase più vicina al punto della miscela è quella più abbondante.",
+      "Leggere la regola della leva al contrario: la fase più lontana dal punto della miscela è quella più abbondante.",
       "Credere che l'ondulazione dell'isoterma cubica sotto Tc descriva stati reali di equilibrio."
     ],
     esempio: {
