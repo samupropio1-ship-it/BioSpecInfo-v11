@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v343] — 2026-12-24
+
+### 📘 Il confronto con i corsi
+- **📘 Approfondimenti**: 64 schede nuove dentro 29 sezioni, con voce, formule, esercizio a passi, quiz e articoli PubMed.
+  Venti hanno un **grafico vivo** calcolato dalla formula. Testi e numeri sono originali.
+- **▶ Dieci meccanismi vivi** in più: SN1, Fischer, Friedel–Crafts, Claisen, Diels–Alder, SNAr, Cannizzaro, aspirina,
+  enammina e alchilazione di Stork.
+- **📐 Metodi Fisici**: 🧲 corrente d'anello (benzene e [18]annulene) e 〰️ vibrazioni accoppiate (CO₂, Fermi).
+- **🔗 Farmaci**: tutti i 259 con voce ChEMBL hanno almeno un articolo PubMed; aggiunto l'agonismo parziale D₂
+  dell'aripiprazolo, che mancava, e note dove il bersaglio elencato da solo confonde.
+
+### 🩹 Corretto
+- **Risolutore di matematica**: alcune serie lente avevano il carattere sbagliato (Σ 1/(ln n)² era data per convergente),
+  alcuni limiti finiti risultavano «non esiste», integrali impropri convergenti «diverge». Ora anche integrali tripli con
+  estremi variabili, estremi dove f non è differenziabile, forme chiuse ma non esatte. 99 esercizi di controllo.
+- **Una quarantina di dati e formule** in chimica, biochimica e analitica: segni, unità, coefficienti (l'elenco dei
+  principali è in `docs/06`). I ΔG senza fonte del ciclo dell'urea sono stati tolti.
+
+### ⚠️ Limiti
+- Una parte dei materiali era scansionata e non si è potuta leggere: il confronto non è completo.
+- Schede e correzioni sono opera di un'IA, ricontrollate con i conti ma non validate da un docente.
+
+---
 ## [bsi-v342] — 2026-12-24
 
 ### ▶ Tutto più vivo: meccanismi, dispense e l'universo dell'app

@@ -133,6 +133,8 @@ var PRECACHE = [
   './bsi-fis-olografia.js',
   './bsi-articoli-vivi.js',
   './bsi-chembl.js',
+  './bsi-corsi-dati.js',
+  './bsi-corsi.js',
   './bsi-universo.js',
   './bsi-orbitali.js',
   './bsi-elementi3d.js',

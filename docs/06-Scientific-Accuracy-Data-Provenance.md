@@ -1040,3 +1040,23 @@ sono anticorpi, peptidi, associazioni o complessi metallici senza una struttura 
 rivista, anno e DOI) stanno in `bsi-chembl.js`, scaricati il 24/12/2026. Gli articoli sono quelli che ChEMBL cita
 per quei bersagli: non sono una selezione dei più importanti. Non sono riportati l'anno di approvazione e il
 segnale «ritirato», perché nel record risultavano fuorvianti per farmaci in uso.
+
+---
+
+## Confronto con i programmi dei corsi (v343)
+
+Gli argomenti dell'app sono stati confrontati con i materiali di cinque aree (biochimica, organica, inorganica, chimica
+fisica e analitica, matematica). Il lavoro è stato svolto da lettori IA; ogni segnalazione è stata poi ricontrollata
+prima di modificare l'app. **Nessun testo, traccia o figura dei corsi è stato copiato.** Una parte dei materiali era
+scansionata e non leggibile: il confronto non è quindi completo.
+
+| Tipo di correzione | Esempi |
+|---|---|
+| Risolutore di matematica | Σ 1/(ln n)² diverge (prima «converge»); Σ 1/(n·(ln n)^1,1) converge; lim (3ˣ+4ˣ)^(1/x) = 4 (prima «non esiste»); integrali impropri e tripli con estremi variabili |
+| Formule | γ = +(∂G/∂A); DLVO fra sfere uguali 32π; Kapustinskii con il fattore repulsivo; RCF = 1,118·10⁻⁵·r·rpm²; Stern–Volmer con τ₀ = 1/(k_F+k_IC+k_ISC) |
+| Dati | sintesi dell'ATP +30,5 kJ/mol; penicillina e PBP2a (Kd ≈ 13 mM); fruttosio libero soprattutto piranosio; Δₒ misurati per gli esacianoferrati; toluene, picco base 91 |
+| Dati tolti perché senza fonte | ΔG°′ delle tappe del ciclo dell'urea; segnaposto «0» nelle vie del glicogeno e degli acidi grassi |
+
+Le 64 schede di approfondimento (`bsi-corsi-dati.js`) sono originali; le fonti PubMed sono state aperte come titolo e
+riassunto. Le schede senza articolo derivano da calcolo su valori tabulati correnti. Tutti i 259 farmaci con voce ChEMBL
+hanno ora almeno un articolo PubMed.

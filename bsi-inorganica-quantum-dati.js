@@ -44,7 +44,7 @@
     F:  { n: 2, Z: 9,  ns: -40.2, np: -18.7, nd: null, vE: 7, conf: '[He] 2s² 2p⁵' },
     Na: { n: 3, Z: 11, ns: -5.1,  np: -3.0,  nd: null, vE: 1, conf: '[Ne] 3s¹' },
     Si: { n: 3, Z: 14, ns: -17.3, np: -9.2,  nd: -1.4, vE: 4, conf: '[Ne] 3s² 3p²' },
-    P:  { n: 3, Z: 15, ns: -18.7, np: -14.0, nd: -1.4, vE: 5, conf: '[Ne] 3s² 3p³' },
+    P:  { n: 3, Z: 15, ns: -18.7, np: -10.1, nd: -1.4, vE: 5, conf: '[Ne] 3s² 3p³' },
     S:  { n: 3, Z: 16, ns: -20.7, np: -11.6, nd: -1.4, vE: 6, conf: '[Ne] 3s² 3p⁴' },
     Cl: { n: 3, Z: 17, ns: -25.3, np: -13.7, nd: -1.5, vE: 7, conf: '[Ne] 3s² 3p⁵' },
     Se: { n: 4, Z: 34, ns: -20.8, np: -10.8, nd: -1.7, vE: 6, conf: '[Ar] 3d¹⁰ 4s² 4p⁴' },
@@ -198,13 +198,13 @@
   }
   function spaiatiDa(livelli, basso) { var sp = 0; livelli.forEach(function (lv) { var orb = lv.cap, el = lv.n; sp += el <= orb ? el : (2 * orb - el); }); return sp; }
   var COMPLESSI = {
-    'FeCl4-':  { formula: '[FeCl₄]⁻', metallo: 'Fe³⁺', Zmet: 26, carica: 3, leg: 'Cl⁻', nLeg: 4, dn: 5, geom: 'Td', bassoSpin: false, pi: 'π-donatore debole', ibr: 'sp³ (esterna)', omTot: 21, note: ['Td: Δt ≈ 4/9 Δo ≪ P → sempre alto spin', 'CFSE(d⁵ Td) = 0'] },
+    'FeCl4-':  { formula: '[FeCl₄]⁻', metallo: 'Fe³⁺', Zmet: 26, carica: 3, leg: 'Cl⁻', nLeg: 4, dn: 5, geom: 'Td', bassoSpin: false, pi: 'π-donatore debole', ibr: 'sp³ (esterna)', omTot: 13, note: ['Td: Δt ≈ 4/9 Δo ≪ P → sempre alto spin', 'CFSE(d⁵ Td) = 0'] },
     'MnF6-4':  { formula: '[MnF₆]⁴⁻', metallo: 'Mn²⁺', Zmet: 25, carica: 2, leg: 'F⁻', nLeg: 6, dn: 5, geom: 'Oh', bassoSpin: false, pi: 'π-donatore', ibr: 'sp³d² (esterna)', omTot: 15, note: ['F⁻ campo debole → alto spin', 'd⁵ alto spin: CFSE = 0, μ = 5,92'] },
-    'IrCl6-2': { formula: '[IrCl₆]²⁻', metallo: 'Ir⁴⁺', Zmet: 77, carica: 4, leg: 'Cl⁻', nLeg: 6, dn: 5, geom: 'Oh', bassoSpin: true, pi: 'π-donatore', ibr: 'd²sp³ (interna)', omTot: 27, note: ['5d + carica +4 → Δo ≫ P → basso spin', 't₂g⁵: 1 e⁻ spaiato, μ ≈ 1,73'] },
+    'IrCl6-2': { formula: '[IrCl₆]²⁻', metallo: 'Ir⁴⁺', Zmet: 77, carica: 4, leg: 'Cl⁻', nLeg: 6, dn: 5, geom: 'Oh', bassoSpin: true, pi: 'π-donatore', ibr: 'd²sp³ (interna)', omTot: 15, note: ['5d + carica +4 → Δo ≫ P → basso spin', 't₂g⁵: 1 e⁻ spaiato, μ ≈ 1,73'] },
     'Ni(NH3)6-2': { formula: '[Ni(NH₃)₆]²⁺', metallo: 'Ni²⁺', Zmet: 28, carica: 2, leg: 'NH₃', nLeg: 6, dn: 8, geom: 'Oh', bassoSpin: false, pi: 'solo σ-donatore', ibr: 'sp³d² (esterna)', omTot: 15, note: ['d⁸ Oh: t₂g⁶ eg², 2 spaiati, μ = 2,83', 'NH₃ senza π: t₂g di non legame'] },
-    'Ni(CN)4-2': { formula: '[Ni(CN)₄]²⁻', metallo: 'Ni²⁺', Zmet: 28, carica: 2, leg: 'CN⁻', nLeg: 4, dn: 8, geom: 'D4h', bassoSpin: true, pi: 'π-accettore (retrodonazione)', ibr: 'dsp² (interna)', omTot: 17, note: ['campo forte + planare quadrata → diamagnetico', 'retrodonazione dai d pieni ai π* del CN⁻'] },
-    'Pd(CN)4-2': { formula: '[Pd(CN)₄]²⁻', metallo: 'Pd²⁺', Zmet: 46, carica: 2, leg: 'CN⁻', nLeg: 4, dn: 8, geom: 'D4h', bassoSpin: true, pi: 'π-accettore forte', ibr: 'dsp² (interna)', omTot: 17, note: ['4d⁸ planare quadrata, diamagnetico', 'grande gap HOMO-LUMO per retrodonazione'] },
-    'Ni(CO)4': { formula: '[Ni(CO)₄]', metallo: 'Ni⁰', Zmet: 28, carica: 0, leg: 'CO', nLeg: 4, dn: 10, geom: 'Td', bassoSpin: false, pi: 'π-accettore forte', ibr: 'sp³', omTot: 16, note: ['d¹⁰, 18 elettroni (EAN), diamagnetico', 'retrodonazione Ni→π*(CO)'] },
+    'Ni(CN)4-2': { formula: '[Ni(CN)₄]²⁻', metallo: 'Ni²⁺', Zmet: 28, carica: 2, leg: 'CN⁻', nLeg: 4, dn: 8, geom: 'D4h', bassoSpin: true, pi: 'π-accettore (retrodonazione)', ibr: 'dsp² (interna)', omTot: 13, note: ['campo forte + planare quadrata → diamagnetico', 'retrodonazione dai d pieni ai π* del CN⁻'] },
+    'Pd(CN)4-2': { formula: '[Pd(CN)₄]²⁻', metallo: 'Pd²⁺', Zmet: 46, carica: 2, leg: 'CN⁻', nLeg: 4, dn: 8, geom: 'D4h', bassoSpin: true, pi: 'π-accettore forte', ibr: 'dsp² (interna)', omTot: 13, note: ['4d⁸ planare quadrata, diamagnetico', 'grande gap HOMO-LUMO per retrodonazione'] },
+    'Ni(CO)4': { formula: '[Ni(CO)₄]', metallo: 'Ni⁰', Zmet: 28, carica: 0, leg: 'CO', nLeg: 4, dn: 10, geom: 'Td', bassoSpin: false, pi: 'π-accettore forte', ibr: 'sp³', omTot: 13, note: ['d¹⁰, 18 elettroni (EAN), diamagnetico', 'retrodonazione Ni→π*(CO)'] },
     'Ag(CN)2-': { formula: '[Ag(CN)₂]⁻', metallo: 'Ag⁺', Zmet: 47, carica: 1, leg: 'CN⁻', nLeg: 2, dn: 10, geom: 'Dinfh', bassoSpin: false, pi: 'π-accettore assiale', ibr: 'sp', omTot: 11, note: ['4d¹⁰ lineare, diamagnetico', 'EAN = 50'] }
   };
   /** EAN (regola dei 18/effettivo): Z_met − carica + 2·n_leganti (donatori a 2 e⁻) */
