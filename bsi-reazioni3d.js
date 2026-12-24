@@ -85,7 +85,7 @@
     click_cuaac: { s: ['C#Cc1ccccc1', 'C#Cc1ccccc1', 'Cn1cc(-c2ccccc2)nn1'] },
     williamson: { s: ['CCO', 'CCO', 'CCOC'] },
     mitsunobu: { s: ['CCCO', 'CCCO', 'CCCOC(C)=O'] },
-    robinson: { s: ['CC(=O)CCC(=O)C', 'CC(=O)CCC(=O)C', 'O=C1CCCC=C1'] }
+    robinson: { s: ['O=CCCCC(=O)C', 'O=CCCCC(=O)C', 'O=C1CCCC=C1'] }
   };
 
   function perVisore(smi) {

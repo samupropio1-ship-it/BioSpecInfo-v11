@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v335';
+window.BSI_APP_VERSION='bsi-v336';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -5030,7 +5030,7 @@ var RXN = [
 {c:"cc",t:"Condensazione Aldolica",it:"aldol condensazione",fn:rAldol,d:"C–C via enolato. Catalisi acida/basica. Fondamentale in biosintesi (FAS, citrato sintasi).",cond:"NaOH aq. 10%, 0°C→RT; LDA, THF, −78°C per sterocontrollo"},
 {c:"cc",t:"Accoppiamento Suzuki-Miyaura",it:"suzuki accoppiamento",fn:rSuzuki,d:"Aril-boronico + Aril-X + Pd(0) → Biarile. Standard farmaceutica. Nobel 2010.",cond:"Pd(PPh₃)₄, K₂CO₃, DMF/H₂O, 80°C, 12h"},
 {c:"cc",t:"Reazione di Wittig",it:"wittig alchene carbonile",fn:rWittig,d:"Alchene da carbonile + ilide. Z/E controllabile. Nobel 1979. Variante HWE.",cond:"n-BuLi, THF, −78°C; HWE: NaH, toluene"},
-{c:"cc",t:"Diels-Alder [4+2]",it:"diels alder cicloaddizione",fn:rDA,d:"Cicloaddizione concertata. Stereospecifica endo/exo. 2 legami C–C, 4 stereocentri. Nobel 1950.",cond:"Termica 80-200°C; Lewis acid (BF₃) −78°C per e.e."},
+{c:"cc",t:"Diels-Alder [4+2]",it:"diels alder cicloaddizione",fn:rDA,d:"Cicloaddizione concertata. Stereospecifica endo/exo. 2 legami C–C, 4 stereocentri. Nobel 1950.",cond:"Termica 80-200°C; Lewis acid (BF₃) −78°C per accelerare ed aumentare l'endo-selettività"},
 {c:"cc",t:"Reazione di Grignard",it:"grignard organomagnesio",fn:rGrignard,d:"Organomagnesio: nucleofilo carbaninico. Aldeidi→2°alc, chetoni→3°alc. Nobel 1912.",cond:"Mg, Et₂O anidro; addizione a −78°C"},
 {c:"cc",t:"Accoppiamento di Heck",it:"heck palladio alchene",fn:rHeck,d:"Ar-X + alchene + Pd → Ar-alchene E-selettivo. Nobel 2010.",cond:"Pd(OAc)₂, PPh₃, Et₃N, DMF, 100°C"},
 {c:"cc",t:"Click Chemistry CuAAC",it:"click azide alchino",fn:rClick,d:"Azide + alchino → triazolo 1,4. Bioortogonale, >95% resa. Nobel 2022.",cond:"CuSO₄/ascorbato Na, H₂O/t-BuOH, RT"},
@@ -5049,7 +5049,7 @@ var RXN = [
 {c:"cc",t:"Tsuji-Trost Allilazione",it:"tsuji trost allile",fn:rTsuji,d:"π-allil-Pd + nucleofilo → prodotto allilato. Regio/stereoselettivo.",cond:"Pd(PPh₃)₄, THF, RT; ligante DPPBA per asimm."},
 {c:"cc",t:"Hiyama Coupling",it:"hiyama organosilano",fn:rHiyama,d:"Ar-X + R-SiR'₃ + Pd → Ar-R. Attivato da fluoruro (TASF).",cond:"Pd cat., TASF o CsF, THF, 60°C"},
 {c:"cc",t:"Pauson-Khand [2+2+1]",it:"pauson khand ciclopentenone",fn:rPauson,d:"Alchino + alchene + CO (da Co₂(CO)₈) → ciclopentenone.",cond:"Co₂(CO)₈, NMO, DCM, Δ"},
-{c:"cc",t:"Reazione di McMurry",it:"mcmurry accoppiamento",fn:rMcMurry,d:"2 carbonili + Ti → alchene. Elimina 2 molecole H₂O.",cond:"TiCl₃/LiAlH₄ o TiCl₄/Zn, THF, Δ"},
+{c:"cc",t:"Reazione di McMurry",it:"mcmurry accoppiamento",fn:rMcMurry,d:"2 carbonili + Ti → alchene. Rimuove i 2 atomi di O come ossido di Ti (deossigenazione riduttiva).",cond:"TiCl₃/LiAlH₄ o TiCl₄/Zn, THF, Δ"},
 {c:"cc",t:"Inserzione C-H con Rh",it:"rodio carbene inserzione",fn:rRhodiumCH,d:"α-diazo-chetone + Rh(II) → metallacarbene → ins. C-H.",cond:"Rh₂(OAc)₄ 1%, DCM, 40°C"},
 {c:"cc",t:"Reazione di Reformatsky",it:"reformatsky zinco",fn:rReformat,d:"α-bromoestere + Zn + aldeide → β-idrossiest. Chemoselettivo.",cond:"Zn, THF, 65°C; poi H₃O⁺"},
 {c:"cc",t:"Aldolo di Evans",it:"evans ossazolidinone",fn:rEvans,d:"Ossazolidinone chirale. Controllo diastereofaccia, d.r.>95:5.",cond:"n-Bu₂BOTf, Et₃N, DCM, −78°C"},
@@ -5087,7 +5087,7 @@ var RXN = [
 {c:"ox",t:"OsO₄ Diidrossilazione",it:"osmio diidrossilazione",fn:rCorey,d:"OsO₄ cat. + NMO: diidrossil. cis. AD-mix per asimm. (Nobel 2001).",cond:"OsO₄ 1%, NMO, acetone/H₂O, RT"},
 {c:"ox",t:"Wacker Ossidazione",it:"wacker palladio ossidazione",fn:rWacker,d:"Alchene terminale → metilchetone. PdCl₂/CuCl cat.",cond:"PdCl₂, CuCl, H₂O/DMF, 60°C, O₂"},
 {c:"ox",t:"Ossidazione Étard",it:"etard ossidazione metile",fn:rEtard,d:"CH₃ aromatico → ArCHO con CrO₂Cl₂. Selettivo.",cond:"CrO₂Cl₂, CS₂, 0°C"},
-{c:"ox",t:"Ossid. Rubottom (CF₃)",it:"ruppert prakash trifluorometil",fn:rRupert,d:"TMSCF₃ + TBAF cat. aggiunge CF₃ a carbonili.",cond:"TMSCF₃, TBAF cat., THF, −78°C"},
+{c:"ox",t:"Ruppert-Prakash (CF₃)",it:"ruppert prakash trifluorometil",fn:rRupert,d:"TMSCF₃ + TBAF cat. aggiunge CF₃ a carbonili.",cond:"TMSCF₃, TBAF cat., THF, −78°C"},
 {c:"ox",t:"Epossidazione semplice",it:"mcpba epossidazione",fn:rEpoxidSimple,d:"Alchene + mCPBA → epossido (senza chiralità). Stereospecifica cis.",cond:"mCPBA, DCM, 0°C→RT"},
 {c:"ox",t:"Reazione di Dakin",it:"dakin idrossil ossidazione",fn:rDakin,d:"ArCHO → ArOH con H₂O₂/NaOH. Tipo Baeyer-Villiger su aldeide.",cond:"H₂O₂ 30%, NaOH, H₂O, RT"},
 {c:"ox",t:"Ossidazione KMnO₄",it:"permanganato ossidazione",fn:function(){return _w(_l(14,58,34,44)+_d(34,44,66,44)+_l(66,44,86,58)+_plus(104,58)+_t(132,50,'KMnO₄',CA,11)+_epa(66,44,132,50)+_a(165,314,58,'KMnO₄ conc.','H₂SO₄, Δ')+_l(322,58,342,44)+_d(342,44,362,28,CO)+_t(368,23,'O',CO,12)+_l(362,28,350,44)+_t(347,50,'OH',CO,10)+_plus(380,58)+_t(408,50,'CO₂',CK,11)+_t(260,106,'KMnO₄ clivaggio alchene → 2 acidi carbossilici',CK,8));},d:"Clivaggio ossidativo alchene con KMnO₄ conc. Blando: diolo.",cond:"KMnO₄ conc., H₂SO₄ (clivaggio); KMnO₄ dil. 0°C (diolo)"},
@@ -5120,7 +5120,7 @@ var RXN = [
 {c:"aro",t:"Formilazione Vilsmeier-Haack",it:"vilsmeier formilazione",fn:rVilsmeier,d:"SEAr con ione iminio (DMF/POCl₃). Areni e⁻-ricchi.",cond:"DMF/POCl₃ 1:1, 0°C→60°C"},
 {c:"aro",t:"Gattermann-Koch Formilaz.",it:"gattermann formilazione co",fn:rFormylation,d:"ArH + CO/HCl + AlCl₃ → ArCHO. Alternativa a Vilsmeier.",cond:"CO+HCl, AlCl₃, 50atm, DCM"},
 {c:"aro",t:"Rearrangiamento di Fries",it:"fries riarrangiamento",fn:rFries,d:"Aril estere + AlCl₃ → o/p-idrossichetone. Foto-Fries con hν.",cond:"AlCl₃, Δ (or hν per foto-Fries)"},
-{c:"aro",t:"Idrossimetilazione (Mannich ar.)",it:"mannich aromatico",fn:rCH2O,d:"Fenolo + CH₂O + amine → o-aminometil-fenolo.",cond:"H₂SO₄, HNO₃, HCHO, 0°C"},
+{c:"aro",t:"Idrossimetilazione (Mannich ar.)",it:"mannich aromatico",fn:rCH2O,d:"Fenolo + CH₂O + amine → o-aminometil-fenolo.",cond:"R₂NH, HCHO, AcOH (o EtOH), RT"},
 {c:"aro",t:"Reimer-Tiemann",it:"reimer tiemann formilazione fenolo",fn:rReimer,d:"Fenolato + CHCl₃/NaOH → salicilaldeide. Via diclorocarbene.",cond:"NaOH aq., CHCl₃, 60-70°C"},
 {c:"aro",t:"Kolbe-Schmitt",it:"kolbe schmitt salicilato",fn:rKolbe,d:"Fenolato + CO₂ → acido salicilico. Aspirina precursore.",cond:"CO₂, 120-150°C, 5-6 atm"},
 {c:"aro",t:"Pictet-Spengler",it:"pictet spengler isochinoline",fn:rPictet,d:"β-arilammina + aldeide + H⁺ → isochinoline. Biosintesi alcaloidi.",cond:"HCl, Δ; o AcOH cat."},
@@ -5132,7 +5132,7 @@ var RXN = [
 {c:"rar",t:"Riarrangiamento di Hofmann",it:"hofmann ammide ammina",fn:rHofmann,d:"Ammide primaria→ammina primaria + CO₂. Perde 1C.",cond:"Br₂, NaOH aq., 0°C→RT"},
 {c:"rar",t:"Riarrangiamento di Wolff",it:"wolff diazo chetene",fn:rWolff,d:"α-diazo-chetone → chetene → acido (Arndt-Eistert: +1C).",cond:"hν 350nm; o Ag₂O, Et₃N; poi H₂O"},
 {c:"rar",t:"Riarrangiamento di Pinacol",it:"pinacol riarrangiamento",fn:rPinacol,d:"1,2-diolo → chetone via carbocatione + migrazione 1,2.",cond:"H₂SO₄ dil., EtOH, Δ"},
-{c:"rar",t:"Riarrangiamento di Schmidt",it:"schmidt acido ammide",fn:function(){return _w(_ch(14,58,3)+_d(56,48,76,28,CO)+_t(82,23,'O',CO,12)+_l(56,48,44,64)+_t(52,70,'OH',CO,10)+_plus(100,58)+_t(130,50,'HN₃/H⁺',CX,10)+_epa(52,70,130,50)+_a(160,315,58,'H₂SO₄','Δ')+_ch(322,58,3)+_d(364,48,384,28,CO)+_t(390,23,'O',CO,12)+_l(364,48,350,64)+_t(357,70,'NH',CN,10)+_l(370,64,394,58)+_t(260,106,'Acido + HN₃ → ammide (Schmidt)',CK,8));},d:"Acido + HN₃ + H⁺ → ammide (via isocianato). Simile a Curtius.",cond:"NaN₃, H₂SO₄ conc., Δ; o TMSN₃"},
+{c:"rar",t:"Riarrangiamento di Schmidt",it:"schmidt acido ammina",fn:function(){return _w(_ch(14,58,3)+_d(56,48,76,28,CO)+_t(82,23,'O',CO,12)+_l(56,48,44,64)+_t(52,70,'OH',CO,10)+_plus(100,58)+_t(130,50,'HN₃/H⁺',CX,10)+_epa(52,70,130,50)+_a(160,315,58,'H₂SO₄','Δ')+_ch(322,58,2)+_t(362,58,'NH₂',CN,11)+_t(260,106,'Acido + HN₃ → ammina + CO₂ (Schmidt)',CK,8));},d:"Acido + HN₃ + H⁺ → ammina (via isocianato). Simile a Curtius.",cond:"NaN₃, H₂SO₄ conc., Δ; o TMSN₃"},
 {c:"rar",t:"Riarrangiamento di Curtius",it:"curtius isocianato",fn:rCurtius,d:"Acil-azide → isocianato + N₂ → ammina (via idrolisi).",cond:"DPPA, Et₃N, toluene, 0°C→80°C"},
 {c:"rar",t:"Riarrangiamento di Favorskii",it:"favorskii chetone ciclico",fn:rFavorskii,d:"α-alogenochetone + NaOH → acido carbossilico (via ciclopropanone).",cond:"NaOH o NaOMe, MeOH, RT"},
 {c:"rar",t:"Arndt-Eistert (Omologazione)",it:"arndt eistert omologazione",fn:rArndt,d:"α-diazo-chetone + hν/Ag → chetene → acido (+1C). Omologa RCOOH.",cond:"hν o Ag₂O, Δ; poi H₂O o ROH"},
@@ -5180,7 +5180,7 @@ var RXN = [
 {c:"asy",t:"Organocatalisi L-Prolina",it:"prolina organocatalisi aldol",fn:rProline,d:"L-Pro (20%) catalizza aldol, Mannich, Michael. e.e.>80%.",cond:"L-Pro 20%, DMSO o H₂O, RT, 24-72h"},
 {c:"asy",t:"ATH Transfer Idrogenaz.",it:"ath noyori trasferimento idruro",fn:rATHB,d:"Chetoni → alcoli con [Ru-TsDPEN]/HCO₂H. Noyori 1995.",cond:"[Ru(η⁶-Ts-DPEN)], HCO₂H/Et₃N 5:2, RT"},
 {c:"asy",t:"Sharpless Diidrossilazione",it:"sharpless osmio asimmetrica",fn:rCorey,d:"OsO₄/AD-mix: diidrossil. asimm. alcheni. e.e.>95%. Nobel 2001.",cond:"AD-mix α/β, MeSO₂NH₂, t-BuOH/H₂O, 0°C"},
-{c:"asy",t:"DKR Risoluzione Cin. Dinam.",it:"dkr risoluzione cinetica",fn:rDKR,d:"Racemizzazione enzimatica + risoluzione cinematica → enantiopuro.",cond:"Enzima lipasi + cat. chim. (Ru), RT"},
+{c:"asy",t:"DKR Risoluzione Cin. Dinam.",it:"dkr risoluzione cinetica",fn:rDKR,d:"Racemizzazione chimica (Ru) + risoluzione cinetica enzimatica (lipasi) → enantiopuro.",cond:"Enzima lipasi + cat. chim. (Ru), RT"},
 {c:"asy",t:"Trost Allilazione Asimm.",it:"trost allilazione palladio",fn:rTrost,d:"π-allil-Pd + Nu con ligante DPPBA chirale.",cond:"Pd₀ cat., DPPBA, BSA, dioxane, RT"},
 {c:"asy",t:"Crimmins Tiazolidintione",it:"crimmins aldolo chirale",fn:rCrimmins,d:"N-acil-tiazolidintione ausiliare chirale. Aldolo sin/anti controllato.",cond:"TiCl₄, (−)-sparteine, DCM, −78°C"},
 // ── Organometallics ────────────────────────────────────────────────
@@ -5198,11 +5198,11 @@ var RXN = [
 {c:"het",t:"Paal-Knorr Furano/Pirrolo",it:"paal knorr furano pirrolo",fn:rPyrrSynt,d:"1,4-diketone + H⁺→furano; + RNH₂→pirrolo N-alchilato.",cond:"AcOH/P₂O₅ (furano); RNH₂, AcOH (pirrolo)"},
 {c:"het",t:"Biginelli DHPM",it:"biginelli diidropirimidinone",fn:rBiginelli,d:"MCR: aldeide + 1,3-dicarbonile + urea → DHPM biologicamente attivi.",cond:"HCl o p-TsOH cat., EtOH, reflux"},
 {c:"het",t:"Staudinger β-Lattame",it:"staudinger beta lattame",fn:function(){return _w(_d(14,58,54,58,LN)+_l(14,58,8,70)+_plus(76,58)+_l(100,58,120,46)+_d(120,46,140,28,CO)+_t(146,23,'O',CO,12)+_l(120,46,126,62)+_epa(126,62,156,70)+_a(165,315,58,'[2+2] chetene+immina','DCM, −78°C→RT')+_l(322,68,352,68)+_l(352,68,372,48)+_l(322,68,342,48)+_l(342,48,372,48)+_d(342,48,372,48,CO)+_t(390,48,'O',CO,12)+_t(260,106,'β-lattame [2+2] · Base antibiotici penicilline',CK,8));},d:"Chetene + immina → β-lattame. Base strutturale penicilline e cefalosporine.",cond:"Chetene, Et₃N, DCM, −78°C→RT"},
-{c:"het",t:"Sintesi di Skraup (Chinoline)",it:"skraup chinolina sintesi",fn:rQuinoline,d:"Ar-NH₂ + glicerolo + H₂SO₄ → chinolina. Classi ca (Skraup 1881).",cond:"Glicerolo, H₂SO₄, FeSO₄ ossidante, Δ"},
+{c:"het",t:"Sintesi di Skraup (Chinoline)",it:"skraup chinolina sintesi",fn:rQuinoline,d:"Ar-NH₂ + glicerolo + H₂SO₄ → chinolina. Classi ca (Skraup 1881).",cond:"Glicerolo, H₂SO₄, nitrobenzene ossidante, FeSO₄ moderatore, Δ"},
 {c:"het",t:"Pictet-Spengler Isochinoline",it:"pictet spengler isochinolina",fn:rPictet,d:"β-arilammina + RCHO + H⁺ → isochinoline. Biosintesi alcaloidi.",cond:"HCl, Δ; o AcOH cat., RT"},
 {c:"het",t:"Bischler-Napieralski",it:"bischler napieralski isochinolina",fn:rBischler,d:"β-arilammina + cloruro acilico + P₂O₅ → 3,4-DH-isochinoline.",cond:"P₂O₅ o PPA, Δ, 140°C"},
 {c:"het",t:"Sintesi Imidazoli",it:"imidazolo sintesi",fn:rImidazole,d:"α-amminocarbonile + RCHO + NH₃ → imidazolo. Varianti diverse.",cond:"HCl, MeOH, RT o reflux"},
-{c:"het",t:"Sintesi Pirroli (van Leusen)",it:"pirrolo sintesi",fn:function(){return _w(_t(60,44,'TosMIC (p-Tos-CH₂NC)',CA,10)+_plus(130,58)+_t(162,50,'R-CHO',CO,11)+_t(162,66,'+ K₂CO₃',CA,9)+_epa(162,50,130,50)+_a(196,314,58,'K₂CO₃, MeOH','RT, van Leusen')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,364,76)+_l(364,76,340,76)+_l(340,76,322,58)+_t(350,62,'N',CN,10)+_t(374,64,'H',LN,10)+_t(260,106,'van Leusen (TosMIC + aldeide → pirrolo)',CK,8));},d:"TosMIC + aldeide + K₂CO₃ → pirrolo N-non-sostituito (van Leusen).",cond:"K₂CO₃, MeOH, RT"},
+{c:"het",t:"Sintesi Pirroli (van Leusen)",it:"pirrolo sintesi",fn:function(){return _w(_t(60,44,'TosMIC (p-Tos-CH₂NC)',CA,10)+_plus(130,58)+_t(162,50,'CH₂=CHZ',CC,10)+_t(162,66,'(Z = EWG)',CA,9)+_epa(162,50,130,50)+_a(196,314,58,'K₂CO₃, MeOH','RT, van Leusen')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,364,76)+_l(364,76,340,76)+_l(340,76,322,58)+_t(350,62,'N',CN,10)+_t(374,64,'H',LN,10)+_t(260,106,'van Leusen (TosMIC + alchene e⁻-pov. → pirrolo)',CK,8));},d:"TosMIC + accettore di Michael (alchene e⁻-povero) + base → pirrolo N-non-sostituito (van Leusen).",cond:"K₂CO₃, MeOH, RT"},
 {c:"het",t:"Formazione Furano da Zuccheri",it:"furano zucchero pentoso",fn:rFuranRing,d:"Pentosi → furfurale → furaniche. Acido catalizzato.",cond:"H₂SO₄, Δ, pirolisi"},
 {c:"het",t:"Lattamizzazione",it:"beta lattame formazione",fn:rLactam,d:"ω-amino-acido → β/γ/δ-lattame. Ciclizzazione intramolecolare.",cond:"Δ o DCC (per piccoli anelli), DCM"},
 {c:"het",t:"Lattonizzazione",it:"lattone formazione ciclica",fn:rLacton,d:"Idrossi-acido → lattone. γ/δ facilmente. β con cat.",cond:"H⁺ cat. (spontaneo per γ/δ); DCC per β"},
@@ -5273,7 +5273,7 @@ var RXN = [
 {c:"het",t:"Sintesi Imidazolo (Debus-Radzisz.)",it:"debus radziszewski imidazolo",fn:function(){return _w(_d(14,48,34,28,CO)+_t(40,23,'O',CO,12)+_l(14,48,8,62)+_plus(68,58)+_d(88,48,108,28,CO)+_t(114,23,'O',CO,12)+_l(88,48,82,62)+_plus(132,58)+_t(158,50,'NH₃',CN,11)+_ca(40,28,108,28)+_a(190,316,58,'NH₄OAc, AcOH','reflux')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,362,76)+_l(362,76,338,76)+_l(338,76,322,58)+_t(344,60,'N',CN,10)+_t(364,62,'N',CN,10)+_t(260,106,'Debus-Radziszewski: 1,2-dicarbonile → imidazolo',CK,8));},d:"1,2-dicarbonile + NH₃ (2 eq.) → imidazolo. Semplice, alta resa.",cond:"NH₄OAc, AcOH, reflux, 2-4h"},
 {c:"het",t:"Sintesi Tiofene (Paal-Knorr)",it:"paal knorr tiofene zolfo",fn:function(){return _w(_ch(14,58,2)+_d(36,48,56,28,CO)+_t(62,23,'O',CO,12)+_ch(56,58,2)+_d(78,48,98,28,CO)+_t(104,23,'O',CO,12)+_ca(56,28,78,48)+_a(118,314,58,'P₂S₅ o Lawesson','toluene, Δ')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,378,58)+_l(378,58,366,76)+_l(366,76,340,76)+_l(340,76,322,58)+'<path d="M 338,76 Q 350,92 362,76" fill="none" stroke="'+CA+'" stroke-width="1.5"/>'+_t(350,64,'S',CA,12)+_t(260,106,'Paal-Knorr tiofene: 1,4-dicarbonile + P₂S₅',CK,8));},d:"1,4-dicarbonile + P₂S₅ o Lawesson → tiofene (S invece di O/N del furano/pirrolo).",cond:"P₂S₅ o Lawesson, toluene, Δ"},
 {c:"het",t:"Sintesi Ossazolo",it:"ossazolo sintesi robinson gabriel",fn:function(){return _w(_l(14,54,34,38)+_d(34,38,54,20,CO)+_t(60,15,'O',CO,12)+_l(34,38,22,54)+_t(20,60,'NH',CN,10)+_plus(68,58)+_d(88,48,108,28,CO)+_t(114,23,'O',CO,12)+_l(108,48,102,62)+_ca(54,20,108,28)+_a(148,316,58,'P₂O₅','Δ, ciclizzazione')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,362,76)+_l(362,76,338,76)+_l(338,76,322,58)+'<path d="M 354,76 Q 360,86 368,76" fill="none" stroke="'+CO+'" stroke-width="1.5"/>'+_t(344,60,'N',CN,10)+_t(364,60,'O',CO,10)+_t(260,106,'Sintesi ossazolo (Robinson-Gabriel)',CK,8));},d:"β-amminochetone → ossazolo con P₂O₅ o POCl₃. Utile in sintesi di farmaci e aminoacidi.",cond:"P₂O₅ o POCl₃, Δ; o BOP-Cl"},
-{c:"het",t:"Sintesi di van Leusen (pirroli)",it:"van leusen tosmic pirrolo",fn:function(){return _w(_t(60,44,'TosMIC',CA,10)+_plus(128,58)+_t(162,50,'R-CHO',CO,11)+_t(162,66,'+ K₂CO₃',CA,9)+_ca(162,50,128,50)+_a(196,314,58,'K₂CO₃, MeOH','RT')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,364,76)+_l(364,76,340,76)+_l(340,76,322,58)+_t(350,62,'N',CN,10)+_t(374,64,'H',LN,10)+_t(260,106,'van Leusen: TosMIC+aldeide → 1H-pirrolo',CK,8));},d:"TosMIC (p-Toluensulfonilmetilisocianuro) + aldeide + K₂CO₃ → 1H-pirrolo non-N-sostituito.",cond:"K₂CO₃, MeOH, RT, 2-4h"},
+{c:"het",t:"Sintesi di van Leusen (pirroli)",it:"van leusen tosmic pirrolo",fn:function(){return _w(_t(60,44,'TosMIC',CA,10)+_plus(128,58)+_t(162,50,'CH₂=CHZ',CC,10)+_t(162,66,'(Z = EWG)',CA,9)+_ca(162,50,128,50)+_a(196,314,58,'K₂CO₃, MeOH','RT')+_l(322,58,340,44)+_l(340,44,360,44)+_l(360,44,376,58)+_l(376,58,364,76)+_l(364,76,340,76)+_l(340,76,322,58)+_t(350,62,'N',CN,10)+_t(374,64,'H',LN,10)+_t(260,106,'van Leusen: TosMIC + alchene e⁻-pov. → 1H-pirrolo',CK,8));},d:"TosMIC (p-Toluensulfonilmetilisocianuro) + accettore di Michael (alchene e⁻-povero) + base → 1H-pirrolo non-N-sostituito; con un'aldeide darebbe un ossazolo.",cond:"K₂CO₃, MeOH, RT, 2-4h"},
 {c:"het",t:"Sintesi Triazina (Cyanurazione)",it:"triazina simmetrica trimerizzazione",fn:function(){return _w(_3(14,58,54,58)+_t(66,50,'CN',CN,12)+_ca(66,50,108,50)+_a(108,296,58,'HCl cat.','Δ o acido Lewis')+_l(322,54,342,34)+_l(342,34,362,54)+_l(362,54,374,74)+_l(374,74,354,90)+_l(354,90,330,74)+_l(330,74,322,54)+_t(348,62,'N',CN,10)+_t(362,74,'N',CN,10)+_t(334,74,'N',CN,10)+_t(260,106,'Trimerizzazione nitrili → 1,3,5-triazina',CK,8));},d:"Trimerizzazione di nitrili con acido → simm-triazina. Industriale per melamina (da HCN).",cond:"HCl cat., Δ; o zeolita, Lewis acid"},
 ,{c:"het",n:"Sintesi di Hantzsch (1,4-DHP)",en:"Hantzsch dihydropyridine",d:"β-chetoestere + aldeide + NH₃ → 1,4-diidropiridina. Base di farmaci Ca-antagonisti (nifedipina, amlodipina).",svg:function(){return _w(_t(70,38,"2 β-chetoestere",CK,9)+_t(70,55,"+ RCHO + NH₃",CK,9)+_a(138,295,59,"NH₄OAc","EtOH Δ")+_h(360,59,32,CF)+_t(360,59,"N",CN,11)+_t(360,41,"H",CN,9)+_l(328,59,295,59,CF,2)+_t(283,59,"EtOOC",LN,8)+_l(392,59,424,59,CF,2)+_t(440,59,"COOEt",LN,8)+_t(260,98,"MCR Hantzsch · 1,4-DHP → nifedipina (Ca-antag.) · Ossidazione → piridina",CK,8)+"");},cond:"NH₄OAc · EtOH · 60-80°C"}
 ,{c:"het",n:"Sintesi Skraup (Chinolina)",en:"Skraup quinoline synthesis",d:"Anilina + glicerolo + H₂SO₄ → chinolina. Metodo classico per azine N a 6 termini.",svg:function(){return _w(_h(75,59,26,LN)+_t(75,59,"NH₂",CN,9)+_plus(112,59)+_t(148,55,"HOCH₂CHOH",CA,8)+_t(148,70,"CH₂OH",CA,8)+_a(215,365,59,"H₂SO₄","As₂O₅ Δ")+_h(365,59,28,LN)+_l(393,59,418,59,LN,2)+_h(442,59,24,LN)+_t(418,47,"N",CN,11)+_t(260,98,"Prodotto: chinolina. Clorochina, meflochina (antimalarici). Combes: β-dich. + anilina.",CK,8)+"");},cond:"H₂SO₄ conc. · nitrobenzene ossidante · 150°C"}
@@ -6775,7 +6775,7 @@ lip: [
     smi_cis:"CCCCCCCC/C=C\\CCCCCCCC(=O)O",
     config:"C18:1, doppio legame in posizione Δ9 (tra C9 e C10), configurazione cis (Z). La notazione n-9 = doppio legame a 9 C dall'estremità ω.",
     nomenclatura:"Il doppio legame cis in Δ9 produce un angolo di ~30° nella catena → impedisce l'impaccamento stretto → abbassa il punto di fusione (circa 13-16°C vs 69°C dell'acido stearico C18:0). In forma trans: acido elaidinico (trans-Δ9-ottadecenoico) — presente nei grassi idrogenati industriali, dannoso per salute cardiovascolare.",
-    biosintesi:"Acido stearico (C18:0) →(SCD1/SCD2: stearoil-CoA desaturasi, centro a due ferri non-eme, O₂, NADH)→ Acido oleico (C18:1 Δ9). SCD1 è regolata da insulina, glucosio e dieta. I mammiferi non possono introdurre doppi legami a ω dell'Δ9 → gli acidi grassi ω-3 (Δ12, Δ15) sono essenziali (derivano da alimenti: pesce, lino, noci).",
+    biosintesi:"Acido stearico (C18:0) →(SCD1/SCD2: stearoil-CoA desaturasi, centro a due ferri non-eme, O₂, NADH)→ Acido oleico (C18:1 Δ9). SCD1 è regolata da insulina, glucosio e dieta. I mammiferi non possono introdurre doppi legami a ω dell'Δ9 → gli acidi grassi ω-6 (Δ12) e ω-3 (Δ15) sono essenziali (derivano da alimenti: pesce, lino, noci).",
     funzioni:"Acido grasso più abbondante nell'olio d'oliva (~70-80%). Migliora il profilo lipidico (aumenta HDL relativo a LDL). Componente strutturale di molti trigliceridi e fosfolipidi di membrana. Fonte di energia: con i rapporti P/O moderni (2,5 per NADH, 1,5 per FADH₂) l'ossidazione completa dà circa 118,5 ATP per mole (8 cicli di β-ossidazione, uno con un passo di isomerasi che salta una FAD-deidrogenasi, più 9 acetil-CoA nel ciclo di Krebs, meno 2 per l'attivazione); con i vecchi rapporti 3 e 2 si arrivava a circa 144–146.",
     col:"#0d1522" },
 
@@ -6794,7 +6794,7 @@ lip: [
     smi:"CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
     config:"Struttura steroidea: 4 anelli fusi (3 cicloesan + 1 ciclopentan — nucleo ciclopentano-peridrofenantrene). OH in 3β. 8 centri chirali. Doppio legame Δ5.",
     nomenclatura:"NOMENCLATURA STEROIDEA: l'anello A (con OH-3β) è il primo, poi B, C (6-membered), D (5-membered, con catena laterale). La numerazione segue convenzione IUPAC specifica per steroidi. Il colesterolo è il progenitore di tutti gli steroidi (ormoni steroidei, acidi biliari, vitamina D3). Il prefisso 'coles-' indica 27 C totali.",
-    biosintesi:"VIA DEL MEVALONATO (MVA): Acetil-CoA×2 →(tiolasi)→ Acetoacetil-CoA →(HMG-CoA sintasi)→ HMG-CoA →(HMG-CoA reduttasi, NADPH×2 — enzima target delle statine)→ Mevalonato →(6 step, ATP)→ Isopentenil-pirofosfato (IPP) →(condensa IPP)→ Squalene (C30) →(squalene monoossigenasi + lanosterolo ciclasi)→ Lanosterolo →(19 step)→ Colesterolo.",
+    biosintesi:"VIA DEL MEVALONATO (MVA): Acetil-CoA×2 →(tiolasi)→ Acetoacetil-CoA →(HMG-CoA sintasi)→ HMG-CoA →(HMG-CoA reduttasi, NADPH×2 — enzima target delle statine)→ Mevalonato →(3 step, ATP)→ Isopentenil-pirofosfato (IPP) →(condensa IPP)→ Squalene (C30) →(squalene monoossigenasi + lanosterolo ciclasi)→ Lanosterolo →(19 step)→ Colesterolo.",
     funzioni:"Componente strutturale essenziale delle membrane eucariotiche: regola la fluidità della membrana a doppio strato (si inserisce tra le catene aciliche dei fosfolipidi). Precursore degli ormoni steroidei (cortisolo, aldosterone, testosterone, estrogeni, progesterone), degli acidi biliari (digestione dei grassi), e della vitamina D3. Recettore LDL. Trasporto: LDL (porta colesterolo ai tessuti), HDL (ritiro dai tessuti periferici verso il fegato = trasporto inverso).",
     col:"#e65100" },
 
@@ -7122,7 +7122,7 @@ var BIO_POLY_NEW = [
     smi_unit:"OS(=O)(=O)N[C@H]1C(O)O[C@H](COS(=O)(=O)O)[C@@H](O[C@@H]2O[C@@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]2OS(=O)(=O)O)[C@@H]1O",
     config:"Unità ripetente: IdoA(2S)-α1,4-GlcNS(6S). 2-3 solfati per disaccaride. Il grado di solfatazione (GS) medio è ~2.7 gruppi solfato/disaccaride — uno dei biopolimeri con la più alta densità di carica negativa.",
     nomenclatura:"L'eparina commerciale è un mix eterogeneo di catene di diversa lunghezza (peso medio 12-15 kDa). L'ENOXAPARINA e le altre eparine a basso PM (LMWH, ~4.5 kDa) sono prodotte per depolimerizzazione chimica o enzimatica e hanno un profilo farmacocinetico più predicibile. La sequenza pentasaccaridica attiva (nel fondaparinux: GlcNS(6S)-GlcA-GlcNS(3,6S)-IdoA(2S)-GlcNS(6S)) — questa è la forma sintetica pura commercialmente disponibile.",
-    biosintesi:"La sintesi dell'eparina/eparansolfato avviene nel Golgi: catena di eparansolfato 'madre' →(epimerasi C5: GlcA → IdoA)→ parziale epimerizzazione →(sulfotransferasi: 2-O-ST, 6-O-ST, 3-O-ST, N-ST)→ solfatazione progressiva. L'NDST (N-desulfatasi/N-sulfotransferasi) è il primo enzima modificante. La solfatazione è irreversibile e produce il pattern eterogeneo tipico dei GAG naturali.",
+    biosintesi:"La sintesi dell'eparina/eparansolfato avviene nel Golgi: catena di eparansolfato 'madre' →(epimerasi C5: GlcA → IdoA)→ parziale epimerizzazione →(sulfotransferasi: 2-O-ST, 6-O-ST, 3-O-ST, N-ST)→ solfatazione progressiva. L'NDST (N-deacetilasi/N-sulfotransferasi) è il primo enzima modificante. La solfatazione è irreversibile e produce il pattern eterogeneo tipico dei GAG naturali.",
     funzioni:"ANTICOAGULAZIONE: l'eparina attiva l'antitrombina III (AT-III) che inibisce la trombina (FIIa) e il fattore Xa. Uso clinico: prevenzione e trattamento della trombosi venosa profonda e dell'embolia polmonare; nella coagulazione intravascolare disseminata solo in casi selezionati a prevalenza trombotica (rischio di sanguinamento). FARMACOCINETICO: eparina non frazionata (UFH) per via IV in ospedale; LMWH (enoxaparina, nadroparina) SC sia in profilassi sia in terapia, a dosi diverse. FONDAPARINUX: pentasaccaride sintetico anti-Xa puro. ANTIDOTO: solfato di protamina (proteina basica che neutralizza l'eparina non frazionata; neutralizza solo in parte le LMWH e NON il fondaparinux).",
     col:"#c62828" },
 
@@ -18167,7 +18167,7 @@ window.ANIMATED_MECHANISMS = [
       {label:'Carbocatione 2° (più stabile)',desc:'Si forma preferenzialmente il carbocatione secondario sul C centrale (CH₃-CH⁺-CH₃) invece del primario. La stabilità determina il percorso.',color:'#D97706',reagent:'CH₃-CH⁺-CH₃ (2° carbocatione)',arrow:'Carbocatione 2° >> 1°: guida la regiochimia'},
       {label:'Attacco di Br⁻',desc:'Il Br⁻ attacca il carbocatione formando il prodotto Markovnikov: 2-bromopropano. Il prodotto anti-Markovnikov (1-bromopropano) non si forma.',color:'#1565C0',reagent:'CH₃-CHBr-CH₃ (Markovnikov)',arrow:'Br attacca il C con carica positiva'},
     ],
-    keypoints:['Meccanismo ionico: attacco elettrofilo (H⁺) → carbocatione → attacco nucleofilo (Br⁻)','Regola di Markovnikov: H al C più idrogeno, X al C più sostituito','La stabilità del carbocatione determina la regioselezione','Anti-Markovnikov si ottiene con radicali liberi (HBr + luce/perossidi)','Addizione syn se si usa Br₂ via bromo-onio (addizione anti)'],
+    keypoints:['Meccanismo ionico: attacco elettrofilo (H⁺) → carbocatione → attacco nucleofilo (Br⁻)','Regola di Markovnikov: H al C più idrogeno, X al C più sostituito','La stabilità del carbocatione determina la regioselezione','Anti-Markovnikov si ottiene con radicali liberi (HBr + luce/perossidi)','Addizione anti se si usa Br₂ via ione bromonio'],
     svgData:'MARK',
   },
   {
@@ -18365,7 +18365,7 @@ steps:[
 {label:'Stato di transizione concertato',desc:'I tre eventi avvengono simultaneamente: rottura C-H, formazione \u03c0, rottura C-X. Nessun intermedio. Il TS ha carattere di ciclobuttadiene lineare a 4 centri.',color:'#D97706',reagent:'[Base\u00b7\u00b7\u00b7H\u00b7\u00b7\u00b7C=C\u00b7\u00b7\u00b7Br]\u207b',arrow:'Processo concertato: 3 legami si rompono/formano insieme'},
 {label:'Alchene + prodotti',desc:'Si forma l\'alchene pi\u00f9 sostituito (Zaitsev). Con base ingombrata (t-BuOK) prevale il prodotto meno sostituito (Hofmann).',color:'#1565C0',reagent:'CH\u2082=CH-R + Base-H + Br\u207b',arrow:'Zaitsev: prodotto pi\u00f9 stabile; Hofmann: prodotto pi\u00f9 accessibile'},
 ],
-keypoints:['v = k[substrato][base] — ordine 2','Anti-periplanarит\u00e0 obbligatoria (diedro H-C-C-X = 180\u00b0)','Zaitsev: prodotto pi\u00f9 sostituito (base piccola)','Hofmann: prodotto meno sostituito (base ingombrata come t-BuOK)','Stereospecifica: cis/trans dipende dalla geometria del substrato']},
+keypoints:['v = k[substrato][base] — ordine 2','Anti-periplanarit\u00e0 obbligatoria (diedro H-C-C-X = 180\u00b0)','Zaitsev: prodotto pi\u00f9 sostituito (base piccola)','Hofmann: prodotto meno sostituito (base ingombrata come t-BuOK)','Stereospecifica: cis/trans dipende dalla geometria del substrato']},
 
 // ── SEAr NITRAZIONE ───────────────────────────────────────────────
 {id:'sear_nitration',name:'SEAr — Nitrazione del Benzene',cat:'Aromatica',
@@ -18392,8 +18392,8 @@ keypoints:['Meccanismo AN: attacco nucleofilo \u2192 protonazione','C=O di aldei
 desc:'PCC (piridiniumclorocromato) ossida gli alcoli primari ad aldeidi (non oltre ad acido) e gli alcoli secondari a chetoni. Cromato organico in ambiente anidro.',
 steps:[
 {label:'Formazione del cromato estere',desc:'L\'alcol reagisce con il Cr(VI) del PCC formando un estere cromato intermedio. Il Cr si lega all\'O dell\'alcol.',color:'#DC2626',reagent:'R-CH\u2082OH + Cr(VI) \u2192 R-CH\u2082-O-CrO\u2083H',arrow:'Esterificazione del Cr: O dell\'alcol si lega al Cr'},
-{label:'Eliminazione del proton\u0435 alfa (\u03b2-eliminazione sul Cr)',desc:'Il protone \u03b1 (sull\'C adiacente all\'O) viene eliminato insieme all\'O-Cr. Si forma il doppio legame C=O e il Cr si riduce da +6 a +4.',color:'#D97706',reagent:'R-CH\u2082-O-CrO\u2083H \u2192 R-CHO + H-CrO\u2083\u207b',arrow:'Eliminazione sincronata: H\u03b1 parte con O-Cr \u2192 C=O'},
-{label:'Prodotto: aldeide o chetone',desc:'Alcol 1\u00b0 \u2192 aldeide (PCC non ossida oltre in assenza di acqua). Alcol 2\u00b0 \u2192 chetone. Alcol 3\u00b0 non viene ossidato.',color:'#0d1522',reagent:'1\u00b0: R-CHO; 2\u00b0: R-CO-R\u2019; 3\u00b0: no reazione',arrow:'PCC: 1\u00b0\u2192aldeid\u0435; 2\u00b0\u2192chetone; in DCM anidro'},
+{label:'Eliminazione del protone alfa (\u03b2-eliminazione sul Cr)',desc:'Il protone \u03b1 (sull\'C adiacente all\'O) viene eliminato insieme all\'O-Cr. Si forma il doppio legame C=O e il Cr si riduce da +6 a +4.',color:'#D97706',reagent:'R-CH\u2082-O-CrO\u2083H \u2192 R-CHO + H-CrO\u2083\u207b',arrow:'Eliminazione sincronata: H\u03b1 parte con O-Cr \u2192 C=O'},
+{label:'Prodotto: aldeide o chetone',desc:'Alcol 1\u00b0 \u2192 aldeide (PCC non ossida oltre in assenza di acqua). Alcol 2\u00b0 \u2192 chetone. Alcol 3\u00b0 non viene ossidato.',color:'#0d1522',reagent:'1\u00b0: R-CHO; 2\u00b0: R-CO-R\u2019; 3\u00b0: no reazione',arrow:'PCC: 1\u00b0\u2192aldeide; 2\u00b0\u2192chetone; in DCM anidro'},
 ],
 keypoints:['PCC, PDC, Swern, Dess-Martin: ossidano alcoli a carbonili','PCC: alcol 1\u00b0 \u2192 aldeide (non va oltre ad acido, ambiente anidro)','KMnO\u2084, CrO\u2083/H\u2082SO\u2084: ossidano l\'alcol 1\u00b0 fino all\'acido carbossilico','Swern (DMSO/Oxalyl chloride): mite, a bassa temperatura, per substrati delicati','Dess-Martin periodinane: eccellente selettivit\u00e0, compatibile con molte funzionalit\u00e0']},
 
@@ -18471,7 +18471,7 @@ keypoints:['TBS (tert-butildimetilsilile): il pi\u00f9 usato per alcoli (buon co
 {id:'claisen',name:'Trasposizione di Claisen (Allyl Vinyl Ether)',cat:'Pericicliche',
 desc:'Pericliclica [3,3]-sigmatropica. Un vinil etere allilico o un fenolo O-allilato si riarrangia a caldo. Formaione di legame C-C con regiochimica prevedibile.',
 steps:[
-{label:'Geometria chair del TS',desc:'Il substrato (allil vinil etere) assume una conformazione chair a 6 centri. L\'alto coefficiente del HOMO interagisce con il LUMO. Reazione termica.',color:'#7C3AED',reagent:'Allil vinil etere in conformation\u0435 chair',arrow:'TS a 6 centri a forma di sedia: geometria obbligatoria'},
+{label:'Geometria chair del TS',desc:'Il substrato (allil vinil etere) assume una conformazione chair a 6 centri. L\'alto coefficiente del HOMO interagisce con il LUMO. Reazione termica.',color:'#7C3AED',reagent:'Allil vinil etere in conformazione chair',arrow:'TS a 6 centri a forma di sedia: geometria obbligatoria'},
 {label:'Trasposizione [3,3]',desc:'Lo spostamento sigmatropic coinvolge 3 atomi da ogni side. Il legame C-O si rompe, un nuovo legame C-C si forma. La reazione \u00e8 pericliclica: concertata, senza ioni o radicali.',color:'#D97706',reagent:'[3,3] sigmatropic: C-O si rompe, C-C si forma',arrow:'Concertata [3,3]: C1-C3 nuovi; O scappa dalla parte originale'},
 {label:'\u03b3,\u03b4-insaturo carbonile',desc:'Si ottiene un \u03b3,\u03b4-insaturo carbonile. Per il Claisen aromatico (Claisen ortho): il fenolo O-allilato \u2192 allil-cicloeadienone \u2192 re-aromatizza a 2-allil fenolo.',color:'#0d1522',reagent:'\u03b3,\u03b4-insaturo carbonile o 2-allil fenolo',arrow:'Prodotto con nuovo C-C e migrazione del doppio legame'},
 ],
@@ -18495,7 +18495,7 @@ steps:[
 {label:'Mevalonato \u2192 IPP \u2192 Squalene',desc:'Il mevalonato viene fosforilato e decarboxilato a IPP (5C). IPP + DMAPP (isomero) \u2192 GPP (10C) \u2192 FPP (15C). Due FPP condensano a squalene (30C).',color:'#D97706',reagent:'Mevalonato \u2192 IPP/DMAPP \u2192 GPP \u2192 FPP \u2192 squalene',arrow:'Condensazione isoprenoidica: 6 IPP \u2192 squalene testa-testa'},
 {label:'Squalene \u2192 Colesterolo',desc:'Lo squalene (lineare) si ciclizza per ossidazione e ciclizzazione in cascata a lanosterolo (il primo steraolo). ~20 ulteriori reazioni enzimatiche lo convertono in colesterolo (27C).',color:'#1565C0',reagent:'Squalene \u2192 lanosterolo \u2192 colesterolo (27C)',arrow:'Ciclizzazione in cascata: squalene \u2192 4 anelli fusi del nucleo steroideo'},
 ],
-keypoints:['Target delle statine: HMG-CoA reduttasi (step limitante, blocca la via)','Il colesterolo \u00e8 precursore di: ormoni steroidei, acidi biliari, vitamina D, ossisteoli','IPP \u00e8 anche precursore di monoterpeni (C10), sesquiterpeni (C15), diterpeni (C20), carotenoidi (C40)','FPP + FPP testa-testa: squalene. GPP + IPP: farnesolo (C15)','Colesterolo: 4 anelli fusi (A,B,C,D), doppio legame \u03943,4, OH al C3, catena isoprenoidica a C17']},
+keypoints:['Target delle statine: HMG-CoA reduttasi (step limitante, blocca la via)','Il colesterolo \u00e8 precursore di: ormoni steroidei, acidi biliari, vitamina D, ossisteoli','IPP \u00e8 anche precursore di monoterpeni (C10), sesquiterpeni (C15), diterpeni (C20), carotenoidi (C40)','FPP + FPP testa-testa: squalene. GPP + IPP: farnesolo (C15)','Colesterolo: 4 anelli fusi (A,B,C,D), doppio legame \u03945,6, OH al C3, catena isoprenoidica a C17']},
 
 );
 
@@ -21875,7 +21875,7 @@ desc:'Acido + alcol ⇌ estere + H₂O in catalisi acida. Meccanismo ACyl-OL (ro
 steps:[
 {label:'Protonazione del carbonile',desc:'H⁺ protona il C=O dell\'acido, attivando il carbonio carbonilico verso l\'attacco nucleofilo.',color:'#0d1522',reagent:'RCOOH + H⁺ → RCOO⁺H₂ (ossicarbocatione)',arrow:'Protonazione potenzia l\'elettrofilicità del C=O'},
 {label:'Attacco dell\'alcol',desc:'L\'ossigeno dell\'alcol R\'OH attacca il carbonio carbonilico protonato. Si forma l\'intermedio tetraedrico con 2 gruppi OH.',color:'#D97706',reagent:'R\'OH + RC(OH₂)⁺ → RC(OH)(OR\')(OH₂)⁺',arrow:'Nu (O alcol) attacca C tetaedrico → intermedio con 2 OH'},
-{label:'Perdita di H₂O → estere',desc:'Uno dei gruppi OH viene protonato e parte come acqua. Il sistema si aromatizza perdendo H⁺ dal nuovo OR\'. Prodotto: RCOOR\'.',color:'#1565C0',reagent:'RC(OH)(OR\')OH₂⁺ → RCOOR\' + H₂O + H⁺',arrow:'Perdita H₂O, deprotonazione → estere + H⁺ rigenerato'}],
+{label:'Perdita di H₂O → estere',desc:'Uno dei gruppi OH viene protonato e parte come acqua. Il sistema si deprotona perdendo H⁺ dal nuovo OR\'. Prodotto: RCOOR\'.',color:'#1565C0',reagent:'RC(OH)(OR\')OH₂⁺ → RCOOR\' + H₂O + H⁺',arrow:'Perdita H₂O, deprotonazione → estere + H⁺ rigenerato'}],
 keypoints:['Equilibrio: favorire con eccesso di alcol o rimozione di H₂O','ACyl-OL: il legame che si rompe è acil-O (confermato con ¹⁸O)','Acido solforico come catalizzatore (non consumato)','Inverso: saponificazione (idrolisi basica dell\'estere)','Livello di reattività: alogenuri acilici >> anidridi >> esteri >> acidi']},
 
 {id:'amide_bond',name:'Formazione Legame Ammidico',cat:'Acidi e Derivati',
@@ -21890,7 +21890,7 @@ keypoints:['Accoppiamento peptidico: DCC, PyBOP, HATU, EDC come agenti attivanti
 desc:'Addizione nucleofila 1,4 (coniugata) di un nucleofilo morbido (enolato, tiolo, ammina) al carbonio β di un sistema α,β-insaturo.',
 steps:[
 {label:'Sistema α,β-insaturo (accettore di Michael)',desc:'Il gruppo elettron-attrattore coniugato al doppio legame rende il Cβ elettrofilo (carica positiva parziale). LUMO localizzato sul Cβ.',color:'#DC2626',reagent:'CH₂=CH-COR (enone) — Cβ elettrofilo per coniugazione',arrow:'Coniugazione EWG-C=C: carica δ+ sul Cβ (posizione 4)'},
-{label:'Attacco 1,4 del nucleofilo',desc:'Il nucleofilo morbido (donatore di Michael: enolato, RMgX, tiolo, indolo) attacca il Cβ dalla posizione 4. Si forma l\'enolato dell\'addotto.',color:'#D97706',reagent:'Nu⁻ + CH₂=CH-COR → Nu-CH₂-CH⁻-COR (enolato 1,4)',arrow:'Nu attacca la posizione β (1,4-addition) → enolato'},
+{label:'Attacco 1,4 del nucleofilo',desc:'Il nucleofilo morbido (donatore di Michael: enolato, R₂CuLi, tiolo, indolo) attacca il Cβ dalla posizione 4. Si forma l\'enolato dell\'addotto.',color:'#D97706',reagent:'Nu⁻ + CH₂=CH-COR → Nu-CH₂-CH⁻-COR (enolato 1,4)',arrow:'Nu attacca la posizione β (1,4-addition) → enolato'},
 {label:'Protonazione → prodotto 1,4',desc:'L\'enolato viene protonato (da solvente protico o work-up acido). Si ottiene il prodotto 1,4 (addotto di Michael). Diverso dal prodotto 1,2 (addizione al C=O).',color:'#0d1522',reagent:'Enolato + H⁺ → Nu-CH₂-CH₂-COR (addotto 1,4)',arrow:'Protonazione: prodotto 1,4 di addizione coniugata'}],
 keypoints:['1,4 vs 1,2: nucleofili morbidi → 1,4 (Michael); duri → 1,2 (al C=O)','Principio HSAB: nucl. morbidi (enolati, tioli, indolo) → addizione 1,4','Reazione di Robinson: aldolizzazione + Michael ciclica (anelli a 6)','Michael asimmetrico con organocatalisi (prolina): ee >90%','Accettori di Michael: enoni, acrilati, acrilitrili, maleimmidi']},
 
@@ -21906,7 +21906,7 @@ keypoints:['Stereospecifica: migra il gruppo anti all\'OH (non il syn)','Determi
 desc:'Un chetone (o aldeide) viene ossidato a estere (o lattone) da peracidi. Meccanismo: Criegee. Migrazione del gruppo più ricco di elettroni.',
 steps:[
 {label:'Attacco del peracido al carbonile',desc:'Il peracido (m-CPBA, peracido di Caro) attacca nucleofilicamente il C=O del chetone. Si forma l\'intermedio di Criegee (addotto tetraedrico con O-O).',color:'#0d1522',reagent:'R₁COR₂ + m-CPBA → intermedio di Criegee (R₁C(OO-Ar)(OR₂)OH)',arrow:'Attacco Nu del peracido: intermedio con legame O-O (Criegee)'},
-{label:'Migrazione 1,2 con rottura O-O',desc:'Il sostituente più migratorio (alcossido > aril > cicloalchil > terz > sec > prim > metil) migra con i suoi elettroni al O adiacente. Il legame O-O si rompe eterolitticamente.',color:'#D97706',reagent:'R₁ migra → R₂O-C(=O)-R₁ + Ar-COOH (acido benzoico)',arrow:'Migrazione 1,2: il gruppo migra anti + rottura O-O → estere'},
+{label:'Migrazione 1,2 con rottura O-O',desc:'Il sostituente più migratorio (terz > cicloalchil > sec > aril > prim > metil) migra con i suoi elettroni al O adiacente. Il legame O-O si rompe eterolitticamente.',color:'#D97706',reagent:'R₁ migra → R₂O-C(=O)-R₁ + Ar-COOH (acido benzoico)',arrow:'Migrazione 1,2: il gruppo migra anti + rottura O-O → estere'},
 {label:'Estere/lattone + acido carbossilico',desc:'Si ottiene l\'estere o lattone in cui il gruppo che ha migrato è ora sul C carbossilico. Sottoprodotto: acido m-clorobenzoico. Reazione stereospecifica: ritenzione della conf. del gruppo migrante.',color:'#1565C0',reagent:'Chetone ciclico → lattone; chetone acicl. → estere',arrow:'Ritenzione stereochimica nel gruppo che migra (inversion is not occuring)'}],
 keypoints:['Ordine di migrazione: idruri > alchile terz > alchile sec > cicloalchile > alchile prim > metile > aril (in genere)','Ritenzione della stereochimica nel gruppo che migra','Utile per trasformare chetoni ciclici in lattoni (allargamento anello)','Industriale: caprolattone da cicloesanone (monomero del Poliestere PCL)','Peracidi usati: m-CPBA (solido stabile), acido di Caro (H₂SO₅), TFPAA']},
 
@@ -22224,7 +22224,7 @@ steps:[
 {label:'Protonazione e secondo elettrone',desc:'L\'alcol protona il radicale-anione; un secondo elettrone dà un carbanione.',color:'#D97706',reagent:'+ ROH, + e⁻ → carbanione',arrow:'Protonazione + secondo e⁻'},
 {label:'Seconda protonazione → 1,4-diene',desc:'Un\'altra protonazione dà il 1,4-cicloesadiene non coniugato (regiochimica guidata dai sostituenti).',color:'#1565C0',reagent:'→ 1,4-cicloesadiene',arrow:'Prodotto non coniugato (1,4)'},
 ],
-keypoints:['Arene → 1,4-cicloesadiene (NON coniugato)','EWG: il C sostituito resta sp² (sul doppio legame); EDG: diventa sp³','Condizioni: Na/Li in NH₃(l) con ROH come fonte di H','Riduzione dissolving-metal (via radicale-anione)','Complementare all\'idrogenazione (che darebbe il cicloesano)']},
+keypoints:['Arene → 1,4-cicloesadiene (NON coniugato)','EDG: il C sostituito resta sp² (sul doppio legame); EWG: diventa sp³','Condizioni: Na/Li in NH₃(l) con ROH come fonte di H','Riduzione dissolving-metal (via radicale-anione)','Complementare all\'idrogenazione (che darebbe il cicloesano)']},
 {id:'wolff_kishner',name:'Wolff-Kishner e Clemmensen',cat:'Riduzioni',
 desc:'Riduzione completa di un carbonile a CH₂. Wolff-Kishner (basica, via idrazone); Clemmensen (acida, Zn(Hg)/HCl).',
 steps:[
@@ -35770,13 +35770,13 @@ setTimeout(migrateHdrBtns, 1800);
 // ══ 3. STRUMENTO SINTESI & RETROSINTESI ════════════════════════════════════
 var SYNRET_DB = {
   'acetone':{ syn:[
-    {step:1,name:'Wacker (propilene)',reagents:'CH₃CH=CH₂ + O₂ + H₂O',mechanism:'Coordinazione Pd(II) sul doppio legame → idropalladazione → β-idrelio → rilascio chetone',catalyst:'PdCl₂/CuCl₂, H₂O/DMF, 60°C, O₂'},
+    {step:1,name:'Wacker (propilene)',reagents:'CH₃CH=CH₂ + O₂ + H₂O',mechanism:'Coordinazione Pd(II) sul doppio legame → idrossipalladazione → β-eliminazione di idruro → rilascio chetone',catalyst:'PdCl₂/CuCl₂, H₂O/DMF, 60°C, O₂'},
     {step:2,name:'Ossidazione isopropanolo',reagents:'(CH₃)₂CHOH → (CH₃)₂C=O',mechanism:'Ossidazione alcol secondario: astrazio­ne H dal C-OH con agente ossidante',catalyst:'CrO₃·2Py (PCC), DCM, 0°C; oppure DMP, RT'},
     {step:3,name:'Cumene Process (ind.)',reagents:'C₆H₅CH(CH₃)₂ + O₂ → idroperossido → acetone + fenolo',mechanism:'Autossidazione radicalica del cumene; riarrangiamento acido del perossido (tipo BV)',catalyst:'O₂, aria; H₂SO₄ dil. per clivaggio'},
   ], retro:[
-    {disconn:'C–H α',synthon:'CH₃COCH₂⁻ (enolato)',equiv:'Enolato acetone + elettrofilo',type:'Umpolung α-carbonilico'},
+    {disconn:'C–H α',synthon:'CH₃COCH₂⁻ (enolato)',equiv:'Enolato acetone + elettrofilo',type:'Alchilazione α (enolato)'},
     {disconn:'C=O (retro-Wacker)',synthon:'CH₃–CH=CH₂',equiv:'Propilene (ossidazione Wacker)',type:'Retro-ossidazione'},
-    {disconn:'C–C (retro-aldol)',synthon:'2 × CH₃CHO',equiv:'Due molecole acetaldeide (condensazione aldolica retro)',type:'Retro-aldol'},
+    {disconn:'C–C (decarbossilazione)',synthon:'2 × CH₃COO⁻',equiv:'Decarbossilazione chetonica (pirolisi acetato di calcio)',type:'Retro-decarbossilazione'},
   ]},
   'aspirina':{ syn:[
     {step:1,name:'Acetilazione (Fischer)',reagents:'Acido salicilico + (CH₃CO)₂O',mechanism:'SNA: il gruppo OH fenolico attacca il carbonile dell\'anidride; espulsione del acetato come gruppo uscente',catalyst:'H₃PO₄ o H₂SO₄ cat., 85°C, 15 min'},
@@ -35794,7 +35794,7 @@ var SYNRET_DB = {
     {disconn:'C–H enolizzaz.',synthon:'Endiolo C1-C2',equiv:'Epimerizzazione in base (Lobry de Bruyn)',type:'Isomerizzazione enolica'},
   ]},
   'etanolo':{ syn:[
-    {step:1,name:'Idratazione etilene (ind.)',reagents:'CH₂=CH₂ + H₂O',mechanism:'Addizione elettrofila: protonazione alchene → carbocatione etilico → attacco acqua → protocollo → alcol',catalyst:'H₃PO₄/SiO₂, 300°C, 60 atm'},
+    {step:1,name:'Idratazione etilene (ind.)',reagents:'CH₂=CH₂ + H₂O',mechanism:'Addizione elettrofila: protonazione alchene → carbocatione etilico → attacco acqua → deprotonazione → alcol',catalyst:'H₃PO₄/SiO₂, 300°C, 60 atm'},
     {step:2,name:'Fermentazione glucosio',reagents:'C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂',mechanism:'Via glicolisi (Embden-Meyerhof): piruvato decarbossilato ad acetaldeide → riduzione con NADH → etanolo',catalyst:'Saccharomyces cerevisiae, piruvato decarbossilasi, alcol deidrogenasi'},
   ], retro:[
     {disconn:'C–O (retro-addizione)',synthon:'CH₂=CH₂ + H₂O',equiv:'Etilene (disidratazione inversa)',type:'Retro-idratazione'},
@@ -35816,7 +35816,7 @@ var SYNRET_DB = {
     {step:1,name:'Sintesi Traube',reagents:'4,5-Diamminouracile + acido formico → xantina → caffeina',mechanism:'Ciclizzazione del sistema purinico: condensazione + metilazione con CH₃I/K₂CO₃',catalyst:'Acido formico, Δ; poi (CH₃)₂SO₄ o CH₃I, K₂CO₃, DMF'},
     {step:2,name:'Metilazione teofilline',reagents:'Teofillina + CH₃I o (CH₃)₂SO₄',mechanism:'Alchilazione N7 preferenziale in condizioni blande',catalyst:'K₂CO₃, DMF, 60°C'},
   ], retro:[
-    {disconn:'N1–CH₃',synthon:'Teofillina + CH₃⁺',equiv:'Teofillina + dimetilsolfato (alchilazione)',type:'Retro-N-metilazione'},
+    {disconn:'N7–CH₃',synthon:'Teofillina + CH₃⁺',equiv:'Teofillina + dimetilsolfato (alchilazione)',type:'Retro-N-metilazione'},
     {disconn:'C8 (retro-Traube)',synthon:'4,5-Diamminouracile + HCOOH',equiv:'Via Traube (Xantina → Caffeina)',type:'Retro-Traube'},
   ]},
 };
@@ -35864,7 +35864,7 @@ var MECC_DATA = [
         'H⁺ (da HBr, HCl, HI, H₂SO₄) si lega al carbonio meno sostituito: forma il carbocatione più stabile (regola di Markovnikov).',
         'Il carbocatione intermediario (planare, sp²) è stabilizzato da iperc­oniugazione e/o risonanza.',
         'X⁻ (nucleofilo) attacca il carbocatione; addizione anti o syn dipende dalle condizioni (ionica → anti meno controllata; epossido → anti).',
-        'HBr in presenza di perossidi → meccanismo radicalico → anti-Markovnikov (Br⁺· al C più sost.).',
+        'HBr in presenza di perossidi → meccanismo radicalico → anti-Markovnikov (Br· al C meno sost.).',
       ], note:'Regola di Markovnikov: il protone va al carbonio più idrogenato. Con perossidi (HBr): inversione → anti-Markovnikov (radicali).'
     },
     { title:'Diidrossilazione cis (OsO₄/NMO)', sub:'Addizione sin-facciale stereospecifica',
@@ -35925,7 +35925,7 @@ var MECC_DATA = [
         'Addizione dell\'enolato al C=O di un secondo carbonile (può essere lo stesso composto = aldol omologo): forma β-alcossido (β-idrossicarbonile dopo idrolisi).',
         'Disidratazione (Δ o acido, base forte): eliminazione H₂O → alchene coniugato α,β-insaturo (aldol cross-condensation = aldol-deidratazione = condensazione aldolica).',
         'Controllo sterochimica: LDA a −78°C → enolato Z → syn-aldol (Zimmermann-Traxler). BH₃/LDA → enolato E → anti-aldol.',
-      ], note:'Applicazione chiave: Claisen (esteri), Dieckmann (intramolecolare), Knoevenagel (cationi attivati), biosintesi acidi grassi (FAS: uso malonil-CoA).'
+      ], note:'Applicazione chiave: Claisen (esteri), Dieckmann (intramolecolare), Knoevenagel (metileni attivati), biosintesi acidi grassi (FAS: uso malonil-CoA).'
     },
   ]},
   { cat:'Reazioni Pericicliche', items:[
@@ -35941,9 +35941,9 @@ var MECC_DATA = [
       steps:[
         'Substrato: 1,5-diene (Cope) o allil vinil etere (Claisen). Conformazione a barca o sedia nello ST.',
         'ST a 6 centri aromatici (Hückel): 6 elettroni, aromatico, sedia = stereochimica ben definita (es. Eschenmoser-Claisen, Ireland-Claisen).',
-        'Cope: 1,5-diene → 1,5-diene (isomerismo). Claisen: allil vinil etere → δ,ε-insaturo chetone (nuova connettività C–C).',
+        'Cope: 1,5-diene → 1,5-diene (isomerismo). Claisen: allil vinil etere → γ,δ-insaturo carbonile (nuova connettività C–C).',
         'Stereocontrollo: la geometria del doppio legame determina stereochimica del prodotto (sedia vs barca ST).',
-      ], note:'Irlanda-Claisen: enolato sililato di estere allilico → [3,3] a bassa T → acido allilico con stereocontrollo elevato. Usato in sintesi di amminoacidi non naturali.'
+      ], note:'Ireland-Claisen: enolato sililato di estere allilico → [3,3] a bassa T → acido allilico con stereocontrollo elevato. Usato in sintesi di amminoacidi non naturali.'
     },
   ]},
   { cat:'Reazioni con Metalli di Transizione', items:[
@@ -35957,11 +35957,11 @@ var MECC_DATA = [
     },
     { title:'Metathesi con Ruthenio (Grubbs)', sub:'Scambio di alchilene: [2+2]+[2+2] retro',
       steps:[
-        'Iniziazione: catalizzatore Ru-carbene forma metallaciclobutano [4+2] con alchene.',
+        'Iniziazione: catalizzatore Ru-carbene forma metallaciclobutano [2+2] con alchene.',
         'Propagazione: apertura del metallaciclobutano → nuovo Ru-carbene e nuova olefina. Ciclo si ripete.',
         'RCM (Ring Closing Metathesis): due alcheni intramolecolari → ciclo + etilene (volatil, sposta equilibrio).',
         'Grubbs 1ª gen. (PCy₃), 2ª gen. (NHC): maggiore stabilità termica, tolleranza ai GF polari. Hoveyda-Grubbs per RCM stereospecifico.',
-      ], note:'Nobel 2005. RCM chiave per macrolattami (epotilone), ciclopenteni, oxacicli. ROMP (Ring Opening) per polimeri con struttura controllata.'
+      ], note:'Nobel 2005. RCM chiave per macrolattoni (epotilone), ciclopenteni, oxacicli. ROMP (Ring Opening) per polimeri con struttura controllata.'
     },
   ]},
   { cat:'Protezione / Deprotezione Gruppi Funzionali', items:[
