@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v342` |
-| Commit | `f7d830ddc23dab023d60c84420dc9c3449f2c14e` |
-| Generato (UTC) | `2026-12-24T17:17:32.869Z` |
+| Versione applicazione | `bsi-v343` |
+| Commit | `5c2337efeefba2927f4a0b33a3ba5180f75815e3` |
+| Generato (UTC) | `2026-12-24T18:15:38.487Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4805 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4807 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 464 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -88,7 +88,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-ode.js` | 38 kB | Equazioni differenziali: campo di direzioni, Eulero/Heun/RK4, piano delle fasi ed equilibri dallo jacobiano. |
 | `bsi-mat-multi.js` | 40 kB | Funzioni di più variabili: superfici, punti critici con l'hessiano, relazioni di Maxwell, differenziali esatti. |
 | `bsi-mat-complessi.js` | 37 kB | Numeri complessi (piano di Argand, radici, Eulero) e serie di Fourier. |
-| `bsi-mat-risolutore.js` | 134 kB | Risolutore d’esame di matematica: svolgimento passo per passo di 16 tipi di esercizio. |
+| `bsi-mat-risolutore.js` | 148 kB | Risolutore d’esame di matematica: svolgimento passo per passo di 16 tipi di esercizio. |
 | `bsi-analisi-esame.js` | 72 kB | Esame di Analisi: scansione della traccia (scrittura, PDF, foto, fotocamera), classificazione dei problemi (serie, estremi, integrali doppi, forme differenziali, EDO, sistemi), svolgimento passo per passo riusando il risolutore, moltiplicatori di Lagrange e grafici 3D; strumento esame_analisi. Offline per scrittura/PDF. |
 | `bsi-mat-esame.js` | 56 kB | Esame di Istituzioni di Matematiche I e II: programma, risolutore, appelli svolti, simulazione. |
 | `bsi-fis-esame.js` | 139 kB | Esame di Fisica Generale I e II: programma, 48 modelli di problema, prove svolte. |
@@ -185,9 +185,12 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-inorganica-quantum-dati.js` | 23 kB | Inorganica quantistica, i solutori: regole di Slater, metodo di Hückel (determinante secolare, Jacobi), SALC con soglia energetica, complessi in tripla teoria VBT+CFT+LFT. |
 | `bsi-inorganica-quantum.js` | 32 kB | Inorganica quantistica, la pagina 3D: quattro schede (Slater, Hückel, SALC, complessi) con modello 3D e report calcolato; strumento inorganica_quantica. |
 | `bsi-arrowlab.js` | 44 kB | Arrow Lab e Retrosintesi: lavagna SVG per le frecce curve dei meccanismi (propanone+NaBH₄, SN2) con verifica passo per passo, e pianificatore retrosintetico con percorsi, chimica verde e inventario; strumento arrow_lab. Offline. |
-| `bsi-meccanismi-vivi.js` | 35 kB | Meccanismi animati in 2D con frecce elettroniche: ogni stato è calcolato dalle frecce (Kolbe–Schmitt, SN2, E2, saponificazione, aldolica, sei frammentazioni di massa). Offline. |
+| `bsi-meccanismi-vivi.js` | 62 kB | Meccanismi animati in 2D con frecce elettroniche: ogni stato è calcolato dalle frecce (Kolbe–Schmitt, SN2, E2, saponificazione, aldolica, sei frammentazioni di massa). Offline. |
 | `bsi-dispense-vive.js` | 35 kB | Metodi Fisici: impulso e FID, protoni scambiabili, pattern isotopici con settore magnetico, frammentazioni. Offline. |
-| `bsi-chembl.js` | 61 kB | Bersagli ChEMBL (CC BY-SA 3.0) e articoli PubMed nelle schede farmaco: dati salvati nel file, nessuna richiesta di rete. |
+| `bsi-dispense-campi.js` | 34 kB | Metodi Fisici: corrente d'anello (Biot–Savart, modello di Johnson–Bovey) e vibrazioni accoppiate (modi normali, risonanza di Fermi). Offline. |
+| `bsi-corsi-dati.js` | 250 kB | 64 schede di approfondimento originali (testo, formule, esercizio, quiz, articoli PubMed), agganciate alle sezioni. |
+| `bsi-corsi.js` | 19 kB | Riquadro Approfondimenti nelle sezioni, con voce, passi, quiz mescolati e 20 grafici vivi calcolati. Offline. |
+| `bsi-chembl.js` | 92 kB | Bersagli ChEMBL (CC BY-SA 3.0) e articoli PubMed nelle schede farmaco: dati salvati nel file, nessuna richiesta di rete. |
 | `bsi-universo.js` | 23 kB | Universo vivo: le sezioni dell'app in una nube di particelle WebGL che cambia forma. |
 | `bsi-lab-reazioni.js` | 34 kB | Laboratorio reazioni: bilanciamento redox col metodo delle semireazioni (acido/basico) o generale, massa molare, moli e massa di ogni specie; strumento laboratorio_reazioni. Offline. |
 | `bsi-astro-spaccato.js` | 113 kB | Motore degli Spaccati stellari: corpo tagliato a spicchio, strati a cipolla, ciambella della composizione, orologio, evento finale; strumento per Spectra. |
@@ -202,7 +205,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-teoria-e.js` | 207 kB | Dati della teoria per sezione: matematica. |
 | `bsi-teoria-f.js` | 134 kB | Dati della teoria per sezione: chimica fisica e analitica. |
 | `bsi-teoria-g.js` | 23 kB | Dati della teoria per sezione: spaziotempo e wormhole. |
-| `bsi-teoria-h.js` | 114 kB | Dati della teoria per sezione: orbitali, eliosfera, materia oscura, fisiologia, farmacologia quantitativa, mappa dei prerequisiti. |
+| `bsi-teoria-h.js` | 110 kB | Dati della teoria per sezione: orbitali, eliosfera, materia oscura, fisiologia, farmacologia quantitativa, mappa dei prerequisiti. |
 | `bsi-teoria.js` | 19 kB | Teoria di ogni sezione: pulsante, scheda di lettura, indice e ricerca, strumento leggi_teoria per Spectra. |
 | `bsi-chim-hammett.js` | 19 kB | Equazione di Hammett: costanti σ (Hansch, Leo, Taft 1991), cinque reazioni con ρ, previsioni di k/k₀ e pKa, ρ ricavato dai dati. |
 | `bsi-fis-foucault.js` | 15 kB | Pendolo di Foucault (Runge–Kutta nel riferimento terrestre), precessione per latitudine, deviazione di Coriolis. |
@@ -276,8 +279,8 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `257a6ebb1b320a351bc4fe53a362e4170d4d9dfc2c9dbb634bf566ed3608bed5` |
-| `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
+| `index.html` | `3f6bcbd8ca0190c731c5ed90fbd6f887b4d979054dc8504568b32a256fb30d68` |
+| `bsi-ai-hub.js` | `e2c14f1f613543bd57515da11fd702285f445ba68ac69e3bfe7c3cb8fc2ad39e` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `39fffeceedfe910ba4746602ea4327e5fb5291536f1aa70ebd3ac4ae82309705` |
@@ -300,7 +303,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-ode.js` | `8f859d79e2661d211a5ee56f9330a135f7c237dbfe42aca7a8281708c6a70f60` |
 | `bsi-mat-multi.js` | `c216b5cc923bb8c5efb72b85f0f2d091bcc13cb21997124595bc4febe2ab2ffa` |
 | `bsi-mat-complessi.js` | `75bdb222b8adfb5c0dbd9c414473c44e8c90447f81b73f6ac25acfaf3c4ede75` |
-| `bsi-mat-risolutore.js` | `34a4f13a0ef00ecc5e6c35e5455bcd19d7c9ff1f1359212bd36ec58f0940ad8b` |
+| `bsi-mat-risolutore.js` | `3119cf1262f520a498cf5a47c8d8b7f94ebe0eb6cdadfa30b376d75e0182dbdb` |
 | `bsi-analisi-esame.js` | `2e91318ef10b04962781c99f3eabc0f96ccf91663a687b086ce512e2f0fbaf17` |
 | `bsi-mat-esame.js` | `9e714c5f2675dfc546e1e21623561352b6bf9e422a0951213d8c27a4a69ae8a1` |
 | `bsi-fis-esame.js` | `25b15508d1b29a2a254c2444de21e128bfcba98bd1e6d76582cea156d1326338` |
@@ -394,12 +397,15 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-quantum-studio-motori2.js` | `9084b0c94888fb399dac75cbf5009b95c70dfc929a39104f17b74fbcd3661834` |
 | `bsi-quantum-studio-pagina.js` | `40071440e4de5725186f1adc721341f527225f43aa44f545eddc0213d9e55414` |
 | `bsi-spectra-voce-live.js` | `61864bd0a6d23b8b931c46eb793cac4126901dad114bb313040381c2f7847253` |
-| `bsi-inorganica-quantum-dati.js` | `7bb72197adc3db902ec5b0adc349238da44ba1c920fa3c211470185d516709cf` |
-| `bsi-inorganica-quantum.js` | `6f07873d96b449986f458c054bd71a304c873238cee1bcb973655d2847de6873` |
+| `bsi-inorganica-quantum-dati.js` | `5ecb78c07c78fe2d661856a6eb8728faad2e0c42bd4f1acedefdfd34f06853ef` |
+| `bsi-inorganica-quantum.js` | `8edc1eaab2fecdf71bb5ee581d194fe725d61d425f8a1044dfe0d93ef3ee53fc` |
 | `bsi-arrowlab.js` | `ce5f1307409f44715dafb1f88e05c3cc3500d9835d16c8dd6b88cbf0ac76a973` |
-| `bsi-meccanismi-vivi.js` | `183d7d11c824324f046de5e15f85e5630c29b32830006ba8f6a2e9f63b36f22e` |
+| `bsi-meccanismi-vivi.js` | `c1cb3b8d983c6144e4f0349b79544ff0f51d7f4def5b8f7d1d618e4837096fb8` |
 | `bsi-dispense-vive.js` | `21b9c8777a5a3cfee6206a7b3c12a81d7bd4dbc1401a94004f1125277226d0be` |
-| `bsi-chembl.js` | `9cea5635ffc99f0a2342262da65e37308d49c401d481ece6c6a55e068df75b41` |
+| `bsi-dispense-campi.js` | `6b4d4ef56b4e4d009c344627adc0e5c202cd6ca0440f00f24d9abdfa1d714532` |
+| `bsi-corsi-dati.js` | `bc0d7806cd1b883d75e9557f050cb62cfa71e0bea48322332e38551fc3a6f2fa` |
+| `bsi-corsi.js` | `90623606b8147712f3b0d9cbd7675661523b602024bce57ff21cc106d2ef7858` |
+| `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
 | `bsi-lab-reazioni.js` | `8df83ac95886132159da4a7a11400cb5705bd2e95edbe9e063b505eb0934326f` |
 | `bsi-astro-spaccato.js` | `0a985ea82c1076212e287133513493317f3fcbeed953b6a55c220c58b549db21` |
@@ -407,14 +413,14 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-costruttore.js` | `69425b32b8041e94e4d031bde46b648a163b2258894083892fcbd9d6dad251e3` |
 | `bsi-fis-motore.js` | `ea1fc78972b6bb1fe95c784b3876cdc45bce32d43f5765bb6de6114fa7342ac3` |
 | `bsi-fis-spaccati.js` | `bb4373011f8c5e9f4970b596b38e6ed6df26d0c479c1d8fdae3902586ab33378` |
-| `bsi-teoria-a.js` | `fabe677256a5c9c9b63a9ee00b619171ef4ad635548b7f089e8b2ef55883beeb` |
+| `bsi-teoria-a.js` | `f39085faa3779b65cd032bf6bb5e0e28624163e672f39249a80c8ac1c93a3d76` |
 | `bsi-teoria-b.js` | `b9376b26f28b514766dc36f1020a85d0117c38e2a4b71bd9e1c8b0fe442b3b12` |
 | `bsi-teoria-c.js` | `8d65c0c8e13430825eb1fb81e87be8a4722a565f2b6c9596f863ecc17e43f012` |
 | `bsi-teoria-d.js` | `ff09ad3cb1ff00b8465a52e09b9b1969761440b43b6a2ed412cfb03e3e187568` |
 | `bsi-teoria-e.js` | `75a0c2de2752ae7a979d7c1559f4127d7c16aafea6487473d9b3b3820f4bc1ee` |
 | `bsi-teoria-f.js` | `abaf554e287dd0511f98b4281207932dda8d5f7b516a4b55bc052fd7ea0c5670` |
 | `bsi-teoria-g.js` | `14b77b697b8ee952c007ad4f742fea6abd93eca51821abcd31656d145af800bf` |
-| `bsi-teoria-h.js` | `b7c58cc78bfe30f6d73c9b9ed065f1c6a440125c6ec9f2f5053d2f47f220fed1` |
+| `bsi-teoria-h.js` | `5388f43a434310f8298f8a4597392ae67002e1e2d1e27f162254e5cf9afe0225` |
 | `bsi-teoria.js` | `b9ae12a706849ab2560c1e2177e2152c4819cf4947a162fda669b91212002a16` |
 | `bsi-chim-hammett.js` | `e738f1fe11556acffaf2d20424bffc2d0574be64152186933dd924e3fc67727c` |
 | `bsi-fis-foucault.js` | `c4ddd93939cf0756de4506b898ce6d4f9142c3d41b5e263580f5f010db3e3f85` |
@@ -478,7 +484,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `9ad2902f10ea134a239af670b161c02cae62e9a614dd09f326b68efbbb22b99d` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `55bd7fd751d0ba7b1de76e025698c54c880007b8c193a6adf92b415e2b0367a6` |
+| `sw.js` | `51541a292eef75fb8c8f53631584976a5eab01bd39c8f295ba57c980c5b0c442` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -538,4 +544,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-24T17:17:32.869Z._
+_Generato il 2026-12-24T18:15:38.487Z._
