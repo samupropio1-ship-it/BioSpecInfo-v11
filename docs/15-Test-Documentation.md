@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**142 banchi**, raggruppati per ciò che dimostrano.
+**143 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -345,6 +345,8 @@ controlli già presenti prima della v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_vivi` — 121 controlli (v342).** Undici meccanismi animati contati elettrone per elettrone (ottetto, carica totale, m/z) e confrontati come molecole con RDKit; pattern isotopici, FID, scambio e settore magnetico contro valori fatti a mano; 35 esercizi di topicità con risposta nota; **241 strutture di farmaci confrontate per InChIKey con quelle verificate su ChEMBL**, scheletro e stereochimica; le forme dell’universo (C₆₀, 3d_z², gruppi non vuoti).
 
 **`test_palestranmr` — 68 controlli (v341).** La palestra di NMR in «📐 Metodi Fisici»: lo spettro esatto contro la soluzione analitica del quartetto AB, contro la conservazione dell’intensità e contro righe misurate; metodo di Mann su 300 multipletti generati; coalescenza, Eyring e APT; i dati di 19 composti contro la formula e, con RDKit, contro i loro isomeri; le cinque schede sul telefono.
 

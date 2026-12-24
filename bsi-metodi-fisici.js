@@ -430,6 +430,6 @@
     schede: [
       { nome: ['📐 Teoria & calcoli', '📐 Theory & calculations'], costruisci: schedaTeoria },
       { nome: ['📝 Tracce & risolutore', '📝 Traces & solver'], costruisci: schedaTracce }
-    ].concat((globale.BSINmrPalestra && globale.BSINmrPalestra.schede) || [])   /* 🌳🧲🔄🧭🔎 da bsi-nmr-palestra.js */
+    ].concat((globale.BSINmrPalestra && globale.BSINmrPalestra.schede) || [], (globale.BSIDispenseVive && globale.BSIDispenseVive.schede) || [])   /* 🌳🧲🔄🧭🔎 da bsi-nmr-palestra.js */
   });
 })(typeof window !== 'undefined' ? window : globalThis);

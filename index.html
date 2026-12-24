@@ -1049,6 +1049,7 @@ window.BSI_TELEMETRY_URL='';</script>
   </div>
   <div id="navGroup6" class="nav-group-panel" style="display:none;overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px">
     <button class="nav-btn" data-s="sai"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:middle;flex-shrink:0" aria-hidden="true"><defs><linearGradient id="spGradNav" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#00c9b7"/></linearGradient></defs><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="7.5" fill="none" stroke="url(#spGradNav)" stroke-width="2.6" transform="rotate(120 24 24)"/><path d="M24 16.5 L26.6 21.4 L31.5 24 L26.6 26.6 L24 31.5 L21.4 26.6 L16.5 24 L21.4 21.4 Z" fill="url(#spGradNav)"/><circle cx="42.5" cy="24" r="2.6" fill="#5eead4"/></svg> Spectra</button>
+    <button class="nav-btn" data-s="suniverso" style="border:1px solid #a78bfa;background:linear-gradient(135deg,rgba(56,189,248,.20),rgba(167,139,250,.18));font-weight:700">🌌 Universo vivo</button>
     <button class="nav-btn" data-s="sartvivi" style="border:1px solid #5eead4;background:linear-gradient(135deg,rgba(94,234,212,.18),rgba(124,111,255,.10))">✨ Articoli vivi</button>
     <button class="nav-btn" data-s="sghs">⚠️ GHS</button>
     <button class="nav-btn" data-s="smap">🗺️ Mappa Concett.</button>
@@ -5784,16 +5785,16 @@ var FARM_DATA=[
   // BETA-LATTAMICI
   {name:"Amoxicillina",cat:"blattam",smi:"CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O",mw:"365.40",moa:"Inibisce la transpeptidasi (PBP): blocca la sintesi del peptidoglicano. Battericida. β-lattame.",indicaz:"Infezioni respiratorie, urinarie, streptococciche",effetti:"Reazioni allergiche (anafilassi), diarrea",classe:"Aminopenicillina"},
   {name:"Ampicillina",cat:"blattam",smi:"CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccccc3)C(=O)N2[C@H]1C(=O)O",mw:"349.41",moa:"Come amoxicillina. Spettro gram+ e gram-. Meno assorbita oralmente vs amoxicillina.",indicaz:"Meningiti batteriche, listeriosi, enterococchi",effetti:"Rash maculo-papulare (specie in pz. con mononucleosi)",classe:"Aminopenicillina"},
-  {name:"Cefalexina",cat:"blattam",smi:"N[C@@H](c1ccccc1)C(=O)N[C@@H]1[C@@H]2SCC(C)=C(N1C2=O)C(=O)O",mw:"347.39",moa:"Cefalosporina 1ª gen. Stesso meccanismo delle penicilline. Resistente a molte β-lattamasi.",indicaz:"Infezioni cutanee, urinarie, ORL",effetti:"Come le penicilline, allergia crociata rara",classe:"Cefalosporina I gen."},
-  {name:"Ceftriaxone",cat:"blattam",smi:"CO/N=C(\c1csc(N)n1)C(=O)N[C@H]1[C@H]2SCC(CSc3nc(=O)c(=O)[nH]n3C)=C(N2C1=O)C(=O)O",mw:"554.58",moa:"Cefalosporina 3ª gen. Ampio spettro. Stabile alle β-lattamasi di classe A. Im/IV.",indicaz:"Polmoniti, meningiti, gonorrea, sepsi",effetti:"Pseudolitiasi biliare, competizione con warfarin",classe:"Cefalosporina III gen."},
+  {name:"Cefalexina",cat:"blattam",smi:"CC1=C(C(=O)O)N2C(=O)[C@@H](NC(=O)[C@H](N)c3ccccc3)[C@H]2SC1",mw:"347.39",moa:"Cefalosporina 1ª gen. Stesso meccanismo delle penicilline. Resistente a molte β-lattamasi.",indicaz:"Infezioni cutanee, urinarie, ORL",effetti:"Come le penicilline, allergia crociata rara",classe:"Cefalosporina I gen."},
+  {name:"Ceftriaxone",cat:"blattam",smi:"CO/N=C(\\C(=O)N[C@@H]1C(=O)N2C(C(=O)O)=C(CSc3nc(=O)c(O)nn3C)CS[C@H]12)c1csc(N)n1",mw:"554.58",moa:"Cefalosporina 3ª gen. Ampio spettro. Stabile alle β-lattamasi di classe A. Im/IV.",indicaz:"Polmoniti, meningiti, gonorrea, sepsi",effetti:"Pseudolitiasi biliare, competizione con warfarin",classe:"Cefalosporina III gen."},
   // STATINE
   {name:"Atorvastatina",cat:"statine",smi:"CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",mw:"558.64",moa:"Inibitore competitivo reversibile HMG-CoA reduttasi (statin). Blocca la sintesi del mevalonato → ↓LDL 40-60%.",indicaz:"Iperlipidemia, prevenzione cardiovascolare primaria/secondaria",effetti:"Miopatie (raro: rabdomiolisi), ↑transaminasi",classe:"Statina sintetica, potente"},
-  {name:"Simvastatina",cat:"statine",smi:"CC[C](C)(C)C(=O)O[C@H]1C[C@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@@H]12",mw:"418.57",moa:"Pro-farmaco (lattone): idrolizzato in vivo alla forma acida attiva. Inibitore HMG-CoA reduttasi.",indicaz:"Ipercolesterolemia, prevenzione cardiovascolare",effetti:"Mialgie, interazioni con CYP3A4 (↑dose)",classe:"Statina semi-sintetica (da lovastatina)"},
+  {name:"Simvastatina",cat:"statine",smi:"CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",mw:"418.57",moa:"Pro-farmaco (lattone): idrolizzato in vivo alla forma acida attiva. Inibitore HMG-CoA reduttasi.",indicaz:"Ipercolesterolemia, prevenzione cardiovascolare",effetti:"Mialgie, interazioni con CYP3A4 (↑dose)",classe:"Statina semi-sintetica (da lovastatina)"},
   {name:"Rosuvastatina",cat:"statine",smi:"CC(C)c1nc(N(C)S(C)(=O)=O)nc(-c2ccc(F)cc2)c1/C=C/[C@@H](O)C[C@@H](O)CC(=O)O",mw:"481.54",moa:"Non metabolizzata da CYP3A4 → meno interazioni. Più idrofilica → minore penetrazione muscolo. ↓LDL 50-65%.",indicaz:"Iperlipidemia, in combinazione con ezetimibe",effetti:"Miopatie meno frequenti, proteinuria ad alte dosi",classe:"Statina sintetica, molto potente"},
   // ACE-INIBITORI
-  {name:"Enalapril",cat:"ace",smi:"CCOC(=O)[C@@H](N[C@H](C)C(=O)N1CCC[C@H]1C(=O)O)CCc1ccccc1",mw:"376.45",moa:"Pro-farmaco: idrolizzato a enalaprilato. Inibisce ACE → blocca conversione angiotensina I→II → vasodilatazione, ↓aldosterone.",indicaz:"Ipertensione, scompenso cardiaco, nefroprotettivo",effetti:"Tosse secca (bradichinina), iperkaliemia, angioedema",classe:"ACE-inibitore, pro-farmaco"},
+  {name:"Enalapril",cat:"ace",smi:"CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1CCC[C@H]1C(=O)O",mw:"376.45",moa:"Pro-farmaco: idrolizzato a enalaprilato. Inibisce ACE → blocca conversione angiotensina I→II → vasodilatazione, ↓aldosterone.",indicaz:"Ipertensione, scompenso cardiaco, nefroprotettivo",effetti:"Tosse secca (bradichinina), iperkaliemia, angioedema",classe:"ACE-inibitore, pro-farmaco"},
   {name:"Ramipril",cat:"ace",smi:"CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H]2CCC[C@H]2C[C@H]1C(=O)O",mw:"416.51",moa:"Pro-farmaco → ramiprilato. Legame al sito attivo ACE con alta affinità. Emivita lunga (>17h).",indicaz:"Ipertensione, post-infarto, nefropatia diabetica",effetti:"Tosse, iperkaliemia, controindicato in gravidanza",classe:"ACE-inibitore bicyclico"},
-  {name:"Lisinopril",cat:"ace",smi:"NCCCC[C@@H](N[C@H](CCc1ccccc1)C(=O)N1CCC[C@H]1C(=O)O)C(=O)O",mw:"405.49",moa:"Farmaco attivo direttamente (non pro-farmaco). Elimina renale. Lunga durata d'azione.",indicaz:"Ipertensione, scompenso cardiaco, nefropatia",effetti:"Come tutti gli ACE-inibitori",classe:"ACE-inibitore diretto"},
+  {name:"Lisinopril",cat:"ace",smi:"NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",mw:"405.49",moa:"Farmaco attivo direttamente (non pro-farmaco). Elimina renale. Lunga durata d'azione.",indicaz:"Ipertensione, scompenso cardiaco, nefropatia",effetti:"Come tutti gli ACE-inibitori",classe:"ACE-inibitore diretto"},
   // BENZODIAZEPINE
   {name:"Diazepam",cat:"benzo",smi:"CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21",mw:"284.74",moa:"Allosterico positivo GABA_A: aumenta frequenza apertura canale Cl⁻. Non attiva da solo il recettore.",indicaz:"Ansia, epilessia, astinenza da alcol, miorilassante",effetti:"Sedazione, tolleranza, dipendenza fisica, apnea",classe:"Benzodiazepina, lunga durata"},
   {name:"Alprazolam",cat:"benzo",smi:"Cc1nnc2CN=C(c3ccccc3)c3cc(Cl)ccc3-n12",mw:"308.77",moa:"Come diazepam, modulatore allosterico positivo del recettore GABA_A. Potente ansiolitico.",indicaz:"Disturbi d'ansia, attacchi di panico",effetti:"Dipendenza fisica rapida, sindrome da astinenza severa",classe:"Triazolobenzodiazepina, breve durata"},
@@ -5803,9 +5804,9 @@ var FARM_DATA=[
   {name:"Sertralina",cat:"ssri",smi:"CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc12",mw:"306.23",moa:"Come fluoxetina, ma emivita più breve (~26h) e meno interazioni farmacologiche.",indicaz:"Depressione maggiore, disturbo post-traumatico da stress",effetti:"Diarrea, sudorazione, disfunzione sessuale",classe:"SSRI"},
   {name:"Escitalopram",cat:"ssri",smi:"CN(C)CCC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",mw:"324.39",moa:"(S)-enantiomero del citalopram. SSRI altamente selettivo. Due siti di legame su SERT.",indicaz:"Depressione, disturbi d'ansia generalizzati",effetti:"Cefalea, nausea, prolungamento QT ad alte dosi",classe:"SSRI, molto selettivo"},
   // CHEMIOTERAPICI
-  {name:"Metotrexato",cat:"chemo",smi:"CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(cc1)C(=O)NC(CCC(=O)O)C(=O)O",mw:"454.44",moa:"Inibitore DHFR (diidrofolato reduttasi): blocca sintesi di THF → ↓purine e timidilato → inibizione della sintesi del DNA.",indicaz:"Leucemia, linfoma, psoriasi, artrite reumatoide",effetti:"Mucositi, mielosoppressione, epatotossicità, teratogenico",classe:"Antifolato"},
+  {name:"Metotrexato",cat:"chemo",smi:"CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1",mw:"454.44",moa:"Inibitore DHFR (diidrofolato reduttasi): blocca sintesi di THF → ↓purine e timidilato → inibizione della sintesi del DNA.",indicaz:"Leucemia, linfoma, psoriasi, artrite reumatoide",effetti:"Mucositi, mielosoppressione, epatotossicità, teratogenico",classe:"Antifolato"},
   {name:"Cisplatino",cat:"chemo",smi:"N.N.Cl[Pt]Cl",mw:"300.05",moa:"Forma addotti covalenti intrastrand con N7 della guanina. Blocca la replicazione del DNA. Apoptosi p53-dipendente.",indicaz:"Tumori testicolo, ovaio, polmone, vescica",effetti:"Nefrotossicità, neurotossicità, ototossicità, emetogenico",classe:"Platino-coordinato"},
-  {name:"Tamoxifene",cat:"chemo",smi:"CCC(=C(c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",mw:"371.51",moa:"SERM: modulatore selettivo recettori estrogeni. Antagonista in mammella (blocca ER-α) → inibisce proliferazione.",indicaz:"Carcinoma mammario ER+ (pre- e post-menopausa)",effetti:"Trombosi venosa, flush, endometrio (agonista uterino)",classe:"SERM (modulatore estrogeni)"},
+  {name:"Tamoxifene",cat:"chemo",smi:"CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",mw:"371.51",moa:"SERM: modulatore selettivo recettori estrogeni. Antagonista in mammella (blocca ER-α) → inibisce proliferazione.",indicaz:"Carcinoma mammario ER+ (pre- e post-menopausa)",effetti:"Trombosi venosa, flush, endometrio (agonista uterino)",classe:"SERM (modulatore estrogeni)"},
   // CARDIOATTIVI
   {name:"Digossina",cat:"cardio",smi:"C[C@H]1O[C@@H](O[C@H]2[C@@H](O)C[C@H](O[C@H]3[C@@H](O)C[C@H](O[C@H]4CC[C@@]5(C)[C@H](CC[C@@H]6[C@@H]5C[C@@H](O)[C@]5(C)[C@@H](C7=CC(=O)OC7)CC[C@]65O)C4)O[C@@H]3C)O[C@@H]2C)C[C@H](O)[C@@H]1O",mw:"780.94",moa:"Inibisce Na⁺/K⁺-ATPasi → ↑Ca²⁺ intracellulare → inotropo positivo. Cronotropo negativo (vagale).",indicaz:"Fibrillazione atriale, scompenso cardiaco (sempre meno usata)",effetti:"Finestra terapeutica stretta: aritmie tossiche, nausea, visione gialla",classe:"Glicoside cardiaco"},
   {name:"Metoprololo",cat:"cardio",smi:"COCCc1ccc(OCC(O)CNC(C)C)cc1",mw:"267.36",moa:"β₁-bloccante selettivo (cardioselettivo): ↓FC, ↓PA, ↓contrattilità. Riduce rimodellamento post-infarto.",indicaz:"Ipertensione, angina, scompenso cardiaco, infarto",effetti:"Bradicardia, broncocostrizione (meno che β1+β2), disfunzione erettile",classe:"β-bloccante selettivo β₁"},
@@ -6489,6 +6490,7 @@ function showFarm(cat,aFette){
       };})(d.smi);
       var btn3d=mk("button","⛛️ 3D");btn3d.style.cssText="width:100%;padding:5px;background:#0a1628;border:1px solid #1a3050;color:#00c896;cursor:pointer;border-radius:6px;font-family:var(--font-mono);font-size:11px;margin-top:4px";
       btn3d.onclick=(function(n,f){return function(e){e.stopPropagation();if(typeof show3DPopup==='function')show3DPopup(n,f);};})(d.nome||d.name||'',d.formula||'');
+      try{var chP=window.BSIChembl&&window.BSIChembl.pannello(d.name);if(chP)bd.appendChild(chP);}catch(e){}
       bd.appendChild(btn);bd.appendChild(btn3d);try{window.bsiAddMolLinks(bd,(d.nome||d.name));}catch(e){} card.appendChild(bd);
       };
       if(_farmCoda)_farmCoda.push(riempi); else riempi();
@@ -9671,7 +9673,7 @@ var AA_EXTRA=[
    desc:"Enantiomero D della L-serina. Presente nel cervello dei mammiferi (insolito: quasi tutti gli aa biologici sono L-). Sintetizzata da serina racemasi (SR), soprattutto nei neuroni. Co-agonista del recettore NMDA (sito della glicina). Deficit di D-Ser: ipofunzione NMDA → ipotesi glutamatergica della schizofrenia. Eccesso: neurotossicità in ALS (SLA).",
    prop:["Configurazione D","Co-agonista NMDA","Astrociti","Schizofrenia"]},
   {name:"Carnitina (L-)",code3:"Car",code1:"—",cat:"nonstandard",mw:161.20,pKa1:3.80,pKa2:9.85,pKaR:null,
-   smi:"C[N+](C)(C)C[C@@H](O)CC([O-])=O",charge:"zwitterione",
+   smi:"C[N+](C)(C)C[C@H](O)CC([O-])=O",charge:"zwitterione",
    desc:"Vettore degli acidi grassi a lunga catena attraverso la membrana mitocondriale interna. Sintesi endogena da lisina + metionina (SAM) nel fegato e rene. Acil-carnitina + CPT1 (camitina palmitoiltransferasi I): AG-CoA + Carnitina → Acil-carnitina → entra nel mitocondrio via CACT → CPT2 → AG-CoA + Carnitina libera. Deficit di carnitina: miopatia, ipoglicemia. L-carnitina come supplemento è controversa (metabolita intestinale TMAO → rischio CV).",
    prop:["Trasporto AG","Mitocondri","CPT1/CPT2","Deficit: miopatia"]},
   {name:"Creatina",code3:"Crn",code1:"—",cat:"nonstandard",mw:131.13,pKa1:2.63,pKa2:11.02,pKaR:null,
@@ -9717,7 +9719,7 @@ var FARM_EXTRA=[
    indicaz:"Influenza A e B (terapia e profilassi), H1N1, H3N2",
    effetti:"Nausea, vomito, raramente neuropsichiatrici (soprattutto pediatria)",
    classe:"Inibitore neuraminidasi"},
-  {name:"Tenofovir disoproxil (TDF)",cat:"antivir",smi:"CC(C)OC(=O)OCOP(=O)(COC(C)Cn1cnc2c(N)ncnc21)OCOC(=O)OC(C)C",mw:"519.45",
+  {name:"Tenofovir disoproxil (TDF)",cat:"antivir",smi:"CC(C)OC(=O)OCOP(=O)(CO[C@H](C)Cn1cnc2c(N)ncnc21)OCOC(=O)OC(C)C",mw:"519.45",
    moa:"NRTI (nucleotide reverse transcriptase inhibitor): analogo dell'adenosina monofosfato. Incorporato dalla trascrittasi inversa HIV → terminazione di catena. Attivo anche contro HBV. Metabolizzato intracellularmente → tenofovir-difosfato.",
    indicaz:"HIV (prima linea in combinazione HAART), Epatite B cronica, PrEP (profilassi pre-esposizione HIV)",
    effetti:"Nefrotossicità (tubulare), riduzione densità ossea, riacutizzazione dell'epatite B alla sospensione",
@@ -9763,7 +9765,7 @@ var FARM_EXTRA=[
    indicaz:"C. difficile (solo come alternativa: la prima scelta è fidaxomicina o vancomicina orale), Giardia, Trichomonas, Entamoeba, anaerobi (Bacteroides), H. pylori",
    effetti:"Effetto antabuse (nausea/vomito con alcol), neuropatia periferica (uso prolungato), metallic taste",
    classe:"Nitroimidazolo"},
-  {name:"Rifampicina",cat:"antibio2",smi:"CO[C@H]1/C=C/O[C@@]2(C)Oc3c(C)c(O)c4c(O)c(/C=N/N5CCN(C)CC5)c(NC(=O)/C(C)=C\\C=C\\[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@@H]1C)c(O)c4c3C2=O",mw:"822.95",
+  {name:"Rifampicina",cat:"antibio2",smi:"CO[C@H]1/C=C/O[C@@]2(C)Oc3c(C)c(O)c4c(O)c(c(/C=N/N5CCN(C)CC5)c(O)c4c3C2=O)NC(=O)/C(C)=C\\C=C\\[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@@H]1C",mw:"822.95",
    moa:"Inibisce selettivamente la RNA polimerasi batterica (subunità β, rpoB) → blocca la trascrizione. Non agisce sull'RNA pol eucariotica (diversa struttura). Resistenza rapida con mono-terapia (mutazioni rpoB).",
    indicaz:"TBC (prima linea in combinazione HRZE), lebbra, endocarditi stafilococciche, profilassi meningococcica",
    effetti:"Colorazione rossa di urine/secrezioni/lacrime/lenti contact, epatotossicità, inducer CYP3A4 forte",
@@ -9789,7 +9791,7 @@ var FARM_EXTRA=[
    indicaz:"DM tipo 2 (in combinazione con metformina o insulina)",
    effetti:"Nasofaringite, raramente pancreatite, artralgia (segnali FDA). Nessuna ipoglicemia come mono-terapia",
    classe:"DPP-4 inibitore (gliptina)"},
-  {name:"Dapagliflozin",cat:"antidiab",smi:"CCOc1ccc(Cc2cc(Cl)ccc2[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1",mw:"408.87",
+  {name:"Dapagliflozin",cat:"antidiab",smi:"CCOc1ccc(Cc2cc([C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)ccc2Cl)cc1",mw:"408.87",
    moa:"SGLT-2 inibitore (sodium-glucose cotransporter 2, tubulo prossimale renale). Blocca il riassorbimento del glucosio → glicosuria → ↓glicemia e perdita calorica (200-300 kcal/die). Effetti cardiorenali indipendenti dal glucosio: ↓precarico/postcarico cardiaco, ↓pressione intraglomerulare.",
    indicaz:"DM tipo 2, scompenso cardiaco (HFrEF e HFpEF), malattia renale cronica con o senza DM",
    effetti:"Infezioni genitali (Candida, UTI), DKA euglicemica (rarissima in DM2), amputazioni (canagliflozin)",
@@ -9815,7 +9817,7 @@ var FARM_EXTRA=[
    indicaz:"Overdose da oppioidi (emergenza), reversione depressione respiratoria postoperatoria, Narcan intranasale (spray take-home)",
    effetti:"Precipitazione di astinenza acuta in dipendenti, ipertensione, edema polmonare acuto (raro)",
    classe:"Antagonista oppioide (antidoto)"},
-  {name:"Tramadolo",cat:"opioid",smi:"COc1cccc(c1)[C@@]1(O)CCCC[C@@H]1CN(C)C",mw:"263.37",
+  {name:"Tramadolo",cat:"opioid",smi:"COc1cccc(C2(O)CCCCC2CN(C)C)c1",mw:"263.37",
    moa:"Meccanismo duplice: (1) Agonista μ-oppioide debole (affinità per il recettore migliaia di volte inferiore a quella della morfina, ma potenza analgesica solo circa 10 volte inferiore); (2) Inibitore reuptake noradrenalina e serotonina (5-HT) → SNRI-like. Il metabolita O-desmetiltramadolo (M1, CYP2D6) è 6× più potente del tramadolo.",
    indicaz:"Dolore moderato, nevralgie, dolore cronico non oncologico",
    effetti:"Abbassamento della soglia epilettica, sindrome serotoninergica (con SSRI/SNRI/MAO-i), profilo dipendenza intermedio, nausea",
@@ -9826,7 +9828,7 @@ var FARM_EXTRA=[
    indicaz:"Schizofrenia (acuta e cronica), psicosi maniacali, mania in disturbo bipolare, Tourette (tic), agitazione psicomotoria",
    effetti:"EPS (acatisia, distonie, parkinsonismo, tardive dyskinesia in cronico), allungamento QT, elevazione prolattina, sindrome neurolettica maligna (rara ma grave)",
    classe:"Antipsicotico tipico (butirrofenone, D2 antagonista)"},
-  {name:"Clozapina",cat:"psych",smi:"CN1CCN(c2nc3ccc(Cl)cc3[nH]c3ccccc32)CC1",mw:"326.83",
+  {name:"Clozapina",cat:"psych",smi:"CN1CCN(C2=Nc3cc(Cl)ccc3Nc3ccccc32)CC1",mw:"326.83",
    moa:"Antipsicotico atipico. Multi-recettoriale: D4 > D2 (affinità modesta per D2 → ↓EPS), 5-HT2A, H1, α1, muscarinico M1-M4 (antagonista). Efficace nelle schizofrenie resistenti a 2+ antipsicotici ('schizophrenia refractory'). Unico con evidenza di riduzione del rischio di suicidio.",
    indicaz:"Schizofrenia resistente (indicazione principale), rischio suicidario, psicosi in Parkinson",
    effetti:"AGRANULOCITOSI (0.8%, fatale se non monitorata → emocromo settimanale obbligatorio per le prime 18 settimane, poi più diradato secondo la scheda tecnica vigente), sedazione, aumento peso, ipersalivazione, miocardite",
@@ -12027,7 +12029,7 @@ var FARM_NEW=[
    indicaz:"Scompenso cardiaco con FE ridotta (HFrEF, NYHA II-IV), come sostituto ACEi/ARB",
    effetti:"Ipotensione (frequente), angioedema (↑rischio se precedente ACEi: washout 36h obbligatorio), iperkaliemia, insufficienza renale. NON combinare con ACEi",
    classe:"ARNI (Angiotensin Receptor-Neprilysin Inhibitor)"},
-  {name:"Ivabradina",cat:"cardio2",smi:"COc1cc2CCC(CN(C)CCCN3Cc4cc(OC)c(OC)cc4CC3=O)c2cc1OC",mw:"468.56",
+  {name:"Ivabradina",cat:"cardio2",smi:"COc1cc2c(cc1OC)CC(=O)N(CCCN(C)C[C@H]1Cc3cc(OC)c(OC)cc31)CC2",mw:"468.56",
    moa:"Inibitore selettivo e specifico della corrente Ih (funny current, canale HCN del nodo senoatriale) → ↓frequenza cardiaca senza effetti inotropi o sulla conduzione AV. Dose-dipendente, reversibile. Riduces HR a riposo e sotto sforzo ma non l'inotropismo.",
    indicaz:"Angina stabile cronica (in aggiunta o in alternativa a β-bloccanti), insufficienza cardiaca con FC ≥ 75 bpm nonostante β-bloccante ottimizzato",
    effetti:"Fosfeni (disturbi visivi luminosi transienti, 14%), bradicardia, blocco AV, FA. Controindicato in FA (meccanismo solo su NSA). Interazioni CYP3A4",
@@ -12048,7 +12050,7 @@ var FARM_NEW=[
    indicaz:"Melanoma avanzato (FDA 2014), NSCLC (PD-L1+, prima/seconda linea), ca testa-collo, UBC, Hodgkin, cancro MSI-H/dMMR (first tumor-agnostic approval), TNBC, cervice, endometrio",
    effetti:"Immunotossicità (irAE): colite (diarrea), polmonite, epatite, endocrinopatie (ipotiroidismo, insufficienza surrenalica, diabete), dermatiti, nefrite. Gestione: cortisoni ad alte dosi, sospensione",
    classe:"Anti-PD-1 checkpoint inhibitor (immunoterapia)"},
-  {name:"Bortezomib (Velcade)",cat:"chemo2",smi:"CC(C)C[C@@H](NC(=O)[C@@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O",mw:"384.24",
+  {name:"Bortezomib (Velcade)",cat:"chemo2",smi:"CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O",mw:"384.24",
    moa:"Inibitore del proteasoma 26S (subunità 20S, sito catalitico treonina): blocca reversibilmente la degradazione delle proteine ubiquitinate → accumulo di proteine pro-apoptotiche (IκB → ↓NF-κB), proteine mal ripiegate (UPR stress del RE) → apoptosi selettiva di cellule mielomatose (dipendenti da NF-κB e ad alto tasso di produzione proteica).",
    indicaz:"Mieloma multiplo (prima e successive linee), linfoma mantellare recidivante",
    effetti:"Neuropatia periferica (dose-limitante, reversibile → cambio a SC diminuisce il rischio), trombocitopenia, neutropenia, riattivazione herpes zoster (→ profilassi aciclovir), ipotensione ortostatica",
@@ -12069,7 +12071,7 @@ var FARM_NEW=[
    indicaz:"Trattamento acuto dell'emicrania con o senza aura (non profilassi), cefalea a grappolo",
    effetti:"Sensazione di calore/pressione toracica (effetto vascolare), parestesie, astenia transitoria, rebound headache se overuso (>10gg/mese). Controindicato in coronaropatie, cerebrovasculopatie, ipertensione non controllata, con ergotaminici",
    classe:"Triptano (agonista 5-HT1B/1D)"},
-  {name:"Rasagilina",cat:"neuro3",smi:"C#CCN[C@H]1CCc2ccccc21",mw:"171.24",
+  {name:"Rasagilina",cat:"neuro3",smi:"C#CCN[C@@H]1CCc2ccccc21",mw:"171.24",
    moa:"Inibitore irreversibile MAO-B selettivo (più potente della selegilina, circa 5-10 volte): ↓degradazione della dopamina striatale → ↑[DA] → allevia i sintomi Parkinson. Anche: effetti neuroprotettivi proposti (↓apoptosi neuroni DA, agisce su vie Bcl-2/Bax, GAPDH). Non richiede la dose-riduzione serale (selegilina anfetamine).",
    indicaz:"Parkinson: monoterapia (early) o in add-on a levodopa (avanzato)",
    effetti:"Con cibi ricchi di tiramina: crisi ipertensive (effetto cheese, meno severo vs MAO-A inibitori). Interazioni serotoninergiche (tramadolo, pethidina, SSRI — sindrome serotoninergica). Nausea, cefalea",
@@ -13016,7 +13018,7 @@ FARM_DATA=FARM_DATA.concat([
    indicaz:"Dermatite atopica moderata-severa (non risponde a cortisonici), vitiligo (off-label), dermatite seborroica (testa)",
    effetti:"Bruciore/prurito iniziale (si riduce con uso continuato), raramente infezioni cutanee (HSV, mollusco contagioso). FDA black box: non usare nei bambini <2 anni, possibile rischio linfoma cutaneo (dati non conclusivi)",
    classe:"Calcineurina inibitore topico (TCI)"},
-  {name:"Metilprednisolone",cat:"derm",smi:"C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@H]3[C@@H](O)C[C@]2(C)[C@]1(O)C(=O)CO",mw:"374.47",
+  {name:"Metilprednisolone",cat:"derm",smi:"C[C@H]1C[C@@H]2[C@H]([C@@H](O)C[C@@]3(C)[C@H]2CC[C@]3(O)C(=O)CO)[C@@]2(C)C=CC(=O)C=C12",mw:"374.47",
    moa:"Glucocorticoide sintetico 5× più potente del cortisolo, con effetti mineralcorticoidi minimi. Recettore GR → transrepressione NF-κB e AP-1 (↓citochine pro-infiammatorie) + transattivazione (↑lipocortina-1 = inibitore PLA₂ → ↓AA → ↓prostaglandine/leucotrieni). Immunosoppressione: ↓migrazione leucociti, ↓proliferazione T-cell, ↓anticorpi.",
    indicaz:"Insufficienza surrenalica, malattie autoimmuni, rigetto trapianti, BPCO acuta riacutizzata, asma acuto, EM grave, vasculiti, edema cerebrale (neoplastico/postoperatorio)",
    effetti:"Come desametasone; t½ ~18-36h (media). Metilprednisolone IV (Solu-Medrol 1g): terapia pulse in SM, vasculiti, LES grave",
@@ -13065,7 +13067,7 @@ FARM_DATA=FARM_DATA.concat([
    indicaz:"NSCLC con mutazione EGFR (prima e seconda linea), carcinoma pancreatico avanzato (in combo con gemcitabina, beneficio modesto)",
    effetti:"Rash acneiforme (paradossalmente: intensità rash ∝ risposta al trattamento), diarrea, stomatite, epatotossicità, polmonite interstiziale (rara, grave), perforazione GI (rara)",
    classe:"EGFR TKI I generazione"},
-  {name:"Venetoclax (Venclexta)",cat:"chemo3",smi:"CC1(C)CCC(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(NCC5CCOCC5)c([N+](=O)[O-])c4)cc3Oc3cnc4[nH]ccc4c3)CC2)=C(c2ccc(Cl)cc2)C1",mw:"868.44",
+  {name:"Venetoclax (Venclexta)",cat:"chemo3",smi:"CC1(C)CCC(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(NCC5CCOCC5)c([N+](=O)[O-])c4)c(Oc4cnc5[nH]ccc5c4)c3)CC2)=C(c2ccc(Cl)cc2)C1",mw:"868.44",
    moa:"Inibitore BH3-mimetico di BCL-2 (B-cell lymphoma 2): si lega direttamente al dominio BH3-binding di BCL-2 → sposta i peptidi BH3 pro-apoptotici (Bim, Noxa) → ↑BAX/BAK liberi → permeabilizzazione membrana mitocondriale → rilascio citocromo c → apoptosi. La LLC sovraesprime BCL-2 soprattutto per la perdita di miR-15a/16-1 (del 13q14); la t(14;18) è tipica del linfoma follicolare.",
    indicaz:"LLC (leucemia linfocitica cronica) con del(17p) o mutazione TP53, LLC non trattata in anziani (in combo con obinutuzumab), LMA anziani (in combo con azacitidina o LDAC)",
    effetti:"Sindrome da lisi tumorale (TLS, potenzialmente fatale → schema di ramp-up 5 settimane obbligatorio + profilassi), neutropenia, diarrea, nausea",
@@ -30272,6 +30274,7 @@ window.calcMolProps = function() {
 <div id="sastrowh" class="section"></div>
 <div id="solografia" class="section"></div>
 <div id="sartvivi" class="section"></div>
+<div id="suniverso" class="section"></div>
 <div id="sorbitali" class="section"></div>
 <div id="sastrooscura" class="section"></div>
 <div id="smatmappa" class="section"></div>
@@ -32792,9 +32795,12 @@ window.addEventListener('load', init);
 <script src="./bsi-spectra-voce-live.js" defer></script>
 <script src="./bsi-inorganica-quantum-dati.js" defer></script>
 <script src="./bsi-inorganica-quantum.js" defer></script>
+<!-- meccanismi vivi e dispense vive registrano le loro schede: vengono PRIMA di Arrow Lab e di Metodi Fisici, che le accodano. -->
+<script src="./bsi-meccanismi-vivi.js" defer></script>
 <script src="./bsi-arrowlab.js" defer></script>
 <!-- la palestra di NMR registra le sue schede: deve venire PRIMA di bsi-metodi-fisici.js, che le accoda alle proprie. -->
 <script src="./bsi-nmr-palestra.js" defer></script>
+<script src="./bsi-dispense-vive.js" defer></script>
 <script src="./bsi-metodi-fisici.js" defer></script>
 <script src="./bsi-hub.js" defer></script>
 <script src="./bsi-centro-organica.js" defer></script>
@@ -32840,6 +32846,8 @@ window.addEventListener('load', init);
 <script src="./bsi-articoli-premi-matematica.js" defer></script>
 <script src="./bsi-articoli.js" defer></script>
 <script src="./bsi-articoli-vivi.js" defer></script>
+<script src="./bsi-chembl.js" defer></script>
+<script src="./bsi-universo.js" defer></script>
 <!-- i pulsanti per cambiare materia, sopra Spectra e ✨ -->
 <script src="./bsi-materie.js" defer></script>
 <script src="./bsi-attrezzi.js" defer></script>
@@ -39630,7 +39638,7 @@ dopamina:{iupac:'4-(2-amminoetil)benzene-1,2-diolo',smiles:'NCCc1ccc(O)c(O)c1',l
   {d:'Retro-decarbossilazione DOPA',sy:'L-DOPA',eq:'Tirosina idrossilasi: Tyr→DOPA in vivo',tp:'Retro-decarbossilazione'},
   {d:'Retro-catecolo–etilammina',sy:'Catecolo+CH₂=CHNH₂',eq:'Disconnessione 1,2 Cβ–N formale',tp:'Retro-1,2-addizione'}
 ]},
-adrenalina:{iupac:'(R)-4-[1-idrossi-2-(metilamino)etil]benzene-1,2-diolo',smiles:'CNC[C@@H](O)c1ccc(O)c(O)c1',livello:3,syn:[
+adrenalina:{iupac:'(R)-4-[1-idrossi-2-(metilamino)etil]benzene-1,2-diolo',smiles:'CNC[C@H](O)c1ccc(O)c(O)c1',livello:3,syn:[
   {n:1,nm:'Via dopamina (biosintesi)',re:'Dopamina → noradrenalina (DBH) → adrenalina (PNMT)',me:'DBH β-idrossila catena (Cu²⁺, O₂, ascorbato); PNMT N-metila con SAM; stereospecifico R',ct:'DBH, O₂, ascorbato; PNMT, SAM; midollare surrenale'},
   {n:2,nm:'Sintesi Stolz (1904)',re:'Catecolo+cloroacetile → catecol-amide → Zn rid. → N-metilaz. → risoluzione',me:'Riduzione Zn/HCl → aminoalcol racemico; CH₃NH₂ N-metila; risoluzione (+)-tartrato dà (R)',ct:'Zn polvere, HCl; CH₃NH₂; (R)-(+)-tartrato'}
 ],ret:[
@@ -39651,7 +39659,7 @@ istamina:{iupac:'2-(1H-imidazol-4-il)etanammina',smiles:'NCCc1c[nH]cn1',livello:
   {d:'Retro-decarbossilazione istidina',sy:'L-istidina',eq:'Biosintesi istidina da PRPP+ATP',tp:'Retro-decarbossilazione'},
   {d:'Retro-amminazione riduttiva',sy:'4-imidazolilacetaldeide+NH₃',eq:'Amminazione riduttiva aldeide',tp:'Retro-amminazione'}
 ]},
-nicotina:{iupac:'(S)-3-(1-metilpirrolidin-2-il)piridina',smiles:'CN1CCC[C@@H]1c1cccnc1',livello:3,syn:[
+nicotina:{iupac:'(S)-3-(1-metilpirrolidin-2-il)piridina',smiles:'CN1CCC[C@H]1c1cccnc1',livello:3,syn:[
   {n:1,nm:'Sintesi Pictet-Spengler',re:'Nicotinaldeide+N-metil-4-amminobutanale → Schiff → ciclizz. → rid. → nicotina',me:'Condensazione imminica; SEAr Pictet-Spengler; riduzione NaBH₄; risoluzione (+)-tartrato',ct:'AcOH cat., 60°C; NaBH₄; (+)-tartrato'},
   {n:2,nm:'Via N-metilpirrolinone+Grignard',re:'N-Me-pirrolidinoato+3-piridil-MgBr → rid. → nicotina',me:'3-BrMgC₅H₄N attacca carbonile; riduzione C=O; stereocentro S da risoluzione',ct:'3-BrMgC₅H₄N, THF; NaBH₄; tartrato'}
 ],ret:[
@@ -39665,7 +39673,7 @@ melatonina:{iupac:'N-[2-(5-metossi-1H-indol-3-il)etil]acetamide',smiles:'COc1ccc
   {d:'Retro-O5-metilazione',sy:'N-acetilserotonina+SAM',eq:'BBr₃: demetilazione O5',tp:'Retro-O-metilazione'},
   {d:'Retro-N-acetilazione',sy:'5-metossitriptamina+CH₃CO⁺',eq:'AcCl, piridina o Ac₂O',tp:'Retro-N-acetilazione'}
 ]},
-'acido ascorbico':{iupac:'(2R)-2-[(1S)-1,2-diidrossietil]-3,4-diidrossifuran-2(5H)-one',smiles:'OC[C@@H](O)[C@H]1OC(=O)C(O)=C1O',livello:3,syn:[
+'acido ascorbico':{iupac:'(2R)-2-[(1S)-1,2-diidrossietil]-3,4-diidrossifuran-2(5H)-one',smiles:'OC[C@H](O)[C@H]1OC(=O)C(O)=C1O',livello:3,syn:[
   {n:1,nm:'Processo Reichstein-Grüssner (1933)',re:'D-Glucosio→D-sorbitolo→L-sorbosio→2-KGA→Vit.C',me:'H₂/Ni (riduzione aldoso); Acetobacter (ossid. C5); KMnO₄ (C1 ossid.); lactonizzazione HCl',ct:'H₂/Ni; Acetobacter 25°C; KMnO₄/H₂O; HCl pH 2'},
   {n:2,nm:'Processo fermentativo 2-KGA moderno',re:'D-glucosio → 2-ceto-L-gulonato → Vit.C',me:'E. coli rDNA ossida → 2-KGA; lactonizzazione acida o enzimatica a pH 2',ct:'E. coli rDNA, 37°C pH 7; poi HCl pH 2, 50°C'}
 ],ret:[

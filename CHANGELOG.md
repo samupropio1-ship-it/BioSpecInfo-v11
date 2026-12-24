@@ -7,6 +7,27 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v342] — 2026-12-24
+
+### ▶ Tutto più vivo: meccanismi, dispense e l'universo dell'app
+- **▶ Meccanismi vivi** (in Arrow Lab): Kolbe–Schmitt, SN2, E2, saponificazione e aldolica con le frecce elettroniche che
+  partono, gli atomi che si spostano e lo stato di transizione fra parentesi quadre. Ogni stato è **calcolato** dalle
+  frecce: cariche e doppietti non sono disegnati a mano.
+- **🌌 Universo vivo**: le sezioni dell'app in una nube di particelle che diventa cervello, DNA, galassia, buco nero,
+  fullerene, orbitale 3d e sfera. Ogni gruppo di punti è una sezione vera: si cerca, si tocca e si apre.
+- **📐 Metodi Fisici**, cinque schede nuove dagli argomenti rimasti del corso: 📡 impulso e FID, 🔁 OH che scambia,
+  ⚖️ isotopi con il settore magnetico, 🪞 topicità (test di marcatura calcolato), 💥 frammentazioni di massa.
+- **🔗 Bersagli e articoli** nelle schede di 259 farmaci: ChEMBL e 121 riferimenti PubMed con DOI.
+
+### 🩹 Corretto
+- **Rettifica alla v337**: diceva che le strutture dei farmaci erano senza errori, ma il controllo guardava solo la massa.
+  Il confronto per InChIKey con ChEMBL ha trovato **8 strutture sbagliate** (cefalexina, lisinopril, rifampicina,
+  dapagliflozin, clozapina, ivabradina, metilprednisolone, venetoclax) e **9 con stereochimica sbagliata o mancante**
+  (ceftriaxone, simvastatina, enalapril, metotrexato, tamoxifene, tenofovir, bortezomib, rasagilina, tramadolo). Corrette.
+- Stesso difetto in L-carnitina, adrenalina, nicotina e acido ascorbico. Corretti.
+- Nuovo banco `test_vivi`: da ora la struttura è controllata per identità, non per massa.
+
+---
 ## [bsi-v341] — 2026-12-24
 
 ### 🧲 Palestra di NMR dentro «📐 Metodi Fisici»: cinque schede nuove

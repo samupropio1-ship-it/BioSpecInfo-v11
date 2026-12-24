@@ -1020,3 +1020,23 @@ anziché presentarlo come verificato.
 ---
 
 _Documento aggiornato alla versione `bsi-v341`._
+
+---
+
+## Strutture, bersagli e articoli dei farmaci (v342)
+
+La v337 dichiarava le strutture dei farmaci «senza errori»: **era un'affermazione troppo forte**, perché il
+controllo guardava solo la massa, e gli isomeri hanno la stessa massa. In v342 ogni struttura è stata confrontata
+con ChEMBL per **InChIKey** (tolti sali e cariche). Esito su 263 voci: 241 confermate dopo le correzioni; le altre
+sono anticorpi, peptidi, associazioni o complessi metallici senza una struttura confrontabile.
+
+| Difetto trovato | Voci corrette |
+|---|---|
+| Scheletro sbagliato | cefalexina, lisinopril, rifampicina, dapagliflozin, clozapina, ivabradina, metilprednisolone, venetoclax |
+| Stereochimica sbagliata o mancante | ceftriaxone, simvastatina, enalapril, metotrexato, tamoxifene, tenofovir disoproxil, bortezomib, rasagilina, tramadolo (racemo) |
+| Stesso difetto fuori dalla farmacologia | L-carnitina, adrenalina, nicotina, acido ascorbico |
+
+**Bersagli** (ChEMBL, EMBL-EBI, licenza CC BY-SA 3.0) e **articoli** (PubMed, NLM; 121 riferimenti con titolo,
+rivista, anno e DOI) stanno in `bsi-chembl.js`, scaricati il 24/12/2026. Gli articoli sono quelli che ChEMBL cita
+per quei bersagli: non sono una selezione dei più importanti. Non sono riportati l'anno di approvazione e il
+segnale «ritirato», perché nel record risultavano fuorvianti per farmaci in uso.

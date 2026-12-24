@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**142 benches**, grouped by what they demonstrate.
+**143 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -331,6 +331,8 @@ existed before v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_vivi` — 121 checks (v342).** Eleven animated mechanisms counted electron by electron (octet, total charge, m/z) and compared as molecules with RDKit; isotope patterns, FID, exchange and magnetic sector against hand-computed values; 35 topicity exercises with known answers; **241 drug structures compared by InChIKey with those verified on ChEMBL**, skeleton and stereochemistry; the universe shapes (C₆₀, 3d_z², non-empty groups).
 
 **`test_palestranmr` — 68 checks (v341).** The NMR gym in «📐 Physical Methods»: the exact spectrum against the analytic AB quartet, intensity conservation and measured lines; Mann’s method on 300 generated multiplets; coalescence, Eyring and APT; the data of 19 compounds against the formula and, through RDKit, against their isomers; the five tabs on a phone.
 

@@ -958,3 +958,23 @@ declared rather than presented as verified.
 ---
 
 _Document updated to version `bsi-v341`._
+
+---
+
+## Drug structures, targets and papers (v342)
+
+v337 claimed the drug structures were “error-free”: **that was too strong a claim**, because the check only looked
+at the mass, and isomers share the same mass. In v342 every structure was compared with ChEMBL by **InChIKey**
+(salts and charges removed). Result over 263 entries: 241 confirmed after the fixes; the others are antibodies,
+peptides, combinations or metal complexes with no comparable structure.
+
+| Defect found | Entries fixed |
+|---|---|
+| Wrong skeleton | cephalexin, lisinopril, rifampicin, dapagliflozin, clozapine, ivabradine, methylprednisolone, venetoclax |
+| Wrong or missing stereochemistry | ceftriaxone, simvastatin, enalapril, methotrexate, tamoxifen, tenofovir disoproxil, bortezomib, rasagiline, tramadol (racemate) |
+| Same defect outside pharmacology | L-carnitine, adrenaline, nicotine, ascorbic acid |
+
+**Targets** (ChEMBL, EMBL-EBI, CC BY-SA 3.0) and **papers** (PubMed, NLM; 121 references with title, journal, year
+and DOI) are stored in `bsi-chembl.js`, downloaded on 24 Dec 2026. The papers are those ChEMBL cites for those
+targets: they are not a selection of the most important ones. Approval year and the “withdrawn” flag are left out,
+because in the record they were misleading for drugs in use.

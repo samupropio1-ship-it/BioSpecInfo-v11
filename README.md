@@ -5,7 +5,7 @@ scientifica nel browser: analisi molecolare, predizione spettrale, modellistica
 2D/3D e un agente AI — senza alcun server, installabile e funzionante offline.**
 
 [![Versione](https://img.shields.io/badge/versione-bsi--v341-0e655c)](CHANGELOG.md)
-[![Verifica](https://img.shields.io/badge/banchi-142%20superati%2C%200%20falliti-2e7d32)](docs/evidence/RAPPORTO-VERIFICA.md)<!--ESITO-BATTERIA-->
+[![Verifica](https://img.shields.io/badge/banchi-143%20superati%2C%200%20falliti-2e7d32)](docs/evidence/RAPPORTO-VERIFICA.md)<!--ESITO-BATTERIA-->
 [![Contrasto](https://img.shields.io/badge/contrasto%20WCAG%20AA-0%20difetti%20su%2091%20sezioni-2e7d32)](docs/09-Release-Conformance-Statement.md)
 [![Licenza](https://img.shields.io/badge/licenza-proprietaria-b3372c)](LICENSE)
 
@@ -69,7 +69,7 @@ promesso, ma perché non esiste un server che possa farlo.
 | **Chimica generale** | Tavola periodica interattiva, bilanciamento, VSEPR, orbitali molecolari, termodinamica, elettrochimica, pKa e tamponi |
 | **Chimica organica** | Retrosintesi (98 esercizi), meccanismi animati con frecce elettroniche, 25 moduli avanzati |
 | **Biochimica** | Amminoacidi, vie metaboliche animate, cinetica enzimatica, macromolecole 3D |
-| **Farmacologia** | **263 farmaci** (36 con struttura verificata contro ChEMBL), atlante 3D dei bersagli, interazioni, farmacocinetica, casi clinici |
+| **Farmacologia** | **263 farmaci** (241 con struttura confrontata con ChEMBL per InChIKey, bersagli e articoli PubMed), atlante 3D dei bersagli, interazioni, farmacocinetica, casi clinici |
 | **Astrochimica** | Molecole interstellari, esopianeti JWST, nebulose, spettri stellari, nucleosintesi |
 | **Lettore spettri** | Si carica un file e viene letto: **JCAMP-DX** con compressione ASDF completa (DIF, DUP) o due colonne. Picchi per prominenza con rumore stimato dalla MAD; per ogni banda **tutte** le assegnazioni compatibili, non la prima; perdite neutre per gli spettri di massa |
 | **Lingue** | **14 lingue** di interfaccia (compresi giapponese e arabo, con il verso di scrittura) e **25 linguaggi chimici** in uscita: SMILES, InChI, SMARTS, molfile V2000/V3000, XYZ, PDB, CML, JSON e sei impronte digitali |

@@ -241,6 +241,7 @@
     titolo: ['✏️ Arrow Lab e Retrosintesi', '✏️ Arrow Lab & RetroSynth'],
     sotto: ['Due strumenti di chimica organica, offline: una lavagna dove disegni le frecce curve del meccanismo e il banco ti dice se sono giuste (riduzione del propanone con NaBH₄, SN2), e un pianificatore retrosintetico in stile lavagna con percorsi alternativi, filtri di chimica verde e inventario.', 'Two organic-chemistry tools, offline: a board where you draw the mechanism\'s curved arrows and it tells you if they\'re right (propanone reduction with NaBH₄, SN2), and a retrosynthesis planner with alternative routes, green-chemistry filters and an inventory.'],
     schede: [{ nome: ['✏️ Lo studio', '✏️ The studio'], costruisci: function (div) { stile(); costruisci(div); } }]
+      .concat(g.BSIMeccanismiVivi ? [{ nome: ['▶ Meccanismi vivi', '▶ Living mechanisms'], costruisci: g.BSIMeccanismiVivi.scheda('org') }] : [])
   });
 
   /* ═══ lo strumento per Spectra ══════════════════════════════════════════ */
