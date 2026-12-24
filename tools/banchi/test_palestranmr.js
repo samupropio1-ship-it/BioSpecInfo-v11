@@ -87,7 +87,7 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
     const sec = document.getElementById('smetodi'), tab = () => [...sec.querySelectorAll('.bsiFX-schede button')], pan = () => [...sec.querySelectorAll('[role=tabpanel]')].find(p => p.style.display !== 'none');
     const pieno = c => { try { const q = c.getContext('2d'); if (!q) return true; const d = q.getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 4 * 97) s.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]); return s.size > 3; } catch (e) { return true; } };
     o.n = tab().length;
-    for (let i = 2; i < tab().length; i++) { tab()[i].click(); await A(i === 5 ? 3500 : 900); const p = pan(), cs = [...p.querySelectorAll('canvas')].filter(c => c.offsetParent !== null); o.nomi.push(tab()[i].textContent + ':' + cs.length + ':' + cs.every(pieno) + ':' + /⚠/.test(p.textContent)); if (i === 5) o.webgl = !!p.querySelector('.bsiNP-3d canvas');
+    for (let i = 2; i < 7; i++) { tab()[i].click(); await A(i === 5 ? 3500 : 900); const p = pan(), cs = [...p.querySelectorAll('canvas')].filter(c => c.offsetParent !== null); o.nomi.push(tab()[i].textContent + ':' + cs.length + ':' + cs.every(pieno) + ':' + /⚠/.test(p.textContent)); if (i === 5) o.webgl = !!p.querySelector('.bsiNP-3d canvas');
       if (i === 2) { p.querySelector('.bsiNP-scelte button').click(); await A(100); o.mann = /Passo/.test([...p.querySelectorAll('.bsiNP-ris')].pop().textContent); } }
     const p = pan(); o.mol = p.querySelectorAll('.bsiNP-scelte svg').length;
     p.querySelector('.bsiNP-scelte button[data-k="1"]').click(); await A(80); o.sbagliata = !!p.querySelector('.bsiNP-ko');
@@ -96,7 +96,8 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
     const inp = p.querySelector('.bsiNP-num'); inp.value = '83,3'; inp.parentNode.querySelector('button').click(); await A(50); o.num = !!inp.parentNode.querySelector('.bsiNP-ok');
     o.sb = document.documentElement.scrollWidth - document.documentElement.clientWidth; return o;
   });
-  att('sette schede in Metodi Fisici', 7, r.n);
+  /* le schede della palestra sono le prime sette; le altre sette (v342) le controllano test_vivi e test_metodi */
+  att('quattordici schede in Metodi Fisici', 14, r.n);
   r.nomi.forEach(x => { const q = x.split(':'); vero(q[0] + ': tele presenti e disegnate, nessun avviso', +q[1] >= 1 && q[2] === 'true' && q[3] === 'false'); });
   vero('l\'APT ha la scena WebGL', r.webgl); vero('l\'esercizio mostra i passi di Mann', r.mann);
   att('elucidazione: quattro strutture disegnate', 4, r.mol); att('in tutti i composti', 0, r.vuoti); vero('risposta sbagliata segnalata', r.sbagliata); vero('risposta giusta riconosciuta', r.giusta); vero('il problema numerico accetta la virgola', r.num);
