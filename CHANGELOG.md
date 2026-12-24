@@ -7,6 +7,33 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v337] — 2026-12-24
+
+### 💊 Rilettura esperta di biochimica e farmacologia (l'area più delicata)
+La parte medica — farmaci, dosi, meccanismi d'azione, malattie, casi clinici e vie metaboliche — riletta col metodo
+«quattro specialisti + verificatore scettico + riscontro su fonti», con la regola della massima prudenza: ogni errore
+pericoloso per primo, e i valori incerti attenuati, mai inventati. **11 correzioni** applicate; nessun errore
+pericoloso trovato (dosi, vie e protocolli d'emergenza sono risultati corretti e sicuri).
+
+- **Strutture dei farmaci** (verificate con RDKit): lo **SMILES del diazepam** era di un'altra molecola (stessa massa,
+  struttura diversa) — ora corretto (InChIKey coincidente con il diazepam reale); **naproxene, ibuprofene ed
+  escitalopram** erano disegnati come enantiomero (R) mentre il principio attivo è l'(S) indicato nel testo — corretti.
+- **Farmacologia** (`index.html`): tolta all'alprazolam una selettività di sottotipo recettoriale non supportata;
+  azitromicina → eritromicina come macrolide inibitore del CYP3A4 nell'interazione con l'atorvastatina; ACE-inibitori
+  in categoria FDA D (non X); incompatibilità del cisplatino con l'alluminio (non col PVC).
+- **Clinica** (`index.html`): nella leucemia mieloide cronica il punteggio della fosfatasi alcalina leucocitaria è
+  ridotto (↓), non aumentato.
+- **Biochimica** (`bsi-bio-lab3d-dati.js`): l'aconitasi è una liasi (EC 4.2.1.3), non un'isomerasi; tolto il cofattore
+  Mg²⁺ alla fosfoglucosio isomerasi, che non richiede metalli. Tutti i bilanci di ATP/NADH/FADH₂ e i segni del ΔG°′
+  delle vie metaboliche erano già corretti.
+
+Una proposta è stata **respinta** dopo controllo su fonti: l'affermazione sul ritiro dell'andexanet alfa dal mercato
+USA a fine 2025 è risultata **vera e verificata** (azione FDA del 22 dicembre 2025 per rischio tromboembolico), quindi
+è stata mantenuta. La revisione resta svolta da modelli di IA, non da esperti umani: per i contenuti clinici e
+farmacologici vale sempre il riscontro di un libro di testo o di un medico.
+
+---
+
 ## [bsi-v336] — 2026-12-24
 
 ### 🧪 Rilettura esperta di meccanismi, sintesi e retrosintesi

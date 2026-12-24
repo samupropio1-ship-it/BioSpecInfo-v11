@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v336';
+window.BSI_APP_VERSION='bsi-v337';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -5777,8 +5777,8 @@ function showSpec(tab,q){
 var FARM_DATA=[
   // FANS
   {name:"Aspirina",cat:"fans",smi:"CC(=O)Oc1ccccc1C(=O)O",mw:"180.16",moa:"Inibizione irreversibile COX-1/COX-2 per acetilazione del residuo Ser530. Antinfiammatorio, antipiretico, antiaggregante piastrinico.",indicaz:"Dolore, febbre, infiammazione, profilassi cardiovascolare",effetti:"Gastrite, ulcera peptica, sindrome di Reye nei bambini",classe:"Salicilato"},
-  {name:"Ibuprofene",cat:"fans",smi:"CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O",mw:"206.28",moa:"Inibizione reversibile COX-1/COX-2. Solo l'(S)-enantiomero è attivo. Riduzione PGE₂ e TXA₂.",indicaz:"Dolore, febbre, artrite reumatoide",effetti:"Effetti GI, ritenzione sodio, rischio cardiovascolare",classe:"Propionic acid NSAID"},
-  {name:"Naproxene",cat:"fans",smi:"COc1ccc2cc([C@@H](C)C(=O)O)ccc2c1",mw:"230.26",moa:"Inibizione selettiva COX-1/COX-2. (S)-enantiomero. Emivita più lunga di ibuprofene (~12h).",indicaz:"Dolore cronico, artrite, dismenorrea",effetti:"Come ibuprofene, ma meno cardiovascolare",classe:"Propionic acid NSAID"},
+  {name:"Ibuprofene",cat:"fans",smi:"CC(C)Cc1ccc(cc1)[C@H](C)C(=O)O",mw:"206.28",moa:"Inibizione reversibile COX-1/COX-2. Solo l'(S)-enantiomero è attivo. Riduzione PGE₂ e TXA₂.",indicaz:"Dolore, febbre, artrite reumatoide",effetti:"Effetti GI, ritenzione sodio, rischio cardiovascolare",classe:"Propionic acid NSAID"},
+  {name:"Naproxene",cat:"fans",smi:"COc1ccc2cc([C@H](C)C(=O)O)ccc2c1",mw:"230.26",moa:"Inibizione selettiva COX-1/COX-2. (S)-enantiomero. Emivita più lunga di ibuprofene (~12h).",indicaz:"Dolore cronico, artrite, dismenorrea",effetti:"Come ibuprofene, ma meno cardiovascolare",classe:"Propionic acid NSAID"},
   {name:"Diclofenac",cat:"fans",smi:"OC(=O)Cc1ccccc1Nc1c(Cl)cccc1Cl",mw:"296.15",moa:"Inibizione preferenziale COX-2. Riduce PGE₂. Usato topicamente e sistemicamente.",indicaz:"Artrite reumatoide, osteoartrite, dolore acuto",effetti:"Epatotossicità (raro), effetti GI",classe:"Acetic acid NSAID"},
   {name:"Celecoxib",cat:"fans",smi:"Cc1ccc(cc1)-c1cc(C(F)(F)F)nn1-c1ccc(cc1)S(N)(=O)=O",mw:"381.37",moa:"Inibitore selettivo COX-2. Non inibisce COX-1 → minore gastrotossicità. Rischio cardiovascolare aumentato.",indicaz:"Artrite, dolore acuto, polipi familiari (FAP)",effetti:"Rischio cardiovascolare, non protettivo cardiovascolare",classe:"COX-2 inibitore selettivo"},
   // BETA-LATTAMICI
@@ -5795,13 +5795,13 @@ var FARM_DATA=[
   {name:"Ramipril",cat:"ace",smi:"CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H]2CCC[C@H]2C[C@H]1C(=O)O",mw:"416.51",moa:"Pro-farmaco → ramiprilato. Legame al sito attivo ACE con alta affinità. Emivita lunga (>17h).",indicaz:"Ipertensione, post-infarto, nefropatia diabetica",effetti:"Tosse, iperkaliemia, controindicato in gravidanza",classe:"ACE-inibitore bicyclico"},
   {name:"Lisinopril",cat:"ace",smi:"NCCCC[C@@H](N[C@H](CCc1ccccc1)C(=O)N1CCC[C@H]1C(=O)O)C(=O)O",mw:"405.49",moa:"Farmaco attivo direttamente (non pro-farmaco). Elimina renale. Lunga durata d'azione.",indicaz:"Ipertensione, scompenso cardiaco, nefropatia",effetti:"Come tutti gli ACE-inibitori",classe:"ACE-inibitore diretto"},
   // BENZODIAZEPINE
-  {name:"Diazepam",cat:"benzo",smi:"ClC1=CC2=C(C=C1)N=C(C)CN2C(=O)C1=CC=CC=C1",mw:"284.74",moa:"Allosterico positivo GABA_A: aumenta frequenza apertura canale Cl⁻. Non attiva da solo il recettore.",indicaz:"Ansia, epilessia, astinenza da alcol, miorilassante",effetti:"Sedazione, tolleranza, dipendenza fisica, apnea",classe:"Benzodiazepina, lunga durata"},
-  {name:"Alprazolam",cat:"benzo",smi:"Cc1nnc2CN=C(c3ccccc3)c3cc(Cl)ccc3-n12",mw:"308.77",moa:"Come diazepam ma con maggiore selettività per α₂-GABA_A. Potente ansiolitico.",indicaz:"Disturbi d'ansia, attacchi di panico",effetti:"Dipendenza fisica rapida, sindrome da astinenza severa",classe:"Triazolobenzodiazepina, breve durata"},
+  {name:"Diazepam",cat:"benzo",smi:"CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21",mw:"284.74",moa:"Allosterico positivo GABA_A: aumenta frequenza apertura canale Cl⁻. Non attiva da solo il recettore.",indicaz:"Ansia, epilessia, astinenza da alcol, miorilassante",effetti:"Sedazione, tolleranza, dipendenza fisica, apnea",classe:"Benzodiazepina, lunga durata"},
+  {name:"Alprazolam",cat:"benzo",smi:"Cc1nnc2CN=C(c3ccccc3)c3cc(Cl)ccc3-n12",mw:"308.77",moa:"Come diazepam, modulatore allosterico positivo del recettore GABA_A. Potente ansiolitico.",indicaz:"Disturbi d'ansia, attacchi di panico",effetti:"Dipendenza fisica rapida, sindrome da astinenza severa",classe:"Triazolobenzodiazepina, breve durata"},
   {name:"Lorazepam",cat:"benzo",smi:"OC1N=C(c2ccccc2Cl)c2cc(Cl)ccc2NC1=O",mw:"321.16",moa:"Come diazepam. Non metabolizzato da CYP (glucuronoconiugazione diretta) → poche interazioni.",indicaz:"Ansia acuta, stati epilettici (IV), pre-anestesia",effetti:"Sedazione, amnesia anterograda",classe:"Benzodiazepina, durata media"},
   // SSRI
   {name:"Fluoxetina",cat:"ssri",smi:"CNCCC(Oc1ccc(cc1)C(F)(F)F)c1ccccc1",mw:"309.33",moa:"Inibisce selettivamente il trasportatore della serotonina (SERT). Aumenta 5-HT sinaptica. Lunga emivita (1-6 gg).",indicaz:"Depressione, disturbo ossessivo-compulsivo, bulimia, attacchi di panico",effetti:"Insonnia, calo libido, sindrome serotoninergica (con MAO-i)",classe:"SSRI, prima generazione"},
   {name:"Sertralina",cat:"ssri",smi:"CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc12",mw:"306.23",moa:"Come fluoxetina, ma emivita più breve (~26h) e meno interazioni farmacologiche.",indicaz:"Depressione maggiore, disturbo post-traumatico da stress",effetti:"Diarrea, sudorazione, disfunzione sessuale",classe:"SSRI"},
-  {name:"Escitalopram",cat:"ssri",smi:"CN(C)CCC[C@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",mw:"324.39",moa:"(S)-enantiomero del citalopram. SSRI altamente selettivo. Due siti di legame su SERT.",indicaz:"Depressione, disturbi d'ansia generalizzati",effetti:"Cefalea, nausea, prolungamento QT ad alte dosi",classe:"SSRI, molto selettivo"},
+  {name:"Escitalopram",cat:"ssri",smi:"CN(C)CCC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",mw:"324.39",moa:"(S)-enantiomero del citalopram. SSRI altamente selettivo. Due siti di legame su SERT.",indicaz:"Depressione, disturbi d'ansia generalizzati",effetti:"Cefalea, nausea, prolungamento QT ad alte dosi",classe:"SSRI, molto selettivo"},
   // CHEMIOTERAPICI
   {name:"Metotrexato",cat:"chemo",smi:"CN(Cc1cnc2nc(N)nc(N)c2n1)c1ccc(cc1)C(=O)NC(CCC(=O)O)C(=O)O",mw:"454.44",moa:"Inibitore DHFR (diidrofolato reduttasi): blocca sintesi di THF → ↓purine e timidilato → inibizione della sintesi del DNA.",indicaz:"Leucemia, linfoma, psoriasi, artrite reumatoide",effetti:"Mucositi, mielosoppressione, epatotossicità, teratogenico",classe:"Antifolato"},
   {name:"Cisplatino",cat:"chemo",smi:"N.N.Cl[Pt]Cl",mw:"300.05",moa:"Forma addotti covalenti intrastrand con N7 della guanina. Blocca la replicazione del DNA. Apoptosi p53-dipendente.",indicaz:"Tumori testicolo, ovaio, polmone, vescica",effetti:"Nefrotossicità, neurotossicità, ototossicità, emetogenico",classe:"Platino-coordinato"},
@@ -19761,7 +19761,7 @@ window.initMOViewer = function(){
      desc:"Neoplasia mieloide con traslocazione t(9;22) — cromosoma Philadelphia. Proteina BCR-ABL.",
      farmaci:["Imatinib","Dasatinib","Nilotinib","Ponatinib"],
      genes:["BCR-ABL1 (Ph+)","ASXL1","RUNX1"],
-     biomarkers:["BCR-ABL1 PCR quantitativa","Leucocitosi > 100.000","Basofilia","↑ Fosfatasi alcalina leucocitaria"],
+     biomarkers:["BCR-ABL1 PCR quantitativa","Leucocitosi > 100.000","Basofilia","↓ Fosfatasi alcalina leucocitaria (NAP/LAP score basso)"],
      meccanismo:"t(9;22) → BCR-ABL1 tirosina kinasi costitutiva → proliferazione incontrollata cellule mieloidi"
     },
     {name:"Morbo di Parkinson",cat:"Neurologica",icon:"🧬",
@@ -20926,7 +20926,7 @@ var DRUG_CLINICAL_DB = {
   trattamento: "Dose iniziale: 10–20 mg/die (sera o qualsiasi momento della giornata). Target LDL-C: <70 mg/dL in alto rischio CV; <55 mg/dL in rischio molto alto. Dose max: 80 mg/die. Riduzione LDL attesa: 35-55% con 10-80 mg.",
   controindicazioni: ["Epatopatia attiva o transaminasi persistentemente elevate (>3× ULN)","Gravidanza e allattamento (teratogena)","Miopatia attiva","Uso con inibitori potenti del CYP3A4 (es. claritromicina, itraconazolo, inibitori proteasici HIV)"],
   effetti_indesiderati: ["Mialgie (dolori muscolari): 5-10% dei pazienti","Rabdomiolisi: rara ma grave (aumenta con dosi alte + interazioni farmacologiche)","Aumento transaminasi (ALT/AST): generalmente transitorio","Diabete de novo: aumento rischio ~10% con statine ad alta intensità","Cefalea, insonnia (rari)"],
-  interazioni: ["Fibrati (gemfibrozil): aumenta molto il rischio di miopatia — EVITARE","Ciclosporina: aumenta molto l'esposizione all'atorvastatina","Claritromicina, azitromicina: aumentano l'atorvastatinemia","Succo di pompelmo (CYP3A4): aumenta l'esposizione — da evitare","Digossina: aumento lieve della digossinemia"],
+  interazioni: ["Fibrati (gemfibrozil): aumenta molto il rischio di miopatia — EVITARE","Ciclosporina: aumenta molto l'esposizione all'atorvastatina","Claritromicina, eritromicina: aumentano l'atorvastatinemia","Succo di pompelmo (CYP3A4): aumenta l'esposizione — da evitare","Digossina: aumento lieve della digossinemia"],
   eccipienti_comuni: ["Carbonato di calcio","Cellulosa microcristallina","Lattosio monoidrato","Poliossietilene 80","Idrossipropilcellulosa","Film: HPMC, PEG 8000, biossido di titanio, colorante (Torvast® giallo chiaro)"],
   avvertenza_medico: "⚕️ Riferire immediatamente al medico qualsiasi dolore muscolare inspiegabile, debolezza o urine di colore scuro (possibile rabdomiolisi). Non interrompere la terapia senza consultare il medico: il rischio cardiovascolare aumenta con la sospensione.",
   monitoraggio: "Lipidogramma completo (LDL, HDL, trigliceridi) dopo 4-8 settimane dall'inizio. Transaminasi basali poi solo se sintomi. CK basale in pazienti a rischio di miopatia.",
@@ -20994,7 +20994,7 @@ var DRUG_CLINICAL_DB = {
   uso_clinico: "ACE-inibitore di riferimento. Cardioprotettore, antipertensivo e nefroprotettore. Riduce la mortalità cardiovascolare nei pazienti ad alto rischio.",
   patologie: ["Ipertensione arteriosa (prima scelta in diabetici e con proteinuria)","Scompenso cardiaco sistolico (riduce mortalità)","Post-infarto miocardico acuto (con disfunzione VS)","Nefropatia diabetica (riduce proteinuria e progressione IR)","Prevenzione cardiovascolare primaria ad alto rischio (studio HOPE)"],
   trattamento: "Ipertensione: iniziare con 2.5 mg/die, titolare fino a 10 mg/die. Scompenso: 1.25 mg 2×/die → target 5 mg 2×/die. Post-IMA: 2.5 mg 2×/die nelle prime 48h → 5 mg 2×/die. Nefropatia: 1.25-5 mg/die.",
-  controindicazioni: ["Angioedema da ACE-inibitore nella storia","Gravidanza (fetotossico dal 2° trimestre — categoria X)","Stenosi bilaterale delle arterie renali","Iperkaliemia grave (K > 5.5 mEq/L)","Uso con aliskirene in diabetici o IR","Uso con sacubitril/valsartan (< 36h di intervallo)"],
+  controindicazioni: ["Angioedema da ACE-inibitore nella storia","Gravidanza (fetotossico dal 2° trimestre — categoria D)","Stenosi bilaterale delle arterie renali","Iperkaliemia grave (K > 5.5 mEq/L)","Uso con aliskirene in diabetici o IR","Uso con sacubitril/valsartan (< 36h di intervallo)"],
   effetti_indesiderati: ["Tosse secca: 10-15% (meccanismo: accumulo bradichinina) — causa principale di switch agli ARB","Ipotensione (prima dose): specialmente in ipovolemici o con diuretici","Iperkaliemia: aumenta con IR, diabete, aggiunta di risparmiatori di K","Angioedema: raro (0.1-0.5%) ma potenzialmente fatale","Insufficienza renale acuta: in stenosi renale bilaterale o ipovolemia"],
   interazioni: ["Diuretici risparmiatori di K (spironolattone, eplerenone): rischio iperkaliemia","FANS: riducono l'efficacia e aumentano il rischio renale","Litio: aumenta la litiemia","Aliskiren: controindicato in diabetici e IRC","Sartani: duplicazione del blocco RAA — evitare"],
   eccipienti_comuni: ["Idrossido di ferro (giallo)","Amido di mais","Gelatina","Magnesio stearato","Colorazioni diverse per dose: giallo 2.5 mg, arancio 5 mg, rosso 10 mg (Triatec®)"],
@@ -24715,7 +24715,7 @@ var EXTRA_DRUGS = {
   controindicazioni:["Insufficienza renale (ClCr < 60 mL/min)","Mielosoppressione grave preesistente","Ipoacusia significativa","Neuropatia periferica grave preesistente","Gravidanza e allattamento"],
   effetti_indesiderati:["Nefrotossicità: principale effetto dose-limitante (tubulotossicità)","Neurotossicità periferica: neuropatia sensitiva cumulativa (parestesie permanenti)","Ototossicità: perdita udito (frequenze alte)","Nausea e vomito intensi (richiede antiemetici: ondansetrone + desametasone)","Mielosoppressione (nadir 14-21 gg)","Ipomagnesemia, ipokaliemia (tubulotossicità)"],
   interazioni:["Aminoglicosidi: aumenta nefrotossicità e ototossicità","Loop diuretici: aumenta ototossicità","Altri agenti nefrotossici: evitare combinazione"],
-  eccipienti_comuni:["Soluzione iniettabile: NaCl, acqua per prep. iniett.","Conservare in vetro (non plastica — reagisce con PVC)"],
+  eccipienti_comuni:["Soluzione iniettabile: NaCl, acqua per prep. iniett.","Non utilizzare aghi o set di somministrazione contenenti alluminio (reazione con formazione di precipitato e perdita di attività del farmaco)"],
   avvertenza_medico:"⚕️ Farmaco utilizzato solo in ambito ospedaliero specializzato. Riferire immediatamente: riduzione della diuresi, formicolio alle mani/piedi, difficoltà uditive. L'idratazione abbondante è obbligatoria prima e dopo la somministrazione.",
   monitoraggio:"Creatinina e clearance PRIMA di ogni ciclo. Audiometria periodica. Emocromo. Magnesiemia e kaliemia.",classe:"Agente alchilante al platino",fascia:"Ospedaliero"
 }
