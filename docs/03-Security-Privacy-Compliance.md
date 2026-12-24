@@ -16,6 +16,9 @@
   progressi di studio) sono conservati **esclusivamente in locale** sul
   dispositivo (`localStorage` / IndexedDB / `sql.js`), senza trasmissione a
   server dell'autore.
+- **Slide personali e pagine trascritte** (v344) restano in IndexedDB (`bsi-mie-slide`). Il lettore di grafia invia
+  l'immagine al fornitore IA scelto dall'utente, con la sua chiave, **solo quando si preme «Leggi»**; prima lo avverte di
+  non usare pagine con dati di altre persone. «Cancella i dati» rimuove tutto.
 - **Non esiste un backend applicativo** che raccolga o elabori dati personali.
 
 ### 1.2 Trattamento dei dati e allineamento GDPR

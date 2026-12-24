@@ -444,6 +444,17 @@ molecolare, meccanismo d'azione, indicazioni, effetti avversi e classe.
 
 ---
 
+### Slide, grafia e maestri (v344)
+
+- **🖥 Slide** (accanto a 📖 Teoria): la sezione in diapositive. Aprendo la teoria si aprono da sole; togli la spunta «Apri con
+  la teoria» se preferisci il testo. ▶ legge e gira pagina; si scorre con il dito o con le frecce.
+- **📂 Le mie**: aggiungi PDF, .pptx o foto delle tue lezioni. Dal telefono il selettore mostra anche Google Drive, se l'app
+  Drive è installata. I file restano sul dispositivo. Menu ✨ → **Le mie slide** le raccoglie tutte.
+- **✍️ Lettore di grafia** (menu ✨, o dentro una slide): fotografa la pagina, premi **Leggi**, controlla le parole ⟦dubbie?⟧,
+  correggi e conserva. **Rileggi e confronta** fa una seconda lettura. Serve una chiave di Spectra con un modello che veda le
+  immagini. Rileggi sempre formule e numeri.
+- **🧠 I maestri**: sotto il titolo delle sezioni, i lavori originali con commento, formula e domanda. L'indice è nel menu ✨.
+
 ## Spectra, l'assistente
 
 Spectra risponde alle domande di chimica e può usare gli strumenti dell'app:

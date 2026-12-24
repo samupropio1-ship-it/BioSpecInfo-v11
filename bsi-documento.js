@@ -471,6 +471,7 @@
   globale.BSIDocumento = {
     leggi: leggi,
     apriZip: apriZip,
+    estraiDaZip: estraiDaZip,
     testoDaXml: testoDaXml,
     caricaPdfJs: caricaPdfJs,
     FORMATI: t('PDF, immagini, testo, CSV, JCAMP-DX, Word (.docx), ' +

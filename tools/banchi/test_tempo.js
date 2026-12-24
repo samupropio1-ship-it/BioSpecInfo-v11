@@ -6,7 +6,7 @@
    La sezione afferma numeri precisi sulla natura del tempo. Qui si pretende
    che ciascuno sia vero (GPS +38 µs/giorno, ritorno di Ehrenfest = 2^N,
    tempo di Planck, entropia che sale) e che la pagina, sul telefono, apra le
-   diciotto schede e disegni senza errori.
+   ventiquattro schede e disegni senza errori.
 
    USO   node tools/banchi/test_tempo.js   (serve un server su :8899)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -101,7 +101,7 @@ function circa(d, a, v, tol) { vero(d + ' (≈ ' + a + ', avuto ' + v + ')', Mat
   await pg.evaluate(() => BSISpectraLive.calcolo.apriSezione('stempo'));
   await pg.waitForTimeout(1500);
   const n = await pg.$$eval('#stempo .bsiFX-schede button', a => a.length);
-  att('diciotto schede', 18, n);
+  att('ventiquattro schede (diciotto più sei dei maestri, v344)', 24, n);
   for (let i = 0; i < n; i++) {
     (await pg.$$('#stempo .bsiFX-schede button'))[i].click();
     await pg.waitForTimeout(900);

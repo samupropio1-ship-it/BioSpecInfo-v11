@@ -7,6 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v344] — 2026-12-24
+
+### 🖥 Le slide si aprono, non si leggono soltanto
+- **🖥 Slide in 178 sezioni**: nascono dalla teoria, dagli approfondimenti e dai maestri, con il disegno vivo della sezione.
+  Si aprono ogni volta che si apre la teoria (si può disattivare); con ▶ la voce legge, evidenzia la riga e gira pagina.
+- **📂 Le mie slide**: PDF, PowerPoint (.pptx) e foto, scelti anche da Google Drive con il selettore del dispositivo.
+  Restano nel browser, legati alla sezione, e si riaprono alla pagina lasciata. Le diapositive .pptx sono disegnate dall'app.
+### ✍️ Lettore di grafia
+- La foto degli appunti si raddrizza e si pulisce sul dispositivo; la trascrizione la fa il modello scelto in Spectra, con
+  la chiave dell'utente e solo dopo aver premuto «Leggi». Parole dubbie segnate, seconda lettura di confronto, correzioni
+  che aiutano le pagine successive.
+### 🧠 I maestri
+- **220 lavori originali** (Einstein, Fermi, Feynman, Hawking, Thorne, Tyson, Penrose, Noether, Curie, Pauling…): almeno uno
+  in ogni sezione con teoria, astronomia compresa. Commento originale in italiano e inglese, formula, domanda numerica che si
+  corregge da sola, collegamento alla fonte. Riscontri in `docs/evidence/MAESTRI-CITAZIONI.md`.
+### ⏳ Il tempo
+- Sei schede nuove: orologio a luce (Einstein), orbita di «Interstellar» e macchina del tempo (Thorne), evaporazione
+  (Hawking), vita media (Fermi), somma sui cammini (Feynman).
+
+### ⚠️ Limiti
+- Senza un modello che veda le immagini il lettore di grafia non trascrive: lo dice e lascia scrivere accanto alla foto.
+- Nei .pptx non si disegnano grafici, SmartArt, animazioni e immagini EMF/WMF: l'app lo segnala. I vecchi .ppt vanno esportati.
+- Delle citazioni è stato riscontrato il riferimento, non letto il testo integrale. Commenti scritti con un'IA e ricontrollati
+  con i conti, non validati da un docente.
+
+---
 ## [bsi-v343] — 2026-12-24
 
 ### 📘 Il confronto con i corsi

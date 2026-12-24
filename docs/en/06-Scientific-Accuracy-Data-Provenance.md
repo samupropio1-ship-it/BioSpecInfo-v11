@@ -997,3 +997,17 @@ exam or figure was copied.** Part of the material was scanned and unreadable, so
 The 64 in-depth cards (`bsi-corsi-dati.js`) are original; PubMed sources were opened as title and abstract. Cards without
 a paper derive from calculation on current tabulated values. All 259 drugs with a ChEMBL entry now have at least one
 PubMed paper.
+
+---
+
+## The masters (v344)
+
+`bsi-maestri-dati.js` holds 220 original papers. Authors, year, journal, volume, page and DOI of each were checked against
+PubMed or search results; where the DOI could not be confirmed, the source address is given. The full list, with the check
+for each entry, is in `docs/evidence/MAESTRI-CITAZIONI.md`. **Full texts were generally not read**: the commentaries rely on
+abstracts, secondary sources and general knowledge, were written with an AI and reread, and are not validated by a teacher.
+Numeric answers are computed; 41 are recomputed by the test bench.
+
+The six new time cards are computed from CODATA constants and Particle Data Group data. Simplifications stated in the app:
+evaporation with photons only; lifetime without electron mass or radiative corrections (muon −0.4%); Feynman paths with a
+single break; traversable wormholes are hypothetical.

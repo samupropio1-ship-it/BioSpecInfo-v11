@@ -5618,12 +5618,12 @@ var DATI_CANCELLABILI = {
   },
   app: {
     etichetta: 'Progressi del resto dell\'app',
-    dettaglio: 'quiz, appunti, percorso di studio, progetti di data science, il corpo di Spectra caricato dal dispositivo',
+    dettaglio: 'quiz, appunti, le mie slide e le pagine lette dal lettore di grafia, percorso di studio, progetti di data science, il corpo di Spectra caricato dal dispositivo',
     // NON compaiono qui, di proposito: bsi_pro_license e bsi_trial_start
     // (una licenza non si cancella per sbaglio), bsi_device_id e
     // bsi_user_email (identita' del dispositivo).
     chiavi: ['bsi_quiz_history', 'bsi_quiz_progress', 'bsi_studypath', 'bsi_notes',
-             'bsi_ds_prog', 'bsi_ds_proj', 'bsi_guide_v3', 'bsi_section', 'bsi-materia'],
+             'bsi_ds_prog', 'bsi_ds_proj', 'bsi_guide_v3', 'bsi_section', 'bsi-materia', 'bsi_slide_auto', 'bsi_slide_uso', 'bsi_grafia_mano'],
     // i kit di studio di chimica, fisica e matematica (v237): bsi-studio:<materia>:<cosa>
     prefissi: ['bsi_note_', 'bsi-studio:']
   }
@@ -5677,7 +5677,7 @@ function cancellaDati(nomi){
   });
   // il corpo di Spectra caricato dal dispositivo (studio) sta in IndexedDB, non in localStorage
   if((nomi || []).indexOf('app') >= 0){
-    try{ if(window.indexedDB) indexedDB.deleteDatabase('bsi-spectra-modelli'); }catch(e){}
+    try{ if(window.indexedDB) { indexedDB.deleteDatabase('bsi-spectra-modelli'); indexedDB.deleteDatabase('bsi-mie-slide'); } }catch(e){}
   }
   // Anche la memoria del processo va azzerata, altrimenti l'elenco dei
   // fornitori del proxy o il modello risolto resterebbero validi fino al

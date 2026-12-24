@@ -108,7 +108,7 @@
     var x = dati()[id]; if (!x) return false;
     prima = prima || D.activeElement;
     var m = materiaDi(id), pag = contenitore(COLORE[m]);
-    var leggi = bottone('🔊', function () { var L = g.BSISpectraLive; if (L && L.parla) L.parla(x.titolo + '. ' + x.sintesi + ' ' + x.paragrafi.map(function (p) { return p.titolo + '. ' + p.testo; }).join(' ')); }, inglese() ? 'Read aloud' : 'Leggi ad alta voce');
+    var leggi = bottone('🔊', function () { if (g.BSISlide && !inglese()) { g.BSISlide.apri(id, { leggi: true }); return; } var L = g.BSISpectraLive; if (L && L.parla) L.parla(x.titolo + '. ' + x.sintesi + ' ' + x.paragrafi.map(function (p) { return p.titolo + '. ' + p.testo; }).join(' ')); }, inglese() ? 'Read aloud' : 'Leggi ad alta voce');
     var vai = bottone(inglese() ? 'Section' : 'Sezione', function () { chiudi(); vaiAllaSezione(id); }, inglese() ? 'Go to the section' : 'Vai alla sezione');
     testata(pag, '📖 ' + nomeSezione(id), [leggi, vai]);
     var h = '';

@@ -81,5 +81,5 @@
       var dopo = sez.querySelector('.bsiTE-avvia') || sez.querySelector('.bsiFX-tit, .section-title'), r = riquadro(id); if (dopo && dopo.closest('.section') === sez) dopo.insertAdjacentElement('afterend', r); else sez.insertBefore(r, sez.firstChild); });
   }
   if (D) { var att = 0, prova = function () { clearTimeout(att); att = setTimeout(aggancia, 350); }; D.addEventListener('click', prova, true); globale.addEventListener('hashchange', prova); setInterval(function () { if (!D.hidden) aggancia(); }, 2500); D.addEventListener('bsi-lingua', function () { [].forEach.call(D.querySelectorAll('.bsiCR'), function (x) { x.remove(); }); prova(); }); prova(); }
-  globale.BSICorsi = { schede: DATI.schede, PER: PER, VIVE: VIVE, riquadro: riquadro, aggancia: aggancia };
+  globale.BSICorsi = { schede: DATI.schede, PER: PER, VIVE: VIVE, vivo: vivo, riquadro: riquadro, aggancia: aggancia };
 })(typeof window !== 'undefined' ? window : globalThis);

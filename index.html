@@ -32695,6 +32695,7 @@ window.addEventListener('load', init);
 <script src="./bsi-fis-caos.js" defer></script>
 <!-- bsi-tempo.js: ⏳ Il tempo (teorie di Rovelli, calcoli e animazioni) -->
 <script src="./bsi-tempo-calcoli.js" defer></script>
+<script src="./bsi-tempo-maestri.js" defer></script>
 <script src="./bsi-tempo.js" defer></script>
 <script src="./bsi-fis-onde.js" defer></script>
 <script src="./bsi-fis-spaccati.js" defer></script>
@@ -32850,6 +32851,11 @@ window.addEventListener('load', init);
 <script src="./bsi-chembl.js" defer></script>
 <script src="./bsi-corsi-dati.js" defer></script>
 <script src="./bsi-corsi.js" defer></script>
+<script src="./bsi-maestri-dati.js" defer></script>
+<script src="./bsi-maestri.js" defer></script>
+<script src="./bsi-pptx.js" defer></script>
+<script src="./bsi-slide.js" defer></script>
+<script src="./bsi-grafia.js" defer></script>
 <script src="./bsi-universo.js" defer></script>
 <!-- i pulsanti per cambiare materia, sopra Spectra e ✨ -->
 <script src="./bsi-materie.js" defer></script>
@@ -38458,6 +38464,9 @@ var _ITEMS=[
   {ic:'🧠',nm:'Rete neurale di Spectra',ds:'La sua memoria come neuroni e collegamenti',key:'rete',hl:true},
   {sec:'📖 Teoria'},
   {ic:'📖',nm:'Teoria di tutte le sezioni',ds:'Chimica, fisica e matematica: concetti, formule, limiti, esercizi e fonti, con la ricerca',key:'teoria',hl:true},
+  {ic:'🖥️',nm:'Le mie slide',ds:'Apri PDF, PowerPoint e foto delle lezioni, anche da Google Drive: restano sul dispositivo',key:'slide',hl:true},
+  {ic:'✍️',nm:'Lettore di grafia',ds:'Dagli appunti scritti a mano al testo, con le parole dubbie segnate',key:'grafia',hl:true},
+  {ic:'🧠',nm:'I maestri',ds:'I lavori originali di Einstein, Fermi, Feynman, Hawking, Thorne e altri, sezione per sezione',key:'maestri',hl:true},
   {sec:'🔬 Funzioni chimiche'},
   {ic:'⚗️',nm:'Sintesi & Retrosintesi',ds:'Qualsiasi molecola via PubChem',key:'sr',hl:true},
   {ic:'📋',nm:'Guida Retrosintesi',ds:'98 esercizi + 24 percorso essenziale',key:'guidaret',hl:true},
@@ -38562,6 +38571,9 @@ function _act(key){
     if(key==='rete')     { if(window.BSISpectraRisveglio) window.BSISpectraRisveglio.apriRete(); return; }
     if(key==='occhiali') { if(window.BSISpectraRisveglio) window.BSISpectraRisveglio.apriGuida(); return; }
     if(key==='teoria')   { if(window.BSITeoria) window.BSITeoria.indice(); return; }
+    if(key==='slide')    { if(window.BSISlide) window.BSISlide.apri('',{mie:true}); return; }
+    if(key==='grafia')   { if(window.BSIGrafia) window.BSIGrafia.apri(); return; }
+    if(key==='maestri')  { if(window.BSIMaestri) window.BSIMaestri.indice(); return; }
     if(key==='settings') { if(typeof window.bsiOpenSettings==='function') window.bsiOpenSettings(); return; }
     if(key==='aihub')    { if(typeof window.bsiOpenAIHub==='function') window.bsiOpenAIHub('chat'); return; }
   }, 60);

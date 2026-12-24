@@ -2,7 +2,7 @@
    bsi-tempo.js — ⏳ Il tempo: le teorie, i calcoli, le animazioni
    BioSpecInfo · © Samuele Pio Provenzano
 
-   Diciotto schede sulla natura del tempo. I temi seguono quelli di C. Rovelli,
+   Diciotto schede sulla natura del tempo, piu' sei in bsi-tempo-maestri.js. I temi seguono quelli di C. Rovelli,
    «L'ordine del tempo» (Adelphi, 2017), ma testi, calcoli e disegni sono
    originali e ogni numero e' verificato dal banco test_tempo.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -497,10 +497,11 @@
       { nome: ['☀️ Sole e memoria', '☀️ Sun and memory'], costruisci: schedaSole },
       { nome: ['🌌 L’universo', '🌌 The universe'], costruisci: schedaUniverso },
       { nome: ['🧪 Durata di una reazione', '🧪 How long a reaction takes'], costruisci: schedaReazione },
-      { nome: ['🕰️ Gli orologi', '🕰️ Clocks'], costruisci: schedaOrologi },
+      { nome: ['🕰️ Gli orologi', '🕰️ Clocks'], costruisci: schedaOrologi }
+    ].concat(g.BSITempoMaestri || [], [
       { nome: ['🧭 Certo o ipotesi?', '🧭 Fact or hypothesis?'], costruisci: schedaCerto },
       { nome: ['✏️ Esercizi', '✏️ Exercises'], costruisci: schedaEsercizi }
-    ],
+    ]),
     ridisegna: []
   });
 

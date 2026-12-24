@@ -1060,3 +1060,17 @@ scansionata e non leggibile: il confronto non è quindi completo.
 Le 64 schede di approfondimento (`bsi-corsi-dati.js`) sono originali; le fonti PubMed sono state aperte come titolo e
 riassunto. Le schede senza articolo derivano da calcolo su valori tabulati correnti. Tutti i 259 farmaci con voce ChEMBL
 hanno ora almeno un articolo PubMed.
+
+---
+
+## I maestri (v344)
+
+`bsi-maestri-dati.js` contiene 220 lavori originali. Per ciascuno sono stati riscontrati autori, anno, rivista, volume,
+pagina e DOI su PubMed o in risultati di ricerca; dove il DOI non è stato confermato c'è l'indirizzo della fonte. L'elenco
+completo, con il riscontro di ogni voce, è in `docs/evidence/MAESTRI-CITAZIONI.md`. **I testi integrali in genere non sono
+stati letti**: i commenti si basano su riassunti, fonti secondarie e conoscenza generale, sono stati scritti con un'IA e
+riletti, e non sono validati da un docente. Le risposte numeriche sono calcolate; 41 sono ricalcolate dal banco.
+
+Le sei schede nuove del tempo sono calcolate da costanti CODATA e dati del Particle Data Group. Semplificazioni dichiarate
+nell'app: evaporazione con soli fotoni; vita media senza massa dell'elettrone né correzioni radiative (muone −0,4 %);
+cammini di Feynman con una sola spezzata; wormhole attraversabile solo ipotetico.
