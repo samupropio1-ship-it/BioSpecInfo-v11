@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Autore | Samuele Pio Provenzano |
-| Versione | `bsi-v340` |
-| Commit | `1594560` |
+| Versione | `bsi-v341` |
+| Commit | `7bd8a97` |
 | Preparato il | 2026-12-24 |
 | Applicazione | https://samupropio1-ship-it.github.io/BioSpecInfo-v11/ |
 | Repository | github.com/samupropio1-ship-it/BioSpecInfo-v11 |
@@ -93,4 +93,4 @@ La dichiarazione di conformità (09) è firmata dall'autore e dichiara esplicita
 
 ---
 
-_Pacchetto **AZIENDA** · versione `bsi-v340` · commit `1594560`._
+_Pacchetto **AZIENDA** · versione `bsi-v341` · commit `7bd8a97`._
