@@ -48,7 +48,7 @@
   /* Le voci che la categoria Utility deve mostrare nella barra. L'ordine è
      quello a cui chi usa l'applicazione è abituato, con «Articoli» in testa
      perché è la novità e perché è la più generica. */
-  var UTILITY = ['suniverso', 'sarticoli', 'sartvivi', 'slab', 'sghs', 'smap', 'scompare', 'spubchem',
+  var UTILITY = ['suniverso', 'smaestri', 'sarticoli', 'sartvivi', 'slab', 'sghs', 'smap', 'scompare', 'spubchem',
     'sdiagrammi', 'srisorse', 'smateriali', 'snotes', 'sfilemanager',
     'sstats', 'sdatasci', 'spomo', 'slabcalc'];
   var LINGUE = ['slingua', 'slinguaggi'];

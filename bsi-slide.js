@@ -65,6 +65,7 @@
     C.forEach(function (s) { testo('📘 ' + tt(s[2]), tt(s[3]), { scheda: s[0] }); if (s[4].length) formule('📘 ' + tt(s[2]), s[4].map(function (f) { return [f[0], t(f[1], f[2])]; }));
       if (g.BSICorsi.VIVE[s[0]]) S.push({ tipo: 'curva', titolo: '📘 ' + tt(s[2]), scheda: s[0] }); });
     M.forEach(function (m) { testo('🧠 ' + m.autori + ' (' + m.anno + ')', t(m.it, m.en), { nota: m }); if (m.formula) formule('🧠 ' + m.autori, [[m.formula[0], t(m.formula[1], m.formula[2])]]); });
+    if (g.BSIScopri) { var visti = {}; M.forEach(function (m) { var x = g.BSIScopri.schedaDi(m.id); if (!x || visti[x.id]) return; visti[x.id] = 1; S.push({ tipo: 'scoperta', titolo: '▶ ' + x.n, sotto: tt(x.q), scopri: x }); }); }
     if (T) S.push({ tipo: 'fonti', titolo: t('Fonti', 'Sources'), righe: T.fonti });
     return S;
   }
@@ -154,6 +155,7 @@
     if (s.righe && s.righe.length) { var u = el('ul', { 'class': 'rg' }); s.righe.forEach(function (r) { var l = el('li', null, [bella(r, true)]); u.appendChild(l); if (s.tipo !== 'fonti') V.dire.push([l, r]); }); d.appendChild(u); }
     if (s.formule) s.formule.forEach(function (f) { var x = el('div', { 'class': 'fo' }, [el('b', null, [bella(f[0])]), el('span', null, [bella(f[1])])]); d.appendChild(x); V.dire.push([x, f[1]]); });
     if (s.tipo === 'vivo') { if (!specchi(s.sezione, d)) d.appendChild(el('p', { 'class': 'nt', testo: t('Qui compare il disegno della sezione quando è un grafico già aperto; le scene 3D si guardano nella sezione.', 'The section drawing appears here when it is an open chart; 3D scenes are viewed in the section.') })); bott(d, t('Apri i comandi della sezione', 'Open the section controls'), null, function () { chiudi(); if (g.BSITeoria) g.BSITeoria.chiudi(true); }); }
+    if (s.scopri) g.BSIScopri.monta(s.scopri, d);
     if (s.tipo === 'curva') { g.BSICorsi.vivo(s.scheda, d); }
     if (s.soluzione) { var q = el('div', { hidden: '' }); q.appendChild(el('ul', { 'class': 'rg' }, frasi(s.soluzione.soluzione || s.soluzione.svolgimento || '').concat(s.soluzione.risultato ? ['→ ' + s.soluzione.risultato] : []).map(function (r) { return el('li', { testo: r }); }))); var b = bott(d, t('Mostra la soluzione', 'Show the solution'), null, function () { q.hidden = !q.hidden; b.textContent = q.hidden ? t('Mostra la soluzione', 'Show the solution') : t('Nascondi la soluzione', 'Hide the solution'); }); b.style.margin = '14px 0'; d.appendChild(q); }
     if (s.nota && g.BSIMaestri) d.appendChild(g.BSIMaestri.citazione(s.nota));

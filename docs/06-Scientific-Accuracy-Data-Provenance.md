@@ -1065,7 +1065,7 @@ hanno ora almeno un articolo PubMed.
 
 ## I maestri (v344)
 
-`bsi-maestri-dati.js` contiene 220 lavori originali. Per ciascuno sono stati riscontrati autori, anno, rivista, volume,
+`bsi-maestri-dati.js` contiene 312 lavori originali (220 nella v344, 92 aggiunti nella v345). Per ciascuno sono stati riscontrati autori, anno, rivista, volume,
 pagina e DOI su PubMed o in risultati di ricerca; dove il DOI non è stato confermato c'è l'indirizzo della fonte. L'elenco
 completo, con il riscontro di ogni voce, è in `docs/evidence/MAESTRI-CITAZIONI.md`. **I testi integrali in genere non sono
 stati letti**: i commenti si basano su riassunti, fonti secondarie e conoscenza generale, sono stati scritti con un'IA e
@@ -1074,3 +1074,21 @@ riletti, e non sono validati da un docente. Le risposte numeriche sono calcolate
 Le sei schede nuove del tempo sono calcolate da costanti CODATA e dati del Particle Data Group. Semplificazioni dichiarate
 nell'app: evaporazione con soli fotoni; vita media senza massa dell'elettrone né correzioni radiative (muone −0,4 %);
 cammini di Feynman con una sola spezzata; wormhole attraversabile solo ipotetico.
+
+---
+
+## Le scoperte simulate (v345)
+
+Le 45 scene di `bsi-scoperte-a.js` e `bsi-scoperte-b.js` risolvono l'equazione della scheda a ogni fotogramma. I risultati sono
+confrontati dal banco `test_scoperte` con valori noti o con un secondo metodo.
+
+| Semplificazione dichiarata nell'app | Dove |
+|---|---|
+| Gas di dischi in due dimensioni; il ritorno di Loschmidt si perde per gli arrotondamenti | Boltzmann |
+| Correzione di Cunningham omessa; errore di misura simulato dell'1 % | Millikan |
+| Rifrazione all'ingresso nel cristallo omessa (51° calcolati, 50° misurati) | de Broglie, Davisson e Germer |
+| Elettroni degeneri senza correzioni di Coulomb né relatività generale | Chandrasekhar |
+| Fattori di ritenzione e di arricchimento illustrativi | Tsvet, Curie |
+| Fosfati puntiformi e attenuazione laterale convenzionale | Franklin |
+| Solo Cα, distanza fissa di 3,80 Å | Pauling |
+| Deviazioni ingrandite | Eddington |

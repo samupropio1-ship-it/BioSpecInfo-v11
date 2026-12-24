@@ -7,6 +7,28 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v345] — 2026-12-25
+
+### 🧠 I maestri: le scoperte, rifatte dal vivo
+- **Nuova sezione 🧠 I maestri**: 178 pagine. Per 49 maestri c'è la **scoperta simulata**, la teoria con la voce, le formule, un
+  calcolo svolto a passi e i lavori originali; per gli altri i lavori commentati e il collegamento alla simulazione adatta.
+- **45 simulazioni nuove**, calcolate dalla legge e non disegnate: Boltzmann (gas e teorema H), Schrödinger (i livelli trovati
+  per tentativi), Planck, Einstein, Bohr, Rutherford, Thomson, Millikan, Compton, de Broglie, Heisenberg, Pauli, Galileo,
+  Newton, Keplero, Young, Michelson, Joule, Hubble, Leavitt, Eddington, Chandrasekhar, Curie, Mendeleev, Lavoisier, Faraday,
+  Arrhenius, Pasteur, Werner, Tsvet, Michaelis e Menten, Pauling, Franklin, Meselson e Stahl, Mitchell, Marcus, Karplus,
+  Hodgkin e Huxley, Lauterbur, Archimede, Eratostene, Gauss, Riemann, Cantor, Ramanujan.
+- **92 lavori originali in più** (312 in tutto): Boltzmann, Planck, Bohr, Rutherford, Galileo, Lavoisier, Pasteur, Meitner, Wu,
+  Yukawa, Euclide, Cantor, Ramanujan, Kovalevskaja, Lovelace, Wiles…
+- Nelle altre sezioni ogni lavoro ha **▶ La scoperta simulata** o il collegamento alla simulazione che l'app aveva già; le
+  slide contengono la simulazione.
+### 📱 Animazioni più libere sul telefono
+- I pulsanti rotondi non coprono più grafici e cursori: si scostano quando si scorre verso il basso e tornano risalendo.
+
+### ⚠️ Limiti
+- Le simulazioni dichiarano le semplificazioni (scale ingrandite, modelli ideali). Testi scritti con un'IA e ricontrollati con i
+  conti, non validati da un docente; dei lavori è stato riscontrato il riferimento, in genere non letto il testo integrale.
+
+---
 ## [bsi-v344] — 2026-12-24
 
 ### 🖥 Le slide si aprono, non si leggono soltanto

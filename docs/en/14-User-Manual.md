@@ -453,7 +453,8 @@ molecular weight, mechanism of action, indications, adverse effects and class.
 - **✍️ Handwriting reader** (menu ✨, or inside a slide): photograph the page, press **Read**, check the ⟦doubtful?⟧ words,
   correct and save. **Read again and compare** runs a second reading. It needs a Spectra key with a model that can see
   images. Always check formulas and numbers.
-- **🧠 The masters**: under the section titles, original papers with commentary, formula and question. The index is in menu ✨.
+- **🧠 The masters** (Utility, or menu ✨): pick a master for the simulated discovery, theory, formulas, step-by-step calculation and
+  original papers. In other sections the same papers sit under the title, with **▶ The simulated discovery**.
 
 ## Spectra, the assistant
 

@@ -53,7 +53,7 @@ non un controllo d'accesso (vedi §6).
 
 ## 3. Aree funzionali
 
-L'applicazione conta **240 sezioni**, raggruppate per area di studio.
+L'applicazione conta **241 sezioni**, raggruppate per area di studio.
 
 ### 3.1 Spettroscopia
 

@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**146 banchi**, raggruppati per ciò che dimostrano.
+**147 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -346,7 +346,9 @@ controlli già presenti prima della v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_maestri` — 78 controlli (v344).** 220 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+**`test_scoperte` (v345).** Le 45 scoperte simulate: circa 80 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
+
+**`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
 **`test_slide` — 32 controlli (v344).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco.
 

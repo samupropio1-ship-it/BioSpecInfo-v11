@@ -38,12 +38,13 @@
   }
   /* il numero scritto da chi studia: virgola o punto, 6,2e-8 oppure 6,2·10^-8 */
   function leggiNumero(s) { s = String(s).trim().replace(/−/g, '-').replace(/\s/g, '').replace(',', '.').replace(/[·x×*]10\^?\(?(-?\d+)\)?$/i, 'e$1').replace(/^10\^\(?(-?\d+)\)?$/, '1e$1'); return s === '' ? NaN : Number(s); }
-  function giusto(v, a) { return isFinite(v) && (a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - a) <= Math.abs(a) * 0.03); }
+  function giusto(v, a) { return isFinite(v) && (a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - a) <= Math.abs(a) * (String(a).replace(/e.*|\D/g, '').replace(/^0+/, '').length >= 6 ? 1e-4 : 0.03)); }
   function mostraNumero(v) { var a = Math.abs(v), s = a && (a < 1e-3 || a >= 1e6) ? v.toExponential(2).replace(/e\+?(-?\d+)/, '·10^$1') : String(+v.toPrecision(4)); return t(s.replace('.', ','), s); }
-  var UNITA = { anni: 'years', volte: 'times', 'giri/s': 'rev/s', legami: 'bonds', elettroni: 'electrons', angoli: 'angles', atomi: 'atoms', cicli: 'cycles', cifre: 'digits', conteggi: 'counts', isomeri: 'isomers', piatti: 'plates', molecole: 'molecules', residui: 'residues', violazioni: 'violations', 'miliardi di anni': 'billion years', 'milioni di km': 'million km', 'unità di pH': 'pH units', 'unità/mL': 'units/mL', UA: 'AU', '″/secolo': '″/century', 'bit/simbolo': 'bit/symbol' };
+  var UNITA = { anni: 'years', volte: 'times', 'giri/s': 'rev/s', legami: 'bonds', elettroni: 'electrons', angoli: 'angles', atomi: 'atoms', cicli: 'cycles', cifre: 'digits', conteggi: 'counts', isomeri: 'isomers', piatti: 'plates', molecole: 'molecules', residui: 'residues', violazioni: 'violations', 'miliardi di anni': 'billion years', 'milioni di km': 'million km', 'unità di pH': 'pH units', 'unità/mL': 'units/mL', UA: 'AU', modi: 'ways', frange: 'fringes', nucleoni: 'nucleons', 'unità': 'units', punti: 'points', milioni: 'million', 'molecole/s': 'molecules/s', '″/secolo': '″/century', 'bit/simbolo': 'bit/symbol' };
   function unita(u) { return t(u, UNITA[u] || u); }
   function scheda(m, div, sez) {
     if (g.BSISlide && sez && g.BSISlide.ha(sez)) div.appendChild(el('button', { type: 'button', testo: t('🖥 Apri le slide', '🖥 Open slides'), onclick: function () { g.BSISlide.apri(sez, { scheda: m.id, leggi: true }); } }));
+    if (g.BSIScopri) g.BSIScopri.pulsante(m, div);
     div.appendChild(el('p', null, [formula(t(m.it, m.en), true)]));
     if (m.formula) div.appendChild(el('div', { 'class': 'bsiMA-fo' }, [formula(m.formula[0]), el('small', null, [formula(t(m.formula[1], m.formula[2]))])]));
     if (m.prova) { var P = m.prova, i = el('input', { type: 'text', inputmode: 'text', size: '12', 'aria-label': t('La tua risposta', 'Your answer') + (P[3] ? ' (' + unita(P[3]) + ')' : '') }), r = el('p', { 'aria-live': 'polite' }), f = el('form', null, [i, ' ' + unita(P[3]) + ' ', el('button', { type: 'submit', testo: t('Controlla', 'Check') })]);
@@ -79,5 +80,5 @@
   }
   var att = 0; D.addEventListener('click', function () { clearTimeout(att); att = setTimeout(aggancia, 500); }, true); setInterval(function () { if (!D.hidden) aggancia(); }, 2700);
   D.addEventListener('bsi-lingua', function () { [].forEach.call(D.querySelectorAll('.bsiMA'), function (x) { x.remove(); }); aggancia(); });
-  g.BSIMaestri = { voci: V, per: per, PER: PER, NUM: NUM, citazione: citazione, formula: formula, indirizzo: indirizzo, riquadro: riquadro, aggancia: aggancia, indice: indice, chiudi: chiudi, cerca: cerca, leggiNumero: leggiNumero, giusto: giusto };
+  g.BSIMaestri = { voci: V, per: per, PER: PER, NUM: NUM, citazione: citazione, voce: voce, stile: stile, formula: formula, indirizzo: indirizzo, riquadro: riquadro, aggancia: aggancia, indice: indice, chiudi: chiudi, cerca: cerca, leggiNumero: leggiNumero, giusto: giusto };
 })(window);

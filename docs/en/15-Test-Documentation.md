@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**146 benches**, grouped by what they demonstrate.
+**147 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -332,7 +332,9 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_maestri` — 78 checks (v344).** 220 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+**`test_scoperte` (v345).** The 45 simulated discoveries: about 80 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
+
+**`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
 **`test_slide` — 32 checks (v344).** No paragraph or formula lost in section slides; a real .pptx (`dati/prova.pptx`) and a PDF opened, browsed and reopened after reloading; broken files and old formats explained; handwriting reader on tilted, shaded pages with known angle and line count, with a simulated model: no image leaves the bench.
 

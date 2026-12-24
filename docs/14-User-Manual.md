@@ -453,7 +453,8 @@ molecolare, meccanismo d'azione, indicazioni, effetti avversi e classe.
 - **✍️ Lettore di grafia** (menu ✨, o dentro una slide): fotografa la pagina, premi **Leggi**, controlla le parole ⟦dubbie?⟧,
   correggi e conserva. **Rileggi e confronta** fa una seconda lettura. Serve una chiave di Spectra con un modello che veda le
   immagini. Rileggi sempre formule e numeri.
-- **🧠 I maestri**: sotto il titolo delle sezioni, i lavori originali con commento, formula e domanda. L'indice è nel menu ✨.
+- **🧠 I maestri** (Utility, o menu ✨): scegli un maestro e trovi la scoperta simulata, la teoria, le formule, il calcolo a passi e i
+  lavori originali. Nelle altre sezioni gli stessi lavori stanno sotto il titolo, con **▶ La scoperta simulata**.
 
 ## Spectra, l'assistente
 

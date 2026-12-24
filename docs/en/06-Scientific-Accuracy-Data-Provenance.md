@@ -1002,7 +1002,7 @@ PubMed paper.
 
 ## The masters (v344)
 
-`bsi-maestri-dati.js` holds 220 original papers. Authors, year, journal, volume, page and DOI of each were checked against
+`bsi-maestri-dati.js` holds 312 original papers (220 in v344, 92 added in v345). Authors, year, journal, volume, page and DOI of each were checked against
 PubMed or search results; where the DOI could not be confirmed, the source address is given. The full list, with the check
 for each entry, is in `docs/evidence/MAESTRI-CITAZIONI.md`. **Full texts were generally not read**: the commentaries rely on
 abstracts, secondary sources and general knowledge, were written with an AI and reread, and are not validated by a teacher.
@@ -1011,3 +1011,21 @@ Numeric answers are computed; 41 are recomputed by the test bench.
 The six new time cards are computed from CODATA constants and Particle Data Group data. Simplifications stated in the app:
 evaporation with photons only; lifetime without electron mass or radiative corrections (muon −0.4%); Feynman paths with a
 single break; traversable wormholes are hypothetical.
+
+---
+
+## Simulated discoveries (v345)
+
+The 45 scenes in `bsi-scoperte-a.js` and `bsi-scoperte-b.js` solve the card's equation at every frame. Results are compared by the
+`test_scoperte` bench with known values or a second method.
+
+| Simplification stated in the app | Where |
+|---|---|
+| Gas of disks in two dimensions; Loschmidt's return is lost to rounding | Boltzmann |
+| Cunningham correction omitted; simulated 1% measurement error | Millikan |
+| Refraction on entering the crystal omitted (51° computed, 50° measured) | de Broglie, Davisson and Germer |
+| Degenerate electrons without Coulomb corrections or general relativity | Chandrasekhar |
+| Illustrative retention and enrichment factors | Tsvet, Curie |
+| Point phosphates and conventional lateral damping | Franklin |
+| Cα atoms only, fixed 3.80 Å distance | Pauling |
+| Magnified deflections | Eddington |
