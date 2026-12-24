@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v337` |
-| Commit | `01757bb83f28a36cbf9ab0f37e7998b78ccac00c` |
-| Generato (UTC) | `2026-12-24T08:55:37.095Z` |
+| Versione applicazione | `bsi-v338` |
+| Commit | `c64cc3f1f621e040527528a887422cf7de9f6ef8` |
+| Generato (UTC) | `2026-12-24T10:17:21.098Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -272,7 +272,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `c1298b0b5b44e52e1fbcc4cc87299944117c9daf94ab6e654c7fc3f8a84664f3` |
+| `index.html` | `8b16302c46a7ecda66cf5934b190270454f6b4a118cbeda14221eb4967b0f324` |
 | `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -349,7 +349,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-astro-galassie.js` | `da8bfc87b015a7e55ace75df172e55903c2000046e1377b134646a04beb49413` |
 | `bsi-astro-cosmo.js` | `ddeeac973f95f982004b3f69df3151e541f4a67b589942bacc8bea3b27599be5` |
 | `bsi-astro-cielo.js` | `47ecbb5ab3888e2c16a01aeb36693182cef5db11407f889d70040b7471c20160` |
-| `bsi-astro-esopianeti.js` | `9fd18b7ede17e5a0c122234eb2de6440819e49ab80d0328e1d76fc19b70d5f25` |
+| `bsi-astro-esopianeti.js` | `bca6084370529a94bd3c45c2a09791ad7f26b623ad87c41083fe19a3dc449c65` |
 | `bsi-astro-wormhole.js` | `23983f6aad4755a307274b6d6fe5623629249700da616df8798e8df8c6e3aa37` |
 | `bsi-orbitali.js` | `52cdd6a8ed949ea7b5d9849e0606bdbaa67700b856bbf5655c3f5219e34d42be` |
 | `bsi-elementi3d.js` | `e8cc052e17f6dde9026341704ebc98542a3fb7770f0589f0a5c848def2af2775` |
@@ -470,7 +470,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `130e9c61dfb944a4141a62b180866bfc1926e694827efc0de0ad33b58db31f2a` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `b2c8e4a4a51a29e89163cb96bd44a86df4bd05ddf545cf710b1919382596a902` |
+| `sw.js` | `75806cf4158f1cc7544428f10b028be2caeb5e15acad86e62889516f233c633f` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-24T08:55:37.095Z._
+_Generato il 2026-12-24T10:17:21.098Z._

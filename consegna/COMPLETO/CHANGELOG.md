@@ -7,6 +7,31 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v338] — 2026-12-24
+
+### 🔭 Rilettura esperta di astronomia e cosmologia
+Tutto il dominio astronomico — Sistema solare e meccanica celeste, stelle, galassie ed esopianeti, cosmologia,
+materia oscura, onde gravitazionali e buchi neri, eventi e scenari cosmici, viaggio spaziale, chimica del cosmo e
+missioni — riletto col metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col calcolo»,
+con la regola d'oro: seguire solo dati scientificamente accurati, presentare come intervallo ciò che è incerto e
+non "risolvere" le tensioni aperte della letteratura.
+
+Sei specialisti hanno coperto l'intero dominio: i moduli astro/cosmo (dati di pianeti, lune, stelle, galassie,
+missioni; costanti IAU/CODATA/NASA/Planck) e la teoria profonda delle sezioni nelle banche. Ogni valore sospetto è
+stato ricalcolato in modo indipendente (3ª legge di Keplero, raggio di Schwarzschild, legge di Wien, Hohmann, Saha,
+massa di Chandrasekhar, parametri cosmologici, date di eventi come GW150914 e le immagini EHT di M87* e Sgr A*).
+
+- **Esito: contenuto già di qualità eccezionale.** Su sei blocchi è emersa **1 sola correzione**, un refuso di testo:
+  nella relazione massa-luminosità degli esopianeti il testo italiano conteneva un «M ∝» spurio che la rendeva priva
+  di senso fisico; rimosso, allineandolo all'inglese corretto e al significato (L ∝ M⁴ fra 0,43 e 2 M☉).
+- **La tensione di Hubble resta una tensione:** verificato che H₀ è presentato come intervallo fra la stima di Planck
+  (~67 km/s/Mpc) e quella della scala delle distanze (~73), non forzato verso un singolo numero.
+- Nessun dato è stato "corretto" entro la sua incertezza di misura, e nessuna data è stata cambiata senza certezza
+  (es. Pound-Rebka: l'esperimento del 1959, la pubblicazione del 1960 — entrambe difendibili, lasciate).
+
+Promemoria onesto: la revisione è svolta da IA con metodo rigoroso, non da astronomi umani.
+
+---
 ## [bsi-v337] — 2026-12-24
 
 ### 💊 Rilettura esperta di biochimica e farmacologia (l'area più delicata)
