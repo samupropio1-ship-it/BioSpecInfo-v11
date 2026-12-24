@@ -337,7 +337,7 @@
         t('k viene dall\'equazione di Eyring; ΔG‡ ≈ 76 kJ/mol e Δδ ≈ 0,08 ppm sono valori indicativi per la DMA (Δδ dipende dal solvente).', 'k comes from the Eyring equation; ΔG‡ ≈ 76 kJ/mol and Δδ ≈ 0.08 ppm are indicative values for DMA (Δδ depends on the solvent).');
     }
     out = ris(des);
-    F.anima(cv, (function () { var va = false, d = 1; F.bottone(pan, ['▶ Scalda e raffredda', '▶ Heat and cool'], function () { va = !va; }); return function (dt) { if (!va) return true; st.T += d * dt * 18; if (st.T > 428) d = -1; if (st.T < 272) d = 1; cT.value = Math.round(st.T); var b = cT.parentNode.querySelector('b'); if (b) b.textContent = Math.round(st.T) + ' K · ' + Math.round(st.T - 273.15) + ' °C'; agg(); return true; }; })());
+    F.anima(cv, (function () { var va = true, d = 1; F.bottone(pan, ['▶ Scalda e raffredda', '▶ Heat and cool'], function () { va = !va; }); pan.addEventListener('pointerdown', function (e) { if (e.target.type === 'range') va = false; }); return function (dt) { if (!va) return true; st.T += d * dt * 18; if (st.T > 428) d = -1; if (st.T < 272) d = 1; cT.value = Math.round(st.T); var b = cT.parentNode.querySelector('b'); if (b) b.textContent = Math.round(st.T) + ' K · ' + Math.round(st.T - 273.15) + ' °C'; agg(); return true; }; })());
     F.alRidimensiona(agg); agg();
   }
 

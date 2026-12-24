@@ -312,6 +312,7 @@
       }, function () { info.textContent = t('RDKit non è disponibile qui.', 'RDKit is not available here.'); });
     }
     F.alRidimensiona(mostra);
+    calcola();   /* l'esempio già scritto si disegna subito: prima c'era un riquadro nero (v345) */
   }
 
   /* ═══ 4. LA DECONVOLUZIONE ═════════════════════════════════════════════

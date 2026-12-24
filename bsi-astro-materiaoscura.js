@@ -294,6 +294,7 @@
         F.grafico(c2, { punti: vx.map(function (x, i) { return { x: x, y: vy[i], col: '#ff8fd8', r: 2.5 }; }), serie: [{ x: [0.5, 1.7], y: [0.5, 1.7], col: '#5eead4', tratt: true }], xl: ['θ_E vero (″)', 'true θ_E (″)'], yl: ['θ_E stimato dalla rete (″)', 'θ_E estimated by the network (″)'], xmin: 0.5, xmax: 1.7, ymin: 0.5, ymax: 1.7 });
       }
     }
+    if (!st.rete) F.anima(c2, function () { if (st.rete) return false; var P = F.pennello(c2), q = P.q; q.fillStyle = '#9fb3c8'; q.font = '14px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(t('Addestra la rete: qui comparirà il confronto', 'Train the network: the comparison appears here'), P.W / 2, P.H / 2 - 8); q.fillText(t('fra θ_E vero e θ_E stimato.', 'between true and estimated θ_E.'), P.W / 2, P.H / 2 + 14); return true; }, { controlli: false });
     function epoca() {
       if (!st.corre) return;
       var lotto = 32, ordine = st.tr.X.map(function (_, i) { return i; }), rnd = MO().mulberry(100 + st.epoca); for (var i = ordine.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), k = ordine[i]; ordine[i] = ordine[j]; ordine[j] = k; }

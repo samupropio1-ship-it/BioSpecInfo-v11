@@ -108,6 +108,7 @@
      pixel; il grafico ha assi con tacche «belle» (1, 2, 5 × 10^n), le serie
      come linee, le barre verticali per gli spettri, i punti per i dati */
   function tela(padre, rapporto) {
+    stile();   /* senza «width:100%» la tela seguirebbe la propria misura in pixel e crescerebbe a ogni fotogramma (v345) */
     var c = el('canvas', { 'class': 'bsiFX-tela', role: 'img' });
     c._rapporto = rapporto || 0.55;
     padre.appendChild(c);
@@ -460,7 +461,7 @@
     apri: function (id) { return sezioni[id] ? costruisci(id) : false; },
     sezioni: function () { return Object.keys(sezioni); },
     calcolo: calcolo,
-    t: t, tt: tt, el: el, cursore: cursore, scelta: scelta, bottone: bottone,
+    t: t, tt: tt, el: el, stile: stile, cursore: cursore, scelta: scelta, bottone: bottone,
     tela: tela, grafico: grafico, fmt: fmt, alRidimensiona: alRidimensiona, anima: anima, pennello: pennello, animazioni: function () { return animazioni.length; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

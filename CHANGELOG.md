@@ -21,6 +21,11 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
   Yukawa, Euclide, Cantor, Ramanujan, Kovalevskaja, Lovelace, Wiles…
 - Nelle altre sezioni ogni lavoro ha **▶ La scoperta simulata** o il collegamento alla simulazione che l'app aveva già; le
   slide contengono la simulazione.
+### 🩹 Animazioni sistemate
+- Controllate tutte le schede animate dell'app (oltre 500). Corretti: «Scambio» e «OH che scambia» (NMR) risultavano in corso ma
+  erano ferme; «Le tue molecole» e «Fisica + apprendimento automatico» mostravano un riquadro nero senza spiegazione; una tela
+  poteva crescere senza fine se aperta prima di ogni sezione di fisica.
+- «Torna su» (↑) compariva grezzo in fondo a ogni pagina: una vecchia pulizia ne cancellava lo stile.
 ### 📱 Animazioni più libere sul telefono
 - I pulsanti rotondi non coprono più grafici e cursori: si scostano quando si scorre verso il basso e tornano risalendo.
 

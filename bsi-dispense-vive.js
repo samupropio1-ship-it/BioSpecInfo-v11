@@ -81,7 +81,7 @@
   function schedaOH(div) {
     nota(div, 'Etanolo in DMSO-<i>d</i>₆ <b>anidro</b>: l\'OH resta a lungo sulla stessa molecola e si accoppia con il CH₂ (OH tripletto, CH₂ quartetto di doppietti). Una traccia di acido o di acqua, come succede spesso in CDCl₃, fa saltare il protone da una molecola all\'altra: quando gli scambi superano di molto J, l\'accoppiamento <b>sparisce</b>. Con D₂O l\'OH diventa OD e il suo segnale non c\'è più.',
       'Ethanol in <b>dry</b> DMSO-<i>d</i>₆: the OH stays long enough on one molecule to couple with CH₂ (OH triplet, CH₂ quartet of doublets). A trace of acid or water, common in CDCl₃, makes the proton hop between molecules: when exchange is much faster than J the coupling <b>vanishes</b>. With D₂O the OH becomes OD and its signal is gone.');
-    var P = due(div), st = { lk: -1, mhz: 300, d2o: false, va: false, dir: 1 }, c1 = F.tela(P[1], 0.42), c2 = F.tela(P[1], 0.42), out = F.el('div', { 'class': 'bsiFX-nota' }), cK; P[1].appendChild(out);
+    var P = due(div), st = { lk: -1, mhz: 300, d2o: false, va: true, dir: 1 }, c1 = F.tela(P[1], 0.42), c2 = F.tela(P[1], 0.42), out = F.el('div', { 'class': 'bsiFX-nota' }), cK; P[1].appendChild(out);
     cK = F.cursore(P[0], ['Velocità di scambio k', 'Exchange rate k'], -1, 4, 0.05, st.lk, function (v) { st.lk = v; st.va = false; dis(); }, function (v) { return testoK(v); });
     F.bottone(P[0], ['▶ Aggiungi poco a poco acido', '▶ Add acid little by little'], function () { st.va = !st.va; });
     F.bottone(P[0], ['💧 D₂O: sì / no', '💧 D₂O: on / off'], function () { st.d2o = !st.d2o; dis(); });
