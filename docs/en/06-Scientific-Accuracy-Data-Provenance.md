@@ -978,3 +978,22 @@ peptides, combinations or metal complexes with no comparable structure.
 and DOI) are stored in `bsi-chembl.js`, downloaded on 24 Dec 2026. The papers are those ChEMBL cites for those
 targets: they are not a selection of the most important ones. Approval year and the “withdrawn” flag are left out,
 because in the record they were misleading for drugs in use.
+
+---
+
+## Comparison with course syllabuses (v343)
+
+The app was compared with material from five areas (biochemistry, organic, inorganic, physical and analytical chemistry,
+mathematics). The work was done by AI readers; every report was then rechecked before changing the app. **No course text,
+exam or figure was copied.** Part of the material was scanned and unreadable, so the comparison is not complete.
+
+| Kind of fix | Examples |
+|---|---|
+| Mathematics solver | Σ 1/(ln n)² diverges (previously “converges”); Σ 1/(n·(ln n)^1.1) converges; lim (3ˣ+4ˣ)^(1/x) = 4 (previously “does not exist”); improper integrals and triple integrals with variable limits |
+| Formulas | γ = +(∂G/∂A); DLVO between equal spheres 32π; Kapustinskii with the repulsive factor; RCF = 1.118·10⁻⁵·r·rpm²; Stern–Volmer with τ₀ = 1/(k_F+k_IC+k_ISC) |
+| Data | ATP synthesis +30.5 kJ/mol; penicillin and PBP2a (Kd ≈ 13 mM); free fructose mostly pyranose; measured Δₒ for the hexacyanoferrates; toluene base peak 91 |
+| Data removed for lack of a source | ΔG°′ of the urea cycle steps; “0” placeholders in glycogen and fatty-acid pathways |
+
+The 64 in-depth cards (`bsi-corsi-dati.js`) are original; PubMed sources were opened as title and abstract. Cards without
+a paper derive from calculation on current tabulated values. All 259 drugs with a ChEMBL entry now have at least one
+PubMed paper.

@@ -233,10 +233,22 @@
     var pot = k === 1 ? base : base + String(k).split('').map(function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]; }).join('');
     return (c === '1' ? '' : c === '−1' ? '−' : (/[\/ ]/.test(c) ? '(' + c + ')' : c) + '·') + pot;
   }
+  /* lim a +∞ passando per ln|f| (niente overflow) con estrapolazione di Richardson in 1/x; due griglie diverse devono concordare */
+  function limiteLog(e, x) {
+    try {
+      var L = logValutatore(e, x), g = function (k) { var q = L(k); return q.s * Math.exp(q.l); };
+      var prova = function (base) { var y = [], j; for (j = 4; j <= 11; j++) y.push(g(base * Math.pow(2, j))); if (!y.every(isFinite)) return NaN; var z = y.slice(1).map(function (v, i) { return 2 * v - y[i]; }), w = z.slice(1).map(function (v, i) { return (4 * v - z[i]) / 3; }), n = w.length; return Math.abs(w[n - 1] - w[n - 2]) < 2e-6 * (1 + Math.abs(w[n - 1])) ? w[n - 1] : NaN; };
+      var a = prova(1), b = prova(1.37); if (!(Math.abs(a - b) < 1e-5 * (1 + Math.abs(a)))) return null;
+      if (Math.abs(a) < 1e-7) return 0;
+      var ln = Math.log(Math.abs(a)); for (var d = 1; d <= 6; d++) { var n = Math.round(ln * d); if (n && Math.abs(ln - n / d) < 3e-6) return Math.sign(a) * Math.exp(n / d); }
+      return +a.toPrecision(6) === Math.round(a) ? Math.round(a) : belloNum(+a.toPrecision(7));
+    } catch (err) { return null; }
+  }
   function limite(testo, x0testo, opz) {
     var e = C.leggi(testo), x = variabile(e), R = nuovo();
     var x0 = /^\s*[+]?(∞|inf|\+inf|infinito)\s*$/i.test(x0testo) ? Infinity : /^\s*-\s*(∞|inf|infinito)\s*$/i.test(x0testo) ? -Infinity : C.valuta(C.leggi(String(x0testo)));
     var lato = opz && opz.lato, f = C.funzione(e, x), r = C.limite(e, x, x0, lato), fr = frazione(e);
+    if (x0 === Infinity && isNaN(r.valore)) { var lv = limiteLog(e, x); if (lv !== null) { r = { valore: lv, metodo: 'numerico' }; } }
     var fx0 = isFinite(x0) ? f(x0) : NaN, dove = isFinite(x0) ? bello(x0) : (x0 > 0 ? '+∞' : '−∞');
     if (isFinite(x0) && isFinite(fx0) && Math.abs(f(x0 + 1e-7) - fx0) < 1e-4 * (1 + Math.abs(fx0)) && Math.abs(f(x0 - 1e-7) - fx0) < 1e-4 * (1 + Math.abs(fx0))) {
       R.passo(t('Sostituzione diretta', 'Direct substitution'), t('La funzione è continua in ', 'The function is continuous at ') + dove + t(': il limite è il valore della funzione. ', ': the limit is the function value. ') + 'f(' + dove + ') = <b>' + bello(fx0) + '</b>');
@@ -473,6 +485,17 @@
   function leggiEstremo(s) { s = String(s).trim(); if (/^\+?(∞|inf|infinito)$/i.test(s)) return Infinity; if (/^-(∞|inf|infinito)$/i.test(s)) return -Infinity; return C.valuta(C.leggi(s)); }
   /* Simpson su 7 pezzi: su un intero periodo di seno e coseno i primi 5 nodi cadono in punti simmetrici e l'errore stimato e' falsamente zero */
   function aPezzi(f, a, b, tol) { var v = 0, ok = true; for (var k = 0; k < 7; k++) { var q = C.integraleDefinito(f, a + (b - a) * k / 7, k === 6 ? b : a + (b - a) * (k + 1) / 7, tol); v += q.valore; ok = ok && q.affidabile; } return { valore: v, affidabile: ok }; }
+  /* quadratura a doppio esponenziale: gestisce estremi illimitati integrabili e intervalli infiniti; attendibile solo se dimezzando il passo il valore non cambia */
+  function doppioEsp(f, a, b) {
+    function giro(h) {
+      var S = 0, k, u, x, dx, P2 = Math.PI / 2, inf = !isFinite(a) || !isFinite(b);
+      if (!isFinite(a) && !isFinite(b)) { for (k = -Math.round(4.6 / h); k <= Math.round(4.6 / h); k++) { u = k * h; x = Math.sinh(P2 * Math.sinh(u)); dx = P2 * Math.cosh(u) * Math.cosh(P2 * Math.sinh(u)); u = f(x) * dx; if (isFinite(u)) S += u; } return S * h; }
+      if (inf) { var c0 = isFinite(a) ? a : b, sg = isFinite(a) ? 1 : -1; for (k = -Math.round(5.2 / h); k <= Math.round(5.2 / h); k++) { u = k * h; x = Math.exp(P2 * Math.sinh(u)); dx = x * P2 * Math.cosh(u); u = f(c0 + sg * x) * dx; if (isFinite(u)) S += u; } return S * h; }
+      for (k = -Math.round(4 / h); k <= Math.round(4 / h); k++) { u = k * h; var q = P2 * Math.sinh(u), e1 = Math.exp(-Math.abs(q)), d = e1 / (e1 + 1 / e1), c = 1 / Math.cosh(q); x = q < 0 ? a + (b - a) * d : b - (b - a) * d; if (x === a || x === b) continue; u = f(x) * P2 * Math.cosh(u) * c * c * (b - a) / 2; if (isFinite(u)) S += u; } return S * h;
+    }
+    var v1 = giro(1 / 16), v2 = giro(1 / 32), v3 = giro(1 / 64);
+    return { valore: v3, affidabile: isFinite(v3) && Math.abs(v3 - v2) < 1e-7 * (1 + Math.abs(v3)) && Math.abs(v2 - v1) < 1e-4 * (1 + Math.abs(v2)) };
+  }
   function numericoImproprio(f, a, b) {
     if (isFinite(a) && isFinite(b)) {
       if (isFinite(f(a)) && isFinite(f(b)) && Math.abs(f(a)) < 1e8 && Math.abs(f(b)) < 1e8) return aPezzi(f, a, b, 1e-11);
@@ -496,6 +519,8 @@
     if (Math.abs(p - 1) < 0.25 && isFinite(p2) && Math.abs(p2 - p) > 0.01) return t(' |f| ~ 1/x a meno di potenze di ln x: caso critico, decide il limite della primitiva', ' |f| ~ 1/x up to powers of ln x: critical case, the limit of the antiderivative decides');
     return t(' |f| ~ 1/|x|^p con p ≈ ', ' |f| ~ 1/|x|^p with p ≈ ') + (+p.toFixed(2)) + (p > 1.02 ? t(' > 1: converge (confronto con 1/x^p)', ' > 1: converges (comparison with 1/x^p)') : t(' ≤ 1: diverge', ' ≤ 1: diverges'));
   }
+  /* un valore numerico buono a 10 cifre si riconosce come frazione semplice, radice o multiplo di π, π² */
+  function belloDE(v) { var c = [1, Math.PI, Math.PI * Math.PI, Math.sqrt(Math.PI)]; for (var i = 0; i < c.length; i++) for (var d = 1; d <= 12; d++) { var n = Math.round(v / c[i] * d); if (n && Math.abs(n) < 50 && Math.abs(v / c[i] * d - n) < 2e-8 * d) return n * c[i] / d; } return v; }
   function integraleDefinito(testo, at, bt) {
     var e = C.leggi(testo), x = variabile(e), f = C.funzione(e, x), R = nuovo(), a = leggiEstremo(at), b = leggiEstremo(bt);
     R.passo(t('Integrale', 'Integral'), '∫<sub>' + bello(a) + '</sub><sup>' + bello(b) + '</sup> ' + H(e) + ' d' + x);
@@ -537,13 +562,15 @@
       } else R.passo(t('Attenzione', 'Caution'), t('La funzione non è continua in ', 'The function is not continuous at ') + sing.map(bello).join(', ') + t(': il teorema fondamentale non si applica su tutto l’intervallo. Si spezza nei punti singolari.', ': the fundamental theorem does not apply over the whole interval. Split at the singular points.'));
     }
     var num = { valore: NaN, affidabile: false }, ris;
-    if (!diverge) { var nn = [a].concat(a <= b ? sing : sing.slice().reverse(), [b]); num = { valore: 0, affidabile: true }; for (var kn = 0; kn < nn.length - 1; kn++) { var pz = numericoImproprio(f, nn[kn], nn[kn + 1]); num.valore += pz.valore; num.affidabile = num.affidabile && pz.affidabile; } }
+    if (!diverge) { var nn = [a].concat(a <= b ? sing : sing.slice().reverse(), [b]); num = { valore: 0, affidabile: true }; for (var kn = 0; kn < nn.length - 1; kn++) { var pz = numericoImproprio(f, nn[kn], nn[kn + 1]); num.valore += pz.valore; num.affidabile = num.affidabile && pz.affidabile; }
+      /* i passi dicono «converge» ma l'integrazione ordinaria non basta: doppio esponenziale */
+      if (improprio && !num.affidabile && !/diverge|critic/.test(note.join(' '))) { var de = { valore: 0, affidabile: true }; for (kn = 0; kn < nn.length - 1; kn++) { pz = doppioEsp(f, nn[kn], nn[kn + 1]); de.valore += pz.valore; de.affidabile = de.affidabile && pz.affidabile; } if (de.affidabile) { num = de; num.de = true; } } }
     if (diverge && isFinite(val)) val = null;
     /* al caso critico (1/x con potenze di ln x) l'integrazione numerica fino a ∞ non e' un controllo attendibile */
     var lento = improprio && /critic/.test(note.join(' ')), finito = isFinite(a) && isFinite(b);
     if (isNaN(val)) val = null;
     if (val !== null && isFinite(val)) { ris = bello(val); if (!lento && Math.abs(val - num.valore) > 1e-5 * (1 + Math.abs(val))) R.passo(t('Controllo', 'Check'), t('Il valore numerico non coincide: probabile divergenza o discontinuità.', 'The numerical value does not match: probable divergence or discontinuity.')); }
-    else ris = diverge && !(Math.abs(val) === Infinity) ? t('diverge (non esiste come integrale improprio)', 'diverges (it does not exist as an improper integral)') : (val === Infinity || val === -Infinity) ? (val > 0 ? '+∞' : '−∞') + t(' (diverge)', ' (diverges)') : (num.affidabile || (improprio && finito)) && isFinite(num.valore) ? '≈ ' + (+num.valore.toPrecision(10)) : t('diverge o non è calcolabile', 'diverges or cannot be computed');
+    else ris = diverge && !(Math.abs(val) === Infinity) ? t('diverge (non esiste come integrale improprio)', 'diverges (it does not exist as an improper integral)') : (val === Infinity || val === -Infinity) ? (val > 0 ? '+∞' : '−∞') + t(' (diverge)', ' (diverges)') : (num.affidabile || (improprio && finito)) && isFinite(num.valore) ? (num.de && bello(belloDE(num.valore)).length < 12 ? bello(belloDE(num.valore)) + t(' (riconosciuto dal valore numerico)', ' (recognised from the numerical value)') : '≈ ' + (+num.valore.toPrecision(10))) : improprio && !/diverge/.test(note.join(' ')) ? t('non calcolato: la funzione oscilla o decade lentamente, la convergenza va studiata a mano', 'not computed: the function oscillates or decays slowly, study its convergence by hand') : t('diverge o non è calcolabile', 'diverges or cannot be computed');
     R.passo(t('Risultato', 'Result'), '<b>' + esc(ris) + '</b>' + (isFinite(num.valore) && !lento && (val === null ? num.affidabile || finito : isFinite(val)) ? ' <span style="color:#9fb1c6">(' + t('controllo numerico: ', 'numerical check: ') + (+num.valore.toPrecision(10)) + ')</span>' : ''));
     return { passi: R.passi, risultato: ris, valore: val !== null ? val : num.valore };
   }
@@ -633,6 +660,22 @@
     else { q = d2 / ((w[3] - w[2] - w[2] + w[1]) / D); p = tondo(s[2] - q * (w[3] - w[2]) / D, 0.02); q = Math.abs(q - Math.round(q * 2) / 2) < 0.2 ? Math.round(q * 2) / 2 : Math.round(q * 100) / 100; }
     return { p: p, q: q, c: Math.exp(y[2] + p * Math.log(1e5) + q * w[2]) };
   }
+  /* Fattori lenti: con p = 1 decide b_n = n·a_n ~ c/((ln n)^q·(ln ln n)^r). I logaritmi si calcolano fino a n = 10³⁰⁰,
+     altrimenti q = 1 e q = 1,1 (o un fattore ln ln n) non si distinguono. Ritorna null se i valori non sono attendibili. */
+  function fattoriLenti(l) {
+    var N = [1e6, 1e12, 1e25, 1e50, 1e100, 1e200, 1e300], b = N.map(function (n) { return l(n) + Math.log(n); }), w = N.map(function (n) { return Math.log(Math.log(n)); }), v = w.map(Math.log), i;
+    for (i = 0; i < N.length; i++) if (!isFinite(b[i]) || Math.abs(b[i]) > 60 || (i && Math.abs(b[i] - b[i - 1]) > 12)) return null;
+    var sec = function (i, j) { return -(b[j] - b[i]) / (w[j] - w[i]); }, s1 = sec(2, 4), s2 = sec(4, 6);
+    function tondo(x) { var k = Math.round(x * 20) / 20; return Math.abs(x - k) < 2e-3 ? k : x; }
+    if (Math.abs(s1 - s2) < 1e-6) return { q: tondo(s2), r: 0, sicuro: true };
+    /* due incognite (q, r) da due secanti, la terza fa da controllo */
+    var e1 = (v[4] - v[2]) / (w[4] - w[2]), e2 = (v[6] - v[4]) / (w[6] - w[4]), rr = (s1 - s2) / (e1 - e2), q = s2 - rr * e2, e3 = (v[5] - v[3]) / (w[5] - w[3]);
+    return { q: tondo(q), r: tondo(rr), sicuro: Math.abs(sec(3, 5) - (q + rr * e3)) < 5e-3 };
+  }
+  /* a_n → 0 lentissimo (1/(ln n)³, 1/√(ln n)): su n fino a 10³⁰⁰ ln|a_n| continua a scendere in proporzione a ln ln n */
+  function lentoAZero(l) { var N = [1e12, 1e50, 1e300], y = N.map(l), w = N.map(function (n) { return Math.log(Math.log(n)); }); if (!y.every(function (q) { return isFinite(q) && Math.abs(q) < 1e4; })) return false; var a = (y[1] - y[0]) / (w[1] - w[0]), b = (y[2] - y[1]) / (w[2] - w[1]); return a < -0.05 && b < -0.05 && b / a > 0.4 && b / a < 2.5; }
+  /* il rapporto fra termini tende a 1 (e non a 0,99999…): |ln rapporto| cala al crescere di n */
+  function tendeAUno(La) { var m = function (n) { var z = 0; for (var j = 0; j < 12; j++) z = Math.max(z, Math.abs(La(n + j + 1).l - La(n + j).l)); return z; }, a = m(1e3), b = m(1e6); return isFinite(a) && isFinite(b) && b < 0.2 * a + 1e-13; }
   function serieNumerica(testo, n0, sottoserie) {
     var e = typeof testo === 'string' ? C.leggi(testo) : testo, n = variabile(e, 'n'), La = logValutatore(e, n), R = nuovo(); n0 = n0 == null ? 1 : n0;
     var a = function (k) { var r = La(k); return r.s * Math.exp(r.l); };
@@ -640,6 +683,8 @@
     var segni = []; for (var k = n0 + 5; k < n0 + 60; k++) segni.push(La(k).s);
     var positiva = segni.every(function (q) { return q >= 0; }) || segni.every(function (q) { return q <= 0; }), alterna = !positiva && segni.every(function (q, i) { return i === 0 || q === -segni[i - 1]; });
     var Li = inviluppo(La), L0 = positiva ? limPariDispari(a) : limSucc(function (k) { return Math.exp(alterna ? La(k).l : Li(k)); });
+    if (L0 !== 0 && Math.abs(L0) !== Infinity && (lentoAZero(function (k) { return La(k).l; }))) L0 = 0;
+    if (positiva && L0 !== 0) { var Lsup = limSucc(function (k) { return Math.exp(Li(k)); }); if (Lsup === 0) L0 = 0; } /* |sin n|/n: oscilla ma l'inviluppo va a 0 */
     if (!positiva && L0 !== 0) L0 = NaN; /* cambia segno e |a_n| non va a 0: a_n non ha limite */
     R.passo(t('Condizione necessaria', 'Necessary condition'), t('Se la serie converge allora a_n → 0. ', 'If the series converges then a_n → 0. ') + 'lim a<sub>n</sub> = ' + bello(L0) + (L0 === 0 ? t(': la condizione è soddisfatta (ma non basta).', ': the condition holds (but is not sufficient).') : ''));
     if (L0 !== 0) {
@@ -649,7 +694,7 @@
     }
     var conN = (function cerca(q) { return q.t === '^' && C.dipende(q.a[1], n) || (q.a || []).some(cerca); })(e), fatt = (function cerca(q) { return (q.t === 'f' && q.n === 'fact') || (q.a || []).some(cerca); })(e);
     function studioPositivo(etichetta) {
-      var Lr = limPariDispari(function (k) { return Math.exp(La(k + 1).l - La(k).l); }), senza = isNaN(Lr);
+      var Lr = limPariDispari(function (k) { return Math.exp(La(k + 1).l - La(k).l); }); if (Math.abs(Lr - 1) < 1e-3 || isNaN(Lr)) { if (tendeAUno(La)) Lr = 1; } var senza = isNaN(Lr);
       R.passo(t('Criterio del rapporto', 'Ratio test') + etichetta, 'lim |a<sub>n+1</sub>|/|a<sub>n</sub>| ' + (senza ? t('non esiste: il criterio non si applica', 'does not exist: the test does not apply') : '= ' + bello(Lr)) + (senza ? '' : Lr < 1 - 1e-9 ? t(' < 1: converge', ' < 1: converges') : Lr > 1 + 1e-9 ? t(' > 1: diverge', ' > 1: diverges') : t(' = 1: il criterio non decide', ' = 1: the test is inconclusive')) + (fatt ? '<br><span style="color:#9fb1c6">' + t('Con i fattoriali il rapporto è la scelta naturale: (n+1)!/n! = n + 1.', 'With factorials the ratio test is the natural choice: (n+1)!/n! = n + 1.') + '</span>' : ''));
       if (Lr < 1 - 1e-9) return 'converge';
       if (Lr > 1 + 1e-9) return 'diverge';
@@ -660,17 +705,27 @@
       }
       var An = andamento(senza || !(positiva || alterna) ? Li : function (k) { return La(k).l; }), pr = An.p;
       if (pr === Infinity) { R.passo(t('Confronto asintotico', 'Asymptotic comparison') + etichetta, t('|a_n| cala più in fretta di ogni potenza 1/n^p: converge per confronto con 1/n².', '|a_n| falls faster than any power 1/n^p: it converges by comparison with 1/n².')); return 'converge'; }
-      R.passo(t('Confronto asintotico', 'Asymptotic comparison') + etichetta, t('Per n grande |a_n| si comporta come c/n^p', 'For large n |a_n| behaves like c/n^p') + (An.q ? t(' a meno di un fattore (ln n)^(−q), q ≈ ', ' up to a factor (ln n)^(−q), q ≈ ') + bello(An.q) + ',' : '') + t(' con p ≈ ', ' with p ≈ ') + bello(pr) + (An.q ? '. ' : ' (c ≈ ' + (+An.c.toPrecision(3)) + '). ') + t('Σ1/n^p converge se e solo se p > 1. ', 'Σ1/n^p converges iff p > 1. ') + (pr === 1 && An.q ? t('Caso critico p = 1: si confronta con 1/(n·(ln n)^q), che converge se e solo se q > 1.', 'Critical case p = 1: compare with 1/(n·(ln n)^q), which converges iff q > 1.') : ''));
+      /* se n·a_n varia solo per logaritmi fino a n = 10³⁰⁰, p vale 1 e decidono i logaritmi */
+      var FL = senza ? null : fattoriLenti(function (k) { return La(k).l; }); if (FL && (FL.q || FL.r)) { pr = 1; An = { p: 1, q: 0, c: An.c }; } else FL = null;
+      if (!FL) R.passo(t('Confronto asintotico', 'Asymptotic comparison') + etichetta, t('Per n grande |a_n| si comporta come c/n^p', 'For large n |a_n| behaves like c/n^p') + (An.q ? t(' a meno di un fattore (ln n)^(−q), q ≈ ', ' up to a factor (ln n)^(−q), q ≈ ') + bello(An.q) + ',' : '') + t(' con p ≈ ', ' with p ≈ ') + bello(pr) + (An.q ? '. ' : ' (c ≈ ' + (+An.c.toPrecision(3)) + '). ') + t('Σ1/n^p converge se e solo se p > 1. ', 'Σ1/n^p converges iff p > 1. ') + (pr === 1 && An.q ? t('Caso critico p = 1: si confronta con 1/(n·(ln n)^q), che converge se e solo se q > 1.', 'Critical case p = 1: compare with 1/(n·(ln n)^q), which converges iff q > 1.') : ''));
+      if (FL) {
+        {
+          var nq = +FL.q.toFixed(3), nr = +FL.r.toFixed(3), critico = Math.abs(FL.q - 1) < 0.012;
+          R.passo(t('Fattori logaritmici', 'Logarithmic factors') + etichetta, t('Il caso p = 1 è critico: decidono i logaritmi. |a_n| ~ c/(n·(ln n)^q·(ln ln n)^r) con q ≈ ', 'The case p = 1 is critical: the logarithms decide. |a_n| ~ c/(n·(ln n)^q·(ln ln n)^r) with q ≈ ') + bello(nq) + (Math.abs(nr) > 0.02 ? ', r ≈ ' + bello(nr) : '') + '. ' + t('Criterio dell’integrale: converge se q > 1, oppure se q = 1 e r > 1.', 'Integral test: it converges if q > 1, or if q = 1 and r > 1.'));
+          if (!FL.sicuro && critico) return 'indecisa';
+          return (critico ? FL.r > 1.02 : FL.q > 1) ? 'converge' : 'diverge';
+        }
+      }
       return pr > 1 || (pr === 1 && An.q > 1) ? 'converge' : 'diverge';
     }
     var ris, car;
-    if (positiva) { car = studioPositivo(''); ris = car === 'converge' ? t('converge', 'converges') : (segni[0] < 0 ? t('diverge negativamente', 'diverges to −∞') : t('diverge positivamente', 'diverges to +∞')); }
+    if (positiva) { car = studioPositivo(''); ris = car === 'converge' ? t('converge', 'converges') : car === 'indecisa' ? t('caso critico: il risolutore non decide, serve il criterio dell’integrale a mano', 'critical case: the solver does not decide, use the integral test by hand') : (segni[0] < 0 ? t('diverge negativamente', 'diverges to −∞') : t('diverge positivamente', 'diverges to +∞')); }
     else if (alterna) {
       /* «definitivamente» decrescente: si guarda lontano, non i primi termini */
       var decr = true; for (k = 10000; k < 10300; k++) if (La(k + 1).l > La(k).l + 1e-10 * (1 + Math.abs(La(k).l))) decr = false;
       R.passo(t('Serie a segni alterni: criterio di Leibniz', 'Alternating series: Leibniz test'), '|a<sub>n</sub>| → 0 ' + (decr ? t('ed è definitivamente decrescente: la serie <b>converge</b>.', 'and is eventually decreasing: the series <b>converges</b>.') : t('ma non risulta decrescente: Leibniz non si applica.', 'but is not decreasing: Leibniz does not apply.')));
       var ass = studioPositivo(' (' + t('serie dei valori assoluti', 'series of absolute values') + ')');
-      car = decr ? (ass === 'converge' ? 'assoluta' : 'semplice') : ass === 'converge' ? 'assoluta' : 'indecisa';
+      car = ass === 'indecisa' ? 'indecisa' : decr ? (ass === 'converge' ? 'assoluta' : 'semplice') : ass === 'converge' ? 'assoluta' : 'indecisa';
       ris = car === 'assoluta' ? t('converge assolutamente', 'converges absolutely') : car === 'semplice' ? t('converge semplicemente (non assolutamente)', 'converges conditionally (not absolutely)') : t('carattere da approfondire', 'character needs further study');
     } else {
       var as2 = studioPositivo(' (' + t('valori assoluti', 'absolute values') + ')');
@@ -692,6 +747,8 @@
     var L = limPariDispari(function (k) { return Math.exp(Lc(k + 1).l - Lc(k).l); }), conRadice = isNaN(L), Lic = inviluppo(Lc, true);
     if (conRadice) L = limSucc(function (k) { return Math.exp(Lic(k)); });
     var Rr = L === 0 ? Infinity : !isFinite(L) ? 0 : belloNum(1 / L);
+    /* R = 1/e o e: agli estremi l'errore si moltiplica per n, quindi serve il valore esatto */
+    if (isFinite(Rr) && Rr > 0) { var lr = Math.log(1 / L); for (var de = 1; de <= 4; de++) { var ne = Math.round(lr * de); if (ne && Math.abs(lr - ne / de) < 2e-6) { Rr = Math.exp(ne / de); break; } } }
     R.passo(t('Raggio di convergenza (criterio del rapporto)', 'Radius of convergence (ratio test)'), (conRadice ? t('il rapporto non ha limite, si usa la radice: ', 'the ratio has no limit, use the root: ') + 'L = lim sup |c<sub>n</sub>|<sup>1/n</sup> = ' : 'L = lim |c<sub>n+1</sub>/c<sub>n</sub>| = ') + bello(L) + ' ⇒ R = 1/L = <b>' + bello(Rr) + '</b>' + t(' — per |x − x₀| < R converge assolutamente, per |x − x₀| > R diverge.', ' — for |x − x₀| < R it converges absolutely, for |x − x₀| > R it diverges.'));
     if (!isFinite(Rr) || Rr === 0) { var r0 = Rr === 0 ? t('converge solo in x = ', 'converges only at x = ') + bello(x0) : t('converge per ogni x reale', 'converges for every real x'); R.passo(t('Insieme di convergenza', 'Convergence set'), '<b>' + r0 + '</b>'); return { passi: R.passi, risultato: r0, raggio: Rr }; }
     var estremi = [x0 - Rr, x0 + Rr].map(function (xe) {
@@ -749,8 +806,27 @@
         A.critici.map(function (p) { var hxx = val(fxx, p), det = p.detH; return '(' + bello(belloNum(p.x)) + ', ' + bello(belloNum(p.y)) + '): det H = ' + bello(belloNum(det)) + ', f<sub>xx</sub> = ' + bello(belloNum(hxx)) + ' ⇒ <b>' + (p.tipo === 'minimo' ? t('minimo relativo', 'local minimum') : p.tipo === 'massimo' ? t('massimo relativo', 'local maximum') : p.tipo === 'sella' ? t('punto di sella', 'saddle point') : t('il test non decide (det H = 0)', 'inconclusive (det H = 0)')) + '</b>'; }).join('<br>') +
         '<br><span style="color:#9fb1c6">' + t('det H > 0 e f_xx > 0: minimo; det H > 0 e f_xx < 0: massimo; det H < 0: sella; det H = 0: serve altro.', 'det H > 0 and f_xx > 0: minimum; det H > 0 and f_xx < 0: maximum; det H < 0: saddle; det H = 0: more is needed.') + '</span>');
     }
+    var spig = estremiNonDerivabili(e, A.critici);
+    if (spig.length) { R.passo(t('Punti in cui f non è differenziabile', 'Points where f is not differentiable'), t('Il gradiente lì non esiste, quindi il sistema ∇f = 0 non li trova: vanno guardati a parte, con la definizione. Confrontando f con i valori vicini: ', 'The gradient does not exist there, so the system ∇f = 0 misses them: check them separately, from the definition. Comparing f with nearby values: ') + spig.map(function (p) { return '(' + bello(p.x) + ', ' + bello(p.y) + ') ⇒ <b>' + (p.tipo === 'minimo' ? t('minimo relativo', 'local minimum') : t('massimo relativo', 'local maximum')) + '</b>, f = ' + bello(belloNum(p.z)); }).join('; ')); A.critici = A.critici.concat(spig); }
     out.critici = A.critici; out.risultato = A.critici.map(function (p) { return p.tipo + ' (' + bello(belloNum(p.x)) + ', ' + bello(belloNum(p.y)) + ')'; }).join('; ') || '—';
     return out;
+  }
+  /* minimi e massimi stretti nei punti in cui compare |·| o una radice che si annulla: griglia, raffinamento, controllo su cerchi piccoli */
+  function estremiNonDerivabili(e, noti) {
+    if (!/abs|sqrt|\^\(?1\/2|√|\|/.test(S(e))) return [];
+    var f = f2(e), out = [], N = 97, L = 6;
+    [1, -1].forEach(function (sg) {
+      var g = function (x, y) { var v = f(x, y); return isFinite(v) ? sg * v : -Infinity; }, M = [], i, j; for (i = 0; i <= N; i++) { M.push([]); for (j = 0; j <= N; j++) M[i].push(g(-L + 2 * L * i / N, -L + 2 * L * j / N)); }
+      for (i = 1; i < N; i++) for (j = 1; j < N; j++) {
+        var c = M[i][j], top = c > -Infinity; for (var a = -1; a <= 1 && top; a++) for (var b = -1; b <= 1; b++) if ((a || b) && M[i + a][j + b] > c) { top = false; break; } if (!top) continue;
+        var x = -L + 2 * L * i / N, y = -L + 2 * L * j / N; for (var h = 2 * L / N; h > 1e-12; ) { var m = false; for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) if (g(x + a * h, y + b * h) > g(x, y)) { x += a * h; y += b * h; m = true; } if (!m) h /= 2; }
+        var rx = +x.toFixed(6) || 0, ry = +y.toFixed(6) || 0; if (g(rx, ry) >= g(x, y) - 1e-9) { x = rx; y = ry; } x = belloNum(x); y = belloNum(y);
+        var stretto = true; [1e-2, 1e-4].forEach(function (rag) { for (var k = 0; k < 24; k++) if (!(g(x + rag * Math.cos(k * Math.PI / 12), y + rag * Math.sin(k * Math.PI / 12)) < g(x, y) - 1e-14)) stretto = false; });
+        var spigolo = Math.abs(g(x + 1e-5, y) + g(x - 1e-5, y) - 2 * g(x, y)) > 1e-7 || Math.abs(g(x, y + 1e-5) + g(x, y - 1e-5) - 2 * g(x, y)) > 1e-7;
+        if (stretto && spigolo && !out.concat(noti).some(function (q) { return Math.hypot(q.x - x, q.y - y) < 1e-3; })) out.push({ x: x, y: y, z: f(x, y), detH: NaN, tipo: sg > 0 ? 'massimo' : 'minimo' });
+      }
+    });
+    return out.slice(0, 12);
   }
   function maxMinCompatto(testo, dom) {
     var e = C.leggi(testo), f = f2(e), R = nuovo(), cand = [];
@@ -800,15 +876,18 @@
   /* ════════════════════════════════════════════════════════════════════
      10. INTEGRALI DOPPI
      ════════════════════════════════════════════════════════════════════ */
+  /* chi scrive «theta», «t» o «ϑ» intende l'angolo */
+  function conTheta(q) { return String(q).replace(/\b(theta|teta|t)\b|ϑ/gi, 'θ'); }
   function integraleDoppio(d) {
     var R = nuovo(), e = C.leggi(d.f), polari = d.tipo === 'polari';
+    if (polari) d = { f: d.f, tipo: d.tipo, a: d.a, b: d.b, g1: conTheta(d.g1), g2: conTheta(d.g2) };
     var esterna = polari ? 'θ' : d.tipo === 'y' ? 'y' : 'x', interna = polari ? 'r' : d.tipo === 'y' ? 'x' : 'y';
     var integrando = e;
     if (polari) {
       integrando = C.semplifica(B.mul(C.sostituisci(C.sostituisci(e, 'x', C.leggi('r*cos(θ)')), 'y', C.leggi('r*sin(θ)')), C.simbolo('r')));
       R.passo(t('Coordinate polari', 'Polar coordinates'), 'x = r cos θ, y = r sin θ, dx dy = <b>r</b> dr dθ ⇒ ' + t('integrando ', 'integrand ') + H(integrando));
     }
-    var g1 = C.leggi(String(d.g1)), g2 = C.leggi(String(d.g2)), a = C.valuta(C.leggi(String(d.a))), b = C.valuta(C.leggi(String(d.b)));
+    var g1 = C.leggi(String(d.g1)), g2 = C.leggi(String(d.g2)); [g1, g2].forEach(function (g) { (function visita(q) { if (q.t === 'x' || q.t === 'v' || q.t === 's') { var nome = q.n || q.v || q.nome; if (typeof nome === 'string' && nome !== esterna && nome !== 'e' && nome !== 'π' && nome !== 'pi') throw new Error(t('gli estremi interni possono dipendere solo da ', 'inner limits may depend only on ') + esterna + t(', non da ', ', not on ') + nome); } (q.a || []).forEach(visita); })(g); }); var a = C.valuta(C.leggi(String(d.a))), b = C.valuta(C.leggi(String(d.b)));
     R.passo(t('Dominio normale', 'Normal domain'), bello(a) + ' ≤ ' + esterna + ' ≤ ' + bello(b) + ', ' + H(g1) + ' ≤ ' + interna + ' ≤ ' + H(g2) + '<br>' + t('Formula di riduzione: ', 'Reduction formula: ') + '∬ f = ∫<sub>' + bello(a) + '</sub><sup>' + bello(b) + '</sup> ( ∫<sub>' + S(g1) + '</sub><sup>' + S(g2) + '</sup> f d' + interna + ' ) d' + esterna);
     var Gi = C.integra(integrando, interna), valore = null, saltato = false;
     if (Gi) {
@@ -824,8 +903,12 @@
     }
     /* controllo numerico: Simpson annidato */
     var fi = C.compila(integrando), G1 = C.funzione(g1, esterna), G2 = C.funzione(g2, esterna), amb = {};
-    var num = aPezzi(function (s) { var lo = G1(s), hi = G2(s); return C.integraleDefinito(function (u) { amb[esterna] = s; amb[interna] = u; return fi(amb); }, lo, hi, 1e-10).valore; }, a, b, 1e-9).valore;
-    if (saltato) { R.passo(t('Attenzione', 'Caution'), t('La funzione è illimitata nel dominio: l’integrale è improprio e qui non risulta convergente.', 'The function is unbounded on the domain: the integral is improper and does not appear to converge.')); return { passi: R.passi, risultato: t('improprio: non converge o non è calcolabile qui', 'improper: it does not converge or cannot be computed here'), valore: NaN }; }
+    var num = saltato ? NaN : aPezzi(function (s) { var lo = G1(s), hi = G2(s); return C.integraleDefinito(function (u) { amb[esterna] = s; amb[interna] = u; return fi(amb); }, lo, hi, 1e-10).valore; }, a, b, 1e-9).valore;
+    if (saltato) {
+      var est = doppioEsp(function (s) { var lo = G1(s), hi = G2(s); if (hi === lo) return 0; return doppioEsp(function (u) { amb[esterna] = s; amb[interna] = u; return fi(amb); }, lo, hi).valore; }, a, b);
+      if (est.affidabile) { R.passo(t('Integrale improprio', 'Improper integral'), t('La primitiva non si può valutare in un estremo (per esempio 0·ln 0): si prende il limite. Il valore è confermato da una quadratura adatta alle singolarità integrabili: ', 'The antiderivative cannot be evaluated at an endpoint (e.g. 0·ln 0): take the limit. The value is confirmed by a quadrature suited to integrable singularities: ') + '≈ <b>' + (+est.valore.toPrecision(10)) + '</b>'); return { passi: R.passi, risultato: bello(belloDE(est.valore)), valore: est.valore }; }
+      R.passo(t('Attenzione', 'Caution'), t('La funzione è illimitata nel dominio o gli estremi non sono valutabili: l’integrale è improprio e qui non si riesce a stabilire se converge.', 'The function is unbounded on the domain or the limits cannot be evaluated: the integral is improper and its convergence cannot be settled here.')); return { passi: R.passi, risultato: t('improprio: non calcolato', 'improper: not computed'), valore: NaN };
+    }
     if (valore === null || !isFinite(valore)) { valore = num; R.passo(t('Calcolo numerico', 'Numerical evaluation'), t('Una delle primitive non è elementare: il valore è calcolato numericamente. ', 'One antiderivative is not elementary: the value is computed numerically. ') + '≈ <b>' + (+num.toPrecision(10)) + '</b>'); }
     else R.passo(t('Controllo', 'Check'), t('Integrazione numerica: ', 'Numerical integration: ') + (+num.toPrecision(10)) + (Math.abs(num - valore) < 1e-6 * (1 + Math.abs(valore)) ? ' ✓' : ' ✗'));
     return { passi: R.passi, risultato: bello(valore), valore: valore };
@@ -851,6 +934,8 @@
       if (U) { var UU = f2(U), A0 = [C.valuta(xt, { t: ta }), C.valuta(yt, { t: ta })], B0 = [C.valuta(xt, { t: tb }), C.valuta(yt, { t: tb })]; extra = '<br>' + t('Con il potenziale: U(fine) − U(inizio) = ', 'With the potential: U(end) − U(start) = ') + bello(belloNum(UU(B0[0], B0[1]) - UU(A0[0], A0[1]))) + t(' — stesso valore: per una forma esatta conta solo dove si parte e dove si arriva.', ' — same value: for an exact form only start and end points matter.'); }
       R.passo(t('Valore', 'Value'), '<b>' + bello(belloNum(v)) + '</b>' + extra);
       out.integrale = v; out.risultato += '; ∫ = ' + bello(belloNum(v));
+      var p0 = [C.valuta(xt, { t: ta }), C.valuta(yt, { t: ta })], p1 = [C.valuta(xt, { t: tb }), C.valuta(yt, { t: tb })];
+      if (chiusa && Math.hypot(p0[0] - p1[0], p0[1] - p1[1]) < 1e-9 && Math.abs(v) > 1e-7) { R.passo(t('È esatta?', 'Is it exact?'), t('La curva è chiusa e l’integrale non è zero: ω <b>non è esatta</b> nel suo dominio, che non è semplicemente connesso (la curva gira attorno a un punto escluso). Resta esatta in ogni parte semplicemente connessa.', 'The curve is closed and the integral is not zero: ω is <b>not exact</b> on its domain, which is not simply connected (the curve winds around an excluded point). It remains exact on every simply connected part.')); out.risultato += t('; non esatta nel suo dominio', '; not exact on its domain'); }
     }
     return out;
   }
@@ -1098,24 +1183,27 @@
     return { passi: R.passi, risultato: null };
   }
   function integraleTriplo(d) {
-    var R = nuovo(), e = C.leggi(d.f), sist = d.tipo, lim = d.lim.split(';').map(function (q) { return q.split(',').map(function (v) { return C.valuta(C.leggi(v)); }); });
+    var R = nuovo(), e = C.leggi(d.f), sist = d.tipo, lim = d.lim.split(';').map(function (q) { return q.split(',').map(function (v) { if (sist !== 'cartesiane') v = conTheta(v).replace(/\brho\b/gi, 'ρ').replace(/\b(phi|fi)\b/gi, 'φ'); return C.leggi(v); }); });
     var vars = sist === 'sferiche' ? ['ρ', 'φ', 'θ'] : sist === 'cilindriche' ? ['r', 'θ', 'z'] : ['x', 'y', 'z'], integ = e, jac = '1';
     if (sist === 'sferiche') { integ = C.sostituisci(C.sostituisci(C.sostituisci(e, 'x', C.leggi('ρ*sin(φ)*cos(θ)')), 'y', C.leggi('ρ*sin(φ)*sin(θ)')), 'z', C.leggi('ρ*cos(φ)')); jac = 'ρ²·sin φ'; integ = C.semplifica(B.mul(integ, C.leggi('ρ^2*sin(φ)'))); }
     if (sist === 'cilindriche') { integ = C.sostituisci(C.sostituisci(e, 'x', C.leggi('r*cos(θ)')), 'y', C.leggi('r*sin(θ)')); jac = 'r'; integ = C.semplifica(B.mul(integ, C.simbolo('r'))); }
     R.passo(t('Coordinate', 'Coordinates'), sist + t(': jacobiano ', ': Jacobian ') + jac + ' ⇒ ' + t('integrando ', 'integrand ') + H(integ));
-    R.passo(t('Dominio', 'Domain'), vars.map(function (v, i) { return bello(lim[i][0]) + ' ≤ ' + v + ' ≤ ' + bello(lim[i][1]); }).join(', ') + t(' — estremi costanti: l’integrale si fa variabile per variabile (Fubini).', ' — constant limits: integrate one variable at a time (Fubini).'));
+    /* si integra per prima la variabile che non compare negli estremi delle altre */
+    var resta = [0, 1, 2], ord = [], var2 = vars.some(function (v) { return lim.some(function (l) { return C.dipende(l[0], v) || C.dipende(l[1], v); }); });
+    while (resta.length) { var sc = resta.filter(function (i) { return !resta.some(function (j) { return j !== i && (C.dipende(lim[j][0], vars[i]) || C.dipende(lim[j][1], vars[i])); }) && !C.dipende(lim[i][0], vars[i]) && !C.dipende(lim[i][1], vars[i]); })[0]; if (sc == null) throw new Error(t('gli estremi dipendono l’uno dall’altro in circolo', 'the limits depend on each other in a circle')); ord.push(sc); resta.splice(resta.indexOf(sc), 1); }
+    R.passo(t('Dominio', 'Domain'), vars.map(function (v, i) { return H(lim[i][0]) + ' ≤ ' + v + ' ≤ ' + H(lim[i][1]); }).join(', ') + (var2 ? t(' — estremi variabili: si integra prima in ', ' — variable limits: integrate first in ') + ord.map(function (i) { return vars[i]; }).join(t(', poi in ', ', then in ')) + '.' : t(' — estremi costanti: l’integrale si fa variabile per variabile (Fubini).', ' — constant limits: integrate one variable at a time (Fubini).')));
     var cur = integ, val = null, ok = true;
     for (var i = 0; i < 3 && ok; i++) {
-      var P = C.integra(cur, vars[i]);
+      var vi = vars[ord[i]], li = lim[ord[i]], P = C.integra(cur, vi);
       if (!P) { ok = false; break; }
-      cur = C.semplifica(B.sub(C.sostituisci(P, vars[i], C.num(lim[i][1])), C.sostituisci(P, vars[i], C.num(lim[i][0]))));
-      R.passo(t('Integrazione in ', 'Integrating in ') + vars[i], '∫ … d' + vars[i] + ' = ' + H(cur));
+      cur = C.semplifica(B.sub(C.sostituisci(P, vi, li[1]), C.sostituisci(P, vi, li[0])));
+      R.passo(t('Integrazione in ', 'Integrating in ') + vi, '∫ … d' + vi + ' = ' + H(cur));
     }
     if (ok) val = C.valuta(cur, {});
-    if (val === null) {
-      var fi = C.compila(integ), amb = {};
-      val = C.integraleDefinito(function (u) { amb[vars[0]] = 0; return C.integraleDefinito(function (v) { return C.integraleDefinito(function (w) { amb[vars[0]] = w; amb[vars[1]] = v; amb[vars[2]] = u; return fi(amb); }, lim[0][0], lim[0][1], 1e-8).valore; }, lim[1][0], lim[1][1], 1e-8).valore; }, lim[2][0], lim[2][1], 1e-8).valore;
-      R.passo(t('Calcolo numerico', 'Numerical evaluation'), '≈ ' + (+val.toPrecision(9)));
+    if (val === null || !isFinite(val)) {
+      var fi = C.compila(integ), LI = lim.map(function (l) { return l.map(C.compila); }), amb = {};
+      var liv = function (k) { if (k < 0) return fi(amb); var q = ord[k], lo = LI[q][0](amb), hi = LI[q][1](amb); return C.integraleDefinito(function (u) { amb[vars[q]] = u; return liv(k - 1); }, lo, hi, 1e-8).valore; };
+      val = liv(2); R.passo(t('Calcolo numerico', 'Numerical evaluation'), '≈ ' + (+val.toPrecision(9)));
     }
     R.passo(t('Risultato', 'Result'), '<b>' + bello(belloNum(val)) + '</b>');
     return { passi: R.passi, risultato: bello(belloNum(val)), valore: val };

@@ -90,7 +90,7 @@ function vicino(d, a, v, tol) { if (Math.abs(a - v) <= tol) { ok++; console.log(
     o.sb = document.documentElement.scrollWidth - document.documentElement.clientWidth;
     return o;
   });
-  att('la sezione ha sette schede (due + le cinque della palestra NMR)', 7, r.schede);
+  att('la sezione ha quattordici schede (due + cinque della palestra NMR + sette vive)', 14, r.schede);
   vero('i calcolatori mostrano i risultati (cm⁻¹, nm, Hz)', r.ris >= 3 && r.haCm && r.haNm && r.haHz);
   vero('la scheda tracce ha l\'area di testo per incollare lo spettro', r.txt);
   vero('«Risolvi» delega al motore e produce le deduzioni (IHD = 6 per C8H7NO)', r.ded >= 2 && r.haIHD);

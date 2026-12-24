@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**143 benches**, grouped by what they demonstrate.
+**144 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -332,7 +332,9 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_vivi` — 121 checks (v342).** Eleven animated mechanisms counted electron by electron (octet, total charge, m/z) and compared as molecules with RDKit; isotope patterns, FID, exchange and magnetic sector against hand-computed values; 37 topicity exercises with known answers; **241 drug structures compared by InChIKey with those verified on ChEMBL**, skeleton and stereochemistry; the universe shapes (C₆₀, 3d_z², non-empty groups).
+**`test_corsi` — 52 checks (v343).** 99 calculus exercises with known answers (series, limits, single, double and triple integrals, extrema, differential forms) against the solver; the 64 in-depth cards (completeness, two languages, quizzes, sources) with 17 recomputed results; the v343 fixes, so they do not come back.
+
+**`test_vivi` — 159 checks (v342, extended in v343).** Twenty-one animated mechanisms counted electron by electron (octet, total charge, m/z) and compared as molecules with RDKit; isotope patterns, FID, exchange and magnetic sector against hand-computed values; 37 topicity exercises with known answers; ring current and coupled vibrations against analytic limits; **241 drug structures compared by InChIKey with those verified on ChEMBL**, skeleton and stereochemistry; the universe shapes (C₆₀, 3d_z², non-empty groups).
 
 **`test_palestranmr` — 68 checks (v341).** The NMR gym in «📐 Physical Methods»: the exact spectrum against the analytic AB quartet, intensity conservation and measured lines; Mann’s method on 300 generated multiplets; coalescence, Eyring and APT; the data of 19 compounds against the formula and, through RDKit, against their isomers; the five tabs on a phone.
 

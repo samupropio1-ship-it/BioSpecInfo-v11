@@ -3536,11 +3536,14 @@ TOOLS.push(
         var res = { ok:true, via:v2 };
         for(var kk in r2) res[kk] = r2[kk];
         if(v2 === 'beta_ossidazione' && a.n_carboni){
-          var n = a.n_carboni, cicli = n / 2 - 1;
-          res.cicli = cicli; res.acetil_CoA = n / 2;
+          var n = +a.n_carboni;
+          if(n !== Math.floor(n) || n < 4) return { ok:false, error:'numero di carboni non valido: serve un intero da 4 in su' };
+          /* catena dispari: l'ultimo taglio lascia propionil-CoA (3 C) → succinil-CoA: −1 ATP, poi GTP + FADH2 + NADH fino a ossalacetato = +5 */
+          var disp = n % 2 === 1, cicli = disp ? (n - 3) / 2 : n / 2 - 1, ac = disp ? cicli : n / 2;
+          res.cicli = cicli; res.acetil_CoA = ac; if(disp) res.propionil_CoA = 1;
           res.FADH2 = cicli; res.NADH = cicli;
-          res.ATP_stimati = +(cicli * 1.5 + cicli * 2.5 + (n / 2) * 10 - 2).toFixed(1);
-          res.dettaglio_calcolo = cicli + ' cicli × (1.5 + 2.5) + ' + (n / 2) + ' acetil-CoA × 10 − 2 di attivazione';
+          res.ATP_stimati = +(cicli * 4 + ac * 10 - 2 + (disp ? 4 : 0)).toFixed(1);
+          res.dettaglio_calcolo = cicli + ' cicli × (1.5 + 2.5) + ' + ac + ' acetil-CoA × 10' + (disp ? ' + 4 dal propionil-CoA (via succinil-CoA fino a ossalacetato)' : '') + ' − 2 di attivazione';
         }
         return res;
       }
