@@ -7,11 +7,32 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v341] — 2026-12-24
+
+### 🧲 Palestra di NMR dentro «📐 Metodi Fisici»: cinque schede nuove
+Nata dagli argomenti di un corso di metodi fisici in chimica organica. Testi, spettri e disegni sono originali: gli
+spettri sono **ricalcolati** dai numeri, non sono scansioni.
+- **🌳 Multipletti**: diagramma ad albero animato, metodo di Mann passo per passo, esercizi generati senza fine.
+- **🧲 Spin veri**: lo spettro si ottiene diagonalizzando l'hamiltoniana di spin (non con la regola n+1): effetto tetto,
+  AB, epossido, *m*-nitrofenolo, AA′BB′, crotonato, da 40 a 900 MHz, con la previsione n+1 a confronto.
+- **🔄 Scambio**: due siti che si scambiano (Bloch–McConnell + Eyring) fino alla coalescenza.
+- **🧭 APT in 3D**: i vettori delle righe di C, CH, CH₂ e CH₃ che ruotano fino a τ = 1/J: si vede perché il segno è cosⁿ(πJτ).
+- **🔎 Elucidazione**: 19 composti da riconoscere fra quattro isomeri, con indizi, più tre problemi numerici.
+- Teoria della sezione ampliata. Nuovo banco `test_palestranmr` (68 controlli).
+
+### 🩹 Corretto
+- Due tracce «illustrative» avevano dati che non tornavano con la formula: C₈H₇NO (ora isoindolinone) e C₇H₇NO₂
+  (4-nitrotoluene: m/z 107, non 120, che è tipico dell'isomero orto).
+- APT e DEPT-135 erano descritti come se fossero la stessa cosa.
+- **Rettifica alle note di v338 e v340**: dichiaravano un secondo verificatore che non c'è stato, e una copertura totale
+  che non c'era. I testi sono stati corretti.
+
+---
 ## [bsi-v340] — 2026-12-24
 
 ### 🔬 Rilettura esperta di fisica, matematica, chimica e biologia
-Quattro materie riviste con lo stesso metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col
-calcolo», con la regola d'oro: seguire solo dati scientificamente accurati, attenuare l'incerto, non inventare.
+Quattro materie riviste da revisori IA separati per blocco, che hanno rifatto i conti; **una sola lettura per blocco, senza
+il secondo verificatore usato in v336 e v337** (rettifica fatta in v341: il testo originale lo dichiarava per errore), con la regola d'oro: seguire solo dati scientificamente accurati, attenuare l'incerto, non inventare.
 Diciotto specialisti in tutto hanno ricalcolato da zero ogni valore verificabile.
 
 - **Fisica (5 blocchi): 0 correzioni.** Meccanica/lagrangiana/caos/onde/fluidi/acustica, elettromagnetismo/circuiti/
@@ -39,8 +60,8 @@ Diciotto specialisti in tutto hanno ricalcolato da zero ogni valore verificabile
   farmaci, già rivisti in v337.
 
 Nota onesta: la chimica organica (meccanismi/sintesi, v336) e la biochimica/farmacologia applicata ai farmaci (v337)
-erano già state riviste. Con questo rilascio si completa la rilettura esperta di tutte le materie dell'app. Revisione
-svolta da IA con metodo rigoroso, non da specialisti umani.
+erano già state riviste. Sono state lette le teorie di sezione e i moduli elencati, **non tutta l'app**: restano fuori molti
+moduli singoli (laboratori `bsi-fis-*`, `bsi-chi-*`, `bsi-mat-*`). Revisione svolta da IA, non da specialisti umani.
 
 ---
 ## [bsi-v338] — 2026-12-24
@@ -48,7 +69,8 @@ svolta da IA con metodo rigoroso, non da specialisti umani.
 ### 🔭 Rilettura esperta di astronomia e cosmologia
 Tutto il dominio astronomico — Sistema solare e meccanica celeste, stelle, galassie ed esopianeti, cosmologia,
 materia oscura, onde gravitazionali e buchi neri, eventi e scenari cosmici, viaggio spaziale, chimica del cosmo e
-missioni — riletto col metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col calcolo»,
+missioni — riletto da sei revisori IA separati per blocco, con riscontro col calcolo e **senza un secondo verificatore**
+(rettifica fatta in v341: il testo originale lo dichiarava per errore),
 con la regola d'oro: seguire solo dati scientificamente accurati, presentare come intervallo ciò che è incerto e
 non "risolvere" le tensioni aperte della letteratura.
 

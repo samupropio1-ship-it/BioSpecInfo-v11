@@ -114,8 +114,8 @@
          'Karplus: ³J(φ) = A + B·cosφ + C·cos2φ — maximal at 0° and 180°, minimal near 90°.'],
         ['Anisotropia: l\'anello aromatico descherma (7–8,5 ppm), il C=O descherma l\'aldeidico (9–10), il C≡C scherma (≡C–H ~2–3).',
          'Anisotropy: the aromatic ring deshields (7–8.5 ppm), C=O deshields the aldehyde H (9–10), C≡C shields (≡C–H ~2–3).'],
-        ['APT/DEPT-135: CH₃ e CH positivi, CH₂ negativi, C quaternari assenti (DEPT).',
-         'APT/DEPT-135: CH₃ and CH positive, CH₂ negative, quaternary C absent (DEPT).']
+        ['DEPT-135: CH e CH₃ positivi, CH₂ negativi, C quaternari assenti. APT: CH e CH₃ da una parte, C quaternari e CH₂ dall\'altra (quale stia in alto è una convenzione).',
+         'DEPT-135: CH and CH₃ positive, CH₂ negative, quaternary C absent. APT: CH and CH₃ on one side, quaternary C and CH₂ on the other (which one points up is a convention).']
       ]
     },
     MS: {
@@ -137,13 +137,13 @@
      didattico rappresentativo, non la traccia originale. */
   var CATALOGO = [
     { data: '27/02/2023', formula: 'C8H7NO', illustrativa: true,
-      note: ['IHD = 6; con APT (C/CH₂ vs CH/CH₃). Spettro illustrativo coerente con un\'ammide aromatica.',
-             'DBE = 6; with APT. Illustrative spectrum consistent with an aromatic amide.'],
-      prosa: 'C8H7NO. IR: 3300 cm-1 (N-H); 1680 cm-1 forte (C=O ammide); 1600 cm-1 (aromatico). 1H NMR: 7.5 (5H, m); 6.2 (2H, s, D2O). MS: m/z=133 (M+); m/z=105; m/z=77.' },
+      note: ['IHD = 6; con APT (C/CH₂ vs CH/CH₃). Spettro illustrativo coerente con un lattame aromatico (isoindolinone).',
+             'DBE = 6; with APT. Illustrative spectrum consistent with an aromatic lactam (isoindolinone).'],
+      prosa: 'C8H7NO. IR: 3200 cm-1 (N-H); 1680 cm-1 forte (C=O lattame); 1600 cm-1 (aromatico). 1H NMR: 7.9 (1H, d); 7.5 (3H, m); 7.2 (1H, s, D2O); 4.5 (2H, s). MS: m/z=133 (M+); m/z=105; m/z=77.' },
     { data: '03/02/2023', formula: 'C7H7NO2', illustrativa: true,
-      note: ['Stima δ, molteplicità e J dello stireneossido / nitro-aromatico; IHD = 5.',
-             'Estimate δ, multiplicity and J; DBE = 5.'],
-      prosa: 'C7H7NO2. IR: 1520 cm-1 (NO2 asimm.); 1350 cm-1 (NO2 simm.); 1600 cm-1 (aromatico). 1H NMR: 8.1 (2H, d); 7.4 (2H, d); 2.4 (3H, s). MS: m/z=137 (M+); m/z=120; m/z=91.' },
+      note: ['Stima δ, molteplicità e J; spettro illustrativo del 4-nitrotoluene; IHD = 5.',
+             'Estimate δ, multiplicity and J; illustrative spectrum of 4-nitrotoluene; DBE = 5.'],
+      prosa: 'C7H7NO2. IR: 1520 cm-1 (NO2 asimm.); 1350 cm-1 (NO2 simm.); 1600 cm-1 (aromatico). 1H NMR: 8.1 (2H, d); 7.4 (2H, d); 2.4 (3H, s). MS: m/z=137 (M+); m/z=107; m/z=91.' },
     { data: '23/03/2023', formula: 'C17H18O3',
       note: ['Frammento m/z = 30 (100%) da ammide + stereoisomeri E/Z dell\'epossido del cinnamato d\'etile. Spettro completo da incollare.',
              'm/z = 30 (100%) from amide + E/Z epoxide of ethyl cinnamate. Paste the full spectrum.'],
@@ -430,6 +430,6 @@
     schede: [
       { nome: ['📐 Teoria & calcoli', '📐 Theory & calculations'], costruisci: schedaTeoria },
       { nome: ['📝 Tracce & risolutore', '📝 Traces & solver'], costruisci: schedaTracce }
-    ]
+    ].concat((globale.BSINmrPalestra && globale.BSINmrPalestra.schede) || [])   /* 🌳🧲🔄🧭🔎 da bsi-nmr-palestra.js */
   });
 })(typeof window !== 'undefined' ? window : globalThis);
