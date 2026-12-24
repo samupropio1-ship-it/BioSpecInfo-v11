@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v343` |
-| Commit | `5c2337efeefba2927f4a0b33a3ba5180f75815e3` |
-| Generated (UTC) | `2026-12-24T18:15:38.487Z` |
+| Application version | `bsi-v344` |
+| Commit | `5a056796fbd2b64e7a5b28d2f4a59edaca5a0fc4` |
+| Generated (UTC) | `2026-12-24T22:44:52.801Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4807 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4808 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 464 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -190,6 +190,12 @@ availability.
 | `bsi-dispense-campi.js` | 34 kB | Physical Methods: ring current (Biot–Savart, Johnson–Bovey model) and coupled vibrations (normal modes, Fermi resonance). Offline. |
 | `bsi-corsi-dati.js` | 250 kB | 64 original in-depth cards (text, formulas, exercise, quiz, PubMed papers), attached to sections. |
 | `bsi-corsi.js` | 19 kB | In-depth panel inside sections, with voice, steps, shuffled quizzes and 20 computed live graphs. Offline. |
+| `bsi-maestri-dati.js` | 415 kB | Original papers by physicists, chemists, mathematicians and astronomers: verified citation, original it/en commentary, formula and numeric question. |
+| `bsi-maestri.js` | 12 kB | Masters panel inside sections and searchable index. Offline; DOI links open the publisher. |
+| `bsi-tempo-maestri.js` | 26 kB | Six Time cards: light clock, Kerr orbit, wormhole, evaporation, lifetime, paths. Offline. |
+| `bsi-pptx.js` | 25 kB | Draws .pptx slides in the browser: shapes, images, tables, theme colours. Offline, no libraries. |
+| `bsi-slide.js` | 32 kB | Slides for every section with voice and viewer for personal slides (PDF, .pptx, photos) kept in IndexedDB. Offline. |
+| `bsi-grafia.js` | 25 kB | Handwriting reader: on-device photo cleaning; transcription by the user's chosen model, with their key, only on command. |
 | `bsi-chembl.js` | 92 kB | ChEMBL targets (CC BY-SA 3.0) and PubMed papers in the drug cards: data stored in the file, no network requests. |
 | `bsi-universo.js` | 23 kB | Living universe: the app sections in a morphing WebGL particle cloud. |
 | `bsi-lab-reazioni.js` | 34 kB | Reaction lab: redox balancing by the half-reaction method (acidic/basic) or general, molar mass, moles and mass of each species; laboratorio_reazioni tool. Offline. |
@@ -206,7 +212,7 @@ availability.
 | `bsi-teoria-f.js` | 134 kB | Per-section theory data: chimica fisica e analitica. |
 | `bsi-teoria-g.js` | 23 kB | Per-section theory data: spaziotempo e wormhole. |
 | `bsi-teoria-h.js` | 110 kB | Per-section theory data: orbitals, heliosphere, dark matter, physiology, quantitative pharmacology, prerequisite map. |
-| `bsi-teoria.js` | 19 kB | Theory of every section: button, reading sheet, index and search, leggi_teoria tool for Spectra. |
+| `bsi-teoria.js` | 20 kB | Theory of every section: button, reading sheet, index and search, leggi_teoria tool for Spectra. |
 | `bsi-chim-hammett.js` | 19 kB | Hammett equation: σ constants (Hansch, Leo, Taft 1991), five reactions with ρ, predictions of k/k₀ and pKa, ρ fitted to data. |
 | `bsi-fis-foucault.js` | 15 kB | Foucault pendulum (Runge–Kutta in the Earth frame), precession by latitude, Coriolis deflection. |
 | `bsi-mat-frenet.js` | 24 kB | Space curves: curvature, torsion, Frenet frame, osculating circle, arc length; user-written curves. |
@@ -279,8 +285,8 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `3f6bcbd8ca0190c731c5ed90fbd6f887b4d979054dc8504568b32a256fb30d68` |
-| `bsi-ai-hub.js` | `e2c14f1f613543bd57515da11fd702285f445ba68ac69e3bfe7c3cb8fc2ad39e` |
+| `index.html` | `9d7ce7ff13acdc38ecd1509b831a0e0c45fbb7c909b3affffcd60be59c46269c` |
+| `bsi-ai-hub.js` | `bc1115cf752de67a25a1a6ce9ea5024dab570df9f70dc119167fbe3f94d50690` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `39fffeceedfe910ba4746602ea4327e5fb5291536f1aa70ebd3ac4ae82309705` |
@@ -404,7 +410,13 @@ availability.
 | `bsi-dispense-vive.js` | `21b9c8777a5a3cfee6206a7b3c12a81d7bd4dbc1401a94004f1125277226d0be` |
 | `bsi-dispense-campi.js` | `6b4d4ef56b4e4d009c344627adc0e5c202cd6ca0440f00f24d9abdfa1d714532` |
 | `bsi-corsi-dati.js` | `bc0d7806cd1b883d75e9557f050cb62cfa71e0bea48322332e38551fc3a6f2fa` |
-| `bsi-corsi.js` | `90623606b8147712f3b0d9cbd7675661523b602024bce57ff21cc106d2ef7858` |
+| `bsi-corsi.js` | `d265d9195ad680960c7f79d68787d25bf999edc2f61d66a58dc53263bc92c334` |
+| `bsi-maestri-dati.js` | `9a834581d524f0ba42a3167ef2d8fabafdb28cf433ef1658de42fef26b90103f` |
+| `bsi-maestri.js` | `99e3f15bcbe7ff62f3d65b37582052723d5ce446227b8154c13108e97bb8b694` |
+| `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
+| `bsi-pptx.js` | `31650306648306d83eb94a78ed8fb9a656ad81dd1938cd4a9118bc5994123d10` |
+| `bsi-slide.js` | `af247684c1f55b13189cb279abbbda3a15f5a272f9376c9bdc375f6a199dc9e7` |
+| `bsi-grafia.js` | `5b1b20718a3bcf693ae833ca6da8234ac055292ea8df64be020aad3777ba7598` |
 | `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
 | `bsi-lab-reazioni.js` | `8df83ac95886132159da4a7a11400cb5705bd2e95edbe9e063b505eb0934326f` |
@@ -421,7 +433,7 @@ availability.
 | `bsi-teoria-f.js` | `abaf554e287dd0511f98b4281207932dda8d5f7b516a4b55bc052fd7ea0c5670` |
 | `bsi-teoria-g.js` | `14b77b697b8ee952c007ad4f742fea6abd93eca51821abcd31656d145af800bf` |
 | `bsi-teoria-h.js` | `5388f43a434310f8298f8a4597392ae67002e1e2d1e27f162254e5cf9afe0225` |
-| `bsi-teoria.js` | `b9ae12a706849ab2560c1e2177e2152c4819cf4947a162fda669b91212002a16` |
+| `bsi-teoria.js` | `38218ec4d68649d8d4750826b5b3372c613d46f7bd0c4e210125038d9a2e5160` |
 | `bsi-chim-hammett.js` | `e738f1fe11556acffaf2d20424bffc2d0574be64152186933dd924e3fc67727c` |
 | `bsi-fis-foucault.js` | `c4ddd93939cf0756de4506b898ce6d4f9142c3d41b5e263580f5f010db3e3f85` |
 | `bsi-mat-frenet.js` | `ae0163931eef33999b0b25534024a72646d49baa1ed5d42a56170fdfe41f9413` |
@@ -477,14 +489,14 @@ availability.
 | `bsi-mat-statistica.js` | `c1a44edeeb588d2e421c1c3494f131efaf1e222b4532517fbae8045e773e253d` |
 | `bsi-nmr2d.js` | `e36355fc497584aac58d26810fb24b4ca0d77f95c2a2b7dce2ba82990cfbab45` |
 | `bsi-moldraw.js` | `45cacdca20c8091cbfb32e256c179de8c32c71068a5d1008fbef9be005b5df0e` |
-| `bsi-documento.js` | `c58934b172ceb2de637d94addae4b813741abc3a767e210c7bf4e8642a3ffaa2` |
+| `bsi-documento.js` | `fd2a7952a7e524d9bbd9aad6e2d1cc72844264bbceed635fe06db38c0507f775` |
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `bbcfd8e31542d25b558b5d4086a2bef49d02f8807110502c58f59e75a7fd9a44` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
 | `bsi-lingue.js` | `9ad2902f10ea134a239af670b161c02cae62e9a614dd09f326b68efbbb22b99d` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `51541a292eef75fb8c8f53631584976a5eab01bd39c8f295ba57c980c5b0c442` |
+| `sw.js` | `d765efbfa3e27870ab0c8f5ea54610240f7629218743ef561172f1b1206e6fb0` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -544,4 +556,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-24T18:15:38.487Z._
+_Generated on 2026-12-24T22:44:52.801Z._
