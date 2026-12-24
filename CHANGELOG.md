@@ -9,10 +9,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v340] — 2026-12-24
 
-### 🔬 Rilettura esperta di fisica, matematica e chimica (generale, inorganica, analitica, fisica, spettroscopia)
-Tre materie riviste con lo stesso metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col
+### 🔬 Rilettura esperta di fisica, matematica, chimica e biologia
+Quattro materie riviste con lo stesso metodo «specialisti PhD indipendenti + verificatore scettico + riscontro col
 calcolo», con la regola d'oro: seguire solo dati scientificamente accurati, attenuare l'incerto, non inventare.
-Quindici specialisti in tutto hanno ricalcolato da zero ogni valore verificabile.
+Diciotto specialisti in tutto hanno ricalcolato da zero ogni valore verificabile.
 
 - **Fisica (5 blocchi): 0 correzioni.** Meccanica/lagrangiana/caos/onde/fluidi/acustica, elettromagnetismo/circuiti/
   ottica/laser/stato solido, termodinamica/statistica/clima, relatività/quantistica/particelle/nucleare, e i moduli
@@ -31,8 +31,16 @@ Quindici specialisti in tutto hanno ricalcolato da zero ogni valore verificabile
     più abbondante»). Riformulata con la lettura effettivamente sbagliata («la fase più lontana…»), così l'elenco
     mette in guardia dall'errore reale invece di bollare come errore un fatto corretto.
 
-Nota onesta: la chimica organica (meccanismi/sintesi, v336) e la biochimica/farmacologia (v337) erano già state riviste
-e non rientravano in questa tornata. Revisione svolta da IA con metodo rigoroso, non da specialisti umani.
+- **Biologia (3 blocchi): 0 correzioni.** Teoria profonda di biomolecole/strutture (amminoacidi, pI, proteine, acidi
+  nucleici), metabolismo (glicolisi, Krebs, catena respiratoria, β-ossidazione, via dei pentosi fosfati, ciclo
+  dell'urea, gluconeogenesi) e fisiologia quantitativa/farmacocinetica. Bilanci ATP/NADH/FADH₂, classi EC, cofattori,
+  strutture (α-elica 3,6 res/giro, B-DNA 10,5 bp/giro), equazione di Nernst a 37 °C, farmacocinetica (emivita,
+  accumulo, Winter per la chetoacidosi) tutti ricalcolati e corretti. Distinta dai dati passo-passo delle vie e dai
+  farmaci, già rivisti in v337.
+
+Nota onesta: la chimica organica (meccanismi/sintesi, v336) e la biochimica/farmacologia applicata ai farmaci (v337)
+erano già state riviste. Con questo rilascio si completa la rilettura esperta di tutte le materie dell'app. Revisione
+svolta da IA con metodo rigoroso, non da specialisti umani.
 
 ---
 ## [bsi-v338] — 2026-12-24
