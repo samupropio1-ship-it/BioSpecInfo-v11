@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v336` |
-| Commit | `482ec0d8a6e482bf546544901d37aee971f45323` |
-| Generated (UTC) | `2026-12-24T05:41:29.814Z` |
+| Application version | `bsi-v337` |
+| Commit | `01757bb83f28a36cbf9ab0f37e7998b78ccac00c` |
+| Generated (UTC) | `2026-12-24T08:55:37.095Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -272,7 +272,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `aade9d6d77819d4e94148311c07f1f55b13aa8bd71e4704b280e6eb4bff786e7` |
+| `index.html` | `c1298b0b5b44e52e1fbcc4cc87299944117c9daf94ab6e654c7fc3f8a84664f3` |
 | `bsi-ai-hub.js` | `203c05e7b0075f45b1b5fea69914610755b2da48cc2e88bc938f6b245868f460` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -381,7 +381,7 @@ availability.
 | `bsi-chim-meccanismi3d.js` | `bf46705e0d3659bbb477f5d823f993e6a5879bdd1c401dea1dda5093a3e41537` |
 | `bsi-mat-animazioni.js` | `b11f4d33b57055dfd00a58b55d6773dd16f8189c62c8ec6f7ed23de9a396aa1c` |
 | `bsi-spectra-elevenlabs.js` | `c7cb71401ca0352435844966076ad293cf5a60c2e3c0df3a3bba79622c293ff9` |
-| `bsi-bio-lab3d-dati.js` | `5d3226e9ed2f029cbde817b634add0ed48bfe393d4d557506a2f4b2dbc9e7595` |
+| `bsi-bio-lab3d-dati.js` | `15b082c8560d689fde85e46018c7d23caa9a88bfdc9985623303657e513c530a` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
 | `bsi-risoluzione.js` | `7b7595c2e794fe0c438c987de54f50311976a6e341a7346e03854bcd77770b58` |
 | `bsi-quantum-studio-dati.js` | `8fda6aa46d3c26a7cc894f7310250158628508932d78cf9c8b8f615ef04fa1ab` |
@@ -470,7 +470,7 @@ availability.
 | `bsi-lingue.js` | `130e9c61dfb944a4141a62b180866bfc1926e694827efc0de0ad33b58db31f2a` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `519f9b990caf236712a2ea6b7c54411f361931ac7777c391c0bc16dedc28096f` |
+| `sw.js` | `b2c8e4a4a51a29e89163cb96bd44a86df4bd05ddf545cf710b1919382596a902` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -530,4 +530,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-24T05:41:29.814Z._
+_Generated on 2026-12-24T08:55:37.095Z._
