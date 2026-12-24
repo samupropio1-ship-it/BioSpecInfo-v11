@@ -7,6 +7,34 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v336] — 2026-12-24
+
+### 🧪 Rilettura esperta di meccanismi, sintesi e retrosintesi
+La chimica organica di meccanismi, sintesi e retrosintesi — mai controllata prima col metodo «esperto + verificatore
+scettico + riscontro su fonti» — è stata riletta per intero. **37 correzioni** confermate, su quattro fronti.
+
+- **Meccanismi 3D** (`bsi-chim-meccanismi3d.js`): equazione della condensazione aldolica ora bilanciata (+ H₂O);
+  tolto «trans-» dal prodotto dell'addizione del Br₂ all'etene (l'1,2-dibromoetano non ha isomeria cis/trans); il
+  sottotitolo della sezione dice ora «ventinove meccanismi», non ventuno.
+- **Meccanismi passo-passo** (`index.html`): regiochimica della riduzione di Birch (EDG/EWG) corretta; colesterolo con
+  il doppio legame al posto giusto (Δ5, non Δ3,4); addizione radicalica di HBr sul carbonio meno sostituito (Br·, non
+  catione-radicale); addizione del Br₂ via ione bromonio indicata come anti; donatore di Michael = organocuprato
+  (non Grignard); metatesi come cicloaddizione [2+2]; prodotto del Claisen = carbonile γ,δ-insaturo; Ireland-Claisen
+  dal nome del chimico; epotilone come macrolattone; e quattro refusi con lettere cirilliche dentro le parole.
+- **Sintesi e biosintesi** (`index.html`): Ruppert-Prakash (non «Rubottom») per la trifluorometilazione; van Leusen
+  (pirroli) con accettore di Michael, non aldeidi — corretti testo e disegno di entrambe le schede; McMurry come
+  deossigenazione riduttiva; Skraup con nitrobenzene ossidante; Schmidt su acido → ammina (testo e disegno); enzima
+  NDST, tappe del mevalonato e famiglie ω-3/ω-6 corrette. **Tutti gli anni di Nobel verificati: corretti.**
+- **Retrosintesi** (`index.html`, `bsi-reazioni3d.js`): acetone non più fatto derivare da una retro-aldolica
+  impossibile; caffeina → teofillina sulla disconnessione giusta (N7); Wacker (idrossipalladazione); anellazione di
+  Robinson con il dicarbonile che chiude davvero l'anello a sei (verificato con RDKit).
+
+Metodo: quattro revisori specialisti indipendenti, poi due verificatori scettici che hanno rifatto ogni conto; i punti
+dubbi controllati a mano con RDKit e fonti. Nessuna correzione non verificata è stata applicata. Resta vero che la
+revisione è svolta da modelli di IA, non da esperti umani.
+
+---
+
 ## [bsi-v335] — 2026-12-23
 
 ### ✨ Nuova sezione: Articoli vivi
