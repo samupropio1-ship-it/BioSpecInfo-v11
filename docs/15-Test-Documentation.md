@@ -350,7 +350,7 @@ controlli già presenti prima della v238.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
-**`test_oltre` — 47 controlli (v348).** Gli otto esperimenti di «Oltre il visibile» contro valori noti o un secondo metodo: facce e sezioni dell'n-cubo, volumi delle palle, masse della corda duali, forza contro la somma di 40 001 immagini, Zenone come catena di Markov, caduta e uscita dal buco nero integrate a passi, pendenza dell'orizzonte di previsione; poi scene, confronto A/B, CSV e collegamenti.
+**`test_oltre` — 78 controlli (v348, v349).** I sedici esperimenti di «Oltre il visibile» contro valori noti o un secondo metodo: facce e sezioni dell'n-cubo, volumi delle palle, masse della corda duali, forza contro la somma di 40 001 immagini, Zenone come catena di Markov, caduta e uscita dal buco nero integrate a passi, pendenza dell'orizzonte di previsione, caratteristica di Eulero contata sulla mesh, allacciamento di Hopf, deviazione della luce nel wormhole contro l'integrale ellittico, Kuramoto, soglia di percolazione, bilancio del demone; poi scene, 17 strumenti incorporati, confronto A/B, CSV, quaderno e collegamenti.
 
 **`test_filegrandi` — 23 controlli (v347).** Un PDF di 345 MB costruito nel browser: aperto, sfogliato, salvato e ritrovato, con la memoria misurata; byte letti dal disco; divisione in parti (nessuna pagina persa, testo cercabile); allegato a Spectra oltre i 22 MB; archivi letti a pezzi identici a quelli letti interi.
 

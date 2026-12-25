@@ -462,7 +462,8 @@ molecolare, meccanismo d'azione, indicazioni, effetti avversi e classe.
 ### 🌌 Oltre il visibile (v348)
 
 Dalla categoria **Utility** o dal menu ✨. Tocca una stella della mappa, scegli che cosa ti aspetti, poi prova con i cursori. **Fissa A** e
-**Fissa B** confrontano due prove; **⬇ Dati** scarica i numeri, **💾 Salva** conserva le impostazioni sul dispositivo. Il pallino colorato dice
+**Fissa B** confrontano due prove; **⬇ Dati** scarica i numeri, **💾 Salva** conserva le impostazioni sul dispositivo,
+**🔗 Collegamento** le riapre altrove. **📓 Scrivi nel quaderno** raccoglie le misure: dalla mappa aggiungi appunti e scarichi la relazione. Il pallino colorato dice
 se guardi matematica esatta, fisica confermata o una teoria non provata.
 
 ## Spectra, l'assistente
