@@ -7,6 +7,25 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v350] — 2026-12-25
+
+### 🎬 Animazioni più belle e più stabili
+- **Fluidità che si adatta**: si parte sempre dalla qualità massima (8K). Se il telefono rallenta, la definizione scende un gradino
+  alla volta, mai sotto quella nitida dello schermo; in pausa torna piena. Se il freno non sono i pixel, resta com'è.
+- **Un errore non ferma più una scena**: riprova da sola e, se non ce la fa, lo dice e offre **↺ Riparti**.
+- **Le scene 3D non diventano più nere** quando se ne aprono tante: quelle nascoste si addormentano e si risvegliano al ritorno.
+- **Maestri e Oltre il visibile**: numeri su tutti gli assi, luci sui corpi, scritte leggibili sopra il disegno, linee più pulite.
+  Molte scene si disegnano più in fretta (fino a 2,4 volte, misurato alla pari con la v349).
+- **Calabi–Yau, Hopf e il wormhole sulla scheda grafica**: superfici e tubi veri con luci e profondità; nel wormhole una tabella di
+  384 raggi per fotogramma sostituisce 320 passi per ogni punto dello schermo. Senza grafica 3D resta il disegno di prima.
+- Le animazioni lasciate non restano più in memoria.
+- **Ogni animazione** è sotto lo stesso controllo di fluidità, anche quelle con un ciclo proprio; le tele si riusano invece di essere
+  ricreate a ogni fotogramma.
+- **Orbitali in 3D**: da 53 a 2 ms di calcolo per fotogramma. Dinamica molecolare, Ising 3D e corrente d'anello alleggeriti.
+- **Superfici trasparenti** (orbitali, sfere, membrane): niente più righe, prima le facce lontane e poi le vicine.
+- Nelle scene 3D un errore non congela più tutto: la parte guasta si ferma e il resto continua.
+
+---
 ## [bsi-v349] — 2026-12-25
 
 ### 🌌 Oltre il visibile, completa
