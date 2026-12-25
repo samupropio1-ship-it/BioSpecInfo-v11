@@ -678,7 +678,7 @@ reaches, **without needing any key**.
 | Rule | Behaviour |
 |---|---|
 | At most 30 conversations, 100 messages each | Beyond that, `localStorage` fills up and **every** subsequent save fails |
-| Images up to 20 MB | Beyond that, explicit refusal; the others proceed |
+| Files up to 350 MB | Beyond that, explicit refusal; the others proceed |
 | Selective deletion by group | Wiping everything to free space is an avoidable loss |
 | A failed write **must** be declared | "✅ Saved" when it is not true is worse than an error |
 

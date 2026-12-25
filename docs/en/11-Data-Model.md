@@ -234,8 +234,8 @@ In Spectra Studio the choice to turn it off is kept in `bsi-spectra-studio-voce`
 
 | Store | Key | Fields | Notes |
 |---|---|---|---|
-| `photos` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `added` | Images as data URLs. Per-file limit: **20 MB** |
-| `docs` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `date` | Generic documents |
+| `photos` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `added` | `data` is a Blob (a data URL in records older than v347). Per-file limit: **350 MB** |
+| `docs` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `date` | Generic documents; `data` is a Blob, limit **350 MB** |
 | `sections` | `id` (autoIncrement) | `name`, `icon`, `html`, `size`, `added` | HTML pages uploaded by the user |
 | `notes` | `key` | `key` (`"main"`), `text`, `updated` | A single entry |
 | `activity` | `id` (autoIncrement) | `icon`, `msg`, `time` | Log of the most recent operations |
@@ -338,7 +338,7 @@ saying so would be worse than the problem it solves.
 |---|---|---|
 | `localStorage` | 5–10 MB depending on the browser | Writes fail. The app stays operational: chats are pruned (30 chats, 100 messages), and every write is guarded. |
 | IndexedDB | Quota granted by the browser | Error reported to whoever pressed, with a persistent warning |
-| Single image | 20 MB | Refused with an explicit message; the upload of the others continues |
+| Single file | 350 MB | Refused with an explicit message; the upload of the others continues |
 
 Behaviour with space exhausted is verified by the `audit_quota` and
 `test_filemanager` benches: ten pages out of ten stay usable with
