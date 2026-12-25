@@ -462,7 +462,8 @@ molecular weight, mechanism of action, indications, adverse effects and class.
 ### 🌌 Beyond the visible (v348)
 
 From the **Utility** category or the ✨ menu. Tap a star on the map, choose what you expect, then try with the sliders. **Fix A** and **Fix B**
-compare two runs; **⬇ Data** downloads the numbers, **💾 Save** keeps the settings on the device. The coloured dot says whether you are
+compare two runs; **⬇ Data** downloads the numbers, **💾 Save** keeps the settings on the device,
+**🔗 Link** reopens them elsewhere. **📓 Write in the notebook** collects the measurements: from the map you add notes and download the report. The coloured dot says whether you are
 looking at exact mathematics, confirmed physics or an unproven theory.
 
 ## Spectra, the assistant
@@ -892,4 +893,4 @@ The data go through automatic checks, but no check finds everything.
 
 ---
 
-_Guide updated to version `bsi-v348`._
+_Guide updated to version `bsi-v349`._

@@ -7,6 +7,18 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v349] — 2026-12-25
+
+### 🌌 Oltre il visibile, completa
+- **Da 8 a 33 esperienze.** Otto esperimenti nuovi: Calabi–Yau da esplorare, la fibrazione di Hopf, il volo dentro un wormhole
+  con ogni raggio di luce calcolato, il volo quasi alla velocità della luce, le lucciole che si accordano (Kuramoto), il demone
+  di Maxwell, la percolazione, la decoerenza.
+- **17 strumenti dell'app aperti dentro la sezione**, ognuno con la sua previsione: buche, tunnel, Bell, buco nero, orbite,
+  Lorenz, biforcazioni, doppio pendolo, frattali, tre corpi, corda, membrana, Möbius, curvatura, superfici, discesa.
+- **Percorso** con le previsioni fatte e quelle giuste; **📓 quaderno** con misure, appunti e relazione da scaricare;
+  **🔗 collegamento** che riapre la stessa prova su un altro dispositivo.
+
+---
 ## [bsi-v348] — 2026-12-25
 
 ### 🌌 Oltre il visibile

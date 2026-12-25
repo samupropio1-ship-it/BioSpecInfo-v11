@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v348` |
+| **Version described** | `bsi-v349` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -336,7 +336,7 @@ existed before v238.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
-**`test_oltre` — 47 checks (v348).** The eight “Beyond the visible” experiments against known values or a second method: faces and sections of the n-cube, ball volumes, dual string masses, force against the sum of 40,001 images, Zeno as a Markov chain, fall into and escape from the black hole integrated step by step, slope of the prediction horizon; then scenes, A/B comparison, CSV and links.
+**`test_oltre` — 78 checks (v348, v349).** The sixteen “Beyond the visible” experiments against known values or a second method: faces and sections of the n-cube, ball volumes, dual string masses, force against the sum of 40,001 images, Zeno as a Markov chain, fall into and escape from the black hole integrated step by step, slope of the prediction horizon, Euler characteristic counted on the mesh, Hopf linking, light deflection in the wormhole against the elliptic integral, Kuramoto, percolation threshold, the demon's balance; then scenes, 17 embedded tools, A/B comparison, CSV, notebook and links.
 
 **`test_filegrandi` — 23 checks (v347).** A 345 MB PDF built in the browser: opened, browsed, saved and found again, with memory measured; bytes read from disk; splitting into parts (no page lost, searchable text); Spectra attachment beyond 22 MB; archives read in pieces identical to those read whole.
 
@@ -1087,7 +1087,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 885 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 887 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1107,4 +1107,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v348`._
+_Document updated to version `bsi-v349`._
