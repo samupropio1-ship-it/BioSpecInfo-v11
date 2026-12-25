@@ -460,6 +460,8 @@
     sezione: function (id, d) { sezioni[id] = d; },
     apri: function (id) { return sezioni[id] ? costruisci(id) : false; },
     sezioni: function () { return Object.keys(sezioni); },
+    /* le schede di una sezione: chi vuole mostrarne una altrove la costruisce in un suo riquadro (bsi-oltre.js) */
+    schede: function (id) { return sezioni[id] ? sezioni[id].schede : []; },
     calcolo: calcolo,
     t: t, tt: tt, el: el, stile: stile, cursore: cursore, scelta: scelta, bottone: bottone,
     tela: tela, grafico: grafico, fmt: fmt, alRidimensiona: alRidimensiona, anima: anima, pennello: pennello, animazioni: function () { return animazioni.length; }

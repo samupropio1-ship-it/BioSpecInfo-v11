@@ -336,7 +336,7 @@ existed before v238.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
-**`test_oltre` — 47 checks (v348).** The eight “Beyond the visible” experiments against known values or a second method: faces and sections of the n-cube, ball volumes, dual string masses, force against the sum of 40,001 images, Zeno as a Markov chain, fall into and escape from the black hole integrated step by step, slope of the prediction horizon; then scenes, A/B comparison, CSV and links.
+**`test_oltre` — 78 checks (v348, v349).** The sixteen “Beyond the visible” experiments against known values or a second method: faces and sections of the n-cube, ball volumes, dual string masses, force against the sum of 40,001 images, Zeno as a Markov chain, fall into and escape from the black hole integrated step by step, slope of the prediction horizon, Euler characteristic counted on the mesh, Hopf linking, light deflection in the wormhole against the elliptic integral, Kuramoto, percolation threshold, the demon's balance; then scenes, 17 embedded tools, A/B comparison, CSV, notebook and links.
 
 **`test_filegrandi` — 23 checks (v347).** A 345 MB PDF built in the browser: opened, browsed, saved and found again, with memory measured; bytes read from disk; splitting into parts (no page lost, searchable text); Spectra attachment beyond 22 MB; archives read in pieces identical to those read whole.
 
