@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**147 banchi**, raggruppati per ciò che dimostrano.
+**148 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -350,7 +350,9 @@ controlli già presenti prima della v238.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
-**`test_slide` — 49 controlli (v344, v346).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco. `dati/avanzata.pptx`: i valori di ogni colonna e spicchio contro quelli del file, altezze proporzionali, tendenza lineare ricalcolata, EMF e WMF prodotti da LibreOffice, formule, SmartArt, note, sei comparse a clic.
+**`test_filegrandi` — 23 controlli (v347).** Un PDF di 345 MB costruito nel browser: aperto, sfogliato, salvato e ritrovato, con la memoria misurata; byte letti dal disco; divisione in parti (nessuna pagina persa, testo cercabile); allegato a Spectra oltre i 22 MB; archivi letti a pezzi identici a quelli letti interi.
+
+**`test_slide` — 50 controlli (v344–v347).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco. `dati/avanzata.pptx`: i valori di ogni colonna e spicchio contro quelli del file, altezze proporzionali, tendenza lineare ricalcolata, EMF e WMF prodotti da LibreOffice, formule, SmartArt, note, sei comparse a clic.
 
 **`test_corsi` — 66 controlli (v343, v346).** 99 esercizi di analisi con risposta nota (serie, limiti, integrali semplici, doppi e tripli, estremi, forme differenziali) contro il risolutore; le 81 schede di approfondimento (completezza, due lingue, quiz, fonti) con 31 conti rifatti; le correzioni di v343 che non devono tornare indietro.
 

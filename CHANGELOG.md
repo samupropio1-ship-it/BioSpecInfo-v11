@@ -7,6 +7,21 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v347] — 2026-12-25
+
+### 📦 File fino a 350 MB
+- **PDF e PowerPoint fino a 350 MB** in «Le mie slide», nel File Manager e negli strumenti che aprono documenti: il file resta sul
+  disco e se ne leggono solo i pezzi che servono. Prima veniva caricato tutto in memoria e un telefono poteva bloccarsi.
+- **File Manager protetto**: il limite passa da 20 a 350 MB. I file non si gonfiano più di un terzo e quelli già salvati restano leggibili.
+- **Allegati di Spectra**: il limite passa da 22 a 350 MB. I modelli accettano ancora 22 MB per invio, quindi l'app chiede quali
+  pagine servono e ne allega una copia leggera, invece di rifiutare il file.
+- **✂️ Alleggerisci e dividi**: da un PDF pesante si ottengono parti sotto i 9, 20 o 50 MB, con il testo ancora cercabile.
+- Gli strumenti che aprivano solo le prime 40 pagine ora chiedono quali aprire.
+- L'app controlla lo spazio prima di salvare e lo mostra; chiede al browser di non cancellare i file.
+- **PowerPoint**: si avviano i **video** incorporati (MP4, WebM), si vedono le **ombre**, e le transizioni diventano una dissolvenza.
+- Corretto: chiudendo un PDF la memoria non veniva liberata.
+
+---
 ## [bsi-v346] — 2026-12-25
 
 ### 🖥 PowerPoint, quasi tutto

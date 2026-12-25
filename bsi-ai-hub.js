@@ -2833,26 +2833,41 @@ function contaPaginePdf(buf){
 
 function leggiAllegato(file){
   return new Promise(function(resolve, reject){
-    if(file.size > MAX_FILE_MB * 1024 * 1024){
-      reject(new Error('"' + file.name + '" supera ' + MAX_FILE_MB + ' MB'));
+    /* 22 MB e' il tetto di cio' che si INVIA; un file puo' arrivare a 350 MB:
+       il PDF si alleggerisce sulle pagine scelte, la foto si riduce, del testo
+       si manda l'inizio (v347). */
+    var GR = window.BSIGrandi, TETTO = GR ? GR.MAX : MAX_FILE_MB * 1048576;
+    if(file.size > TETTO){
+      reject(new Error('"' + file.name + '" supera ' + Math.round(TETTO / 1048576) + ' MB'));
       return;
     }
     var mime = file.type || '';
+    function estratto(maxPagine){
+      GR.scegli(file, file.name, { maxPagine: maxPagine, maxByte: MAX_FILE_MB * 1048576 }).then(function(r){
+        if(!r){ reject(new Error('allegato annullato')); return; }
+        var nome = file.name.replace(/\.pdf$/i, '') + ' (p. ' + r.da + '-' + r.a + ').pdf', rd = new FileReader();
+        rd.onload = function(){ resolve({ kind:'pdf', name:nome, mime:'application/pdf', data:String(rd.result).split(',')[1], size:r.blob.size, pagine:r.a - r.da + 1 }); };
+        rd.onerror = function(){ reject(new Error('non riesco a leggere "' + file.name + '"')); };
+        rd.readAsDataURL(r.blob);
+      }).catch(function(e){ reject(new Error('"' + file.name + '": ' + ((e && e.message) || e))); });
+    }
     // testo: lo mando come testo, non come immagine
     if(/^text\/|application\/(json|xml|csv)/.test(mime) || /\.(txt|md|csv|json|xml|smi|mol|sdf)$/i.test(file.name)){
       var rt = new FileReader();
       rt.onload = function(){ resolve({ kind:'text', name:file.name, mime:mime || 'text/plain',
                                         text:String(rt.result).slice(0, 200000), size:file.size }); };
       rt.onerror = function(){ reject(new Error('non riesco a leggere "' + file.name + '"')); };
-      rt.readAsText(file);
+      rt.readAsText(file.size > 1048576 ? file.slice(0, 1048576) : file);
       return;
     }
     if(mime === 'application/pdf' || /\.pdf$/i.test(file.name)){
+      if(GR && file.size > MAX_FILE_MB * 1048576){ estratto(limitePagine()); return; }
       var rb = new FileReader();
       rb.onload = function(){
         var pagine = contaPaginePdf(rb.result);
         var tetto = limitePagine();
         if(pagine && pagine > tetto){
+          if(GR){ estratto(tetto); return; }
           // se un altro modello reggerebbe il documento, dillo invece di
           // limitarsi a rifiutarlo: spesso basta cambiare provider
           var alt = provinciaAdatta(pagine);

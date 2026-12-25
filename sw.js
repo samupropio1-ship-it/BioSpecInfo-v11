@@ -143,6 +143,7 @@ var PRECACHE = [
   './bsi-scoperte-testi.js',
   './bsi-scoperte.js',
   './bsi-margine.js',
+  './bsi-pdf-grandi.js',
   './bsi-emf.js',
   './bsi-pptx.js',
   './bsi-pptx-grafici.js',

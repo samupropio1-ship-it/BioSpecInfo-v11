@@ -8,13 +8,14 @@
    SmartArt, le immagini EMF/WMF (bsi-emf.js), le formule, le comparse a clic e
    le note del relatore. Tutto nel browser, senza librerie.
 
-   CHE COSA NON DISEGNA, E LO DICE: video, immagini TIFF, qualche grafico raro.
+   CHE COSA NON DISEGNA, E LO DICE: immagini TIFF, video in formati che il browser
+   non sa aprire o solo collegati, qualche grafico raro.
    `mancanze(i)` li elenca. LE APPROSSIMAZIONI: i caratteri sono quelli del
    dispositivo, quindi qualche riga può andare a capo in un punto diverso; ogni
    animazione diventa una dissolvenza, un'entrata, una rotazione o un percorso;
-   le transizioni fra diapositive non ci sono; ombre e rilievi 3D nemmeno.
+   ogni transizione è una dissolvenza; i rilievi 3D non ci sono.
 
-   USO  BSIPptx.apri(arrayBuffer) → Promise {n, larghezza, altezza, disegna(i), testo(i), note(i), mancanze(i),
+   USO  BSIPptx.apri(blob o arrayBuffer) → Promise {n, larghezza, altezza, disegna(i), testo(i), note(i), mancanze(i),
         passi(i) → quanti clic, fase(nodo, i, k, anima) → mostra lo stato dopo k clic, chiudi()}
         (misure in punti; disegna(i) dà un elemento largo `larghezza` px, da scalare)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -118,8 +119,10 @@
     return { passi: P, subito: subito };
   }
 
-  function apri(buffer) {
-    var Doc = g.BSIDocumento, zip = Doc && Doc.apriZip(buffer), D = g.document;
+  /* un Blob si legge a pezzi (anche centinaia di MB); un ArrayBuffer va bene lo stesso */
+  function apri(x) { var Doc = g.BSIDocumento; if (!Doc) return Promise.reject(new Error('archivio non valido')); return (x && x.slice && x.size != null ? Doc.apriZipBlob(x) : Promise.resolve(Doc.apriZip(x))).then(apriArchivio); }
+  function apriArchivio(zip) {
+    var Doc = g.BSIDocumento, D = g.document;
     if (!zip) return Promise.reject(new Error('archivio non valido'));
     var voci = {}, xmlFatti = {}, relFatti = {}, urls = {}, slides = [], L, A;
     zip.voci.forEach(function (v) { voci[v.nome] = v; });
@@ -176,12 +179,12 @@
           var b = f(pr, 'blipFill', 'blip'), r = b && q[1][rid(b, 'embed')]; if (r) attese.push(immagine(r.dove).then(function (u) { if (u) { tela.style.backgroundImage = 'url("' + u + '")'; tela.style.backgroundSize = '100% 100%'; } else manca('immagine'); }));
           return true;
         });
-        var ID = { x: function (v) { return v / EMU; }, y: function (v) { return v / EMU; }, kx: 1, ky: 1 };
+        var M1 = 1, ID = { x: function (v) { return v / EMU; }, y: function (v) { return v / EMU; }, kx: 1, ky: 1 };
         function mostraMaster(x) { return !x || at(x, 'showMasterSp') !== '0'; }
         if (mostraMaster(C.x) && mostraMaster(C.xl)) albero(f(C.xm, 'cSld', 'spTree'), tela, ID, C.rm, true);
         if (mostraMaster(C.x)) albero(f(C.xl, 'cSld', 'spTree'), tela, ID, C.rl, true);
         albero(f(C.x, 'cSld', 'spTree'), tela, ID, C.r, false);
-        S.seq = sequenza(f(C.x, 'timing'));
+        S.seq = sequenza(f(C.x, 'timing')); S.transizione = [].some.call(C.x.getElementsByTagName('*'), function (e) { return e.localName === 'transition'; });
         return Promise.all(attese).then(function () { return tela; });
 
         function albero(tr, padre, M, R, sfondo) {
@@ -209,6 +212,8 @@
         function catena(sp) { var p = ph(sp), a = [sp]; if (p) { var l = cercaPh(C.xl, p, true); if (l) a.push(l); var m = cercaPh(C.xm, l ? ph(l) : p, false); if (m) a.push(m); } return a; }
         function primoDi(K, fn) { for (var j = 0; j < K.length; j++) { var v = fn(K[j]); if (v != null) return v; } return null; }
 
+        /* l'ombra esterna: distanza, direzione, sfocatura e colore del file */
+        function ombra(b, pr) { var o = f(pr, 'effectLst', 'outerShdw'); if (!o) return; var a = (num(o, 'dir') || 0) / 60000 * Math.PI / 180 - b.rot * Math.PI / 180, d = (num(o, 'dist') || 0) / EMU * M1; b.div.style.filter = 'drop-shadow(' + (d * Math.cos(a)).toFixed(2) + 'px ' + (d * Math.sin(a)).toFixed(2) + 'px ' + ((num(o, 'blurRad') || 0) / EMU * M1 / 2).toFixed(2) + 'px ' + (colore(o, C.amb) || 'rgba(0,0,0,.4)') + ')'; }
         function svg(b, corpo) { var h = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;overflow:visible;transform:scale(' + (b.fh ? -1 : 1) + ',' + (b.fv ? -1 : 1) + ')">' + corpo + '</svg>'; var d = el('div', 'position:absolute;inset:0', b.div); d.innerHTML = h; }
         function forma(sp, padre, M, R) {
           var K = catena(sp), x = primoDi(K, function (s) { return f(s, 'spPr', 'xfrm'); }), b = scatola(x, padre, M); if (!b) return;
@@ -240,6 +245,7 @@
             if (tratto) b.div.style.border = sp2 + 'px ' + (dash ? 'dashed ' : 'solid ') + tratto;
             if (gm === 'ellipse') b.div.style.borderRadius = '50%'; else if (/^round/.test(gm)) b.div.style.borderRadius = Math.min(b.w, b.h) * 0.16 + 'px';
           }
+          ombra(b, pr);
           var bl = f(pr, 'blipFill', 'blip'), r = bl && R[rid(bl, 'embed')]; if (r) attese.push(immagine(r.dove).then(function (u) { if (u) { b.div.style.backgroundImage = 'url("' + u + '")'; b.div.style.backgroundSize = '100% 100%'; } else manca('immagine'); }));
           var tx = f(sp, 'txBody'); if (tx && !(bl && r && /^\s*$/.test(tx.textContent))) testo(tx, b, K, colore(f(st, 'fontRef'), am), sp);
         }
@@ -279,11 +285,18 @@
         function foto(n, padre, M, R) {
           var x = f(n, 'spPr', 'xfrm') || (ph(n) ? primoDi(catena(n), function (s) { return f(s, 'spPr', 'xfrm'); }) : null), b = scatola(x, padre, M); if (!b) return;
           var bf = f(n, 'blipFill'), sr = f(bf, 'srcRect'), r = R[rid(f(bf, 'blip'), 'embed')], q = function (k) { return (num(sr, k) || 0) / 1e5; }, w = 1 - q('l') - q('r'), h = 1 - q('t') - q('b');
-          b.div.style.overflow = 'hidden'; if (f(n, 'nvPicPr', 'nvPr', 'videoFile')) manca('video');
+          if (f(n, 'spPr', 'effectLst')) ombra(b, f(n, 'spPr')); b.div.style.overflow = 'hidden'; if (f(n, 'nvPicPr', 'nvPr', 'videoFile')) video(n, b, R);
           attese.push(immagine(r && r.dove).then(function (u) {
             if (!u) { manca('immagine'); riserva(b, '🖼'); return; }
             var im = el('img', 'position:absolute;max-width:none;width:' + 100 / w + '%;height:' + 100 / h + '%;left:' + -100 * q('l') / w + '%;top:' + -100 * q('t') / h + '%' + (b.fh || b.fv ? ';transform:scale(' + (b.fh ? -1 : 1) + ',' + (b.fv ? -1 : 1) + ')' : ''), b.div); im.alt = at(f(n, 'nvPicPr', 'cNvPr'), 'descr') || ''; im.src = u; return im.decode ? im.decode().catch(function () { }) : null;
           }));
+        }
+        /* un video incorporato: si estrae dal file solo quando lo si avvia */
+        function video(n, b, R) {
+          var dove = null; [].forEach.call(f(n, 'nvPicPr', 'nvPr').getElementsByTagName('*'), function (e) { var r = R[rid(e, 'embed')] || R[rid(e, 'link')]; if (r && r.dove && voci[r.dove]) dove = r.dove; });
+          var est = String(dove).split('.').pop().toLowerCase(), M2 = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg' }[est]; if (!dove || !M2) { manca('video'); return; }
+          var t0 = el('button', 'position:absolute;inset:0;margin:auto;width:64px;height:64px;min-width:0;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:26px;padding:0;cursor:pointer;z-index:2', b.div); t0.type = 'button'; t0.textContent = '▶'; t0.setAttribute('aria-label', 'Video'); t0.dataset.video = dove;
+          t0.onclick = function (ev) { ev.stopPropagation(); t0.textContent = '…'; (urls[dove] || (urls[dove] = byte(dove).then(function (x) { return x ? URL.createObjectURL(new Blob([x], { type: M2 })) : null; }))).then(function (u) { if (!u) { t0.textContent = '⚠'; return; } var v = el('video', 'position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:3', b.div); v.controls = true; v.playsInline = true; v.src = u; v.onerror = function () { v.remove(); t0.textContent = '⚠'; t0.title = 'formato non leggibile dal browser'; }; t0.style.display = 'none'; v.play && v.play().catch(function () { }); }); };
         }
         function riserva(b, s) { b.div.style.cssText += ';border:1px dashed #888;display:flex;align-items:center;justify-content:center;color:#666;font-size:14px'; b.div.textContent = s; }
         /* un grafico: i valori salvati nel file, ridisegnati */
@@ -349,7 +362,7 @@
       var sz = f(r[0], 'sldSz'); L = (num(sz, 'cx') || 9144000) / EMU; A = (num(sz, 'cy') || 6858000) / EMU;
       figli(f(r[0], 'sldIdLst'), 'sldId').forEach(function (s) { var q = r[1][rid(s, 'id')]; if (q && q.dove) slides.push({ nome: q.dove, manca: {} }); });
       if (!slides.length) throw new Error('la presentazione è vuota');
-      return { n: slides.length, larghezza: L, altezza: A, disegna: disegna, testo: testo, note: note, fase: fase, passi: function (i) { return slides[i].seq ? slides[i].seq.passi.length : 0; }, mancanze: function (i) { return slides[i].manca; },
+      return { n: slides.length, larghezza: L, altezza: A, disegna: disegna, testo: testo, note: note, fase: fase, transizione: function (i) { return !!slides[i].transizione; }, passi: function (i) { return slides[i].seq ? slides[i].seq.passi.length : 0; }, mancanze: function (i) { return slides[i].manca; },
         chiudi: function () { Object.keys(urls).forEach(function (k) { urls[k].then(function (u) { if (u) URL.revokeObjectURL(u); }); }); urls = {}; } };
     });
   }

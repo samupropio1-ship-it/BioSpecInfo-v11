@@ -32176,7 +32176,7 @@ window.initFileManager = function(){
 
   var uploadBox = document.createElement('div');
   uploadBox.style.cssText = 'background:var(--g50);border-radius:12px;padding:16px;margin-bottom:14px;border:2px dashed var(--g200)';
-  uploadBox.innerHTML = '<div style="text-align:center;color:var(--text2);margin-bottom:10px">📤 Carica i tuoi file (PDF, immagini, Word, ecc.)</div>';
+  uploadBox.innerHTML = '<div style="text-align:center;color:var(--text2);margin-bottom:10px">📤 Carica i tuoi file (PDF, immagini, Word, ecc.), fino a 350 MB l’uno</div>';
 
   var uploadLabel = document.createElement('label');
   uploadLabel.style.cssText = 'display:block;background:var(--g900);color:#fff;border-radius:10px;padding:14px;cursor:pointer;text-align:center;font-weight:700;margin-bottom:10px';
@@ -32215,12 +32215,12 @@ window.initFileManager = function(){
     progress.textContent = '⏳ Caricamento '+files.length+' file...';
 
     files.forEach(function(file){
-      var reader = new FileReader();
-      reader.onload = function(ev){
+      /* il file resta un Blob sul disco: 350 MB non passano per la memoria (v347) */
+      (window.BSIGrandi ? BSIGrandi.spazio(file.size) : Promise.resolve({ ok: true })).then(function(sp){
         var rec = {
           id: Date.now() + '_' + Math.random().toString(36).slice(2),
           name: file.name, cat: cat||'Altro', mime: file.type||'',
-          data: ev.target.result, size: (ev.target.result.byteLength||file.size),
+          data: file, size: file.size,
           date: new Date().toISOString()
         };
         // 1) Aggiungo SUBITO alla lista di sessione e mostro
@@ -32229,19 +32229,14 @@ window.initFileManager = function(){
         progress.textContent = '✅ '+done+'/'+files.length+' caricati';
         renderList();
         // 2) Provo a persistere su IndexedDB (bonus)
-        saveFile(rec).catch(function(err){
+        (sp.ok ? saveFile(rec) : Promise.reject(new Error('spazio'))).catch(function(err){
           progress.style.color = '#c9d3df';
-          progress.textContent = '⚠️ File visibili in questa sessione, ma il salvataggio permanente non è disponibile su questo browser (modalità privata?).';
+          progress.textContent = !sp.ok ? '⚠️ Sul dispositivo non c’è spazio per conservare «'+file.name+'»: resta disponibile solo finché l’app è aperta.' : '⚠️ File visibili in questa sessione, ma il salvataggio permanente non è disponibile su questo browser (modalità privata?).';
         });
         if(done === files.length){
           setTimeout(function(){ if(progress.textContent.indexOf('⚠️')<0) progress.textContent=''; }, 3000);
         }
-      };
-      reader.onerror = function(){
-        progress.style.color = '#c9d3df';
-        progress.textContent = '❌ Errore lettura file '+file.name;
-      };
-      reader.readAsArrayBuffer(file);
+      });
     });
     fileInput.value = '';
   };
@@ -32282,7 +32277,7 @@ window.initFileManager = function(){
           var size = f.size>1048576 ? Math.round(f.size/104857.6)/10+'MB' : Math.round((f.size||0)/1024)+'KB';
           html += '<div style="display:flex;align-items:center;gap:10px;padding:8px;border-top:1px solid var(--g100)">';
           html += '<span style="font-size:1.4rem">'+icon+'</span>';
-          html += '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+f.name+'</div>';
+          html += '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+String(f.name).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';';})+'</div>';
           html += '<div style="font-size:.72rem;color:var(--text2)">'+size+' · '+new Date(f.date).toLocaleDateString('it-IT')+'</div></div>';
           html += '<div style="display:flex;gap:4px;flex-shrink:0">';
           html += '<button data-open="'+f.id+'" style="background:var(--g100);border:1px solid var(--g200);border-radius:6px;padding:5px 10px;cursor:pointer">👁️</button>';
@@ -32860,6 +32855,7 @@ window.addEventListener('load', init);
 <script src="./bsi-scoperte-testi.js" defer></script>
 <script src="./bsi-scoperte.js" defer></script>
 <script src="./bsi-margine.js" defer></script>
+<script src="./bsi-pdf-grandi.js" defer></script>
 <script src="./bsi-emf.js" defer></script>
 <script src="./bsi-pptx.js" defer></script>
 <script src="./bsi-pptx-grafici.js" defer></script>

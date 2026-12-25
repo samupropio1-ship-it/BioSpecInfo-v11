@@ -170,7 +170,39 @@
     return { buffer: buffer, vista: d, voci: voci };
   }
 
+  /* Lo stesso, senza caricare l'archivio: di un file di centinaia di MB si
+     leggono la coda, la direttrice e poi solo le voci richieste. */
+  function apriZipBlob(blob) {
+    var coda = Math.max(0, blob.size - 66000);
+    return blob.slice(coda).arrayBuffer().then(function (b) {
+      var d = new DataView(b), i = b.byteLength - 22;
+      while (i >= 0 && d.getUint32(i, true) !== 0x06054b50) i--;
+      if (i < 0) return null;
+      var lung = d.getUint32(i + 12, true), inizio = d.getUint32(i + 16, true);
+      return blob.slice(inizio, inizio + lung).arrayBuffer().then(function (c) {
+        var v = new DataView(c), p = 0, voci = [];
+        while (p + 46 <= c.byteLength && v.getUint32(p, true) === 0x02014b50) {
+          var ln = v.getUint16(p + 28, true);
+          voci.push({ nome: new TextDecoder().decode(new Uint8Array(c, p + 46, ln)), metodo: v.getUint16(p + 10, true),
+                      compressa: v.getUint32(p + 20, true), off: v.getUint32(p + 42, true) });
+          p += 46 + ln + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+        }
+        return { blob: blob, voci: voci };
+      });
+    });
+  }
+
   function estraiDaZip(zip, voce) {
+    if (zip.blob) {
+      return zip.blob.slice(voce.off, voce.off + 30).arrayBuffer().then(function (b) {
+        var t0 = new DataView(b);
+        if (b.byteLength < 30 || t0.getUint32(0, true) !== 0x04034b50) return null;
+        var da = voce.off + 30 + t0.getUint16(26, true) + t0.getUint16(28, true), pz = zip.blob.slice(da, da + voce.compressa);
+        if (voce.metodo !== 0 && (voce.metodo !== 8 || typeof DecompressionStream !== 'function')) return null;
+        return (voce.metodo === 0 ? pz : new Response(pz.stream().pipeThrough(new DecompressionStream('deflate-raw')))).arrayBuffer()
+          .then(function (x) { return new Uint8Array(x); });
+      });
+    }
     var d = zip.vista;
     if (d.getUint32(voce.off, true) !== 0x04034b50) return Promise.resolve(null);
     var lunNome = d.getUint16(voce.off + 26, true);
@@ -214,8 +246,7 @@
     { re: /^xl\/worksheets\/sheet\d+\.xml$/, cosa: 'Excel' }
   ];
 
-  function leggiArchivio(buffer, avvisi) {
-    var zip = apriZip(buffer);
+  function leggiArchivio(zip, avvisi) {
     if (!zip) return Promise.resolve(null);
     var scelte = [], cosa = '';
     zip.voci.forEach(function (v) {
@@ -250,8 +281,11 @@
   /* ═════════════════════════════════════════════════════════════════════════
      §2 · Il PDF
      ═════════════════════════════════════════════════════════════════════════ */
-  function leggiPdf(buffer, opz, avvisi) {
-    return caricaPdfJs().then(function (pdfjs) {
+  function leggiPdf(file, opz, avvisi) {
+    /* sopra gli 8 MB si legge a pezzi dal disco (bsi-pdf-grandi.js) */
+    var G = globale.BSIGrandi, max = opz.maxPagine || 40;
+    return (G && file.size > 8388608 ? G.apri(file) : Promise.all([caricaPdfJs(), file.arrayBuffer()]).then(function (r) {
+      var pdfjs = r[0], buffer = r[1];
       return pdfjs.getDocument({
         data: buffer,
         standardFontDataUrl: BASE_PDFJS + 'standard_fonts/',
@@ -259,16 +293,26 @@
            leggerlo e non si eseguono */
         isEvalSupported: false
       }).promise;
-    }).then(function (doc) {
-      var quante = Math.min(doc.numPages, opz.maxPagine || 40);
-      if (doc.numPages > quante) {
+    })).then(function (doc) {
+      /* oltre il tetto si chiede quali pagine servono, invece di fermarsi alle prime */
+      if (doc.numPages <= max || !G) return [doc, 1, Math.min(doc.numPages, max)];
+      return G.intervallo(doc.numPages, file.name || 'PDF', max).then(function (r) {
+        if (!r) throw new Error(t('apertura annullata', 'opening cancelled'));
+        return [doc, r[0], r[1]];
+      });
+    }).then(function (r) {
+      var doc = r[0], quante = r[2];
+      if (r[1] > 1 || G && doc.numPages > quante) {
+        avvisi.push(t('Il documento ha ' + doc.numPages + ' pagine: aperte dalla ' + r[1] + ' alla ' + quante + '.',
+                      'The document has ' + doc.numPages + ' pages: opened from ' + r[1] + ' to ' + quante + '.'));
+      } else if (doc.numPages > quante) {
         avvisi.push(t('Il documento ha ' + doc.numPages + ' pagine: ne sono state ' +
                       'aperte le prime ' + quante + '.',
                       'The document has ' + doc.numPages + ' pages: the first ' +
                       quante + ' were opened.'));
       }
       var passi = [];
-      for (var i = 1; i <= quante; i++) passi.push(i);
+      for (var i = r[1]; i <= quante; i++) passi.push(i);
       var pagine = [];
       return passi.reduce(function (catena, n) {
         return catena.then(function () {
@@ -388,8 +432,7 @@
     var esito;
     if (/pdf/i.test(tipo) || /\.pdf$/i.test(nome)) {
       base.formato = 'PDF';
-      esito = file.arrayBuffer()
-        .then(function (b) { return leggiPdf(b, opz, avvisi); })
+      esito = leggiPdf(file, opz, avvisi)
         .then(function (pagine) {
           base.pagine = pagine;
           base.testo = pagine.map(function (p) { return p.testo; })
@@ -411,8 +454,8 @@
           return base;
         });
     } else if (ARCHIVI.test(nome) || /officedocument|opendocument/i.test(tipo)) {
-      esito = file.arrayBuffer().then(function (b) {
-        return leggiArchivio(b, avvisi);
+      esito = apriZipBlob(file).then(function (z) {
+        return leggiArchivio(z, avvisi);
       }).then(function (r) {
         if (!r) {
           base.errore = t('Questo file sembra un documento d’ufficio ma non si è ' +
@@ -471,6 +514,7 @@
   globale.BSIDocumento = {
     leggi: leggi,
     apriZip: apriZip,
+    apriZipBlob: apriZipBlob,
     estraiDaZip: estraiDaZip,
     testoDaXml: testoDaXml,
     caricaPdfJs: caricaPdfJs,

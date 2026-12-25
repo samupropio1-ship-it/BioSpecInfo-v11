@@ -450,7 +450,8 @@ molecular weight, mechanism of action, indications, adverse effects and class.
   the text. ▶ reads and turns the page; swipe or use the arrow keys.
 - **📂 Mine**: add PDFs, .pptx or photos of your lectures. On a phone the picker also shows Google Drive if the Drive app is
   installed. Files stay on the device. Menu ✨ → **Le mie slide** lists them all.
-  For .pptx files you also see charts, SmartArt, equations and ChemDraw structures. ▶▶ reveals the elements one at a time, as in
+  Each file can weigh up to **350 MB**. **✂️** next to a PDF prepares a light copy, whole or split into 9 MB parts, for example
+  to put on Drive. For .pptx files you also see charts, SmartArt, equations and ChemDraw structures. ▶▶ reveals the elements one at a time, as in
   the presentation; **Show all** reveals them together; **📝 Notes** opens the speaker notes.
 - **✍️ Handwriting reader** (menu ✨, or inside a slide): photograph the page, press **Read**, check the ⟦doubtful?⟧ words,
   correct and save. **Read again and compare** runs a second reading. It needs a Spectra key with a model that can see

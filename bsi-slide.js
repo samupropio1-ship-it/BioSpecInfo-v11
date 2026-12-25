@@ -168,16 +168,18 @@
   function mie() {
     zitto(); rilascia(); V.modo = 'elenco'; if (V.bSez) V.bSez.setAttribute('aria-pressed', 'false'); V.bMie.setAttribute('aria-pressed', 'true'); V.avv.textContent = ''; V.piede.textContent = ''; V.palco.textContent = '';
     var L = el('div', { 'class': 'lista' }), io = V; V.palco.appendChild(L); L.appendChild(el('h2', { testo: t('Le mie slide', 'My slides') }));
-    L.appendChild(el('p', { 'class': 'nt', testo: t('Scegli PDF, PowerPoint (.pptx) o foto. Sul telefono il selettore mostra anche Google Drive, se l’app Drive è installata. I file restano in questo browser: non vengono inviati e non finiscono nel sito.', 'Choose PDFs, PowerPoint (.pptx) or photos. On a phone the picker also shows Google Drive if the Drive app is installed. Files stay in this browser: they are not sent anywhere.') }));
+    L.appendChild(el('p', { 'class': 'nt', testo: t('Scegli PDF, PowerPoint (.pptx) o foto. Vanno bene anche file grandi, fino a 350 MB l’uno: si leggono a pezzi. ✂️ divide un PDF in parti leggere. Sul telefono il selettore mostra anche Google Drive, se l’app Drive è installata. I file restano in questo browser: non vengono inviati e non finiscono nel sito.', 'Choose PDFs, PowerPoint (.pptx) or photos. Large files are fine, up to 350 MB each: they are read in pieces. ✂️ splits a PDF into light parts. On a phone the picker also shows Google Drive if the Drive app is installed. Files stay in this browser: they are not sent anywhere.') }));
     var inp = el('input', { type: 'file', multiple: '', accept: '.pdf,.pptx,image/*,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation' }), st = el('p', { 'class': 'nt', role: 'status' });
     L.appendChild(el('label', { 'class': 'file' }, [t('➕ Aggiungi slide', '➕ Add slides'), inp])); L.appendChild(st);
     inp.onchange = function () { aggiungi(inp.files, V.id, function (m) { st.textContent = m; }).then(function (r) { if (V !== io) return; if (r.length === 1) apriFile(r[0]); else if (r.length) mie(); }); };
     archivio.elenco('file').then(function (A) {
       if (V !== io || V.modo !== 'elenco') return; var qui = A.filter(function (f) { return f.sez === V.id; }), altre = A.filter(function (f) { return f.sez !== V.id; });
       function gruppo(tit, G) { if (!G.length) return; L.appendChild(el('h3', { testo: tit })); G.forEach(function (f) { var v = el('div', { 'class': 'voce' }); bott(v, f.nome, null, function () { apriFile(f); }); v.firstChild.appendChild(el('small', { 'class': 'nt', style: 'display:block', testo: (f.byte / 1048576).toFixed(1) + ' MB' + (f.pagina ? t(' · pagina ', ' · page ') + (f.pagina + 1) : '') + (f.sez !== V.id && f.sez ? ' · ' + nome(f.sez) : '') }));
+        if (/\.pdf$/i.test(f.nome) || /pdf/.test(f.tipo)) bott(v, '✂️', t('Alleggerisci e dividi ', 'Lighten and split ') + f.nome, function () { g.BSIGrandi.dividi(f.blob, f.nome).catch(function (e) { V.avv.textContent = '⚠ ' + ((e && e.message) || e); }); });
         bott(v, '🗑', t('Togli ', 'Remove ') + f.nome, function () { if (g.confirm(t('Tolgo «' + f.nome + '» da questo dispositivo? Il file originale non si tocca.', 'Remove “' + f.nome + '” from this device? The original file is not touched.'))) archivio.togli('file', f.id).then(mie); }); L.appendChild(v); }); }
       gruppo(V.id ? t('Di questa sezione', 'For this section') : t('Senza sezione', 'No section'), qui); gruppo(t('Delle altre sezioni', 'For other sections'), altre);
       if (!A.length) L.appendChild(el('p', { testo: t('Non c’è ancora nessuna slide.', 'No slides yet.') }));
+      var tot = A.reduce(function (s, f) { return s + (f.byte || 0); }, 0); g.BSIGrandi.spazio().then(function (s) { if (V === io && V.modo === 'elenco' && s.libero != null) L.appendChild(el('p', { 'class': 'nt', testo: t('Slide salvate: ', 'Saved slides: ') + g.BSIGrandi.mb(tot) + t(' · spazio che il browser può ancora usare: circa ', ' · space the browser can still use: about ') + g.BSIGrandi.mb(s.libero) + '.' })); });
     });
   }
   function aggiungi(files, sez, dice) {
@@ -185,21 +187,22 @@
     return [].slice.call(files || []).reduce(function (c, f) { return c.then(function () {
       if (/\.ppt$|\.odp$|\.key$/i.test(f.name)) { dice(t('«' + f.name + '»: questo formato non si apre qui. Esportalo in PDF o .pptx.', '“' + f.name + '”: this format does not open here. Export it to PDF or .pptx.')); return; }
       var r = { sez: sez || '', nome: f.name, tipo: f.type, byte: f.size, quando: Date.now(), pagina: 0, blob: f };
-      return archivio.metti('file', r).then(function (id) { r.id = id; o.push(r); }, function () { dice(t('Spazio del browser esaurito: apro «' + f.name + '» senza conservarlo.', 'Browser storage is full: opening “' + f.name + '” without keeping it.')); o.push(r); });
+      dice(t('Salvo «' + f.name + '» (' + g.BSIGrandi.mb(f.size) + ')…', 'Saving “' + f.name + '” (' + g.BSIGrandi.mb(f.size) + ')…'));
+      return g.BSIGrandi.spazio(f.size).then(function (s) { if (!s.ok) throw new Error('spazio'); return archivio.metti('file', r); }).then(function (id) { r.id = id; o.push(r); dice(''); }, function () { dice(t('Sul dispositivo non c’è spazio per conservare «' + f.name + '»: lo apro solo per ora.', 'There is no room on this device to keep “' + f.name + '”: opening it just for now.')); o.push(r); });
     }); }, Promise.resolve()).then(function () { return o; });
   }
 
   /* un «libro» ha n, disegna(i, larghezza) → nodo, testo(i), chiudi() */
   function libro(r) {
     var b = r.blob, no = r.nome || '';
-    if (/pdf/i.test(r.tipo) || /\.pdf$/i.test(no)) return Promise.all([g.BSIDocumento.caricaPdfJs(), b.arrayBuffer()]).then(function (x) { return x[0].getDocument({ data: x[1], standardFontDataUrl: './vendor/pdfjs/standard_fonts/', isEvalSupported: false }).promise; }).then(function (doc) {
+    if (/pdf/i.test(r.tipo) || /\.pdf$/i.test(no)) return g.BSIGrandi.apri(b).then(function (doc) {
       var compito = null;
       return { n: doc.numPages, misure: function (i) { return doc.getPage(i + 1).then(function (p) { var v = p.getViewport({ scale: 1 }); return [v.width, v.height]; }); },
         disegna: function (i, w) { return doc.getPage(i + 1).then(function (p) { if (compito) try { compito.cancel(); } catch (e) { } var dpr = g.BSIRisoluzione ? g.BSIRisoluzione.dpr() : (g.devicePixelRatio || 1), v0 = p.getViewport({ scale: 1 }), sc = Math.min(w * dpr, 4000) / v0.width, v = p.getViewport({ scale: sc }), c = el('canvas', { width: Math.round(v.width), height: Math.round(v.height) }); c.style.width = w + 'px'; compito = p.render({ canvasContext: c.getContext('2d'), viewport: v }); return compito.promise.then(function () { return c; }); }); },
         testo: function (i) { return doc.getPage(i + 1).then(function (p) { return p.getTextContent(); }).then(function (tc) { var o = '', y = null; tc.items.forEach(function (it) { if (!it.str) return; var q = it.transform[5]; if (y != null && Math.abs(q - y) > 3) o += '\n'; else if (o) o += ' '; o += it.str; y = q; }); return o.replace(/[ \t]+/g, ' '); }); }, chiudi: function () { doc.destroy(); } };
     });
-    if (/\.pptx$/i.test(no) || /presentationml/.test(r.tipo)) return b.arrayBuffer().then(g.BSIPptx.apri).then(function (P) {
-      return { n: P.n, misure: function () { return Promise.resolve([P.larghezza, P.altezza]); }, testo: P.testo, chiudi: P.chiudi, mancanze: P.mancanze, note: P.note, passi: P.passi, fase: function (q, i, k, a) { P.fase(q.firstChild, i, k, a); },
+    if (/\.pptx$/i.test(no) || /presentationml/.test(r.tipo)) return g.BSIPptx.apri(b).then(function (P) {
+      return { n: P.n, misure: function () { return Promise.resolve([P.larghezza, P.altezza]); }, testo: P.testo, chiudi: P.chiudi, mancanze: P.mancanze, note: P.note, transizione: P.transizione, passi: P.passi, fase: function (q, i, k, a) { P.fase(q.firstChild, i, k, a); },
         disegna: function (i, w) { return P.disegna(i).then(function (e) { var k = w / P.larghezza, q = el('div', { style: 'width:' + w + 'px;height:' + P.altezza * k + 'px;overflow:hidden' }); e.style.transformOrigin = '0 0'; e.style.transform = 'scale(' + k + ')'; q.appendChild(e); return q; }); } };
     });
     if (/^image\//.test(r.tipo) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(no)) { var u = URL.createObjectURL(b), im = el('img', { alt: no }); im.src = u; return im.decode().then(function () { return { n: 1, misure: function () { return Promise.resolve([im.naturalWidth, im.naturalHeight]); }, disegna: function (i, w) { im.style.width = w + 'px'; return Promise.resolve(im); }, testo: function () { return Promise.resolve(''); }, chiudi: function () { URL.revokeObjectURL(u); }, foto: im }; }); }
@@ -219,7 +222,7 @@
   function pagina(n) {
     var io = V, lb = V.libro, giro = ++V.giro; V.dire = null; if (V.file.id && V.file.pagina !== n) { V.file.pagina = n; archivio.metti('file', V.file).catch(function () { }); }
     return lb.misure(n).then(function (m) { var W = V.palco.clientWidth, H = V.palco.clientHeight, w = Math.min(W, H * m[0] / m[1]); if (w < W * 0.6 && W < 700) w = W; return lb.disegna(n, Math.max(120, Math.floor(w * V.zoom))); }).then(function (c) {
-      if (V !== io || V.i !== n || giro !== V.giro && V.libro !== lb) return; var f = el('div', { 'class': 'foglio' }, [c]); V.palco.textContent = ''; V.palco.appendChild(f);
+      if (V !== io || V.i !== n || giro !== V.giro && V.libro !== lb) return; var f = el('div', { 'class': 'foglio' }, [c]); var nuova = V.mostrata !== n; V.mostrata = n; V.palco.textContent = ''; V.palco.appendChild(f); if (nuova && lb.transizione && lb.transizione(n) && f.animate && !calmo()) f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
       if (lb.passi) { var np = lb.passi(n), vec = V.fasi && V.fasi.i === n ? V.fasi.k : V.verso < 0 || V.suona ? np : 0; V.fasi = { i: n, n: np, k: vec, nodo: c }; lb.fase(c, n, vec, false); conta(); }
       if (lb.note && V.bNote) lb.note(n).then(function (s) { if (V !== io || V.i !== n || !V.bNote) return; V.bNote.hidden = !s; V.note.textContent = s; V.note.hidden = !s || !V.vedeNote; });
       var q = lb.mancanze ? lb.mancanze(n) : {}, k = Object.keys(q); V.avv.textContent = k.length ? t('In questa diapositiva non si vedono: ', 'Not shown on this slide: ') + k.map(function (x) { return q[x] + ' ' + x; }).join(', ') + t('. Nel PDF esportato ci sono.', '. An exported PDF has them.') : '';
