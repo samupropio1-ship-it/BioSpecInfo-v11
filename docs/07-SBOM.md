@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v352` |
-| Commit | `56135b83104c1c8e63af3a920d3c87ea9ef104a3` |
-| Generato (UTC) | `2026-12-25T17:35:37.535Z` |
+| Versione applicazione | `bsi-v353` |
+| Commit | `5f56ad47667b5e2a88c04ab3d0ed50d47fd1a44c` |
+| Generato (UTC) | `2026-12-25T18:38:56.739Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4807 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4810 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 465 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -201,6 +201,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-oltre-gl.js` | 16 kB | Oltre il visibile sulla scheda grafica: Calabi–Yau, anelli di Hopf e wormhole con tabella dei raggi, in un solo contesto WebGL. |
 | `bsi-realismo.js` | 15 kB | Luce vera nelle scene 3D del laboratorio: studio che si riflette nei materiali, ombre portate, e da ferma la media di 96 pose come una fotografia. |
 | `bsi-strutture3d.js` | 38 kB | Strutture biologiche in 3D (DNA, RNA, α-elica, foglietto β, membrana, ribosoma, mitocondrio, poro nucleare) costruite da parametri geometrici, e VSEPR in 3D. |
+| `bsi-ultra3d-vero.js` | 54 kB | Ultra-3D con 48 scene tridimensionali vere: chimica, fisica e matematica calcolate e in luce da studio; il disegno precedente resta come riserva. |
 | `bsi-unici.js` | 7 kB | Registro delle schede uniche: ogni argomento ha una casa sola, con i rimandi dalle altre sezioni. |
 | `bsi-oltre-testi.js` | 25 kB | Oltre il visibile: previsioni, spiegazioni a tre livelli, limiti e fonti. |
 | `bsi-oltre.js` | 29 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
@@ -302,7 +303,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `5bbae0d9a3b90911adbeb156796d50b49a98104c28532e89d918a13a81e44d7b` |
+| `index.html` | `b1bb79da982f592ffa16222e82c87a0441ae85421b093fb2e23597de10cd88db` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -437,8 +438,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-oltre-scene2.js` | `aa9619a4472f4e21c19aaf970f58993620ed545c88f0221a355c3acc2045c267` |
 | `bsi-oltre-testi2.js` | `0e7b98ea09ffdfc19f021f890fcd5c7d629324787788bc750b1b7b21d6c48281` |
 | `bsi-oltre-gl.js` | `1c331766d1c44fe997afbc84086295c7545c734d22039fa3d1896512f47ddddb` |
-| `bsi-realismo.js` | `a0067678d1ff23e6263d2dfb78e614156a5adcfabd20a58063921c70be3c4876` |
-| `bsi-strutture3d.js` | `a7b193a302c1500dcf61003af376d88696271b059c7534c21baa6c04621a5b6c` |
+| `bsi-realismo.js` | `426cfc1b2ef6b359911ff882624776070796d655a4ad0d28f468bdc381b92027` |
+| `bsi-strutture3d.js` | `4888db944983ac608e3d8b166727074ee9b63965f5c5af6245e712bb7f6b08f8` |
+| `bsi-ultra3d-vero.js` | `0ccdca026d6d72709cd8598b5f7f27184db6b55936066b62af6f38fc832b98e5` |
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
@@ -495,7 +497,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-voce.js` | `efc7f5bfafe05c264eebbb11864fda5979d4586d986f2cbbdd0515dde3a65e42` |
 | `bsi-spectra-corpo.js` | `ae8e5ea95d2a8946b7318d5ac4f4e3646297a4ebeeb30924d8f8c1bd0110a04f` |
 | `bsi-spectra-olointerattivo.js` | `ba6124d18d5899c81d43aab328e6373b60cf944666fb73fee83d0e4b20fd92b7` |
-| `bsi-spectra-ultra3d.js` | `2bce0a821dc72db137f2b234fc29b933855993918c179865110f0f07306a8616` |
+| `bsi-spectra-ultra3d.js` | `c263ffb25ee5ef69bb543ad0a588cd12f70a0256f8886606721d4bc65d8c81e0` |
 | `bsi-spectra-esplora.js` | `abca4cd053689e2499c90a0937b300d4c1abea3635cf6bcd6b1c117f1fa97d76` |
 | `bsi-spectra-spiega.js` | `789b3560c1372da180a86a486e9ce26f1d471768d39bd39fe1c6f55b85dc8b95` |
 | `bsi-spectra-ragiona.js` | `836f845229e50d0da078826eecc50b8880001fd49bf567dd6beee6306c7227f9` |
@@ -514,7 +516,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-numerici.js` | `f23ae51418c23231f78bd7915a4ca2c5ffe4e5cf8e09c107bd4e3ee08d40dcdd` |
 | `bsi-mat-geometria.js` | `2f775d6d74b3573d89eecf4e57bee00604654d72fd979491f2715e12496bfaef` |
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
-| `bsi-lab3d.js` | `25c64799919a7d9aa397e9e6b9de05a51006bf53e744a000e8e6974cfae465c1` |
+| `bsi-lab3d.js` | `b06cffba7e047fc03c49375a1d1673ee2e0e71d12f4f466e4a192d0e75296787` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
 | `bsi-assistente.js` | `f88ab1965ad1e059ca7f3ae51cbf23fa1c4e5e5de52a1da4698150f14b95dbb5` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
@@ -530,7 +532,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `3a3124c875b8a80f39e7771e3cd228aa15307d128f2336f451fa596ed136b665` |
+| `sw.js` | `9f9f8708601fbc4b1facf8dd9ad8eaf98f48ee4cb0b225afbd2b8536cf3ba890` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -590,4 +592,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-25T17:35:37.535Z._
+_Generato il 2026-12-25T18:38:56.739Z._
