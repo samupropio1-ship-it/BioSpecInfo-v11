@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v350` |
-| Commit | `e1a2fb88bfcb38f0144a635fca3486d617933896` |
-| Generated (UTC) | `2026-12-25T15:04:01.278Z` |
+| Application version | `bsi-v351` |
+| Commit | `cbe593b1e4de071f8d6762c4f9d41e6df2db62d2` |
+| Generated (UTC) | `2026-12-25T17:02:52.007Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -71,14 +71,14 @@ availability.
 | `bsi-pretsch.js` | 37 kB | The NMR estimation tables transcribed in full from Pretsch–Bühlmann–Badertscher, 4th ed.: ¹³C and ¹H benzenes, ethylenes, alkanes, alkynes, ¹³C aliphatics, steric corrections, ¹J(C,H). Numbers only, no code. |
 | `bsi-nmr.js` | 60 kB | Per-atom ¹H and ¹³C NMR prediction: applies the bsi-pretsch.js tables by walking the ring and measuring distances, with a cyclic reference compound and chemical equivalence by environment code. |
 | `bsi-geom3d.js` | 46 kB | 3D coordinates from a SMILES by distance geometry, carrying the NMR predictor's own atom indices: the precondition for the peak↔atom↔3D link. |
-| `bsi-fisica-comune.js` | 35 kB | The shared home of the physics sections: header, tabs, sliders, canvas charts, language. |
+| `bsi-fisica-comune.js` | 36 kB | The shared home of the physics sections: header, tabs, sliders, canvas charts, language. |
 | `bsi-fis-schrodinger.js` | 38 kB | 1D Schrödinger equation: finite differences, Sturm bisection, inverse iteration, Crank-Nicolson, Morse for real molecules. |
-| `bsi-fis-hartreefock.js` | 48 kB | Restricted Hartree-Fock in the STO-3G basis: McMurchie-Davidson integrals, Boys function, SCF with DIIS, molecular orbitals. |
+| `bsi-fis-hartreefock.js` | 49 kB | Restricted Hartree-Fock in the STO-3G basis: McMurchie-Davidson integrals, Boys function, SCF with DIIS, molecular orbitals. |
 | `bsi-fis-rotovib.js` | 34 kB | IR and Raman rovibrational spectra of diatomics from molecular constants; combination differences. |
 | `bsi-fis-termostat.js` | 11 kB | Statistical thermodynamics: partition functions, entropy, heat capacity, Boltzmann populations. |
 | `bsi-fis-dinamica.js` | 26 kB | 2D Lennard-Jones molecular dynamics: velocity Verlet, thermostat, virial, radial distribution. |
 | `bsi-fis-matematica.js` | 25 kB | Mathematics for chemistry: FFT of the FID, Hückel, Runge-Kutta for kinetics, least squares with errors. |
-| `bsi-fis-cristalli.js` | 44 kB | Crystallography: Bravais lattices, Miller indices, powder pattern with structure factor and absences. |
+| `bsi-fis-cristalli.js` | 46 kB | Crystallography: Bravais lattices, Miller indices, powder pattern with structure factor and absences. |
 | `bsi-fis-nucleare.js` | 14 kB | Radiochemistry: Bateman equations, radiometric dating, Weizsäcker semi-empirical formula. |
 | `bsi-mat-cas.js` | 73 kB | Computer-algebra engine: parser, exact fractions, canonical form, derivatives, verified antiderivatives, truncated series, limits. |
 | `bsi-mat-basi.js` | 34 kB | Mathematics basics: significant figures, logarithms and pH, equations with working, practice. |
@@ -139,7 +139,7 @@ availability.
 | `bsi-astro-buchineri.js` | 72 kB | Black holes and general relativity: Schwarzschild ray tracing, geodesics, curvature, Hawking. |
 | `bsi-astro-ondegrav.js` | 55 kB | Gravitational waves: inspiral, chirp, detector, Hulse-Taylor pulsar. |
 | `bsi-astro-galassie.js` | 70 kB | Galaxies 3D: Hubble types, rotation curves, collision, Local Group. |
-| `bsi-astro-cosmo.js` | 70 kB | Cosmology 3D: Friedmann-Lemaître, distances, CMB, thermal history. |
+| `bsi-astro-cosmo.js` | 71 kB | Cosmology 3D: Friedmann-Lemaître, distances, CMB, thermal history. |
 | `bsi-astro-cielo.js` | 76 kB | Planetarium 3D: the sky from any place and time, coordinates, precession, analemma. |
 | `bsi-astro-esopianeti.js` | 58 kB | Exoplanets 3D: habitable zone, transit, radial velocity, direct imaging. |
 | `bsi-astro-wormhole.js` | 34 kB | Curved spacetime and wormholes: curvature and tides, Morris–Thorne metric, exotic matter, Casimir, time dilation. |
@@ -199,6 +199,8 @@ availability.
 | `bsi-oltre-scene2.js` | 51 kB | Beyond the visible, experiments 9–16: Calabi–Yau, Hopf, flight through a wormhole (rays computed in WebGL), relativistic flight, Kuramoto, Maxwell’s demon, percolation, decoherence. |
 | `bsi-oltre-testi2.js` | 35 kB | Beyond the visible: texts of experiments 9–16 and predictions for the embedded tools. |
 | `bsi-oltre-gl.js` | 16 kB | Beyond the visible on the graphics card: Calabi–Yau, Hopf rings and the wormhole with a ray table, in a single WebGL context. |
+| `bsi-realismo.js` | 14 kB | Real light in the laboratory 3D scenes: a studio reflected in the materials, cast shadows and, when still, the average of 96 exposures like a photograph. |
+| `bsi-unici.js` | 7 kB | Register of unique cards: each topic has a single home, with links from the other sections. |
 | `bsi-oltre-testi.js` | 25 kB | Beyond the visible: predictions, three-level explanations, limits and sources. |
 | `bsi-oltre.js` | 29 kB | Beyond the visible: map, experiment page, run comparison, export. |
 | `bsi-scoperte.js` | 13 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
@@ -299,21 +301,21 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `b07037ddd7b755fbaca062ddb13708af9fff918b3158c954a4e980ed9a721f81` |
+| `index.html` | `2ec0b571a7dd05d4667c0615b95cec6bf7cbb38f57ae06aec866aa7fc05c7216` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `39fffeceedfe910ba4746602ea4327e5fb5291536f1aa70ebd3ac4ae82309705` |
 | `bsi-nmr.js` | `955dfa8bf6c7e1d2d45ccafe786f12cbb117cafd7528f9bec366ee89649768f5` |
 | `bsi-geom3d.js` | `a616b91efa8f790388c99f22cc9f2d48630cb760d4f7fa87f92b99b9db106054` |
-| `bsi-fisica-comune.js` | `7ccaeb06ccfbfaca19c7f67f7b88689bb630506d74f1a7c140c2200316aacdc8` |
+| `bsi-fisica-comune.js` | `cb15821d52c9f852afa4cc5726648b6a3add9439a407ce203a6faf1a71f45585` |
 | `bsi-fis-schrodinger.js` | `979415b5bd5bd84127382909f19eef090a7ee688c48efbc8106e4b044fd892a1` |
-| `bsi-fis-hartreefock.js` | `93af510c2e20413c1af3a56f98adc9395fbc58969868b342afea79805812b4c9` |
+| `bsi-fis-hartreefock.js` | `466fc93c8c864be29b13167b7b04c43e1711981a707032d529cb0abe9163aed2` |
 | `bsi-fis-rotovib.js` | `7ab16ca611f906469e8d562a7ccaf11e3a089f842680f88fbe9ad519eadc9289` |
 | `bsi-fis-termostat.js` | `d7057d09ad34e6c52bc04f59e3e6220af3c9c67df4827d47baf251d140402fac` |
 | `bsi-fis-dinamica.js` | `6b0b78020491afe99bd0b1ec23ae66db53093f86a13d1c6972e43d1076b13a3f` |
-| `bsi-fis-matematica.js` | `37fbdf9c44c535495c12116f91286de45906bc3785fcec2dccf9c7f41ed61339` |
-| `bsi-fis-cristalli.js` | `e31f1e76276c9c0bff585e6df6956029c875bf634b5711e563a6c93f6eceb6f9` |
+| `bsi-fis-matematica.js` | `d837b3f2a616f23767c3e53519c0e548c0d5c0e473577d70f630366f2464249c` |
+| `bsi-fis-cristalli.js` | `3537f2be45ed8bb047c3d24e7f583a08985dede57759cac4d9abd37c9e863826` |
 | `bsi-fis-nucleare.js` | `46fc0ce3b47d822995643b3f426751eaf58174d506359a018ea9112d3cac9d35` |
 | `bsi-mat-cas.js` | `7677d37c28669f70a2efc201945a685d84da97253969848e13eb9af48f64af2a` |
 | `bsi-mat-basi.js` | `60a0249460f9946cb8d68a25bbe6da2a7263232961d532fef8dcc992c7481360` |
@@ -349,7 +351,7 @@ availability.
 | `bsi-mat-noneuclidea.js` | `14e2ea941b703f821913c7301f8ed87430e51836c99e45a4a023647c6ee1e7e3` |
 | `bsi-fis-gravita.js` | `74f1e139e850a0b50b1ef85630b3bca47e6ba57ff01f86eacde584564adb6046` |
 | `bsi-fis-calore.js` | `0c2e954a2dc20607ee2c75f945932c58b429e7c34fdda61caad96a151feb9b2a` |
-| `bsi-fis-ising.js` | `df50a35ea1879ac43c9ff500c4dde52aabc2c5584d5541f495b2c2f062c2569b` |
+| `bsi-fis-ising.js` | `1b86bde3a67ce910be00c7e2a4f58c9adc0ac86a86249f628fabd9b4f03cc47f` |
 | `bsi-fis-particelle.js` | `add3fa96f4a51afb354809b1a781951536581f83c0ec5f6399919381718bf58a` |
 | `bsi-fis-analitica.js` | `fa5177633d6c10f3d6ee3d104859f6073da754c0af9c3da815373383cee1a9c9` |
 | `bsi-fis-laser.js` | `8a4a4c6c0e9e79e2fefe0b1386cbfb34948e663a3027f99f9b052823ddf1e800` |
@@ -374,9 +376,9 @@ availability.
 | `bsi-astro-buchineri.js` | `549e1a3b0c25a539022f7a71e10f8e0789b0f0225fd3a722b823f6505882be48` |
 | `bsi-astro-ondegrav.js` | `910b605f965307293160c2a0111471ace0c128a347f4980a2950868081c63d9d` |
 | `bsi-astro-galassie.js` | `da8bfc87b015a7e55ace75df172e55903c2000046e1377b134646a04beb49413` |
-| `bsi-astro-cosmo.js` | `ddeeac973f95f982004b3f69df3151e541f4a67b589942bacc8bea3b27599be5` |
+| `bsi-astro-cosmo.js` | `943c39f805055c6834116a4e56996f0cc136e41a05fabae347f2750c9790556b` |
 | `bsi-astro-cielo.js` | `47ecbb5ab3888e2c16a01aeb36693182cef5db11407f889d70040b7471c20160` |
-| `bsi-astro-esopianeti.js` | `bca6084370529a94bd3c45c2a09791ad7f26b623ad87c41083fe19a3dc449c65` |
+| `bsi-astro-esopianeti.js` | `35dc976886f476814496b3e6428990f3a95a356bbc17206538332c4b12985043` |
 | `bsi-astro-wormhole.js` | `72a285206f9a5786330b8e8f9926b6e863a3b89ecf15acfe976becbb30c4fde5` |
 | `bsi-orbitali.js` | `52cdd6a8ed949ea7b5d9849e0606bdbaa67700b856bbf5655c3f5219e34d42be` |
 | `bsi-elementi3d.js` | `e8cc052e17f6dde9026341704ebc98542a3fb7770f0589f0a5c848def2af2775` |
@@ -390,7 +392,7 @@ availability.
 | `bsi-farm-quantitativa.js` | `60a6fb32068230c8d22d544b855a666dc154286702894ad9387924aa8462e9cf` |
 | `bsi-mat-mappa.js` | `8a4f220a40aa7ffa4fd8c728ff80551772c14f4437a4b552f2805707c9097350` |
 | `bsi-fis-scene3d.js` | `4dcd08819cb31844b361a494eae03010fdc075a1aa49ad19e05212aeba29e4c2` |
-| `bsi-spectra-ponte.js` | `9d5d10e17383625b199eeb0c4b22748cf96b19ca87b470a0e00eea4287ebd206` |
+| `bsi-spectra-ponte.js` | `ebaec04063667d7925076879826e9693e88a0e683bed052c14218ae4812a2d0c` |
 | `bsi-spectra-nucleo.js` | `edf6e8b86124d23b3eb857795dbe72f238a864d87cbf34422a58df5b6213d942` |
 | `bsi-spectra-cervello.js` | `63256150f3f8d592b3e807dfbd49f204ede84946cad1d768c0ad895503df0ba7` |
 | `bsi-cosmo-core.js` | `47894f1a6f592477196878a3122fef69a58cc72695b60e874392a828da1368b3` |
@@ -432,11 +434,13 @@ availability.
 | `bsi-scoperte-testi.js` | `268c233a764543f7cee29062dd75bd95ace28d1fb03feae8824b88506dbc3ce1` |
 | `bsi-oltre-scene.js` | `71b63773049f03fb51181dac8fe0d08a42c01d83f3953d6019e993b9df264b3b` |
 | `bsi-oltre-scene2.js` | `aa9619a4472f4e21c19aaf970f58993620ed545c88f0221a355c3acc2045c267` |
-| `bsi-oltre-testi2.js` | `7b5c0b68e15109974ce2ad655d41ceebf6e0d003ed538287c02509c47f137014` |
+| `bsi-oltre-testi2.js` | `0e7b98ea09ffdfc19f021f890fcd5c7d629324787788bc750b1b7b21d6c48281` |
 | `bsi-oltre-gl.js` | `1c331766d1c44fe997afbc84086295c7545c734d22039fa3d1896512f47ddddb` |
+| `bsi-realismo.js` | `96064da08e71eed4f5ff43a0600ed92e82e14c613b49c75f8eaa31380673563a` |
+| `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
-| `bsi-oltre.js` | `56252ecfabe0710a467ddeca545edd7a171fbceaabb42a44294e8fa3d52963f9` |
-| `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
+| `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
+| `bsi-scoperte.js` | `6c87758a75a07102f9569d3b17f9320b9c258887bbc6b0e13578ed62fa3de5d8` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
@@ -508,9 +512,9 @@ availability.
 | `bsi-mat-numerici.js` | `f23ae51418c23231f78bd7915a4ca2c5ffe4e5cf8e09c107bd4e3ee08d40dcdd` |
 | `bsi-mat-geometria.js` | `2f775d6d74b3573d89eecf4e57bee00604654d72fd979491f2715e12496bfaef` |
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
-| `bsi-lab3d.js` | `2d69bb2866b2a24953bb3505e3877fbb772ce9162fbe624b27f57307f1579828` |
+| `bsi-lab3d.js` | `95ae3ab58a511cf8fd8222d0097b17c9f212e9c4308b554d2a36163e08c5e4a2` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
-| `bsi-assistente.js` | `89dc8b994e2957d245bdba99137a39ba8178070a7817d279432efa9a71c584b0` |
+| `bsi-assistente.js` | `f88ab1965ad1e059ca7f3ae51cbf23fa1c4e5e5de52a1da4698150f14b95dbb5` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
 | `bsi-fis-elettrodi.js` | `fc66f84d629100a491eed990f80929c916affd66c2b847c43f22fa1705fc689b` |
 | `bsi-fis-superfici.js` | `3daec64d2c4755e70279b8ef2f433e4c98d6e90ff7d8c7d9c0689a24f080abd8` |
@@ -524,7 +528,7 @@ availability.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `dca8f5bdb2768535d1837ad08a9cbbdc137c36c9391881252bfbc408d66a8bf4` |
+| `sw.js` | `a054b57509ccc478a794fbc11a6bf46d6bc2e42bb47acbe11bd231869f9a09d9` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -584,4 +588,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T15:04:01.278Z._
+_Generated on 2026-12-25T17:02:52.007Z._
