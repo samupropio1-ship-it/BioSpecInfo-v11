@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v347` |
+| **Versione descritta** | `bsi-v348` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**148 banchi**, raggruppati per ciò che dimostrano.
+**149 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -349,6 +349,8 @@ controlli già presenti prima della v238.
 **`test_scoperte` (v345).** Le 45 scoperte simulate: circa 80 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+
+**`test_oltre` — 47 controlli (v348).** Gli otto esperimenti di «Oltre il visibile» contro valori noti o un secondo metodo: facce e sezioni dell'n-cubo, volumi delle palle, masse della corda duali, forza contro la somma di 40 001 immagini, Zenone come catena di Markov, caduta e uscita dal buco nero integrate a passi, pendenza dell'orizzonte di previsione; poi scene, confronto A/B, CSV e collegamenti.
 
 **`test_filegrandi` — 23 controlli (v347).** Un PDF di 345 MB costruito nel browser: aperto, sfogliato, salvato e ritrovato, con la memoria misurata; byte letti dal disco; divisione in parti (nessuna pagina persa, testo cercabile); allegato a Spectra oltre i 22 MB; archivi letti a pezzi identici a quelli letti interi.
 
@@ -1111,7 +1113,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 881 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 885 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1131,4 +1133,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v347`._
+_Documento aggiornato alla versione `bsi-v348`._

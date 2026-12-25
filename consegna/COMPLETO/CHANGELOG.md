@@ -7,6 +7,19 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v348] — 2026-12-25
+
+### 🌌 Oltre il visibile
+- **Nuova sezione** con otto esperimenti che l'app non aveva: il cubo da 0 a 9 dimensioni con le sue sezioni, la sfera che sparisce,
+  la T-dualità delle corde, la dimensione arrotolata e la gravità, la regola di Born, l'effetto Zenone, il fiume di spazio che
+  cade nel buco nero, l'orizzonte di previsione del caos.
+- **Prevedi, prova, misura**: si risponde prima di provare, poi si confrontano due prove fianco a fianco (A e B). Dati in CSV,
+  immagine, prove salvate, schermo intero, spiegazioni a tre livelli con la voce.
+- Ogni esperimento dice quanto vale: matematica esatta, fisica confermata o teoria non provata.
+- Gli altri temi (buche di potenziale, tunnel, buchi neri, wormhole, attrattori, frattali…) sono collegati alle sezioni che
+  l'app aveva già. L'idea di riunirli viene anche da CALYSTRIA (calystria.com); testi, codice e grafica sono originali.
+
+---
 ## [bsi-v347] — 2026-12-25
 
 ### 📦 File fino a 350 MB
