@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v346` |
-| Commit | `d8435f0f082d88dac790a01ed9f0099e3e9380a3` |
-| Generated (UTC) | `2026-12-25T09:01:10.733Z` |
+| Application version | `bsi-v347` |
+| Commit | `510ea69515e973673646ed4b1d2696983615c0f2` |
+| Generated (UTC) | `2026-12-25T10:19:56.411Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,8 +64,8 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4808 kB | Main application: interface, teaching sections, chemical data. |
-| `bsi-ai-hub.js` | 464 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
+| `index.html` | 4809 kB | Main application: interface, teaching sections, chemical data. |
+| `bsi-ai-hub.js` | 465 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
 | `bsi-pretsch.js` | 37 kB | The NMR estimation tables transcribed in full from Pretsch–Bühlmann–Badertscher, 4th ed.: ¹³C and ¹H benzenes, ethylenes, alkanes, alkynes, ¹³C aliphatics, steric corrections, ¹J(C,H). Numbers only, no code. |
@@ -198,10 +198,11 @@ availability.
 | `bsi-scoperte.js` | 13 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
 | `bsi-margine.js` | 3 kB | On phones the fixed buttons move aside while scrolling, so they do not cover charts and controls. Offline. |
 | `bsi-tempo-maestri.js` | 26 kB | Six Time cards: light clock, Kerr orbit, wormhole, evaporation, lifetime, paths. Offline. |
-| `bsi-pptx.js` | 47 kB | Draws .pptx slides in the browser: shapes, images, tables, SmartArt, equations, gradients, notes and click animations. Offline, no libraries. |
+| `bsi-pptx.js` | 50 kB | Draws .pptx slides in the browser: shapes, images, tables, SmartArt, equations, gradients, notes and click animations. Offline, no libraries. |
 | `bsi-pptx-grafici.js` | 30 kB | Redraws PowerPoint charts as SVG from the values stored in the file. |
+| `bsi-pdf-grandi.js` | 18 kB | PDFs up to 350 MB read in pieces from disk; light copy of chosen pages, splitting into parts, storage check. |
 | `bsi-emf.js` | 21 kB | Draws EMF and WMF images (ChemDraw structures, MathType equations) on a canvas. |
-| `bsi-slide.js` | 35 kB | Slides for every section with voice and viewer for personal slides (PDF, .pptx, photos) kept in IndexedDB. Offline. |
+| `bsi-slide.js` | 36 kB | Slides for every section with voice and viewer for personal slides (PDF, .pptx, photos) kept in IndexedDB. Offline. |
 | `bsi-grafia.js` | 25 kB | Handwriting reader: on-device photo cleaning; transcription by the user's chosen model, with their key, only on command. |
 | `bsi-chembl.js` | 92 kB | ChEMBL targets (CC BY-SA 3.0) and PubMed papers in the drug cards: data stored in the file, no network requests. |
 | `bsi-universo.js` | 23 kB | Living universe: the app sections in a morphing WebGL particle cloud. |
@@ -275,7 +276,7 @@ availability.
 | `bsi-mat-statistica.js` | 28 kB | Laboratory statistics: t, F, Grubbs, Dixon, uncertainty propagation, calibration line with LOD and LOQ. |
 | `bsi-nmr2d.js` | 21 kB | Two-dimensional NMR: COSY, edited HSQC and HMBC, built by walking the graph over the two per-atom predictions. |
 | `bsi-moldraw.js` | 44 kB | Interactive NMR spectrum: zoom, assignment table, peak↔atom link, SMILES/InChI history, CSV/JCAMP-DX/PNG exports. |
-| `bsi-documento.js` | 24 kB | Opening of any document — PDF, images, text, Word, OpenDocument, PowerPoint, Excel — with an explicit list of what could NOT be read. |
+| `bsi-documento.js` | 26 kB | Opening of any document — PDF, images, text, Word, OpenDocument, PowerPoint, Excel — with an explicit list of what could NOT be read. |
 | `bsi-quesito.js` | 19 kB | Recognition of spectroscopic data in a problem's text, with each datum's provenance, and step-by-step working through bsi-elucida.js. |
 | `bsi-spettrolettore.js` | 106 kB | Spectrum reader: JCAMP-DX with ASDF compression, prominence-based peak finding, IR band assignment, neutral losses. |
 | `bsi-mol3d.js` | 42 kB | 3D molecule viewer: formation animation, atom selection, measurement of angles, lengths and dihedrals. |
@@ -292,8 +293,8 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `25934f993bde40af5c009796e142b1afa5fa9b019cf208917f9f342dd4e899e8` |
-| `bsi-ai-hub.js` | `bc1115cf752de67a25a1a6ce9ea5024dab570df9f70dc119167fbe3f94d50690` |
+| `index.html` | `7364a2608820ce5658711c1cc2f1afe389a73420c3cd6fc460596407ed678b32` |
+| `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `39fffeceedfe910ba4746602ea4327e5fb5291536f1aa70ebd3ac4ae82309705` |
@@ -426,10 +427,11 @@ availability.
 | `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
-| `bsi-pptx.js` | `b4c94f50b2521b77ab3c51810c7891ed7bdb0f9fae70221e57ef129bee072615` |
+| `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
 | `bsi-pptx-grafici.js` | `07cbc5d80b123a6e1f5a36d834c0d54d7223c4e43c118541d420950b53cca56f` |
+| `bsi-pdf-grandi.js` | `a9a63710381d2bcd059b78089d5c782a36d4cfc24c78ddfbca5949589cbae456` |
 | `bsi-emf.js` | `4124ab682f2d4ab0b2c3f8d5f5931d235f7b5ea435a8fe3a620af6b9627c9182` |
-| `bsi-slide.js` | `29506a504a4cd4b96df153137ee23d888079a0d720230b9b650e1dc13440ff4a` |
+| `bsi-slide.js` | `dde24ebb9962860f4754b76ccd7abc420297c81e7cd9b28b2ee69ef973b8f123` |
 | `bsi-grafia.js` | `62c57e6ff0fcf4ac46e810d4e1b21658f146f46ad2e276728c331f9c2575e63d` |
 | `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
@@ -503,14 +505,14 @@ availability.
 | `bsi-mat-statistica.js` | `c1a44edeeb588d2e421c1c3494f131efaf1e222b4532517fbae8045e773e253d` |
 | `bsi-nmr2d.js` | `e36355fc497584aac58d26810fb24b4ca0d77f95c2a2b7dce2ba82990cfbab45` |
 | `bsi-moldraw.js` | `45cacdca20c8091cbfb32e256c179de8c32c71068a5d1008fbef9be005b5df0e` |
-| `bsi-documento.js` | `fd2a7952a7e524d9bbd9aad6e2d1cc72844264bbceed635fe06db38c0507f775` |
+| `bsi-documento.js` | `1e547ff1147ba743b27c4dbae9c7f79cc169ab8b3a4cfe3c0735cddf9ec3a8bd` |
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `bbcfd8e31542d25b558b5d4086a2bef49d02f8807110502c58f59e75a7fd9a44` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
 | `bsi-lingue.js` | `e7552573d9536fd07e5914fafd1c1cf01b862170898d10b0d28d21dae8b49b5d` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `8957236fe44eb4a0491edd9031afd942ff84c4723a821deeff373254529e4f17` |
+| `sw.js` | `e96776ff4646289a91b52e581c9f4fe6d722042eb28b82d3907c5bb647b7618a` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -570,4 +572,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T09:01:10.733Z._
+_Generated on 2026-12-25T10:19:56.411Z._
