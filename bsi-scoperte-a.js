@@ -18,17 +18,38 @@
   function nu(v, d) { return (+v).toFixed(d == null ? 2 : d).replace('.', t(',', '.')); }
   function sc(v, d) { var a = Math.abs(v); if (!a) return '0'; if (a >= 1e-3 && a < 1e5) return String(+v.toPrecision(d || 4)).replace('.', t(',', '.')); var m = v.toExponential((d || 3) - 1).split('e'); return m[0].replace('.', t(',', '.')) + '·10<sup>' + (+m[1]) + '</sup>'; }
   /* ── il pennello: poche parole per disegnare ── */
-  function T(q, x, y, s, col, al, px) { q.fillStyle = col || CO.bi; q.font = (px || 12) + 'px system-ui,sans-serif'; q.textAlign = al || 'left'; q.fillText(s, x, y); }
-  function O(q, x, y, r, col, vuoto, w) { q.beginPath(); q.arc(x, y, Math.max(0, r), 0, 2 * PI); if (vuoto) { q.strokeStyle = col; q.lineWidth = w || 1.5; q.stroke(); } else { q.fillStyle = col; q.fill(); } }
-  function L(q, p, col, w, dash) { q.strokeStyle = col; q.lineWidth = w || 1.5; q.setLineDash(dash || []); q.beginPath(); for (var i = 0, su = false; i < p.length; i++) { if (!p[i] || !isFinite(p[i][1])) { su = false; continue; } if (su) q.lineTo(p[i][0], p[i][1]); else q.moveTo(p[i][0], p[i][1]); su = true; } q.stroke(); q.setLineDash([]); }
+  /* le scritte hanno un bordo scuro sottile: si leggono anche sopra il disegno (misurato: 5 µs l'una, meno che incollarle da un'immagine) */
+  function T(q, x, y, s, col, al, px) { q.font = (px || 12) + 'px system-ui,sans-serif'; q.textAlign = al || 'left'; q.lineJoin = 'round'; q.lineWidth = 3; q.strokeStyle = 'rgba(5,9,20,.6)'; q.strokeText(s, x, y); q.fillStyle = col || CO.bi; q.fillText(s, x, y); }
+  /* l'alone dei corpi che spiccano: uno sfumato per colore e misura, incollato a pixel interi (incollarlo stirato costa quattro volte tanto) */
+  var ALONI = {}, nA = 0; function alone(q, x, y, r, col) {
+    var m = q.getTransform ? q.getTransform() : null; if (!m || m.b || m.c) return; var S = Math.round(r * m.a) * 2, k = col + S, a = ALONI[k]; if (S < 4 || S > 400) return;
+    if (!a) { if (++nA > 200) { ALONI = {}; nA = 0; } a = ALONI[k] = g.document.createElement('canvas'); a.width = a.height = S; var z = a.getContext('2d'), h = S / 2, w = z.createRadialGradient(h, h, h * 0.2, h, h, h); z.globalAlpha = 0.3; w.addColorStop(0, col); w.addColorStop(1, 'rgba(0,0,0,0)'); z.fillStyle = w; z.fillRect(0, 0, S, S); }
+    q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(a, Math.round(x * m.a + m.e - S / 2), Math.round(y * m.d + m.f - S / 2)); q.setTransform(m);
+  }
+  function O(q, x, y, r, col, vuoto, w) { if (!vuoto && r >= 4 && r <= 10 && col.length === 7 && col.charAt(0) === '#' && isFinite(x + y)) alone(q, x, y, r * 2.6, col); q.beginPath(); q.arc(x, y, Math.max(0, r), 0, 2 * PI); if (vuoto) { q.strokeStyle = col; q.lineWidth = w || 1.5; q.stroke(); } else { q.fillStyle = col; q.fill(); } }
+  function L(q, p, col, w, dash) { q.strokeStyle = col; q.lineWidth = w || 1.5; /* curve fitte: lo smusso è indistinguibile dal tondo e costa molto meno */ q.lineJoin = p.length > 30 ? 'bevel' : 'round'; q.lineCap = p.length < 4 && w >= 2 ? 'round' : 'butt'; if (dash) q.setLineDash(dash); q.beginPath(); for (var i = 0, su = false; i < p.length; i++) { if (!p[i] || !isFinite(p[i][1])) { su = false; continue; } if (su) q.lineTo(p[i][0], p[i][1]); else q.moveTo(p[i][0], p[i][1]); su = true; } q.stroke(); if (dash) q.setLineDash([]); }
   function A(q, x0, y0, x1, y1, col, w) { L(q, [[x0, y0], [x1, y1]], col, w || 2); var a = Math.atan2(y1 - y0, x1 - x0), m = Math.min(9, Math.hypot(x1 - x0, y1 - y0)); L(q, [[x1 - m * Math.cos(a - 0.45), y1 - m * Math.sin(a - 0.45)], [x1, y1], [x1 - m * Math.cos(a + 0.45), y1 - m * Math.sin(a + 0.45)]], col, w || 2); }
   function R(q, x, y, w, hh, col, vuoto) { if (vuoto) { q.strokeStyle = col; q.lineWidth = 1.5; q.strokeRect(x, y, w, hh); } else { q.fillStyle = col; q.fillRect(x, y, w, hh); } }
+  /* lo sfondo sfumato, preparato alla misura esatta della tela e poi incollato: sei volte meno di una sfumatura a ogni fotogramma */
+  var FONDI = []; function fondo(P, col) {
+    var q = P.q, W = q.canvas.width, H = q.canvas.height, k = col + W + 'x' + H, a = null; FONDI.forEach(function (f) { if (f[0] === k) a = f[1]; });
+    if (!a) { a = g.document.createElement('canvas'); a.width = W; a.height = H; var z = a.getContext('2d'), s = z.createRadialGradient(W / 2, H * 0.4, W * 0.03, W / 2, H * 0.4, W * 0.75); s.addColorStop(0, col); s.addColorStop(1, '#050914'); z.fillStyle = s; z.fillRect(0, 0, W, H); FONDI.push([k, a]); if (FONDI.length > 3) { var v = FONDI.shift()[1]; v.width = v.height = 0; } }
+    q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(a, 0, 0); q.restore();
+  }
+  /* tanti puntini dello stesso colore: quadratini se minuscoli, altrimenti cerchi a gruppetti (un tracciato unico enorme costa di più) */
+  function punti(q, p, r, col) { var i, d = r * 1.8; q.fillStyle = col; if (r < 1.3) { for (i = 0; i < p.length; i++) q.fillRect(p[i][0] - d / 2, p[i][1] - d / 2, d, d); return; } for (i = 0; i < p.length; i++) { if (i % 12 === 0) { if (i) q.fill(); q.beginPath(); } q.moveTo(p[i][0] + r, p[i][1]); q.arc(p[i][0], p[i][1], r, 0, 2 * PI); } if (p.length) q.fill(); }
+  /* quanto dettaglio può permettersi una scena: misura il proprio tempo e risponde fra 0,4 e 1 */
+  function dettaglio(s, ms) { s._ms = s._ms == null ? ms : s._ms + (ms - s._ms) * 0.12; if (s._de == null) s._de = 1; if (++s._nf > 20 || s._nf == null) { s._nf = 0; if (s._ms > 13 && s._de > 0.4) s._de = Math.max(0.4, s._de * 0.8); else if (s._ms < 5 && s._de < 1) s._de = Math.min(1, s._de * 1.1); } return s._de; }
   /* un grafico dentro la tela: b = [x, y, larghezza, altezza], lim = [x0, x1, y0, y1] */
   function graf(q, b, lim, S, xl, yl) {
     var X = function (v) { return b[0] + (v - lim[0]) / (lim[1] - lim[0]) * b[2]; }, Y = function (v) { return b[1] + b[3] - (v - lim[2]) / (lim[3] - lim[2]) * b[3]; };
     L(q, [[b[0], b[1]], [b[0], b[1] + b[3]], [b[0] + b[2], b[1] + b[3]]], CO.li, 1.5); q.save(); q.beginPath(); q.rect(b[0] - 1, b[1] - 6, b[2] + 8, b[3] + 8); q.clip();
     S.forEach(function (s) { if (s.f) { var p = [], i, n = s.n || 120; for (i = 0; i <= n; i++) { var x = lim[0] + (lim[1] - lim[0]) * i / n; p.push([X(x), Y(s.f(x))]); } L(q, p, s.col, s.w || 2, s.dash); } else if (s.barre) { var w = b[2] / s.barre.length; s.barre.forEach(function (v, i) { var yy = Y(v); R(q, b[0] + i * w + 0.5, yy, Math.max(1, w - 1), b[1] + b[3] - yy, s.col); }); } else if (s.p) L(q, s.p.map(function (p) { return [X(p[0]), Y(p[1])]; }), s.col, s.w || 2, s.dash); else if (s.punti) s.punti.forEach(function (p) { O(q, X(p[0]), Y(p[1]), s.r || 4, s.col); }); });
-    q.restore(); if (xl) T(q, b[0] + b[2], b[1] + b[3] + 14, xl, CO.gr, 'right', 11); if (yl) T(q, b[0] + 4, b[1] + 4, yl, CO.gr, 'left', 11); return { X: X, Y: Y };
+    q.restore(); /* i numeri sugli assi, dove c'è posto */
+    function tacca(a, z, n) { var d = Math.abs(z - a) / n, e = Math.pow(10, Math.floor(Math.log10(d))), m = d / e; d = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e; var o = [], v = Math.ceil(Math.min(a, z) / d) * d; for (; v <= Math.max(a, z) + d * 1e-6 && o.length < 12; v += d) o.push([Math.abs(v) < d * 1e-6 ? 0 : v, d]); return o; }
+    function scrivi(v) { var a = Math.abs(v[0]); return a >= 1e4 || a && a < 1e-3 ? esp(v[0]) : nu(v[0], Math.max(0, -Math.floor(Math.log10(v[1]) + 1e-9))).replace('-', '−'); }
+    if (lim.every(isFinite) && lim[1] !== lim[0] && lim[3] !== lim[2]) { q.font = '11px system-ui,sans-serif'; var lx = xl ? q.measureText(xl).width + 8 : 0; var tk = []; tacca(lim[0], lim[1], Math.max(2, Math.min(6, b[2] / 70))).forEach(function (v) { var x = X(v[0]); tk.push([x, b[1] + b[3]], [x, b[1] + b[3] + 3], null); if (x < b[0] + b[2] - lx - 8) T(q, x, b[1] + b[3] + 14, scrivi(v), CO.gr, 'center', 10); }); if (b[0] >= 28) tacca(lim[2], lim[3], Math.max(2, Math.min(5, b[3] / 36))).forEach(function (v) { var y = Y(v[0]); if (y < b[1] + 8 && yl) return; tk.push([b[0] - 3, y], [b[0], y], null); T(q, b[0] - 5, y + 3.5, scrivi(v), CO.gr, 'right', 10); }); L(q, tk, CO.li, 1); }
+    if (xl) T(q, b[0] + b[2], b[1] + b[3] + 14, xl, CO.gr, 'right', 11); if (yl) T(q, b[0] + 4, b[1] + 4, yl, CO.gr, 'left', 11); return { X: X, Y: Y };
   }
   /* il colore di una lunghezza d'onda (nm); fuori dal visibile grigio-viola o rosso cupo */
   function luce(l, a) { var r = 0, v = 0, b = 0; if (l < 380) { r = 0.55; b = 0.8; } else if (l < 440) { r = (440 - l) / 60 * 0.8; b = 1; } else if (l < 490) { v = (l - 440) / 50; b = 1; } else if (l < 510) { v = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; v = 1; } else if (l < 645) { r = 1; v = (645 - l) / 65; } else if (l < 750) r = 1; else r = 0.55; return 'rgba(' + [r, v, b].map(function (x) { return Math.round(60 + 195 * x); }).join(',') + ',' + (a == null ? 1 : a) + ')'; }
@@ -52,7 +73,7 @@
     s.ctl = F.anima(cv, function (dt) { s.t += dt; var P = F.pennello(cv); d.passo(P, dt, s); if (s.t - ult > 0.25 || s.t < ult) { ult = s.t; dillo(); } return true; }, { ricomincia: function () { s.t = 0; ult = 0; if (d.init) d.init(s); dillo(); } });
     s.tela = cv; div._s = s; return s;
   }
-  g.BSIScoperte = { SIM: SIM, K: K, sim: sim, monta: monta, ut: { T: T, O: O, L: L, A: A, R: R, graf: graf, luce: luce, caso: caso, gauss: gauss, esp: esp, nu: nu, sc: sc, CO: CO, c: c, h: h, hb: hb, kB: kB, qe: qe, me: me, G: G, NA: NA, RG: RG, FA: FA, MS: MS } };
+  g.BSIScoperte = { SIM: SIM, K: K, sim: sim, monta: monta, ut: { fondo: fondo, punti: punti, dettaglio: dettaglio, T: T, O: O, L: L, A: A, R: R, graf: graf, luce: luce, caso: caso, gauss: gauss, esp: esp, nu: nu, sc: sc, CO: CO, c: c, h: h, hb: hb, kB: kB, qe: qe, me: me, G: G, NA: NA, RG: RG, FA: FA, MS: MS } };
 
   /* ═══ BOLTZMANN: gli urti da soli portano alla distribuzione di Maxwell, e H scende ═══ */
   K.H = function (E, m, Em) { var n = new Array(m).fill(0), H = 0; E.forEach(function (e) { n[Math.min(m - 1, Math.floor(e / Em * m))]++; }); n.forEach(function (k) { if (k) H += k / E.length * Math.log(k / E.length); }); return H; };

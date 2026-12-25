@@ -401,11 +401,20 @@
   var animazioni = [];
   function anima(c, passo, opz) {
     opz = opz || {};
-    var A = { inPausa: false, finita: false, velocita: 1, tempo: 0, visibile: true, giro: null, prec: 0 };
-    var barra = null, bP = null, eT = null;
+    var A = { inPausa: false, finita: false, velocita: 1, tempo: 0, visibile: true, giro: null, prec: 0, errori: 0 };
+    var barra = null, bP = null, eT = null, guasto = null, RI = globale.BSIRisoluzione;
+    /* un errore isolato non ferma la scena: si riprova al fotogramma dopo. Se si ripete, lo si dice e si offre di ripartire */
+    function rotto(e) {
+      if (globale.console) console.error(e); try { var q = c.getContext('2d'); if (q) { q.restore(); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; q.setLineDash([]); } } catch (x) { }
+      if (++A.errori < 4) { A.giro = globale.requestAnimationFrame(giro); return; }
+      A.finita = true; aggiorna(); if (guasto || !c.parentNode) return; guasto = el('div', { 'class': 'bsiFX-nota', role: 'status' }); guasto.appendChild(document.createTextNode(tt(['La simulazione si è fermata per un errore. ', 'The simulation stopped because of an error. '])));
+      guasto.appendChild(el('button', { type: 'button', testo: tt(['↺ Riparti', '↺ Restart']), onclick: function () { guasto.remove(); guasto = null; A.errori = 0; A.finita = false; A.tempo = 0; try { if (opz.ricomincia) opz.ricomincia(); } catch (x) { } aggiorna(); avvia(); } })); c.parentNode.insertBefore(guasto, (barra || c).nextSibling);
+    }
+    /* da ferma la tela si ridisegna alla qualità piena del modo scelto */
+    function nitida(si) { if (!RI || !c || RI.fattore() === 1 && !c._pieno) return; c._pieno = si; if (si && c.isConnected) try { passo(0, A.tempo); } catch (e) { } }
     if (opz.controlli !== false && c && c.parentNode) {
       barra = el('div', { 'class': 'bsiFX-anim', role: 'group', 'aria-label': tt(['Controlli dell’animazione', 'Animation controls']) });
-      bP = el('button', { type: 'button', onclick: function () { if (A.finita) { if (opz.ricomincia) opz.ricomincia(); A.finita = false; A.tempo = 0; A.inPausa = false; } else A.inPausa = !A.inPausa; aggiorna(); avvia(); } });
+      bP = el('button', { type: 'button', onclick: function () { if (A.finita) { if (opz.ricomincia) opz.ricomincia(); A.finita = false; A.tempo = 0; A.inPausa = false; } else A.inPausa = !A.inPausa; aggiorna(); nitida(A.inPausa); avvia(); } });
       barra.appendChild(bP);
       if (opz.ricomincia) barra.appendChild(el('button', { type: 'button', testo: '↺', title: tt(['Ricomincia', 'Restart']), 'aria-label': tt(['Ricomincia', 'Restart']), onclick: function () { opz.ricomincia(); A.finita = false; A.tempo = 0; A.inPausa = false; aggiorna(); avvia(); } }));
       var vel = [];
@@ -424,11 +433,12 @@
     function giro(ora) {
       A.giro = null;
       if (!puoGirare()) { A.prec = 0; primo(); return; }
+      if (A.prec && RI && c.getContext) RI.fotogramma(ora - A.prec);
       var dt = A.prec ? Math.min(0.05, (ora - A.prec) / 1000) : 1 / 60; A.prec = ora;
       var d = dt * A.velocita; A.tempo += d;
       var r;
       A.disegnato = true;
-      try { r = passo(d, A.tempo); } catch (e) { A.finita = true; aggiorna(); if (globale.console) console.error(e); return; }
+      try { r = passo(d, A.tempo); A.errori = 0; } catch (e) { rotto(e); return; }
       if (eT) eT.textContent = 't = ' + A.tempo.toFixed(1) + ' s';
       if (r === false) { A.finita = true; aggiorna(); return; }
       A.giro = globale.requestAnimationFrame(giro);
@@ -442,7 +452,9 @@
     /* se parte fuori schermo (o nascosta) il primo fotogramma si disegna comunque: chi scorre fino a li' non trova una tela vuota */
     function primo() { if (A.disegnato || !c.isConnected) return; A.disegnato = true; try { if (passo(0, 0) === false) { A.finita = true; aggiorna(); } } catch (e) { } }
     if (!A.giro) primo();
-    var ctl = { pausa: function () { A.inPausa = true; aggiorna(); }, riprendi: function () { A.inPausa = false; A.finita = false; aggiorna(); avvia(); }, ferma: function () { A.finita = true; aggiorna(); }, sveglia: function () { if (A.finita) { A.finita = false; A.tempo = 0; } aggiorna(); avvia(); }, stato: function () { return { pausa: A.inPausa, finita: A.finita, velocita: A.velocita, tempo: A.tempo, gira: !!A.giro }; }, barra: barra };
+    var ctl = { pausa: function () { A.inPausa = true; aggiorna(); }, riprendi: function () { A.inPausa = false; A.finita = false; aggiorna(); avvia(); }, ferma: function () { A.finita = true; aggiorna(); }, tela: c, sveglia: function () { if (A.finita) { A.finita = false; A.tempo = 0; } aggiorna(); avvia(); }, stato: function () { return { pausa: A.inPausa, finita: A.finita, velocita: A.velocita, tempo: A.tempo, gira: !!A.giro }; }, barra: barra };
+    /* le animazioni di tele tolte dalla pagina non si tengono: se tornano, le risveglia il loro osservatore */
+    if (animazioni.length > 60) animazioni = animazioni.filter(function (a) { return a.tela && a.tela.isConnected; });
     animazioni.push(ctl);
     return ctl;
   }
@@ -450,7 +462,7 @@
   if (globale.document && document.addEventListener) document.addEventListener('visibilitychange', function () { if (!document.hidden) animazioni.forEach(function (a) { var s = a.stato(); if (!s.pausa && !s.finita) a.riprendi(); }); });
   /* il pennello: una tela pulita della dimensione giusta, per chi disegna da se' */
   function pennello(c) {
-    var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), w = Math.max(280, c.clientWidth || (c.parentNode && c.parentNode.clientWidth) || 600), h = Math.round(w * c._rapporto);
+    var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr(0, 0, c._pieno) : Math.min(2, globale.devicePixelRatio || 1)), w = Math.max(280, c.clientWidth || (c.parentNode && c.parentNode.clientWidth) || 600), h = Math.round(w * c._rapporto);
     if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     var q = c.getContext('2d'); q.setTransform(dpr, 0, 0, dpr, 0, 0); q.fillStyle = '#081522'; q.fillRect(0, 0, w, h);
     return { q: q, W: w, H: h };

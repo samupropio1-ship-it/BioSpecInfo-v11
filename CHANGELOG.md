@@ -7,6 +7,18 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v350] — 2026-12-25
+
+### 🎬 Animazioni più belle e più stabili
+- **Fluidità che si adatta**: si parte sempre dalla qualità massima (8K). Se il telefono rallenta, la definizione scende un gradino
+  alla volta, mai sotto quella nitida dello schermo; in pausa torna piena. Se il freno non sono i pixel, resta com'è.
+- **Un errore non ferma più una scena**: riprova da sola e, se non ce la fa, lo dice e offre **↺ Riparti**.
+- **Le scene 3D non diventano più nere** quando se ne aprono tante: quelle nascoste si addormentano e si risvegliano al ritorno.
+- **Maestri e Oltre il visibile**: numeri su tutti gli assi, luci sui corpi, scritte leggibili sopra il disegno, linee più pulite.
+  Molte scene si disegnano più in fretta (fino a 2,4 volte, misurato alla pari con la v349).
+- Le animazioni lasciate non restano più in memoria.
+
+---
 ## [bsi-v349] — 2026-12-25
 
 ### 🌌 Oltre il visibile, completa

@@ -54,7 +54,7 @@ function vero(d, c) { att(d, true, !!c); }
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const cx = await b.newContext({ serviceWorkers: 'block', viewport: { width: 412, height: 915 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }), pg = await cx.newPage(), errs = [];
   pg.on('pageerror', e => errs.push(e.message.slice(0, 200)));
-  await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {} });
+  await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); localStorage.setItem('bsi-fluida', '0'); /* qui si misura la qualità piena; l'adattamento lo prova test_stabile */ } catch (e) {} });
   await pg.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
   await pg.waitForFunction(() => !!(window.BSIRisoluzione && window.BSIBioLab3D && window.BSISpectraLive && window.BSILab3D), null, { timeout: 60000 });
   const r = await pg.evaluate(async () => {
