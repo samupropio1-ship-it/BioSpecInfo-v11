@@ -41,7 +41,7 @@ const { chromium } = require('playwright-core');
 const RADICE = path.join(__dirname, '..', '..');
 const BASE = process.env.BSI_URL_BASE || 'http://127.0.0.1:8899/';
 const CHROME = process.env.BSI_CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
-const MINIMO = 90;
+const MINIMO = 89;   /* v351: la barra di sfisrel si controlla nella sezione Tempo, dove la scheda è andata */
 
 let ok = 0, ko = 0, eseguiti = 0;
 function att(d, atteso, avuto) {
@@ -139,7 +139,7 @@ function carica() {
   console.log('\n── Nel browser ──');
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   /* v237: sfisastro e' passata nel gruppo 🔭 Astrofisica (9) */
-  const SEZ = [[9, 'sfisastro', 5], [7, 'sfisrel', 4], [7, 'sfisfluidi', 4], [8, 'smatvett', 4], [4, 'schicinet', 4]];   /* v238: scheda 3D aggiunta (schicinet) */   /* v238: scheda 3D aggiunta (sfisrel, sfisfluidi, smatvett) */
+  const SEZ = [[9, 'sfisastro', 2], [7, 'sfisrel', 3], [7, 'sfisfluidi', 4], [8, 'smatvett', 4], [4, 'schicinet', 4]];   /* v238: scheda 3D aggiunta (schicinet) */   /* v238: scheda 3D aggiunta (sfisrel, sfisfluidi, smatvett) */
   for (const [nome, vp, ridotto] of [['schermo grande', { width: 1280, height: 900 }, false], ['telefono', { width: 390, height: 844 }, false], ['riduci movimento', { width: 1280, height: 900 }, true]]) {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: vp, reducedMotion: ridotto ? 'reduce' : 'no-preference' });
     const pg = await ctx.newPage(), errs = [];
@@ -164,10 +164,11 @@ function carica() {
         out[s] = { schede: sch.length, piene, tele, disegnate, avvisi, barre, barreOk };
       }
       /* il motore: pausa, velocita', fuori schermo — sul sistema solare */
-      document.querySelector('.nav-group-tab[data-group="9"]').click(); document.querySelector('.nav-btn[data-s="sfisastro"]').click(); await pausa(500);
-      const sa = document.getElementById('sfisastro'); sa.querySelectorAll('.bsiFX-schede button')[2].click(); await pausa(1500);
-      const pan = [...sa.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), bar = pan.querySelector('.bsiFX-anim'), tempo = () => +(/t = ([\d.]+)/.exec(bar.textContent) || [0, 0])[1];
-      const bott = [...bar.querySelectorAll('button')];
+      document.querySelector('.nav-group-tab[data-group="9"]').click(); BSIFisica.vai('sfisastro', 'Sistema solare'); await pausa(3500);   /* v351: unita a «Manovre» */
+      const sa = document.getElementById('sastroorbite');
+      const cerca = () => [...sa.querySelectorAll('.bsiFX-unita ~ div .bsiFX-anim')].find(x => x.offsetParent && x.querySelectorAll('button').length >= 7); for (let i = 0; i < 60 && !cerca(); i++) await pausa(200);
+      const bar = cerca(), pan = bar.closest('[role=tabpanel]'), tempo = () => +(/t = ([\d.]+)/.exec(bar.textContent) || [0, 0])[1];
+      bar.scrollIntoView({ block: 'center' }); await pausa(500); const bott = [...bar.querySelectorAll('button')];
       out.motore = { ridotto };
       if (ridotto) { out.motore.partePausa = bott[0].textContent === '▶'; const t0 = tempo(); await pausa(600); out.motore.fermo = tempo() === t0; bott[0].click(); await pausa(800); out.motore.avvia = tempo() > t0; }
       else {
@@ -175,7 +176,7 @@ function carica() {
         bott[0].click(); await pausa(200); const tp = tempo(); await pausa(800); out.motore.pausa = tempo() === tp; bott[0].click();
         bott[2].click(); await pausa(100); const q0 = tempo(); await pausa(1000); const lento = tempo() - q0; bott[6].click(); await pausa(100); const q1 = tempo(); await pausa(1000); const veloce = tempo() - q1; out.motore.velocita = [lento, veloce]; bott[4].click();
         /* fuori schermo: si porta la tela lontano con lo scorrimento e il tempo non avanza */
-        const spazio = document.createElement('div'); spazio.style.height = '6000px'; document.body.appendChild(spazio); window.scrollTo(0, document.body.scrollHeight); await pausa(500); const f0 = tempo(); await pausa(800); out.motore.fuori = tempo() === f0; spazio.remove(); window.scrollTo(0, 0); pan.scrollIntoView(); await pausa(800); out.motore.torna = tempo() > f0;
+        const spazio = document.createElement('div'); spazio.style.height = '6000px'; document.body.appendChild(spazio); window.scrollTo(0, document.body.scrollHeight); await pausa(500); const f0 = tempo(); await pausa(800); out.motore.fuori = tempo() === f0; spazio.remove(); window.scrollTo(0, 0); bar.scrollIntoView({ block: 'center' }); await pausa(800); out.motore.torna = tempo() > f0;
         out.sborda = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       }
       return out;
@@ -184,7 +185,7 @@ function carica() {
     if (!ridotto) for (const [, s, n] of SEZ) {
       const x = r[s];
       vero(s + ': ' + n + ' schede piene, nessun avviso, le tele disegnano', x && !x.manca && x.schede === n && x.piene === n && x.avvisi === 0 && x.disegnate === x.tele && x.tele > 0);
-      if (nome === 'schermo grande') vero(s + ': ogni animazione ha la barra completa con i nomi (' + x.barreOk + '/' + x.barre + ')', x.barre > 0 && x.barre === x.barreOk);
+      if (nome === 'schermo grande' && s !== 'sfisastro' && s !== 'sfisrel' /* v351: le sue animazioni ora stanno in Meccanica orbitale, Esopianeti e Cosmologia */) vero(s + ': ogni animazione ha la barra completa con i nomi (' + x.barreOk + '/' + x.barre + ')', x.barre > 0 && x.barre === x.barreOk);
     }
     if (nome === 'schermo grande') {
       vero('il tempo avanza', r.motore.avanza); vero('in pausa il tempo si ferma', r.motore.pausa);

@@ -103,12 +103,13 @@ function vicino(d, atteso, avuto, tol) { const e = Math.abs(avuto - atteso) / Ma
       const x = BSISpectraLive.calcolo.apriSezione('sastrooscura'); await pausa(600); o.aperta = x && x.id; o.nav = !!document.querySelector('.nav-btn[data-s="sastrooscura"]');
       const el = document.getElementById('sastrooscura'), schede = [...el.querySelectorAll('.bsiFX-schede button')]; o.schede = schede.length;
       for (const bt of schede) { bt.click(); for (let i = 0; i < 40 && /Caricamento/.test(el.innerText); i++) await pausa(250); await pausa(1200); o.tele.push([...el.querySelectorAll('canvas')].filter(c => c.offsetParent !== null && c.width > 100).length); o.sb = Math.max(o.sb, document.documentElement.scrollWidth - document.documentElement.clientWidth); o.strano = o.strano || (el.innerText.match(/.{0,20}(\bNaN\b|\bundefined\b|Infinity).{0,20}/) || [null])[0]; o.testi.push(el.innerText); }
-      o.rete = /troncata/.test(o.testi[0]) && /σ₈ = 0,811/.test(o.testi[0]); o.lente = /0,73″/.test(o.testi[1]) && /Immagini della sorgente/.test(o.testi[1]); o.ml = /Hezaveh/.test(o.testi[2]); o.rot = /229/.test(o.testi[3]); o.regia = /anello di Einstein|rete cosmica/.test(o.testi[4]);
+      o.rete = /troncata/.test(o.testi[0]) && /σ₈ = 0,811/.test(o.testi[0]); o.lente = /0,73″/.test(o.testi[1]) && /Immagini della sorgente/.test(o.testi[1]); o.ml = /Hezaveh/.test(o.testi[2]); o.regia = /anello di Einstein|rete cosmica/.test(o.testi[3]);
+      /* v351: le curve di rotazione stanno solo in «Galassie 3D» */ BSIFisica.vai('sastrooscura', 'Curve di rotazione'); for (let i = 0; i < 40; i++) { await pausa(250); const g = document.getElementById('sastrogal'); if (g.offsetParent && /kpc/.test(g.innerText) && /χ²/.test(g.innerText)) break; } o.rot = /χ² sulle osservazioni|χ²/.test(document.getElementById('sastrogal').innerText) && /km\/s/.test(document.getElementById('sastrogal').innerText);
       return o;
     });
-    vero(nome + ' · nella barra, si apre, 5 schede con le tele (' + r.tele.join(',') + ')', r.nav && r.aperta === 'sastrooscura' && r.schede === 5 && r.tele.every(k => k >= 1));
+    vero(nome + ' · nella barra, si apre, 4 schede con le tele (' + r.tele.join(',') + ')', r.nav && r.aperta === 'sastrooscura' && r.schede === 4 && r.tele.every(k => k >= 1));
     vero(nome + ' · la regia: la sequenza dalla rete alla lente con le sue fasi', r.regia);
-    vero(nome + ' · i testi: rete troncata con σ₈, lente con θ_E vero, apprendimento con la fonte, rotazione con la misura del Sole', r.rete && r.lente && r.ml && r.rot);
+    vero(nome + ' · i testi: rete troncata con σ₈, lente con θ_E vero, apprendimento con la fonte, curve di rotazione in Galassie con il confronto alle osservazioni', r.rete && r.lente && r.ml && r.rot);
     att(nome + ' · non sborda e non mostra valori mancanti', '0 null', r.sb + ' ' + r.strano);
     att(nome + ' · nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e2 => console.log('      ! ' + e2));
     await cx.close();

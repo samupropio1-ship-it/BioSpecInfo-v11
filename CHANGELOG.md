@@ -7,6 +7,20 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v351] — 2026-12-25
+
+### 📸 Luce vera nelle scene 3D
+- Le scene del laboratorio hanno uno **studio fotografico**: riflessi nei materiali, ombre portate, fondale che raccoglie la luce.
+- **Da ferme diventano fotografie**: si sommano fino a 96 pose con la luce che si sposta, e compaiono penombre e angoli scuri veri.
+- Sfere lisce, orbitali Hartree-Fock lisci (normali dal gradiente della funzione d'onda). Stelle e pianeti, che hanno luci proprie, restano com'erano.
+- **Doppio pendolo** rifatto in acciaio e ottone, con il gemello di vetro, il grafico della distanza e l'esponente di Lyapunov.
+
+### 🧹 Niente doppioni
+- **15 schede doppie** tolte o unite e una sezione in meno (Costanti): ogni argomento ha una casa sola, e dalle altre sezioni un rimando la apre.
+- Nulla di unico è andato perso: blenda, fluorite e perovskite in Cristallografia, i pianeti veri nel Transito, i modelli cosmologici
+  nell'Espansione, i segnali dei gemelli nel Tempo, gli altri sistemi π in Inorganica quantistica.
+
+---
 ## [bsi-v350] — 2026-12-25
 
 ### 🎬 Animazioni più belle e più stabili

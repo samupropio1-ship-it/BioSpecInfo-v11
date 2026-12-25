@@ -25,7 +25,7 @@
     if (ren.__studio) return ren.__studio; var s = new T.Scene(), M = function (c, k) { return new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }); };
     var st = new T.Mesh(new T.SphereGeometry(20, 24, 16), M(0x33404f, 1)); s.add(st);
     function pan(x, y, z, w, h, c, k) { var p = new T.Mesh(new T.PlaneGeometry(w, h), M(c, k)); p.position.set(x, y, z); p.lookAt(0, 0, 0); s.add(p); }
-    pan(6, 7, 11, 9, 6, 0xfff4e4, 4.2); pan(-12, 3, 4, 5, 11, 0xa9ccff, 2.2); pan(2, -13, 5, 14, 6, 0xffffff, 1.9); pan(0, 0, 14, 7, 7, 0xffffff, 2.2); pan(0, 0, -12, 26, 26, 0x2a3442, 1);
+    pan(6, 7, 11, 9, 6, 0xfff4e4, 4.2); pan(-12, 3, 4, 5, 11, 0xa9ccff, 1.6); pan(2, -13, 5, 14, 6, 0xe8f0ff, 0.95); pan(0, 0, 14, 7, 7, 0xffffff, 2.2); pan(0, 0, -12, 26, 26, 0x2a3442, 1);
     var P = new T.PMREMGenerator(ren), rt = P.fromScene(s, 0.03); P.dispose(); s.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); ren.__studio = rt.texture; return rt.texture;
   }
   var VP = 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
@@ -43,7 +43,7 @@
     S.radice.traverseVisible(function (o) {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m) return;
       var lit = m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial, pieno = lit && m.depthWrite && m.blending === T.NormalBlending && !m.wireframe && (!m.transparent || m.opacity > 0.8);
-      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && (pieno || m.opacity > 0.5); if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : 0.5; if (pieno && m.side === T.FrontSide && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!pieno) return; solidi++;
+      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && !m.isMeshLambertMaterial && (pieno || m.opacity > 0.5); /* i materiali Lambert applicherebbero l'ombra anche alle luci che non la fanno: resterebbero neri */ if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : 0.5; if (pieno && o.geometry.type === 'SphereGeometry' && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!pieno) return; solidi++;
       var q = o.geometry = liscia(T, o); if (!q.boundingBox) q.computeBoundingBox(); if (o.isInstancedMesh) { for (var i = 0; i < o.count; i += Math.max(1, o.count >> 7)) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); b.copy(q.boundingBox).applyMatrix4(M); if (isFinite(b.min.x + b.max.x)) B.union(b); } } else { b.copy(q.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) B.union(b); }
     });
     if (!solidi || B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
@@ -83,7 +83,7 @@
   Realismo.prototype.bersagli = function () {
     var S = this.S, T = S.T, c = S.ren.domElement, w = c.clientWidth, h = c.clientHeight, k = Math.min(2, Math.max(1, g.devicePixelRatio || 1), 2200 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); if (this.p && this.p.width === w && this.p.height === h) return; this.libera();
     var tipo = S.ren.capabilities.isWebGL2 && S.ren.extensions.has('EXT_color_buffer_float') ? T.FloatType : T.HalfFloatType, f = T.LinearFilter, o = { minFilter: f, magFilter: f, format: T.RGBAFormat, depthBuffer: false }; if (tipo === T.FloatType && !S.ren.extensions.has('OES_texture_float_linear')) tipo = T.HalfFloatType; o.type = tipo;
-    this.p = new T.WebGLRenderTarget(w, h, { minFilter: f, magFilter: f, format: T.RGBAFormat }); this.a = new T.WebGLRenderTarget(w, h, o); this.b = new T.WebGLRenderTarget(w, h, o);
+    this.p = new T.WebGLRenderTarget(w, h, { minFilter: f, magFilter: f, format: T.RGBAFormat, stencilBuffer: true }); /* con lo stencil la profondità è a 24 bit, senza a 16 */ this.a = new T.WebGLRenderTarget(w, h, o); this.b = new T.WebGLRenderTarget(w, h, o);
     if (!this.q) { this.qs = new T.Scene(); this.qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.m = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: 'uniform sampler2D a, b; uniform float k; varying vec2 v; void main(){ gl_FragColor = vec4(mix(texture2D(a, v).rgb, texture2D(b, v).rgb, k), 1.); }', uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, depthTest: false, depthWrite: false }); this.q = new T.Mesh(new T.PlaneGeometry(2, 2), this.m); this.q.frustumCulled = false; this.qs.add(this.q); }
   };
   Realismo.prototype.passa = function (a, b, k, dest) { var r = this.S.ren, u = this.m.uniforms; u.a.value = a; u.b.value = b; u.k.value = k; r.setRenderTarget(dest); r.render(this.qs, this.qc); };

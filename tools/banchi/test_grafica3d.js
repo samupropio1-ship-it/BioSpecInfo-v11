@@ -202,8 +202,8 @@ function carica() {
     });
     console.log('── ' + nome + ' ──');
     if (r.manca) { att('il pulsante del Laboratorio 3D esiste', true, false); await ctx.close(); continue; }
-    att('cinque schede', 5, r.schede);
-    const NOMI = ['superfici', 'orbitali', 'moti', 'cristalli', 'campi'];
+    att('due schede (superfici, orbitali e cristalli stanno nelle loro sezioni, v351)', 2, r.schede);
+    const NOMI = ['moti', 'campi'];
     r.tab.forEach(x => {
       if (x.nessunaScena) { att(NOMI[x.i] + ': la scena 3D si crea', true, false); console.log('      ' + x.testo); return; }
       vero(NOMI[x.i] + ': la scena disegna (' + x.px + ' pixel non di sfondo)', x.px > 300);
@@ -214,8 +214,6 @@ function carica() {
       }
     });
     if (nome === 'schermo grande') {
-      vero('superfici: trovati due minimi e una sella di x⁴ + y⁴ − 4xy', /minimo[\s\S]*minimo[\s\S]*sella|sella[\s\S]*minimo[\s\S]*minimo/.test(r.tab[0].info));
-      vero('cristalli: NaCl mostra Z = 4 e coordinazione 6 : 6', /Z = 4[\s\S]*6 : 6/.test(r.tab[3].info));
       vero('la rotazione automatica fa avanzare la vista', r.autorot);
     } else att('a 390 px niente sborda', 0, r.sborda);
     att('nessun errore JavaScript', 0, err.length);

@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**150 benches**, grouped by what they demonstrate.
+**151 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -335,6 +335,8 @@ existed before v238.
 **`test_scoperte` (v345).** The 45 simulated discoveries: about 80 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+
+**`test_unici` — 23 checks (v351).** No repeated card name, every removed card has a link that opens the right one, transferred crystals and exoplanets with verified numbers, a single double pendulum; in the 3D scenes the shadow on the right side, the photograph converging, scenes with their own lights untouched.
 
 **`test_stabile` — 24 checks (v350).** The smoothness governor with a fake clock (fast, slow, very slow phone, bottleneck other than pixels); a scene that fails once goes on, one that always fails says so and restarts; 14 3D scenes with 8 awake and one being woken up; 96 openings without piling up animations.
 

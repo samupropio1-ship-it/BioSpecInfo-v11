@@ -242,7 +242,7 @@
         cb.nuovo = function () {
           R = reticolo3D(st.L, true, 11); attesa = 30;
           if (mesh) { S.radice.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
-          mesh = new T.InstancedMesh(new T.BoxGeometry(0.82, 0.82, 0.82), new T.MeshLambertMaterial(), st.L * st.L * st.L);
+          mesh = new T.InstancedMesh(new T.BoxGeometry(0.82, 0.82, 0.82), new T.MeshStandardMaterial({ roughness: 0.62, metalness: 0 }), st.L * st.L * st.L);
           mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
           for (var i = 0; i < R.s.length; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1));
           S.aggiungi(mesh); disegna(); S.inquadra(st.L * 2.7, -0.75, 1.1);

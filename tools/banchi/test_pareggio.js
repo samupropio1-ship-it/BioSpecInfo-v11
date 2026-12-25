@@ -51,7 +51,7 @@ const SEZ = [
   ['verifica-smattopo.js', 'smattopo', 8, 5], ['verifica-smatalgebra.js', 'smatalgebra', 8, 4],
   ['verifica-smatgiochi.js', 'smatgiochi', 8, 4], ['verifica-smatlogica.js', 'smatlogica', 8, 4],
   ['verifica-smatinfer.js', 'smatinfer', 8, 4], ['verifica-smatnoneucl.js', 'smatnoneucl', 8, 4],
-  ['verifica-sfispart.js', 'sfispart', 7, 5], ['verifica-sfisanalitica.js', 'sfisanalitica', 7, 4],  /* v238: scheda 3D aggiunta in sfispart (rivelatore) */
+  ['verifica-sfispart.js', 'sfispart', 7, 5], ['verifica-sfisanalitica.js', 'sfisanalitica', 7, 3],  /* v238: scheda 3D aggiunta in sfispart (rivelatore) */
   ['verifica-sfislaser.js', 'sfislaser', 7, 5], ['verifica-sfisclima.js', 'sfisclima', 7, 4]
 ];
 

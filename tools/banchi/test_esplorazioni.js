@@ -151,7 +151,7 @@ function carica() {
   /* ── nel browser ─────────────────────────────────────────────────────── */
   console.log('\n── Nel browser ──');
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
-  const SEZ = [[8, 'smatprob', 5], [8, 'smatvis', 4], [7, 'sfisem', 5], [7, 'sfissuono', 4], [7, 'sfissolido', 5], [4, 'schidist', 3], [4, 'schivolt', 2]];   /* v238: scheda 3D aggiunta (smatprob, sfisem, sfissolido) */
+  const SEZ = [[8, 'smatprob', 5], [8, 'smatvis', 2], [7, 'sfisem', 5], [7, 'sfissuono', 4], [7, 'sfissolido', 5], [4, 'schidist', 3], [4, 'schivolt', 2]];   /* v238: scheda 3D aggiunta (smatprob, sfisem, sfissolido) */
   for (const [nome, vp] of [['schermo grande', { width: 1280, height: 900 }], ['telefono', { width: 390, height: 844 }]]) {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: vp });
     const pg = await ctx.newPage(), errs = [];
@@ -176,7 +176,7 @@ function carica() {
       }
       /* una figura disegnata a mano viene ricostruita dagli epicicli */
       document.querySelector('.nav-group-tab[data-group="8"]').click(); document.querySelector('.nav-btn[data-s="smatvis"]').click(); await pausa(400);
-      const sv = document.getElementById('smatvis'); sv.querySelectorAll('.bsiFX-schede button')[1].click(); await pausa(600);
+      const sv = document.getElementById('smatvis'); sv.querySelectorAll('.bsiFX-schede button')[0].click(); await pausa(600);
       const pv = [...sv.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), sel = pv.querySelector('select'); sel.value = 'mano'; sel.dispatchEvent(new Event('change'));
       const cv = pv.querySelector('canvas'), rc = cv.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
       cv.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 3, clientX: cx + 80, clientY: cy, bubbles: true }));

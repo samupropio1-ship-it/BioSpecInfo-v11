@@ -61,8 +61,8 @@ function vicino(a, b, tol) { return Math.abs(a - b) <= tol; }
     const sec = document.getElementById('sfiscaos');
     const vis = sec && getComputedStyle(sec).display !== 'none';
     const cv = sec && sec.querySelector('canvas');
-    let host = null; sec.querySelectorAll('*').forEach(e => { if (e._statoCaos) host = e; });
-    const st = host && host._statoCaos; let lines = 0; if (st && st.S && st.S.radice) st.S.radice.traverse(o => { if (o.isLine) lines++; });
+    let host = null; sec.querySelectorAll('*').forEach(e => { if (e._scena) host = host || e; });   /* v351: la scheda completa, con Lorenz e Rössler */
+    const S = host && host._scena; let lines = 0; if (S && S.radice) S.radice.traverse(o => { if (o.isLine && !o.isLineSegments && o.geometry.attributes.position.count > 100) lines++; });
     return { vis, hasCanvas: !!cv, cvArea: cv ? cv.width * cv.height : 0, lines, schede: sec ? sec.querySelectorAll('.bsiFX-schede button').length : 0, sb: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   });
   vero('la sezione si apre ed è visibile', ui.vis);
