@@ -7,6 +7,28 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v346] — 2026-12-25
+
+### 🖥 PowerPoint, quasi tutto
+- **Grafici** ridisegnati dai numeri salvati nel file: colonne, barre, linee, aree (anche in pila e al 100 %), torta, ciambella,
+  dispersione, bolle, radar, assi logaritmici, secondo asse, barre d'errore, tendenza lineare con equazione e R². I 3D sono in piano.
+- **SmartArt**, **formule** di Office (frazioni, radici, sommatorie, matrici), **sfumature**, una ventina di forme in più.
+- **Immagini EMF e WMF**: le strutture di ChemDraw e le formule di MathType ora si vedono.
+- **Comparse a clic**: gli elementi entrano, si spostano ed escono come nella presentazione; **Mostra tutto** le salta.
+- **📝 Note** del relatore sotto la diapositiva.
+- Restano fuori video, immagini TIFF, transizioni, ombre e pochi grafici rari: quando manca un elemento, l'app lo dice.
+- Corretto: il testo bianco sulle forme colorate veniva ricolorato dal correttore di contrasto dell'app.
+### 📘 17 approfondimenti nuovi, 12 con il grafico vivo
+- **Analitica**: regressione pesata, Kolmogorov–Smirnov e Lilliefors, lampada a catodo cavo, tampone di ionizzazione, carica da
+  due picchi ESI, SPME, elettrodi ionoselettivi, gradiente in HPLC, voltammetria a impulsi, luce parassita.
+- **Organica**: Julia e Julia–Kocienski, enammine di Stork, dal Pd(II) al Pd(0), Sonogashira e il rame, alogenuri alchilici nei
+  coupling, terpeni, numero di iodio e di saponificazione.
+- Corretto: «Fe³⁺/Fe²⁺ in KCl, +0,44 V vs SCE». Ora c'è il valore standard, e si dice che quello formale dipende dall'acido.
+### ✍️ Lettore di grafia
+- Raddrizzando una pagina storta il testo vicino ai margini non si taglia più. La preparazione dell'immagine è stata provata
+  anche su pagine scritte a mano vere; la trascrizione dipende dal modello scelto in Spectra e va sempre riletta.
+
+---
 ## [bsi-v345] — 2026-12-25
 
 ### 🧠 I maestri: le scoperte, rifatte dal vivo

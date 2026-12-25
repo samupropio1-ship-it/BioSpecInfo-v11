@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v345` |
+| **Version described** | `bsi-v346` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -336,9 +336,9 @@ existed before v238.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
-**`test_slide` — 32 checks (v344).** No paragraph or formula lost in section slides; a real .pptx (`dati/prova.pptx`) and a PDF opened, browsed and reopened after reloading; broken files and old formats explained; handwriting reader on tilted, shaded pages with known angle and line count, with a simulated model: no image leaves the bench.
+**`test_slide` — 49 checks (v344, v346).** No paragraph or formula lost in section slides; a real .pptx (`dati/prova.pptx`) and a PDF opened, browsed and reopened after reloading; broken files and old formats explained; handwriting reader on tilted, shaded pages with known angle and line count, with a simulated model: no image leaves the bench. `dati/avanzata.pptx`: every column and slice value against the file, proportional heights, recomputed linear trend, EMF and WMF produced by LibreOffice, equations, SmartArt, notes, six click animations.
 
-**`test_corsi` — 52 checks (v343).** 99 calculus exercises with known answers (series, limits, single, double and triple integrals, extrema, differential forms) against the solver; the 64 in-depth cards (completeness, two languages, quizzes, sources) with 17 recomputed results; the v343 fixes, so they do not come back.
+**`test_corsi` — 66 checks (v343, v346).** 99 calculus exercises with known answers (series, limits, single, double and triple integrals, extrema, differential forms) against the solver; the 81 in-depth cards (completeness, two languages, quizzes, sources) with 31 recomputed results; the v343 fixes, so they do not come back.
 
 **`test_vivi` — 159 checks (v342, extended in v343).** Twenty-one animated mechanisms counted electron by electron (octet, total charge, m/z) and compared as molecules with RDKit; isotope patterns, FID, exchange and magnetic sector against hand-computed values; 37 topicity exercises with known answers; ring current and coupled vibrations against analytic limits; **241 drug structures compared by InChIKey with those verified on ChEMBL**, skeleton and stereochemistry; the universe shapes (C₆₀, 3d_z², non-empty groups).
 
@@ -1083,7 +1083,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 875 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 878 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1103,4 +1103,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v345`._
+_Document updated to version `bsi-v346`._

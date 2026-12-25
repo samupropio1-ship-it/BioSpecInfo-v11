@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v345` |
+| **Versione descritta** | `bsi-v346` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -350,9 +350,9 @@ controlli già presenti prima della v238.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
-**`test_slide` — 32 controlli (v344).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco.
+**`test_slide` — 49 controlli (v344, v346).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco. `dati/avanzata.pptx`: i valori di ogni colonna e spicchio contro quelli del file, altezze proporzionali, tendenza lineare ricalcolata, EMF e WMF prodotti da LibreOffice, formule, SmartArt, note, sei comparse a clic.
 
-**`test_corsi` — 52 controlli (v343).** 99 esercizi di analisi con risposta nota (serie, limiti, integrali semplici, doppi e tripli, estremi, forme differenziali) contro il risolutore; le 64 schede di approfondimento (completezza, due lingue, quiz, fonti) con 17 conti rifatti; le correzioni di v343 che non devono tornare indietro.
+**`test_corsi` — 66 controlli (v343, v346).** 99 esercizi di analisi con risposta nota (serie, limiti, integrali semplici, doppi e tripli, estremi, forme differenziali) contro il risolutore; le 81 schede di approfondimento (completezza, due lingue, quiz, fonti) con 31 conti rifatti; le correzioni di v343 che non devono tornare indietro.
 
 **`test_vivi` — 159 controlli (v342, ampliato in v343).** Ventuno meccanismi animati contati elettrone per elettrone (ottetto, carica totale, m/z) e confrontati come molecole con RDKit; pattern isotopici, FID, scambio e settore magnetico contro valori fatti a mano; 37 esercizi di topicità con risposta nota; corrente d’anello e vibrazioni accoppiate contro limiti analitici; **241 strutture di farmaci confrontate per InChIKey con quelle verificate su ChEMBL**, scheletro e stereochimica; le forme dell’universo (C₆₀, 3d_z², gruppi non vuoti).
 
@@ -1109,7 +1109,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 875 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 878 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1129,4 +1129,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v345`._
+_Documento aggiornato alla versione `bsi-v346`._
