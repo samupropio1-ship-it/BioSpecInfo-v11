@@ -46,6 +46,7 @@
     '.bsiFX{color:#dbe6f2;font-family:var(--font,system-ui);max-width:1100px;margin:0 auto}',
     '.bsiFX-tit{font-size:1.35rem;font-weight:800;color:#e6fffb;margin:4px 0 2px}',
     '.bsiFX-sotto{font-size:.88rem;color:#9fb1c6;line-height:1.55;margin-bottom:12px}',
+    '.bsiFX-rimandi{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-4px 0 12px;font-size:.8rem;color:#9fb1c6}.bsiFX-rimandi button{border:1px dashed #33507a;background:none;color:#9ec5ff;border-radius:14px;padding:5px 11px;font:inherit;font-weight:600;cursor:pointer;min-height:32px}.bsiFX-unita{margin:22px 0 8px;padding-top:14px;border-top:1px solid #1a3050;font-size:1rem;color:#e6fffb}',
     '.bsiFX-schede{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}',
     '.bsiFX-schede button{border:1px solid #1a3050;background:#0a1628;color:#c9d3df;border-radius:16px;padding:6px 12px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;min-height:34px}',
     '.bsiFX-schede button.on{border-color:#5eead4;color:#5eead4;background:rgba(94,234,212,.10)}',
@@ -349,7 +350,10 @@
     radice.appendChild(el('div', { 'class': 'section-title bsiFX-tit', testo: tt(d.titolo) }));
     if (d.sotto) radice.appendChild(el('div', { 'class': 'bsiFX-sotto', testo: tt(d.sotto) }));
     var barra = el('div', { 'class': 'bsiFX-schede', role: 'tablist' }), corpo = el('div');
-    radice.appendChild(barra); radice.appendChild(corpo);
+    radice.appendChild(barra);
+    /* le schede che ora vivono altrove (bsi-unici.js): un rimando che le apre */
+    if (d.rimandi && d.rimandi.length) { var rm = el('div', { 'class': 'bsiFX-rimandi' }, [el('span', { testo: tt(['Sullo stesso tema: ', 'On the same topic: ']) })]); d.rimandi.forEach(function (r) { rm.appendChild(el('button', { type: 'button', testo: tt(r.nome) + ' ↗', title: tt(['Apre ', 'Opens ']) + tt(r.scheda), onclick: function () { globale.BSIFisica.vai(r.sez, r.scheda[0]); } })); }); radice.appendChild(rm); }
+    radice.appendChild(corpo);
     var costruite = {};
     d.ridisegna = [];
     function mostra(k) {
@@ -474,6 +478,7 @@
     sezioni: function () { return Object.keys(sezioni); },
     /* le schede di una sezione: chi vuole mostrarne una altrove la costruisce in un suo riquadro (bsi-oltre.js) */
     schede: function (id) { return sezioni[id] ? sezioni[id].schede : []; },
+    dati: function (id) { return sezioni[id] || null; },
     calcolo: calcolo,
     t: t, tt: tt, el: el, stile: stile, cursore: cursore, scelta: scelta, bottone: bottone,
     tela: tela, grafico: grafico, fmt: fmt, alRidimensiona: alRidimensiona, anima: anima, pennello: pennello, animazioni: function () { return animazioni.length; }

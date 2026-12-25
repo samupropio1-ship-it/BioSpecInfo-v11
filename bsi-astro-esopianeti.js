@@ -337,12 +337,15 @@
   function schedaTransito(pan, S, destra) {
     var T = S.T, st = { k: 0.1, aRs: 10, inc: 89, u1: 0.45, u2: 0.2, P: 3.5, pausa: false, vel: 1, fase: -0.06 };
     var info = nota(pan);
-    F.cursore(pan, ['R_p/R_s = k', 'R_p/R_s = k'], 0.01, 0.3, 0.005, st.k, function (v) { st.k = v; costruisci(); }, function (v) { return v.toFixed(3); });
-    F.cursore(pan, ['a/R_s', 'a/R_s'], 3, 40, 0.5, st.aRs, function (v) { st.aRs = v; costruisci(); }, function (v) { return v.toFixed(1); });
-    F.cursore(pan, ['Inclinazione i (°)', 'Inclination i (°)'], 80, 90, 0.05, st.inc, function (v) { st.inc = v; costruisci(); }, function (v) { return v.toFixed(2); });
+    /* pianeti veri (dalla scheda di Astrofisica, v351): k, a/R_s e inclinazione ricavati da raggi, masse, periodo e parametro d'impatto */
+    var VERI = [['HD 209458 b', 1.15, 1.2, 15.5, 3.5247, 0.5], ['TRAPPIST-1 e', 0.0898, 0.1192, 0.92, 6.0996, 0.2], [t('La Terra vista da lontano', 'The Earth from afar'), 1, 1, 1, 365.25, 0]], cu = {}, bV = F.el('div'); pan.appendChild(bV);
+    VERI.forEach(function (v) { F.bottone(bV, [v[0], v[0]], function () { var a = Math.cbrt(1.32712440018e20 * v[1] * Math.pow(v[4] * 86400, 2) / (4 * Math.PI * Math.PI)) / (v[2] * 6.957e8), N = { k: v[3] * 6.371e6 / (v[2] * 6.957e8), aRs: a, inc: Math.acos(v[5] / a) * 180 / Math.PI, P: v[4] }; Object.keys(N).forEach(function (x) { cu[x].value = N[x]; cu[x].dispatchEvent(new Event('input')); }); S.inquadra(Math.min(st.aRs, 60) * 0.9 + 8, -Math.PI / 2, Math.PI / 2); }); });
+    cu.k = F.cursore(pan, ['R_p/R_s = k', 'R_p/R_s = k'], 0.005, 0.3, 0.0005, st.k, function (v) { st.k = v; costruisci(); }, function (v) { return v.toFixed(3); });
+    cu.aRs = F.cursore(pan, ['a/R_s', 'a/R_s'], 3, 220, 0.1, st.aRs, function (v) { st.aRs = v; costruisci(); }, function (v) { return v.toFixed(1); });
+    cu.inc = F.cursore(pan, ['Inclinazione i (°)', 'Inclination i (°)'], 80, 90, 0.01, st.inc, function (v) { st.inc = v; costruisci(); }, function (v) { return v.toFixed(2); });
     F.cursore(pan, ['Oscuramento u₁', 'Limb darkening u₁'], 0, 0.7, 0.01, st.u1, function (v) { st.u1 = v; costruisci(); }, function (v) { return v.toFixed(2); });
     F.cursore(pan, ['Oscuramento u₂', 'Limb darkening u₂'], -0.3, 0.3, 0.01, st.u2, function (v) { st.u2 = v; costruisci(); }, function (v) { return v.toFixed(2); });
-    F.cursore(pan, ['Periodo P (giorni)', 'Period P (days)'], 0.5, 50, 0.1, st.P, function (v) { st.P = v; costruisci(); }, function (v) { return v.toFixed(1); });
+    cu.P = F.cursore(pan, ['Periodo P (giorni)', 'Period P (days)'], 0.5, 400, 0.01, st.P, function (v) { st.P = v; costruisci(); }, function (v) { return v.toFixed(1); });
     var vista = F.el('div'); pan.appendChild(vista);
     F.bottone(vista, ['Vista dell’osservatore', 'Observer’s view'], function () { S.inquadra(st.aRs * 0.9 + 8, -Math.PI / 2, Math.PI / 2); });
     F.bottone(vista, ['Vista dall’alto', 'Top view'], function () { S.inquadra(st.aRs * 1.6 + 6, -0.6, 0.35); });

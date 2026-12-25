@@ -313,6 +313,8 @@
     if (!opz.senzaOr) c.Or = F.cursore(pan, ['log₁₀ Ω_r (radiazione)', 'log₁₀ Ω_r (radiation)'], -5, -2, 0.01, Math.log10(p.Or), function (v) { p.Or = Math.pow(10, v); cambia(); }, function (v) { return v.toFixed(2); });
     c.H0 = F.cursore(pan, ['H₀ (km/s/Mpc)', 'H₀ (km/s/Mpc)'], 50, 90, 0.1, p.H0, function (v) { p.H0 = v; cambia(); }, function (v) { return v.toFixed(1); });
     F.bottone(pan, ['Valori di Planck 2018', 'Planck 2018 values'], function () { p.Om = PLANCK.Om; p.OL = PLANCK.OL; p.Or = PLANCK.Or; p.H0 = PLANCK.H0; ['Om', 'OL', 'H0'].forEach(function (k) { c[k].value = p[k]; c[k].dispatchEvent(new Event('input')); }); if (c.Or) { c.Or.value = Math.log10(p.Or); c.Or.dispatchEvent(new Event('input')); } cambia(); });
+    /* i modelli di riferimento (dalla scheda di Astrofisica, v351) */
+    [[['Einstein–de Sitter', 'Einstein–de Sitter'], 1, 0], [['aperto, solo materia', 'open, matter only'], 0.3, 0], [['chiuso (Ω = 1,5)', 'closed (Ω = 1.5)'], 1.5, 0], [['quasi solo Λ', 'almost only Λ'], 0.05, 0.95]].forEach(function (M) { if (M[1] > +c.Om.max) return; F.bottone(pan, M[0], function () { p.Om = M[1]; p.OL = M[2]; ['Om', 'OL'].forEach(function (k) { c[k].value = p[k]; c[k].dispatchEvent(new Event('input')); }); }); });
     return c;
   }
   function copia(p) { return { Om: p.Om, OL: p.OL, Or: p.Or, H0: p.H0 }; }

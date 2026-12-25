@@ -291,7 +291,7 @@
       { nome: ['Fourier: FID → spettro', 'Fourier: FID → spectrum'], costruisci: schedaFourier },
       { nome: ['Hückel', 'Hückel'], costruisci: schedaHuckel },
       { nome: ['Cinetiche (RK4)', 'Kinetics (RK4)'], costruisci: schedaCinetica },
-      { nome: ['Minimi quadrati', 'Least squares'], costruisci: schedaFit }
+      { nome: ['Retta di Arrhenius', 'Arrhenius line'], costruisci: schedaFit }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

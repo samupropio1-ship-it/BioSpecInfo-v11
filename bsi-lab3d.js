@@ -737,7 +737,7 @@
       { nome: ['⚛️ Orbitali', '⚛️ Orbitals'], costruisci: scheda(schedaOrbitali) },
       { nome: ['🌀 Moti nello spazio', '🌀 Motion in space'], costruisci: scheda(schedaMoti) },
       { nome: ['💎 Cristalli', '💎 Crystals'], costruisci: scheda(schedaCristalli) },
-      { nome: ['🧲 Campi', '🧲 Fields'], costruisci: scheda(schedaCampi) }
+      { nome: ['🧲 Linee di campo', '🧲 Field lines'], costruisci: scheda(schedaCampi) }
     ]
   });
   /* il motore e i pezzi comuni, per le altre sezioni che vogliono una vista 3D (geometria analitica) */

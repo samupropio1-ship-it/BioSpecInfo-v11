@@ -20,7 +20,7 @@
   function apriSezione(id) { var L = g.BSISpectraLive; if (L && L.calcolo && L.calcolo.apriSezione) L.calcolo.apriSezione(id); else { var b = D.querySelector('.nav-btn[data-s="' + id + '"]'); if (b) b.click(); } }
   function chiudiTutto() { if (g.BSISlide) g.BSISlide.chiudi(); if (g.BSITeoria) g.BSITeoria.chiudi(true); M.chiudi(); }
   /** apre la sezione e la scheda il cui nome comincia con `ini` */
-  function vai(sez, ini) { chiudiTutto(); apriSezione(sez); if (!ini) return; var n = 0; (function prova() { var s = D.getElementById(sez), b = s && [].filter.call(s.querySelectorAll('.bsiFX-schede button'), function (x) { return x.textContent.replace(/\uFE0F/g, '').trim().indexOf(ini) === 0; })[0]; if (b) { b.click(); b.scrollIntoView({ block: 'center' }); } else if (n++ < 25) setTimeout(prova, 200); })(); }
+  function vai(sez, ini) { var dv = g.BSIFisica && g.BSIFisica.dove ? g.BSIFisica.dove(sez, ini) : null; if (dv && dv[0] !== sez) { sez = dv[0]; ini = dv[1].replace(/\uFE0F/g, ''); } chiudiTutto(); apriSezione(sez); if (!ini) return; var n = 0; (function prova() { var s = D.getElementById(sez), b = s && [].filter.call(s.querySelectorAll('.bsiFX-schede button'), function (x) { return x.textContent.replace(/\uFE0F/g, '').trim().indexOf(ini) === 0; })[0]; if (b) { b.click(); b.scrollIntoView({ block: 'center' }); } else if (n++ < 25) setTimeout(prova, 200); })(); }
   function monta(x, div) { if (x.tm != null) { (x.id === 'thorne' ? [2, 1] : [x.tm]).forEach(function (i) { var T = g.BSITempoMaestri && g.BSITempoMaestri[i]; if (T) { var d = el('div', { 'class': 'bsiFX' }); d.appendChild(el('h4', { testo: tt(T.nome) })); div.appendChild(d); T.costruisci(d); } }); return true; } return !!SC.monta(x.id, div); }
 
   function stile() {

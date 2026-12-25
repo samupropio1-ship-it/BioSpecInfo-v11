@@ -89,10 +89,10 @@
     loadSimulation: async function (sceneType, params) {
       var id = SCENE[sceneType] || (typeof sceneType === 'string' && /^s[a-z0-9]{2,30}$/.test(sceneType) ? sceneType : '');
       if (!id || !D.querySelector('.nav-btn[data-s="' + id + '"]')) return { ok: false, errore: t('scena sconosciuta: ', 'unknown scene: ') + sceneType };
+      var sch = (params && params.scheda) || SCHEDA_DI[sceneType], dv = sch && g.BSIFisica && g.BSIFisica.dove ? g.BSIFisica.dove(id, sch) : null; if (dv && dv[0] !== id) { id = dv[0]; sch = dv[1]; }   /* v351: la scheda può aver cambiato casa */
       var L = g.BSISpectraLive;
       if (L && L.calcolo && L.calcolo.apriSezione) L.calcolo.apriSezione(id); else if (typeof g.goSection === 'function') g.goSection(id);
       await pausa(500);
-      var sch = (params && params.scheda) || SCHEDA_DI[sceneType];
       if (sch) { var sez = D.getElementById(id), k = norm(sch), b = sez && [].slice.call(sez.querySelectorAll('.bsiFX-schede button')).filter(function (x) { return norm(x.textContent).indexOf(k) >= 0; })[0]; if (b) { b.click(); await pausa(500); } }
       var resto = {}; Object.keys(params || {}).forEach(function (k2) { if (k2 !== 'scheda') resto[k2] = params[k2]; });
       var r = Motore.updateParameters(resto);

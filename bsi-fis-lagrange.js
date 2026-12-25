@@ -98,85 +98,67 @@
   /* ═══ GRAFICA ══════════════════════════════════════════════════════════ */
   function L3() { return globale.BSILab3D; }
 
+  /* Il doppio pendolo (v351): uno solo in tutta l'app. In acciaio e ottone, con il gemello di vetro
+     partito quasi uguale, la distanza fra i due e l'esponente di Lyapunov misurato mentre girano. */
   function schedaDoppio(div) {
-    var griglia = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
+    var griglia = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div', { style: 'min-width:0' });
     griglia.appendChild(pan); griglia.appendChild(destra); div.appendChild(griglia);
     var lab = L3();
     if (!lab) { pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: t('Serve il Laboratorio 3D.', 'The 3D Laboratory is required.') })); return; }
-
-    var p = { m1: 1, m2: 1, l1: 1, l2: 1 };
-    var st = { s: { t1: 2.2, t2: 2.4, w1: 0, w2: 0 }, pausa: false, morto: false, E0: 0, traccia: [] };
-    st.E0 = energiaDoppio(st.s, p);
-
+    var CALMO = false; try { CALMO = !!(globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { }
+    var p = { m1: 1, m2: 1, l1: 1, l2: 1 }, ini = { a1: 120, a2: 120, d: 1e-6 };
+    var st = { s: null, b: null, pausa: CALMO, morto: false, E0: 0, tempo: 0, dist: [], scie: [[], []], gemello: true };
+    function azzera() { var r1 = ini.a1 * Math.PI / 180, r2 = ini.a2 * Math.PI / 180; st.s = { t1: r1, t2: r2, w1: 0, w2: 0 }; st.b = { t1: r1 + ini.d, t2: r2, w1: 0, w2: 0 }; st.E0 = energiaDoppio(st.s, p); st.tempo = 0; st.dist = []; st.scie = [[], []]; if (st.muovi) { st.muovi(); st.S.sporca = true; st.S.avvia(); } }
     pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: t(
-      'Il <b>doppio pendolo</b>: due aste incernierate, un sistema a due gradi di libertà che la lagrangiana L = T − V descrive in una riga e le cui equazioni, integrate con Runge–Kutta 4, <b>conservano l’energia</b>. Moto <b>caotico</b>: due partenze quasi uguali divergono in fretta.',
-      'The <b>double pendulum</b>: two hinged rods, a two-degree-of-freedom system the Lagrangian L = T − V describes in one line and whose equations, integrated with Runge–Kutta 4, <b>conserve energy</b>. <b>Chaotic</b> motion: two nearly identical starts diverge fast.') }));
+      'Il <b>doppio pendolo</b>: due aste incernierate, due gradi di libertà. La lagrangiana L = T − V lo descrive in una riga; le equazioni, integrate con Runge–Kutta 4 (passo 1 ms), <b>conservano l’energia</b>. Il gemello di vetro parte da un angolo diverso di pochissimo: per un po’ i due si sovrappongono, poi si separano come e^(λt). È il <b>caos deterministico</b>.',
+      'The <b>double pendulum</b>: two hinged rods, two degrees of freedom. The Lagrangian L = T − V describes it in one line; the equations, integrated with Runge–Kutta 4 (1 ms step), <b>conserve energy</b>. The glass twin starts from an angle that differs by a tiny amount: for a while the two overlap, then they part like e^(λt). This is <b>deterministic chaos</b>.') }));
+    F.cursore(pan, ['θ₁ iniziale (°)', 'initial θ₁ (°)'], 0, 179, 1, ini.a1, function (v) { ini.a1 = v; azzera(); });
+    F.cursore(pan, ['θ₂ iniziale (°)', 'initial θ₂ (°)'], -179, 179, 1, ini.a2, function (v) { ini.a2 = v; azzera(); });
+    F.cursore(pan, ['Massa inferiore m₂ (kg)', 'Lower mass m₂ (kg)'], 0.3, 3, 0.1, p.m2, function (v) { p.m2 = v; azzera(); });
+    F.cursore(pan, ['Lunghezza inferiore l₂ (m)', 'Lower length l₂ (m)'], 0.4, 1.6, 0.05, p.l2, function (v) { p.l2 = v; azzera(); });
+    F.scelta(pan, ['Differenza iniziale di θ₁', 'Initial difference in θ₁'], [['1e-6', '10⁻⁶ rad'], ['1e-9', '10⁻⁹ rad'], ['1e-3', '10⁻³ rad']], '1e-6', function (v) { ini.d = +v; azzera(); });
+    var com = F.el('div', { 'class': 'bsiFX-anim', role: 'group' }), bP = F.el('button', { type: 'button', testo: st.pausa ? '▶' : '❚❚', 'aria-label': t('Pausa o avvia', 'Pause or play') });
+    bP.addEventListener('click', function () { st.pausa = !st.pausa; bP.textContent = st.pausa ? '▶' : '❚❚'; st.S && st.S.avvia(); }); com.appendChild(bP);
+    com.appendChild(F.el('button', { type: 'button', testo: '↺', 'aria-label': t('Reimposta', 'Reset'), onclick: azzera }));
+    com.appendChild(F.el('button', { type: 'button', testo: t('gemello', 'twin'), 'aria-label': t('Mostra o nascondi il gemello', 'Show or hide the twin'), onclick: function () { st.gemello = !st.gemello; if (st.muovi) { st.muovi(); st.S.sporca = true; st.S.avvia(); } } })); pan.appendChild(com);
+    var info = F.el('div', { 'class': 'bsiFX-nota', style: 'min-height:58px' }); pan.appendChild(info);
 
-    function slider(etic, key, min, max, step) {
-      var val = F.el('b', { testo: (p[key]).toFixed(2) });
-      var inp = F.el('input', { type: 'range', min: String(min), max: String(max), step: String(step), value: String(p[key]), 'aria-label': F.tt(etic) });
-      inp.addEventListener('input', function () { p[key] = +inp.value; val.textContent = (+inp.value).toFixed(2); st.E0 = energiaDoppio(st.s, p); });
-      pan.appendChild(F.el('label', { style: 'display:block;margin:6px 0;color:#cfe3f7;font-size:.84rem' }, [F.el('span', {}, [F.el('span', { testo: F.tt(etic) }), F.el('span', { testo: ' ' }), val]), inp]));
-    }
-    slider(['Massa inferiore m₂', 'Lower mass m₂'], 'm2', 0.3, 3, 0.1);
-    slider(['Lunghezza inferiore l₂', 'Lower length l₂'], 'l2', 0.4, 1.6, 0.05);
+    /* pendenza di ln d contro t mentre d cresce, fra 100·d₀ e 0,1 */
+    function lyap() { var X = [], Y = []; st.dist.forEach(function (q) { if (q[1] > ini.d * 100 && q[1] < 0.1) { X.push(q[0]); Y.push(Math.log(q[1])); } }); var n = X.length; if (n < 10) return null; var mx = 0, my = 0, a = 0, b = 0; for (var i = 0; i < n; i++) { mx += X[i] / n; my += Y[i] / n; } for (i = 0; i < n; i++) { a += (X[i] - mx) * (Y[i] - my); b += (X[i] - mx) * (X[i] - mx); } return a / b; }
+    function lontani() { var a = st.s, b = st.b; return Math.hypot(a.t1 - b.t1, a.t2 - b.t2, a.w1 - b.w1, a.w2 - b.w2); }
+    azzera(); div._statoLagrange = st;
 
-    var com = F.el('div', { 'class': 'bsiFX-anim', role: 'group' });
-    var bP = F.el('button', { type: 'button', testo: '❚❚', 'aria-label': t('Pausa', 'Pause') });
-    bP.addEventListener('click', function () { st.pausa = !st.pausa; bP.textContent = st.pausa ? '▶' : '❚❚'; st.S && st.S.avvia(); });
-    com.appendChild(bP);
-    var bR = F.el('button', { type: 'button', testo: '↺', 'aria-label': t('Reimposta', 'Reset') });
-    bR.addEventListener('click', function () { st.s = { t1: 2.2, t2: 2.4, w1: 0, w2: 0 }; st.traccia = []; st.E0 = energiaDoppio(st.s, p); st.S && st.S.avvia(); });
-    com.appendChild(bR);
-    pan.appendChild(com);
-    var info = F.el('div', { 'class': 'bsiFX-nota', style: 'min-height:40px' }); pan.appendChild(info);
-
-    var attesa = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); destra.appendChild(attesa);
-    lab.stile();
+    var attesa = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); destra.appendChild(attesa); var cl = F.tela(destra, 0.34);
+    function grafico() { F.grafico(cl, { serie: [{ x: st.dist.map(function (q) { return q[0]; }), y: st.dist.map(function (q) { return Math.log10(q[1]); }), col: '#ffc45a', larg: 2 }], xmin: 0, xmax: Math.max(10, Math.ceil(st.tempo / 5) * 5), ymin: -10, ymax: 2, xl: ['t (s)', 't (s)'], yl: ['log₁₀ distanza', 'log₁₀ distance'], descr: ['distanza fra i due pendoli in scala logaritmica', 'distance between the two pendulums on a log scale'] }); }
+    function testo() { var E = energiaDoppio(st.s, p), dr = Math.abs((E - st.E0) / (Math.abs(st.E0) + 1e-9)), l = lyap(); info.innerHTML = t('Energia ', 'Energy ') + '<b class="bsiFX-num">' + E.toFixed(3) + ' J</b> · ' + t('deriva relativa ', 'relative drift ') + dr.toExponential(1) + '<br>' + t('esponente di Lyapunov ', 'Lyapunov exponent ') + 'λ ≈ <b class="bsiFX-num">' + (l ? l.toFixed(2) + ' s⁻¹' : '…') + '</b>' + (l ? ' · ' + t('la distanza decuplica ogni ', 'the distance grows tenfold every ') + (Math.LN10 / l).toFixed(2) + ' s' : '') + '<br>t = ' + st.tempo.toFixed(1) + ' s · θ₁ ' + (st.s.t1 % (2 * Math.PI)).toFixed(2) + ' · θ₂ ' + (st.s.t2 % (2 * Math.PI)).toFixed(2); }
+    grafico(); testo(); F.alRidimensiona(grafico); lab.stile();
     lab.caricaThree().then(function () {
       if (st.morto) return; attesa.remove();
-      var T = globale.THREE, S = new lab.Scena(destra, 0.62); st.S = S; div._statoLagrange = st;
-      S.ren.setClearColor(0x05070f, 1);
-      var radice = new T.Group(); S.aggiungi(radice);
-      var matAsta = new T.MeshStandardMaterial({ color: 0x8fb3ff, metalness: 0.3, roughness: 0.4 });
-      var matBob1 = new T.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x114c44, metalness: 0.4, roughness: 0.3 });
-      var matBob2 = new T.MeshStandardMaterial({ color: 0xff8f6b, emissive: 0x4c2414, metalness: 0.4, roughness: 0.3 });
-      function asta() { var g = new T.CylinderGeometry(0.03, 0.03, 1, 12); var m = new T.Mesh(g, matAsta); radice.add(m); return m; }
-      var a1 = asta(), a2 = asta();
-      var b1 = new T.Mesh(new T.SphereGeometry(0.11, 24, 18), matBob1); radice.add(b1);
-      var b2 = new T.Mesh(new T.SphereGeometry(0.11 * Math.cbrt(p.m2), 24, 18), matBob2); radice.add(b2);
-      /* traccia della massa inferiore */
-      var traGeo = new T.BufferGeometry(), traMax = 500, traPos = new Float32Array(traMax * 3), traN = 0;
-      traGeo.setAttribute('position', new T.BufferAttribute(traPos, 3));
-      var tra = new T.Line(traGeo, new T.LineBasicMaterial({ color: 0xff8f6b, transparent: true, opacity: 0.5 })); radice.add(tra);
-      S.inquadra && S.inquadra(5.5, 0.1, 0.0);
-
-      function piazza(mesh, ax, ay, bx, by) {
-        var mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
-        mesh.position.set(mx, my, 0); mesh.scale.set(1, len, 1); mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+      var T = globale.THREE, S = new lab.Scena(destra, 0.86); destra.insertBefore(S.box, destra.firstChild); st.S = S; var R = new T.Group(); S.aggiungi(R);
+      function mat(c, m, r) { return new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r }); }
+      var acciaio = mat(0xc9d3de, 0.92, 0.2), ottone = mat(0xf0b85a, 0.9, 0.18), rosso = mat(0xe0533a, 0.15, 0.2), legno = mat(0x4a3324, 0, 0.42), vetro = new T.MeshStandardMaterial({ color: 0x9fe8ff, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.34, depthWrite: false });
+      function cil(r1, r2, h, m, seg) { return new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg || 40), m); }
+      /* il sostegno, dietro al piano del moto */
+      var FY = 0.34, base = cil(0.95, 1.02, 0.12, legno, 72); base.rotation.x = Math.PI / 2; base.position.set(0, FY + 0.1, -2.5); R.add(base);
+      var col = cil(0.055, 0.055, 2.5, acciaio); col.rotation.x = Math.PI / 2; col.position.set(0, FY + 0.1, -1.2); R.add(col); var tes = new T.Mesh(new T.SphereGeometry(0.1, 36, 24), ottone); tes.position.set(0, FY + 0.1, 0.05); R.add(tes); var perno = cil(0.028, 0.028, FY + 0.24, acciaio); perno.position.set(0, (FY + 0.02) / 2, 0); R.add(perno);
+      function pendolo(y, vet) {
+        var o = { g: new T.Group() }, A = vet || acciaio; R.add(o.g);
+        function asta() { var g = new T.Group(), c = cil(0.022, 0.022, 1, A, 24); g.add(c); g.c = c; [0, 1].forEach(function (k) { var a = cil(0.05, 0.05, 0.07, A, 32); g.add(a); g['f' + k] = a; }); o.g.add(g); return g; }
+        o.a = asta(); o.b = asta(); o.m1 = new T.Mesh(new T.SphereGeometry(0.15, 48, 32), vet || ottone); o.m2 = new T.Mesh(new T.SphereGeometry(0.15, 48, 32), vet || rosso); o.g.add(o.m1); o.g.add(o.m2); o.g.position.y = y; return o;
       }
-      var acc = 0;
+      var A = pendolo(-0.02, null), B = pendolo(0.13, vetro);
+      function piazza(g, ax, az, bx, bz, y) { var L = Math.hypot(bx - ax, bz - az); g.c.scale.set(1, L, 1); g.c.position.set((ax + bx) / 2, y, (az + bz) / 2); g.c.rotation.set(0, 0, 0); g.c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3((bx - ax) / L, 0, (bz - az) / L)); g.f0.position.set(ax, y, az); g.f1.position.set(bx, y, bz); }
+      function metti(o, s) { var P = posizioni(s, p); piazza(o.a, 0, 0, P.x1, P.y1, 0); piazza(o.b, P.x1, P.y1, P.x2, P.y2, -0.09); o.m1.position.set(P.x1, -0.02, P.y1); o.m2.position.set(P.x2, -0.09, P.y2); o.m2.scale.setScalar(Math.cbrt(p.m2)); return P; }
+      var MAX = 420, col3 = [[1, 0.42, 0.28], [0.5, 0.86, 1]], linee = [0, 1].map(function () { var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(MAX * 3), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(MAX * 3), 3)); var l = new T.Line(g, new T.LineBasicMaterial({ vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); l.frustumCulled = false; R.add(l); return l; });
+      st.muovi = function () { var P = [metti(A, st.s), metti(B, st.b)]; /* finché coincidono si disegna un pendolo solo: il vetro coprirebbe il metallo */ B.g.visible = st.gemello && Math.hypot(P[0].x2 - P[1].x2, P[0].y2 - P[1].y2) > 0.02; linee[1].visible = B.g.visible; linee.forEach(function (l, k) { var q = st.scie[k]; if (st.tempo > 0) q.push([P[k].x2, P[k].y2]); if (q.length > MAX) q.shift(); var a = l.geometry.attributes, n = q.length; for (var i = 0; i < n; i++) { var f = Math.pow(i / n, 1.8); a.position.setXYZ(i, q[i][0], -0.11, q[i][1]); a.color.setXYZ(i, col3[k][0] * f, col3[k][1] * f, col3[k][2] * f); } l.geometry.setDrawRange(0, n); a.position.needsUpdate = a.color.needsUpdate = true; }); };
+      st.muovi(); var acc = 0, tg = 0, H = 0.001;
       S.ogniFotogramma(function (dt) {
-        if (st.morto) return false;
-        if (!st.pausa) {
-          acc += Math.min(0.05, dt); var h = 0.004;
-          while (acc > h) { st.s = passoRK4(st.s, h, p); acc -= h; }
-          var P = posizioni(st.s, p);
-          piazza(a1, 0, 0, P.x1, P.y1); piazza(a2, P.x1, P.y1, P.x2, P.y2);
-          b1.position.set(P.x1, P.y1, 0); b2.position.set(P.x2, P.y2, 0);
-          b2.scale.setScalar(Math.cbrt(p.m2));
-          if (traN < traMax) { traPos[traN * 3] = P.x2; traPos[traN * 3 + 1] = P.y2; traPos[traN * 3 + 2] = 0; traN++; }
-          else { traPos.copyWithin(0, 3); traPos[(traMax - 1) * 3] = P.x2; traPos[(traMax - 1) * 3 + 1] = P.y2; }
-          traGeo.setDrawRange(0, traN); traGeo.attributes.position.needsUpdate = true;
-          var E = energiaDoppio(st.s, p), deriva = Math.abs((E - st.E0) / (Math.abs(st.E0) + 1e-9)) * 100;
-          info.innerHTML = t('Energia ', 'Energy ') + '<b>' + E.toFixed(3) + ' J</b> · ' + t('deriva ', 'drift ') + deriva.toFixed(3) + ' %<br>' +
-            'θ₁ ' + (st.s.t1 % (2 * Math.PI)).toFixed(2) + ' · θ₂ ' + (st.s.t2 % (2 * Math.PI)).toFixed(2);
-        }
-        return true;
+        if (st.morto || st.pausa) return false; acc += Math.min(0.05, dt); var t0 = globale.performance.now(), k = 0;
+        while (acc > H) { st.s = passoRK4(st.s, H, p); st.b = passoRK4(st.b, H, p); st.tempo += H; acc -= H; if (++k % 10 === 0) { if (st.dist.length < 6000) st.dist.push([st.tempo, Math.max(1e-16, lontani())]); if (globale.performance.now() - t0 > 9) { acc = 0; break; } } }
+        st.muovi(); tg += dt; if (tg > 0.25) { tg = 0; testo(); grafico(); } S.didascalia.textContent = t('Doppio pendolo e il suo gemello · t = ', 'Double pendulum and its twin · t = ') + st.tempo.toFixed(1) + ' s'; return true;
       });
-      S.avvia();
+      S.vista.bersaglio.set(0, 0, -0.55); S.inquadra(7.4, -1.15, 1.3);
     }).catch(function (e) { attesa.textContent = '⚠ ' + e.message; });
-
     div._fermaLagrange = function () { st.morto = true; if (st.S && st.S.pulisci) st.S.pulisci(); };
   }
 

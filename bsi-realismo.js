@@ -23,15 +23,15 @@
   /* lo studio: una stanza scura con tre pannelli e un pavimento chiaro; i riflessi vengono da qui */
   function studio(T, ren) {
     if (ren.__studio) return ren.__studio; var s = new T.Scene(), M = function (c, k) { return new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }); };
-    var st = new T.Mesh(new T.SphereGeometry(20, 24, 16), M(0x16202e, 1)); s.add(st);
+    var st = new T.Mesh(new T.SphereGeometry(20, 24, 16), M(0x33404f, 1)); s.add(st);
     function pan(x, y, z, w, h, c, k) { var p = new T.Mesh(new T.PlaneGeometry(w, h), M(c, k)); p.position.set(x, y, z); p.lookAt(0, 0, 0); s.add(p); }
-    pan(6, 7, 11, 9, 6, 0xfff4e4, 3.2); pan(-12, 3, 4, 5, 11, 0xa9ccff, 1.5); pan(2, -13, 3, 12, 4, 0xffffff, 1.1); pan(0, 0, -12, 26, 26, 0x2a3442, 1);
+    pan(6, 7, 11, 9, 6, 0xfff4e4, 4.2); pan(-12, 3, 4, 5, 11, 0xa9ccff, 2.2); pan(2, -13, 5, 14, 6, 0xffffff, 1.9); pan(0, 0, 14, 7, 7, 0xffffff, 2.2); pan(0, 0, -12, 26, 26, 0x2a3442, 1);
     var P = new T.PMREMGenerator(ren), rt = P.fromScene(s, 0.03); P.dispose(); s.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); ren.__studio = rt.texture; return rt.texture;
   }
   var VP = 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
   var VQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
-  function Realismo(S) { this.S = S; this.n = 0; this.giro = 0; this.stato = null; this.eta = 1e9; }
+  function Realismo(S) { this.S = S; this.n = 0; this.giro = 0; this.stato = null; this.eta = -1e9; }
   /* si applica solo se le luci sono le tre di serie */
   Realismo.prototype.adatto = function () {
     var S = this.S, L = 0, altre = false, tri = 0; S.sc.traverse(function (o) { if (o.isLight) { L++; if (o !== S.luci.em && o !== S.luci.d1 && o !== S.luci.d2 && !o.__real && (o.intensity > 0.8 || o.isDirectionalLight)) altre = true; /* un riempimento debole non disturba */ } if (o.isMesh && o.visible && o.geometry) { var q = o.geometry, k = q.index ? q.index.count : q.attributes.position ? q.attributes.position.count : 0; tri += k / 3 * (o.isInstancedMesh ? o.count : 1); } });
@@ -43,7 +43,7 @@
     S.radice.traverseVisible(function (o) {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m) return;
       var lit = m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial, pieno = lit && m.depthWrite && m.blending === T.NormalBlending && !m.wireframe && (!m.transparent || m.opacity > 0.8);
-      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && (pieno || m.opacity > 0.5); if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.5 : 0.95; if (pieno && m.side === T.FrontSide && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!pieno) return; solidi++;
+      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && (pieno || m.opacity > 0.5); if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : 0.5; if (pieno && m.side === T.FrontSide && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!pieno) return; solidi++;
       var q = o.geometry = liscia(T, o); if (!q.boundingBox) q.computeBoundingBox(); if (o.isInstancedMesh) { for (var i = 0; i < o.count; i += Math.max(1, o.count >> 7)) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); b.copy(q.boundingBox).applyMatrix4(M); if (isFinite(b.min.x + b.max.x)) B.union(b); } } else { b.copy(q.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) B.union(b); }
     });
     if (!solidi || B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
@@ -67,14 +67,16 @@
   };
   Realismo.prototype.libera = function () { var a = this; ['p', 'a', 'b'].forEach(function (k) { if (a[k]) { a[k].dispose(); a[k] = null; } }); };
   function punta(l, c, r, x, y, z, k) { var m = Math.hypot(x, y, z), d = r * 3; l.position.set(c.x + x / m * d, c.y + y / m * d, c.z + z / m * d); l.target.position.copy(c); l.target.updateMatrixWorld(); var o = l.shadow.camera, R = r * k; if (o.right !== R) { o.left = o.bottom = -R; o.right = o.top = R; o.near = r * 0.5; o.far = r * 7; o.updateProjectionMatrix(); } }
+  function quanti(o) { var n = 1, C = o.children; for (var i = 0; i < C.length; i++) n += C[i].children.length ? quanti(C[i]) : 1; return n; }
   Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); };
   /** prima di ogni disegno: true se la scena è in luce vera */
   Realismo.prototype.prima = function () {
     this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now();
-    if (ok && (ora - this.eta > 900 || this.eta > ora)) { this.eta = ora; ok = this.adatto() && this.esamina(); this.va = ok; } else ok = ok && this.va;
+    /* si riguarda ogni secondo, e subito se è stato aggiunto o tolto qualcosa (una scena ferma non avrebbe un'altra occasione) */
+    var q = quanti(this.S.radice); if (ok && (ora - this.eta > 900 || q !== this.quanti) && this.eta < 1e12) { this.eta = ora; this.quanti = q; ok = this.adatto() && this.esamina(); this.va = ok; } else ok = ok && this.va;
     if (!ok) { this.spegni(); return false; }
     try { if (!this.stato) this.accendi(); } catch (e) { this.va = false; this.stato = null; if (g.console) console.warn('luce vera', e.message); return false; }
-    var lento = g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 0.6, l = this.S.luci; if (l.d1.castShadow === lento) l.d1.castShadow = !lento; l.d1.intensity = this.stato.d1; l.d2.intensity = this.stato.d2; l.em.intensity = this.stato.em * 0.62; this.cielo.intensity = 0; this.cielo.castShadow = false; this.studioLuci(); return true;
+    var lento = g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 0.6, l = this.S.luci; if (l.d1.castShadow === lento) l.d1.castShadow = !lento; l.d1.intensity = this.stato.d1; l.d2.intensity = this.stato.d2; l.em.intensity = this.stato.em * 0.5; this.cielo.intensity = 0; this.cielo.castShadow = false; this.studioLuci(); return true;
   };
   /** dopo ogni disegno: se per un attimo nessuno ridisegna, comincia la fotografia */
   Realismo.prototype.poi = function () { var a = this, mio = this.giro; if (!this.stato || this.S._post) return; clearTimeout(this.att); this.att = setTimeout(function () { if (mio === a.giro) a.fotografa(mio); }, 220); };
@@ -91,7 +93,7 @@
     var jx = (halton(i, 5) - 0.5) * 2 / this.p.width, jy = (halton(i, 7) - 0.5) * 2 / this.p.height, e8 = E[8], e9 = E[9];
     punta(l.d1, this.c, this.r, 4 + ra * Math.cos(a), 6 + ra * Math.sin(a) * 0.8, 8 - ra * Math.sin(a) * 0.6, 1.25);
     var cz = halton(i, 11), s = Math.sqrt(1 - cz * cz), f = 2 * PI * halton(i, 13); punta(this.cielo, this.c, this.r, s * Math.cos(f), s * Math.sin(f), Math.max(0.06, cz), 1.25);
-    l.d1.castShadow = true; l.em.intensity = this.stato.em * 0.3; this.cielo.intensity = 0.62; this.cielo.castShadow = true; E[8] += jx; E[9] += jy;
+    l.d1.castShadow = true; l.em.intensity = this.stato.em * 0.22; this.cielo.intensity = 0.5; this.cielo.castShadow = true; E[8] += jx; E[9] += jy;
     try { S.ren.setRenderTarget(this.p); S.ren.render(S.sc, c); this.passa(this.a.texture, this.p.texture, 1 / i, this.b); var t = this.a; this.a = this.b; this.b = t; } finally { E[8] = e8; E[9] = e9; S.ren.setRenderTarget(null); }
     this.n = i;
   };
@@ -99,7 +101,7 @@
     var a = this, S = this.S; if (!this.stato || S.ren.__perso || S.ren.__dorme || !S.box.offsetParent || S.visibile === false) return; try { this.bersagli(); } catch (e) { return; } this.n = 0; var t0 = g.performance.now(), ult = t0;
     (function giro() {
       if (mio !== a.giro || !a.stato || S.ren.__dorme || S.ren.__perso || !S.box.isConnected) return; if (D.hidden) return;
-      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12) a.passa(a.a.texture, a.a.texture, 1, null); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = g.performance.now() + 1e6; if (g.console) console.warn('fotografia', e.message); return; }
+      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12) a.passa(a.a.texture, a.a.texture, 1, null); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = 1e13; if (g.console) console.warn('fotografia', e.message); return; }
       var ora = g.performance.now(), dt = ora - ult; ult = ora; if (a.n < POSE && !(ora - t0 > 6000) && !(a.n >= 16 && dt > 160)) g.requestAnimationFrame(giro); else if (a.n >= 12) S.fotografata = a.n;
     })();
   };
