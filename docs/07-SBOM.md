@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v345` |
-| Commit | `29a8cf29bdff6e7aab11f4c8db18baadf8e4276d` |
-| Generato (UTC) | `2026-12-25T00:10:37.199Z` |
+| Commit | `01487106ab2ddccd917fb3e931a27b811fd6b8e2` |
+| Generato (UTC) | `2026-12-25T01:18:26.268Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -277,7 +277,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-quesito.js` | 19 kB | Riconoscimento dei dati spettroscopici nel testo di un quesito, con la provenienza di ogni dato, e svolgimento passo per passo tramite bsi-elucida.js. |
 | `bsi-spettrolettore.js` | 106 kB | Lettore di spettri: JCAMP-DX con compressione ASDF, ricerca dei picchi per prominenza, assegnazione delle bande IR, perdite neutre, apertura di documenti. |
 | `bsi-mol3d.js` | 42 kB | Visore 3D delle molecole: animazione di formazione, selezione degli atomi, misura di angoli, lunghezze e diedri. |
-| `bsi-lingue.js` | 291 kB | Motore di internazionalizzazione: quattordici lingue, verso di scrittura compreso. |
+| `bsi-lingue.js` | 292 kB | Motore di internazionalizzazione: quattordici lingue, verso di scrittura compreso. |
 | `bsi-molingue.js` | 54 kB | Linguaggi chimici: venticinque uscite da SMILES, con nomenclatura IUPAC su una classe dichiarata. |
 | `bsi-pannelli-lingua.js` | 66 kB | Pannelli delle lingue e dei linguaggi chimici. |
 | `sw.js` | 12 kB | Service Worker: funzionamento offline e strategia di rete. |
@@ -418,7 +418,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corsi.js` | `d265d9195ad680960c7f79d68787d25bf999edc2f61d66a58dc53263bc92c334` |
 | `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
 | `bsi-maestri.js` | `c9e06991c868628ca3ccb2913a438b7702f5e95fd9fd5b28e86eadaf5d769ed8` |
-| `bsi-scoperte-a.js` | `8e31574d542431d9547da96747847534bb566015bcb81b7b4cd01a91864f2c3d` |
+| `bsi-scoperte-a.js` | `8ca957605455e318bdeb60086a279401672e719a9b28ec5750ee1b022d192eb8` |
 | `bsi-scoperte-b.js` | `319d6fbe593638a454219cc36a42e1bf4eb40197eafa5185037ebd2c7d3a1e94` |
 | `bsi-scoperte-testi.js` | `268c233a764543f7cee29062dd75bd95ace28d1fb03feae8824b88506dbc3ce1` |
 | `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
@@ -503,7 +503,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `bbcfd8e31542d25b558b5d4086a2bef49d02f8807110502c58f59e75a7fd9a44` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
-| `bsi-lingue.js` | `9ad2902f10ea134a239af670b161c02cae62e9a614dd09f326b68efbbb22b99d` |
+| `bsi-lingue.js` | `e7552573d9536fd07e5914fafd1c1cf01b862170898d10b0d28d21dae8b49b5d` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
 | `sw.js` | `ea946dba912e46e5873d144dfc73ba52e878da4646edd2e4189032b941fbe95b` |
@@ -566,4 +566,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-25T00:10:37.199Z._
+_Generato il 2026-12-25T01:18:26.268Z._
