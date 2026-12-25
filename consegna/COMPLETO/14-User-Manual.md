@@ -450,7 +450,8 @@ molecolare, meccanismo d'azione, indicazioni, effetti avversi e classe.
   la teoria» se preferisci il testo. ▶ legge e gira pagina; si scorre con il dito o con le frecce.
 - **📂 Le mie**: aggiungi PDF, .pptx o foto delle tue lezioni. Dal telefono il selettore mostra anche Google Drive, se l'app
   Drive è installata. I file restano sul dispositivo. Menu ✨ → **Le mie slide** le raccoglie tutte.
-  Dei .pptx si vedono anche grafici, SmartArt, formule e strutture ChemDraw. ▶▶ fa comparire gli elementi uno alla volta, come
+  Ogni file può pesare fino a **350 MB**. **✂️** accanto a un PDF ne prepara una copia leggera, intera o divisa in parti da 9 MB,
+  per esempio per metterla su Drive. Dei .pptx si vedono anche grafici, SmartArt, formule e strutture ChemDraw. ▶▶ fa comparire gli elementi uno alla volta, come
   nella presentazione; **Mostra tutto** li fa vedere insieme; **📝 Note** apre le note del relatore.
 - **✍️ Lettore di grafia** (menu ✨, o dentro una slide): fotografa la pagina, premi **Leggi**, controlla le parole ⟦dubbie?⟧,
   correggi e conserva. **Rileggi e confronta** fa una seconda lettura. Serve una chiave di Spectra con un modello che veda le
@@ -887,4 +888,4 @@ I dati sono sottoposti a controlli automatici, ma nessun controllo trova tutto.
 
 ---
 
-_Guida aggiornata alla versione `bsi-v346`._
+_Guida aggiornata alla versione `bsi-v347`._

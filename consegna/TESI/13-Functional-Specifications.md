@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v346` |
+| **Versione descritta** | `bsi-v347` |
 | **Scopo** | Descrivere cosa fa il prodotto, per chi, con quali regole e con quali limiti. |
 
 ---
@@ -678,7 +678,7 @@ davvero, **senza bisogno di alcuna chiave**.
 | Regola | Comportamento |
 |---|---|
 | Massimo 30 conversazioni, 100 messaggi ciascuna | Oltre, `localStorage` si riempie e **ogni** salvataggio successivo fallisce |
-| Immagini fino a 20 MB | Oltre, rifiuto esplicito; le altre proseguono |
+| File fino a 350 MB | Oltre, rifiuto esplicito; le altre proseguono |
 | Cancellazione selettiva per gruppi | Azzerare tutto per liberare spazio è una perdita evitabile |
 | Una scrittura fallita **deve** essere dichiarata | «✅ Salvato» quando non è vero è peggio di un errore |
 
@@ -725,4 +725,4 @@ Non impegni: direzioni coerenti con l'architettura.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v346`._
+_Documento aggiornato alla versione `bsi-v347`._

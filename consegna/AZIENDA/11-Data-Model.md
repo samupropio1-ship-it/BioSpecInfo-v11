@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v346` |
+| **Versione descritta** | `bsi-v347` |
 | **Scopo** | Documentare dove risiedono i dati, con quale struttura, e quale ciclo di vita hanno. |
 
 ---
@@ -227,8 +227,8 @@ In Spectra Studio la scelta di spegnerla resta in `bsi-spectra-studio-voce`.
 
 | Store | Chiave | Campi | Note |
 |---|---|---|---|
-| `photos` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `added` | Immagini come data URL. Limite per file: **20 MB** |
-| `docs` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `date` | Documenti generici |
+| `photos` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `added` | `data` è un Blob (data URL nei record precedenti alla v347). Limite per file: **350 MB** |
+| `docs` | `id` (autoIncrement) | `name`, `type`, `size`, `data`, `date` | Documenti generici; `data` è un Blob, limite **350 MB** |
 | `sections` | `id` (autoIncrement) | `name`, `icon`, `html`, `size`, `added` | Pagine HTML caricate dall'utente |
 | `notes` | `key` | `key` (`"main"`), `text`, `updated` | Voce unica |
 | `activity` | `id` (autoIncrement) | `icon`, `msg`, `time` | Registro delle ultime operazioni |
@@ -330,7 +330,7 @@ ferma a metà senza dirlo sarebbe peggio del problema che risolve.
 |---|---|---|
 | `localStorage` | 5–10 MB secondo il browser | Le scritture falliscono. L'app resta operativa: le chat vengono potate (30 chat, 100 messaggi), e ogni scrittura è protetta. |
 | IndexedDB | Quota concessa dal browser | Errore riportato a chi ha premuto, con avviso persistente |
-| Singola immagine | 20 MB | Rifiutata con messaggio esplicito, il caricamento delle altre prosegue |
+| Singolo file | 350 MB | Rifiutata con messaggio esplicito, il caricamento delle altre prosegue |
 
 Il comportamento a spazio esaurito è verificato dai banchi `audit_quota` e
 `test_filemanager`: dieci pagine su dieci restano utilizzabili con
@@ -338,4 +338,4 @@ Il comportamento a spazio esaurito è verificato dai banchi `audit_quota` e
 
 ---
 
-_Documento aggiornato alla versione `bsi-v346`._
+_Documento aggiornato alla versione `bsi-v347`._
