@@ -44,7 +44,7 @@
     div.classList.add('bsiFX'); gr.appendChild(dx); gr.appendChild(pan); gr.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,300px),1fr))'; div.appendChild(gr); var cv = F.tela(dx, d.r || 0.72); cv.setAttribute('aria-label', t('Simulazione: ', 'Simulation: ') + id);
     (d.cur || []).forEach(function (k) { s[k[0]] = k[6]; INP[k[0]] = F.cursore(pan, [k[1], k[2]], k[3], k[4], k[5], k[6], function (v) { s[k[0]] = v; if (d.cambia) d.cambia(s, k[0]); dillo(); }, k[7] || function (v) { return String(v).replace('.', t(',', '.')); }); });
     pan.addEventListener('pointerdown', function (e) { if (e.target.type === 'range') s.auto = s.gira = 0; }); /* chi tocca un cursore prende il comando */
-    s.imposta = function (k, v) { INP[k].value = v; INP[k].dispatchEvent(new Event('input')); };
+    s.imposta = function (k, v) { var n = INP[k]; n.value = v; n.dispatchEvent(new Event('input')); s[k] = Math.max(+n.min, Math.min(+n.max, v)); }; /* il cursore arrotonda allo scatto: il valore vero resta in s, o un passo più piccolo dello scatto non avanza mai */
     (d.tasti || []).forEach(function (k) { F.bottone(pan, [k[0], k[1]], function () { k[2](s); dillo(); }); });
     out = el('div', { 'class': 'bsiFX-nota', 'aria-live': 'off', style: 'color:#dbe6f2;font-size:.9rem' }); pan.appendChild(out); if (d.nota) pan.appendChild(el('div', { 'class': 'bsiFX-nota', testo: tt(d.nota) }));
     function dillo() { if (d.testo) { var x = d.testo(s); if (out._x !== x) { out._x = x; out.innerHTML = x; } } }
