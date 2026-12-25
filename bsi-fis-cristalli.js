@@ -256,7 +256,7 @@
   }
   function preparaTela(c) {
     var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(260, c.clientWidth || 500), H = Math.round(W * c._rapporto), q = c.getContext('2d');
-    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); q.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c, W * dpr, H * dpr); else { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); } q.setTransform(dpr, 0, 0, dpr, 0, 0);
     q.fillStyle = '#081522'; q.fillRect(0, 0, W, H);
     return q;
   }

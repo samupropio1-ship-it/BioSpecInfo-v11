@@ -189,7 +189,7 @@
       var s = PI[mol], r = huckel(s);
       /* il diagramma dei livelli: x sull'asse verticale (α in 0), elettroni come punti */
       var P = c.getContext('2d'), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(280, c.clientWidth || 500), H = Math.round(W * c._rapporto);
-      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); P.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c, W * dpr, H * dpr); else { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); } P.setTransform(dpr, 0, 0, dpr, 0, 0);
       P.fillStyle = '#081522'; P.fillRect(0, 0, W, H);
       var Y = function (x) { return H / 2 + x * (H * 0.2); };
       P.strokeStyle = '#34465f'; P.setLineDash([4, 4]); P.beginPath(); P.moveTo(40, Y(0)); P.lineTo(W - 10, Y(0)); P.stroke(); P.setLineDash([]);

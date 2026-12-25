@@ -74,7 +74,7 @@
   }
   function pavimento(c, pts, lat) {
     var W = Math.max(200, Math.min(c.parentNode.clientWidth || 300, 520)), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1));
-    c.style.height = W + 'px'; c.style.maxWidth = W + 'px'; c.width = Math.round(W * dpr); c.height = Math.round(W * dpr);
+    c.style.height = W + 'px'; c.style.maxWidth = W + 'px'; if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c, W * dpr, W * dpr); else { c.width = Math.round(W * dpr); c.height = Math.round(W * dpr); }
     var q = c.getContext('2d'); q.setTransform(dpr, 0, 0, dpr, 0, 0); q.clearRect(0, 0, W, W);
     var R = W * 0.42, cx = W / 2, cy = W / 2;
     q.strokeStyle = '#1f3a55'; q.lineWidth = 1; q.beginPath(); q.arc(cx, cy, R * 1.04, 0, 6.2832); q.stroke();

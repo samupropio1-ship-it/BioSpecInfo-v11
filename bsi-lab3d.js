@@ -193,8 +193,9 @@
       var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0.016; prec = ora;
       if (self.gira) { self.vista.th += dt * 0.5; self.sporca = true; }
       var vivi = 0;
-      for (var i = 0; i < self.fotogrammi.length; i++) { if (self.fotogrammi[i](dt) !== false) { self.sporca = true; vivi++; } }
-      if (self.sporca) self.disegna();
+      /* un errore non congela la scena (v350): si riprova, e chi sbaglia quattro volte di fila si mette da parte; il resto continua */
+      self.fotogrammi.slice().forEach(function (f) { try { if (f(dt) !== false) { self.sporca = true; vivi++; } f._errori = 0; } catch (e) { if (globale.console) console.error(e); f._errori = (f._errori || 0) + 1; if (f._errori < 4) vivi++; else { self.fotogrammi = self.fotogrammi.filter(function (x) { return x !== f; }); self.didascalia.textContent = t('Una parte dell’animazione si è fermata per un errore: riapri la scheda per ripartire.', 'Part of the animation stopped because of an error: reopen the tab to restart.'); } } });
+      try { if (self.sporca) self.disegna(); } catch (e) { self.sporca = false; self.attiva = false; if (globale.console) console.error(e); return; }
       /* niente da muovere: il ciclo si ferma e ripartira' al primo gesto */
       if (!self.gira && !vivi) { self.attiva = false; return; }
       globale.requestAnimationFrame(giro);

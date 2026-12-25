@@ -404,7 +404,7 @@
     function mappa() {
       if (!ris) return;
       var P = c2.getContext('2d'), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(280, c2.clientWidth || 600), H = Math.round(W * c2._rapporto);
-      c2.width = Math.round(W * dpr); c2.height = Math.round(H * dpr); P.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c2, W * dpr, H * dpr); else { c2.width = Math.round(W * dpr); c2.height = Math.round(H * dpr); } P.setTransform(dpr, 0, 0, dpr, 0, 0);
       var lin = ris.atomi.every(function (a) { return a.r[0] === 0 && a.r[1] === 0; });
       var xs = ris.atomi.map(function (a) { return lin ? a.r[2] : a.r[0]; }), ys = ris.atomi.map(function (a) { return lin ? a.r[0] : a.r[1]; });
       var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
@@ -593,7 +593,9 @@
           gOrb.add(piano); piano.visible = st.taglio; iT = -1;
         }
         function fetta(i) {
-          var n1 = G.n + 1, img = ctxT.createImageData(n1, n1), d = img.data, c = sogliaIso(G, 0.5) * 2.2;
+          /* la soglia dipende solo dall'orbitale: ordina tutta la griglia, quindi si calcola una volta e non a ogni fetta (v350) */
+          if (G.sogliaTaglio == null) G.sogliaTaglio = sogliaIso(G, 0.5) * 2.2;
+          var n1 = G.n + 1, img = ctxT.createImageData(n1, n1), d = img.data, c = G.sogliaTaglio;
           for (var a = 0; a < n1; a++) for (var b = 0; b < n1; b++) {
             /* a, b sono le due coordinate del piano (le altre due dopo asseT), in modo coerente con la rotazione del piano */
             var g3 = [0, 0, 0]; g3[asseT] = i;
@@ -616,7 +618,7 @@
         if (ris) cb.molecola();
         if (G) superficie();
         if (!MENO_MOTO) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); }
-        S.inquadra(12, 0.6, 1.2);
+        S.inquadra(8.5, 0.6, 1.2);
       }
     };
   }

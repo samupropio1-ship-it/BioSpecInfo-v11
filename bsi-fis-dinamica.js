@@ -196,13 +196,14 @@
       /* a sezione chiusa la simulazione si ferma (niente cicli che consumano
          batteria di nascosto) e riparte quando la si riapre */
       if (!document.body.contains(cs) || cs.offsetParent === null) { anim = null; return; }
-      for (var k = 0; k < 8; k++) passo(S, 0.005, termo ? T : 0);
+      /* al più 8 passi, ma mai oltre 9 ms di calcolo: su un telefono lento il tempo simulato scorre più piano e la scena resta fluida */
+      var t0 = performance.now(), k = 0; do passo(S, 0.005, termo ? T : 0); while (++k < 8 && performance.now() - t0 < 9);
       disegna();
       anim = requestAnimationFrame(giro);
     }
     function disegna() {
       var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(260, cs.clientWidth || 500), q = cs.getContext('2d');
-      cs.width = Math.round(W * dpr); cs.height = Math.round(W * dpr); q.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(cs, W * dpr, W * dpr); else { cs.width = Math.round(W * dpr); cs.height = Math.round(W * dpr); } q.setTransform(dpr, 0, 0, dpr, 0, 0);
       q.fillStyle = '#081522'; q.fillRect(0, 0, W, W);
       var sc = W / S.L, rr = Math.max(2, 0.42 * sc);
       for (var i = 0; i < S.N; i++) {
@@ -215,7 +216,7 @@
       stato.innerHTML = t('Passi', 'Steps') + ': ' + S.passi + '<br>T* = <b class="bsiFX-num">' + m.T.toFixed(3) + '</b> · P* = <b class="bsiFX-num">' + m.P.toFixed(3) + '</b><br>' +
         t('E per particella', 'E per particle') + ' = <b class="bsiFX-num">' + m.E.toFixed(4) + '</b> (' + t('cinetica', 'kinetic') + ' ' + m.Ek.toFixed(3) + ', ' + t('potenziale', 'potential') + ' ' + m.Ep.toFixed(3) + ')<br>ρ* = ' + m.rho.toFixed(3) + '<br><br>' +
         t('Colore: blu-verde lente, arancio veloci. A ρ* 0,9 e T* basse le particelle si ordinano in un reticolo esagonale; scaldando, il cristallo fonde.', 'Colour: teal slow, orange fast. At ρ* 0.9 and low T* the particles order into a hexagonal lattice; heating melts the crystal.');
-      if (S.passi % 40 === 0) {
+      if (S.passi - (S.graf || 0) >= 40 || !S.graf) { S.graf = S.passi;
         var bins = 30, vmax = 4 * Math.sqrt(Math.max(0.1, m.T)), h = new Float64Array(bins), dv = vmax / bins;
         for (i = 0; i < S.N; i++) { var v = Math.sqrt(S.vx[i] * S.vx[i] + S.vy[i] * S.vy[i]); if (v < vmax) h[Math.floor(v / dv)]++; }
         var xs = [], ys = [], th = [];
@@ -311,7 +312,7 @@
         S.ogniFotogramma(function (dt) {
           if (st.pausa) return false;
           var np = Sx.N > 300 ? 3 : 5;
-          for (var i = 0; i < np; i++) passo3D(Sx, 0.004, st.termo ? st.T : 0);
+          var t0 = performance.now(), i = 0; do passo3D(Sx, 0.004, st.termo ? st.T : 0); while (++i < np && performance.now() - t0 < 9);
           aggiorna();
           tt += dt; if (tt > 0.25) { tt = 0; testo(); }
           S.didascalia.textContent = Sx.N + t(' atomi di Lennard-Jones', ' Lennard-Jones atoms') + ' · T* = ' + st.T.toFixed(2) + (st.termo ? '' : ' (NVE)') + ' · ρ* = ' + st.rho.toFixed(2);
