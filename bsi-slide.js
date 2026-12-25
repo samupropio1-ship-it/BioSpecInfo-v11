@@ -89,7 +89,7 @@
   /* ═══ 3. IL VISORE ═══ */
   function stile() {
     if (D.getElementById('bsiDP-stile')) return; var s = D.createElement('style'); s.id = 'bsiDP-stile';
-    s.textContent = 'body:has(#bsiDP) #bsi14-fab{clip-path:inset(50%)!important}.bsiDP-avvia{display:inline-flex;align-items:center;gap:6px;margin:6px 8px 6px 0;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid #a78bfa;background:rgba(167,139,250,.14);color:#e6eef7;font:700 .86rem system-ui,sans-serif;cursor:pointer}' +
+    s.textContent = 'body.bsi-finestra #bsi14-fab{clip-path:inset(50%)!important}.bsiDP-avvia{display:inline-flex;align-items:center;gap:6px;margin:6px 8px 6px 0;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid #a78bfa;background:rgba(167,139,250,.14);color:#e6eef7;font:700 .86rem system-ui,sans-serif;cursor:pointer}' +
       '#bsiDP{position:fixed;inset:0;z-index:100060;background:#050b14;color:#e6eef7;display:flex;flex-direction:column;font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}' +
       '#bsiDP button,#bsiDP .file,#bsiDP select{min-height:42px;min-width:42px;border-radius:10px;border:1px solid #2a4a6d;background:#0b1c2e;color:#e6eef7;font:600 .86rem system-ui,sans-serif;padding:6px 12px;cursor:pointer;box-sizing:border-box}#bsiDP button[aria-pressed=true]{border-color:#a78bfa;background:#251b45}#bsiDP button:disabled{opacity:.4}' +
       '#bsiDP :focus-visible,.bsiDP-avvia:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}' +
@@ -109,11 +109,11 @@
   function bott(p, testo, etich, fn) { var b = el('button', { type: 'button', testo: testo, onclick: fn }); if (etich) { b.setAttribute('aria-label', etich); b.title = etich; } p.appendChild(b); return b; }
   function zitto() { if (!V) return; V.giro++; V.suona = false; try { g.BSISpectraVoce && g.BSISpectraVoce.ferma(); } catch (e) { } clearTimeout(V.timer); if (V.bPlay) { V.bPlay.textContent = '▶'; V.bPlay.setAttribute('aria-label', t('Leggi e avanza da solo', 'Read and auto-advance')); } if (V.box) [].forEach.call(V.box.querySelectorAll('.ora'), function (x) { x.classList.remove('ora'); }); }
   function rilascia() { if (V && V.libro) { try { V.libro.chiudi(); } catch (e) { } V.libro = null; } }
-  function chiudi() { if (!V) return; zitto(); rilascia(); if (V.box) V.box.remove(); V = null; if (prima && prima.isConnected) try { prima.focus({ preventScroll: true }); } catch (e) { } prima = null; }
+  function chiudi() { if (!V) return; zitto(); rilascia(); if (V.box) V.box.remove(); V = null; D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi'))); if (prima && prima.isConnected) try { prima.focus({ preventScroll: true }); } catch (e) { } prima = null; }
 
   function apri(id, opz) {
     opz = opz || {}; stile(); if (V) chiudi(); prima = D.activeElement;
-    var box = el('div', { id: 'bsiDP', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Slide' }); D.body.appendChild(box);
+    var box = el('div', { id: 'bsiDP', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Slide' }); D.body.appendChild(box); D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi')));
     V = { id: id || '', box: box, i: 0, giro: 0, suona: false, zoom: 1, S: id ? mazzo(id) : [] };
     var h = el('header'); box.appendChild(h); h.appendChild(el('div', { 'class': 'nm', testo: id ? nome(id) : t('Le mie slide', 'My slides') }));
     if (V.S.length) V.bSez = bott(h, t('🖥 Sezione', '🖥 Section'), null, function () { sezione(0); });
@@ -192,7 +192,7 @@
     if (/pdf/i.test(r.tipo) || /\.pdf$/i.test(no)) return Promise.all([g.BSIDocumento.caricaPdfJs(), b.arrayBuffer()]).then(function (x) { return x[0].getDocument({ data: x[1], standardFontDataUrl: './vendor/pdfjs/standard_fonts/', isEvalSupported: false }).promise; }).then(function (doc) {
       var compito = null;
       return { n: doc.numPages, misure: function (i) { return doc.getPage(i + 1).then(function (p) { var v = p.getViewport({ scale: 1 }); return [v.width, v.height]; }); },
-        disegna: function (i, w) { return doc.getPage(i + 1).then(function (p) { if (compito) try { compito.cancel(); } catch (e) { } var dpr = Math.min(2, g.devicePixelRatio || 1), v0 = p.getViewport({ scale: 1 }), sc = Math.min(w * dpr, 4000) / v0.width, v = p.getViewport({ scale: sc }), c = el('canvas', { width: Math.round(v.width), height: Math.round(v.height) }); c.style.width = w + 'px'; compito = p.render({ canvasContext: c.getContext('2d'), viewport: v }); return compito.promise.then(function () { return c; }); }); },
+        disegna: function (i, w) { return doc.getPage(i + 1).then(function (p) { if (compito) try { compito.cancel(); } catch (e) { } var dpr = g.BSIRisoluzione ? g.BSIRisoluzione.dpr() : (g.devicePixelRatio || 1), v0 = p.getViewport({ scale: 1 }), sc = Math.min(w * dpr, 4000) / v0.width, v = p.getViewport({ scale: sc }), c = el('canvas', { width: Math.round(v.width), height: Math.round(v.height) }); c.style.width = w + 'px'; compito = p.render({ canvasContext: c.getContext('2d'), viewport: v }); return compito.promise.then(function () { return c; }); }); },
         testo: function (i) { return doc.getPage(i + 1).then(function (p) { return p.getTextContent(); }).then(function (tc) { var o = '', y = null; tc.items.forEach(function (it) { if (!it.str) return; var q = it.transform[5]; if (y != null && Math.abs(q - y) > 3) o += '\n'; else if (o) o += ' '; o += it.str; y = q; }); return o.replace(/[ \t]+/g, ' '); }); }, chiudi: function () { doc.destroy(); } };
     });
     if (/\.pptx$/i.test(no) || /presentationml/.test(r.tipo)) return b.arrayBuffer().then(g.BSIPptx.apri).then(function (P) {

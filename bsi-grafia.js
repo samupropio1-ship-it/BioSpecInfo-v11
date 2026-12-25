@@ -100,7 +100,7 @@
   /* ═══ 4. LA PAGINA ═══ */
   function stile() {
     if (D.getElementById('bsiGR-stile')) return; var s = D.createElement('style'); s.id = 'bsiGR-stile';
-    s.textContent = 'body:has(#bsiGR) #bsi14-fab{clip-path:inset(50%)!important}#bsiGR{position:fixed;inset:0;z-index:100070;background:#071019;color:#e6eef7;overflow:auto;font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}#bsiGR .pg{max-width:1180px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}' +
+    s.textContent = 'body.bsi-finestra #bsi14-fab{clip-path:inset(50%)!important}#bsiGR{position:fixed;inset:0;z-index:100070;background:#071019;color:#e6eef7;overflow:auto;font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}#bsiGR .pg{max-width:1180px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}' +
       '#bsiGR .testa{display:flex;gap:8px;align-items:center;justify-content:space-between}#bsiGR h1{font:800 1.35rem/1.25 system-ui,sans-serif;margin:6px 0}#bsiGR h2{font:700 1.02rem/1.3 system-ui,sans-serif;margin:18px 0 6px}' +
       '#bsiGR button,#bsiGR .file{min-height:44px;border-radius:10px;border:1px solid #2a4a6d;background:#0b1c2e;color:#e6eef7;font:600 .9rem system-ui,sans-serif;padding:8px 14px;cursor:pointer;margin:3px 4px 3px 0}#bsiGR button.forte{background:#f4c95d;border-color:#f4c95d;color:#1b1400}#bsiGR button:disabled{opacity:.45}#bsiGR .file{display:inline-flex;align-items:center;box-sizing:border-box}#bsiGR .file input{position:absolute;opacity:0;width:1px;height:1px}#bsiGR :focus-visible,#bsiGR .file:focus-within{outline:2px solid #f4c95d;outline-offset:2px}' +
       '#bsiGR .due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:800px){#bsiGR .due{grid-template-columns:minmax(0,1fr)}}#bsiGR .foto{max-height:72vh;overflow:auto;background:#fff;border-radius:8px}#bsiGR .foto canvas{display:block;width:100%;height:auto}#bsiGR .foto.gr canvas{width:220%}' +
@@ -108,13 +108,13 @@
     D.head.appendChild(s);
   }
   var P = null, prima = null;
-  function chiudi() { if (P) { P.remove(); P = null; try { g.BSISpectraVoce && g.BSISpectraVoce.ferma(); } catch (e) { } if (prima && prima.isConnected) prima.focus({ preventScroll: true }); prima = null; } }
+  function chiudi() { if (P) { P.remove(); P = null; D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi'))); try { g.BSISpectraVoce && g.BSISpectraVoce.ferma(); } catch (e) { } if (prima && prima.isConnected) prima.focus({ preventScroll: true }); prima = null; } }
   function b(p, testo, fn, cl) { var x = el('button', { type: 'button', testo: testo, onclick: fn }); if (cl) x.className = cl; p.appendChild(x); return x; }
 
   function apri(opz) {
     opz = opz || {}; stile(); if (P) P.remove(); else prima = D.activeElement;
     var A = g.BSISlide && g.BSISlide.archivio, st = { prep: null, letto: '', nome: opz.nome || '', sez: opz.sez || '', nota: null };
-    P = el('div', { id: 'bsiGR', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Lettore di grafia', 'Handwriting reader') }); var pg = el('div', { 'class': 'pg' }); P.appendChild(pg); D.body.appendChild(P); var io = P;
+    P = el('div', { id: 'bsiGR', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Lettore di grafia', 'Handwriting reader') }); var pg = el('div', { 'class': 'pg' }); P.appendChild(pg); D.body.appendChild(P); D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi'))); var io = P;
     P.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); chiudi(); } });
     var te = el('div', { 'class': 'testa' }); te.appendChild(el('h1', { testo: t('✍️ Lettore di grafia', '✍️ Handwriting reader') })); b(te, '✕', chiudi).setAttribute('aria-label', t('Chiudi', 'Close')); pg.appendChild(te);
     var scelta = el('div'); pg.appendChild(scelta);
