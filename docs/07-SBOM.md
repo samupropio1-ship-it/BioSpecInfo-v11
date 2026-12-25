@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v348` |
-| Commit | `789bdf697ff572121d799feebff1ff7c812d53c5` |
-| Generato (UTC) | `2026-12-25T11:21:38.245Z` |
+| Versione applicazione | `bsi-v349` |
+| Commit | `e6325316a80bffa72a0e437fe061d3219523863b` |
+| Generato (UTC) | `2026-12-25T12:23:29.894Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -196,8 +196,10 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-scoperte-b.js` | 67 kB | Scoperte simulate: 23 esperimenti di chimica, biochimica e matematica. Offline. |
 | `bsi-scoperte-testi.js` | 86 kB | Schede dei maestri: scoperta, teoria, formule, calcolo svolto; collegamenti alle simulazioni esistenti. |
 | `bsi-oltre-scene.js` | 47 kB | Oltre il visibile: gli otto esperimenti calcolati (n-cubo, n-palla, T-dualità, dimensione arrotolata, Born, Zenone, fiume di spazio, orizzonte di previsione). |
+| `bsi-oltre-scene2.js` | 48 kB | Oltre il visibile, esperimenti 9–16: Calabi–Yau, Hopf, volo in un wormhole (raggi calcolati in WebGL), volo relativistico, Kuramoto, demone di Maxwell, percolazione, decoerenza. |
+| `bsi-oltre-testi2.js` | 35 kB | Oltre il visibile: testi degli esperimenti 9–16 e previsioni per gli strumenti incorporati. |
 | `bsi-oltre-testi.js` | 25 kB | Oltre il visibile: previsioni, spiegazioni a tre livelli, limiti e fonti. |
-| `bsi-oltre.js` | 22 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
+| `bsi-oltre.js` | 29 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
 | `bsi-scoperte.js` | 13 kB | Sezione «I maestri» e pulsanti che aprono le scoperte simulate nelle altre sezioni. Offline. |
 | `bsi-margine.js` | 3 kB | Sul telefono i pulsanti fissi si scostano mentre si scorre, per non coprire grafici e comandi. Offline. |
 | `bsi-tempo-maestri.js` | 26 kB | Sei schede della sezione Tempo: orologio a luce, orbita di Kerr, wormhole, evaporazione, vita media, cammini. Offline. |
@@ -296,14 +298,14 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `c18afbf38c77ecf384c275b0be5560ce488bcf341ea7cd82707bb2291ed2b855` |
+| `index.html` | `1a90c7ce02215042256369ca94349138b643e61151b2a4975ddf915d4251e06c` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
 | `bsi-pretsch.js` | `39fffeceedfe910ba4746602ea4327e5fb5291536f1aa70ebd3ac4ae82309705` |
 | `bsi-nmr.js` | `955dfa8bf6c7e1d2d45ccafe786f12cbb117cafd7528f9bec366ee89649768f5` |
 | `bsi-geom3d.js` | `a616b91efa8f790388c99f22cc9f2d48630cb760d4f7fa87f92b99b9db106054` |
-| `bsi-fisica-comune.js` | `63c9547d3c3af3b0047e781a257b84d6d53ab029bb6729e2706a396f65073e6c` |
+| `bsi-fisica-comune.js` | `68367aed202d541502fd2ab724f55ae79abfde0e0ce08f5286779a74263adf42` |
 | `bsi-fis-schrodinger.js` | `979415b5bd5bd84127382909f19eef090a7ee688c48efbc8106e4b044fd892a1` |
 | `bsi-fis-hartreefock.js` | `db9201bb3ab2f2ef95211e67d9efe57fd25e3d1ac100444e8bc1e02314338828` |
 | `bsi-fis-rotovib.js` | `7ab16ca611f906469e8d562a7ccaf11e3a089f842680f88fbe9ad519eadc9289` |
@@ -428,8 +430,10 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-scoperte-b.js` | `319d6fbe593638a454219cc36a42e1bf4eb40197eafa5185037ebd2c7d3a1e94` |
 | `bsi-scoperte-testi.js` | `268c233a764543f7cee29062dd75bd95ace28d1fb03feae8824b88506dbc3ce1` |
 | `bsi-oltre-scene.js` | `de0085089f550aef0dfb9678d99cc65d7566489831ea70c9e2dff1f8a2a03391` |
+| `bsi-oltre-scene2.js` | `9140f6e1afc6a1597d6591d88e1ada5227f2df68f8c1bf762f34f020cee2ec39` |
+| `bsi-oltre-testi2.js` | `7b5c0b68e15109974ce2ad655d41ceebf6e0d003ed538287c02509c47f137014` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
-| `bsi-oltre.js` | `fa33d01e76ef5dcd0d9c878272536bb3a70b7b1e1012fa73b311c9ecc4505788` |
+| `bsi-oltre.js` | `56252ecfabe0710a467ddeca545edd7a171fbceaabb42a44294e8fa3d52963f9` |
 | `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
@@ -518,7 +522,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `79c750ed4b16792f1e5e3fb6c5b4446c15a568ce2edf273fb1a0626b30e47fd9` |
+| `sw.js` | `325ae15eb028e34be2ec69635831bdd15345aea9059ad103b22a9b35060ad922` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -578,4 +582,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-25T11:21:38.245Z._
+_Generato il 2026-12-25T12:23:29.894Z._
