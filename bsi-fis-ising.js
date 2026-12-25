@@ -247,15 +247,17 @@
           for (var i = 0; i < R.s.length; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1));
           S.aggiungi(mesh); disegna(); S.inquadra(st.L * 2.7, -0.75, 1.1);
         };
-        var vistaPrec = null;
+        /* i cubi non si muovono: si riscrive solo lo spin che è cambiato, e la posizione solo se compare o sparisce (v350) */
+        var prima = null, diChi = null;
         function disegna() {
-          var L = st.L, o = (L - 1) / 2, cambia = vistaPrec !== st.vista; vistaPrec = st.vista;
+          var L = st.L, o = (L - 1) / 2, mP = false, mC = false; if (diChi !== mesh) { diChi = mesh; prima = new Int8Array(R.s.length); }
           for (var i = 0; i < R.s.length; i++) {
             var su = R.s[i] > 0, x = i % L, y = ((i / L) | 0) % L, z = (i / (L * L)) | 0, vis = st.vista === 'tutti' || (st.vista === 'giu' ? !su : y < L / 2);
-            if (vis) M4.makeTranslation(x - o, y - o, z - o); else M4.makeScale(0, 0, 0);
-            mesh.setMatrixAt(i, M4); mesh.setColorAt(i, su ? col.setRGB(1, 0.72, 0.3) : col.setRGB(0.16, 0.42, 0.85));
+            var ora = (vis ? 1 : 3) + (su ? 1 : 0), pr = prima[i]; if (ora === pr) continue; prima[i] = ora;
+            if (!pr || (pr < 3) !== vis) { if (vis) M4.makeTranslation(x - o, y - o, z - o); else M4.makeScale(0, 0, 0); mesh.setMatrixAt(i, M4); mP = true; }
+            mC = true; mesh.setColorAt(i, su ? col.setRGB(1, 0.72, 0.3) : col.setRGB(0.16, 0.42, 0.85));
           }
-          mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+          if (mP) mesh.instanceMatrix.needsUpdate = true; if (mC && mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
           S.didascalia.textContent = 'L = ' + L + ' · T = ' + st.T.toFixed(2) + ' · m = ' + ultima.m.toFixed(3);
         }
         cb.nuovo();

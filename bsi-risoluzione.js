@@ -51,6 +51,7 @@
   /** il rapporto pixel/CSS da usare per una tela di w × h px CSS (le misure sono facoltative); pieno = senza l'adattamento */
   function dpr(w, h, pieno) {
     var d = DEF[modo()], n = nativa(), r = d.k === 0 ? 1 : Math.min(d.max, n * d.k);
+    if (!pieno) vivo();
     if (!pieno && FATT < 1) r = Math.max(Math.min(r, n, 2), r * FATT);
     if (w > 0 && h > 0) { r = Math.min(r, Math.max(1, Math.min(d.lato / Math.max(w, h), Math.sqrt(d.pixel / (w * h))))); r = Math.min(r, Math.max(1, MAXTEX / Math.max(w, h))); }
     return Math.round(r * 100) / 100;
@@ -67,6 +68,21 @@
     if (prima) { var serve = m < prima * 0.9; prima = 0; if (!serve) { gr--; FATT = GRADINI[gr]; blocco = ora() + 600000; salta = 20; applica(); return; } }
     if (m > 26 && gr < GRADINI.length - 1 && dpr() > Math.min(nativa(), 2) + 0.01) { prima = m; gr++; FATT = GRADINI[gr]; salta = 20; applica(); }
   }
+  /* chi misura: un osservatore solo. Ogni disegno (2D quando chiede il rapporto, 3D quando rende) dice «sono vivo»;
+     si contano gli intervalli fra due fotogrammi consecutivi in cui qualcuno ha disegnato. Così vale anche per le
+     animazioni con un ciclo proprio, e due scene insieme non si contano due volte */
+  var segno = 0, osserva = false, ultimo = 0, vuoti = 0;
+  function vivo() { segno++; if (osserva || !g.requestAnimationFrame) return; osserva = true; ultimo = 0; vuoti = 0; segno = 0; g.requestAnimationFrame(guarda); }
+  function guarda(t) {
+    if (segno) { if (ultimo) fotogramma(t - ultimo); ultimo = t; vuoti = 0; } else { ultimo = 0; if (++vuoti > 20) { osserva = false; return; } }
+    segno = 0; g.requestAnimationFrame(guarda);
+  }
+  /** prepara la tela alla misura giusta: la ricrea solo se cambia, altrimenti la ripulisce (ricrearla a ogni fotogramma costa molto) */
+  function misura(c, w, h) {
+    w = Math.round(w); h = Math.round(h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; return; }
+    var q = c.getContext('2d'); if (q.reset) { q.reset(); return; }
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; q.setLineDash([]); q.shadowBlur = 0; q.lineWidth = 1; q.lineCap = 'butt'; q.lineJoin = 'miter'; q.textAlign = 'start'; q.textBaseline = 'alphabetic'; q.clearRect(0, 0, w, h);
+  }
   function azzera() { gr = 0; FATT = 1; prima = 0; camp = []; somma = 0; blocco = 0; salta = 30; }
   function latoMax() { return DEF[modo()].lato; }
   /* i renderer three.js: si ricordano quando chiamano setPixelRatio, così un cambio di modo li aggiorna tutti */
@@ -75,7 +91,7 @@
   function aggancia() {
     var T = g.THREE; if (!T || !T.WebGLRenderer || T.WebGLRenderer.__bsiRis) return !!(T && T.WebGLRenderer && T.WebGLRenderer.__bsiRis);
     var Orig = T.WebGLRenderer;
-    function R(p) { var r = new Orig(p); annota(r); veglia(r); renderer.push(r); censimento(); if (renderer.length > 80) renderer = renderer.filter(function (x) { return !x.__dorme || x.domElement && x.domElement.isConnected; }); return r; }
+    function R(p) { var r = new Orig(p); annota(r); veglia(r); trasparenti(r, T); renderer.push(r); censimento(); if (renderer.length > 80) renderer = renderer.filter(function (x) { return !x.__dorme || x.domElement && x.domElement.isConnected; }); return r; }
     R.prototype = Orig.prototype; R.__bsiRis = true; Object.keys(Orig).forEach(function (k) { R[k] = Orig[k]; });
     try { T.WebGLRenderer = R; } catch (e) { return false; }
     try { if (T.Texture && (T.Texture.DEFAULT_ANISOTROPY || 1) < 16) T.Texture.DEFAULT_ANISOTROPY = 16; } catch (e) { }
@@ -89,13 +105,24 @@
   var SVEGLIE = 8;
   function siVede(c) { return !!(c && c.isConnected && c.offsetParent !== null); }
   function veglia(r) {
-    var dis = r.render, chiudi = r.dispose, ult = 0, c = r.domElement;
+    var dis = r.render, chiudi = r.dispose, c = r.domElement;
     r.render = function () {
       if (r.__dorme) { if (!siVede(c)) return; sveglia(r); return; } if (r.__perso) return;
-      var t0 = ora(); if (ult && t0 - ult > 3 && siVede(c)) fotogramma(t0 - ult); if (!ult || t0 - ult > 3) ult = t0; r.__uso = t0; return dis.apply(r, arguments);
+      if (siVede(c)) vivo(); r.__uso = ora(); return dis.apply(r, arguments);
     };
     if (chiudi) r.dispose = function () { renderer = renderer.filter(function (x) { return x !== r; }); return chiudi.apply(r, arguments); };
-    if (c && c.addEventListener) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; ult = 0; try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { } }); }
+    if (c && c.addEventListener) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { } }); }
+  }
+  /* le superfici trasparenti viste da due lati (orbitali, sfere, membrane) uscivano a righe: i triangoli davanti e dietro
+     si mescolavano in ordine casuale. Qui ogni disegno di quel tipo si fa due volte: prima le facce lontane, poi le vicine.
+     Si agisce sulla sola selezione delle facce della scheda grafica: nessun programma da ricompilare. */
+  function trasparenti(r, T) {
+    var orig = r.renderBufferDirect, due = false, gl0 = null, ultimaFaccia = 1029; if (!orig) return;
+    function aggancia(gl) {
+      if (gl0 === gl || gl.__bsiDue) { gl0 = gl; return; } gl0 = gl; gl.__bsiDue = true; var cf = gl.cullFace; gl.cullFace = function (m) { ultimaFaccia = m; return cf.call(gl, m); };
+      ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'].forEach(function (n) { var f = gl[n]; if (!f) return; gl[n] = function () { if (!due || arguments[0] < 4) return f.apply(gl, arguments); gl.enable(gl.CULL_FACE); cf.call(gl, gl.FRONT); f.apply(gl, arguments); cf.call(gl, gl.BACK); f.apply(gl, arguments); cf.call(gl, ultimaFaccia); gl.disable(gl.CULL_FACE); }; });
+    }
+    r.renderBufferDirect = function (cam, sc, geo, mat) { due = !!(mat && mat.transparent && mat.side === T.DoubleSide && mat.blending === T.NormalBlending && !mat.wireframe); if (due) aggancia(r.getContext()); try { return orig.apply(r, arguments); } finally { due = false; } };
   }
   function sveglia(r) { r.__dorme = false; try { r.forceContextRestore(); } catch (e) { } censimento(); }
   function censimento() {
@@ -118,5 +145,5 @@
     r.setPixelRatio(k); r.setSize(w, h, false); disegna(r); var url = c.toDataURL('image/png');
     r.setPixelRatio(pr); r.setSize(w, h, false); disegna(r); return url;
   }
-  g.BSIRisoluzione = { fotogramma: fotogramma, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
+  g.BSIRisoluzione = { fotogramma: fotogramma, vivo: vivo, misura: misura, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
 })(typeof window !== 'undefined' ? window : globalThis);

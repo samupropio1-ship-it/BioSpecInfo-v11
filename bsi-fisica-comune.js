@@ -433,7 +433,7 @@
     function giro(ora) {
       A.giro = null;
       if (!puoGirare()) { A.prec = 0; primo(); return; }
-      if (A.prec && RI && c.getContext) RI.fotogramma(ora - A.prec);
+      if (RI) RI.vivo();
       var dt = A.prec ? Math.min(0.05, (ora - A.prec) / 1000) : 1 / 60; A.prec = ora;
       var d = dt * A.velocita; A.tempo += d;
       var r;

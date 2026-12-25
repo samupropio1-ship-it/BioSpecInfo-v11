@@ -16,7 +16,14 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Le scene 3D non diventano più nere** quando se ne aprono tante: quelle nascoste si addormentano e si risvegliano al ritorno.
 - **Maestri e Oltre il visibile**: numeri su tutti gli assi, luci sui corpi, scritte leggibili sopra il disegno, linee più pulite.
   Molte scene si disegnano più in fretta (fino a 2,4 volte, misurato alla pari con la v349).
+- **Calabi–Yau, Hopf e il wormhole sulla scheda grafica**: superfici e tubi veri con luci e profondità; nel wormhole una tabella di
+  384 raggi per fotogramma sostituisce 320 passi per ogni punto dello schermo. Senza grafica 3D resta il disegno di prima.
 - Le animazioni lasciate non restano più in memoria.
+- **Ogni animazione** è sotto lo stesso controllo di fluidità, anche quelle con un ciclo proprio; le tele si riusano invece di essere
+  ricreate a ogni fotogramma.
+- **Orbitali in 3D**: da 53 a 2 ms di calcolo per fotogramma. Dinamica molecolare e Ising 3D alleggeriti.
+- **Superfici trasparenti** (orbitali, sfere, membrane): niente più righe, prima le facce lontane e poi le vicine.
+- Nelle scene 3D un errore non congela più tutto: la parte guasta si ferma e il resto continua.
 
 ---
 ## [bsi-v349] — 2026-12-25
