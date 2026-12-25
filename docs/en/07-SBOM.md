@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v350` |
-| Commit | `b90411ec77ecd58feb8f6be327a178426cc25cd5` |
-| Generated (UTC) | `2026-12-25T13:42:41.077Z` |
+| Commit | `e1a2fb88bfcb38f0144a635fca3486d617933896` |
+| Generated (UTC) | `2026-12-25T15:04:01.278Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -175,7 +175,7 @@ availability.
 | `bsi-spectra-elevenlabs.js` | 31 kB | Spectra's voice with ElevenLabs: queue, interruption, long texts in chunks, cache, errors and fallback; direct or through the proxy (POST /voce). |
 | `bsi-bio-lab3d-dati.js` | 105 kB | Biochemistry 3D Lab data: seven pathways step by step with tracked carbons, the 12 exam-notes chapters, Michaelis–Menten and inhibitors, oxygraph and ATP synthase rotor. |
 | `bsi-bio-lab3d.js` | 98 kB | Biochemistry 3D Lab: rotating ATP synthase with the oxygraph, enzymes and kinetics, 3D metabolic pathways with coloured carbons, exam theory and quiz. |
-| `bsi-risoluzione.js` | 13 kB | Resolution of every animation: supersampled 4K, native or saver, capped at 3840 px; updates three.js renderers and 2D canvases on the fly; 4K PNG photos. |
+| `bsi-risoluzione.js` | 14 kB | Resolution of every animation: supersampled 4K, native or saver, capped at 3840 px; updates three.js renderers and 2D canvases on the fly; 4K PNG photos. |
 | `bsi-quantum-studio-dati.js` | 53 kB | Quantum Studio data and models: 13 areas, 16 modules, Morse, NMR, dose–response, PCA, Van Deemter, PES, Hodgkin–Huxley, Rabi, n-cubes, Calabi–Yau, Gibbs. |
 | `bsi-quantum-studio.js` | 10 kB | Quantum Studio base: style, 3D text, drawing kit, motor registry. |
 | `bsi-quantum-studio-motori.js` | 26 kB | Quantum Studio motors 1–7: ATP synthase, enzymes, orbitals, SN2, NMR, receptor, PCA. |
@@ -410,7 +410,7 @@ availability.
 | `bsi-spectra-elevenlabs.js` | `c7cb71401ca0352435844966076ad293cf5a60c2e3c0df3a3bba79622c293ff9` |
 | `bsi-bio-lab3d-dati.js` | `15b082c8560d689fde85e46018c7d23caa9a88bfdc9985623303657e513c530a` |
 | `bsi-bio-lab3d.js` | `f2017a270a7504150bb9ed866ebee8de7f6bd6edcac86e51d19e04f7900c6503` |
-| `bsi-risoluzione.js` | `b3e8ca0ecb77efdfd200fedd22b8246f063877c59416bfbb66004139a7ef92e9` |
+| `bsi-risoluzione.js` | `48a7791d0f38bdef281c771b811fa28265faea356e9e6ee31aed0ddb7e10472b` |
 | `bsi-quantum-studio-dati.js` | `8fda6aa46d3c26a7cc894f7310250158628508932d78cf9c8b8f615ef04fa1ab` |
 | `bsi-quantum-studio.js` | `bd40c1c222ce166e94b046d64f28bbae9e2fb233297d445598cc1baa5e6b59a5` |
 | `bsi-quantum-studio-motori.js` | `fbe9f6fcd029cb21c0adbaf9a6f5049f61164466541b51148b623cd165daab85` |
@@ -508,7 +508,7 @@ availability.
 | `bsi-mat-numerici.js` | `f23ae51418c23231f78bd7915a4ca2c5ffe4e5cf8e09c107bd4e3ee08d40dcdd` |
 | `bsi-mat-geometria.js` | `2f775d6d74b3573d89eecf4e57bee00604654d72fd979491f2715e12496bfaef` |
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
-| `bsi-lab3d.js` | `8183e9d4003f18056d9816b9fd2148fc054e01145c0e13d96870951cc6b24612` |
+| `bsi-lab3d.js` | `2d69bb2866b2a24953bb3505e3877fbb772ce9162fbe624b27f57307f1579828` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
 | `bsi-assistente.js` | `89dc8b994e2957d245bdba99137a39ba8178070a7817d279432efa9a71c584b0` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
@@ -584,4 +584,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T13:42:41.077Z._
+_Generated on 2026-12-25T15:04:01.278Z._
