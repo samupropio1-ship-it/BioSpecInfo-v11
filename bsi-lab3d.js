@@ -63,9 +63,10 @@
     ren.domElement.setAttribute('role', 'img');
     this.ren = ren; this.rapporto = rapporto || 0.66;
     var sc = new T.Scene(); this.sc = sc;
-    sc.add(new T.HemisphereLight(0xdfefff, 0x1a2233, 0.75));
+    var em = new T.HemisphereLight(0xdfefff, 0x1a2233, 0.75); sc.add(em);
     var d1 = new T.DirectionalLight(0xffffff, 0.75); d1.position.set(4, 6, 8); sc.add(d1);
-    var d2 = new T.DirectionalLight(0x88aaff, 0.3); d2.position.set(-6, -3, -4); sc.add(d2);
+    var d2 = new T.DirectionalLight(0x88aaff, 0.3); d2.position.set(-6, -3, -4); sc.add(d2); this.luci = { em: em, d1: d1, d2: d2 };
+    if (globale.BSIRealismo) globale.BSIRealismo.monta(this);   /* v351: luce da studio, ombre, fotografia da ferma */
     this.radice = new T.Group(); sc.add(this.radice);
     this.cam = new T.PerspectiveCamera(42, 1.5, 0.01, 2000);
     this.vista = { r: 10, th: 0.8, ph: 1.05, bersaglio: new T.Vector3(0, 0, 0) };
@@ -127,7 +128,8 @@
     var v = this.vista, c = this.cam;
     c.position.set(v.bersaglio.x + v.r * Math.sin(v.ph) * Math.cos(v.th), v.bersaglio.y + v.r * Math.sin(v.ph) * Math.sin(v.th), v.bersaglio.z + v.r * Math.cos(v.ph));
     c.up.set(0, 0, 1); c.lookAt(v.bersaglio);
-    if (this._post) this._post.render(this.sc, c); else this.ren.render(this.sc, c); this.sporca = false;
+    var R = this._real; if (R) R.prima();
+    if (this._post) this._post.render(this.sc, c); else this.ren.render(this.sc, c); this.sporca = false; if (R) R.poi();
     var et = this.didascalia.textContent || t('Vista 3D interattiva', 'Interactive 3D view');
     if (this._et !== et) { this._et = et; this.ren.domElement.setAttribute('aria-label', et); }
   };

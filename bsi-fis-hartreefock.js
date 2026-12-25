@@ -345,7 +345,10 @@
         }
       });
     }
-    return { pos: new Float32Array(pos), idx: idx };
+    /* le normali dal gradiente di ψ (trilineare sulla griglia): la superficie è liscia come la funzione, non a faccette (v351) */
+    function val(q) { var i = q.map(function (x, k) { return Math.max(0, Math.min(n - 1e-6, (x - G.x0[k]) / G.h)); }), f = i.map(Math.floor), e = i.map(function (x, k) { return x - f[k]; }), s = 0; for (var k = 0; k < 8; k++) { var a = k & 1, b = k >> 1 & 1, d = k >> 2; s += (a ? e[0] : 1 - e[0]) * (b ? e[1] : 1 - e[1]) * (d ? e[2] : 1 - e[2]) * v[lin(f[0] + a, f[1] + b, f[2] + d)]; } return s; }
+    var nor = new Float32Array(pos.length), H = G.h; for (var z = 0; z < pos.length; z += 3) { var P = [pos[z], pos[z + 1], pos[z + 2]], gr = [0, 1, 2].map(function (k) { var A = P.slice(), B = P.slice(); A[k] -= H; B[k] += H; return sg * (val(A) - val(B)); }), m = Math.hypot(gr[0], gr[1], gr[2]) || 1; nor[z] = gr[0] / m; nor[z + 1] = gr[1] / m; nor[z + 2] = gr[2] / m; }
+    return { pos: new Float32Array(pos), idx: idx, nor: nor };
   }
   /* i lobi: componenti connesse della superficie; e la caratteristica di Eulero V − E + F */
   function lobi(M) {
@@ -571,8 +574,8 @@
             if (!q[0].idx.length) return;
             var p = q[0].pos, pp = new Float32Array(p.length);
             for (var i = 0; i < p.length; i += 3) { pp[i] = (p[i] - centro[0]) * s; pp[i + 1] = (p[i + 1] - centro[1]) * s; pp[i + 2] = (p[i + 2] - centro[2]) * s; }
-            var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pp, 3)); geo.setIndex(q[0].idx); geo.computeVertexNormals();
-            gOrb.add(new T.Mesh(geo, new T.MeshStandardMaterial({ color: q[1], roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.72, side: T.DoubleSide, depthWrite: false })));
+            var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pp, 3)); geo.setIndex(q[0].idx); if (q[0].nor) geo.setAttribute('normal', new T.BufferAttribute(q[0].nor, 3)); else geo.computeVertexNormals();
+            gOrb.add(new T.Mesh(geo, new T.MeshStandardMaterial({ color: q[1], roughness: 0.16, metalness: 0.05, transparent: true, opacity: 0.82, side: T.DoubleSide, depthWrite: false })));
           });
           preparaTaglio();
           S.didascalia.textContent = MOL[st.mol].nome + ' · MO ' + (G.k + 1) + (G.k === ris.nocc - 1 ? ' HOMO' : G.k === ris.nocc ? ' LUMO' : '') + ' · ' + t('verde ψ > 0, rosa ψ < 0', 'green ψ > 0, pink ψ < 0');
