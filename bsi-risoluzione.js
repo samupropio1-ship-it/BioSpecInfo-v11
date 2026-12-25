@@ -108,6 +108,8 @@
     var dis = r.render, chiudi = r.dispose, c = r.domElement;
     r.render = function () {
       if (r.__dorme) { if (!siVede(c)) return; sveglia(r); return; } if (r.__perso) return;
+      /* il browser può togliere la grafica prima di avvisare: compilare in quel momento darebbe errore */
+      try { if (r.getContext().isContextLost()) return; } catch (e) { }
       if (siVede(c)) vivo(); r.__uso = ora(); return dis.apply(r, arguments);
     };
     if (chiudi) r.dispose = function () { renderer = renderer.filter(function (x) { return x !== r; }); return chiudi.apply(r, arguments); };

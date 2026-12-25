@@ -21,7 +21,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Le animazioni lasciate non restano più in memoria.
 - **Ogni animazione** è sotto lo stesso controllo di fluidità, anche quelle con un ciclo proprio; le tele si riusano invece di essere
   ricreate a ogni fotogramma.
-- **Orbitali in 3D**: da 53 a 2 ms di calcolo per fotogramma. Dinamica molecolare e Ising 3D alleggeriti.
+- **Orbitali in 3D**: da 53 a 2 ms di calcolo per fotogramma. Dinamica molecolare, Ising 3D e corrente d'anello alleggeriti.
 - **Superfici trasparenti** (orbitali, sfere, membrane): niente più righe, prima le facce lontane e poi le vicine.
 - Nelle scene 3D un errore non congela più tutto: la parte guasta si ferma e il resto continua.
 
