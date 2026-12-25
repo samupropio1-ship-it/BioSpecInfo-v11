@@ -103,17 +103,20 @@
   }
   /* ── le scene 3D: al massimo 8 sveglie ── */
   var SVEGLIE = 8;
-  function siVede(c) { return !!(c && c.isConnected && c.offsetParent !== null); }
+  function siVede(c) { return !!(c && c.isConnected && c.getClientRects().length); }
   function veglia(r) {
-    var dis = r.render, chiudi = r.dispose, c = r.domElement;
+    /* appena nata una scena non è ancora nella pagina: conta come usata adesso, e non può dormire finché non si è vista almeno una volta */
+    var dis = r.render, chiudi = r.dispose, c = r.domElement, ultima = null; r.__uso = ora();
     r.render = function () {
       if (r.__dorme) { if (!siVede(c)) return; sveglia(r); return; } if (r.__perso) return;
       /* il browser può togliere la grafica prima di avvisare: compilare in quel momento darebbe errore */
       try { if (r.getContext().isContextLost()) return; } catch (e) { }
-      if (siVede(c)) vivo(); r.__uso = ora(); return dis.apply(r, arguments);
+      if (siVede(c)) { vivo(); r.__visto = true; } r.__uso = ora(); if (!r.getRenderTarget()) ultima = [arguments[0], arguments[1]]; return dis.apply(r, arguments);
     };
     if (chiudi) r.dispose = function () { renderer = renderer.filter(function (x) { return x !== r; }); return chiudi.apply(r, arguments); };
-    if (c && c.addEventListener) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { } }); }
+    if (c && c.addEventListener) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { }
+      /* una scena ferma non si ridisegna da sola: la si ridisegna qui, e si avvisa chi ha un suo modo di farlo */
+      try { if (ultima) r.render(ultima[0], ultima[1]); } catch (x) { } try { c.dispatchEvent(new CustomEvent('bsi-risveglio')); } catch (x) { } }); }
   }
   /* le superfici trasparenti viste da due lati (orbitali, sfere, membrane) uscivano a righe: i triangoli davanti e dietro
      si mescolavano in ordine casuale. Qui ogni disegno di quel tipo si fa due volte: prima le facce lontane, poi le vicine.
@@ -129,7 +132,7 @@
   function sveglia(r) { r.__dorme = false; try { r.forceContextRestore(); } catch (e) { } censimento(); }
   function censimento() {
     var S = renderer.filter(function (r) { return !r.__dorme && !r.__perso; }); if (S.length <= SVEGLIE) return 0; var n = 0;
-    S.filter(function (r) { return !siVede(r.domElement) && ora() - (r.__uso || 0) > 1500; }).sort(function (a, b) { return (a.__uso || 0) - (b.__uso || 0); }).slice(0, S.length - SVEGLIE).forEach(function (r) { r.__dorme = true; n++; try { r.forceContextLoss(); } catch (e) { r.__dorme = false; } }); return n;
+    S.filter(function (r) { return r.__visto && !siVede(r.domElement) && ora() - (r.__uso || 0) > 1500; }).sort(function (a, b) { return (a.__uso || 0) - (b.__uso || 0); }).slice(0, S.length - SVEGLIE).forEach(function (r) { r.__dorme = true; n++; try { r.forceContextLoss(); } catch (e) { r.__dorme = false; } }); return n;
   }
   if (g.setInterval && g.document && g.document.addEventListener) setInterval(function () { if (renderer.length > SVEGLIE) censimento(); }, 4000);
   function applica() {

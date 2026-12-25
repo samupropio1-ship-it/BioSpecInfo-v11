@@ -85,6 +85,7 @@
     this.didascalia = F.el('div', { 'class': 'bsi3d-dida' }); box.appendChild(this.didascalia);
     /* rotazione e zoom: mouse, rotellina, un dito, due dita */
     var punti = {}, el = ren.domElement;
+    el.addEventListener('bsi-risveglio', function () { self.sporca = true; self.avvia(); });
     el.addEventListener('pointerdown', function (e) { punti[e.pointerId] = { x: e.clientX, y: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (er) { } self.avvia(); });
     el.addEventListener('pointermove', function (e) {
       var p = punti[e.pointerId]; if (!p) return;
