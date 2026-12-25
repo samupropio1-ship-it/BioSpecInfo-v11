@@ -137,7 +137,7 @@
 
   /* ── v352: tre raccolte trasversali. I nomi dei pulsanti sono quelli già tradotti nei dizionari ── */
   globale.BSICentroCalcoli = H.crea({
-    id: 'scentrocalcoli', gruppo: 'navGroup4', pulsante: ['🔢 Calcolatore', '🔢 Calculator'], titolo: ['🔢 Calcolatori', '🔢 Calculators'],
+    id: 'scentrocalcoli', gruppo: 'navGroup6', pulsante: ['🔢 Calcolatore', '🔢 Calculator'], titolo: ['🔢 Calcolatori', '🔢 Calculators'],
     intro: ['I tre calcolatori di chimica in un posto solo: quello di laboratorio con tutte le formule, quello rapido e quello per biochimica e spettrometria.', 'The three chemistry calculators in one place: the laboratory one with every formula, the quick one, and the one for biochemistry and mass spectrometry.'],
     schede: [
       { id: 'slabcalc', ic: '🧪', nm: ['Laboratorio', 'Laboratory'], nota: t('oltre trenta formule', 'more than thirty formulas') },
@@ -146,7 +146,7 @@
     ]
   });
   globale.BSICentroCerca = H.crea({
-    id: 'scentrocerca', gruppo: 'navGroup0', pulsante: ['🔬 Cerca Molecole', '🔬 Molecule Search'], titolo: ['🔬 Cerca e confronta molecole', '🔬 Search and compare molecules'],
+    id: 'scentrocerca', gruppo: 'navGroup6', pulsante: ['🔬 Cerca Molecole', '🔬 Molecule Search'], titolo: ['🔬 Cerca e confronta molecole', '🔬 Search and compare molecules'],
     intro: ['Trovare una molecola nelle banche dati, leggerne le proprietà e confrontarla con un’altra.', 'Find a molecule in the databases, read its properties and compare it with another.'],
     schede: [
       { id: 'smolprop', ic: '🧮', nm: ['Proprietà', 'Properties'], nota: t('dalla struttura ai numeri', 'from structure to numbers') },
@@ -155,7 +155,7 @@
     ]
   });
   globale.BSICentroWeb = H.crea({
-    id: 'scentroweb', gruppo: 'navGroup0', pulsante: ['🌐 Risorse Web', '🌐 Web Resources'], titolo: ['🌐 Risorse web e bibliografia', '🌐 Web resources and bibliography'],
+    id: 'scentroweb', gruppo: 'navGroup6', pulsante: ['🌐 Risorse Web', '🌐 Web Resources'], titolo: ['🌐 Risorse web e bibliografia', '🌐 Web resources and bibliography'],
     intro: ['I siti ufficiali, i libri e le citazioni di chimica, e i siti per lo studio ordinati per argomento.', 'Official chemistry sites, books and citations, and study sites sorted by topic.'],
     schede: [
       { id: 'schiris', ic: '📚', nm: ['Siti ufficiali, libri, citazioni', 'Official sites, books, citations'], nota: t('dal primo anno al dottorato', 'from first year to PhD') },

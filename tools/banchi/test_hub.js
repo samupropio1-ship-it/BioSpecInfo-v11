@@ -58,20 +58,20 @@ function vero(d, c) { att(d, true, !!c); }
     o.hubBtn = !!hb; if (hb) hb.click(); await P(600);
     const hub = document.getElementById('scentrorganica');
     o.tabN = hub ? hub.querySelectorAll('.bsiHub-sc').length : 0;
-    const tab = hub && hub.querySelector('.bsiHub-sc[data-bsi-sc="sarrowlab"]'); if (tab) tab.click(); await P(700);
+    /* v352: prima il riquadro dell'argomento, poi la vista */ const rq = hub && hub.querySelector('.bsiHub-sc[data-bsi-fam="mecc"]'); if (rq) rq.click(); await P(500); const tab = hub && hub.querySelector('.bsiHub-viste [data-bsi-vista="sarrowlab"]'); if (tab) tab.click(); await P(700);
     const al = document.getElementById('sarrowlab'), corpo = hub && hub.querySelector('.bsiHub-corpo');
     o.arrowInHub = !!(al && corpo && al.parentNode === corpo && al.style.display === 'block');
     o.copieMax = Math.max.apply(null, o.schede.map(id => document.querySelectorAll('#' + id).length));
     o.sb = document.documentElement.scrollWidth - document.documentElement.clientWidth;
     return o;
   });
-  att('il Centro organica raccoglie otto sezioni', 8, org.schede.length);
+  att('il Centro organica raccoglie dieci sezioni', 10, org.schede.length);
   vero('ha un pulsante nella barra', org.hubBtn);
-  att('tutte e otto le sezioni sono dentro l\'hub', 8, org.st.dentroIlCentro);
-  att('tutti e otto i pulsanti sono nascosti', 8, org.st.pulsantiNascosti);
-  att('tutti e otto i pulsanti restano nel DOM (goSection, Spectra)', 8, org.st.pulsantiAncoraNelDom);
+  att('tutte e dieci le sezioni sono dentro l\'hub', 10, org.st.dentroIlCentro);
+  att('tutti e dieci i pulsanti sono nascosti', 10, org.st.pulsantiNascosti);
+  att('tutti e dieci i pulsanti restano nel DOM (goSection, Spectra)', 10, org.st.pulsantiAncoraNelDom);
   att('nessuna sezione è duplicata (max copie nel documento)', 1, org.copieMax);
-  att('otto schede disegnate', 8, org.tabN);
+  att('cinque riquadri, uno per argomento', 5, org.tabN);
   vero('una scheda apre il pannello DENTRO l\'hub (Arrow Lab)', org.arrowInHub);
   att('non sborda', 0, org.sb);
 
@@ -83,7 +83,7 @@ function vero(d, c) { att(d, true, !!c); }
       const btn = document.querySelector('.nav-btn[data-s="' + api.ID + '"]');
       o.btn = !!btn; if (btn) btn.click(); await P(600);
       const sec = document.getElementById(api.ID);
-      const tab = sec && sec.querySelector('.bsiHub-sc[data-bsi-sc="' + cfg.prova + '"]'); if (tab) tab.click(); await P(700);
+      let tab = sec && sec.querySelector('.bsiHub-sc[data-bsi-sc="' + cfg.prova + '"]'); if (sec && !tab) for (const f of sec.querySelectorAll('.bsiHub-sc[data-bsi-fam]')) { f.click(); await P(400); tab = sec.querySelector('.bsiHub-viste [data-bsi-vista="' + cfg.prova + '"]'); if (tab) break; } if (tab) tab.click(); await P(700);
       const pv = document.getElementById(cfg.prova), corpo = sec && sec.querySelector('.bsiHub-corpo');
       o.provaInHub = !!(pv && corpo && pv.parentNode === corpo && pv.style.display === 'block');
       o.copieMax = Math.max.apply(null, api.schede().map(id => document.querySelectorAll('#' + id).length));
