@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v345` |
-| Commit | `01487106ab2ddccd917fb3e931a27b811fd6b8e2` |
-| Generated (UTC) | `2026-12-25T01:18:26.268Z` |
+| Application version | `bsi-v346` |
+| Commit | `d8435f0f082d88dac790a01ed9f0099e3e9380a3` |
+| Generated (UTC) | `2026-12-25T09:01:10.733Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -188,8 +188,8 @@ availability.
 | `bsi-meccanismi-vivi.js` | 62 kB | 2D animated mechanisms with electron arrows: every state is computed from the arrows (Kolbe–Schmitt, SN2, E2, saponification, aldol, six mass-spectrometry fragmentations). Offline. |
 | `bsi-dispense-vive.js` | 35 kB | Physical Methods: pulse and FID, exchangeable protons, isotope patterns with a magnetic sector, fragmentations. Offline. |
 | `bsi-dispense-campi.js` | 34 kB | Physical Methods: ring current (Biot–Savart, Johnson–Bovey model) and coupled vibrations (normal modes, Fermi resonance). Offline. |
-| `bsi-corsi-dati.js` | 250 kB | 64 original in-depth cards (text, formulas, exercise, quiz, PubMed papers), attached to sections. |
-| `bsi-corsi.js` | 19 kB | In-depth panel inside sections, with voice, steps, shuffled quizzes and 20 computed live graphs. Offline. |
+| `bsi-corsi-dati.js` | 319 kB | 81 original in-depth cards (text, formulas, exercise, quiz, PubMed papers), attached to sections. |
+| `bsi-corsi.js` | 30 kB | In-depth panel inside sections, with voice, steps, shuffled quizzes and 20 computed live graphs. Offline. |
 | `bsi-maestri-dati.js` | 597 kB | Original papers by physicists, chemists, mathematicians and astronomers: verified citation, original it/en commentary, formula and numeric question. |
 | `bsi-maestri.js` | 13 kB | Masters panel inside sections and searchable index. Offline; DOI links open the publisher. |
 | `bsi-scoperte-a.js` | 70 kB | Simulated discoveries: shared engine and 22 physics and astronomy experiments, computed live. Offline. |
@@ -198,8 +198,10 @@ availability.
 | `bsi-scoperte.js` | 13 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
 | `bsi-margine.js` | 3 kB | On phones the fixed buttons move aside while scrolling, so they do not cover charts and controls. Offline. |
 | `bsi-tempo-maestri.js` | 26 kB | Six Time cards: light clock, Kerr orbit, wormhole, evaporation, lifetime, paths. Offline. |
-| `bsi-pptx.js` | 25 kB | Draws .pptx slides in the browser: shapes, images, tables, theme colours. Offline, no libraries. |
-| `bsi-slide.js` | 33 kB | Slides for every section with voice and viewer for personal slides (PDF, .pptx, photos) kept in IndexedDB. Offline. |
+| `bsi-pptx.js` | 47 kB | Draws .pptx slides in the browser: shapes, images, tables, SmartArt, equations, gradients, notes and click animations. Offline, no libraries. |
+| `bsi-pptx-grafici.js` | 30 kB | Redraws PowerPoint charts as SVG from the values stored in the file. |
+| `bsi-emf.js` | 21 kB | Draws EMF and WMF images (ChemDraw structures, MathType equations) on a canvas. |
+| `bsi-slide.js` | 35 kB | Slides for every section with voice and viewer for personal slides (PDF, .pptx, photos) kept in IndexedDB. Offline. |
 | `bsi-grafia.js` | 25 kB | Handwriting reader: on-device photo cleaning; transcription by the user's chosen model, with their key, only on command. |
 | `bsi-chembl.js` | 92 kB | ChEMBL targets (CC BY-SA 3.0) and PubMed papers in the drug cards: data stored in the file, no network requests. |
 | `bsi-universo.js` | 23 kB | Living universe: the app sections in a morphing WebGL particle cloud. |
@@ -290,7 +292,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `973997f04f0681fc800b1bf364806c80479e2e15dcdf3c152278012122dd1a56` |
+| `index.html` | `25934f993bde40af5c009796e142b1afa5fa9b019cf208917f9f342dd4e899e8` |
 | `bsi-ai-hub.js` | `bc1115cf752de67a25a1a6ce9ea5024dab570df9f70dc119167fbe3f94d50690` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -414,8 +416,8 @@ availability.
 | `bsi-meccanismi-vivi.js` | `c1cb3b8d983c6144e4f0349b79544ff0f51d7f4def5b8f7d1d618e4837096fb8` |
 | `bsi-dispense-vive.js` | `cd9b0d870d5d0faa5ea35af04746a4cbc177f1e340a076a9b81b2ebbdac9fff3` |
 | `bsi-dispense-campi.js` | `6b4d4ef56b4e4d009c344627adc0e5c202cd6ca0440f00f24d9abdfa1d714532` |
-| `bsi-corsi-dati.js` | `bc0d7806cd1b883d75e9557f050cb62cfa71e0bea48322332e38551fc3a6f2fa` |
-| `bsi-corsi.js` | `d265d9195ad680960c7f79d68787d25bf999edc2f61d66a58dc53263bc92c334` |
+| `bsi-corsi-dati.js` | `35c249f068b7b721de333bca107a1635c41180559e74e03a793b806008f95fe5` |
+| `bsi-corsi.js` | `3e579889bbdc66d2156200faa3247a26947be21b996b372e5cad7afd8e670da9` |
 | `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
 | `bsi-maestri.js` | `c9e06991c868628ca3ccb2913a438b7702f5e95fd9fd5b28e86eadaf5d769ed8` |
 | `bsi-scoperte-a.js` | `8ca957605455e318bdeb60086a279401672e719a9b28ec5750ee1b022d192eb8` |
@@ -424,9 +426,11 @@ availability.
 | `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
-| `bsi-pptx.js` | `31650306648306d83eb94a78ed8fb9a656ad81dd1938cd4a9118bc5994123d10` |
-| `bsi-slide.js` | `a7dc3a473f25f5f3e6796478277f99b78d589746cb58b391e18ab8d13ab6f867` |
-| `bsi-grafia.js` | `5ab18ce17c80eb3568550610964445773019f81415ea3937854f4a5fbc4431fc` |
+| `bsi-pptx.js` | `b4c94f50b2521b77ab3c51810c7891ed7bdb0f9fae70221e57ef129bee072615` |
+| `bsi-pptx-grafici.js` | `07cbc5d80b123a6e1f5a36d834c0d54d7223c4e43c118541d420950b53cca56f` |
+| `bsi-emf.js` | `4124ab682f2d4ab0b2c3f8d5f5931d235f7b5ea435a8fe3a620af6b9627c9182` |
+| `bsi-slide.js` | `29506a504a4cd4b96df153137ee23d888079a0d720230b9b650e1dc13440ff4a` |
+| `bsi-grafia.js` | `62c57e6ff0fcf4ac46e810d4e1b21658f146f46ad2e276728c331f9c2575e63d` |
 | `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
 | `bsi-lab-reazioni.js` | `8df83ac95886132159da4a7a11400cb5705bd2e95edbe9e063b505eb0934326f` |
@@ -506,7 +510,7 @@ availability.
 | `bsi-lingue.js` | `e7552573d9536fd07e5914fafd1c1cf01b862170898d10b0d28d21dae8b49b5d` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `ea946dba912e46e5873d144dfc73ba52e878da4646edd2e4189032b941fbe95b` |
+| `sw.js` | `8957236fe44eb4a0491edd9031afd942ff84c4723a821deeff373254529e4f17` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -566,4 +570,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T01:18:26.268Z._
+_Generated on 2026-12-25T09:01:10.733Z._
