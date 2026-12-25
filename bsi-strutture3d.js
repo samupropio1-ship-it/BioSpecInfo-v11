@@ -119,6 +119,7 @@
         st.testo = t('Il <b>complesso del poro nucleare</b>: simmetria a otto, circa 120 nm di diametro e 110–125 MDa nei vertebrati, quasi mille proteine di una trentina di tipi. Attraversa le due membrane dell’involucro. I filamenti gialli, ricchi di fenilalanina e glicina (<b>FG</b>), fanno da filtro: sotto i 40 kDa circa si diffonde, i carichi più grandi (rosso) passano con le importine. In basso il cesto nucleare. Schema semplificato.', 'The <b>nuclear pore complex</b>: eightfold symmetry, about 120 nm across and 110–125 MDa in vertebrates, almost a thousand proteins of some thirty kinds. It spans the two membranes of the envelope. The yellow filaments, rich in phenylalanine and glycine (<b>FG</b>), act as a filter: below about 40 kDa things diffuse, larger cargoes (red) pass with importins. At the bottom, the nuclear basket. A simplified scheme.'); } }
   ];
 
+  K.attrezzi = attrezzi; K.STR = STR;
   function schedaStrutture(div) {
     var gg = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), dx = F.el('div', { style: 'min-width:0' }); gg.appendChild(pan); gg.appendChild(dx); div.appendChild(gg);
     var st = {}, ora = STR[0], S = null, U = null, T = null, tm = 0, L3 = g.BSILab3D, info = F.el('div', { 'class': 'bsiFX-nota', 'aria-live': 'polite' }), cur = F.el('div'), att = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') });

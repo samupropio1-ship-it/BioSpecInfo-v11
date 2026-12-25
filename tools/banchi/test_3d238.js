@@ -111,7 +111,8 @@ function vero(d, c) { att(d, true, !!c); }
       const buona = x && !x.manca && x.piene === x.schede && x.avvisi === 0 && x.disegnate === x.tele && x.etichette;
       vero(nome + ' · ' + id + ': ' + (x.schede || 0) + ' schede piene, tele disegnate e con un nome', buona);
       if (!buona) console.log('      ! ' + JSON.stringify(x));
-      vero(nome + ' · ' + id + ': l\'ultima scheda («' + (x.nomeUltima || '') + '») è una scena 3D che disegna', x.ultima3d);
+      if (id === 'smatode') vero(nome + ' · smatode: la scena 3D del caos ora sta in «Teoria del caos», con il rimando (v351)', await pg.evaluate(() => BSIFisica.dove('smatode', 'Caos nello spazio')[0] === 'sfiscaos' && [...document.querySelectorAll('#smatode .bsiFX-rimandi button')].some(b => /Caos nello spazio/.test(b.textContent))));
+      else vero(nome + ' · ' + id + ': l\'ultima scheda («' + (x.nomeUltima || '') + '») è una scena 3D che disegna', x.ultima3d);
       vero(nome + ' · ' + id + ': ogni scheda si apre entro 250 ms (' + x.lenta + ' ms)', x.lenta < 250);
     }
     if (vp.width < 400) att('a 390 px niente sborda', 0, await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));

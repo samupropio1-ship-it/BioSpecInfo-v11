@@ -11282,6 +11282,10 @@ U("mtB8_100_l8", "Matematica — Geometria simplettica", "Equazione di Korteweg-
       globale.requestAnimationFrame(giro);
     }
 
+    // v353: le scene vere al posto della tela, quando c'è la grafica 3D (bsi-ultra3d-vero.js).
+    engine.parla = function () { return !!S3.speaking; };
+    if (globale.BSIUltra3DVero) globale.BSIUltra3DVero.aggancia(wrap, engine);
+
     // Ridisegno al cambio di larghezza (il passo riadatta da solo la tela).
     if (typeof registraRidisegno === "function") {
       registraRidisegno(function () { try { engine.passo(0); } catch (e) {} });

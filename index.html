@@ -5912,7 +5912,7 @@ function _atlasBuildBody(){
     try{ ren.powerPreference='high-performance'; }catch(e){}
     if('outputColorSpace' in ren && THREE.SRGBColorSpace)ren.outputColorSpace=THREE.SRGBColorSpace;
     if(THREE.ACESFilmicToneMapping){ ren.toneMapping=THREE.ACESFilmicToneMapping; ren.toneMappingExposure=1.12; }
-    sc.add(new THREE.AmbientLight(0x8fa6c8,0.85));
+    var amA=new THREE.AmbientLight(0x8fa6c8,0.85); sc.add(amA); if(window.BSIRealismo&&BSIRealismo.vesti(THREE,ren,sc)){ amA.intensity=0.55; }
     var dl=new THREE.DirectionalLight(0xffffff,1.05); dl.position.set(4,6,8); sc.add(dl);
     var dl2=new THREE.DirectionalLight(0x6688cc,0.4); dl2.position.set(-5,-2,-4); sc.add(dl2);
     var rim=new THREE.PointLight(0x88ccff,0.5,40); rim.position.set(0,2,-6); sc.add(rim);
@@ -20311,18 +20311,20 @@ document.addEventListener('DOMContentLoaded', function(){
 
     // ── motore 3D (three.js): atomi come sfere che si riorganizzano + elettroni in moto ──
     var mode3d=false, three=null;
-    function colHex(e){ return ELC[e]||'#e9eef6'; }
+    function colHex(e){ return e==='C'?'#56616f':e==='H'?'#eef2f6':ELC[e]||'#b9c4d0'; }
     function map3(x,y){ return new THREE.Vector3((x-220)/34, -(y-140)/34, 0); }
     function init3D(){ if(three||typeof THREE==='undefined')return three; var host=card.querySelector('#mech3d'); var W=host.clientWidth||640,H=host.clientHeight||300;
       var scene=new THREE.Scene(); var cam=new THREE.PerspectiveCamera(45,W/H,0.1,100); cam.position.set(0,0,13);
       var ren=new THREE.WebGLRenderer({antialias:true,alpha:true}); if(!ren.getContext||!ren.getContext())return null; ren.setPixelRatio((window.BSIRisoluzione?BSIRisoluzione.dpr():Math.min(window.devicePixelRatio||1,2))); ren.setSize(W,H); host.appendChild(ren.domElement);
-      scene.add(new THREE.AmbientLight(0x8fa6c8,0.95)); var d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(4,6,8); scene.add(d); var d2=new THREE.PointLight(0x88ccff,0.6,60); d2.position.set(-6,-3,7); scene.add(d2);
+      var vero3=false; var am3=new THREE.AmbientLight(0x8fa6c8,0.95); scene.add(am3); var d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(4,6,8); scene.add(d); if(window.BSIRealismo&&BSIRealismo.vesti(THREE,ren,scene,d,9)){ vero3=true; am3.intensity=0.22; d.intensity=0.8;
+        /* la parete di fondo: una pozza di luce che raccoglie le ombre (v353) */
+        var cW=document.createElement('canvas'); cW.width=cW.height=256; var qW=cW.getContext('2d'), gW=qW.createRadialGradient(128,128,8,128,128,128); gW.addColorStop(0,'#2b4766'); gW.addColorStop(.55,'#12243a'); gW.addColorStop(1,'#050e18'); qW.fillStyle=gW; qW.fillRect(0,0,256,256); var wall=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cW)})); wall.position.z=-3.1; scene.add(wall); var om=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.ShadowMaterial({opacity:.42})); om.position.z=-3; om.receiveShadow=true; scene.add(om); } var d2=new THREE.PointLight(0x88ccff,vero3?0.25:0.6,60); d2.position.set(-6,-3,7); scene.add(d2);
       var grp=new THREE.Group(); scene.add(grp);
       three={scene:scene,cam:cam,ren:ren,grp:grp,host:host,ry:0.3,rx:0.15,drag:false,px:0,py:0,raf:null};
       host.addEventListener('pointerdown',function(e){ three.drag=true; three.px=e.clientX; three.py=e.clientY; host.style.cursor='grabbing'; host.setPointerCapture&&host.setPointerCapture(e.pointerId); });
       host.addEventListener('pointerup',function(){ if(three){three.drag=false; host.style.cursor='grab';} });
       host.addEventListener('pointermove',function(e){ if(three&&three.drag){ three.ry+=(e.clientX-three.px)*0.01; three.rx+=(e.clientY-three.py)*0.01; three.px=e.clientX; three.py=e.clientY; } });
-      (function loop(){ if(!three)return; if(!three.drag)three.ry+=0.004; three.grp.rotation.y=three.ry; three.grp.rotation.x=three.rx; try{three.ren.render(three.scene,three.cam);}catch(e){} three.raf=requestAnimationFrame(loop); })();
+      (function loop(){ if(!three)return; if(!three.drag){ three.tt=(three.tt||0)+0.006; three.ry=three.ry0==null?(three.ry0=three.ry):three.ry; three.ry=0.62*Math.sin(three.tt)+(three.dr||0); } else three.dr=three.ry-0.62*Math.sin(three.tt||0); three.grp.rotation.y=three.ry; three.grp.rotation.x=three.rx; try{three.ren.render(three.scene,three.cam);}catch(e){} three.raf=requestAnimationFrame(loop); })();
       return three;
     }
     function render3D(fA,fB,t){ var T=init3D(); if(!T)return; var g=T.grp;
@@ -20331,14 +20333,19 @@ document.addEventListener('DOMContentLoaded', function(){
       function pos(id){ var a=fA.at[id],b=fB.at[id]; if(a&&b)return map3(lerp(a.x,b.x,t),lerp(a.y,b.y,t)); if(a)return map3(a.x,a.y); return map3(b.x,b.y); }
       function op(id){ var a=fA.at[id],b=fB.at[id]; if(a&&b)return 1; if(a)return 1-t; return t; }
       var P={};
-      Object.keys(ids).forEach(function(id){ var p=pos(id); P[id]=p; var o=op(id); if(o<0.05)return; var src=(fA.at[id]&&(t<0.5||!fB.at[id]))?fA.at[id]:(fB.at[id]||fA.at[id]); var r=(src.e.length>1?0.44:0.36);
+      Object.keys(ids).forEach(function(id){ var p=pos(id); P[id]=p; var o=op(id); if(o<0.05)return; var src=(fA.at[id]&&(t<0.5||!fB.at[id]))?fA.at[id]:(fB.at[id]||fA.at[id]); var r=(src.e==='H'?0.34:src.e.length>1?0.58:0.5);
         var mat=new THREE.MeshStandardMaterial({color:new THREE.Color(colHex(src.e)),roughness:0.32,metalness:0.12,transparent:o<1,opacity:o,emissive:new THREE.Color(src.c>0?0x552200:(src.c<0?0x004a3a:0x000000)),emissiveIntensity:src.c?0.7:0});
-        var s=new THREE.Mesh(new THREE.SphereGeometry(r,26,20),mat); s.position.copy(p); g.add(s); });
+        mat.envMapIntensity=0.6; if(o>=1)mat.roughness=0.22; var s=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),mat); s.position.copy(p); s.castShadow=s.receiveShadow=o>0.6; g.add(s); });
       var bset={}; function bkey(x){return x[0]<x[1]?x[0]+'|'+x[1]:x[1]+'|'+x[0];}
       function addBonds(fr){ fr.bo.forEach(function(bd){ var k=bkey(bd); if(bset[k])return; bset[k]=1; var p1=P[bd[0]],p2=P[bd[1]]; if(!p1||!p2)return; var o=Math.min(op(bd[0]),op(bd[1])); var order=bd[2]||0; var dir=new THREE.Vector3().subVectors(p2,p1); var len=dir.length(); if(len<0.02)return; var q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize()); var perp=new THREE.Vector3().crossVectors(dir.clone().normalize(),new THREE.Vector3(0,0,1)).normalize(); var mid=new THREE.Vector3().addVectors(p1,p2).multiplyScalar(0.5); var offs=(bd[2]===2)?[-0.13,0.13]:(bd[2]===3?[-0.18,0,0.18]:[0]); var rad=(bd[2]===0)?0.045:0.07;
-        offs.forEach(function(off){ var cyl=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,14),new THREE.MeshStandardMaterial({color:0xc7d2e0,roughness:0.5,transparent:(o<1||bd[2]===0),opacity:(bd[2]===0?0.45*o:o)})); cyl.position.copy(mid).addScaledVector(perp,off); cyl.setRotationFromQuaternion(q); g.add(cyl); }); }); }
+        offs.forEach(function(off){ var cyl=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,14),new THREE.MeshStandardMaterial({color:0xa3b3c4,roughness:0.4,transparent:(o<1||bd[2]===0),opacity:(bd[2]===0?0.45*o:o)})); cyl.position.copy(mid).addScaledVector(perp,off); cyl.setRotationFromQuaternion(q); cyl.material.envMapIntensity=0.6; cyl.castShadow=cyl.receiveShadow=o>0.6&&bd[2]!==0; g.add(cyl); }); }); }
       addBonds(fA); addBonds(fB);
-      (fA.ar||[]).forEach(function(a){ var f=map3(a.f[0],a.f[1]), tt=map3(a.t[0],a.t[1]); var mid=new THREE.Vector3().addVectors(f,tt).multiplyScalar(0.5); mid.z+=1.7*(a.bow||1); mid.y+=0.35*(a.bow||1); var curve=new THREE.QuadraticBezierCurve3(f,mid,tt); var pts=curve.getPoints(26); var geo=new THREE.BufferGeometry().setFromPoints(pts); g.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd166,transparent:true,opacity:0.75}))); var ep=curve.getPoint(Math.min(1,t)); var es=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12),new THREE.MeshBasicMaterial({color:0xffe08a})); es.position.copy(ep); g.add(es); });
+      (fA.ar||[]).forEach(function(a){ var f=map3(a.f[0],a.f[1]), tt=map3(a.t[0],a.t[1]); var mid=new THREE.Vector3().addVectors(f,tt).multiplyScalar(0.5); mid.z+=1.9*(a.bow||1); mid.y+=0.45*(a.bow||1); var curve=new THREE.QuadraticBezierCurve3(f,mid,tt), oro=new THREE.MeshStandardMaterial({color:0xffc23d,emissive:0xff9a00,emissiveIntensity:.45,roughness:.35});
+        /* la freccia è un tubo pieno con la sua punta: si legge da ogni lato */
+        var fine=curve.getPoint(.9), dirz=curve.getTangent(.95).normalize(); var cor=new THREE.QuadraticBezierCurve3(f,new THREE.Vector3().lerpVectors(f,mid,.9),fine); var tb=new THREE.Mesh(new THREE.TubeGeometry(cor,28,.055,10,false),oro); tb.castShadow=true; g.add(tb); var pn=new THREE.Mesh(new THREE.ConeGeometry(.17,.42,20),oro); pn.position.copy(curve.getPoint(.95)); pn.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dirz); pn.castShadow=true; g.add(pn);
+        var pe=curve.getPoint(Math.min(1,t)); [-.13,.13].forEach(function(o2){ var el=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),new THREE.MeshStandardMaterial({color:0xfff2b0,emissive:0xffd84a,emissiveIntensity:.9})); el.position.set(pe.x+o2,pe.y,pe.z+.05); g.add(el); }); });
+      /* la molecola riempie la scena: distanza e centro dalla sua misura */
+      var bx=new THREE.Box3(), k3=Object.keys(P); if(k3.length){ k3.forEach(function(q){ bx.expandByPoint(P[q]); }); var c3=bx.getCenter(new THREE.Vector3()), dm=bx.getSize(new THREE.Vector3()), as=T.cam.aspect||2, z=Math.max(6.2,(Math.max(dm.y+2.4,(dm.x+2.6)/as)/2)/Math.tan(T.cam.fov*Math.PI/360)+1); T.cam.position.z+=(z-T.cam.position.z)*.25; T.cam.position.x+=(c3.x-T.cam.position.x)*.25; T.cam.position.y+=(c3.y-T.cam.position.y)*.25; }
     }
     function dispose3D(){ if(three){ if(three.raf)cancelAnimationFrame(three.raf); try{ three.ren.forceContextLoss&&three.ren.forceContextLoss(); }catch(e){} try{ three.ren.dispose&&three.ren.dispose(); if(three.ren.domElement&&three.ren.domElement.parentNode)three.ren.domElement.parentNode.removeChild(three.ren.domElement); }catch(e){} three=null; } }
 
@@ -32827,6 +32834,7 @@ window.addEventListener('load', init);
 <script src="./bsi-corsi-dati.js" defer></script>
 <script src="./bsi-corsi.js" defer></script>
 <script src="./bsi-strutture3d.js" defer></script>
+<script src="./bsi-ultra3d-vero.js" defer></script>
 <script src="./bsi-unici.js" defer></script>
 <script src="./bsi-maestri-dati.js" defer></script>
 <script src="./bsi-maestri.js" defer></script>

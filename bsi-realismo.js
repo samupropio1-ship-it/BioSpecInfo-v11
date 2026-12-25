@@ -109,5 +109,7 @@
     })();
   };
   var D = g.document;
-  g.BSIRealismo = { monta: function (S) { return (S._real = new Realismo(S)); }, acceso: acceso, POSE: POSE };
+  /** per le scene costruite fuori dalla Scena comune: riflessi da studio e, se si vuole, le ombre della luce indicata */
+  function vesti(T, ren, scena, luce, raggio) { if (!acceso()) return false; try { scena.environment = studio(T, ren); if (luce) { ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; luce.castShadow = true; var s = luce.shadow, c = s.camera; s.mapSize.set(1024, 1024); s.bias = -0.0008; s.radius = 3; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = 0.1; c.far = raggio * 8; c.updateProjectionMatrix(); } return true; } catch (e) { return false; } }
+  g.BSIRealismo = { vesti: vesti, monta: function (S) { return (S._real = new Realismo(S)); }, acceso: acceso, POSE: POSE };
 })(typeof window !== 'undefined' ? window : globalThis);

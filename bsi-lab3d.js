@@ -120,7 +120,7 @@
   Scena.prototype.pulisci = function () {
     var R = this.radice;
     while (R.children.length) { var o = R.children.pop(); o.traverse(function (x) { if (x.geometry) x.geometry.dispose(); if (x.material) { (Array.isArray(x.material) ? x.material : [x.material]).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); } }); }
-    this.fotogrammi = []; this.sporca = true;
+    this.fotogrammi = []; this.sporca = true; if (this._real) this._real.eta = -1e9;   /* scena nuova: luci e pavimento si rimisurano subito */
   };
   Scena.prototype.aggiungi = function (o) { this.radice.add(o); this.sporca = true; this.avvia(); return o; };
   Scena.prototype.ogniFotogramma = function (f) { this.fotogrammi.push(f); this.avvia(); };

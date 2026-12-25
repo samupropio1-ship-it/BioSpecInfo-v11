@@ -144,6 +144,7 @@ var PRECACHE = [
   './bsi-scoperte-testi.js',
   './bsi-scoperte.js',
   './bsi-strutture3d.js',
+  './bsi-ultra3d-vero.js',
   './bsi-unici.js',
   './bsi-oltre-scene.js',
   './bsi-oltre-scene2.js',

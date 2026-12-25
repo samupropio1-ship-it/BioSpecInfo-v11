@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**152 benches**, grouped by what they demonstrate.
+**153 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -335,6 +335,8 @@ existed before v238.
 **`test_scoperte` (v345).** The 45 simulated discoveries: about 80 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+
+**`test_ultravero` — 17 checks (v353).** The calculations behind the Ultra-3D scenes (Bessel, Kepler, Lorenz, C₆₀, σ orbital, field lines); 48 scenes that draw and move with no missing values; gas energy conserved; pose and photograph; fallback drawing.
 
 **`test_strutture` — 17 checks (v352).** α-helix, β-sheet and DNA against known values, thirteen VSEPR shapes, eight structures drawn; in the hubs every section reachable exactly once; “cinema” scenes turning into photographs.
 

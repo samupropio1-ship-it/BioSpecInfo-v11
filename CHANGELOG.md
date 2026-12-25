@@ -7,6 +7,19 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v353] — 2026-12-26
+
+### 🧊 Ultra-3D diventa davvero 3D
+- **48 modalità rifatte come scene vere**, con corpi, superfici, luci e ombre: cristalli, micella aperta, solenoide di rame, onda di
+  pendoli, campi elettrici e magnetici, orbitali, superfici minime, ipercubo. Illustrano oltre 3.000 argomenti del catalogo.
+- La fisica è calcolata: funzioni di Bessel, equazione di Keplero, urti elastici, linee di campo integrate.
+- **📸 Ferma in posa**: la scena si ferma e diventa una fotografia. Il cursore della gola del wormhole e l'impulso agiscono sulle scene nuove.
+- Senza grafica 3D resta il disegno di prima.
+
+### 🎬 Film delle sintesi e retrosintesi
+- Atomi e legami in luce da studio, frecce piene con la punta, elettroni visibili, inquadratura che segue la molecola.
+
+---
 ## [bsi-v352] — 2026-12-25
 
 ### 🧬 Strutture vere al posto dei disegni

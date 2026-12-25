@@ -46,7 +46,7 @@ function vero(d, c) { att(d, true, !!c); }
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
   const pg = await ctx.newPage(), errs = [];
   pg.on('pageerror', e => errs.push(e.message));
-  await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); } catch (e) {} });
+  await pg.addInitScript(() => { try { localStorage.setItem('bsi_guide_v3', '1'); localStorage.setItem('bsi-ultra-classico', '1'); /* qui si prova il disegno di riserva; le scene vere le prova test_ultravero */ } catch (e) {} });
   await pg.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 120000 });
   await pg.waitForTimeout(1500);
 
