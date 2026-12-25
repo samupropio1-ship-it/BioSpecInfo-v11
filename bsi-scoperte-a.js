@@ -40,8 +40,8 @@
   function sim(id, d) { SIM[id] = d; }
   /** Monta la simulazione `id` in `div`; restituisce lo stato, utile ai banchi. */
   function monta(id, div) {
-    var d = SIM[id]; if (!d) return null; var s = { t: 0 }, gr = el('div', { 'class': 'bsiFX-griglia' }), pan = el('div', { 'class': 'bsiFX-pannello' }), dx = el('div'), out, ult = 0, INP = {};
-    div.classList.add('bsiFX'); gr.appendChild(dx); gr.appendChild(pan); gr.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,300px),1fr))'; div.appendChild(gr); var cv = F.tela(dx, d.r || 0.72); cv.setAttribute('aria-label', t('Simulazione: ', 'Simulation: ') + id);
+    var d = id && id.passo ? id : SIM[id]; if (!d) return null; /* anche una scena passata direttamente (bsi-oltre.js) */ var s = { t: 0 }, gr = el('div', { 'class': 'bsiFX-griglia' }), pan = el('div', { 'class': 'bsiFX-pannello' }), dx = el('div'), out, ult = 0, INP = {};
+    div.classList.add('bsiFX'); gr.appendChild(dx); gr.appendChild(pan); gr.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,300px),1fr))'; div.appendChild(gr); var cv = F.tela(dx, d.r || 0.72); cv.setAttribute('aria-label', t('Simulazione: ', 'Simulation: ') + (d.nome ? tt(d.nome) : id));
     (d.cur || []).forEach(function (k) { s[k[0]] = k[6]; INP[k[0]] = F.cursore(pan, [k[1], k[2]], k[3], k[4], k[5], k[6], function (v) { s[k[0]] = v; if (d.cambia) d.cambia(s, k[0]); dillo(); }, k[7] || function (v) { return String(v).replace('.', t(',', '.')); }); });
     pan.addEventListener('pointerdown', function (e) { if (e.target.type === 'range') s.auto = s.gira = 0; }); /* chi tocca un cursore prende il comando */
     s.imposta = function (k, v) { var n = INP[k]; n.value = v; n.dispatchEvent(new Event('input')); s[k] = Math.max(+n.min, Math.min(+n.max, v)); }; /* il cursore arrotonda allo scatto: il valore vero resta in s, o un passo più piccolo dello scatto non avanza mai */

@@ -459,6 +459,12 @@ molecular weight, mechanism of action, indications, adverse effects and class.
 - **🧠 The masters** (Utility, or menu ✨): pick a master for the simulated discovery, theory, formulas, step-by-step calculation and
   original papers. In other sections the same papers sit under the title, with **▶ The simulated discovery**.
 
+### 🌌 Beyond the visible (v348)
+
+From the **Utility** category or the ✨ menu. Tap a star on the map, choose what you expect, then try with the sliders. **Fix A** and **Fix B**
+compare two runs; **⬇ Data** downloads the numbers, **💾 Save** keeps the settings on the device. The coloured dot says whether you are
+looking at exact mathematics, confirmed physics or an unproven theory.
+
 ## Spectra, the assistant
 
 Spectra answers chemistry questions and can use the app's own tools: calculate,

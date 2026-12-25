@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**148 banchi**, raggruppati per ciò che dimostrano.
+**149 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -349,6 +349,8 @@ controlli già presenti prima della v238.
 **`test_scoperte` (v345).** Le 45 scoperte simulate: circa 80 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+
+**`test_oltre` — 47 controlli (v348).** Gli otto esperimenti di «Oltre il visibile» contro valori noti o un secondo metodo: facce e sezioni dell'n-cubo, volumi delle palle, masse della corda duali, forza contro la somma di 40 001 immagini, Zenone come catena di Markov, caduta e uscita dal buco nero integrate a passi, pendenza dell'orizzonte di previsione; poi scene, confronto A/B, CSV e collegamenti.
 
 **`test_filegrandi` — 23 controlli (v347).** Un PDF di 345 MB costruito nel browser: aperto, sfogliato, salvato e ritrovato, con la memoria misurata; byte letti dal disco; divisione in parti (nessuna pagina persa, testo cercabile); allegato a Spectra oltre i 22 MB; archivi letti a pezzi identici a quelli letti interi.
 

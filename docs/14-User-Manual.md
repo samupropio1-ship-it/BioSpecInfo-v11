@@ -459,6 +459,12 @@ molecolare, meccanismo d'azione, indicazioni, effetti avversi e classe.
 - **🧠 I maestri** (Utility, o menu ✨): scegli un maestro e trovi la scoperta simulata, la teoria, le formule, il calcolo a passi e i
   lavori originali. Nelle altre sezioni gli stessi lavori stanno sotto il titolo, con **▶ La scoperta simulata**.
 
+### 🌌 Oltre il visibile (v348)
+
+Dalla categoria **Utility** o dal menu ✨. Tocca una stella della mappa, scegli che cosa ti aspetti, poi prova con i cursori. **Fissa A** e
+**Fissa B** confrontano due prove; **⬇ Dati** scarica i numeri, **💾 Salva** conserva le impostazioni sul dispositivo. Il pallino colorato dice
+se guardi matematica esatta, fisica confermata o una teoria non provata.
+
 ## Spectra, l'assistente
 
 Spectra risponde alle domande di chimica e può usare gli strumenti dell'app:

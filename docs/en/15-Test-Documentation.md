@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**148 benches**, grouped by what they demonstrate.
+**149 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -335,6 +335,8 @@ existed before v238.
 **`test_scoperte` (v345).** The 45 simulated discoveries: about 80 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+
+**`test_oltre` — 47 checks (v348).** The eight “Beyond the visible” experiments against known values or a second method: faces and sections of the n-cube, ball volumes, dual string masses, force against the sum of 40,001 images, Zeno as a Markov chain, fall into and escape from the black hole integrated step by step, slope of the prediction horizon; then scenes, A/B comparison, CSV and links.
 
 **`test_filegrandi` — 23 checks (v347).** A 345 MB PDF built in the browser: opened, browsed, saved and found again, with memory measured; bytes read from disk; splitting into parts (no page lost, searchable text); Spectra attachment beyond 22 MB; archives read in pieces identical to those read whole.
 
