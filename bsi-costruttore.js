@@ -457,7 +457,7 @@
     L3.stile();
     L3.caricaThree().then(function () {
       attesa.remove(); T = globale.THREE; S = new L3.Scena(dx, 0.78); dx.insertBefore(S.box, dx.firstChild); api.scena = S;
-      if (S.cinema) try { S.cinema({ forza: 0.22, soglia: 0.86, vignetta: 0.35 }); } catch (e) { }   /* la stessa resa delle altre scene: bagliore solo sulle luci, vignettatura */
+      S.studio = true; if (S.cinema) try { S.cinema({ forza: 0.22, soglia: 0.86, vignetta: 0.35 }); } catch (e) { }   /* la stessa resa delle altre scene: bagliore solo sulle luci, vignettatura */
       var giu = null, ray = new T.Raycaster(), el = S.ren.domElement;
       el.addEventListener('pointerdown', function (e) { giu = { x: e.clientX, y: e.clientY }; });
       el.addEventListener('pointerup', function (e) {

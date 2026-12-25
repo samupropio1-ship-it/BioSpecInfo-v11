@@ -3395,28 +3395,7 @@ if(document.getElementById('specSimCanvas')){
 </div>
 
 <!-- ══ SECTION: STRUTTURE INTERATTIVE 3D ══ -->
-<div id="sstruct" class="section">
-  <div class="section-title">🧬 STRUTTURE BIOLOGICHE INTERATTIVE</div>
-  <div class="rxn-fp" id="structTabs">
-    <button class="on" data-str="dna">🔵 DNA Doppia Elica</button>
-    <button data-str="rna">🟡 RNA Singola Catena</button>
-    <button data-str="ahelix">🟢 α-Elica Proteica</button>
-    <button data-str="bsheet">🟣 β-Foglietto</button>
-    <button data-str="membrane">🔴 Membrana Lipidica</button>
-    <button data-str="ribosome">⚪ Ribosoma (schema)</button>
-  </div>
-  <div id="structInfo" style="padding:8px 12px;background:#0a1628;border-radius:8px;border:1px solid #1a3050;margin-bottom:10px;font-family:monospace;font-size:11px;color:#8aadcc"></div>
-  <canvas id="structCanvas" style="width:100%;border-radius:10px;border:1px solid #1d2f49;cursor:grab;touch-action:none;display:block;background:#060d1a"></canvas>
-  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap" id="structControls">
-    <button onclick="structRotX(-0.1)" style="padding:5px 10px;background:#0f2040;border:1px solid #1d2f49;color:#e8f4ff;cursor:pointer;border-radius:6px;font-family:monospace;font-size:11px">↑ X</button>
-    <button onclick="structRotX(0.1)" style="padding:5px 10px;background:#0f2040;border:1px solid #1d2f49;color:#e8f4ff;cursor:pointer;border-radius:6px;font-family:monospace;font-size:11px">↓ X</button>
-    <button onclick="structRotY(-0.1)" style="padding:5px 10px;background:#0f2040;border:1px solid #1d2f49;color:#e8f4ff;cursor:pointer;border-radius:6px;font-family:monospace;font-size:11px">← Y</button>
-    <button onclick="structRotY(0.1)" style="padding:5px 10px;background:#0f2040;border:1px solid #1d2f49;color:#e8f4ff;cursor:pointer;border-radius:6px;font-family:monospace;font-size:11px">→ Y</button>
-    <button onclick="structReset()" style="padding:5px 12px;background:#1d2f49;border:1px solid #0d152255;color:#00d4aa;cursor:pointer;border-radius:6px;font-family:monospace;font-size:11px">⟳ Reset</button>
-    <span id="structLabel" style="padding:5px 12px;background:#0d1b2e;border-radius:6px;font-family:monospace;font-size:10px;color:#8aadcc">Trascina per ruotare</span>
-  </div>
-</div>
-
+<div id="sstruct" class="section"><!-- costruita da bsi-strutture3d.js --></div>
 
 <!-- ══ SECTION: FORMULE ══ -->
 <div id="sform" class="section">
@@ -3843,7 +3822,7 @@ window.onload = function(){
       if(sec==="scalc"&&!_calcOk)initCalc();
       if(sec==="sbio"&&!_bioOk)initBio();
       if(sec==="sbiosyn"&&!_biosOk)initBioSyn();
-      if(sec==="sstruct"&&!_structOk)initStruct();
+      
       if(sec==="sform"&&!_formOk)initForm();
       if(sec==="stheory")initTheory();
       if(sec==="srisorse")initResources();
@@ -27210,7 +27189,7 @@ function showClinCase(id){
 <!-- ══ SECTION: VSEPR ═══════════════════════════════════════════════════ -->
 <div id="svsepr" class="section">
   <div class="section-title">🔷 VSEPR — Geometrie Molecolari</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px">
     <div class="panel">
       <div class="ph" style="color:#00d4aa">🔍 Predittore VSEPR</div>
       <div class="pb">
@@ -32847,6 +32826,7 @@ window.addEventListener('load', init);
 <script src="./bsi-chembl.js" defer></script>
 <script src="./bsi-corsi-dati.js" defer></script>
 <script src="./bsi-corsi.js" defer></script>
+<script src="./bsi-strutture3d.js" defer></script>
 <script src="./bsi-unici.js" defer></script>
 <script src="./bsi-maestri-dati.js" defer></script>
 <script src="./bsi-maestri.js" defer></script>

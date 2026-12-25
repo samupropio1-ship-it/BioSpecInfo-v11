@@ -54,7 +54,7 @@
   /* una scena BSILab3D con intestazione */
   function scena(palco, L3, titolo, sotto, poi) {
     var largo = (g.innerWidth || 400) > 1000, S = new L3.Scena(palco, largo ? 0.66 : 1.05); palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x03060d, 1);
-    if (S.cinema) try { S.cinema({ forza: 0.3, soglia: 0.82, vignetta: 0.3, esposizione: 0.98 }); } catch (e) { }
+    S.studio = true; if (S.cinema) try { S.cinema({ forza: 0.3, soglia: 0.82, vignetta: 0.3, esposizione: 0.98 }); } catch (e) { }
     var tit = F.el('div', { 'class': 'bsiIQ-tit' }); tit.innerHTML = titolo + (sotto ? '<small>' + sotto + '</small>' : ''); S.box.appendChild(tit);
     poi(S); return S;
   }

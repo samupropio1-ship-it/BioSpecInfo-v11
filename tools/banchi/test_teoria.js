@@ -34,7 +34,7 @@ const CHROME = process.env.BSI_CHROME || '/opt/pw-browsers/chromium-1194/chrome-
 let ok = 0, ko = 0;
 function att(d, atteso, avuto) { if (String(atteso) === String(avuto)) { ok++; console.log('  ✓ ' + d + '  → ' + avuto); } else { ko++; console.log('  ✗ ' + d + '\n      atteso: ' + atteso + '\n      avuto:  ' + avuto); } }
 function vero(d, c) { att(d, true, !!c); }
-const ESCLUSE = /^(sarea|sespl|sdashboard|slab3d)|(riass|quiz|flash|form|gloss|ris|esame|tavole|cost)$|^squizspec$|^squizmet$|^sguidabio$|^schiris$|^sconst$|^sform$/;
+const ESCLUSE = /^(sarea|sespl|sdashboard|slab3d)|(riass|quiz|flash|form|gloss|ris|esame|tavole|cost)$|^squizspec$|^squizmet$|^sguidabio$|^schiris$|^scentro(calcoli|cerca|web)$|^sform$/;
 
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });

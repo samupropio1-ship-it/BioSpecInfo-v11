@@ -101,7 +101,7 @@
   function scena(palco, L3, rapporto, titolo, sotto) {
     var largo = (g.innerWidth || 400) > 900, S = new L3.Scena(palco, largo ? rapporto[0] : rapporto[1]);
     palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x03060d, 1);
-    if (S.cinema) try { S.cinema({ forza: 0.3, soglia: 0.82, vignetta: 0.3, esposizione: 0.95 }); } catch (e) { }
+    S.studio = true; if (S.cinema) try { S.cinema({ forza: 0.3, soglia: 0.82, vignetta: 0.3, esposizione: 0.95 }); } catch (e) { }
     var tit = F.el('div', { 'class': 'bsiBL-tit' }); tit.innerHTML = titolo + (sotto ? '<small>' + sotto + '</small>' : ''); S.box.appendChild(tit); S.titolo = tit;
     return S;
   }

@@ -57,6 +57,10 @@
       ' rgba(94,234,212,.17),rgba(124,111,255,.09));color:#eafffb}',
       '.bsiHub-sc small{font-weight:500;font-size:10.5px;color:#8aadcc}',
       '.bsiHub-sc.on small{color:#9fe8da}',
+      '.bsiHub-viste{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px;padding:9px 11px;border:1px solid #1e3a52;border-radius:12px;background:#081522}',
+      '.bsiHub-viste:empty{display:none}.bsiHub-viste span{color:#9fb3c8;font-size:12px;font-weight:700;margin-right:3px}',
+      '.bsiHub-viste button{border:1px solid #1e3a52;background:none;color:#cfe2f5;border-radius:16px;padding:6px 12px;min-height:34px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}',
+      '.bsiHub-viste button[aria-pressed=true]{border-color:#5eead4;background:rgba(94,234,212,.16);color:#eafffb}',
       '.bsiHub-corpo{min-width:0;max-width:100%}',
       '.bsiHub-corpo>.section{margin:0;padding:0;min-width:0;max-width:100%;box-sizing:border-box}',
       '.bsiHub-corpo>.section>.section-title{display:none}',
@@ -89,6 +93,7 @@
         '<div class="bsiHub-tit" data-bsi-hubtit="1"></div>' +
         '<div class="bsiHub-intro" data-bsi-hubintro="1"></div>' +
         '<div class="bsiHub-schede"></div>' +
+        '<div class="bsiHub-viste" role="group"></div>' +
         '<div class="bsiHub-corpo"></div>';
       rif.parentNode.insertBefore(d, rif);
       return d;
@@ -105,17 +110,27 @@
 
     function disegnaSchede() {
       var h = host(); if (!h) return 0;
-      h.innerHTML = ''; var n = 0;
+      h.innerHTML = ''; var n = 0, viste = {};
       cfg.schede.forEach(function (s) {
         if (!D.getElementById(s.id)) return;
+        /* v352: le sezioni dello stesso argomento stanno in un riquadro solo; le viste si scelgono nella striscia sotto */
+        var f = famigliaDi(s.id); if (f) { if (viste[s.fam]) return; viste[s.fam] = 1; }
         var b = D.createElement('button');
-        b.className = 'bsiHub-sc' + (s.id === attiva ? ' on' : '');
-        b.setAttribute('data-bsi-sc', s.id);
-        b.innerHTML = '<span>' + s.ic + ' ' + tt(s.nm) + '</span><small>' + tt(s.nota) + '</small>';
+        b.className = 'bsiHub-sc' + (s.id === attiva || f && famigliaDi(attiva) === f ? ' on' : '');
+        b.setAttribute('data-bsi-sc', s.id); if (f) b.setAttribute('data-bsi-fam', s.fam);
+        b.innerHTML = f ? '<span>' + f.ic + ' ' + tt(f.nm) + '</span><small>' + tt(f.nota) + '</small>' : '<span>' + s.ic + ' ' + tt(s.nm) + '</span><small>' + tt(s.nota) + '</small>';
         b.onclick = function () { var p = pulsanteDi(s.id); if (p) p.click(); else mostra(s.id); };
         h.appendChild(b); n++;
       });
       return n;
+    }
+
+    function voce(sid) { return cfg.schede.filter(function (s) { return s.id === sid; })[0] || null; }
+    function famigliaDi(sid) { var s = voce(sid); return s && s.fam && cfg.famiglie ? cfg.famiglie[s.fam] : null; }
+    function disegnaViste() {
+      var hub = D.getElementById(ID), v = hub && hub.querySelector('.bsiHub-viste'); if (!v) return; v.textContent = ''; var f = famigliaDi(attiva), io = voce(attiva); if (!f) return;
+      v.setAttribute('aria-label', tt(f.nm)); var tit = D.createElement('span'); tit.textContent = f.ic + ' ' + tt(f.nm) + ':'; v.appendChild(tit);
+      cfg.schede.forEach(function (s) { if (s.fam !== io.fam || !D.getElementById(s.id)) return; var b = D.createElement('button'); b.type = 'button'; b.textContent = tt(s.vista || s.nm); b.title = tt(s.nota); b.setAttribute('data-bsi-vista', s.id); b.setAttribute('aria-pressed', String(s.id === attiva)); b.onclick = function () { var p = pulsanteDi(s.id); if (p) p.click(); else mostra(s.id); }; v.appendChild(b); });
     }
 
     function trasferisci() {
@@ -188,8 +203,9 @@
         x.style.display = suo ? 'block' : 'none';
       });
       [].forEach.call(hub.querySelectorAll('.bsiHub-sc'), function (b) {
-        b.classList.toggle('on', b.getAttribute('data-bsi-sc') === sid);
+        var fm = b.getAttribute('data-bsi-fam'), vo = voce(sid); b.classList.toggle('on', b.getAttribute('data-bsi-sc') === sid || !!(fm && vo && vo.fam === fm));
       });
+      disegnaViste();
       return true;
     }
 
@@ -230,7 +246,7 @@
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', avvia);
     else avvia();
 
-    D.addEventListener('bsi-lingua', function () { testi(); disegnaSchede(); pulsanteCentro(); });
+    D.addEventListener('bsi-lingua', function () { testi(); disegnaSchede(); disegnaViste(); pulsanteCentro(); });
 
     return {
       ID: ID,

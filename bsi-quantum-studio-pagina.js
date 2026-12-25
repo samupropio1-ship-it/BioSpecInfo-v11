@@ -63,7 +63,7 @@
     L3.caricaThree().then(function () {
       if (!vivo) return; var T = g.THREE; testi = QS().creaTesti(T);
       var largo = (g.innerWidth || 400) > 1000; S = new L3.Scena(palco, largo ? 0.62 : 1.1); palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x03060d, 1);
-      if (S.cinema) try { S.cinema({ forza: 0.35, soglia: 0.78, vignetta: 0.3, esposizione: 0.98 }); } catch (e) { }
+      S.studio = true; if (S.cinema) try { S.cinema({ forza: 0.35, soglia: 0.78, vignetta: 0.3, esposizione: 0.98 }); } catch (e) { }
       var tit = F.el('div', { 'class': 'bsiQS-tit' }); S.box.appendChild(tit); S.titolo = tit;
       var cv = D.createElement('canvas'); cv.className = 'bsiQS-vivo'; cv.setAttribute('role', 'img'); S.box.appendChild(cv); TV = { cv: cv, q: cv.getContext('2d'), W: 0, H: 0 };
       var bP = F.el('button', { type: 'button', testo: stato.pausa ? '▶' : '⏸', 'aria-label': t('Pausa', 'Pause'), onclick: function () { stato.pausa = !stato.pausa; bP.textContent = stato.pausa ? '▶' : '⏸'; S.avvia(); } }); com.appendChild(bP);

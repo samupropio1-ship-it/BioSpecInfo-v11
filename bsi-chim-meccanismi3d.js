@@ -1172,7 +1172,7 @@
     L3.caricaThree().then(function () {
       if (!vivo) return; var T = g.THREE, largo = (g.innerWidth || 400) > 900;
       var S = new L3.Scena(palco, largo ? 0.6 : 1.25); palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x04070f, 1);
-      if (S.cinema) try { S.cinema({ forza: 0.52, soglia: 0.66, vignetta: 0.32, esposizione: 1.06 }); } catch (e) { }
+      S.studio = true; if (S.cinema) try { S.cinema({ forza: 0.52, soglia: 0.66, vignetta: 0.32, esposizione: 1.06 }); } catch (e) { }
       var tit = F.el('div', { 'class': 'bsiM3-tit' }); tit.innerHTML = F.tt(m.titolo) + '<small>' + m.eq + '</small>'; S.box.appendChild(tit);
       var cv = D.createElement('canvas'); cv.className = 'bsiM3-vivo'; cv.setAttribute('role', 'img'); S.box.appendChild(cv); var q = cv.getContext('2d'), Wc = 0, Hc = 0;
       M3 = motore(S, T, m, opz);

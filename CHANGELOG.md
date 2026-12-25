@@ -7,6 +7,20 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v352] — 2026-12-25
+
+### 🧬 Strutture vere al posto dei disegni
+- **DNA, RNA, α-elica, foglietto β, membrana, ribosoma, mitocondrio e poro nucleare** rifatti in 3D. Eliche e foglietti nascono dagli
+  angoli e dalle lunghezze di legame veri; la doppia elica si apre, il ribosoma traduce, gli ioni passano nel canale.
+- **VSEPR in 3D** con gli angoli misurati. Corretto l'ottaedro, che era disegnato piatto, e il posto delle coppie solitarie.
+- **Meccanismi 3D, laboratorio di biochimica, costruttore di molecole, inorganica e Quantum Studio**: luce da studio, ombre, e fotografia da fermi.
+
+### 🧭 Un riquadro per argomento
+- Nei centri di chimica le sezioni dello stesso tema stanno insieme, con le viste da scegliere: Biochimica passa da 18 riquadri a 8,
+  Fisico-chimica da 12 a 5, Struttura e Analitica da 9 a 4, Organica da 8 a 5.
+- Tre raccolte nuove nel menu: calcolatori, ricerca di molecole, risorse web. Nessuna sezione è stata cancellata.
+
+---
 ## [bsi-v351] — 2026-12-25
 
 ### 📸 Luce vera nelle scene 3D

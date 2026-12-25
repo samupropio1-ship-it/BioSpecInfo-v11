@@ -169,15 +169,15 @@
     if (this.w === w && this.h === h) return; this.w = w; this.h = h; this.rt.setSize(w, h); this.a.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); this.b.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1));
   };
   Cinema.prototype.passo = function (mat, dest) { this.quad.material = mat; this.S.ren.setRenderTarget(dest); this.S.ren.render(this.sc, this.cam); };
-  Cinema.prototype.render = function (scena, cam) {
-    var r = this.S.ren; this.misura();
-    r.setRenderTarget(this.rt); r.clear(); r.render(scena, cam);
-    this.mLuce.uniforms.t.value = this.rt.texture; this.passo(this.mLuce, this.a);
+  Cinema.prototype.render = function (scena, cam, foto) {   /* foto: la scena già sommata da bsi-realismo.js */
+    var r = this.S.ren; this.misura(); var scn = foto || this.rt.texture;
+    if (!foto) { r.setRenderTarget(this.rt); r.clear(); r.render(scena, cam); }
+    this.mLuce.uniforms.t.value = scn; this.passo(this.mLuce, this.a);
     for (var i = 0; i < 2; i++) {
       this.mSfoca.uniforms.t.value = this.a.texture; this.mSfoca.uniforms.dir.value.set((1.5 + i) / this.a.width, 0); this.passo(this.mSfoca, this.b);
       this.mSfoca.uniforms.t.value = this.b.texture; this.mSfoca.uniforms.dir.value.set(0, (1.5 + i) / this.a.height); this.passo(this.mSfoca, this.a);
     }
-    var U = this.mFine.uniforms; U.t.value = this.rt.texture; U.b.value = this.a.texture; U.forza.value = this.forza; U.tempo.value = this.grana ? ((Date.now() - this.t0) % 10000) / 1000 : 0;
+    var U = this.mFine.uniforms; U.t.value = scn; U.b.value = this.a.texture; U.forza.value = this.forza; U.tempo.value = this.grana ? ((Date.now() - this.t0) % 10000) / 1000 : 0;
     this.passo(this.mFine, null);
   };
   Cinema.prototype.spegni = function () { this.S.ren.toneMapping = this.tm; this.rt.dispose(); this.a.dispose(); this.b.dispose(); };

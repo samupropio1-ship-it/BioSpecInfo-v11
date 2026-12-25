@@ -35,23 +35,26 @@
   /* si applica solo se le luci sono le tre di serie */
   Realismo.prototype.adatto = function () {
     var S = this.S, L = 0, altre = false, tri = 0; S.sc.traverse(function (o) { if (o.isLight) { L++; if (o !== S.luci.em && o !== S.luci.d1 && o !== S.luci.d2 && !o.__real && (o.intensity > 0.8 || o.isDirectionalLight)) altre = true; /* un riempimento debole non disturba */ } if (o.isMesh && o.visible && o.geometry) { var q = o.geometry, k = q.index ? q.index.count : q.attributes.position ? q.attributes.position.count : 0; tri += k / 3 * (o.isInstancedMesh ? o.count : 1); } });
-    return !altre && L >= 3 && tri < 900000 && S.luci.d1.visible && S.luci.d1.intensity > 0.3;
+    /* fra le stelle niente studio fotografico; le scene con la resa «cinema» lo chiedono con S.studio */
+    if (S._post && !S.studio || S.box.closest && S.box.closest('[id^=sastro],[id=scosmo],[id=suniverso],[id=snubeism]')) return false;
+    this.tri = tri; return !altre && L >= 3 && tri < 1500000 && S.luci.d1.visible && S.luci.d1.intensity > 0.3;
   };
   /* chi fa ombra: superfici piene; la scatola che le contiene */
   Realismo.prototype.esamina = function () {
-    var S = this.S, T = S.T, B = new T.Box3(), b = new T.Box3(), c = new T.Vector3(), M = new T.Matrix4(), solidi = 0; S.radice.updateMatrixWorld(true);
+    var S = this.S, T = S.T, B = new T.Box3(), b = new T.Box3(), c = new T.Vector3(), M = new T.Matrix4(), solidi = 0, illuminati = 0; speso = 0; S.radice.updateMatrixWorld(true);
     S.radice.traverseVisible(function (o) {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m) return;
       var lit = m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial, pieno = lit && m.depthWrite && m.blending === T.NormalBlending && !m.wireframe && (!m.transparent || m.opacity > 0.8);
-      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && !m.isMeshLambertMaterial && (pieno || m.opacity > 0.5); /* i materiali Lambert applicherebbero l'ombra anche alle luci che non la fanno: resterebbero neri */ if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : 0.5; if (pieno && o.geometry.type === 'SphereGeometry' && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!pieno) return; solidi++;
+      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && !m.isMeshLambertMaterial && (pieno || m.opacity > 0.5); /* i materiali Lambert applicherebbero l'ombra anche alle luci che non la fanno: resterebbero neri */ if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : 0.5; if (pieno && o.geometry.type === 'SphereGeometry' && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!lit) return; illuminati++; if (pieno) solidi++;
       var q = o.geometry = liscia(T, o); if (!q.boundingBox) q.computeBoundingBox(); if (o.isInstancedMesh) { for (var i = 0; i < o.count; i += Math.max(1, o.count >> 7)) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); b.copy(q.boundingBox).applyMatrix4(M); if (isFinite(b.min.x + b.max.x)) B.union(b); } } else { b.copy(q.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) B.union(b); }
     });
-    if (!solidi || B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
+    if (!illuminati || B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
   };
   /* sfere con pochi spicchi: da vicino si vedono gli angoli. Si rifanno più fitte, finché il conto dei triangoli lo permette */
+  var speso = 0;
   function liscia(T, o) {
-    var q = o.geometry, p = q.parameters; if (q.type !== 'SphereGeometry' || !p || p.widthSegments >= 30 || q.__fine === q) return q; if (q.__fine) return q.__fine; if ((o.isInstancedMesh ? o.count : 1) * 1500 > 420000 || (p.phiLength != null && p.phiLength < 6.28) || (p.thetaLength != null && p.thetaLength < 3.14)) return q;
-    var f = new T.SphereGeometry(p.radius, 36, 24); f.__fine = f; q.__fine = f; return f;
+    var q = o.geometry, p = q.parameters; if (q.type !== 'SphereGeometry' || !p || p.widthSegments >= 30 || q.__fine === q) return q; if (q.__fine) return q.__fine; if (speso + (o.isInstancedMesh ? o.count : 1) * 1656 > 420000 || (p.phiLength != null && p.phiLength < 6.28) || (p.thetaLength != null && p.thetaLength < 3.14)) return q;
+    var f = new T.SphereGeometry(p.radius, 36, 24); f.__fine = f; q.__fine = f; speso += (o.isInstancedMesh ? o.count : 1) * 1656; return f;
   }
   Realismo.prototype.accendi = function () {
     var S = this.S, T = S.T, l = S.luci; this.stato = { em: l.em.intensity, d1: l.d1.intensity, d2: l.d2.intensity };
@@ -76,10 +79,10 @@
     var q = quanti(this.S.radice); if (ok && (ora - this.eta > 900 || q !== this.quanti) && this.eta < 1e12) { this.eta = ora; this.quanti = q; ok = this.adatto() && this.esamina(); this.va = ok; } else ok = ok && this.va;
     if (!ok) { this.spegni(); return false; }
     try { if (!this.stato) this.accendi(); } catch (e) { this.va = false; this.stato = null; if (g.console) console.warn('luce vera', e.message); return false; }
-    var lento = g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 0.6, l = this.S.luci; if (l.d1.castShadow === lento) l.d1.castShadow = !lento; l.d1.intensity = this.stato.d1; l.d2.intensity = this.stato.d2; l.em.intensity = this.stato.em * 0.5; this.cielo.intensity = 0; this.cielo.castShadow = false; this.studioLuci(); return true;
+    var lento = g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 0.6 || this.tri > 600000, /* scene fittissime: ombre solo nella fotografia */ l = this.S.luci; if (l.d1.castShadow === lento) l.d1.castShadow = !lento; l.d1.intensity = this.stato.d1; l.d2.intensity = this.stato.d2; l.em.intensity = this.stato.em * 0.5; this.cielo.intensity = 0; this.cielo.castShadow = false; this.studioLuci(); return true;
   };
   /** dopo ogni disegno: se per un attimo nessuno ridisegna, comincia la fotografia */
-  Realismo.prototype.poi = function () { var a = this, mio = this.giro; if (!this.stato || this.S._post) return; clearTimeout(this.att); this.att = setTimeout(function () { if (mio === a.giro) a.fotografa(mio); }, 220); };
+  Realismo.prototype.poi = function () { var a = this, mio = this.giro; if (!this.stato) return; clearTimeout(this.att); this.att = setTimeout(function () { if (mio === a.giro) a.fotografa(mio); }, 220); };
   Realismo.prototype.bersagli = function () {
     var S = this.S, T = S.T, c = S.ren.domElement, w = c.clientWidth, h = c.clientHeight, k = Math.min(2, Math.max(1, g.devicePixelRatio || 1), 2200 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); if (this.p && this.p.width === w && this.p.height === h) return; this.libera();
     var tipo = S.ren.capabilities.isWebGL2 && S.ren.extensions.has('EXT_color_buffer_float') ? T.FloatType : T.HalfFloatType, f = T.LinearFilter, o = { minFilter: f, magFilter: f, format: T.RGBAFormat, depthBuffer: false }; if (tipo === T.FloatType && !S.ren.extensions.has('OES_texture_float_linear')) tipo = T.HalfFloatType; o.type = tipo;
@@ -101,7 +104,7 @@
     var a = this, S = this.S; if (!this.stato || S.ren.__perso || S.ren.__dorme || !S.box.offsetParent || S.visibile === false) return; try { this.bersagli(); } catch (e) { return; } this.n = 0; var t0 = g.performance.now(), ult = t0;
     (function giro() {
       if (mio !== a.giro || !a.stato || S.ren.__dorme || S.ren.__perso || !S.box.isConnected) return; if (D.hidden) return;
-      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12) a.passa(a.a.texture, a.a.texture, 1, null); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = 1e13; if (g.console) console.warn('fotografia', e.message); return; }
+      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12 && !S._post) a.passa(a.a.texture, a.a.texture, 1, null); else if (S._post && a.n >= 12 && (a.n === POSE || a.n % 16 < 2)) S._post.render(S.sc, S.cam, a.a.texture); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = 1e13; if (g.console) console.warn('fotografia', e.message); return; }
       var ora = g.performance.now(), dt = ora - ult; ult = ora; if (a.n < POSE && !(ora - t0 > 6000) && !(a.n >= 16 && dt > 160)) g.requestAnimationFrame(giro); else if (a.n >= 12) S.fotografata = a.n;
     })();
   };
