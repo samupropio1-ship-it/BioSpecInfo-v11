@@ -444,6 +444,18 @@ molecular weight, mechanism of action, indications, adverse effects and class.
 
 ---
 
+### Slides, handwriting and masters (v344)
+
+- **🖥 Slides** (next to 📖 Theory): the section as slides. They open with the theory; untick “Open with theory” if you prefer
+  the text. ▶ reads and turns the page; swipe or use the arrow keys.
+- **📂 Mine**: add PDFs, .pptx or photos of your lectures. On a phone the picker also shows Google Drive if the Drive app is
+  installed. Files stay on the device. Menu ✨ → **Le mie slide** lists them all.
+- **✍️ Handwriting reader** (menu ✨, or inside a slide): photograph the page, press **Read**, check the ⟦doubtful?⟧ words,
+  correct and save. **Read again and compare** runs a second reading. It needs a Spectra key with a model that can see
+  images. Always check formulas and numbers.
+- **🧠 The masters** (Utility, or menu ✨): pick a master for the simulated discovery, theory, formulas, step-by-step calculation and
+  original papers. In other sections the same papers sit under the title, with **▶ The simulated discovery**.
+
 ## Spectra, the assistant
 
 Spectra answers chemistry questions and can use the app's own tools: calculate,
@@ -871,4 +883,4 @@ The data go through automatic checks, but no check finds everything.
 
 ---
 
-_Guide updated to version `bsi-v341`._
+_Guide updated to version `bsi-v345`._

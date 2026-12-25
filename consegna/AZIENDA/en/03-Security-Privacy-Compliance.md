@@ -15,6 +15,9 @@
 - All user data (drawn molecules, preferences, quiz history, study progress) is
   stored **exclusively locally** on the device (`localStorage` / IndexedDB /
   `sql.js`), with no transmission to author-controlled servers.
+- **Personal slides and transcribed pages** (v344) stay in IndexedDB (`bsi-mie-slide`). The handwriting reader sends the
+  image to the AI provider chosen by the user, with their key, **only when “Read” is pressed**, after warning not to use
+  pages with other people's data. “Delete data” removes everything.
 - **There is no application backend** collecting or processing personal data.
 
 ### 1.2 Data handling and GDPR alignment

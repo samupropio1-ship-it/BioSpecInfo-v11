@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v341` |
+| **Versione descritta** | `bsi-v345` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**142 banchi**, raggruppati per ciò che dimostrano.
+**147 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -345,6 +345,16 @@ controlli già presenti prima della v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_scoperte` (v345).** Le 45 scoperte simulate: circa 80 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
+
+**`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+
+**`test_slide` — 32 controlli (v344).** Nessun paragrafo o formula persi nelle slide delle sezioni; un .pptx vero (`dati/prova.pptx`) e un PDF aperti e sfogliati, riaperti dopo aver ricaricato l'app; file rotti e formati vecchi spiegati; lettore di grafia su pagine storte e in ombra con angolo e righe noti, con un modello simulato: nessuna immagine lascia il banco.
+
+**`test_corsi` — 52 controlli (v343).** 99 esercizi di analisi con risposta nota (serie, limiti, integrali semplici, doppi e tripli, estremi, forme differenziali) contro il risolutore; le 64 schede di approfondimento (completezza, due lingue, quiz, fonti) con 17 conti rifatti; le correzioni di v343 che non devono tornare indietro.
+
+**`test_vivi` — 159 controlli (v342, ampliato in v343).** Ventuno meccanismi animati contati elettrone per elettrone (ottetto, carica totale, m/z) e confrontati come molecole con RDKit; pattern isotopici, FID, scambio e settore magnetico contro valori fatti a mano; 37 esercizi di topicità con risposta nota; corrente d’anello e vibrazioni accoppiate contro limiti analitici; **241 strutture di farmaci confrontate per InChIKey con quelle verificate su ChEMBL**, scheletro e stereochimica; le forme dell’universo (C₆₀, 3d_z², gruppi non vuoti).
 
 **`test_palestranmr` — 68 controlli (v341).** La palestra di NMR in «📐 Metodi Fisici»: lo spettro esatto contro la soluzione analitica del quartetto AB, contro la conservazione dell’intensità e contro righe misurate; metodo di Mann su 300 multipletti generati; coalescenza, Eyring e APT; i dati di 19 composti contro la formula e, con RDKit, contro i loro isomeri; le cinque schede sul telefono.
 
@@ -797,7 +807,7 @@ invece di essere spacciati per un legame: una distanza non è un legame.
 gauche 60°, ortogonale 90°, anti 180°. Anche qui la tavola scritta a mano ha
 corretto un mio errore, non del programma: con le coordinate che avevo scelto
 il diedro vale 120° e non 60°, perché guardando lungo il legame centrale il
-vettore proiettato sta a (−0,5; 0,866).
+vettore proiettato sta a (−0,5; 0,872).
 
 *L'ordine d'arrivo.* «Prima lo scheletro, poi gli idrogeni» è una proprietà
 **misurabile**, non un'intenzione: il banco legge l'avanzamento di ogni atomo a
@@ -1099,7 +1109,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 846 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 872 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1119,4 +1129,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v341`._
+_Documento aggiornato alla versione `bsi-v345`._

@@ -7,6 +7,103 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v345] — 2026-12-25
+
+### 🧠 I maestri: le scoperte, rifatte dal vivo
+- **Nuova sezione 🧠 I maestri**: 178 pagine. Per 49 maestri c'è la **scoperta simulata**, la teoria con la voce, le formule, un
+  calcolo svolto a passi e i lavori originali; per gli altri i lavori commentati e il collegamento alla simulazione adatta.
+- **45 simulazioni nuove**, calcolate dalla legge e non disegnate: Boltzmann (gas e teorema H), Schrödinger (i livelli trovati
+  per tentativi), Planck, Einstein, Bohr, Rutherford, Thomson, Millikan, Compton, de Broglie, Heisenberg, Pauli, Galileo,
+  Newton, Keplero, Young, Michelson, Joule, Hubble, Leavitt, Eddington, Chandrasekhar, Curie, Mendeleev, Lavoisier, Faraday,
+  Arrhenius, Pasteur, Werner, Tsvet, Michaelis e Menten, Pauling, Franklin, Meselson e Stahl, Mitchell, Marcus, Karplus,
+  Hodgkin e Huxley, Lauterbur, Archimede, Eratostene, Gauss, Riemann, Cantor, Ramanujan.
+- **92 lavori originali in più** (312 in tutto): Boltzmann, Planck, Bohr, Rutherford, Galileo, Lavoisier, Pasteur, Meitner, Wu,
+  Yukawa, Euclide, Cantor, Ramanujan, Kovalevskaja, Lovelace, Wiles…
+- Nelle altre sezioni ogni lavoro ha **▶ La scoperta simulata** o il collegamento alla simulazione che l'app aveva già; le
+  slide contengono la simulazione.
+### 🩹 Animazioni sistemate
+- Controllate tutte le schede animate dell'app (oltre 500). Corretti: «Scambio» e «OH che scambia» (NMR) risultavano in corso ma
+  erano ferme; «Le tue molecole» e «Fisica + apprendimento automatico» mostravano un riquadro nero senza spiegazione; una tela
+  poteva crescere senza fine se aperta prima di ogni sezione di fisica.
+- «Torna su» (↑) compariva grezzo in fondo a ogni pagina: una vecchia pulizia ne cancellava lo stile.
+### 📱 Animazioni più libere sul telefono
+- I pulsanti rotondi non coprono più grafici e cursori: si scostano quando si scorre verso il basso e tornano risalendo.
+
+### ⚠️ Limiti
+- Le simulazioni dichiarano le semplificazioni (scale ingrandite, modelli ideali). Testi scritti con un'IA e ricontrollati con i
+  conti, non validati da un docente; dei lavori è stato riscontrato il riferimento, in genere non letto il testo integrale.
+
+---
+## [bsi-v344] — 2026-12-24
+
+### 🖥 Le slide si aprono, non si leggono soltanto
+- **🖥 Slide in 178 sezioni**: nascono dalla teoria, dagli approfondimenti e dai maestri, con il disegno vivo della sezione.
+  Si aprono ogni volta che si apre la teoria (si può disattivare); con ▶ la voce legge, evidenzia la riga e gira pagina.
+- **📂 Le mie slide**: PDF, PowerPoint (.pptx) e foto, scelti anche da Google Drive con il selettore del dispositivo.
+  Restano nel browser, legati alla sezione, e si riaprono alla pagina lasciata. Le diapositive .pptx sono disegnate dall'app.
+### ✍️ Lettore di grafia
+- La foto degli appunti si raddrizza e si pulisce sul dispositivo; la trascrizione la fa il modello scelto in Spectra, con
+  la chiave dell'utente e solo dopo aver premuto «Leggi». Parole dubbie segnate, seconda lettura di confronto, correzioni
+  che aiutano le pagine successive.
+### 🧠 I maestri
+- **220 lavori originali** (Einstein, Fermi, Feynman, Hawking, Thorne, Tyson, Penrose, Noether, Curie, Pauling…): almeno uno
+  in ogni sezione con teoria, astronomia compresa. Commento originale in italiano e inglese, formula, domanda numerica che si
+  corregge da sola, collegamento alla fonte. Riscontri in `docs/evidence/MAESTRI-CITAZIONI.md`.
+### ⏳ Il tempo
+- Sei schede nuove: orologio a luce (Einstein), orbita di «Interstellar» e macchina del tempo (Thorne), evaporazione
+  (Hawking), vita media (Fermi), somma sui cammini (Feynman).
+
+### ⚠️ Limiti
+- Senza un modello che veda le immagini il lettore di grafia non trascrive: lo dice e lascia scrivere accanto alla foto.
+- Nei .pptx non si disegnano grafici, SmartArt, animazioni e immagini EMF/WMF: l'app lo segnala. I vecchi .ppt vanno esportati.
+- Delle citazioni è stato riscontrato il riferimento, non letto il testo integrale. Commenti scritti con un'IA e ricontrollati
+  con i conti, non validati da un docente.
+
+---
+## [bsi-v343] — 2026-12-24
+
+### 📘 Il confronto con i corsi
+- **📘 Approfondimenti**: 64 schede nuove dentro 29 sezioni, con voce, formule, esercizio a passi, quiz e articoli PubMed.
+  Venti hanno un **grafico vivo** calcolato dalla formula. Testi e numeri sono originali.
+- **▶ Dieci meccanismi vivi** in più: SN1, Fischer, Friedel–Crafts, Claisen, Diels–Alder, SNAr, Cannizzaro, aspirina,
+  enammina e alchilazione di Stork.
+- **📐 Metodi Fisici**: 🧲 corrente d'anello (benzene e [18]annulene) e 〰️ vibrazioni accoppiate (CO₂, Fermi).
+- **🔗 Farmaci**: tutti i 259 con voce ChEMBL hanno almeno un articolo PubMed; aggiunto l'agonismo parziale D₂
+  dell'aripiprazolo, che mancava, e note dove il bersaglio elencato da solo confonde.
+
+### 🩹 Corretto
+- **Risolutore di matematica**: alcune serie lente avevano il carattere sbagliato (Σ 1/(ln n)² era data per convergente),
+  alcuni limiti finiti risultavano «non esiste», integrali impropri convergenti «diverge». Ora anche integrali tripli con
+  estremi variabili, estremi dove f non è differenziabile, forme chiuse ma non esatte. 99 esercizi di controllo.
+- **Una quarantina di dati e formule** in chimica, biochimica e analitica: segni, unità, coefficienti (l'elenco dei
+  principali è in `docs/06`). I ΔG senza fonte del ciclo dell'urea sono stati tolti.
+
+### ⚠️ Limiti
+- Una parte dei materiali era scansionata e non si è potuta leggere: il confronto non è completo.
+- Schede e correzioni sono opera di un'IA, ricontrollate con i conti ma non validate da un docente.
+
+---
+## [bsi-v342] — 2026-12-24
+
+### ▶ Tutto più vivo: meccanismi, dispense e l'universo dell'app
+- **▶ Meccanismi vivi** (in Arrow Lab): Kolbe–Schmitt, SN2, E2, saponificazione e aldolica con le frecce elettroniche che
+  partono, gli atomi che si spostano e lo stato di transizione fra parentesi quadre. Ogni stato è **calcolato** dalle
+  frecce: cariche e doppietti non sono disegnati a mano.
+- **🌌 Universo vivo**: le sezioni dell'app in una nube di particelle che diventa cervello, DNA, galassia, buco nero,
+  fullerene, orbitale 3d e sfera. Ogni gruppo di punti è una sezione vera: si cerca, si tocca e si apre.
+- **📐 Metodi Fisici**, cinque schede nuove dagli argomenti rimasti del corso: 📡 impulso e FID, 🔁 OH che scambia,
+  ⚖️ isotopi con il settore magnetico, 🪞 topicità (test di marcatura calcolato), 💥 frammentazioni di massa.
+- **🔗 Bersagli e articoli** nelle schede di 259 farmaci: ChEMBL e 121 riferimenti PubMed con DOI.
+
+### 🩹 Corretto
+- **Rettifica alla v337**: diceva che le strutture dei farmaci erano senza errori, ma il controllo guardava solo la massa.
+  Il confronto per InChIKey con ChEMBL ha trovato **8 strutture sbagliate** (cefalexina, lisinopril, rifampicina,
+  dapagliflozin, clozapina, ivabradina, metilprednisolone, venetoclax) e **9 con stereochimica sbagliata o mancante**
+  (ceftriaxone, simvastatina, enalapril, metotrexato, tamoxifene, tenofovir, bortezomib, rasagilina, tramadolo). Corrette.
+- Stesso difetto in L-carnitina, adrenalina, nicotina e acido ascorbico. Corretti.
+- Nuovo banco `test_vivi`: da ora la struttura è controllata per identità, non per massa.
+
+---
 ## [bsi-v341] — 2026-12-24
 
 ### 🧲 Palestra di NMR dentro «📐 Metodi Fisici»: cinque schede nuove

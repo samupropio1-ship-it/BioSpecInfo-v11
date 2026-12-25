@@ -4,7 +4,7 @@
 |-------|--------|
 | **Software** | BioSpecInfo |
 | **Author** | Samuele Pio Provenzano |
-| **Version described** | `bsi-v341` |
+| **Version described** | `bsi-v345` |
 | **Purpose** | Document how the scientific data shown by the application are generated, by what method they are verified, and what the declared limits are. |
 
 > **Why this document exists.** A chemistry teaching application can be
@@ -957,4 +957,75 @@ declared rather than presented as verified.
 
 ---
 
-_Document updated to version `bsi-v341`._
+_Document updated to version `bsi-v345`._
+
+---
+
+## Drug structures, targets and papers (v342)
+
+v337 claimed the drug structures were “error-free”: **that was too strong a claim**, because the check only looked
+at the mass, and isomers share the same mass. In v342 every structure was compared with ChEMBL by **InChIKey**
+(salts and charges removed). Result over 263 entries: 241 confirmed after the fixes; the others are antibodies,
+peptides, combinations or metal complexes with no comparable structure.
+
+| Defect found | Entries fixed |
+|---|---|
+| Wrong skeleton | cephalexin, lisinopril, rifampicin, dapagliflozin, clozapine, ivabradine, methylprednisolone, venetoclax |
+| Wrong or missing stereochemistry | ceftriaxone, simvastatin, enalapril, methotrexate, tamoxifen, tenofovir disoproxil, bortezomib, rasagiline, tramadol (racemate) |
+| Same defect outside pharmacology | L-carnitine, adrenaline, nicotine, ascorbic acid |
+
+**Targets** (ChEMBL, EMBL-EBI, CC BY-SA 3.0) and **papers** (PubMed, NLM; 121 references with title, journal, year
+and DOI) are stored in `bsi-chembl.js`, downloaded on 24 Dec 2026. The papers are those ChEMBL cites for those
+targets: they are not a selection of the most important ones. Approval year and the “withdrawn” flag are left out,
+because in the record they were misleading for drugs in use.
+
+---
+
+## Comparison with course syllabuses (v343)
+
+The app was compared with material from five areas (biochemistry, organic, inorganic, physical and analytical chemistry,
+mathematics). The work was done by AI readers; every report was then rechecked before changing the app. **No course text,
+exam or figure was copied.** Part of the material was scanned and unreadable, so the comparison is not complete.
+
+| Kind of fix | Examples |
+|---|---|
+| Mathematics solver | Σ 1/(ln n)² diverges (previously “converges”); Σ 1/(n·(ln n)^1.1) converges; lim (3ˣ+4ˣ)^(1/x) = 4 (previously “does not exist”); improper integrals and triple integrals with variable limits |
+| Formulas | γ = +(∂G/∂A); DLVO between equal spheres 32π; Kapustinskii with the repulsive factor; RCF = 1.118·10⁻⁵·r·rpm²; Stern–Volmer with τ₀ = 1/(k_F+k_IC+k_ISC) |
+| Data | ATP synthesis +30.5 kJ/mol; penicillin and PBP2a (Kd ≈ 13 mM); free fructose mostly pyranose; measured Δₒ for the hexacyanoferrates; toluene base peak 91 |
+| Data removed for lack of a source | ΔG°′ of the urea cycle steps; “0” placeholders in glycogen and fatty-acid pathways |
+
+The 64 in-depth cards (`bsi-corsi-dati.js`) are original; PubMed sources were opened as title and abstract. Cards without
+a paper derive from calculation on current tabulated values. All 259 drugs with a ChEMBL entry now have at least one
+PubMed paper.
+
+---
+
+## The masters (v344)
+
+`bsi-maestri-dati.js` holds 312 original papers (220 in v344, 92 added in v345). Authors, year, journal, volume, page and DOI of each were checked against
+PubMed or search results; where the DOI could not be confirmed, the source address is given. The full list, with the check
+for each entry, is in `docs/evidence/MAESTRI-CITAZIONI.md`. **Full texts were generally not read**: the commentaries rely on
+abstracts, secondary sources and general knowledge, were written with an AI and reread, and are not validated by a teacher.
+Numeric answers are computed; 41 are recomputed by the test bench.
+
+The six new time cards are computed from CODATA constants and Particle Data Group data. Simplifications stated in the app:
+evaporation with photons only; lifetime without electron mass or radiative corrections (muon −0.4%); Feynman paths with a
+single break; traversable wormholes are hypothetical.
+
+---
+
+## Simulated discoveries (v345)
+
+The 45 scenes in `bsi-scoperte-a.js` and `bsi-scoperte-b.js` solve the card's equation at every frame. Results are compared by the
+`test_scoperte` bench with known values or a second method.
+
+| Simplification stated in the app | Where |
+|---|---|
+| Gas of disks in two dimensions; Loschmidt's return is lost to rounding | Boltzmann |
+| Cunningham correction omitted; simulated 1% measurement error | Millikan |
+| Refraction on entering the crystal omitted (51° computed, 50° measured) | de Broglie, Davisson and Germer |
+| Degenerate electrons without Coulomb corrections or general relativity | Chandrasekhar |
+| Illustrative retention and enrichment factors | Tsvet, Curie |
+| Point phosphates and conventional lateral damping | Franklin |
+| Cα atoms only, fixed 3.80 Å distance | Pauling |
+| Magnified deflections | Eddington |

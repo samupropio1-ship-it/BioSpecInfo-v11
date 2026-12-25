@@ -4,7 +4,7 @@
 |-------|--------|
 | **Software** | BioSpecInfo |
 | **Autore** | Samuele Pio Provenzano |
-| **Versione descritta** | `bsi-v341` |
+| **Versione descritta** | `bsi-v345` |
 | **Scopo** | Documentare come vengono generati i dati scientifici mostrati dall'applicazione, con quale metodo sono verificati, e quali sono i limiti dichiarati. |
 
 > **Perché questo documento esiste.** Un'applicazione didattica di chimica può
@@ -1019,4 +1019,76 @@ anziché presentarlo come verificato.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v341`._
+_Documento aggiornato alla versione `bsi-v345`._
+
+---
+
+## Strutture, bersagli e articoli dei farmaci (v342)
+
+La v337 dichiarava le strutture dei farmaci «senza errori»: **era un'affermazione troppo forte**, perché il
+controllo guardava solo la massa, e gli isomeri hanno la stessa massa. In v342 ogni struttura è stata confrontata
+con ChEMBL per **InChIKey** (tolti sali e cariche). Esito su 263 voci: 241 confermate dopo le correzioni; le altre
+sono anticorpi, peptidi, associazioni o complessi metallici senza una struttura confrontabile.
+
+| Difetto trovato | Voci corrette |
+|---|---|
+| Scheletro sbagliato | cefalexina, lisinopril, rifampicina, dapagliflozin, clozapina, ivabradina, metilprednisolone, venetoclax |
+| Stereochimica sbagliata o mancante | ceftriaxone, simvastatina, enalapril, metotrexato, tamoxifene, tenofovir disoproxil, bortezomib, rasagilina, tramadolo (racemo) |
+| Stesso difetto fuori dalla farmacologia | L-carnitina, adrenalina, nicotina, acido ascorbico |
+
+**Bersagli** (ChEMBL, EMBL-EBI, licenza CC BY-SA 3.0) e **articoli** (PubMed, NLM; 121 riferimenti con titolo,
+rivista, anno e DOI) stanno in `bsi-chembl.js`, scaricati il 24/12/2026. Gli articoli sono quelli che ChEMBL cita
+per quei bersagli: non sono una selezione dei più importanti. Non sono riportati l'anno di approvazione e il
+segnale «ritirato», perché nel record risultavano fuorvianti per farmaci in uso.
+
+---
+
+## Confronto con i programmi dei corsi (v343)
+
+Gli argomenti dell'app sono stati confrontati con i materiali di cinque aree (biochimica, organica, inorganica, chimica
+fisica e analitica, matematica). Il lavoro è stato svolto da lettori IA; ogni segnalazione è stata poi ricontrollata
+prima di modificare l'app. **Nessun testo, traccia o figura dei corsi è stato copiato.** Una parte dei materiali era
+scansionata e non leggibile: il confronto non è quindi completo.
+
+| Tipo di correzione | Esempi |
+|---|---|
+| Risolutore di matematica | Σ 1/(ln n)² diverge (prima «converge»); Σ 1/(n·(ln n)^1,1) converge; lim (3ˣ+4ˣ)^(1/x) = 4 (prima «non esiste»); integrali impropri e tripli con estremi variabili |
+| Formule | γ = +(∂G/∂A); DLVO fra sfere uguali 32π; Kapustinskii con il fattore repulsivo; RCF = 1,118·10⁻⁵·r·rpm²; Stern–Volmer con τ₀ = 1/(k_F+k_IC+k_ISC) |
+| Dati | sintesi dell'ATP +30,5 kJ/mol; penicillina e PBP2a (Kd ≈ 13 mM); fruttosio libero soprattutto piranosio; Δₒ misurati per gli esacianoferrati; toluene, picco base 91 |
+| Dati tolti perché senza fonte | ΔG°′ delle tappe del ciclo dell'urea; segnaposto «0» nelle vie del glicogeno e degli acidi grassi |
+
+Le 64 schede di approfondimento (`bsi-corsi-dati.js`) sono originali; le fonti PubMed sono state aperte come titolo e
+riassunto. Le schede senza articolo derivano da calcolo su valori tabulati correnti. Tutti i 259 farmaci con voce ChEMBL
+hanno ora almeno un articolo PubMed.
+
+---
+
+## I maestri (v344)
+
+`bsi-maestri-dati.js` contiene 312 lavori originali (220 nella v344, 92 aggiunti nella v345). Per ciascuno sono stati riscontrati autori, anno, rivista, volume,
+pagina e DOI su PubMed o in risultati di ricerca; dove il DOI non è stato confermato c'è l'indirizzo della fonte. L'elenco
+completo, con il riscontro di ogni voce, è in `docs/evidence/MAESTRI-CITAZIONI.md`. **I testi integrali in genere non sono
+stati letti**: i commenti si basano su riassunti, fonti secondarie e conoscenza generale, sono stati scritti con un'IA e
+riletti, e non sono validati da un docente. Le risposte numeriche sono calcolate; 41 sono ricalcolate dal banco.
+
+Le sei schede nuove del tempo sono calcolate da costanti CODATA e dati del Particle Data Group. Semplificazioni dichiarate
+nell'app: evaporazione con soli fotoni; vita media senza massa dell'elettrone né correzioni radiative (muone −0,4 %);
+cammini di Feynman con una sola spezzata; wormhole attraversabile solo ipotetico.
+
+---
+
+## Le scoperte simulate (v345)
+
+Le 45 scene di `bsi-scoperte-a.js` e `bsi-scoperte-b.js` risolvono l'equazione della scheda a ogni fotogramma. I risultati sono
+confrontati dal banco `test_scoperte` con valori noti o con un secondo metodo.
+
+| Semplificazione dichiarata nell'app | Dove |
+|---|---|
+| Gas di dischi in due dimensioni; il ritorno di Loschmidt si perde per gli arrotondamenti | Boltzmann |
+| Correzione di Cunningham omessa; errore di misura simulato dell'1 % | Millikan |
+| Rifrazione all'ingresso nel cristallo omessa (51° calcolati, 50° misurati) | de Broglie, Davisson e Germer |
+| Elettroni degeneri senza correzioni di Coulomb né relatività generale | Chandrasekhar |
+| Fattori di ritenzione e di arricchimento illustrativi | Tsvet, Curie |
+| Fosfati puntiformi e attenuazione laterale convenzionale | Franklin |
+| Solo Cα, distanza fissa di 3,80 Å | Pauling |
+| Deviazioni ingrandite | Eddington |

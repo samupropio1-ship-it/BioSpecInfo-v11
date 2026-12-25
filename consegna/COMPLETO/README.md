@@ -4,8 +4,8 @@
 scientifica nel browser: analisi molecolare, predizione spettrale, modellistica
 2D/3D e un agente AI — senza alcun server, installabile e funzionante offline.**
 
-[![Versione](https://img.shields.io/badge/versione-bsi--v341-0e655c)](CHANGELOG.md)
-[![Verifica](https://img.shields.io/badge/banchi-142%20superati%2C%200%20falliti-2e7d32)](docs/evidence/RAPPORTO-VERIFICA.md)<!--ESITO-BATTERIA-->
+[![Versione](https://img.shields.io/badge/versione-bsi--v345-0e655c)](CHANGELOG.md)
+[![Verifica](https://img.shields.io/badge/banchi-147%20superati%2C%200%20falliti-2e7d32)](docs/evidence/RAPPORTO-VERIFICA.md)<!--ESITO-BATTERIA-->
 [![Contrasto](https://img.shields.io/badge/contrasto%20WCAG%20AA-0%20difetti%20su%2091%20sezioni-2e7d32)](docs/09-Release-Conformance-Statement.md)
 [![Licenza](https://img.shields.io/badge/licenza-proprietaria-b3372c)](LICENSE)
 
@@ -20,9 +20,9 @@ scientifica nel browser: analisi molecolare, predizione spettrale, modellistica
 | Che cosa | Dimensione | Link |
 |---|---:|---|
 | **Tutto** — applicazione, codice, documentazione, i 133 banchi, i pacchetti di consegna e le strutture 3D di `models/` | ~124 MB | **[archivio completo](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/archive/refs/heads/main.zip)** |
-| Dossier per una valutazione aziendale — 67 documenti | 5,4 MB | [AZIENDA](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-AZIENDA-bsi-v341.zip) |
-| Fascicolo per la commissione di tesi — 33 documenti | 2,4 MB | [TESI](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-TESI-bsi-v341.zip) |
-| Tutti i documenti, note operative incluse — 94 | 7,3 MB | [COMPLETO](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-COMPLETO-bsi-v341.zip) |
+| Dossier per una valutazione aziendale — 67 documenti | 5,4 MB | [AZIENDA](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-AZIENDA-bsi-v345.zip) |
+| Fascicolo per la commissione di tesi — 33 documenti | 2,4 MB | [TESI](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-TESI-bsi-v345.zip) |
+| Tutti i documenti, note operative incluse — 94 | 7,3 MB | [COMPLETO](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/raw/main/consegna/BioSpecInfo-COMPLETO-bsi-v345.zip) |
 
 I tre pacchetti della versione in corso stanno sempre in
 [`consegna/`](https://github.com/samupropio1-ship-it/BioSpecInfo-v11/tree/main/consegna); l'archivio completo è generato da GitHub sul
@@ -42,7 +42,7 @@ pubblicata e propone «Aggiorna ora».
 
 Uno strumento di studio per chimica, fisica e matematica — con biochimica,
 farmacologia, astrochimica e astrofisica — rivolto a studenti universitari.
-**239 sezioni** fra calcolatori, visualizzatori, banche dati e quiz, più un
+**241 sezioni** fra calcolatori, visualizzatori, banche dati e quiz, più un
 assistente AI che può interrogare l'applicazione stessa. La materia scelta
 (chimica, fisica o matematica) decide la barra, il menu ✨, Spectra, Studio e
 Utility: tre app in una.
@@ -69,7 +69,7 @@ promesso, ma perché non esiste un server che possa farlo.
 | **Chimica generale** | Tavola periodica interattiva, bilanciamento, VSEPR, orbitali molecolari, termodinamica, elettrochimica, pKa e tamponi |
 | **Chimica organica** | Retrosintesi (98 esercizi), meccanismi animati con frecce elettroniche, 25 moduli avanzati |
 | **Biochimica** | Amminoacidi, vie metaboliche animate, cinetica enzimatica, macromolecole 3D |
-| **Farmacologia** | **263 farmaci** (36 con struttura verificata contro ChEMBL), atlante 3D dei bersagli, interazioni, farmacocinetica, casi clinici |
+| **Farmacologia** | **263 farmaci** (241 con struttura confrontata con ChEMBL per InChIKey, bersagli e articoli PubMed), atlante 3D dei bersagli, interazioni, farmacocinetica, casi clinici |
 | **Astrochimica** | Molecole interstellari, esopianeti JWST, nebulose, spettri stellari, nucleosintesi |
 | **Lettore spettri** | Si carica un file e viene letto: **JCAMP-DX** con compressione ASDF completa (DIF, DUP) o due colonne. Picchi per prominenza con rumore stimato dalla MAD; per ogni banda **tutte** le assegnazioni compatibili, non la prima; perdite neutre per gli spettri di massa |
 | **Lingue** | **14 lingue** di interfaccia (compresi giapponese e arabo, con il verso di scrittura) e **25 linguaggi chimici** in uscita: SMILES, InChI, SMARTS, molfile V2000/V3000, XYZ, PDB, CML, JSON e sei impronte digitali |
@@ -195,7 +195,7 @@ c'è non è un banco superato.
 
 ```
 BioSpecInfo-v11/
-├── index.html              Applicazione principale — 239 sezioni, dati chimici
+├── index.html              Applicazione principale — 241 sezioni, dati chimici
 ├── bsi-ai-hub.js           Agente «Spectra»: ciclo agentico, 38 strumenti
 ├── bsi-spectra-live.js     Spectra Live: console vocale, comandi locali, altri 9 strumenti
 ├── bsi-spectra-androide.js Volto 3D di Spectra (modello «Noir», CC BY 4.0)
