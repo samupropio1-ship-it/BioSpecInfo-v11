@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v347` |
-| Commit | `510ea69515e973673646ed4b1d2696983615c0f2` |
-| Generato (UTC) | `2026-12-25T10:19:56.411Z` |
+| Versione applicazione | `bsi-v348` |
+| Commit | `789bdf697ff572121d799feebff1ff7c812d53c5` |
+| Generato (UTC) | `2026-12-25T11:21:38.245Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -195,6 +195,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-scoperte-a.js` | 70 kB | Scoperte simulate: motore comune e 22 esperimenti di fisica e astronomia, calcolati dal vivo. Offline. |
 | `bsi-scoperte-b.js` | 67 kB | Scoperte simulate: 23 esperimenti di chimica, biochimica e matematica. Offline. |
 | `bsi-scoperte-testi.js` | 86 kB | Schede dei maestri: scoperta, teoria, formule, calcolo svolto; collegamenti alle simulazioni esistenti. |
+| `bsi-oltre-scene.js` | 47 kB | Oltre il visibile: gli otto esperimenti calcolati (n-cubo, n-palla, T-dualità, dimensione arrotolata, Born, Zenone, fiume di spazio, orizzonte di previsione). |
+| `bsi-oltre-testi.js` | 25 kB | Oltre il visibile: previsioni, spiegazioni a tre livelli, limiti e fonti. |
+| `bsi-oltre.js` | 22 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
 | `bsi-scoperte.js` | 13 kB | Sezione «I maestri» e pulsanti che aprono le scoperte simulate nelle altre sezioni. Offline. |
 | `bsi-margine.js` | 3 kB | Sul telefono i pulsanti fissi si scostano mentre si scorre, per non coprire grafici e comandi. Offline. |
 | `bsi-tempo-maestri.js` | 26 kB | Sei schede della sezione Tempo: orologio a luce, orbita di Kerr, wormhole, evaporazione, vita media, cammini. Offline. |
@@ -280,7 +283,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-quesito.js` | 19 kB | Riconoscimento dei dati spettroscopici nel testo di un quesito, con la provenienza di ogni dato, e svolgimento passo per passo tramite bsi-elucida.js. |
 | `bsi-spettrolettore.js` | 106 kB | Lettore di spettri: JCAMP-DX con compressione ASDF, ricerca dei picchi per prominenza, assegnazione delle bande IR, perdite neutre, apertura di documenti. |
 | `bsi-mol3d.js` | 42 kB | Visore 3D delle molecole: animazione di formazione, selezione degli atomi, misura di angoli, lunghezze e diedri. |
-| `bsi-lingue.js` | 292 kB | Motore di internazionalizzazione: quattordici lingue, verso di scrittura compreso. |
+| `bsi-lingue.js` | 293 kB | Motore di internazionalizzazione: quattordici lingue, verso di scrittura compreso. |
 | `bsi-molingue.js` | 54 kB | Linguaggi chimici: venticinque uscite da SMILES, con nomenclatura IUPAC su una classe dichiarata. |
 | `bsi-pannelli-lingua.js` | 66 kB | Pannelli delle lingue e dei linguaggi chimici. |
 | `sw.js` | 12 kB | Service Worker: funzionamento offline e strategia di rete. |
@@ -293,7 +296,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `7364a2608820ce5658711c1cc2f1afe389a73420c3cd6fc460596407ed678b32` |
+| `index.html` | `c18afbf38c77ecf384c275b0be5560ce488bcf341ea7cd82707bb2291ed2b855` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -421,9 +424,12 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corsi.js` | `3e579889bbdc66d2156200faa3247a26947be21b996b372e5cad7afd8e670da9` |
 | `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
 | `bsi-maestri.js` | `c9e06991c868628ca3ccb2913a438b7702f5e95fd9fd5b28e86eadaf5d769ed8` |
-| `bsi-scoperte-a.js` | `8ca957605455e318bdeb60086a279401672e719a9b28ec5750ee1b022d192eb8` |
+| `bsi-scoperte-a.js` | `12e6c852c08268fc75517efde03d13e86a0b8e12eb32b1d11726ced124bcf111` |
 | `bsi-scoperte-b.js` | `319d6fbe593638a454219cc36a42e1bf4eb40197eafa5185037ebd2c7d3a1e94` |
 | `bsi-scoperte-testi.js` | `268c233a764543f7cee29062dd75bd95ace28d1fb03feae8824b88506dbc3ce1` |
+| `bsi-oltre-scene.js` | `de0085089f550aef0dfb9678d99cc65d7566489831ea70c9e2dff1f8a2a03391` |
+| `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
+| `bsi-oltre.js` | `fa33d01e76ef5dcd0d9c878272536bb3a70b7b1e1012fa73b311c9ecc4505788` |
 | `bsi-scoperte.js` | `88a716e6de3392615b46790ca70da5a055933f50d58277f3febb19be172a4e35` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
@@ -509,10 +515,10 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-quesito.js` | `6f686abcfdc3959d8c865a3e6ee7129224de52992ab1ba3da07372a986769cdf` |
 | `bsi-spettrolettore.js` | `bbcfd8e31542d25b558b5d4086a2bef49d02f8807110502c58f59e75a7fd9a44` |
 | `bsi-mol3d.js` | `93fea4a6811ba4263de450db4e7ae1801d4fde196cf7683d0100846c51751893` |
-| `bsi-lingue.js` | `e7552573d9536fd07e5914fafd1c1cf01b862170898d10b0d28d21dae8b49b5d` |
+| `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `e96776ff4646289a91b52e581c9f4fe6d722042eb28b82d3907c5bb647b7618a` |
+| `sw.js` | `79c750ed4b16792f1e5e3fb6c5b4446c15a568ce2edf273fb1a0626b30e47fd9` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -572,4 +578,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-25T10:19:56.411Z._
+_Generato il 2026-12-25T11:21:38.245Z._
