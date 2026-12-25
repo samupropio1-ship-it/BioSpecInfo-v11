@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v353` |
-| Commit | `5f56ad47667b5e2a88c04ab3d0ed50d47fd1a44c` |
-| Generated (UTC) | `2026-12-25T18:38:56.739Z` |
+| Commit | `f6ae40ea220e364a21dab2a5bcfcdeaf85cdc6fd` |
+| Generated (UTC) | `2026-12-25T19:46:36.312Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -433,12 +433,12 @@ availability.
 | `bsi-maestri.js` | `c9e06991c868628ca3ccb2913a438b7702f5e95fd9fd5b28e86eadaf5d769ed8` |
 | `bsi-scoperte-a.js` | `a1f63b4eee3ef01289aff52efb730e9d3964c454c2d41e255fc96c488e4016ec` |
 | `bsi-scoperte-b.js` | `319d6fbe593638a454219cc36a42e1bf4eb40197eafa5185037ebd2c7d3a1e94` |
-| `bsi-scoperte-testi.js` | `268c233a764543f7cee29062dd75bd95ace28d1fb03feae8824b88506dbc3ce1` |
+| `bsi-scoperte-testi.js` | `5970e6f405a06d232c3bb1b5d8089d48cf6bcc19cb0cd6f9bc45d5c5609b53b6` |
 | `bsi-oltre-scene.js` | `71b63773049f03fb51181dac8fe0d08a42c01d83f3953d6019e993b9df264b3b` |
 | `bsi-oltre-scene2.js` | `aa9619a4472f4e21c19aaf970f58993620ed545c88f0221a355c3acc2045c267` |
 | `bsi-oltre-testi2.js` | `0e7b98ea09ffdfc19f021f890fcd5c7d629324787788bc750b1b7b21d6c48281` |
 | `bsi-oltre-gl.js` | `1c331766d1c44fe997afbc84086295c7545c734d22039fa3d1896512f47ddddb` |
-| `bsi-realismo.js` | `426cfc1b2ef6b359911ff882624776070796d655a4ad0d28f468bdc381b92027` |
+| `bsi-realismo.js` | `185afde5db21bf61b30254c0e03356bc9ab41847660407e9be9792aacc0f06d6` |
 | `bsi-strutture3d.js` | `4888db944983ac608e3d8b166727074ee9b63965f5c5af6245e712bb7f6b08f8` |
 | `bsi-ultra3d-vero.js` | `0ccdca026d6d72709cd8598b5f7f27184db6b55936066b62af6f38fc832b98e5` |
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
@@ -592,4 +592,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T18:38:56.739Z._
+_Generated on 2026-12-25T19:46:36.312Z._
