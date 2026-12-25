@@ -1057,9 +1057,13 @@ scansionata e non leggibile: il confronto non è quindi completo.
 | Dati | sintesi dell'ATP +30,5 kJ/mol; penicillina e PBP2a (Kd ≈ 13 mM); fruttosio libero soprattutto piranosio; Δₒ misurati per gli esacianoferrati; toluene, picco base 91 |
 | Dati tolti perché senza fonte | ΔG°′ delle tappe del ciclo dell'urea; segnaposto «0» nelle vie del glicogeno e degli acidi grassi |
 
-Le 64 schede di approfondimento (`bsi-corsi-dati.js`) sono originali; le fonti PubMed sono state aperte come titolo e
+Le 81 schede di approfondimento (`bsi-corsi-dati.js`) sono originali; le fonti PubMed sono state aperte come titolo e
 riassunto. Le schede senza articolo derivano da calcolo su valori tabulati correnti. Tutti i 259 farmaci con voce ChEMBL
 hanno ora almeno un articolo PubMed.
+
+Le 17 schede aggiunte nella v346 (Analitica e Organica) citano 11 lavori aperti in PubMed e 5 lavori fuori da PubMed (Blakemore
+2002, Stork 1963, Walsh 1955, Lilliefors 1967, Ruzicka 1953), di cui è stato riscontrato il solo riferimento. Il potenziale
+formale Fe³⁺/Fe²⁺ in HCl 1 M non è riportato: le tabelle consultate non concordano (0,70 e 0,73 V).
 
 ---
 

@@ -24107,7 +24107,7 @@ var EXTRA_THEORY = {
       {titolo:'Voltammetria — CV e Tecniche Elettroanalitiche',
        teoria:'La voltammetria ciclica (CV) misura la corrente in funzione del potenziale applicato (E) ciclicamente. Il voltammogramma ciclico di una coppia reversibile mostra: picco catodico (riduzione, Epc) e anodico (ossidazione, Epa). Per sistema reversibile: Ep = Epa − Epc = 59/n mV (n=numero di e⁻), Ipa/Ipc=1. Il potenziale formale E°\' = (Epa+Epc)/2. La corrente di picco (Randles-Ševčík): Ip = 0.4463nFAC√(nFDv/RT). Stripping voltammetry (ASV, CSV): preconcentrazione all\'elettrodo → stripping → alta sensibilità (ppb).',
        formule:['ΔEp = 59.2/n mV (reversibile, 25°C)','Ip = 0.4463nFAC√(nFDv/RT)','E°\' = (Epa+Epc)/2'],
-       esempi:['Fe³⁺/Fe²⁺ in KCl: ΔEp=59mV (n=1), E°\'=+0.44V vs SCE']},
+       esempi:['Fe³⁺/Fe²⁺ (n=1): ΔEp≈59 mV se reversibile. E° = +0,771 V vs SHE, cioè circa +0,53 V vs SCE; il potenziale formale E°\' è più basso e dipende dall\'acido usato']},
       {titolo:'LC-MS e GC-MS — Analisi Quantitativa',
        teoria:'L\'accoppiamento LC-MS usa interfacce di ionizzazione: ESI (ElectroSpray Ionization) per molecole polari e macromolecole, APCI (Atmospheric Pressure Chemical Ionization) per molecole apolari volatili. ESI dà ioni [M+H]⁺, [M+Na]⁺, [M+2H]²⁺ (per macromolecole). MS/MS (tandem): il precursor ion viene frammentato (CID, Collision Induced Dissociation) per confermare la struttura. MRM (Multiple Reaction Monitoring): seleziona coppia precursor→product ion, massima selettività per quantificazione in matrici complesse.',
        formule:['m/z = (M + nH)/n (ione multicarica ESI)','Sensibilità MS: pg-fmol per MRM','LOQ tipico LC-MS/MS: 0.1-1 ng/mL in plasma'],
@@ -32860,7 +32860,9 @@ window.addEventListener('load', init);
 <script src="./bsi-scoperte-testi.js" defer></script>
 <script src="./bsi-scoperte.js" defer></script>
 <script src="./bsi-margine.js" defer></script>
+<script src="./bsi-emf.js" defer></script>
 <script src="./bsi-pptx.js" defer></script>
+<script src="./bsi-pptx-grafici.js" defer></script>
 <script src="./bsi-slide.js" defer></script>
 <script src="./bsi-grafia.js" defer></script>
 <script src="./bsi-universo.js" defer></script>
@@ -35551,7 +35553,7 @@ function fondo(el){
 }
 function fixEl(el){
   if(!el || el.nodeType !== 1) return;
-  if(el.closest && el.closest('.spec-box')) return;        // spettri: fondo chiaro proprio
+  if(el.closest && el.closest('.spec-box,.foglio')) return; // spettri e slide dell'utente: colori propri (lo sfondo SVG di una forma qui non si vede)
   var t = el.tagName;
   if(t==='SVG'||t==='PATH'||t==='CANVAS'||t==='SCRIPT'||t==='STYLE') return;
   if(el.ownerSVGElement) return;

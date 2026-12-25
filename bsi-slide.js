@@ -101,14 +101,14 @@
       '#bsiDP .fo{border-top:1px solid #1d3957;padding:.7em 0}#bsiDP .fo b{display:block;font:600 clamp(1.15rem,3vw,1.8rem)/1.5 "Cambria Math","STIX Two Math",serif;color:#fff;overflow-wrap:anywhere}#bsiDP .fo span{color:#b9c9da}#bsiDP .fo.ora b{color:#ffd24a}' +
       '#bsiDP canvas{max-width:100%;height:auto;border-radius:8px}#bsiDP canvas.specchio{display:block;width:100%;max-height:58vh;object-fit:contain}#bsiDP .nt{color:#9fb3c8;font-size:.9rem}#bsiDP a{color:#8ecbff}' +
       '#bsiDP .lista{width:100%;max-width:860px;margin:0 auto;padding:16px;box-sizing:border-box}#bsiDP .voce{display:flex;gap:8px;align-items:center;border-top:1px solid #1d3957;padding:8px 0}#bsiDP .voce>button:first-child{flex:1;text-align:left;background:none;border-color:transparent;min-width:0;overflow-wrap:anywhere}#bsiDP .file{display:inline-flex;align-items:center;background:#251b45;border-color:#a78bfa}#bsiDP .file input{position:absolute;opacity:0;width:1px;height:1px}#bsiDP .file:focus-within{outline:2px solid #c4b5fd}' +
-      '#bsiDP .foglio{margin:auto;position:relative;background:#fff;flex:none}#bsiDP .foglio canvas,#bsiDP .foglio img{display:block;max-width:none;border-radius:0}#bsiDP .avv{padding:4px 12px;color:#ffd27a;font-size:.84rem;background:#081322}#bsiDP .avv:empty{display:none}' +
+      '#bsiDP .foglio{margin:auto;position:relative;background:#fff;flex:none}#bsiDP .foglio canvas,#bsiDP .foglio img{display:block;max-width:none;border-radius:0}#bsiDP .avv{padding:4px 12px;color:#ffd27a;font-size:.84rem;background:#081322}#bsiDP .avv:empty{display:none}#bsiDP [hidden]{display:none!important}#bsiDP .note{flex:none;max-height:26vh;overflow:auto;white-space:pre-wrap;padding:8px 16px;background:#0b1c2e;border-top:1px solid #2a4a6d;font-size:.95rem}' +
       '#bsiDP label.auto{display:inline-flex;gap:6px;align-items:center;font-size:.84rem;color:#b9c9da;min-height:42px}@media(max-width:600px){#bsiDP footer button{padding:6px 9px}#bsiDP header button,#bsiDP header .file{padding:6px 9px;font-size:.8rem}}';
     D.head.appendChild(s);
   }
   var V = null, prima = null;
   function bott(p, testo, etich, fn) { var b = el('button', { type: 'button', testo: testo, onclick: fn }); if (etich) { b.setAttribute('aria-label', etich); b.title = etich; } p.appendChild(b); return b; }
   function zitto() { if (!V) return; V.giro++; V.suona = false; try { g.BSISpectraVoce && g.BSISpectraVoce.ferma(); } catch (e) { } clearTimeout(V.timer); if (V.bPlay) { V.bPlay.textContent = '▶'; V.bPlay.setAttribute('aria-label', t('Leggi e avanza da solo', 'Read and auto-advance')); } if (V.box) [].forEach.call(V.box.querySelectorAll('.ora'), function (x) { x.classList.remove('ora'); }); }
-  function rilascia() { if (V && V.libro) { try { V.libro.chiudi(); } catch (e) { } V.libro = null; } }
+  function rilascia() { if (V && V.note) { V.note.remove(); V.note = V.bNote = V.bTutto = null; } if (V && V.libro) { try { V.libro.chiudi(); } catch (e) { } V.libro = null; } }
   function chiudi() { if (!V) return; zitto(); rilascia(); if (V.box) V.box.remove(); V = null; D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi'))); if (prima && prima.isConnected) try { prima.focus({ preventScroll: true }); } catch (e) { } prima = null; }
 
   function apri(id, opz) {
@@ -139,8 +139,11 @@
     V.bPlay = bott(p, '▶', t('Leggi e avanza da solo', 'Read and auto-advance'), function () { if (V.suona) zitto(); else suona(); });
   }
   function totale() { return V.libro ? V.libro.n : V.S.length; }
-  function va(d) { if (!V || V.modo === 'elenco') return; var n = V.i + d, era = V.suona; if (n < 0 || n >= totale()) return; zitto(); mostra(n); if (era) suona(); }
-  function mostra(n) { V.i = n; if (V.libro) pagina(n); else dia(n); V.conta.textContent = (n + 1) + ' / ' + totale(); V.bPrec.disabled = n === 0; V.bSucc.disabled = n >= totale() - 1; }
+  function va(d) { if (!V || V.modo === 'elenco') return; if (!V.suona && clic(d)) return; var n = V.i + d, era = V.suona; if (n < 0 || n >= totale()) return; zitto(); mostra(n); if (era) suona(); }
+  /* le comparse a clic di PowerPoint: prima si completa la diapositiva, poi si passa oltre */
+  function clic(d) { var lb = V.libro, F = V.fasi; if (!lb || !lb.fase || !F || F.i !== V.i || F.k + d < 0 || F.k + d > F.n) return false; F.k += d; lb.fase(F.nodo, F.i, F.k, d > 0); conta(); return true; }
+  function conta() { var F = V.fasi, q = F && F.i === V.i && F.n; V.conta.textContent = (V.i + 1) + ' / ' + totale() + (q ? ' · ' + F.k + '/' + F.n : ''); V.bPrec.disabled = V.i === 0 && !(q && F.k > 0); V.bSucc.disabled = V.i >= totale() - 1 && !(q && F.k < F.n); if (V.bTutto) { V.bTutto.hidden = !q; V.bTutto.disabled = q && F.k === F.n; } }
+  function mostra(n) { V.verso = n >= V.i ? 1 : -1; V.i = n; V.fasi = null; if (V.libro) pagina(n); else dia(n); conta(); }
 
   /* ── le slide della sezione ── */
   function sezione(n) {
@@ -196,7 +199,7 @@
         testo: function (i) { return doc.getPage(i + 1).then(function (p) { return p.getTextContent(); }).then(function (tc) { var o = '', y = null; tc.items.forEach(function (it) { if (!it.str) return; var q = it.transform[5]; if (y != null && Math.abs(q - y) > 3) o += '\n'; else if (o) o += ' '; o += it.str; y = q; }); return o.replace(/[ \t]+/g, ' '); }); }, chiudi: function () { doc.destroy(); } };
     });
     if (/\.pptx$/i.test(no) || /presentationml/.test(r.tipo)) return b.arrayBuffer().then(g.BSIPptx.apri).then(function (P) {
-      return { n: P.n, misure: function () { return Promise.resolve([P.larghezza, P.altezza]); }, testo: P.testo, chiudi: P.chiudi, mancanze: P.mancanze,
+      return { n: P.n, misure: function () { return Promise.resolve([P.larghezza, P.altezza]); }, testo: P.testo, chiudi: P.chiudi, mancanze: P.mancanze, note: P.note, passi: P.passi, fase: function (q, i, k, a) { P.fase(q.firstChild, i, k, a); },
         disegna: function (i, w) { return P.disegna(i).then(function (e) { var k = w / P.larghezza, q = el('div', { style: 'width:' + w + 'px;height:' + P.altezza * k + 'px;overflow:hidden' }); e.style.transformOrigin = '0 0'; e.style.transform = 'scale(' + k + ')'; q.appendChild(e); return q; }); } };
     });
     if (/^image\//.test(r.tipo) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(no)) { var u = URL.createObjectURL(b), im = el('img', { alt: no }); im.src = u; return im.decode().then(function () { return { n: 1, misure: function () { return Promise.resolve([im.naturalWidth, im.naturalHeight]); }, disegna: function (i, w) { im.style.width = w + 'px'; return Promise.resolve(im); }, testo: function () { return Promise.resolve(''); }, chiudi: function () { URL.revokeObjectURL(u); }, foto: im }; }); }
@@ -208,6 +211,8 @@
       if (V !== io || V.file !== r) { lb.chiudi(); return; } V.libro = lb; if (r.id && V.id) ricorda(r.id); comandi();
       bott(V.piede, '−', t('Riduci', 'Zoom out'), function () { V.zoom = Math.max(1, V.zoom / 1.4); pagina(V.i); }); bott(V.piede, '+', t('Ingrandisci', 'Zoom in'), function () { V.zoom = Math.min(5, V.zoom * 1.4); pagina(V.i); });
       if (g.BSIGrafia) bott(V.piede, t('✍️ Leggi la grafia', '✍️ Read handwriting'), null, function () { grafia(); });
+      if (lb.fase) { V.bTutto = bott(V.piede, t('Mostra tutto', 'Show all'), t('Mostra subito tutti gli elementi della diapositiva', 'Show every element of the slide at once'), function () { var F = V.fasi; if (F) { F.k = F.n; lb.fase(F.nodo, F.i, F.k, false); conta(); } }); V.bTutto.hidden = true; } else V.bTutto = null;
+      if (lb.note) { V.bNote = bott(V.piede, t('📝 Note', '📝 Notes'), t('Note del relatore', 'Speaker notes'), function () { V.vedeNote = !V.vedeNote; V.bNote.setAttribute('aria-pressed', String(V.vedeNote)); V.note.hidden = !V.vedeNote; }); V.bNote.hidden = true; V.note = el('div', { 'class': 'note', hidden: '' }); V.box.insertBefore(V.note, V.piede); } else V.bNote = null;
       mostra(Math.min(r.pagina || 0, lb.n - 1));
     }).catch(function (e) { if (V !== io) return; mie(); V.avv.textContent = '⚠ ' + t('Non sono riuscito ad aprire «', 'Could not open “') + r.nome + t('»: ', '”: ') + ((e && e.message) || e); });
   }
@@ -215,6 +220,8 @@
     var io = V, lb = V.libro, giro = ++V.giro; V.dire = null; if (V.file.id && V.file.pagina !== n) { V.file.pagina = n; archivio.metti('file', V.file).catch(function () { }); }
     return lb.misure(n).then(function (m) { var W = V.palco.clientWidth, H = V.palco.clientHeight, w = Math.min(W, H * m[0] / m[1]); if (w < W * 0.6 && W < 700) w = W; return lb.disegna(n, Math.max(120, Math.floor(w * V.zoom))); }).then(function (c) {
       if (V !== io || V.i !== n || giro !== V.giro && V.libro !== lb) return; var f = el('div', { 'class': 'foglio' }, [c]); V.palco.textContent = ''; V.palco.appendChild(f);
+      if (lb.passi) { var np = lb.passi(n), vec = V.fasi && V.fasi.i === n ? V.fasi.k : V.verso < 0 || V.suona ? np : 0; V.fasi = { i: n, n: np, k: vec, nodo: c }; lb.fase(c, n, vec, false); conta(); }
+      if (lb.note && V.bNote) lb.note(n).then(function (s) { if (V !== io || V.i !== n || !V.bNote) return; V.bNote.hidden = !s; V.note.textContent = s; V.note.hidden = !s || !V.vedeNote; });
       var q = lb.mancanze ? lb.mancanze(n) : {}, k = Object.keys(q); V.avv.textContent = k.length ? t('In questa diapositiva non si vedono: ', 'Not shown on this slide: ') + k.map(function (x) { return q[x] + ' ' + x; }).join(', ') + t('. Nel PDF esportato ci sono.', '. An exported PDF has them.') : '';
     }).catch(function (e) { if (V === io && !/cancel/i.test(String(e && (e.name || e.message)))) V.avv.textContent = '⚠ ' + ((e && e.message) || e); });
   }

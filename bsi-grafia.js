@@ -47,7 +47,8 @@
   }
   function tela(I, gradi) {
     var c = el('canvas', { width: I.w, height: I.h }), q = c.getContext('2d'), d = q.createImageData(I.w, I.h); for (var i = 0; i < I.g.length; i++) { d.data[4 * i] = d.data[4 * i + 1] = d.data[4 * i + 2] = I.g[i]; d.data[4 * i + 3] = 255; } q.putImageData(d, 0, 0);
-    if (!gradi) return c; var r = el('canvas', { width: I.w, height: I.h }), z = r.getContext('2d'); z.fillStyle = '#fff'; z.fillRect(0, 0, I.w, I.h); z.translate(I.w / 2, I.h / 2); z.rotate(-gradi * Math.PI / 180); z.drawImage(c, -I.w / 2, -I.h / 2); return r;
+    if (!gradi) return c; /* la tela si allarga: raddrizzando, il testo vicino ai margini non si taglia */
+    var an = Math.abs(gradi) * Math.PI / 180, W = Math.ceil(I.w * Math.cos(an) + I.h * Math.sin(an)), H = Math.ceil(I.h * Math.cos(an) + I.w * Math.sin(an)), r = el('canvas', { width: W, height: H }), z = r.getContext('2d'); z.fillStyle = '#fff'; z.fillRect(0, 0, W, H); z.translate(W / 2, H / 2); z.rotate(-gradi * Math.PI / 180); z.drawImage(c, -I.w / 2, -I.h / 2); return r;
   }
   /* quante righe scritte: fasce del profilo orizzontale con abbastanza inchiostro; le righe del quaderno, sottili e continue, si tolgono */
   function righe(I) {

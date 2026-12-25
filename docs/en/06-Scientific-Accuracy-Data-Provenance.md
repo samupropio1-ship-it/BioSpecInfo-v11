@@ -994,9 +994,13 @@ exam or figure was copied.** Part of the material was scanned and unreadable, so
 | Data | ATP synthesis +30.5 kJ/mol; penicillin and PBP2a (Kd ≈ 13 mM); free fructose mostly pyranose; measured Δₒ for the hexacyanoferrates; toluene base peak 91 |
 | Data removed for lack of a source | ΔG°′ of the urea cycle steps; “0” placeholders in glycogen and fatty-acid pathways |
 
-The 64 in-depth cards (`bsi-corsi-dati.js`) are original; PubMed sources were opened as title and abstract. Cards without
+The 81 in-depth cards (`bsi-corsi-dati.js`) are original; PubMed sources were opened as title and abstract. Cards without
 a paper derive from calculation on current tabulated values. All 259 drugs with a ChEMBL entry now have at least one
 PubMed paper.
+
+The 17 cards added in v346 (analytical and organic chemistry) cite 11 papers opened in PubMed and 5 papers outside PubMed
+(Blakemore 2002, Stork 1963, Walsh 1955, Lilliefors 1967, Ruzicka 1953), for which only the reference was confirmed. The Fe³⁺/Fe²⁺
+formal potential in 1 M HCl is not given: the tables consulted disagree (0.70 and 0.73 V).
 
 ---
 
