@@ -786,7 +786,7 @@ distance is not a bond.
 60°, orthogonal 90°, anti 180°. Here too the hand-written table corrected an
 error of mine, not of the program: with the coordinates I had chosen the
 dihedral is 120°, not 60°, because looking along the central bond the projected
-vector sits at (−0.5, 0.875).
+vector sits at (−0.5, 0.866).
 
 *The arrival order.* "Skeleton first, hydrogens after" is a **measurable**
 property, not an intention: the bench reads each atom's progress halfway through

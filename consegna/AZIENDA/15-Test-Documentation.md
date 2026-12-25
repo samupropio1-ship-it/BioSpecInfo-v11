@@ -807,7 +807,7 @@ invece di essere spacciati per un legame: una distanza non è un legame.
 gauche 60°, ortogonale 90°, anti 180°. Anche qui la tavola scritta a mano ha
 corretto un mio errore, non del programma: con le coordinate che avevo scelto
 il diedro vale 120° e non 60°, perché guardando lungo il legame centrale il
-vettore proiettato sta a (−0,5; 0,875).
+vettore proiettato sta a (−0,5; 0,866).
 
 *L'ordine d'arrivo.* «Prima lo scheletro, poi gli idrogeni» è una proprietà
 **misurabile**, non un'intenzione: il banco legge l'avanzamento di ogni atomo a
