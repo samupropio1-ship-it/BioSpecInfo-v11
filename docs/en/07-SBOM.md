@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v353` |
-| Commit | `f6ae40ea220e364a21dab2a5bcfcdeaf85cdc6fd` |
-| Generated (UTC) | `2026-12-25T19:46:36.312Z` |
+| Application version | `bsi-v354` |
+| Commit | `852746b3cf64d4734fae937b46454bd354a0b626` |
+| Generated (UTC) | `2026-12-30T01:08:55.273Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -205,7 +205,16 @@ availability.
 | `bsi-unici.js` | 7 kB | Register of unique cards: each topic has a single home, with links from the other sections. |
 | `bsi-oltre-testi.js` | 25 kB | Beyond the visible: predictions, three-level explanations, limits and sources. |
 | `bsi-oltre.js` | 29 kB | Beyond the visible: map, experiment page, run comparison, export. |
-| `bsi-scoperte.js` | 13 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
+| `bsi-cinema-base.js` | 17 kB | Cosmic cinema: high-dynamic-range rendering, card scaffolding, safe formula reader. Offline. |
+| `bsi-cinema-pilastri.js` | 15 kB | Pillars of Creation: cloud in a cube, ultraviolet light, erosion. Offline. |
+| `bsi-cinema-buconero.js` | 25 kB | Black hole built step by step, with editable formulas. Offline. |
+| `bsi-cinema-quasar.js` | 21 kB | Birth of a quasar in ten stages, from the galaxy to the horizon. Offline. |
+| `bsi-cinema-galassie.js` | 22 kB | Encounter of four galaxies with gas and new stars. Offline. |
+| `bsi-scoperte-c.js` | 73 kB | Simulated discoveries: fourteen in physics. Offline. |
+| `bsi-scoperte-d.js` | 91 kB | Simulated discoveries: astronomy and chemistry. Offline. |
+| `bsi-scoperte-e.js` | 91 kB | Simulated discoveries: biochemistry and mathematics. Offline. |
+| `bsi-ricerca-fonti.js` | 54 kB | Research with sources: reviews of verbatim quotes from Europe PMC and Crossref. |
+| `bsi-scoperte.js` | 14 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
 | `bsi-margine.js` | 3 kB | On phones the fixed buttons move aside while scrolling, so they do not cover charts and controls. Offline. |
 | `bsi-tempo-maestri.js` | 26 kB | Six Time cards: light clock, Kerr orbit, wormhole, evaporation, lifetime, paths. Offline. |
 | `bsi-pptx.js` | 50 kB | Draws .pptx slides in the browser: shapes, images, tables, SmartArt, equations, gradients, notes and click animations. Offline, no libraries. |
@@ -303,7 +312,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `b1bb79da982f592ffa16222e82c87a0441ae85421b093fb2e23597de10cd88db` |
+| `index.html` | `56e17545513eb99e800029fd32e31a9106faf38545f86e81afc9ce41d5b15a05` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -444,14 +453,23 @@ availability.
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
-| `bsi-scoperte.js` | `6c87758a75a07102f9569d3b17f9320b9c258887bbc6b0e13578ed62fa3de5d8` |
+| `bsi-cinema-base.js` | `86b3b39b5971fd75d08306c2fb5e15cfec0ea30728e0d5248429701172a48b37` |
+| `bsi-cinema-pilastri.js` | `3ea063ffc637c4dbb351f3c2e051bcb58000b6db7d8f12afc520f7524f8ddfc2` |
+| `bsi-cinema-buconero.js` | `67891f6dfd90389619ee0de4f285e615120f87b5c16039f4c93c95df79071bd5` |
+| `bsi-cinema-quasar.js` | `f43f5c79905d1b005df79a41df25946c9de341dcba104c395988c5ccbb0bb85b` |
+| `bsi-cinema-galassie.js` | `ff7fd6fedfb1bb531a73c55914892c1408db55dac79a6e1d94ce033eb65daf68` |
+| `bsi-scoperte-c.js` | `5e3930d58ab9599bc1e44304b32fa4cc2042a02a82ff8e96db34811ae96a97a5` |
+| `bsi-scoperte-d.js` | `1c90ee6fcd23d834ceee1baa1b0afbb849c463e3656f12b6ab3d11aa408a2b49` |
+| `bsi-scoperte-e.js` | `0ad32e88271ccfd9004fa71aeddb7214bf7094072906275e8141f09b3b8c3705` |
+| `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
+| `bsi-scoperte.js` | `c08f53e1977f1431f366ca70976526069bc2bb65d4777905eabf2e5045ca7309` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
 | `bsi-pptx-grafici.js` | `07cbc5d80b123a6e1f5a36d834c0d54d7223c4e43c118541d420950b53cca56f` |
 | `bsi-pdf-grandi.js` | `a9a63710381d2bcd059b78089d5c782a36d4cfc24c78ddfbca5949589cbae456` |
 | `bsi-emf.js` | `4124ab682f2d4ab0b2c3f8d5f5931d235f7b5ea435a8fe3a620af6b9627c9182` |
-| `bsi-slide.js` | `dde24ebb9962860f4754b76ccd7abc420297c81e7cd9b28b2ee69ef973b8f123` |
+| `bsi-slide.js` | `a922ecaece8c2c7ed700c4280685194257919f18da5afc8c063495aa6cf7ee6e` |
 | `bsi-grafia.js` | `62c57e6ff0fcf4ac46e810d4e1b21658f146f46ad2e276728c331f9c2575e63d` |
 | `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
@@ -532,7 +550,7 @@ availability.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `9f9f8708601fbc4b1facf8dd9ad8eaf98f48ee4cb0b225afbd2b8536cf3ba890` |
+| `sw.js` | `f88778803a809fb5a0b8b8beb610ea83dba048d21bb54c025d80112d85d3bd65` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -592,4 +610,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-25T19:46:36.312Z._
+_Generated on 2026-12-30T01:08:55.273Z._
