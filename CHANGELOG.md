@@ -9,6 +9,16 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v359] — 2026-12-30
 
+### 🪄 Spectra diventa ciò che gli chiedi
+- Si scrive o si dice «diventa caffeina», «oro», «Orione», «z = sin(x)·cos(y − t)» e lo sciame **costruisce la forma dai dati dell'app**: 671 nomi di
+  molecole, 118 elementi, orbitali, 11 cristalli, eliche e foglietti delle proteine, superfici e nodi, 28 costellazioni, pianeti, sistema solare.
+- **Le 124 simulazioni 3D diventano particelle vive**: ogni punto è incollato a un triangolo della scena vera, che intanto continua a girare.
+- Le formule con t si muovono; i pianeti seguono Keplero; il disco del buco nero, le onde, Lorenz e Hopf ora si muovono secondo la loro legge.
+- Più cose di fila («acqua, etanolo, colesterolo», «da idrogeno a uranio») diventano una storia. Anche il nucleo diventa la molecola o la
+  costellazione che nomina, e nella console vocale vale il comando «diventa…».
+- Quando non ha una forma calcolata **scrive la parola e lo dice**, invece di inventare un disegno.
+- 36 molecole comuni aggiunte, struttura confrontata una per una con ChEMBL.
+
 ### ✨ Spectra diventa ciò che spiega
 - Uno **sciame di particelle** mosso dalla scheda grafica prende la forma dell'argomento: atomo, DNA, benzene, fullerene, galassia, buco nero, onde,
   campo magnetico, caos di Lorenz, fibrazione di Hopf, cervello. Nel nucleo cambia da sé con le parole, poi il nucleo ritorna.

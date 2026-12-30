@@ -325,7 +325,7 @@ async function meteoFinto(ctx, stato) {
       const reg = {}; (R.anima.regioni ? R.anima.regioni() : []).forEach(r => { reg[r.id] = r; }); o.nReg = Object.keys(reg).length;
       o.quote = Object.values(reg).reduce((a, r) => a + r.quota, 0);
       o.dentro = G.every(n => n.x >= 4 && n.x <= W - 4 && n.y >= 4 && n.y <= H - 4 && isFinite(n.x) && isFinite(n.y));
-      o.inRegione = G.every(n => { const r = reg[n.regione]; if (!r) return false; const dx = (n.x - r.x) / r.rx, dy = (n.y - r.y) / r.ry; return dx * dx + dy * dy <= 1.0001; });
+      o.inRegione = G.every(n => { const r = reg[n.regione]; if (!r) return false; /* (v359) il cervello è in 3D e gira: la regione si misura nelle coordinate del cervello, non nella proiezione, che dipende dall'angolo */ if (!!n.p3 !== !!r.c3) return false; const dx = n.p3 ? (n.p3[0] - r.c3[0]) / r.s3[0] : (n.x - r.x) / r.rx, dy = n.p3 ? (n.p3[1] - r.c3[1]) / r.s3[1] : (n.y - r.y) / r.ry; return dx * dx + dy * dy <= 1.0001; });
       o.concetti = (reg.concetti || {}).neuroni;
     }
     BSISpectraRisveglio.chiudiRete(); if (prima == null) localStorage.removeItem('bsi_ai_memory'); else localStorage.setItem('bsi_ai_memory', prima);

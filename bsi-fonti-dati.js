@@ -84,6 +84,7 @@
 "10.1016/0009-2509(56)80003-1":{"a":["van Deemter","Zuiderweg","Klinkenberg"],"n":3,"y":1956,"t":"Longitudinal diffusion and resistance to mass transfer as causes of nonideality in chromatography","r":"Chemical Engineering Science","v":"5","p":"271-289"},
 "10.1016/0014-2999(83)90494-6":{"a":["Skerritt","Johnston"],"n":2,"y":1983,"t":"Enhancement of GABA binding by benzodiazepines and related anxiolytics","r":"European Journal of Pharmacology","v":"89","p":"193-198"},
 "10.1016/0014-2999(87)90617-0":{"a":["Lehoullier","Ticku"],"n":2,"y":1987,"t":"Benzodiazepine and β-carboline modulation of GABA-stimulated 36Cl-influx in cultured spinal cord neurons","r":"European Journal of Pharmacology","v":"135","p":"235-238"},
+"10.1016/0025-5564(79)90080-4":{"a":["Vogel"],"n":1,"y":1979,"t":"A better way to construct the sunflower head","r":"Mathematical Biosciences","v":"44","p":"179-189"},
 "10.1016/0026-2862(72)90069-6":{"a":["Evans","Fung"],"n":2,"y":1972,"t":"Improved measurements of the erythrocyte geometry","r":"Microvascular Research","v":"4","p":"335-347"},
 "10.1016/0039-9140(76)80124-5":{"a":["Nonova"],"n":1,"y":1976,"t":"On the copper(II)-EDTA-par system for visual and photometric end-point detection in iron(III)-EDTA titrations","r":"Talanta","v":"23","p":"439-443"},
 "10.1016/0076-6879(87)55023-6":{"a":["Mullis","Faloona"],"n":2,"y":1987,"t":"[21] Specific synthesis of DNA in vitro via a polymerase-catalyzed chain reaction","r":"Methods in Enzymology","v":"","p":"335-350"},

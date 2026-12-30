@@ -243,7 +243,10 @@
     var s = String(testo || '').trim(); if (!s) return; this.corpo.testo = s; this.stato('parla');
     var parole = s.split(/\s+/); this.parole = parole; this.parolaT = 0; this.durataVoce = Math.max(1.6, parole.length * 0.32);
     if (this.hud) this.hud.didascalia(parole, 0);
-    var M = g.BSISpectraMorfosi, f = M && M.per(s); if (f) this.diventa(f, this.durataVoce + 5);
+    var M = g.BSISpectraMorfosi, X = g.BSISpectraDiventa, f = M && M.per(s), self = this, mio = (this.turnoForma = (this.turnoForma || 0) + 1), x = null, sec = this.durataVoce + 5;
+    /* se la frase nomina una cosa precisa (una molecola, un elemento, una costellazione) il nucleo diventa quella; altrimenti l'argomento */
+    try { x = X && X.dentroFrase(s.slice(0, 240), true); } catch (e) { x = null; }
+    if (x) x.prepara().then(function (k) { if (mio === self.turnoForma) self.diventa(k, sec); }, function () { if (f && mio === self.turnoForma) self.diventa(f, sec); }); else if (f) this.diventa(f, sec);
   };
   /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
   Nucleo.prototype.diventa = function (id, sec) {

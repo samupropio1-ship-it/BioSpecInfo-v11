@@ -162,7 +162,7 @@
       in3d: function () { return !!C3; },
       scegli: function (x, y) { var m = -1, md = 22 * 22; N.forEach(function (n, i) { var d = (X(n.u) - x) * (X(n.u) - x) + (Y(n.v) - y) * (Y(n.v) - y); if (d < md) { md = d; m = i; } }); scelto = m; disegna(); return m >= 0 ? N[m] : null; },
       neuroni: function () { return N.map(function (n) { var o = {}; for (var k in n) o[k] = n[k]; o.x = X(n.u); o.y = Y(n.v); return o; }); },
-      regioni: function () { var tot = N.length || 1; return REGIONI.map(function (r) { return { id: r.id, nome: t(r.nome[0], r.nome[1]), neuroni: conta[r.id], quota: conta[r.id] / tot, x: X(PR[r.id].x), y: Y(PR[r.id].y), rx: r.rx * pad.w, ry: r.ry * pad.h }; }); },
+      regioni: function () { var tot = N.length || 1; return REGIONI.map(function (r) { var c = C3 && C3.punto(r, r.x, r.y, 0.75), b = C3 && C3.punto(r, r.x + r.rx, r.y + r.ry, 0.75); return { id: r.id, c3: c, s3: c && [Math.abs(b[0] - c[0]), Math.abs(b[1] - c[1])], nome: t(r.nome[0], r.nome[1]), neuroni: conta[r.id], quota: conta[r.id] / tot, x: X(PR[r.id].x), y: Y(PR[r.id].y), rx: r.rx * pad.w, ry: r.ry * pad.h }; }); },
       disegna: disegna
     };
   }
