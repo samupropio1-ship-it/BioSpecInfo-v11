@@ -1,0 +1,14 @@
+{
+ "10.3931/e-rara-558": ["DOI registrato fuori da Crossref (biblioteca digitale e-rara): riferimento non riscontrato su questo archivio.", "DOI registered outside Crossref (e-rara digital library): reference not checked on this archive."],
+ "10.11429/ppmsj1919.17.0_48": ["DOI registrato fuori da Crossref (archivio giapponese J-STAGE): riferimento non riscontrato su questo archivio.", "DOI registered outside Crossref (Japanese archive J-STAGE): reference not checked on this archive."],
+ "10.48550/arxiv.math/0211159": ["DOI registrato fuori da Crossref (arXiv): riferimento non riscontrato su questo archivio.", "DOI registered outside Crossref (arXiv): reference not checked on this archive."],
+ "10.1515/crll.1875.80.1": ["L’archivio mette l’anno al posto del volume: il volume 80 è nell’identificativo stesso.", "The archive gives the year in place of the volume: volume 80 is in the identifier itself."],
+ "10.2475/ajs.s3-34.203.333": ["«s3-34» è il volume 34 della terza serie.", "“s3-34” is volume 34 of the third series."],
+ "10.1515/zpch-1889-0416": ["L’archivio scrive «4U» per il volume 4.", "The archive writes “4U” for volume 4."],
+ "10.1017/s0269889706001074": ["È la traduzione inglese del 2006 dell’originale russo del 1913.", "This is the 2006 English translation of the 1913 Russian original."],
+ "10.1007/bf01700692": ["«38-38» è il volume 38.", "“38-38” is volume 38."],
+ "10.1016/s0140-6736(64)91275-9": ["The Lancet conta i volumi in due modi: volume 1 del 1964 oppure volume 283 dall’inizio.", "The Lancet counts volumes in two ways: volume 1 of 1964, or volume 283 from the start."],
+ "10.2174/1871526513666131129155708": ["PubMed data il fascicolo 13(4) al 2013, Crossref al 2014.", "PubMed dates issue 13(4) to 2013, Crossref to 2014."],
+ "10.1038/s41586-022-05424-3": ["Nel codice compare solo per riconoscere l’articolo quando lo apre chi studia.", "It appears in the code only to recognise the paper when a student opens it."],
+ "10.1103/physrev.47.777": ["Usato come esempio nel campo in cui si scrive un DOI.", "Used as an example in the field where a DOI is typed."]
+}

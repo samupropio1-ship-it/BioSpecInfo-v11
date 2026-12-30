@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**157 banchi**, raggruppati per ciò che dimostrano.
+**159 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -347,6 +347,10 @@ controlli già presenti prima della v238.
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
 **`test_vive` (v357).** Le sezioni in movimento: i conti delle scene contro valori noti (energie del problema di Thomson, costante di Madelung, punti isoelettrici, isotopi della CO₂, limiti dell'NOE) o contro un secondo metodo; nessuna sezione dimenticata né rimandi a vuoto; ogni scena montata nelle due lingue, con i cursori agli estremi; il tasto provato su un telefono simulato.
+
+**`test_fonti` (v358).** Ogni DOI dell'app contro la scheda Crossref salvata (autore, anno, titolo, volume, pagina); la scheda visibile accanto a ogni voce dei maestri in IT e EN; il registro cercabile; il cervello 3D di Spectra. Non prova che l'opera sostenga la frase accanto.
+
+**`test_vive3d` (v358).** Teoria e calcoli delle scene: il conto a mano contro il motore con i cursori agli estremi e a caso, nelle due lingue; teoria e calcolo di ogni scoperta dei maestri; ogni scena 3D si monta, disegna, si muove e si spegne; il volume del globulo rosso misurato sulla maglia contro i 94 µm³ di Evans e Fung; tasto «Dal vero» sul telefono.
 
 **`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, animazioni con un ciclo proprio guidate dall'orologio del film, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena. Dalla v356: il suono riaperto e decodificato, il blocco ALAC riletto bit per bit, la voce sopra la musica, i sottotitoli in ordine; la lente confrontata pixel per pixel con una tela vera a doppia misura e tolta senza lasciare traccia; le scritte HTML nel film.
 

@@ -1031,9 +1031,46 @@ integration step is coarser than in the bench.
 
 The 30 scenes in `bsi-vive-a.js` and `bsi-vive-b.js` solve the section's model at every frame; the source is written under each one. `test_vive`
 compares them with known values: minimum energies of the Thomson problem from 4 to 8 charges, Madelung 1.7476 for NaCl, 106 ATP from palmitate,
-¹³CO₂ bands predicted at 2282 and 648 cm⁻¹ (measured 2283.5 and 648.5). **Simplifications declared in the notes:** flash points from
+¹³CO₂ bands predicted at 2282 and 648 cm⁻¹ (prediction only: see the register below). **Simplifications declared in the notes:** flash points from
 Clausius–Clapeyron, within about ten degrees of the table; dyes with the free-electron model and no end corrections; an isolated vessel, without
 arteriolar compensation; an exponential forgetting curve; one-compartment pharmacokinetics, for study only.
+
+### DOI check on Crossref (v358)
+
+578 DOIs in 605 citations, 575 records obtained on 2026-12-30, no retracted papers, 3 with a correction (10.1038/nbt1344, 10.1038/s41586-022-05424-3, 10.1038/sj.bjc.6603170). Three DOIs are registered elsewhere (e-rara, J-STAGE, arXiv) and are not checked. Accepted differences, with the reason, are in `tools/fonti-accettate.json`. The check covers the reference, not the content; the 94 masters' entries without a DOI are outside it, except the three with a DOI in the link.
+
+### Verification register (v358)
+
+Values used by the scenes, checked one by one on 30 December 2026. “Confirmed” means the source quoted reports that number, not that a teacher has
+validated it. It is not a check “on every site”: these are the tabulated values the scenes use. A value without confirmation is removed.
+
+| Value | In the app | In the source | Source | Outcome |
+|---|---|---|---|---|
+| Ethanol, flash point | 13 °C | 55 °F (13 °C) | NIOSH npgd0262; OSHA 1034 | confirmed |
+| Ethanol, flammable limits | 3.3–19% | 3.3–19% | NIOSH npgd0262; OSHA 1034 | confirmed |
+| Acetone, flash point and limits | −18 °C; 2.5–12.8% | 0 °F (−18 °C); 2.5–12.8% | OSHA | confirmed, one source only |
+| Toluene, flash point and limits | 4 °C; 1.1–7.1% | 40 °F (4 °C); 1.1–7.1% | OSHA 89 (CAMEO: 1.27%) | sources differ slightly: stated |
+| NaCl, lattice energy | 753 kJ/mol (Born–Landé) | 786–790 kJ/mol | Wikipedia; LibreTexts (769) | it is a model: gap declared |
+| NaCl, Madelung constant | 1.74756 | 1.7476 | Wikipedia; calculation | confirmed |
+| Water, heat of fusion | 334 J/g | 6.01 kJ/mol = 334 J/g | UT Austin CH302; Wikipedia | confirmed |
+| Water, heat of vaporisation | 2257 J/g | 40.68 kJ/mol = 2258 J/g | Wikipedia (÷ 18.015) | confirmed, one source only |
+| Specific heat of ice | 2.09 J/(g·K) | 2.09; 2.108 | UT Austin CH302; Engineering ToolBox | confirmed |
+| Specific heat of steam | 2.0 J/(g·K) | 2.02; 1.996 | OpenTextBC; Engineering ToolBox | confirmed |
+| Phenolphthalein, pKa | 9.4 | 9.4; 9.5 | WiredChemist; LibreTexts | sources differ slightly: stated |
+| Palmitate, net ATP | 106 | 106 (129 with the old P/O) | LibreTexts; Wikipedia | confirmed |
+| Isoelectric points Gly, Glu, Lys | 5.97; 3.22; 9.74 | 5.97; 3.22; 9.74 | university tables | confirmed, one source only |
+| Isoelectric point His | 7.59 | 7.59; 7.64; 7.95 | university tables | sources differ slightly: stated |
+| Citric acid, pKa | 3.13; 4.76; 6.40 | 3.13; 4.76; 6.40 | CRC | confirmed, one source only |
+| Phosphoric acid, pKa | 2.15; 7.20; 12.35 | 2.16; 7.21; 12.32 | CRC | sources differ slightly: stated |
+| Oxalic acid, pKa₂ | 4.27 | 4.264 ± 0.014 (I = 0); CRC 3.81 | Kettler, Wesolowski, Palmer 1998 | sources differ slightly: stated |
+| Cyanines (3, 5, 7, 9 C) | 328, 453, 579, 706 nm (model) | 313, 416, 519, 625 nm | Rioux, CSB/SJU | it is a model: gap declared |
+| Red cell, shape | 94 µm³, 135 µm² | 94 µm³, 135 µm² | Evans, Fung 1972, PMID 4635577 (reference) | reference checked, text not read |
+| CO₂, measured ¹³C and ¹⁸O bands | removed from the app | — | ExoMol, HITRAN: not reachable | NOT confirmed: removed |
+
+Under every scene there is also the calculation worked out with the slider values, done by a route separate from the animation engine and compared
+with it (`bsi-vive-teoria.js`). Where the two differ for a physical reason — an approximation, a system not yet at equilibrium — this is stated.
+The 3D scenes (`bsi-vive-3d.js`) read the state of the simulation and add no data; glassware, flame and colours are modelled by hand and sizes
+are not to scale with each other.
 
 ## Simulated discoveries (v345)
 

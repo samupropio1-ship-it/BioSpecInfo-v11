@@ -75,11 +75,16 @@
     var deco = []; REGIONI.forEach(function (r) { var q = Math.min(1600, 260 + conta[r.id] * 90); for (var k = 0; k < q; k++) deco.push([r.x + gauss() * r.rx * 0.55, r.y + gauss() * r.ry * 0.55, r]); });
     for (var k2 = 0; k2 < 260; k2++) deco.push([0.08 + rnd() * 0.84, 0.12 + rnd() * 0.84, null]);      /* polvere sparsa attorno */
     var fondo = null, scelto = -1, passo = 0, impulsi = [], scala = 1, pad = { x: 0, y: 0, w: 1, h: 1 };
+    /* v358: il corpo tridimensionale, quando c'è WebGL; le posizioni di ricordi e regioni sono allora quelle proiettate */
+    var C3 = null, giro = 0.22, alza = 0.12, presa = null, PR = {}; REGIONI.forEach(function (r) { PR[r.id] = { x: r.x, y: r.y }; });
+    function proietta() { N.forEach(function (n) { var p = C3.proietta(n.p3); n.u = p[0]; n.v = p[1]; n.z = p[2]; }); REGIONI.forEach(function (r) { var p = C3.proietta(C3.punto(r, r.x, r.y, 0.75)); PR[r.id].x = p[0]; PR[r.id].y = p[1]; }); }
+    function giu(e) { presa = [e.clientX, e.clientY, giro, alza]; } function muovi(e) { if (!presa || !C3) return; var dx = e.clientX - presa[0], dy = e.clientY - presa[1]; giro = presa[2] + dx * 0.008; alza = Math.max(-0.7, Math.min(0.9, presa[3] + dy * 0.006)); if (calmo) disegna(); } function su() { presa = null; }
     function misura() {
       var r = tela.getBoundingClientRect(); W = Math.max(50, r.width); H = Math.max(50, r.height);
       tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* il cervello occupa un riquadro con le proporzioni del riferimento (più alto che largo sul telefono) */
       var top = Math.min(118, H * 0.2), wB = Math.min(W - 8, (H - top) * 1.25), hB = Math.min(H - top - 4, W < 520 ? wB * 1.45 : wB / 0.9);   /* sul telefono il cervello si allunga in verticale e riempie la tela */
+      if (C3) { wB = Math.min(W - 4, (H - top) * 1.12); hB = Math.min(H - top - 4, wB / 1.02); }
       pad = { x: (W - wB) / 2, y: top, w: wB, h: hB }; scala = Math.max(0.6, Math.min(1.2, wB / 600)); fondo = null;
     }
     function X(u) { return pad.x + u * pad.w; } function Y(v) { return pad.y + v * pad.h; }
@@ -89,19 +94,20 @@
       /* la sagoma del cervello, appena accennata */
       var al = q.createRadialGradient(X(0.48), Y(0.5), 0, X(0.48), Y(0.5), pad.w * 0.5); al.addColorStop(0, 'rgba(90,130,220,.16)'); al.addColorStop(1, 'rgba(90,130,220,0)'); q.fillStyle = al; q.fillRect(0, 0, W, H);   /* un alone, non un contorno */
       q.globalCompositeOperation = 'lighter';
-      deco.forEach(function (p) { var c2 = p[2] ? p[2].col : [190, 205, 235], a = p[2] ? 0.35 : 0.22; q.fillStyle = 'rgba(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ',' + (p[2] ? 0.42 : 0.22) + ')'; var s = (p[2] ? 1.9 : 1.3) * scala; q.fillRect(X(p[0]) - s / 2, Y(p[1]) - s / 2, s, s); });
+      if (!C3) deco.forEach(function (p) { var c2 = p[2] ? p[2].col : [190, 205, 235], a = p[2] ? 0.35 : 0.22; q.fillStyle = 'rgba(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ',' + (p[2] ? 0.42 : 0.22) + ')'; var s = (p[2] ? 1.9 : 1.3) * scala; q.fillRect(X(p[0]) - s / 2, Y(p[1]) - s / 2, s, s); });
       q.globalCompositeOperation = 'source-over';
       fondo = c;
     }
     function curva(q, a, b) {
       /* la sinapsi passa vicino all'area di associazione: controllo della quadratica fra il punto medio e il centro */
-      var A2 = PER_ID.associazione, mx = (a.u + b.u) / 2, my = (a.v + b.v) / 2, cx = mx * 0.45 + A2.x * 0.55, cy = my * 0.45 + A2.y * 0.55;
+      var A2 = PR.associazione, mx = (a.u + b.u) / 2, my = (a.v + b.v) / 2, cx = mx * 0.45 + A2.x * 0.55, cy = my * 0.45 + A2.y * 0.55;
       q.moveTo(X(a.u), Y(a.v)); q.quadraticCurveTo(X(cx), Y(cy), X(b.u), Y(b.v)); return [cx, cy];
     }
     function puntoCurva(a, b, c, s) { var m = 1 - s; return [m * m * a.u + 2 * m * s * c[0] + s * s * b.u, m * m * a.v + 2 * m * s * c[1] + s * s * b.v]; }
     function disegna() {
       if (!fondo) preparaFondo();
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(fondo, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (C3) { var im = C3.rendi(pad.w, pad.h, dpr, giro + (calmo || presa ? 0 : 0.35 * Math.sin(passo * 0.006)), alza); if (im) { proietta(); ctx.drawImage(im, pad.x, pad.y, pad.w, pad.h); } }
       /* sinapsi */
       ctx.globalCompositeOperation = 'lighter';
       L.forEach(function (l, i) {
@@ -124,9 +130,12 @@
       /* etichette delle regioni con la percentuale */
       var tot = N.length || 1, fs = Math.max(8.5, Math.min(11, 10 * scala));
       ctx.font = '600 ' + fs + 'px ui-monospace,SFMono-Regular,Menlo,monospace'; ctx.textBaseline = 'middle';
-      REGIONI.forEach(function (r) {
+      var messe = [];
+      REGIONI.slice().sort(function (a, b) { return PR[a.id].y - PR[b.id].y; }).forEach(function (r) {
         var nome = t(r.nome[0], r.nome[1]), pc = (conta[r.id] / tot * 100).toFixed(1) + '%', w1 = ctx.measureText(nome + ' ').width, w2 = ctx.measureText(pc).width, w = w1 + w2 + 14, h = fs + 9;
-        var x = Math.max(4, Math.min(W - w - 4, X(r.x) - w / 2)), y = Math.max(pad.y - 4, Math.min(H - h - 4, Y(r.y) - h / 2));
+        var x = Math.max(4, Math.min(W - w - 4, X(PR[r.id].x) - w / 2)), y = Math.max(pad.y - 4, Math.min(H - h - 4, Y(PR[r.id].y) - h / 2));
+        /* se ne tocca un'altra scende di quanto basta */
+        for (var giri = 0; giri < 12; giri++) { var urto = messe.filter(function (m) { return x < m[0] + m[2] && x + w > m[0] && y < m[1] + h + 2 && y + h + 2 > m[1]; })[0]; if (!urto) break; y = urto[1] + h + 2.5; } messe.push([x, y, w]);
         ctx.fillStyle = 'rgba(14,20,34,.82)'; ctx.strokeStyle = 'rgba(160,180,220,.25)'; ctx.lineWidth = 1; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, 3); else ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#e4ebf8'; ctx.fillText(nome, x + 7, y + h / 2 + 0.5); ctx.fillStyle = 'rgba(160,175,205,.75)'; ctx.fillText(pc, x + 7 + w1, y + h / 2 + 0.5);
       });
@@ -145,13 +154,15 @@
       ctx.fillStyle = live ? '#7ff0b8' : '#b8c2d6'; ctx.font = '700 11px ui-monospace,Menlo,monospace'; ctx.fillText(live ? 'LIVE' : t('ATTESA', 'IDLE'), lx + 22, ly + 15);
     }
     function ciclo() { if (fermo) return; passo++; disegna(); raf = g.requestAnimationFrame(ciclo); }
+    if (!opz.sfondo && g.BSISpectraCervello3D) g.BSISpectraCervello3D.crea(REGIONI, conta).then(function (c) { if (fermo) { c.dispose(); return; } N.forEach(function (n) { n.p3 = c.punto(PER_ID[n.regione], n.u, n.v, rnd()); }); C3 = c; tela.style.touchAction = 'pan-y'; tela.style.cursor = 'grab'; tela.addEventListener('pointerdown', giu); g.addEventListener('pointermove', muovi); g.addEventListener('pointerup', su); g.addEventListener('pointercancel', su); misura(); disegna(); }, function () { /* senza WebGL resta il disegno piatto */ });
     misura(); if (calmo) disegna(); else ciclo();
     var suRidim = function () { misura(); disegna(); }; g.addEventListener('resize', suRidim);
     return {
-      ferma: function () { fermo = true; if (raf) g.cancelAnimationFrame(raf); g.removeEventListener('resize', suRidim); },
+      ferma: function () { fermo = true; if (raf) g.cancelAnimationFrame(raf); g.removeEventListener('resize', suRidim); tela.removeEventListener('pointerdown', giu); g.removeEventListener('pointermove', muovi); g.removeEventListener('pointerup', su); g.removeEventListener('pointercancel', su); if (C3) { C3.dispose(); C3 = null; } },
+      in3d: function () { return !!C3; },
       scegli: function (x, y) { var m = -1, md = 22 * 22; N.forEach(function (n, i) { var d = (X(n.u) - x) * (X(n.u) - x) + (Y(n.v) - y) * (Y(n.v) - y); if (d < md) { md = d; m = i; } }); scelto = m; disegna(); return m >= 0 ? N[m] : null; },
       neuroni: function () { return N.map(function (n) { var o = {}; for (var k in n) o[k] = n[k]; o.x = X(n.u); o.y = Y(n.v); return o; }); },
-      regioni: function () { var tot = N.length || 1; return REGIONI.map(function (r) { return { id: r.id, nome: t(r.nome[0], r.nome[1]), neuroni: conta[r.id], quota: conta[r.id] / tot, x: X(r.x), y: Y(r.y), rx: r.rx * pad.w, ry: r.ry * pad.h }; }); },
+      regioni: function () { var tot = N.length || 1; return REGIONI.map(function (r) { return { id: r.id, nome: t(r.nome[0], r.nome[1]), neuroni: conta[r.id], quota: conta[r.id] / tot, x: X(PR[r.id].x), y: Y(PR[r.id].y), rx: r.rx * pad.w, ry: r.ry * pad.h }; }); },
       disegna: disegna
     };
   }

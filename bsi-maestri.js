@@ -50,7 +50,7 @@
     if (m.prova) { var P = m.prova, i = el('input', { type: 'text', inputmode: 'text', size: '12', 'aria-label': t('La tua risposta', 'Your answer') + (P[3] ? ' (' + unita(P[3]) + ')' : '') }), r = el('p', { 'aria-live': 'polite' }), f = el('form', null, [i, ' ' + unita(P[3]) + ' ', el('button', { type: 'submit', testo: t('Controlla', 'Check') })]);
       f.onsubmit = function (e) { e.preventDefault(); var v = leggiNumero(i.value); if (isNaN(v)) { r.textContent = t('Scrivi un numero, per esempio 6,2e-8.', 'Type a number, for example 6.2e-8.'); return; } r.textContent = (giusto(v, P[2]) ? '✓ ' : '✗ ') + mostraNumero(P[2]) + (P[3] ? ' ' + unita(P[3]) : '') + '. '; r.appendChild(formula(t(P[4], P[5]))); };
       div.appendChild(el('p', null, [el('b', null, ['✏️ ', formula(t(P[0], P[1]))])])); div.appendChild(f); div.appendChild(r); }
-    div.appendChild(citazione(m));
+    div.appendChild(citazione(m)); if (g.BSIFonti) g.BSIFonti.segna(div);
   }
   function voce(m, sez) {
     var x = el('details', { 'class': 'bsiMA-v', 'data-id': m.id }); x.appendChild(el('summary', null, [m.autori + ', ' + anno(m.anno) + ' ', el('span', { testo: m.titolo })]));

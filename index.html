@@ -4683,6 +4683,7 @@ function buildRefs(d){
   ].forEach(function(x){pb.innerHTML+='<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #dcedc8"><div style="min-width:70px;font-family:var(--font-mono);font-size:11px;color:'+x[1]+';padding-top:2px">'+x[0]+'</div><div><div style="font-size:11px;color:#8aaabf;line-height:1.5">'+x[2]+'</div><a href="'+x[3]+'" target="_blank" style="font-size:10px;color:#e9eef6;font-family:var(--font-mono)">'+x[3]+' ↗</a></div></div>';});
   pb.innerHTML+=note("BioSpecInfo v17.2 · © 2025 Samuele Pio Provenzano · Tutti i diritti riservati");
   el.appendChild(p);
+  if(window.BSIFonti){window.BSIFonti.segna(pb);var en=window.BSILingue&&window.BSILingue.corrente&&window.BSILingue.corrente()==="en";var p2=panel(en?"✓ Register of sources: each DOI with the archive record":"✓ Registro delle fonti: ogni DOI con la scheda dell'archivio","#5eead4");el.appendChild(p2);window.BSIFonti.registro(p2.querySelector(".pb"));}
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -32856,6 +32857,10 @@ window.addEventListener('load', init);
 <script src="./bsi-scoperte-e.js" defer></script>
 <script src="./bsi-vive-a.js" defer></script>
 <script src="./bsi-vive-b.js" defer></script>
+<script src="./bsi-vive-teoria.js" defer></script>
+<script src="./bsi-vive-3d.js" defer></script>
+<script src="./bsi-vive-maestri3d.js" defer></script>
+<script src="./bsi-fonti.js" defer></script>
 <script src="./bsi-vive.js" defer></script>
 <script src="./bsi-scoperte.js" defer></script>
 <script src="./bsi-oltre-scene.js" defer></script>
@@ -32881,6 +32886,7 @@ window.addEventListener('load', init);
 <!-- (v259) Spectra è il nucleo olografico: il volto androide non si carica più. <script src="./bsi-spectra-androide.js" defer></script> -->
 <script src="./bsi-spectra-mente.js" defer></script>
 <script src="./bsi-spectra-agenda.js" defer></script>
+<script src="./bsi-spectra-cervello3d.js" defer></script>
 <script src="./bsi-spectra-cervello.js" defer></script>
 <script src="./bsi-spectra-risveglio.js" defer></script>
 <script src="./bsi-spectra-memoria.js" defer></script>

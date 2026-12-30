@@ -7,6 +7,39 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v358] — 2026-12-30
+
+### 🧊 Dal vero
+- **22 scene in 3D** sopra la simulazione, con vetro, liquidi, ombre e luce da studio: titolazione, tamponi, specie, cuvette, ghiaccio e vapore,
+  geometrie, simmetrie, cristallo di sale, elettroforesi, β-ossidazione, pentosi, terpeni, compressa, vaso con placca, globulo rosso, vapori che
+  prendono fuoco, CO₂, coloranti, tempo di volo, NOE, imbuto separatore, provette. Si girano, si ingrandiscono, diventano film.
+- Leggono lo stato del modello: immagine e numeri coincidono. Il tasto «🧊 Dal vero» le spegne, e la scelta resta.
+- Le altre otto scene nuove restano schemi: sono confronti, statistiche o cicli di reazioni.
+
+- **15 scoperte dei Maestri dal vero**, nel riquadro e nella loro pagina: Boltzmann, Rutherford, Thomson, Millikan, Young, Galileo, Newton,
+  Keplero, Joule, Karplus, Pauling, Mitchell, Hodgkin e Huxley, Werner, Michaelis e Menten. Strumenti ricostruiti a mano, non copie di quelli storici.
+- **Spectra**: la rete della memoria sta ora in un cervello tridimensionale che si gira con il dito. Forma costruita con una formula, non un atlante anatomico.
+
+### ✓ Fonti con la scheda dell'archivio
+- `tools/riscontra-fonti.js` chiede a Crossref la scheda di ogni DOI dell'app e confronta autore, anno, titolo, volume e pagina: 578 DOI in 605
+  citazioni, 575 schede, nessun articolo ritirato, 3 con rettifica pubblicata. Undici differenze guardate una per una, con il motivo scritto.
+- Accanto al DOI si apre la scheda **scritta dall'archivio**; in «Riferimenti» c'è il registro cercabile di tutte le opere.
+- Nernst 1889, Grignard 1900 e Haber 1905 rimandavano a un lavoro successivo senza dirlo: ora sono dette fonti secondarie.
+- Limite: si riscontra che l'opera esiste ed è quella citata, non che sostenga ogni frase. Le voci senza DOI restano fuori.
+
+### 📖 Teoria e calcolo sul posto
+- Sotto ognuna delle 30 scene: teoria (anche a voce), formule e **calcolo passo per passo con i valori dei cursori**, fatto per una strada separata
+  dal motore e confrontato con esso.
+- Le scoperte dei Maestri mostrano teoria, formule e calcolo nel riquadro, senza cambiare sezione.
+
+### 🔎 Registro delle verifiche
+- Documento 06: venti gruppi di dati con valore usato, valore della fonte ed esito, discordanze comprese.
+- Tolte quattro bande «misurate» degli isotopi della CO₂: non ho trovato una fonte leggibile. Restano le previsioni, dette tali.
+- Corretta la nota del vaso che si restringe: non concordava con il suo stesso modello.
+
+### Verifiche
+- Nuovi banchi `test_vive3d` e `test_fonti`. Il primo ha trovato un valore non definito nella titolazione a volume zero e una virgola italiana nel testo inglese: corretti.
+
 ## [bsi-v357] — 2026-12-30
 
 ### 🎬 Ogni sezione in movimento
