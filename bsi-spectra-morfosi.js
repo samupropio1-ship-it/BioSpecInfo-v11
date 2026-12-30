@@ -118,7 +118,7 @@
     '#bsiMO canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#bsiMO .su{position:relative;display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;pointer-events:none}#bsiMO .su b{font-weight:800;margin-right:auto}' +
     '#bsiMO button{pointer-events:auto;min-height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(107,207,255,.4);background:rgba(8,16,32,.8);color:#dbe9fb;font:700 14px system-ui;padding:8px 14px;cursor:pointer}#bsiMO button[aria-pressed=true]{background:#0e7490;border-color:#5eead4;color:#fff}#bsiMO button:focus-visible{outline:3px solid #5eead4;outline-offset:2px}' +
     '#bsiMO .giu{position:relative;margin-top:auto;padding:0 14px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}#bsiMO .dice{max-width:640px;margin:0 auto 10px;background:rgba(5,10,22,.78);border:1px solid rgba(107,207,255,.25);border-radius:14px;padding:11px 14px}#bsiMO .dice h3{margin:0 0 4px;font:800 17px system-ui;color:#5eead4}#bsiMO .dice p{margin:0}#bsiMO .dice code{display:block;margin-top:6px;color:#ffd58a;font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}#bsiMO .dice a{pointer-events:auto;display:inline-block;padding:4px 0;color:#9fd0ff;font-size:13px}' +
-    '#bsiMO .sc{display:flex;gap:8px;overflow-x:auto;pointer-events:auto;padding:4px 2px 6px;max-width:1100px;margin:0 auto}#bsiMO .sc button{flex:0 0 auto}';
+    '#bsiMO .sc{display:flex;gap:8px;overflow-x:auto;pointer-events:auto;padding:4px 2px 6px;max-width:1100px;margin:0 52px 0 0}#bsiMO .sc button{flex:0 0 auto}';
   var aperto = null;
   function chiudi() { if (aperto) aperto(); }
   function apri(id) {
