@@ -11275,7 +11275,7 @@ U("mtB8_100_l8", "Matematica — Geometria simplettica", "Equazione di Korteweg-
       // Riserva: un rAF semplice se, per qualche motivo, il motore comune manca.
       var prec = 0;
       var giro = function (ora) {
-        var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 1 / 60;
+        var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 1 / 60;
         prec = ora;
         if (canvas.isConnected) { engine.passo(dt); globale.requestAnimationFrame(giro); }
       };

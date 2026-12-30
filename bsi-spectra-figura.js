@@ -551,7 +551,7 @@
       if (giro.coperta) { prec = 0; return; }
       var attivo = (S.corpo && S.corpo.testo) || (NU && S.nome && S.nome !== 'online') || OL.attuale === 'schermo';
       if ((LEGG || !attivo) && prec && ora - prec < 30) return;   /* (v248) corpo leggero; (v261) a riposo: 30 fotogrammi al secondo */
-      var dt = prec ? Math.min(0.1, (ora - prec) / 1000) : 0.016; prec = ora; quando += dt; idleT += dt;
+      var dt = prec ? Math.min(0.1, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora; quando += dt; idleT += dt;
       adattaQualita(dt, attivo);
       /* lo sguardo: verso chi guarda; ogni tanto un'occhiata altrove (vivo, non fisso) */
       occhi.copy(cam.position); if (idleT % 9 > 7.6) occhi.x += 1.2 * Math.sin(idleT * 0.7);
@@ -578,7 +578,7 @@
     function suRisposta(e) { var d = e.detail || {}; if (d.errore) { S.avviso(t('NON HO POTUTO RISPONDERE', 'COULD NOT ANSWER')); return; } S.dici(perIlViso(d.testo)); }
     F.reagisci = function (testo) { S.dici(perIlViso(testo)); };
     D.addEventListener('bsi-spectra-stato', suStato); D.addEventListener('bsi-spectra-risposta', suRisposta); D.addEventListener('bsi-spectra-dice', suRisposta);
-    var prec = 0; (function giro(ora) { if (!F.attiva) return; requestAnimationFrame(giro); if (D.hidden || !box.offsetParent) { prec = 0; return; } var dt = prec ? Math.min(0.1, (ora - prec) / 1000) : 0.016; prec = ora; S.passo(dt); })(0);
+    var prec = 0; (function giro(ora) { if (!F.attiva) return; requestAnimationFrame(giro); if (D.hidden || !box.offsetParent) { prec = 0; return; } var dt = prec ? Math.min(0.1, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora; S.passo(dt); })(0);
     F.distruggi = function () { F.attiva = false; D.removeEventListener('bsi-spectra-stato', suStato); D.removeEventListener('bsi-spectra-risposta', suRisposta); D.removeEventListener('bsi-spectra-dice', suRisposta); S.dispose(); if (box.parentNode) box.parentNode.removeChild(box); };
     return F;
   }

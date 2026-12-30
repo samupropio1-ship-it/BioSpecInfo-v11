@@ -22,6 +22,8 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Una scena per volta: quella vecchia restituisce la memoria grafica. In Risparmio e con «riduci movimento» il pallino resta fermo. Senza una scheda grafica
   vera Spectra prende la forma della sezione con le particelle (131 forme).
 - Dentro i centri (Biochimica, Farmacologia…) conta il pannello aperto, non il centro.
+- **Corretto**: dopo aver girato un film, il cui orologio può tornare indietro, il pallino di Spectra poteva fermarsi. Ora nessuna animazione fa passi di
+  tempo negativi.
 
 ---
 ## [bsi-v361] — 2026-12-30

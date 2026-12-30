@@ -245,7 +245,7 @@
     function giro(ora) {
       if (!vivo) return; raf = g.requestAnimationFrame(giro);
       if (!visibile || D.hidden || !cont.isConnected) { prec = 0; return; }
-      var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0; prec = ora;
+      var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0; prec = ora;
       if (gioca) { tt += dt * vel; if (tt >= a.durata) { tt = a.durata; gioca = false; segna(); } }
       if (gioca || sporca) { disegna(); sporca = false; }
     }

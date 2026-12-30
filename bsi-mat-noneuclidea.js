@@ -585,7 +585,7 @@
           var ra = ogg.raggi.geometry.attributes.position; V.forEach(function (p, k) { var q = zs(p), d = aPoincare(p); ra.setXYZ(2 * k, q[0], q[1], q[2]); ra.setXYZ(2 * k + 1, d[0] * sc, d[1] * sc, -sc); }); ra.needsUpdate = true;
         }
       }
-      var ora = Date.now(); if (!subito && ora - ultimo < 250) return; ultimo = ora;
+      var ora = Date.now(); if (!subito && Math.abs(ora - ultimo) < 250) return; ultimo = ora;
       if (st.respira && crho) { crho.value = st.rho; var et = crho.parentNode.querySelector('b'); if (et) et.textContent = st.rho.toFixed(2); }
       var Tr = iper ? triangoloIper3(V[0], V[1], V[2]) : triangoloSferico(V[0], V[1], V[2], 1), area = areaRichardson(V[0], V[1], V[2], subito ? 64 : 40, iper), gb = iper ? PI - Tr.somma : Tr.somma - PI;
       info.innerHTML = 'ρ = ' + st.rho.toFixed(2) + ' · ' + t('lati ', 'sides ') + Tr.lati.map(function (l) { return l.toFixed(3); }).join(', ') + '<br>' + t('angoli: ', 'angles: ') + Tr.angoli.map(gradi).join(', ') + '<br>' + t('somma ', 'sum ') + '<b class="bsiFX-num">' + gradi(Tr.somma) + '</b> ' + (iper ? '< 180°' : '> 180°') + '<br>' +

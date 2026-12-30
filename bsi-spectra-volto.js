@@ -145,7 +145,7 @@
     var self = this, prec = 0;
     (function giro(ora) {
       if (!self.p.s.isConnected) { self.raf = 0; document.removeEventListener('pointermove', self._muovi); return; }
-      var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0.016; prec = ora;
+      var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora;
       if (self.p.s.getBoundingClientRect().width > 0) self.disegna(dt);
       if (MENO_MOTO() && self.st !== 'parla') { self.raf = 0; return; }
       self.raf = globale.requestAnimationFrame(giro);

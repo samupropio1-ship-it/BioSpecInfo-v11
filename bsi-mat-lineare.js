@@ -571,7 +571,7 @@
       oggetti.av.forEach(function (o) { var fct = 1 - s + s * o.r.lambda, d = o.r.v, l = Math.abs(fct); o.f.visible = l > 1e-6; if (l > 1e-6) { o.f.setDirection(v3(fct > 0 ? d : [-d[0], -d[1], -d[2]])); o.f.setLength(l, Math.min(0.25, 0.4 * l), Math.min(0.15, 0.25 * l)); } });
       var dM = det3n(M);
       S.didascalia.textContent = 's = ' + s.toFixed(2) + ' · det M(s) = ' + dM.toFixed(3) + ' · ' + t('volume ', 'volume ') + Math.abs(dM).toFixed(3);
-      var ora = Date.now(); if (dt && ora - ultimo < 250) return; ultimo = ora;
+      var ora = Date.now(); if (dt && Math.abs(ora - ultimo) < 250) return; ultimo = ora;
       fase.innerHTML = '<b>M(s) = (1 − s)I + sA, s = ' + s.toFixed(2) + '</b><br>' + t('volume del parallelepipedo = |det M(s)| = ', 'parallelepiped volume = |det M(s)| = ') + '<b class="bsiFX-num">' + Math.abs(dM).toFixed(4) + '</b>' + (dM < -1e-9 ? t(' (orientazione rovesciata)', ' (orientation reversed)') : Math.abs(dM) < 1e-9 ? t(' (schiacciato)', ' (flattened)') : '');
     }
     calcola();

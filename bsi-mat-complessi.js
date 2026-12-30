@@ -331,7 +331,7 @@
       ogg.f0.visible = !!(fz && F0.lam >= 1 && Math.abs(fz[0]) < LIM && Math.abs(fz[1]) < LIM); if (ogg.f0.visible) ogg.f0.position.set(fz[0] * R, fz[1] * R, 0.01);
       ogg.asse.visible = F0.lam >= 1; ogg.asse.geometry.setFromPoints([new T.Vector3(-n[0] * R * 1.4, -n[1] * R * 1.4, -n[2] * R * 1.4), new T.Vector3(n[0] * R * 1.4, n[1] * R * 1.4, n[2] * R * 1.4)]);
       ogg.globo.setRotationFromAxisAngle(new T.Vector3(n[0], n[1], n[2]), F0.lam >= 1 ? F0.th : 0);
-      var ora = Date.now(); if (dt && ora - ultimo < 250) return; ultimo = ora;
+      var ora = Date.now(); if (dt && Math.abs(ora - ultimo) < 250) return; ultimo = ora;
       var cop = complanarita(curve[0].P.filter(function (p, i) { return i % 30 === 0; }));
       info.innerHTML = (info.dataset.errore ? '<span class="bsiFX-ko">' + info.dataset.errore + '</span><br>' : '') +
         'z₀ = ' + strZ(P0) + ' → ' + t('sulla sfera ', 'on the sphere ') + '(' + P.map(function (v) { return v.toFixed(3); }).join(', ') + ')<br>' +

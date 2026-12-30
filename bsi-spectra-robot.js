@@ -205,7 +205,7 @@
     var self = this, prec = 0;
     (function giro(ora) {
       if (!self.ren.domElement.isConnected) { self.raf = 0; self.libera(); return; }
-      var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0.016; prec = ora;
+      var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora;
       if (self.padre.offsetParent !== null) { self.adatta(); self.passo(dt); self.ren.render(self.sc, self.cam); }
       self.raf = globale.requestAnimationFrame(giro);
     })(0);

@@ -219,7 +219,7 @@
       if (!self.box.isConnected || self.box.offsetParent === null || self.visibile === false || self._film) { self.attiva = false; return; }
       /* sotto una finestra a tutto schermo la scena dorme e lascia la potenza a ciò che si guarda (v360) */
       if (ora && ora > guarda) { guarda = ora + 400; if (globale.BSIFisica && globale.BSIFisica.coperta && globale.BSIFisica.coperta(self.box)) { guarda = prec = 0; globale.setTimeout(function () { globale.requestAnimationFrame(giro); }, 350); return; } }
-      var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0.016; prec = ora;
+      var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora;
       if (self.gira) { self.vista.th += dt * 0.5; self.sporca = true; }
       var vivi = 0;
       /* un errore non congela la scena (v350): si riprova, e chi sbaglia quattro volte di fila si mette da parte; il resto continua */

@@ -445,7 +445,7 @@
       /* sotto una finestra a tutto schermo non si disegna: si ricontrolla fra un attimo (v360) */
       if (!(ora < guarda)) { guarda = ora + 400; if (coperta(c)) { guarda = 0; A.prec = 0; primo(); globale.setTimeout(avvia, 350); return; } }
       if (RI) RI.vivo();
-      var dt = A.prec ? Math.min(0.05, (ora - A.prec) / 1000) : 1 / 60; A.prec = ora;
+      var dt = A.prec ? Math.min(0.05, Math.max(0, ora - A.prec) / 1000) : 1 / 60; A.prec = ora;
       var d = dt * A.velocita; A.tempo += d;
       var r;
       A.disegnato = true;

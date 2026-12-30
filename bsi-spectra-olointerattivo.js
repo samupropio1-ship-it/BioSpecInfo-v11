@@ -566,7 +566,7 @@
       var pl = new T.Mesh(new T.SphereGeometry(sel ? 0.12 : 0.075, 20, 14), new T.MeshBasicMaterial({ color: q.col })); pl.userData.nome = q.nome; grp.add(pl);
       U.sc.add(grp); U.gruppi.push({ q: q, grp: grp, pl: pl, s: s, b: b, sel: sel });
     });
-    if (!U.raf) { var prec = 0; (function giro(ora) { if (!ST.aperto || ST.modo !== 'universo') { U.raf = 0; return; } U.raf = requestAnimationFrame(giro); var dt = prec ? Math.min(0.1, (ora - prec) / 1000) : 0.016; prec = ora; U.t += dt * 0.25;
+    if (!U.raf) { var prec = 0; (function giro(ora) { if (!ST.aperto || ST.modo !== 'universo') { U.raf = 0; return; } U.raf = requestAnimationFrame(giro); var dt = prec ? Math.min(0.1, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora; U.t += dt * 0.25;
       U.gruppi.forEach(function (g) { var q = g.q, M = 2 * Math.PI * U.t / q.T, E = M; for (var k = 0; k < 6; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); var x = q.a * (Math.cos(E) - q.e), z = g.b * Math.sin(E), r = Math.hypot(x, z); g.pl.position.set(x / r * g.s(r), 0, z / r * g.s(r)); });
       var w = box.clientWidth, h = box.clientHeight; if (U.w !== w || U.h !== h) { U.ren.setSize(w, h, false); U.cam.aspect = w / h; U.cam.updateProjectionMatrix(); U.w = w; U.h = h; }
       U.cam.position.set(U.r * Math.sin(U.az) * Math.cos(U.el), U.r * Math.sin(U.el), U.r * Math.cos(U.az) * Math.cos(U.el)); U.cam.lookAt(0, 0, 0); U.ren.render(U.sc, U.cam); })(0); }

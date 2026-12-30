@@ -163,7 +163,7 @@
     function giro(ora) {
       if (!corre) { prec = 0; return; }
       if (!tela.isConnected || tela.offsetParent === null) { prec = 0; setTimeout(function () { if (corre && tela.isConnected) globale.requestAnimationFrame(giro); }, 500); return; }
-      if (ora && prec) theta += Math.min(0.05, (ora - prec) / 1000) * 2 * PI * 0.6;   /* 0,6 giri al secondo: rallentato di circa 80 volte a 3000 giri/min */
+      if (ora && prec) theta += Math.min(0.05, Math.max(0, ora - prec) / 1000) * 2 * PI * 0.6;   /* 0,6 giri al secondo: rallentato di circa 80 volte a 3000 giri/min */
       prec = ora || 0; disegna(); globale.requestAnimationFrame(giro);
     }
     disegna(); F.alRidimensiona(disegna); if (corre) globale.requestAnimationFrame(giro);

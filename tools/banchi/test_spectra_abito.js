@@ -45,6 +45,12 @@ function vero(d, x, extra) { if (x) { ok++; console.log('  ✓ ' + d); } else { 
   await apri('sfisonde'); await p.evaluate(() => document.getElementById('bsiJV-fab').click()); await p.waitForTimeout(500); vero('il tasto apre ancora l\'assistente', await p.evaluate(() => /^sarea/.test(BSISpectraSezioni.attuale())));
   await p.context().close(); const r = await pagina({ reducedMotion: 'reduce' });
   const q = await r.evaluate(async () => { const A = BSISpectraAbito; goSection('sfiscaos'); await new Promise(r => setTimeout(r, 2500)); const h = () => { const c = A.tela().getContext('2d').getImageData(0, 0, 132, 132).data; let s = 0; for (let i = 0; i < c.length; i++) s = (s * 31 + c[i]) >>> 0; return s; }, n = h(), k = A.ora().k, m = A.stato().m; await new Promise(r => setTimeout(r, 2000)); return { k, m, uguale: h() === n }; }); vero('con «riduci movimento» la forma cambia ma sta ferma', q.k === 'caos' && q.m === 1 && q.uguale, q);
+  { /* girando un film l'orologio della pagina può tornare indietro: il pallino non deve fermarsi */
+    const q = await (await b.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' })).newPage(); q.on('pageerror', e => err.push(e.message));
+    await q.addInitScript(() => { localStorage.setItem('bsi_guide_v3', '1'); const v = performance.now.bind(performance); window.__salto = 0; performance.now = () => v() + window.__salto; });
+    await q.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 }); await q.waitForFunction(() => window.BSISpectraAbito && BSISpectraAbito.disegni() > 5, null, { timeout: 40000 });
+    const n0 = await q.evaluate(() => { window.__salto = -60000; return BSISpectraAbito.disegni(); }); const va = await q.waitForFunction(n => BSISpectraAbito.disegni() > n + 5, n0, { timeout: 10000 }).then(() => true, () => false);
+    vero('se l’orologio torna indietro (un film) il pallino continua a muoversi', va); await q.context().close(); }
   vero('nessun errore', err.length === 0, [...new Set(err)].slice(0, 5));
   await b.close(); console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati'); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

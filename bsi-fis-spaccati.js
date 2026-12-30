@@ -72,7 +72,7 @@
         function giro(ora) {
           if (!tela.isConnected) return;
           if (tela.offsetParent === null) { prec = 0; setTimeout(function () { globale.requestAnimationFrame(giro); }, 500); return; }
-          var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0; prec = ora; disegna(dt); globale.requestAnimationFrame(giro);
+          var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0; prec = ora; disegna(dt); globale.requestAnimationFrame(giro);
         }
         disegna(0); F.alRidimensiona(function () { disegna(0); });
         if (!self.calmo) globale.requestAnimationFrame(giro);

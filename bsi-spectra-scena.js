@@ -80,7 +80,7 @@
       var zoom = fig ? Math.max(1, 1.3 / S.cam.aspect) : 0.8;   /* nel pallino ci si avvicina: conta il soggetto */ S.cam.fov = Math.min(74, 2 * Math.atan(Math.tan(21 * Math.PI / 180) * zoom) * 180 / Math.PI); S.cam.updateProjectionMatrix(); S.sporca = true; ultimo = 0;   /* cambiare misura svuota la tela: il prossimo disegno non si salta */ S.avvia();
     };
     S.disegna = function () {
-      if (c.dove === 'pal' && !S._film) { var o = g.performance.now(); if (o - ultimo < 45) return; ultimo = o; if (fermo() && o - c.nata > 1200) S.visibile = false; }   /* venti immagini al secondo bastano a 58 px */
+      if (c.dove === 'pal' && !S._film) { var o = g.performance.now(); if (Math.abs(o - ultimo) < 45) return; ultimo = o; if (fermo() && o - c.nata > 1200) S.visibile = false; }   /* venti immagini al secondo bastano a 58 px */
       dis.apply(S, arguments);
       if (c === C && c.dove === 'fig' && !S._film && conta++ % 3 === 0) copia(S.ren.domElement);
     };

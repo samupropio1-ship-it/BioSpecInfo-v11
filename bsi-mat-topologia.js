@@ -513,7 +513,7 @@
       var gs = ogg.scia.geometry.attributes.position, m = 0;
       for (var i = 0; i <= k && m < 400; i += 9) { var r = cammino[i]; gs.setXYZ(2 * m, r.p[0] * sc, r.p[1] * sc, r.p[2] * sc); gs.setXYZ(2 * m + 1, r.p[0] * sc + 0.6 * r.n[0], r.p[1] * sc + 0.6 * r.n[1], r.p[2] * sc + 0.6 * r.n[2]); m++; }
       gs.needsUpdate = true; ogg.scia.geometry.setDrawRange(0, 2 * m);
-      var ora = Date.now(); if (dt && ora - ultimo < 200) return; ultimo = ora;
+      var ora = Date.now(); if (dt && Math.abs(ora - ultimo) < 200) return; ultimo = ora;
       var n0 = cammino[0].n, pr = pscal(q.n, n0);
       giro.innerHTML = t('giro ', 'lap ') + '<b>' + (u < 2 * Math.PI ? 1 : 2) + '</b> · u = ' + (u % (2 * Math.PI)).toFixed(2) + ' · n·n₀ = <b class="bsiFX-num">' + pr.toFixed(3) + '</b>' + (Math.abs(u - 2 * Math.PI) < 0.35 ? (pr < 0 ? t(' → capovolta dopo un giro', ' → flipped after one lap') : t(' → tornata uguale dopo un giro', ' → back unchanged after one lap')) : '');
     }

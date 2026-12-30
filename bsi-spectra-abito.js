@@ -45,7 +45,7 @@
   }
   function titolo() { if (fab && ora.titolo) fab.title = t('Spectra: l\'assistente di questa materia · ora è: ', 'Spectra: this subject\'s assistant · now it is: ') + ora.titolo; }
   function posto(i, o) {   /* dove sta la particella i in questo momento del volo, e di che colore è */
-    var j = 3 * i, B = A.Pv, C = A.Cv; if (m >= 1) { o[0] = B[j]; o[1] = B[j + 1]; o[2] = B[j + 2]; o[3] = C[j]; o[4] = C[j + 1]; o[5] = C[j + 2]; return; }
+    var j = 3 * i, B = A.Pv, C = A.Cv; if (m >= 1 || !da) { o[0] = B[j]; o[1] = B[j + 1]; o[2] = B[j + 2]; o[3] = C[j]; o[4] = C[j + 1]; o[5] = C[j + 2]; return; }
     var s = (i * 0.61803398875) % 1, u = Math.max(0, Math.min(1, m * 1.55 - s * 0.55)); u = u * u * (3 - 2 * u); var v = Math.sin(Math.PI * u), a = v * 1.9, x = da.P[j] + (B[j] - da.P[j]) * u, z = da.P[j + 2] + (B[j + 2] - da.P[j + 2]) * u, h = 1 + 0.35 * v * (s - 0.3);
     o[0] = (x * Math.cos(a) - z * Math.sin(a)) * h; o[1] = (da.P[j + 1] + (B[j + 1] - da.P[j + 1]) * u) * h; o[2] = (x * Math.sin(a) + z * Math.cos(a)) * h; for (var q = 0; q < 3; q++) o[3 + q] = da.C[j + q] + (C[j + q] - da.C[j + q]) * u;
   }
@@ -95,7 +95,7 @@
   function coperto() { try { return F.coperta ? F.coperta(fab) : false; } catch (e) { return false; } }
   var ultimo = 0, conta = 0, dorme = false;
   function ciclo() {
-    var q = 50; if (!D.hidden && A && attacca() && fab.style.display !== 'none') { if (conta++ % 12 === 0) dorme = getComputedStyle(fab).visibility === 'hidden' || coperto(); if (!dorme) { var o = g.performance.now(), dt = Math.min(0.12, (o - ultimo) / 1000 || 0.05); ultimo = o; if (!fermo() || sporca) passo(dt); if (fermo()) q = 600; } else { q = 400; conta = 0; } } else { q = 700; conta = 0; }
+    var q = 50; if (!D.hidden && A && attacca() && fab.style.display !== 'none') { if (conta++ % 12 === 0) dorme = getComputedStyle(fab).visibility === 'hidden' || coperto(); if (!dorme) { var o = g.performance.now(), dt = Math.min(0.12, Math.max(0, o - ultimo) / 1000 || 0.05); ultimo = o; if (!fermo() || sporca) passo(dt); if (fermo()) q = 600; } else { q = 400; conta = 0; } } else { q = 700; conta = 0; }
     setTimeout(function () { if (q > 100 || !g.requestAnimationFrame) ciclo(); else g.requestAnimationFrame(ciclo); }, q);
   }
   function avvia() {
