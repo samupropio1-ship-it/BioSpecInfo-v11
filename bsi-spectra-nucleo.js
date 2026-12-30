@@ -246,6 +246,7 @@
     var M = g.BSISpectraMorfosi, X = g.BSISpectraDiventa, f = M && M.per(s), self = this, mio = (this.turnoForma = (this.turnoForma || 0) + 1), x = null, sec = this.durataVoce + 5;
     /* se la frase nomina una cosa precisa (una molecola, un elemento, una costellazione) il nucleo diventa quella; altrimenti l'argomento */
     try { x = X && X.dentroFrase(s.slice(0, 240), true); } catch (e) { x = null; }
+    if (!this.diventa) return;   /* il nucleo 2D, senza WebGL, non ha lo sciame */
     if (x) x.prepara().then(function (k) { if (mio === self.turnoForma) self.diventa(k, sec); }, function () { if (f && mio === self.turnoForma) self.diventa(f, sec); }); else if (f) this.diventa(f, sec);
   };
   /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
