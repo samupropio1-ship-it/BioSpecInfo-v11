@@ -63,6 +63,14 @@ function att(d, atteso, avuto){
 
   console.log('Atlante Farmaci — ogni voce in memoria deve essere disegnata\n');
 
+  /* La lista si disegna a fette: su una macchina senza scheda grafica il corpo
+     in 3D occupa la pagina e le fette finiscono dopo 2-3 s. Si aspetta che la
+     coda si svuoti DA SOLA (non la si svuota da qui: se si fermasse a meta'
+     sarebbe un difetto), con un tetto. */
+  const finita = await pg.waitForFunction(() => !_farmCoda, null, { timeout: 15000 })
+    .then(() => true, () => false);
+  att('il disegno a fette arriva in fondo da solo', true, finita);
+
   const r = await pg.evaluate(() => {
     const dati = (typeof FARM_DATA !== 'undefined' ? FARM_DATA : []);
     const sec = document.getElementById('sfarm');

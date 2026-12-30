@@ -2,11 +2,11 @@
    1) in node (vm): i calcoli, la pulizia dell'HTML, il controllo dei dati, l'unione;
    2) in Chromium, a 390 e 1280 px: ogni scheda di ogni sezione, il quiz fino in
       fondo con tasti e clic, le flashcard, le ricerche, il cambio di lingua.
-   Uso: node _prove/prova-studio.js   (serve http://127.0.0.1:8898/) */
+   Uso: node _prove/prova-studio.js   (usa lo stesso server della batteria, BSI_URL_BASE) */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const RADICE = path.join(__dirname, '..', '..', '..');
-const BASE = process.env.BASE || 'http://127.0.0.1:8898/';
+const BASE = process.env.BASE || process.env.BSI_URL_BASE || 'http://127.0.0.1:8899/';
 const CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
 let ok = 0, ko = 0;
