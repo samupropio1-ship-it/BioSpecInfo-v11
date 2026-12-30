@@ -7,6 +7,91 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v360] — 2026-12-30
+
+### ✨ Ogni sezione ha il suo spettacolo 3D
+- In **tutte le 244 sezioni** c'è «✨ Spectra 3D»: Spectra diventa, una dopo l'altra, le cose di cui parla quella sezione (molecole, elementi, cristalli,
+  leggi in movimento, simulazioni), con teoria, formula e fonte. Avanti, indietro, pausa; si può chiedere anche «diventa la sezione Teoria del caos».
+- **Trenta leggi vive**, calcolate mentre si guardano: doppio pendolo, pendolo di Foucault, Ising, flusso attorno a un cilindro, tamburo, calore,
+  Müller–Brown, moto browniano, Galton, Bloch, grafene, catenoide ed elicoide, pseudosfera, √z, zeta di Riemann, primi, grafi, SVD, curve ellittiche,
+  sasso-carta-forbici, lente gravitazionale, transito, spirale di Parker, onda elettromagnetica, RLC, brachistocrona, farmaco, equilibrio, trave, volta celeste.
+- Cinque modi di trasformarsi, secondo la materia: a mattoni la chimica, a elica la vita, a scoppio il cielo, a onda la matematica, a vortice il resto.
+- 50 molecole in più (glicolisi, ciclo di Krebs, ATP, vitamine, lipidi), struttura confrontata una per una con ChEMBL.
+
+### ⌬ Molecole con la forma calcolata
+- Le molecole si vedono in una conformazione calcolata con RDKit (ETKDGv3 e campo di forze MMFF94): catene distese, anelli a sedia. È una delle forme
+  possibili nel vuoto, non un cristallo misurato. Dove il calcolo non arriva resta il motore interno, che ora distende le catene.
+
+### 🔧 Corretto
+- Maestri: il disco di Gauss non abbaglia più, la nuvola di Schrödinger si guarda girandole attorno, il pione di Yukawa si vede.
+- Planck: dal forno escono i fotoni, con lunghezze d'onda estratte dalla legge di Planck; prima la scena era quasi ferma e il bagliore era tagliato.
+- Una scena 3D coperta da una finestra a tutto schermo **dorme**: prima continuava a disegnare e rallentava tutto. Meno batteria consumata.
+- Il film di una scena piatta non salta più fotogrammi quando accanto c'è la sua versione 3D; 🎬 compare anche sui dispositivi lenti.
+- I banchi leggono anche le tele 3D, fotografandole dallo schermo.
+
+---
+## [bsi-v359] — 2026-12-30
+
+### 🪄 Spectra diventa ciò che gli chiedi
+- Si scrive o si dice «diventa caffeina», «oro», «Orione», «z = sin(x)·cos(y − t)» e lo sciame **costruisce la forma dai dati dell'app**: 671 nomi di
+  molecole, 118 elementi, orbitali, 11 cristalli, eliche e foglietti delle proteine, superfici e nodi, 28 costellazioni, pianeti, sistema solare.
+- **Le 124 simulazioni 3D diventano particelle vive**: ogni punto è incollato a un triangolo della scena vera, che intanto continua a girare.
+- Le formule con t si muovono; i pianeti seguono Keplero; il disco del buco nero, le onde, Lorenz e Hopf ora si muovono secondo la loro legge.
+- Più cose di fila («acqua, etanolo, colesterolo», «da idrogeno a uranio») diventano una storia. Anche il nucleo diventa la molecola o la
+  costellazione che nomina, e nella console vocale vale il comando «diventa…».
+- Quando non ha una forma calcolata **scrive la parola e lo dice**, invece di inventare un disegno.
+- 36 molecole comuni aggiunte, struttura confrontata una per una con ChEMBL.
+
+### ✨ Spectra diventa ciò che spiega
+- Uno **sciame di particelle** mosso dalla scheda grafica prende la forma dell'argomento: atomo, DNA, benzene, fullerene, galassia, buco nero, onde,
+  campo magnetico, caos di Lorenz, fibrazione di Hopf, cervello. Nel nucleo cambia da sé con le parole, poi il nucleo ritorna.
+- «✨ Forme» le apre a tutto schermo: si girano e si ingrandiscono, il dito apre un varco nello sciame, Spectra le racconta.
+- Ogni forma è calcolata dalla sua legge, con la formula accanto e, tranne il dipolo, l'opera da cui viene (DOI riscontrato). La galassia è un
+  modello; il cervello è una forma costruita con una formula, non un atlante anatomico.
+
+### 🧊 Tutte le scoperte dei Maestri dal vero
+- Le scoperte rimaste piatte hanno la loro scena in 3D, con apparecchi, luce e ombre: ora ce l'hanno **tutte e 100**.
+- Anche i pannelli del tempo: orologio a luce, pianeta di «Interstellar», wormhole (un'ipotesi), evaporazione, decadimenti, somma sui cammini.
+- Le scene leggono lo stato della simulazione. Strumenti modellati a mano, non copie storiche; grandezze non in scala.
+
+### 🔧 Corretto
+- Le orbite di Keplero dell'ologramma uscivano dal pannello.
+- Su telefono i tasti tondi coprivano «Interagisci» e il nome della scena: ora quei due pulsanti stanno nella barra sotto Spectra.
+
+---
+## [bsi-v358] — 2026-12-30
+
+### 🧊 Dal vero
+- **22 scene in 3D** sopra la simulazione, con vetro, liquidi, ombre e luce da studio: titolazione, tamponi, specie, cuvette, ghiaccio e vapore,
+  geometrie, simmetrie, cristallo di sale, elettroforesi, β-ossidazione, pentosi, terpeni, compressa, vaso con placca, globulo rosso, vapori che
+  prendono fuoco, CO₂, coloranti, tempo di volo, NOE, imbuto separatore, provette. Si girano, si ingrandiscono, diventano film.
+- Leggono lo stato del modello: immagine e numeri coincidono. Il tasto «🧊 Dal vero» le spegne, e la scelta resta.
+- Le altre otto scene nuove restano schemi: sono confronti, statistiche o cicli di reazioni.
+
+- **15 scoperte dei Maestri dal vero**, nel riquadro e nella loro pagina: Boltzmann, Rutherford, Thomson, Millikan, Young, Galileo, Newton,
+  Keplero, Joule, Karplus, Pauling, Mitchell, Hodgkin e Huxley, Werner, Michaelis e Menten. Strumenti ricostruiti a mano, non copie di quelli storici.
+- **Spectra**: la rete della memoria sta ora in un cervello tridimensionale che si gira con il dito. Forma costruita con una formula, non un atlante anatomico.
+
+### ✓ Fonti con la scheda dell'archivio
+- `tools/riscontra-fonti.js` chiede a Crossref la scheda di ogni DOI dell'app e confronta autore, anno, titolo, volume e pagina: 578 DOI in 605
+  citazioni, 575 schede, nessun articolo ritirato, 3 con rettifica pubblicata. Undici differenze guardate una per una, con il motivo scritto.
+- Accanto al DOI si apre la scheda **scritta dall'archivio**; in «Riferimenti» c'è il registro cercabile di tutte le opere.
+- Nernst 1889, Grignard 1900 e Haber 1905 rimandavano a un lavoro successivo senza dirlo: ora sono dette fonti secondarie.
+- Limite: si riscontra che l'opera esiste ed è quella citata, non che sostenga ogni frase. Le voci senza DOI restano fuori.
+
+### 📖 Teoria e calcolo sul posto
+- Sotto ognuna delle 30 scene: teoria (anche a voce), formule e **calcolo passo per passo con i valori dei cursori**, fatto per una strada separata
+  dal motore e confrontato con esso.
+- Le scoperte dei Maestri mostrano teoria, formule e calcolo nel riquadro, senza cambiare sezione.
+
+### 🔎 Registro delle verifiche
+- Documento 06: venti gruppi di dati con valore usato, valore della fonte ed esito, discordanze comprese.
+- Tolte quattro bande «misurate» degli isotopi della CO₂: non ho trovato una fonte leggibile. Restano le previsioni, dette tali.
+- Corretta la nota del vaso che si restringe: non concordava con il suo stesso modello.
+
+### Verifiche
+- Nuovi banchi `test_vive3d` e `test_fonti`. Il primo ha trovato un valore non definito nella titolazione a volume zero e una virgola italiana nel testo inglese: corretti.
+
 ## [bsi-v357] — 2026-12-30
 
 ### 🎬 Ogni sezione in movimento

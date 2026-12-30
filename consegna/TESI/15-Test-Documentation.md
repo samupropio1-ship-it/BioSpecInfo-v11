@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v357` |
+| **Versione descritta** | `bsi-v360` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**157 banchi**, raggruppati per ciò che dimostrano.
+**163 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -347,6 +347,18 @@ controlli già presenti prima della v238.
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
 **`test_vive` (v357).** Le sezioni in movimento: i conti delle scene contro valori noti (energie del problema di Thomson, costante di Madelung, punti isoelettrici, isotopi della CO₂, limiti dell'NOE) o contro un secondo metodo; nessuna sezione dimenticata né rimandi a vuoto; ogni scena montata nelle due lingue, con i cursori agli estremi; il tasto provato su un telefono simulato.
+
+**`test_fonti` (v358).** Ogni DOI dell'app contro la scheda Crossref salvata (autore, anno, titolo, volume, pagina); la scheda visibile accanto a ogni voce dei maestri in IT e EN; il registro cercabile; il cervello 3D di Spectra. Non prova che l'opera sostenga la frase accanto.
+
+**`test_maestri3d` (v359).** Le scoperte dei maestri dal vero: ognuna ha la scena 3D; con i cursori agli estremi e a caso e con ogni pulsante premuto la scena continua a girare, ogni coordinata resta un numero e l'immagine cambia. Non prova che gli apparecchi somiglino a quelli storici.
+
+**`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
+
+**`test_spectra_sezioni` (v360).** Trenta leggi coi numeri: energia del doppio pendolo, magnetizzazione di Ising contro Onsager, minimi e sella di Müller–Brown, dieci zeri di ζ, 367 primi, isometria catenoide–elicoide, gruppo di una curva ellittica, lente, transito, cicloide, Bateman, ⟨r²⟩ = 6Dt, equilibrio, SVD. Poi le 244 sezioni: tutte hanno lo spettacolo, ogni voce si riconosce, almeno due forme; sul telefono tasto, avanti, pausa, cinque voli, chiusura.
+
+**`test_spectra_diventa` (v359).** Spectra diventa ciò che gli si chiede: 34 richieste IT/EN al tipo giusto, frasi lunghe e testi rotti; formule brute contro ChEMBL, gusci, primi vicini, inclinazione dei pianeti, periodi di Keplero, legami i → i+4, altezza della superficie contro la formula; ogni elemento, cristallo, costellazione, pianeta e simulazione 3D diventa particelle con coordinate finite; chiusura senza residui. Non giudica quanto la forma sia riconoscibile a occhio.
+
+**`test_vive3d` (v358).** Teoria e calcoli delle scene: il conto a mano contro il motore con i cursori agli estremi e a caso, nelle due lingue; teoria e calcolo di ogni scoperta dei maestri; ogni scena 3D si monta, disegna, si muove e si spegne; il volume del globulo rosso misurato sulla maglia contro i 94 µm³ di Evans e Fung; tasto «Dal vero» sul telefono.
 
 **`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, animazioni con un ciclo proprio guidate dall'orologio del film, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena. Dalla v356: il suono riaperto e decodificato, il blocco ALAC riletto bit per bit, la voce sopra la musica, i sottotitoli in ordine; la lente confrontata pixel per pixel con una tela vera a doppia misura e tolta senza lasciare traccia; le scritte HTML nel film.
 
@@ -1129,7 +1141,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 916 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 941 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1149,4 +1161,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v357`._
+_Documento aggiornato alla versione `bsi-v360`._

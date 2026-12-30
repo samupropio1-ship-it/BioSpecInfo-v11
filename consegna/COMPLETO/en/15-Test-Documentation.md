@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v357` |
+| **Version described** | `bsi-v360` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**157 benches**, grouped by what they demonstrate.
+**163 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -333,6 +333,18 @@ existed before v238.
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
 **`test_vive` (v357).** Sections in motion: the scenes' calculations against known values (Thomson problem energies, Madelung constant, isoelectric points, CO₂ isotopes, NOE limits) or a second method; no section forgotten and no dangling links; every scene mounted in both languages with sliders at their limits; the button tried on a simulated phone.
+
+**`test_fonti` (v358).** Every DOI in the app against the saved Crossref record (author, year, title, volume, page); the record shown next to each masters' entry in IT and EN; the searchable register; Spectra's 3D brain. It does not prove that the work supports the sentence beside it.
+
+**`test_maestri3d` (v359).** The masters' discoveries for real: each one has its 3D scene; with sliders at their extremes and at random and every button pressed the scene keeps running, every coordinate stays a number and the picture changes. It does not prove that the instruments resemble the historical ones.
+
+**`test_spectra_morfosi` (v359).** Spectra's shapes against their law: pitch, diameter and right-handedness of DNA, benzene, the Schwarzschild surface, dipole lines, mean values of the 3d z² orbital; words call the right shape; the core returns; full screen on a simulated phone, keyboard, reduced motion; Kepler orbits inside the panel.
+
+**`test_spectra_sezioni` (v360).** Thirty laws by the numbers: double-pendulum energy, Ising magnetisation against Onsager, Müller–Brown minima and saddle, ten zeros of ζ, 367 primes, catenoid–helicoid isometry, an elliptic-curve group, lens, transit, cycloid, Bateman, ⟨r²⟩ = 6Dt, equilibrium, SVD. Then the 244 sections: each has its show, every entry is recognised, at least two shapes; on a phone the button, next, pause, five flights, closing.
+
+**`test_spectra_diventa` (v359).** Spectra becomes what is asked: 34 IT/EN requests to the right type, long sentences and broken texts; molecular formulas against ChEMBL, shells, nearest neighbours, planetary tilt, Kepler periods, i → i+4 bonds, surface height against the formula; every element, crystal, constellation, planet and 3D simulation becomes particles with finite coordinates; closing leaves nothing behind. It does not judge how recognisable a shape is by eye.
+
+**`test_vive3d` (v358).** Theory and calculations of the scenes: the hand calculation against the engine with sliders at their extremes and at random, in both languages; theory and calculation for every masters' discovery; every 3D scene mounts, draws, moves and switches off; the red-cell volume measured on the mesh against the 94 µm³ of Evans and Fung; the “Realistic” button on a phone.
 
 **`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched. Since v356: the sound reopened and decoded, the ALAC block read back bit by bit, the voice above the music, subtitles in order; the lens compared pixel by pixel with a real canvas at double size and removed without a trace; HTML labels in the film.
 
@@ -1103,7 +1115,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 916 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 941 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1123,4 +1135,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v357`._
+_Document updated to version `bsi-v360`._
