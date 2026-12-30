@@ -23,7 +23,7 @@ const BASE = 'http://127.0.0.1:8899/';
     const err = [];
     pg.on('pageerror', e => err.push(e.message));
     pg.on('console', m => {
-      if (m.type() === 'error' && !/Failed to load resource|favicon/.test(m.text()))
+      if (m.type() === 'error' && /* un archivio esterno che rifiuta la richiesta (troppe domande) è un guasto suo, come «Failed to load resource» */ !/Failed to load resource|favicon|^Access to fetch at 'https:\/\/api\.crossref\.org\/.*blocked by CORS policy/.test(m.text()))
         err.push('console: ' + m.text());
     });
     if (seed) await pg.addInitScript(seed);

@@ -382,8 +382,14 @@ function sopra(d, minimo, avuto) {
         if (String(u).indexOf('api.crossref.org') >= 0) return risposta();
         return vero.apply(window, arguments);
       };
+      const prima = document.getElementById('bsiART-lista'), vecchio = prima ? prima.textContent : '';
       window.BSIArticoli.scheda('ultimi');
-      await new Promise(r => setTimeout(r, 1100));
+      /* si aspetta l'esito, non un tempo fisso: con la macchina carica 1,1 s non bastavano */
+      for (let i = 0; i < 40; i++) {
+        await new Promise(r => setTimeout(r, 250));
+        const l = document.getElementById('bsiART-lista'), x = l ? l.textContent : '';
+        if (i > 3 && x !== vecchio && /non sono riuscito|could not read|risposta vuota|empty answer|non ho riconosciuto|did not recognise/i.test(x)) break;
+      }
       const lista = document.getElementById('bsiART-lista');
       return lista ? lista.textContent : '';
     }
