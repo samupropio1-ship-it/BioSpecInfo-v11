@@ -4,7 +4,7 @@
 |-------|--------|
 | **Software** | BioSpecInfo |
 | **Author** | Samuele Pio Provenzano |
-| **Version described** | `bsi-v353` |
+| **Version described** | `bsi-v355` |
 | **Purpose** | Document how the scientific data shown by the application are generated, by what method they are verified, and what the declared limits are. |
 
 > **Why this document exists.** A chemistry teaching application can be
@@ -957,7 +957,7 @@ declared rather than presented as verified.
 
 ---
 
-_Document updated to version `bsi-v353`._
+_Document updated to version `bsi-v355`._
 
 ---
 
@@ -1020,7 +1020,7 @@ single break; traversable wormholes are hypothetical.
 
 ## Simulated discoveries (v345)
 
-The 45 scenes in `bsi-scoperte-a.js` and `bsi-scoperte-b.js` solve the card's equation at every frame. Results are compared by the
+The scenes in `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (the last 51 added in v354) solve the card's equation at every frame. Results are compared by the
 `test_scoperte` bench with known values or a second method.
 
 | Simplification stated in the app | Where |
@@ -1033,3 +1033,12 @@ The 45 scenes in `bsi-scoperte-a.js` and `bsi-scoperte-b.js` solve the card's eq
 | Point phosphates and conventional lateral damping | Franklin |
 | Cα atoms only, fixed 3.80 Å distance | Pauling |
 | Magnified deflections | Eddington |
+| The Krebs cycle follows two carbons and treats intermediates as small pools; ATP yields with modern P/O ratios | Krebs |
+| A 20-bead chain on a flat grid, not a real protein | Anfinsen |
+| Cas9 mismatch tolerance reduced to a threshold (none near the signal, at most two far away) | Doudna and Charpentier |
+| Point diffusion in a thin layer, arbitrary units: not a clinical antibiogram | Fleming |
+| Entropy estimated on a text of a few hundred letters: too low for long blocks | Shannon |
+| CNO cycle and pp chain with the leading rate formulas only | Bethe |
+| Stars and gas feel only the galaxy nuclei; Chandrasekhar friction for an isothermal halo | Four galaxies |
+| Non-rotating black hole; Pillars shaped by hand, erosion extrapolated at constant rate | Cosmic cinema |
+| Abstracts are read, not full articles; study type, sample and numbers are extracted automatically | Research with sources |

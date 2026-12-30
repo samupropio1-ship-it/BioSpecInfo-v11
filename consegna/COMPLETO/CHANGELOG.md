@@ -7,6 +7,45 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v355] — 2026-12-30
+
+### 🎬 Ogni animazione diventa un film
+- Il pulsante **🎬** accanto a ogni animazione, 2D e 3D, gira un video **MP4** verticale, quadrato o orizzontale, da 6 a
+  30 secondi, a 30 o 60 fotogrammi al secondo, in 1080p o **4K**. Si salva o si condivide dal telefono.
+- Il film si gira **un fotogramma alla volta**, con il tempo della simulazione che avanza di passi esatti: esce fluido anche se il
+  dispositivo è lento. Le scene 2D si ridisegnano alla misura del film; titolo e valori calcolati compaiono nell'immagine.
+- Nelle scene 3D ogni fotogramma è la media di più pose: penombre, **mosso** da otturatore a 180° e **fuori fuoco** dell'obiettivo. La camera
+  scorre, gira intorno, si avvicina o resta ferma, e l'inquadratura si adatta al soggetto.
+- Vale anche per le **animazioni più vecchie**: il pulsante compare da sé su ogni disegno che si muove, e durante la ripresa l'orologio
+  della pagina lo guida il film.
+- Tutto avviene sul dispositivo. Dove la codifica per fotogrammi manca, il film si riprende in diretta.
+
+### ✨ Luce
+- **Bagliore** su tutte le animazioni 2D: sta sopra la scena, non ne cambia un pixel, e si spegne da solo se il dispositivo fatica.
+- **Fotografia 3D da fermi** con un lieve fuori fuoco: lo sfondo si ammorbidisce, il soggetto resta nitido.
+- **⛶ Schermo intero** anche per le animazioni 2D, dove il browser lo permette.
+
+---
+## [bsi-v354] — 2026-12-30
+
+### 🧠 I maestri: da 49 a 100 scoperte simulate
+- **51 pagine nuove**, ognuna con la scena che calcola il fenomeno, la teoria con la voce, le formule, un calcolo a passi e i lavori
+  originali. Fisica: Maxwell, Hertz, Coulomb, Clausius, Kelvin, Dirac, Born, Chadwick, Meitner, Wu, Yukawa, Moseley, Gamow, Noether.
+  Astronomia: Rubin, Zwicky, Payne, Bradley, Bethe, Mayor, Hulse e Taylor, Bell e Hewish, Penzias e Wilson. Chimica: Dalton, Avogadro,
+  Hess, Kekulé, van 't Hoff, Haber, Nernst, Langmuir, Kroto, Molina. Biochimica: Krebs, Sanger, Mullis, Monod, Anfinsen, Doudna e
+  Charpentier, Boyer e Walker, Fleming. Matematica: Euclide, Eulero, Pascal, Fourier, Leibniz, Shannon, Turing, Lorenz, Mandelbrot, Bayes.
+- Ogni lavoro originale sta in una sola pagina: niente doppioni.
+
+### 🎬 Quattro scene di cinema cosmico
+- **🏛️ Pilastri della Creazione**, **🧩 Costruisci un buco nero** (con le formule che si riscrivono), **💫 Nasce un quasar**, **🌠 Quattro
+  galassie e nuove stelle**. Luce calcolata, teoria, formule e domande. Sul telefono la scena sta sopra i comandi.
+
+### 🔎 Ricerca con fonti
+- Una domanda, e l'app legge i riassunti di articoli veri (Europe PMC e Crossref) e compone una rassegna fatta **solo di frasi copiate alla
+  lettera**: il numero accanto apre il punto esatto da cui ciascuna viene. Mappa viva, tabella delle prove, controllo di una frase, slide,
+  BibTeX, RIS, APA, Markdown, CSV. Gli articoli ritirati sono esclusi. Agli archivi arriva solo la domanda.
+
+---
 ## [bsi-v353] — 2026-12-26
 
 ### 🧊 Ultra-3D diventa davvero 3D

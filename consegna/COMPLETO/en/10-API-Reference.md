@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v353` |
+| **Version described** | `bsi-v355` |
 | **Purpose** | Document the project's HTTP interfaces and the external APIs the application consumes. |
 
 ---
@@ -305,6 +305,7 @@ local data, and says so to the user.
 | **AI providers** | At the user's choice, or via the proxy | Assistant answers | The assistant declares it and offers a reachable alternative |
 | **Crossref REST** | `https://api.crossref.org/works/{doi}` | A work's record for citations (APA 7, IEEE, ISO 690, BibTeX) in the Resources and bibliography sections | Says so, with the request address; the hand-filled form remains |
 | **Europe PMC REST** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:…` and `/{PMCID}/fullTextXML` | «Living articles»: abstract and open-access text of a DOI chosen by the user. Only the DOI is sent | The Crossref record remains; the notice is shown, and the PDF can be uploaded |
+| **Europe PMC and Crossref (search)** | `…/europepmc/webservices/rest/search?query=TITLE_ABS:…` and `https://api.crossref.org/works?query.bibliographic=…` | “Research with sources” (v354): abstracts and bibliographic data of articles on the topic. Only the question is sent, when the user presses Search | If one does not answer the other is used and the app says so; saved searches stay readable offline |
 | **The app's own site** | `./sw.js?controllo=<time>` with `cache: 'no-store'` | «Check for updates»: the `var CACHE = 'bsi-vNNN'` line is the published version | The GitHub fallback is tried |
 | **GitHub (fallback)** | `https://raw.githubusercontent.com/samupropio1-ship-it/BioSpecInfo-v11/main/sw.js` | Same reading, only if the own site does not answer | «Cannot check now», the app keeps working offline |
 
@@ -620,4 +621,4 @@ loop (the host calls `passo(dt)` and attaches `radice` to the body); with
 
 ---
 
-_Document updated to version `bsi-v353`._
+_Document updated to version `bsi-v355`._
