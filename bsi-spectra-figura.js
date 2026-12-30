@@ -486,7 +486,7 @@
     /* i pulsanti: corpo dal dispositivo, conversazione dal vivo, studio */
     function bottone(testo, titolo, fn) { var b = D.createElement('button'); b.type = 'button'; b.textContent = testo; b.title = titolo; b.setAttribute('aria-label', titolo); b.onclick = fn; az.appendChild(b); return b; }
     if (globale.BSISpectraLive && globale.BSISpectraLive.apri) bottone(t('🎙️ Parla con me', '🎙️ Talk to me'), t('Apri la conversazione dal vivo con Spectra', 'Open the live conversation with Spectra'), function () { globale.BSISpectraLive.apri(); });
-    if (globale.BSISpectraMorfosi) bottone(t('✨ Diventa…', '✨ Become…'), t('Spectra diventa ciò che gli chiedi: una molecola, un elemento, un pianeta, una formula… a tutto schermo', 'Spectra becomes what you ask: a molecule, an element, a planet, a formula… full screen'), function () { globale.BSISpectraMorfosi.apri(S.formaVuole); }).className = 'bsiSF-forme';
+    if (globale.BSISpectraMorfosi) bottone(t('✨ Diventa…', '✨ Become…'), t('Spectra diventa ciò che gli chiedi: una molecola, un elemento, un pianeta, una formula… a tutto schermo', 'Spectra becomes what you ask: a molecule, an element, a planet, a formula… full screen'), function () { globale.BSISpectraMorfosi.apri(S.formaVuole || S.casa); }).className = 'bsiSF-forme';
     /* «🧠 Spiega» nella finestra di Spectra */
     if (globale.bsiOpenAIHub) bottone(t('🧠 Spiega', '🧠 Explain'), t('Spectra spiega tutto, anche ciò che hai sullo schermo: spettri, grafici, scene 3D', 'Spectra explains everything, including what is on screen: spectra, graphs, 3D scenes'), function () { globale.bsiOpenAIHub('spiega'); }).className = 'bsiSF-lez';
     var a = D.createElement('a'); a.href = './spectra-studio.html'; a.textContent = t('🎓 Studio', '🎓 Studio'); a.title = t('Le lezioni immersive di Spectra', 'Spectra\'s immersive lessons'); az.appendChild(a);
@@ -539,7 +539,7 @@
       if (Math.abs(nuovo - qualita.pr) > 0.01) { qualita.pr = nuovo; ren.setPixelRatio(nuovo); var c = ren.domElement; ren.setSize(c.clientWidth, c.clientHeight, false); F.qualita = nuovo; }
     }
     var visibile = true, prec = 0, idleT = 0;
-    if (globale.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[0] && v[0].isIntersecting; }).observe(box);
+    if (globale.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[v.length - 1].isIntersecting; }).observe(box);
     function giro(ora) {
       if (!F.attiva) return;
       requestAnimationFrame(giro);
@@ -559,7 +559,7 @@
       OL.passo(dt); if (OL.attuale === 'schermo') { vivoT += dt; if (vivoT > 0.2) { vivoT = 0; vivo(); } }
       if (quando > 6 && !(S.corpo && S.corpo.testo)) statoHud(t('IN ASCOLTO', 'LISTENING'));
       if (!NU) anello.material.color.setHSL(0.55 + (S.corpo && S.corpo.testo ? 0.08 : 0), 1, 0.55 + 0.1 * Math.sin(ora / 600));
-      ren.render(sc, cam);
+      if (!F.nascosta || ora - F.nascosta < 1000) ren.render(sc, cam);   /* (v362) al suo posto c'è la scena dell'argomento: dopo la dissolvenza la sfera non si disegna più */
     }
     requestAnimationFrame(giro);
     F.distruggi = function () { F.attiva = false; if (S.dispose) try { S.dispose(); } catch (e) {} D.removeEventListener('bsi-spectra-stato', suStato); D.removeEventListener('bsi-spectra-risposta', suRisposta); D.removeEventListener('bsi-spectra-dice', suRisposta); D.removeEventListener('bsi-spectra-tema', suTema); try { ren.dispose(); ren.forceContextLoss(); } catch (e) {} if (box.parentNode) box.parentNode.removeChild(box); };

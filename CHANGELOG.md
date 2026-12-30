@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v362] — 2026-12-30
+
+### 🧊 Spectra non è più una sfera: è la scena 3D dell'argomento
+- **Si apre una sezione e Spectra diventa la sua simulazione 3D**, solida e illuminata, con il modello che gira davvero: il ciclo di Krebs, un buco nero con
+  gli orologi, la macchina di Galton, le ruote di Lorenz. Tutte le 244 sezioni hanno la loro, 116 scene diverse.
+- **Nella figura grande** la sfera si apre, svanisce e la scena occupa il riquadro: si gira con le dita, si filma, va a tutto schermo. Aprendo l'assistente dal
+  pallino Spectra resta l'argomento da cui si arriva. In «Esplora» sta accanto all'ologramma, che segue il capitolo.
+- **Nel pallino** c'è la stessa scena in piccolo, con il nome accanto per due secondi.
+- **Se nomina una scoperta** che ha la sua scena, diventa quella finché ne parla; una molecola o un elemento diventano il loro modello solido.
+- **✨ Spectra 3D a tutto schermo è fatto di scene vere, non più di particelle**: molecole con atomi e legami, elementi con i gusci aperti, cristalli, proteine,
+  superfici, nodi, pianeti, costellazioni, le undici forme classiche e le ventotto leggi in movimento (pendoli, Ising, Galton, circuito RLC, tamburo…).
+- **Orbitali come superfici**: racchiudono il 90 % di |ψ|², la soglia è calcolata e ricontrollata con punti indipendenti (1s: 2,64 a₀, valore esatto 2,66).
+- Una scena per volta: quella vecchia restituisce la memoria grafica. In Risparmio e con «riduci movimento» il pallino resta fermo. Senza una scheda grafica
+  vera Spectra prende la forma della sezione con le particelle (131 forme).
+- Dentro i centri (Biochimica, Farmacologia…) conta il pannello aperto, non il centro.
+
+---
 ## [bsi-v361] — 2026-12-30
 
 ### 🎬 Le scene «Dal vero» diventano cinema

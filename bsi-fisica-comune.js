@@ -456,7 +456,7 @@
       A.giro = globale.requestAnimationFrame(giro);
     }
     function avvia() { if (A.giro || !puoGirare()) return; A.prec = 0; A.giro = globale.requestAnimationFrame(giro); }
-    if (globale.IntersectionObserver && c) { new IntersectionObserver(function (v) { A.visibile = v[0].isIntersecting; if (A.visibile) avvia(); }).observe(c); }
+    if (globale.IntersectionObserver && c) { new IntersectionObserver(function (v) { A.visibile = v[v.length - 1].isIntersecting; if (A.visibile) avvia(); }).observe(c); }
     var MENO = false; try { MENO = !!(globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { }
     if (MENO && opz.rispettaMovimento !== false) { A.inPausa = true; A.disegnato = true; try { passo(0, 0); } catch (e) { } }
     aggiorna();

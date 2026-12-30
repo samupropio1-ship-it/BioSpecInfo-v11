@@ -101,7 +101,8 @@
     el.addEventListener('wheel', function (e) { e.preventDefault(); self.vista.r = Math.max(0.5, Math.min(500, self.vista.r * Math.exp(e.deltaY * 0.0012))); self.sporca = true; self.avvia(); }, { passive: false });
     this.adatta();
     F.alRidimensiona(function () { self.adatta(); });
-    if (globale.IntersectionObserver) { new IntersectionObserver(function (v) { self.visibile = v[0].isIntersecting; if (self.visibile) { if (self.ren.domElement.width < 2 || Math.abs(self.ren.domElement.clientWidth - self.box.clientWidth) > 2) self.adatta(); self.sporca = true; self.avvia(); } }).observe(box); }
+    if (globale.IntersectionObserver) { new IntersectionObserver(function (v) { self.visibile = v[v.length - 1].isIntersecting;   /* (v362) l'ultimo avviso, non il primo: se la scena viene spostata ne arrivano due insieme */
+       if (self.visibile) { if (self.ren.domElement.width < 2 || Math.abs(self.ren.domElement.clientWidth - self.box.clientWidth) > 2) self.adatta(); self.sporca = true; self.avvia(); } }).observe(box); }
     else this.visibile = true;
     scene.push(this);
     /* v254: il pulsante «AR» (bsi-ar.js) anche nelle scene create qui dentro */

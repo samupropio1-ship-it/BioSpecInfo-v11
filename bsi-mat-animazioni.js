@@ -256,7 +256,7 @@
     var selV = F.el('select', { 'aria-label': t('Velocità', 'Speed') }); [0.5, 1, 2].forEach(function (v) { var o = F.el('option', { value: String(v), testo: v + '×' }); if (v === 1) o.selected = true; selV.appendChild(o); }); selV.addEventListener('change', function () { vel = +selV.value; }); com.appendChild(F.el('label', {}, [F.el('span', { testo: t('Velocità', 'Speed') }), selV]));
     function segna() { bP.textContent = gioca ? '⏸' : '▶'; bP.setAttribute('aria-pressed', String(gioca)); }
     segna(); barra.addEventListener('input', function () { tt = +barra.value; gioca = false; sporca = true; segna(); });
-    if (g.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[0].isIntersecting; sporca = true; }).observe(palco);
+    if (g.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[v.length - 1].isIntersecting; sporca = true; }).observe(palco);
     misura(); disegna(); raf = g.requestAnimationFrame(giro);
     F.alRidimensiona(function () { misura(); sporca = true; });
     var api = { id: a.id, animazione: a, distruggi: function () { vivo = false; g.cancelAnimationFrame(raf); }, vai: function (x) { tt = x; sporca = true; disegna(); }, gioca: function (v) { gioca = v; segna(); }, tela: cv, durata: a.durata, hud: hud };
