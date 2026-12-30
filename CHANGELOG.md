@@ -22,6 +22,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Le molecole si vedono in una conformazione calcolata con RDKit (ETKDGv3 e campo di forze MMFF94): catene distese, anelli a sedia. È una delle forme
   possibili nel vuoto, non un cristallo misurato. Dove il calcolo non arriva resta il motore interno, che ora distende le catene.
 
+### 🔧 Corretto
+- Maestri: il disco di Gauss non abbaglia più, la nuvola di Schrödinger si guarda girandole attorno, il pione di Yukawa si vede.
+- Una scena 3D coperta da una finestra a tutto schermo **dorme**: prima continuava a disegnare e rallentava tutto. Meno batteria consumata.
+- Il film di una scena piatta non salta più fotogrammi quando accanto c'è la sua versione 3D; 🎬 compare anche sui dispositivi lenti.
+- I banchi leggono anche le tele 3D, fotografandole dallo schermo.
+
 ---
 ## [bsi-v359] — 2026-12-30
 

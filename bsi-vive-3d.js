@@ -296,7 +296,7 @@
       S.ogniFotogramma(function (dt) {
         if (h.morta) return false; var st = s.ctl && s.ctl.stato ? s.ctl.stato() : {}, fermo = st.pausa || st.finita;
         /* durante un film il tempo lo dà il film; se il pannello con il grafico è fuori schermo, il modello lo fa avanzare la scena */
-        if (S._film) { if (f && !preso) { f.prendi(); preso = true; } if (f) f.passo(dt); } else { if (preso) { f.lascia(); preso = false; } if (!fermo && s.t === ult && f) f.passo(dt); } ult = s.t;
+        if (S._film) { if (f && !preso) { f.prendi(); preso = true; } if (f) f.passo(dt); } else { if (preso) { f.lascia(); preso = false; } if (!fermo && s.t === ult && f && !(f.presa && f.presa())) f.passo(dt); /* se si gira il film della tela piatta, il tempo è suo */ } ult = s.t;
         passo(fermo && !S._film ? 0 : dt); return true;
       }); S.adatta(); S.avvia();
     }).catch(function () { ca.remove(); }); return h;

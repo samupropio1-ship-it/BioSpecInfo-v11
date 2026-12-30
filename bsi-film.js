@@ -175,7 +175,7 @@
 
   /* ═══ il pulsante sulle tele che si muovono da sé ═══
      chi disegna comincia quasi sempre ripulendo la tela: si contano i giri in cui lo fa. Dopo cinque in poco più di un secondo, è un'animazione */
-  var mossi = new Set(); function segna(c) { if (c && c._gi !== battito) { c._gi = battito; c._nd = (c._nd || 0) + 1; mossi.add(c); } }
+  var natO = g.performance.now.bind(g.performance), mossi = new Set(); function segna(c) { if (c && c._gi !== battito) { c._gi = battito; c._nd = (c._nd || 0) + 1; mossi.add(c); } }
   try { var PR = g.CanvasRenderingContext2D.prototype; ['clearRect', 'fillRect', 'reset'].forEach(function (n) { var f = PR[n]; if (f) PR[n] = function (a, b, c, d) { segna(this.canvas); return n === 'reset' ? f.call(this) : f.call(this, a, b, c, d); }; }); ['WebGLRenderingContext', 'WebGL2RenderingContext'].forEach(function (n) { var Q = g[n] && g[n].prototype, f = Q && Q.clear; if (f) Q.clear = function (m) { segna(this.canvas); return f.call(this, m); }; }); } catch (e) { }
   function adatta3(c) { return c.clientWidth >= 140 && c.clientHeight >= 90 && c.offsetParent && !c.closest('.bsi3d-box,button,#bsiFM,#bsiDP,[class*=bsiVL],.bsiSF,#bsi-spectra,[id^=bsiSP]') && c.getAttribute('aria-hidden') !== 'true' && g.getComputedStyle(c).pointerEvents !== 'none' && !!!c.classList.contains('bsiFX-entra') && !!c.closest('.section,section,[role=dialog],[id*=opup],[id*=odal]'); }
   function pulsante(c) {
@@ -184,7 +184,7 @@
     p.insertBefore(b, c.nextSibling); posa(c, b);
   }
   function posa(c, b) { b.style.left = (c.offsetLeft + c.offsetWidth - 42) + 'px'; b.style.top = (c.offsetTop + c.offsetHeight - 40) + 'px'; }
-  K.cerca = function () { mossi.forEach(function (c) { var n = c._nd; c._nd = 0; if (!c.isConnected) return; if (c._bFilm && c._bFilm.isConnected) posa(c, c._bFilm); else if (n >= 5) try { if (adatta3(c)) pulsante(c); } catch (e) { } }); mossi.clear(); };
+  K.cerca = function () { mossi.forEach(function (c) { var n = c._nd, ora = natO(); c._nd = 0; /* un dispositivo lento ridisegna di rado: valgono anche tre controlli di fila con almeno due disegni */ c._nv = n >= 2 ? (ora - (c._tv || 0) < 2600 ? (c._nv || 0) + 1 : 1) : 0; c._tv = ora; if (!c.isConnected) return; if (c._bFilm && c._bFilm.isConnected) posa(c, c._bFilm); else if (n >= 5 || c._nv >= 3) try { if (adatta3(c)) pulsante(c); } catch (e) { } }); mossi.clear(); };
   setInterval(function () { if (!D.hidden && !preso) K.cerca(); }, 1200);
 
   /* un fotogramma intero: scena, titolo, valori, firma, dissolvenze */

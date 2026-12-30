@@ -437,10 +437,13 @@
       var nome = tt(gira ? ['Pausa', 'Pause'] : A.finita ? ['Ricomincia', 'Restart'] : ['Avvia', 'Play']);
       bP.title = nome; bP.setAttribute('aria-label', nome);
     }
+    var guarda = 0;
     function puoGirare() { return !A.inPausa && !A.presa && !A.finita && A.visibile && c.isConnected && c.offsetParent !== null && !(document.hidden); }
     function giro(ora) {
       A.giro = null;
       if (!puoGirare()) { A.prec = 0; primo(); return; }
+      /* sotto una finestra a tutto schermo non si disegna: si ricontrolla fra un attimo (v360) */
+      if (!(ora < guarda)) { guarda = ora + 400; if (coperta(c)) { guarda = 0; A.prec = 0; primo(); globale.setTimeout(avvia, 350); return; } }
       if (RI) RI.vivo();
       var dt = A.prec ? Math.min(0.05, (ora - A.prec) / 1000) : 1 / 60; A.prec = ora;
       var d = dt * A.velocita; A.tempo += d;
@@ -462,12 +465,18 @@
     function primo() { if (A.disegnato || !c.isConnected) return; A.disegnato = true; try { if (passo(0, 0) === false) { A.finita = true; aggiorna(); } } catch (e) { } }
     if (!A.giro) primo();
     /* per bsi-film.js: finché la scena è «presa» il tempo lo fa scorrere il film */
-    if (c) c._film = { prendi: function () { A.presa = true; if (A.giro) { globale.cancelAnimationFrame(A.giro); A.giro = null; } }, lascia: function () { A.presa = false; A.prec = 0; try { passo(0, A.tempo); } catch (e) { } aggiorna(); avvia(); }, passo: function (dt) { A.tempo += dt; return passo(dt, A.tempo); }, ricomincia: opz.ricomincia ? function () { opz.ricomincia(); A.finita = false; A.tempo = 0; } : null, valori: opz.valori };
+    if (c) c._film = { presa: function () { return !!A.presa; }, prendi: function () { A.presa = true; if (A.giro) { globale.cancelAnimationFrame(A.giro); A.giro = null; } }, lascia: function () { A.presa = false; A.prec = 0; try { passo(0, A.tempo); } catch (e) { } aggiorna(); avvia(); }, passo: function (dt) { A.tempo += dt; return passo(dt, A.tempo); }, ricomincia: opz.ricomincia ? function () { opz.ricomincia(); A.finita = false; A.tempo = 0; } : null, valori: opz.valori };
     var ctl = { pausa: function () { A.inPausa = true; aggiorna(); }, riprendi: function () { A.inPausa = false; A.finita = false; aggiorna(); avvia(); }, ferma: function () { A.finita = true; aggiorna(); }, tela: c, sveglia: function () { if (A.finita) { A.finita = false; A.tempo = 0; } aggiorna(); avvia(); }, stato: function () { return { pausa: A.inPausa, finita: A.finita, velocita: A.velocita, tempo: A.tempo, gira: !!A.giro }; }, barra: barra };
     /* le animazioni di tele tolte dalla pagina non si tengono: se tornano, le risveglia il loro osservatore */
     if (animazioni.length > 60) animazioni = animazioni.filter(function (a) { return a.tela && a.tela.isConnected; });
     animazioni.push(ctl);
     return ctl;
+  }
+  /** vero se una finestra fissa grande quanto lo schermo copre l'elemento: chi anima può dormire e lasciare la potenza a ciò che si guarda */
+  function coperta(c) {
+    var r = c.getBoundingClientRect(), W = globale.innerWidth, H = globale.innerHeight, x = (Math.max(0, r.left) + Math.min(W, r.right)) / 2, y = (Math.max(0, r.top) + Math.min(H, r.bottom)) / 2; if (r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) return false;
+    for (var e = document.elementFromPoint(x, y); e && e !== document.documentElement && !e.contains(c) && !c.contains(e); e = e.parentElement) if (globale.getComputedStyle(e).position === 'fixed') { var q = e.getBoundingClientRect(); if (q.width >= 0.92 * W && q.height >= 0.92 * H) return true; }
+    return false;
   }
   /* quando la pagina torna visibile, le animazioni ferme per visibilita' ripartono */
   if (globale.document && document.addEventListener) document.addEventListener('visibilitychange', function () { if (!document.hidden) animazioni.forEach(function (a) { var s = a.stato(); if (!s.pausa && !s.finita) a.riprendi(); }); });
@@ -488,6 +497,6 @@
     dati: function (id) { return sezioni[id] || null; },
     calcolo: calcolo,
     t: t, tt: tt, el: el, stile: stile, cursore: cursore, scelta: scelta, bottone: bottone,
-    tela: tela, grafico: grafico, fmt: fmt, alRidimensiona: alRidimensiona, anima: anima, pennello: pennello, animazioni: function () { return animazioni.length; }
+    tela: tela, grafico: grafico, fmt: fmt, alRidimensiona: alRidimensiona, anima: anima, coperta: coperta, pennello: pennello, animazioni: function () { return animazioni.length; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
