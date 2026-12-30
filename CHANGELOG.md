@@ -7,6 +7,25 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v359] — 2026-12-30
+
+### ✨ Spectra diventa ciò che spiega
+- Uno **sciame di particelle** mosso dalla scheda grafica prende la forma dell'argomento: atomo, DNA, benzene, fullerene, galassia, buco nero, onde,
+  campo magnetico, caos di Lorenz, fibrazione di Hopf, cervello. Nel nucleo cambia da sé con le parole, poi il nucleo ritorna.
+- «✨ Forme» le apre a tutto schermo: si girano e si ingrandiscono, il dito apre un varco nello sciame, Spectra le racconta.
+- Ogni forma è calcolata dalla sua legge, con la formula accanto e, tranne il dipolo, l'opera da cui viene (DOI riscontrato). La galassia è un
+  modello; il cervello è una forma costruita con una formula, non un atlante anatomico.
+
+### 🧊 Tutte le scoperte dei Maestri dal vero
+- Le scoperte rimaste piatte hanno la loro scena in 3D, con apparecchi, luce e ombre: ora ce l'hanno **tutte e 100**.
+- Anche i pannelli del tempo: orologio a luce, pianeta di «Interstellar», wormhole (un'ipotesi), evaporazione, decadimenti, somma sui cammini.
+- Le scene leggono lo stato della simulazione. Strumenti modellati a mano, non copie storiche; grandezze non in scala.
+
+### 🔧 Corretto
+- Le orbite di Keplero dell'ologramma uscivano dal pannello.
+- Su telefono i tasti tondi coprivano «Interagisci» e il nome della scena: ora quei due pulsanti stanno nella barra sotto Spectra.
+
+---
 ## [bsi-v358] — 2026-12-30
 
 ### 🧊 Dal vero

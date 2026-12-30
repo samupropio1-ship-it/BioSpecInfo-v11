@@ -203,7 +203,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+html { overflow-x: clip; scroll-behavior: smooth; overscroll-behavior-y: contain; }
 body {
   background: var(--bg); color: var(--text);
   font-family: var(--font); font-size: 14px;
@@ -32864,6 +32864,7 @@ window.addEventListener('load', init);
 <script src="./bsi-vive-maestri3d-c.js" defer></script>
 <script src="./bsi-vive-maestri3d-d.js" defer></script>
 <script src="./bsi-vive-maestri3d-e.js" defer></script>
+<script src="./bsi-vive-maestri3d-f.js" defer></script>
 <script src="./bsi-fonti.js" defer></script>
 <script src="./bsi-vive.js" defer></script>
 <script src="./bsi-scoperte.js" defer></script>
@@ -32891,6 +32892,7 @@ window.addEventListener('load', init);
 <script src="./bsi-spectra-mente.js" defer></script>
 <script src="./bsi-spectra-agenda.js" defer></script>
 <script src="./bsi-spectra-cervello3d.js" defer></script>
+<script src="./bsi-spectra-morfosi.js" defer></script>
 <script src="./bsi-spectra-cervello.js" defer></script>
 <script src="./bsi-spectra-risveglio.js" defer></script>
 <script src="./bsi-spectra-memoria.js" defer></script>
@@ -38802,7 +38804,7 @@ window._bsiOverlayOpen = function(){
   /* (v256) La rete neurale e la sequenza di risveglio di Spectra (#bsiRN,
      #bsiRV) non seguono quella convenzione: il ✨ restava sopra e copriva la
      casella dove si legge il neurone toccato. */
-  if(document.getElementById('bsiRN') || document.getElementById('bsiRV')) return true;
+  if(document.getElementById('bsiRN') || document.getElementById('bsiRV') || document.getElementById('bsiMO')) return true;
   return false;
 };
 window._bsiSyncFabs = function(){

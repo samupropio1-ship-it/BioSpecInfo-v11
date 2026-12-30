@@ -336,6 +336,10 @@ existed before v238.
 
 **`test_fonti` (v358).** Every DOI in the app against the saved Crossref record (author, year, title, volume, page); the record shown next to each masters' entry in IT and EN; the searchable register; Spectra's 3D brain. It does not prove that the work supports the sentence beside it.
 
+**`test_maestri3d` (v359).** The masters' discoveries for real: each one has its 3D scene; with sliders at their extremes and at random and every button pressed the scene keeps running, every coordinate stays a number and the picture changes. It does not prove that the instruments resemble the historical ones.
+
+**`test_spectra_morfosi` (v359).** Spectra's shapes against their law: pitch, diameter and right-handedness of DNA, benzene, the Schwarzschild surface, dipole lines, mean values of the 3d z² orbital; words call the right shape; the core returns; full screen on a simulated phone, keyboard, reduced motion; Kepler orbits inside the panel.
+
 **`test_vive3d` (v358).** Theory and calculations of the scenes: the hand calculation against the engine with sliders at their extremes and at random, in both languages; theory and calculation for every masters' discovery; every 3D scene mounts, draws, moves and switches off; the red-cell volume measured on the mesh against the 94 µm³ of Evans and Fung; the “Realistic” button on a phone.
 
 **`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched. Since v356: the sound reopened and decoded, the ALAC block read back bit by bit, the voice above the music, subtitles in order; the lens compared pixel by pixel with a real canvas at double size and removed without a trace; HTML labels in the film.

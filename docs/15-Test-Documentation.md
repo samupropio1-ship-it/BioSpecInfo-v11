@@ -350,6 +350,10 @@ controlli già presenti prima della v238.
 
 **`test_fonti` (v358).** Ogni DOI dell'app contro la scheda Crossref salvata (autore, anno, titolo, volume, pagina); la scheda visibile accanto a ogni voce dei maestri in IT e EN; il registro cercabile; il cervello 3D di Spectra. Non prova che l'opera sostenga la frase accanto.
 
+**`test_maestri3d` (v359).** Le scoperte dei maestri dal vero: ognuna ha la scena 3D; con i cursori agli estremi e a caso e con ogni pulsante premuto la scena continua a girare, ogni coordinata resta un numero e l'immagine cambia. Non prova che gli apparecchi somiglino a quelli storici.
+
+**`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
+
 **`test_vive3d` (v358).** Teoria e calcoli delle scene: il conto a mano contro il motore con i cursori agli estremi e a caso, nelle due lingue; teoria e calcolo di ogni scoperta dei maestri; ogni scena 3D si monta, disegna, si muove e si spegne; il volume del globulo rosso misurato sulla maglia contro i 94 µm³ di Evans e Fung; tasto «Dal vero» sul telefono.
 
 **`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, animazioni con un ciclo proprio guidate dall'orologio del film, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena. Dalla v356: il suono riaperto e decodificato, il blocco ALAC riletto bit per bit, la voce sopra la musica, i sottotitoli in ordine; la lente confrontata pixel per pixel con una tela vera a doppia misura e tolta senza lasciare traccia; le scritte HTML nel film.

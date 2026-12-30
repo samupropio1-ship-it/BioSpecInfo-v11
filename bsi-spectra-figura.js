@@ -252,11 +252,11 @@
       var sole = new T.Mesh(new T.SphereGeometry(0.05, 24, 16), mat(0xffd27a, 0.95)); g.add(sole);
       var alone = new T.Mesh(new T.SphereGeometry(0.085, 24, 16), mat(0xffb347, 0.18)); g.add(alone);
       U.p = [[0.16, 0.05, 0x9fe7ff], [0.25, 0.2, 0x00c9b7], [0.34, 0.09, 0x6b8cff], [0.45, 0.32, 0xff9fd2]].map(function (d, i) {
-        var a = d[0], e = d[1], b = a * Math.sqrt(1 - e * e), pts = [];
+        var a = d[0] * 0.8, e = d[1], b = a * Math.sqrt(1 - e * e), pts = [];   /* (v359) 0,8: anche l'afelio dell'orbita più lunga, 0,48, resta nel pannello (0,55) */
         for (var k = 0; k <= 96; k++) { var E = k / 96 * Math.PI * 2; pts.push(new T.Vector3(a * (Math.cos(E) - e), 0, b * Math.sin(E))); }
         g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), lin(d[2], 0.45)));
         var pl = new T.Mesh(new T.SphereGeometry(0.018 + 0.006 * (i % 2), 16, 12), mat(d[2], 0.95)); g.add(pl);
-        return { a: a, e: e, b: b, pl: pl, T: Math.pow(a / 0.16, 1.5) * 2.2, M0: i * 1.7 };
+        return { a: a, e: e, b: b, pl: pl, T: Math.pow(d[0] / 0.16, 1.5) * 2.2, M0: i * 1.7 };
       });
       g.rotation.x = 0.55;
       U.passo = function (t) { U.p.forEach(function (q) { var M = q.M0 + 2 * Math.PI * t / q.T, E = M; for (var k = 0; k < 6; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); q.pl.position.set(q.a * (Math.cos(E) - q.e), 0, q.b * Math.sin(E)); }); g.rotation.y = t * 0.05; };
@@ -351,6 +351,8 @@
     '@media (max-width:520px){.bsiSF-nota{display:none}}';
   CSS += '.bsiSF.bsiSF-nucleo{background:radial-gradient(circle at 1px 1px,rgba(159,208,255,.08) 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(120% 90% at 35% 45%,#0a1b2e 0%,#050a16 70%)}' +
     '@media (max-width:640px){.bsiSF-nucleo .bsiN-dida{width:auto;right:10px}.bsiSF-nucleo .bsiSF-olo{top:84px}.bsiSF-nucleo .bsiSF-oi{top:120px}}' +
+    '.bsiSF .bsiSF-az .bsiSF-olo,.bsiSF .bsiSF-az .bsiSF-oi{position:static;max-width:none;order:-1}' +
+    '@media (max-width:640px){.bsiSF-nucleo .bsiSF-az{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bsiSF-nucleo .bsiSF-az>*{flex:0 0 auto;white-space:nowrap}}' +
     '.bsiSF-nucleo .bsiSF-hud{display:none}.bsiSF-nucleo .bsiN-dida{right:auto;left:10px;width:min(56%,440px);margin:0}.bsiSF-nucleo .bsiN-stato{right:auto;width:58%;bottom:60px}';
   function stile() { if (D.getElementById('bsiSF-stile')) return; var s = D.createElement('style'); s.id = 'bsiSF-stile'; s.textContent = CSS; D.head.appendChild(s); }
 
@@ -484,6 +486,7 @@
     /* i pulsanti: corpo dal dispositivo, conversazione dal vivo, studio */
     function bottone(testo, titolo, fn) { var b = D.createElement('button'); b.type = 'button'; b.textContent = testo; b.title = titolo; b.setAttribute('aria-label', titolo); b.onclick = fn; az.appendChild(b); return b; }
     if (globale.BSISpectraLive && globale.BSISpectraLive.apri) bottone(t('🎙️ Parla con me', '🎙️ Talk to me'), t('Apri la conversazione dal vivo con Spectra', 'Open the live conversation with Spectra'), function () { globale.BSISpectraLive.apri(); });
+    if (globale.BSISpectraMorfosi) bottone(t('✨ Forme', '✨ Shapes'), t('Spectra diventa ciò che spiega: DNA, galassia, buco nero… a tutto schermo', 'Spectra becomes what it explains: DNA, galaxy, black hole… full screen'), function () { globale.BSISpectraMorfosi.apri(S.formaVuole); }).className = 'bsiSF-forme';
     /* «🧠 Spiega» nella finestra di Spectra */
     if (globale.bsiOpenAIHub) bottone(t('🧠 Spiega', '🧠 Explain'), t('Spectra spiega tutto, anche ciò che hai sullo schermo: spettri, grafici, scene 3D', 'Spectra explains everything, including what is on screen: spectra, graphs, 3D scenes'), function () { globale.bsiOpenAIHub('spiega'); }).className = 'bsiSF-lez';
     var a = D.createElement('a'); a.href = './spectra-studio.html'; a.textContent = t('🎓 Studio', '🎓 Studio'); a.title = t('Le lezioni immersive di Spectra', 'Spectra\'s immersive lessons'); az.appendChild(a);
@@ -492,6 +495,8 @@
     /* la misura del riquadro e l'inquadratura: Spectra intero, dai piedi alla testa */
     function adatta() {
       var w = box.clientWidth || 300, h = Math.max(160, (box.clientHeight || 300) - (az.offsetHeight || 0)); ren.setSize(w, h, false); cam.aspect = w / h;
+      /* (v359) su telefono i due pulsanti dell'ologramma stanno nella barra: sopra la scena li coprivano i tasti tondi */
+      var casa = w < 640 && NU ? az : box; if (etO.parentNode !== casa) { [etO, oiB].forEach(function (b) { if (b) casa.appendChild(b); }); }
       /* in un riquadro largo Spectra sta a sinistra (lascia spazio ai pulsanti), in uno stretto al centro */
       /* l'inquadratura contiene Spectra intero (a sinistra) e l'ologramma (a destra): 2,5 m di larghezza, 2,15 di altezza */
       cam.clearViewOffset(); var tg = Math.tan(cam.fov * Math.PI / 360);

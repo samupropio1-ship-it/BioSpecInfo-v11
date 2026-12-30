@@ -206,6 +206,8 @@
       this.satelliti.push({ m: m, filo: filo, a: sI / 10 * 6.283, inc: (rnd() - 0.5) * 1.2, r: 1.2 + rnd() * 0.15, v: 0.15 + rnd() * 0.15, uscita: 1.75 + rnd() * 0.35 });
     }
     this.indica = null;
+    /* (v359) lo sciame che prende la forma dell'argomento (bsi-spectra-morfosi.js); nasce la prima volta che serve */
+    this.sciame = null; this.formaK = 0; this.formaVuole = null; this.formaT = 0;
     /* (v261) LE ONDE DELLA VOCE: gusci di luce che partono dal nucleo a ogni sillaba, si allargano e svaniscono (al massimo 5) */
     this.onde = []; var geoOnda = new T.SphereGeometry(1, 40, 28);
     for (var o5 = 0; o5 < 5; o5++) { var mo = new T.Mesh(geoOnda, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.FrontSide, uniforms: { a: { value: 0 }, c: { value: new T.Color(PAL.azzurro) } },
@@ -241,6 +243,13 @@
     var s = String(testo || '').trim(); if (!s) return; this.corpo.testo = s; this.stato('parla');
     var parole = s.split(/\s+/); this.parole = parole; this.parolaT = 0; this.durataVoce = Math.max(1.6, parole.length * 0.32);
     if (this.hud) this.hud.didascalia(parole, 0);
+    var M = g.BSISpectraMorfosi, f = M && M.per(s); if (f) this.diventa(f, this.durataVoce + 5);
+  };
+  /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
+  Nucleo.prototype.diventa = function (id, sec) {
+    var M = g.BSISpectraMorfosi; if (!id || !M || !M.FORME[id]) { this.formaVuole = null; return false; }
+    if (!this.sciame) { this.sciame = new M.Sciame(this.T, { n: this.opz.leggero || (g.innerWidth || 1000) < 700 ? 9000 : 16000, op: 0.5 }); this.sciame.oggetto.scale.setScalar(0.92); this.interno.add(this.sciame.oggetto); }
+    this.sciame.forma(id); this.formaVuole = id; this.formaT = sec || Infinity; return true;
   };
   Nucleo.prototype.taci = function () { this.corpo.testo = false; this.parole = null; if (this.nome === 'parla') this.stato('online'); if (this.hud) this.hud.didascalia(null); };
   Nucleo.prototype.fai = function (g2, bersaglio, durata) {
@@ -304,6 +313,12 @@
     if (!calmo) { this.incl.x += ((this.punta.y * 0.12) - this.incl.x) * Math.min(1, dt * 2.5); this.incl.y += ((this.punta.x * 0.12) - this.incl.y) * Math.min(1, dt * 2.5); this.interno.rotation.x = this.incl.x; this.interno.rotation.y = this.incl.y; }
     this.vetro.material.uniforms.w.value = P.ambra; this.nucleoni.forEach(function (m) { m.material.uniforms.k.value = 0.85 + 0.15 * P.luce; });
     if (this.hud) this.hud.ambra(P.ambra);
+    /* (v359) la forma dell'argomento prende il posto della nuvola, poi il nucleo ritorna */
+    if (this.sciame) {
+      if (this.formaVuole && (this.formaT -= dt) <= 0) this.formaVuole = null;
+      this.formaK += ((this.formaVuole ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.55 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013; }
+      this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = E.scia.visible = fk < 0.5; });
+    }
   };
   Nucleo.prototype.dispose = function () {
     if (this._muovi) g.removeEventListener('pointermove', this._muovi);

@@ -64,5 +64,5 @@
       };
     });
   }
-  g.BSISpectraCervello3D = { crea: crea };
+  g.BSISpectraCervello3D = { crea: crea, forme: { emisfero: emisfero, cervelletto: cervelletto, tronco: tronco } };
 })(typeof window !== 'undefined' ? window : globalThis);
