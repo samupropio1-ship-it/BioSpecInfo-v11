@@ -1,7 +1,7 @@
 // BioSpecInfo Service Worker v134 — network-first + precache di pagine e librerie
 'use strict';
 
-var CACHE = 'bsi-v360';
+var CACHE = 'bsi-v361';
 
 // Precarico solo file che esistono davvero nel deploy (una voce inesistente
 // costa una richiesta fallita ad ogni install). NON precarico models/*.glb:
@@ -159,6 +159,8 @@ var PRECACHE = [
   './bsi-vive-maestri3d-d.js',
   './bsi-vive-maestri3d-e.js',
   './bsi-vive-maestri3d-f.js',
+  './bsi-regia.js',
+  './bsi-vive-schemi3d.js',
   './bsi-fonti.js',
   './bsi-fonti-dati.js',
   './bsi-vive.js',

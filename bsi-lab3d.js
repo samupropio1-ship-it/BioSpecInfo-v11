@@ -147,10 +147,19 @@
   var VQ = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   var F_LUCE = 'uniform sampler2D t; uniform float soglia; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); float k = smoothstep(soglia, soglia + 0.25, l); gl_FragColor = vec4(c * k, 1.0); }';
   var F_SFOCA = 'uniform sampler2D t; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227027; c += texture2D(t, vUv + dir * 1.3846).rgb * 0.316216; c += texture2D(t, vUv - dir * 1.3846).rgb * 0.316216; c += texture2D(t, vUv + dir * 3.2308).rgb * 0.070270; c += texture2D(t, vUv - dir * 3.2308).rgb * 0.070270; gl_FragColor = vec4(c, 1.0); }';
-  var F_FINE = 'uniform sampler2D t; uniform sampler2D b; uniform float forza, esposizione, vignetta, grana, tempo; varying vec2 vUv;' +
+  /* (v361) ombra di contatto: dove due superfici si avvicinano arriva meno cielo. Si legge la profondità appena disegnata, si ricostruiscono
+     punto e normale e si guarda quanta materia c'è sopra il piano entro un raggio (stimatore di McGuire et al., 2012, «Scalable Ambient Obscurance»). */
+  var F_AO = 'uniform sampler2D dp; uniform vec2 px, tg; uniform float vi, lo, ra, sc; varying vec2 vUv;' +
+    'float z(vec2 u){ float d = texture2D(dp, u).x; return vi*lo/(lo - d*(lo - vi)); } vec3 P(vec2 u){ u = (floor(u/px) + .5)*px; /* centro del pixel: a cavallo fra due la quota salterebbe */ float q = z(u); return vec3((u*2. - 1.)*tg*q, -q); }' +
+    'void main(){ vec2 c0 = (floor(vUv/px + .25) + .5)*px; /* a metà risoluzione il centro cade sul bordo fra due pixel: si sceglie sempre lo stesso */ float d0 = texture2D(dp, c0).x; if (d0 > .99999) { gl_FragColor = vec4(1.); return; } vec3 p = P(c0); vec3 a = P(c0 + vec2(px.x, 0.)) - p, b = p - P(c0 - vec2(px.x, 0.)), c = P(c0 + vec2(0., px.y)) - p, e = p - P(c0 - vec2(0., px.y));' +
+    ' vec3 n = normalize(cross(c0.x < px.x || c0.x < 1. - px.x && abs(a.z) < abs(b.z) ? a : b, c0.y < px.y || c0.y < 1. - px.y && abs(c.z) < abs(e.z) ? c : e)); vec2 R = min(ra/(-p.z*tg)*.5, vec2(.16)); float g = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))))*6.2831853, s = 0.;' +
+    ' for (int i = 0; i < 12; i++) { float k = (float(i) + .5)/12., f = g + float(i)*2.3999632; vec3 v = P(c0 + R*k*vec2(cos(f), sin(f))) - p; float q = dot(v, v), w = max(0., ra*ra - q); s += w*w*w*max(0., dot(v, n) - .012*ra)/(q + .0001*ra*ra); }' +
+    ' float o = max(0., 1. - sc*s*5./(12.*pow(ra, 5.))); gl_FragColor = vec4(o, o, o, 1.); }';
+  var F_AOS = 'uniform sampler2D t, dp; uniform vec2 px; uniform float vi, lo; varying vec2 vUv; float z(vec2 u){ float d = texture2D(dp, u).x; return vi*lo/(lo - d*(lo - vi)); } void main(){ float q = z(vUv), s = 0., w = 0.; for (int i = -2; i < 2; i++) for (int j = -2; j < 2; j++) { vec2 u = vUv + (vec2(float(i), float(j)) + .5)*px; float k = exp(-abs(z(u) - q)/(.02*q)); s += texture2D(t, u).r*k; w += k; } gl_FragColor = vec4(vec3(w > .001 ? s/w : 1.), 1.); }';
+  var F_FINE = 'uniform sampler2D ao; uniform float aok; uniform sampler2D t; uniform sampler2D b; uniform float forza, esposizione, vignetta, grana, tempo; varying vec2 vUv;' +
     'vec3 aces(vec3 x){ return clamp((x*(2.51*x + 0.03))/(x*(2.43*x + 0.59) + 0.14), 0.0, 1.0); }' +
     'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + tempo) * 43758.5453); }' +
-    'void main(){ vec3 c = texture2D(t, vUv).rgb; c = pow(c, vec3(2.2)); vec3 g = pow(texture2D(b, vUv).rgb, vec3(2.2)); c = (c + g * forza) * esposizione; c = aces(c); c = pow(c, vec3(1.0/2.2));' +
+    'void main(){ vec3 c = texture2D(t, vUv).rgb; c = pow(c, vec3(2.2)); if (aok > 0.) { float lu = dot(c, vec3(.2126, .7152, .0722)); c *= mix(1., texture2D(ao, vUv).r, aok*(1. - smoothstep(.55, .95, lu))); } vec3 g = pow(texture2D(b, vUv).rgb, vec3(2.2)); c = (c + g * forza) * esposizione; c = aces(c); c = pow(c, vec3(1.0/2.2));' +
     ' vec2 d = vUv - 0.5; c *= 1.0 - vignetta * smoothstep(0.35, 0.85, length(d) * 1.25); c += (h(vUv * 991.0) - 0.5) * grana; gl_FragColor = vec4(c, 1.0); }';
   function Cinema(S, opz) {
     var T = S.T; opz = opz || {};
@@ -161,31 +170,40 @@
     /* v264: la scena si disegna su un bersaglio MULTICAMPIONATO (MSAA fino a 8×) quando c'è WebGL2: prima il
        passaggio intermedio non aveva antialiasing e i bordi uscivano seghettati */
     var caps = S.ren.capabilities || {};
-    if (caps.isWebGL2 && T.WebGLMultisampleRenderTarget) { this.rt = new T.WebGLMultisampleRenderTarget(4, 4, p); this.rt.samples = Math.max(0, Math.min(8, caps.maxSamples || 4)); this.msaa = this.rt.samples; }
+    if (caps.isWebGL2 && T.WebGLMultisampleRenderTarget) { this.rt = new T.WebGLMultisampleRenderTarget(4, 4, p); this.rt.samples = Math.max(0, Math.min(opz.campioni || 8, caps.maxSamples || 4)); this.msaa = this.rt.samples; }
     else this.rt = new T.WebGLRenderTarget(4, 4, p); this.a = new T.WebGLRenderTarget(2, 2, p); this.b = new T.WebGLRenderTarget(2, 2, p);
     this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sc = new T.Scene(); this.quad = new T.Mesh(new T.PlaneGeometry(2, 2)); this.sc.add(this.quad);
     this.mLuce = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_LUCE, uniforms: { t: { value: null }, soglia: { value: this.soglia } }, depthTest: false });
     this.mSfoca = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_SFOCA, uniforms: { t: { value: null }, dir: { value: new T.Vector2() } }, depthTest: false });
     this.mFine = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_FINE, uniforms: { t: { value: null }, b: { value: null }, forza: { value: this.forza }, esposizione: { value: this.esposizione }, vignetta: { value: this.vignetta }, grana: { value: this.grana }, tempo: { value: 0 } }, depthTest: false });
+    this.mFine.uniforms.ao = { value: null }; this.mFine.uniforms.aok = { value: 0 }; this.ao = 0;
+    if (opz.ao && caps.isWebGL2) {
+      this.rt.depthTexture = new T.DepthTexture(4, 4, T.UnsignedIntType); this.o1 = new T.WebGLRenderTarget(2, 2, p); this.o2 = new T.WebGLRenderTarget(2, 2, p); this.ao = opz.ao;
+      this.mAO = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_AO, uniforms: { dp: { value: null }, px: { value: new T.Vector2() }, tg: { value: new T.Vector2() }, vi: { value: 0 }, lo: { value: 1 }, ra: { value: 1 }, sc: { value: 1 } }, depthTest: false });
+      this.mAOS = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_AOS, uniforms: { t: { value: null }, dp: { value: null }, px: { value: new T.Vector2() }, vi: { value: 0 }, lo: { value: 1 } }, depthTest: false });
+    }
     this.tm = S.ren.toneMapping; S.ren.toneMapping = T.NoToneMapping; this.t0 = Date.now();
   }
   Cinema.prototype.misura = function () {
     var r = this.S.ren, v = r.getDrawingBufferSize(new this.S.T.Vector2()), w = Math.max(2, v.x), h = Math.max(2, v.y);
-    if (this.w === w && this.h === h) return; this.w = w; this.h = h; this.rt.setSize(w, h); this.a.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); this.b.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1));
+    if (this.w === w && this.h === h) return; this.w = w; this.h = h; this.rt.setSize(w, h); this.a.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); this.b.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); if (this.o1) { this.o1.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); this.o2.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); }
   };
   Cinema.prototype.passo = function (mat, dest) { this.quad.material = mat; this.S.ren.setRenderTarget(dest); this.S.ren.render(this.sc, this.cam); };
   Cinema.prototype.render = function (scena, cam, foto) {   /* foto: la scena già sommata da bsi-realismo.js */
     var r = this.S.ren; this.misura(); var scn = foto || this.rt.texture;
-    if (!foto) { r.setRenderTarget(this.rt); r.clear(); r.render(scena, cam); }
+    /* per l'ombra di contatto serve una profondità precisa: il piano vicino si avvicina al soggetto solo per questo disegno */
+    if (!foto) { var vic = cam.near, piu = this.ao > 0 ? Math.max(vic, this.S.vista.r * 0.05) : vic; if (piu !== vic) { cam.near = piu; cam.updateProjectionMatrix(); } r.setRenderTarget(this.rt); r.clear(); r.render(scena, cam); }
     this.mLuce.uniforms.t.value = scn; this.passo(this.mLuce, this.a);
     for (var i = 0; i < 2; i++) {
       this.mSfoca.uniforms.t.value = this.a.texture; this.mSfoca.uniforms.dir.value.set((1.5 + i) / this.a.width, 0); this.passo(this.mSfoca, this.b);
       this.mSfoca.uniforms.t.value = this.b.texture; this.mSfoca.uniforms.dir.value.set(0, (1.5 + i) / this.a.height); this.passo(this.mSfoca, this.a);
     }
-    var U = this.mFine.uniforms; U.t.value = scn; U.b.value = this.a.texture; U.forza.value = this.forza; U.tempo.value = this.grana ? ((Date.now() - this.t0) % 10000) / 1000 : 0;
+    /* nella fotografia da ferma l'ombra di contatto c'è già, sommata dalle pose: qui serve solo in movimento */
+    var fa = this.ao > 0 && !foto; if (fa) { var A = this.mAO.uniforms, B = this.mAOS.uniforms, tg = Math.tan(cam.fov * Math.PI / 360); A.dp.value = B.dp.value = this.rt.depthTexture; A.vi.value = B.vi.value = cam.near; A.lo.value = B.lo.value = cam.far; A.tg.value.set(tg * cam.aspect, tg); A.px.value.set(1 / this.w, 1 / this.h); B.px.value.set(1 / this.o1.width, 1 / this.o1.height); A.ra.value = this.raggioAO || this.S.vista.r * 0.15 /* tarato sulla sfera posata: la luce coperta vale (R/d)³ */; this.passo(this.mAO, this.o1); B.t.value = this.o1.texture; this.passo(this.mAOS, this.o2); } if (!foto && cam.near !== vic) { cam.near = vic; cam.updateProjectionMatrix(); }
+    var U = this.mFine.uniforms; U.aok.value = fa ? this.ao : 0; U.ao.value = fa ? this.o2.texture : null; U.t.value = scn; U.b.value = this.a.texture; U.forza.value = this.forza; U.tempo.value = this.grana ? ((Date.now() - this.t0) % 10000) / 1000 : 0;
     this.passo(this.mFine, null);
   };
-  Cinema.prototype.spegni = function () { this.S.ren.toneMapping = this.tm; this.rt.dispose(); this.a.dispose(); this.b.dispose(); };
+  Cinema.prototype.spegni = function () { this.S.ren.toneMapping = this.tm; this.rt.dispose(); this.a.dispose(); this.b.dispose(); if (this.o1) { this.o1.dispose(); this.o2.dispose(); if (this.rt.depthTexture) this.rt.depthTexture.dispose(); } };
   /** Accende la resa «cinema» su questa scena (opz: forza, soglia, esposizione, vignetta, grana). false la spegne. */
   Scena.prototype.cinema = function (opz) {
     if (opz === false) { if (this._post) { this._post.spegni(); this._post = null; } }
