@@ -71,7 +71,7 @@
   Realismo.prototype.libera = function () { var a = this; ['p', 'a', 'b'].forEach(function (k) { if (a[k]) { a[k].dispose(); a[k] = null; } }); };
   function punta(l, c, r, x, y, z, k) { var m = Math.hypot(x, y, z), d = r * 3; l.position.set(c.x + x / m * d, c.y + y / m * d, c.z + z / m * d); l.target.position.copy(c); l.target.updateMatrixWorld(); var o = l.shadow.camera, R = r * k; if (o.right !== R) { o.left = o.bottom = -R; o.right = o.top = R; o.near = r * 0.5; o.far = r * 7; o.updateProjectionMatrix(); } }
   function quanti(o) { var n = 1, C = o.children; for (var i = 0; i < C.length; i++) n += C[i].children.length ? quanti(C[i]) : 1; return n; }
-  Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); };
+  Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); this.piano.visible = this.luce.visible = !this.S.nelVuoto; };
   /** prima di ogni disegno: true se la scena è in luce vera */
   Realismo.prototype.prima = function () {
     this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now();

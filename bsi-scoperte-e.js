@@ -9,7 +9,7 @@
   var BASI = { A: '#7ee787', T: '#ff8f6b', G: '#ffd24a', C: '#7db8ff', U: '#ff8f6b' }, COMP = { A: 'T', T: 'A', G: 'C', C: 'G' };
 
   /* ═══ KREBS ═══ dove finiscono i due carboni dell'acetile. Stato: probabilità di marcatura in C1..C4 dell'ossalacetato */
-  var CIC = [['citrato', 'citrate', 6], ['isocitrato', 'isocitrate', 6], ['α-chetoglutarato', 'α-ketoglutarate', 5], ['succinil-CoA', 'succinyl-CoA', 4], ['succinato', 'succinate', 4], ['fumarato', 'fumarate', 4], ['malato', 'malate', 4], ['ossalacetato', 'oxaloacetate', 4]];
+  var CIC = K.CIC = [['citrato', 'citrate', 6], ['isocitrato', 'isocitrate', 6], ['α-chetoglutarato', 'α-ketoglutarate', 5], ['succinil-CoA', 'succinyl-CoA', 4], ['succinato', 'succinate', 4], ['fumarato', 'fumarate', 4], ['malato', 'malate', 4], ['ossalacetato', 'oxaloacetate', 4]];
   /** un giro: escono i carbossili C1 e C4; il succinato è simmetrico, quindi metà delle molecole torna rovesciata */
   K.giroKrebs = function (o, ac) { var co2 = o[0] + o[3], s = [o[2], o[1], ac[1], ac[0]]; return { co2: co2, o: s.map(function (v, i) { return (v + s[3 - i]) / 2; }) }; };
   M('krebs', 'Hans Krebs', 'biochimica', ['skrebs', 'scentrobiochimica'], ['krebs-johnson'],
@@ -154,7 +154,7 @@
       passo: function (P, dt, s) { var q = P.q, ta = Math.max(0, (s.t % 14) - 3) * 0.09, x0 = 44, w = P.W - 62, i, p = []; fondo(P, '#171628'); for (i = 0; i < 90; i++) { var f = Math.max(0, Math.min(1.1, K.fourierU(s.chi, (i + 0.5) / 90 * PI, ta, s.N))); q.fillStyle = 'rgb(' + Math.round(25 + 230 * Math.min(1, f * 1.5)) + ',' + Math.round(30 + 190 * Math.max(0, f - 0.3)) + ',' + Math.round(90 * (1 - f) + 60 * Math.max(0, f - 0.6)) + ')'; q.fillRect(x0 + w * i / 90, 18, w / 90 + 1, 28); } R(q, x0, 18, w, 28, CO.gr, true); var G = graf(q, [x0, 66, w, P.H * 0.42], [0, PI, -0.2, 1.3], [{ f: function (x) { return s.chi === 'quadra' ? 1 : s.chi === 'triang' ? 1 - Math.abs(2 * x / PI - 1) : x > 0.2 * PI && x < 0.45 * PI ? 1 : 0; }, col: 'rgba(255,255,255,.25)', w: 1.5, n: 260 }, { f: function (x) { return K.fourierU(s.chi, x, ta, s.N); }, col: CO.ac, w: 3, n: 180 }], 'x', t('temperatura', 'temperature')); var y0 = P.H * 0.42 + 100, k = 0; for (var n = 1; n <= s.N && k < 5; n++) { var b = K.fourierB(s.chi, n); if (Math.abs(b) < 0.02) continue; var a = b * Math.exp(-n * n * ta), yy = y0 + (k + 0.5) * (P.H - y0 - 6) / 5; p = []; for (i = 0; i <= 120; i++) p.push([x0 + w * i / 120, yy - a * 22 * Math.sin(n * PI * i / 120)]); L(q, p, ['#ff8f6b', '#ffd24a', '#7ee787', '#7db8ff', '#c4b5fd'][k], 2); T(q, x0 - 8, yy + 4, 'n=' + n, CO.gr, 'right', 11); k++; } } });
 
   /* ═══ LEIBNIZ ═══ */
-  var CUR = [function (x) { return 0.6 + 0.5 * Math.sin(1.4 * x) + 0.12 * x; }, function (x) { return 0.6 * x + 0.5 * (1 - Math.cos(1.4 * x)) / 1.4 + 0.06 * x * x; }];
+  var CUR = K.CUR = [function (x) { return 0.6 + 0.5 * Math.sin(1.4 * x) + 0.12 * x; }, function (x) { return 0.6 * x + 0.5 * (1 - Math.cos(1.4 * x)) / 1.4 + 0.06 * x * x; }];
   K.areaRett = function (b, n) { var s = 0, h = b / n; for (var i = 0; i < n; i++) s += CUR[0]((i + 0.5) * h) * h; return s; }; K.areaVera = CUR[1];
   M('leibniz', 'Gottfried Wilhelm Leibniz', 'matematica', ['smatcalc', 'smatfunz'], ['leibniz-'],
     ['Sommare strisce e misurare pendenze sono operazioni opposte', 'Adding strips and measuring slopes are opposite operations'],
