@@ -29,7 +29,7 @@
 | Esecuzione | 141 banchi in 3 corsie parallele; i banchi sensibili ai tempi eseguiti da soli; ripetuti da soli dopo un fallimento in parallelo: test_farm_ui, test_biolab3d, test_articoli |
 | Ramo | `claude/app-layout-synthesis-features-97UCN` |
 | Albero di lavoro pulito | sì (nessuna modifica non registrata) |
-| Versione applicazione | `bsi-v355` |
+| Versione applicazione | `bsi-v356` |
 | Node.js | `v22.24.0` |
 | Piattaforma | `linux x64` |
 | Chromium | `Google Chrome for Testing 159.0.8154.112` |

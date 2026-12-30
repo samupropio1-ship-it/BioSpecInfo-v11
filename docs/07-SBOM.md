@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v355` |
-| Commit | `6e3962dd00ec8df2448b9da759eb61269b3fabad` |
-| Generato (UTC) | `2026-12-30T02:34:24.948Z` |
+| Versione applicazione | `bsi-v356` |
+| Commit | `f31c450216982b8cc87bfec184b65fb49414b774` |
+| Generato (UTC) | `2026-12-30T04:31:15.863Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -205,10 +205,13 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-unici.js` | 7 kB | Registro delle schede uniche: ogni argomento ha una casa sola, con i rimandi dalle altre sezioni. |
 | `bsi-oltre-testi.js` | 25 kB | Oltre il visibile: previsioni, spiegazioni a tre livelli, limiti e fonti. |
 | `bsi-oltre.js` | 29 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
-| `bsi-film.js` | 41 kB | Film MP4 di ogni animazione, girato fotogramma per fotogramma sul dispositivo, e bagliore delle scene 2D. Offline. |
+| `bsi-film.js` | 50 kB | Film MP4 di ogni animazione, girato fotogramma per fotogramma sul dispositivo, e bagliore delle scene 2D. Offline. |
+| `bsi-film-audio.js` | 12 kB | Suono dei film: musica composta sul dispositivo, commento letto dalla voce dell’app con sottotitoli, file dell’utente; codifica AAC, Opus o ALAC. Offline (salvo la voce ElevenLabs, se configurata). |
+| `bsi-film-lente.js` | 13 kB | Animazioni vecchie ridisegnate alla misura del film e scritte HTML portate nel video. Offline. |
 | `bsi-cinema-base.js` | 18 kB | Cinema cosmico: rendering ad alta gamma, impalcatura delle schede, lettore sicuro di formule. Offline. |
 | `bsi-cinema-pilastri.js` | 15 kB | Pilastri della Creazione: nube in un cubo, luce ultravioletta, erosione. Offline. |
 | `bsi-cinema-buconero.js` | 25 kB | Buco nero costruito a passi, con formule modificabili. Offline. |
+| `bsi-cinema-kerr.js` | 22 kB | Buco nero rotante: raggi di luce seguiti nella soluzione di Kerr, ombra, ergosfera, ultima orbita stabile. Offline. |
 | `bsi-cinema-quasar.js` | 21 kB | Nascita di un quasar in dieci tappe, dalla galassia all’orizzonte. Offline. |
 | `bsi-cinema-galassie.js` | 22 kB | Scontro di quattro galassie con gas e nuove stelle. Offline. |
 | `bsi-scoperte-c.js` | 73 kB | Scoperte simulate: quattordici di fisica. Offline. |
@@ -313,7 +316,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `fa28af2367dcb7d86ae05fb55a603dd1a512b4f7129e015b9cdd1daa32bdf7ef` |
+| `index.html` | `450d9b07f0e9555649b57fcc5e617cc14251e76946b90769a87e3a38631ac911` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -454,10 +457,13 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
-| `bsi-film.js` | `58b97c3bfaf26eafbc41c39a0c47be735929c438ce5458c3e50c5e9ee4a3ac59` |
+| `bsi-film.js` | `ee6df8269ff6aabd025c38edd82adcfc3e019564d6db1d0313751b0d4e90c1f3` |
+| `bsi-film-audio.js` | `7ebf64a033c36a18bf64f4556538b49468a0ba63cdef4ab60b9b1910f784cecb` |
+| `bsi-film-lente.js` | `5eb12db7b57a899900ad272c17eb995e1be1be5f30271637258c24ceaf5b89de` |
 | `bsi-cinema-base.js` | `fc41f2187b1419dae543498654717269116464fdf6459fb5c99ea2bf31bc3dc3` |
 | `bsi-cinema-pilastri.js` | `3ea063ffc637c4dbb351f3c2e051bcb58000b6db7d8f12afc520f7524f8ddfc2` |
-| `bsi-cinema-buconero.js` | `67891f6dfd90389619ee0de4f285e615120f87b5c16039f4c93c95df79071bd5` |
+| `bsi-cinema-buconero.js` | `60577d88ee7656516e134d534245fa542f29eac7949f5721984c6c43a9d3dc8e` |
+| `bsi-cinema-kerr.js` | `454af6d381a6ee800af92de4b757200194ac951500874aa239dc88c878f725fe` |
 | `bsi-cinema-quasar.js` | `f43f5c79905d1b005df79a41df25946c9de341dcba104c395988c5ccbb0bb85b` |
 | `bsi-cinema-galassie.js` | `ff7fd6fedfb1bb531a73c55914892c1408db55dac79a6e1d94ce033eb65daf68` |
 | `bsi-scoperte-c.js` | `5e3930d58ab9599bc1e44304b32fa4cc2042a02a82ff8e96db34811ae96a97a5` |
@@ -552,7 +558,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `d23376fbc5550e6a29dddbe2f6ad8291b8885cd64c1b9ffba4e86f4e939f2509` |
+| `sw.js` | `a8184cdc7491a0baf87bf7f1f243463f510227524d403e1d5bd927bf2d98f3c2` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -612,4 +618,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-30T02:34:24.948Z._
+_Generato il 2026-12-30T04:31:15.863Z._
