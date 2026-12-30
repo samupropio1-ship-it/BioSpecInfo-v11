@@ -329,7 +329,7 @@
     /* (v359) la forma dell'argomento prende il posto della nuvola, poi il nucleo ritorna */
     if (this.sciame) {
       if (this.formaVuole && (this.formaT -= dt) <= 0) { this.formaVuole = null; this.aCasa(); }
-      this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.55 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013; }
+      this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.8 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013 * Math.max(1, oo.scale.x * 1.15); }
       this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = E.scia.visible = fk < 0.5; });
     }
   };
