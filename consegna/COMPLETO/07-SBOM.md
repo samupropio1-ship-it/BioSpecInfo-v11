@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v360` |
-| Commit | `404b18fc102c66a47cf09888387fe09373f09724` |
-| Generato (UTC) | `2026-12-30T16:25:57.319Z` |
+| Versione applicazione | `bsi-v361` |
+| Commit | `f4dd4e185bf9375039f50df9ceaa015f88010af5` |
+| Generato (UTC) | `2026-12-30T19:52:54.683Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -159,7 +159,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-nucleo.js` | 46 kB | Spectra come nucleo olografico a forma di particella: nucleoni, nuvola elettronica dagli orbitali dell'idrogeno, elettroni, guscio esagonale, anelli HUD, stati con transizioni morbide, HUD in DOM, versione 2D. |
 | `bsi-spectra-morfosi.js` | 44 kB | Spectra diventa ciò che spiega: sciame di particelle che prende undici forme calcolate, nel nucleo e a tutto schermo. Offline. |
 | `bsi-spectra-diventa.js` | 79 kB | Spectra diventa ciò che gli chiedi: costruisce la forma da formule, molecole, elementi, cristalli, cielo e simulazioni. Offline. |
-| `bsi-conformeri-dati.js` | 212 kB | Conformazioni 3D delle molecole di Spectra, calcolate con RDKit (ETKDGv3 + MMFF94) da tools/genera-conformeri.py. Offline. |
+| `bsi-conformeri-dati.js` | 213 kB | Conformazioni 3D delle molecole di Spectra, calcolate con RDKit (ETKDGv3 + MMFF94) da tools/genera-conformeri.py. Offline. |
 | `bsi-spectra-leggi.js` | 74 kB | Trenta leggi in movimento per Spectra: doppio pendolo, Ising, Müller–Brown, zeta, lente gravitazionale… calcolate mentre si guardano. Offline. |
 | `bsi-spectra-sezioni.js` | 17 kB | Lo spettacolo 3D di ogni sezione: quali forme prende Spectra. Offline. |
 | `bsi-spectra-cervello3d.js` | 8 kB | Spectra: il cervello tridimensionale in cui si vede la sua memoria. Offline. |
@@ -231,6 +231,8 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-c.js` | 27 kB | Scoperte dei maestri in 3D: chimica, materia e numeri. Offline. |
 | `bsi-vive-maestri3d-d.js` | 45 kB | Scoperte dei maestri in 3D: campi, nuclei e cielo. Offline. |
 | `bsi-vive-maestri3d-e.js` | 59 kB | Scoperte dei maestri in 3D: chimica fisica, vita e matematica. Offline. |
+| `bsi-regia.js` | 4 kB | La regia delle scene «Dal vero»: apertura di camera, resa da film, ombra di contatto. Offline. |
+| `bsi-vive-schemi3d.js` | 33 kB | Resa di sintesi, Hammett, ciclo dell’urea, glicolisi, interazioni, media dei segnali, k-means e memoria in 3D. Offline. |
 | `bsi-vive-maestri3d-f.js` | 14 kB | Einstein, Thorne, Hawking, Fermi e Feynman in 3D. Offline. |
 | `bsi-fonti.js` | 8 kB | Fonti: accanto a ogni DOI la scheda bibliografica dell’archivio, e il registro cercabile. Offline. |
 | `bsi-fonti-dati.js` | 125 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
@@ -309,7 +311,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-numerici.js` | 25 kB | Metodi numerici: zeri, integrazione, EDO, interpolazione con gli ordini misurati. |
 | `bsi-mat-geometria.js` | 27 kB | Geometria analitica e vettori: vettori, rette e piani in 3D, coniche. |
 | `bsi-chi-equilibrio.js` | 28 kB | Equilibrio chimico e Le Chatelier: simulatore cinetico e K(T). |
-| `bsi-lab3d.js` | 72 kB | Laboratorio 3D: superfici, orbitali |ψ|², moti nello spazio, strutture cristalline e piani di Miller, linee di campo (three.js). |
+| `bsi-lab3d.js` | 77 kB | Laboratorio 3D: superfici, orbitali |ψ|², moti nello spazio, strutture cristalline e piani di Miller, linee di campo (three.js). |
 | `bsi-vista-molecole.js` | 8 kB | Qualità e barra dei comandi per tutti i visori molecolari 3Dmol. |
 | `bsi-assistente.js` | 77 kB | Le tre macro-aree Chimica, Fisica e Matematica: assistente in linguaggio naturale con svolgimento e problema inverso, catalogo degli strumenti, livelli. |
 | `bsi-chi-esame.js` | 101 kB | Esame di chimica dalla base all’avanzatissimo: 40 modelli di problema, prove svolte. |
@@ -335,7 +337,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `677c2fa28c09f05bbe98bc2b358f67770cc18dca3c34c6c8f213ba77d7a4d55f` |
+| `index.html` | `8c35ca83be7d2912cccb3eb6178a1395f30f4d1dfe3b6e629d897396ac2fc4b1` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -429,8 +431,8 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-ponte.js` | `ebaec04063667d7925076879826e9693e88a0e683bed052c14218ae4812a2d0c` |
 | `bsi-spectra-nucleo.js` | `8732ac5b812717288d88b23c46c795ecef8ce9a04b1f9637262e685bd7842bc4` |
 | `bsi-spectra-morfosi.js` | `3da503b46ec9c57bbe69a1daeeb551b4d38804f0da4f8f0cf329e745a8efdbe4` |
-| `bsi-spectra-diventa.js` | `667ff586806b9fc142d1b5110b70004edb6d67ad145b3a196ae26d1780332b5a` |
-| `bsi-conformeri-dati.js` | `4ccff046f62de63ab84dede37d2a2de60c11aaeeb9105fed0c4336d10245d6ed` |
+| `bsi-spectra-diventa.js` | `fda766c7dc908ede033d29ca8c330f6751b4e39a07ec9721aa9500d408dba540` |
+| `bsi-conformeri-dati.js` | `219c9e7192ab8d7c544b4bd3c49a0a8569bc4beca6a9269eaf64c570b84e85c8` |
 | `bsi-spectra-leggi.js` | `85a7dedb121a666d67715d0e6e50a1531d800156d90b3cbb370dca18f1a4b9dc` |
 | `bsi-spectra-sezioni.js` | `4a42bc06cd8058154ba3a8937908257eff3529c84c14dad78a4faa1922132685` |
 | `bsi-spectra-cervello3d.js` | `5669f21e24c0e99e8922562b5a87e4e48d60206e253f35dadb5fe7aff002d8ed` |
@@ -496,12 +498,14 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-a.js` | `b387a36cf9db1cd11163db9c54b8341623cc6fc586c5b9980383d28d9e111fb4` |
 | `bsi-vive-b.js` | `05225ca4c901d32a77b16d7736c611ab41ae0b73db12182c91e4316a6f2e5b98` |
 | `bsi-vive-teoria.js` | `3e140d75b2cd500e244b6c620e68a57e183fe243fb38c0851f36fe5927bd4f26` |
-| `bsi-vive-3d.js` | `ea7ab8218191f9ac36a91f7f111c26bca9becc90e1816562fafb4709f9c33f9b` |
+| `bsi-vive-3d.js` | `e086f1686930f4658d379f8ced37ae54a013f461da06864f96d6a5483bcf7d34` |
 | `bsi-vive-maestri3d.js` | `4bc0ffcdb6b052fb3e028f27b8c96ae1ab72e235fa85cdf24ce3826e0ef94dfc` |
 | `bsi-vive-maestri3d-b.js` | `76d736d630e54d8211670720c6d5f035614b3b2936483905af0a016000c338af` |
 | `bsi-vive-maestri3d-c.js` | `e516ad17c41267efeb8f7239eae83b9f2c39819f38a14e9e782a8d13f5e1ed29` |
 | `bsi-vive-maestri3d-d.js` | `e0120f606a097729fe97c637f3091775cd0db2695efd9d478cdac85a09e86b4b` |
 | `bsi-vive-maestri3d-e.js` | `42c2aaea2c6aa8b498d24f085d26bb329a81939d77d635df283cbdd7dae767e8` |
+| `bsi-regia.js` | `1ece93eff64d981987e17b13355c06059d260f7cac18789bbdb69a4febe85363` |
+| `bsi-vive-schemi3d.js` | `12ddc0099d29fefb177a33a7a3431aefb74abbddec597e91dc54632d25e372b8` |
 | `bsi-vive-maestri3d-f.js` | `23f4b3b692951cdb2f601c34a049c9cd19bbe5ef6b0831f14137376f827f5f4a` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
 | `bsi-fonti-dati.js` | `4e78f444ebdf59eaaebd45a538ccc0509f97ba0818e6032f877d9d42ef043180` |
@@ -580,7 +584,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-numerici.js` | `f23ae51418c23231f78bd7915a4ca2c5ffe4e5cf8e09c107bd4e3ee08d40dcdd` |
 | `bsi-mat-geometria.js` | `2f775d6d74b3573d89eecf4e57bee00604654d72fd979491f2715e12496bfaef` |
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
-| `bsi-lab3d.js` | `e617dd03cf6594446b08b06de8dbbe72ad9b86b880962d7652db666de10e01ae` |
+| `bsi-lab3d.js` | `6ae331d6ba26b8ede4cbc6d1b0c2eb9a7b6546db17ff7543f4e6747d40524c8c` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
 | `bsi-assistente.js` | `f88ab1965ad1e059ca7f3ae51cbf23fa1c4e5e5de52a1da4698150f14b95dbb5` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
@@ -596,7 +600,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `a39b75f7d50a9cc023c41471aafb54ea53ae9eef9f551dbcd2ef4ca0a3e511d6` |
+| `sw.js` | `a27a6bc286661847f02cf19b48d794f88b2442311b22b66cd9c2c659a2bea773` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -656,4 +660,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-30T16:25:57.319Z._
+_Generato il 2026-12-30T19:52:54.683Z._

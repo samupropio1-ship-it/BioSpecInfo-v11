@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v361] — 2026-12-30
+
+### 🎬 Le scene «Dal vero» diventano cinema
+- **Ombra di contatto anche in movimento**: dove due cose si toccano la luce diffusa manca, e ora si vede. È tarata sul conto esatto di una sfera
+  posata su un piano, 1 − (R/d)³.
+- **Bagliore e tono da pellicola** in tutte le 132 scene, sui dispositivi con una scheda grafica vera e fuori dal Risparmio.
+- **Regia**: la camera entra in scena, si posa sul soggetto e ondeggia appena. Al primo tocco, alla rotellina o a un tasto lascia i comandi; con «riduci
+  movimento» sta ferma, durante un film non interferisce.
+- Se il dispositivo fatica, la scena toglie da sola prima l'ombra, poi la resa.
+
+### 🧊 Le ultime otto scene piatte ora sono in 3D
+- **Rese** (convergente e in fila, con i cilindri che si riempiono), **Hammett**, **ciclo dell'urea** con le molecole vere e la membrana del mitocondrio al
+  posto giusto, **glicolisi e gluconeogenesi** su due rampe che non si incontrano, **interazione fra farmaci**, **media delle scansioni NMR**, **k-means**, **curva
+  dell'oblio**. I numeri mostrati sono quelli del modello di ogni scena.
+- Due conformazioni in più: argininosuccinato e carbammilfosfato.
+
+---
 ## [bsi-v360] — 2026-12-30
 
 ### ✨ Ogni sezione ha il suo spettacolo 3D
