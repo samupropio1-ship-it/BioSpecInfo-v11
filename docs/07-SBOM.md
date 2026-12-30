@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v360` |
-| Commit | `632374c9b130f6ef62b5b2af5db82cd5fdb9ce15` |
-| Generato (UTC) | `2026-12-30T14:42:51.483Z` |
+| Commit | `404b18fc102c66a47cf09888387fe09373f09724` |
+| Generato (UTC) | `2026-12-30T16:25:57.319Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -227,7 +227,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-teoria.js` | 63 kB | Sezioni in movimento: teoria, formule e calcolo svolto passo per passo, confrontato con il modello. Offline. |
 | `bsi-vive-3d.js` | 64 kB | Sezioni in movimento: le stesse simulazioni viste in 3D con luci da studio. Offline. |
 | `bsi-vive-maestri3d.js` | 25 kB | Sezioni in movimento: le scoperte dei maestri viste in 3D con luci da studio. Offline. |
-| `bsi-vive-maestri3d-b.js` | 30 kB | Scoperte dei maestri in 3D: fisica classica e dei quanti. Offline. |
+| `bsi-vive-maestri3d-b.js` | 31 kB | Scoperte dei maestri in 3D: fisica classica e dei quanti. Offline. |
 | `bsi-vive-maestri3d-c.js` | 27 kB | Scoperte dei maestri in 3D: chimica, materia e numeri. Offline. |
 | `bsi-vive-maestri3d-d.js` | 45 kB | Scoperte dei maestri in 3D: campi, nuclei e cielo. Offline. |
 | `bsi-vive-maestri3d-e.js` | 59 kB | Scoperte dei maestri in 3D: chimica fisica, vita e matematica. Offline. |
@@ -469,7 +469,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corsi.js` | `59618b267d923a9485e6c4a265864f0155e630fb7352e5989cafa1aa0f76e460` |
 | `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
 | `bsi-maestri.js` | `86b1e6bd545c87b02d096d528413162e17fd0833dcc5c9b26a65cbeb63635295` |
-| `bsi-scoperte-a.js` | `b5b5cf92e146009fd518a898343f34c12dc63af6028c52343db4c25da4704010` |
+| `bsi-scoperte-a.js` | `f0d6ae92632c095d5d5bba8868c267ff07332ec28b4f57fd34d8c8b49bad5e82` |
 | `bsi-scoperte-b.js` | `a5b04e7a3dd2287bb37dce0c13a572aa10f3cd9610865a5b119b87076e843284` |
 | `bsi-scoperte-testi.js` | `5970e6f405a06d232c3bb1b5d8089d48cf6bcc19cb0cd6f9bc45d5c5609b53b6` |
 | `bsi-oltre-scene.js` | `71b63773049f03fb51181dac8fe0d08a42c01d83f3953d6019e993b9df264b3b` |
@@ -498,7 +498,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-teoria.js` | `3e140d75b2cd500e244b6c620e68a57e183fe243fb38c0851f36fe5927bd4f26` |
 | `bsi-vive-3d.js` | `ea7ab8218191f9ac36a91f7f111c26bca9becc90e1816562fafb4709f9c33f9b` |
 | `bsi-vive-maestri3d.js` | `4bc0ffcdb6b052fb3e028f27b8c96ae1ab72e235fa85cdf24ce3826e0ef94dfc` |
-| `bsi-vive-maestri3d-b.js` | `891ee7144d24d7ca5bf88db99be58aba6b75734be0f697731a36a8c91fe91ee6` |
+| `bsi-vive-maestri3d-b.js` | `76d736d630e54d8211670720c6d5f035614b3b2936483905af0a016000c338af` |
 | `bsi-vive-maestri3d-c.js` | `e516ad17c41267efeb8f7239eae83b9f2c39819f38a14e9e782a8d13f5e1ed29` |
 | `bsi-vive-maestri3d-d.js` | `e0120f606a097729fe97c637f3091775cd0db2695efd9d478cdac85a09e86b4b` |
 | `bsi-vive-maestri3d-e.js` | `42c2aaea2c6aa8b498d24f085d26bb329a81939d77d635df283cbdd7dae767e8` |
@@ -656,4 +656,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-30T14:42:51.483Z._
+_Generato il 2026-12-30T16:25:57.319Z._
