@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v357` |
-| Commit | `de88d274dd65f7d1503bfb246f1d9c928a4f49df` |
-| Generato (UTC) | `2026-12-30T08:45:42.909Z` |
+| Versione applicazione | `bsi-v358` |
+| Commit | `f5ed34f9d02dedce31f850eb26f7cf3351e3fac5` |
+| Generato (UTC) | `2026-12-30T10:12:20.014Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -157,7 +157,8 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fis-scene3d.js` | 35 kB | Scene fisiche 3D: H₂ nella curva di Morse con moto esatto e nuvola σg, magnetosfera di Dungey con magnetopausa di Shue e ovali aurorali calcolati, reticolo elastico di Kelvin. |
 | `bsi-spectra-ponte.js` | 21 kB | Ponte WebSocket con Spectra Prime (spectra_core): telemetria della scena 3D, comandi load/update/toggle_layer/focus, risposte e direttive all'avatar. |
 | `bsi-spectra-nucleo.js` | 44 kB | Spectra come nucleo olografico a forma di particella: nucleoni, nuvola elettronica dagli orbitali dell'idrogeno, elettroni, guscio esagonale, anelli HUD, stati con transizioni morbide, HUD in DOM, versione 2D. |
-| `bsi-spectra-cervello.js` | 16 kB | La rete neurale di Spectra disegnata come un cervello: regioni con i ricordi veri, quote, sinapsi, stato interno. |
+| `bsi-spectra-cervello3d.js` | 8 kB | Spectra: il cervello tridimensionale in cui si vede la sua memoria. Offline. |
+| `bsi-spectra-cervello.js` | 18 kB | La rete neurale di Spectra disegnata come un cervello: regioni con i ricordi veri, quote, sinapsi, stato interno. |
 | `bsi-cosmo-core.js` | 16 kB | Simulazioni cosmiche: motore comune (timeline cinematica, HUD, didascalie, 9:16, registrazione webm). |
 | `bsi-cosmo-h2.js` | 16 kB | H₂: Morse sui dati misurati, moto esatto, nuvola LCAO campionata esattamente, legame che si rompe. |
 | `bsi-cosmo-geodetiche.js` | 14 kB | Geodetiche nulle di Schwarzschild con RK4, ΔE/E calcolato, cielo deformato dall'equazione della lente. |
@@ -218,7 +219,12 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-scoperte-d.js` | 91 kB | Scoperte simulate: astronomia e chimica. Offline. |
 | `bsi-vive-a.js` | 43 kB | Sezioni in movimento: scene calcolate di chimica e analitica. Offline. |
 | `bsi-vive-b.js` | 79 kB | Sezioni in movimento: scene calcolate di biochimica, farmacologia, spettri, laboratorio e studio. Offline. |
-| `bsi-vive.js` | 12 kB | Tasto «Animazione» nelle sezioni e catalogo di tutte le scene. Offline. |
+| `bsi-vive-teoria.js` | 63 kB | Sezioni in movimento: teoria, formule e calcolo svolto passo per passo, confrontato con il modello. Offline. |
+| `bsi-vive-3d.js` | 54 kB | Sezioni in movimento: le stesse simulazioni viste in 3D con luci da studio. Offline. |
+| `bsi-vive-maestri3d.js` | 25 kB | Sezioni in movimento: le scoperte dei maestri viste in 3D con luci da studio. Offline. |
+| `bsi-fonti.js` | 8 kB | Fonti: accanto a ogni DOI la scheda bibliografica dell’archivio, e il registro cercabile. Offline. |
+| `bsi-fonti-dati.js` | 122 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
+| `bsi-vive.js` | 13 kB | Tasto «Animazione» nelle sezioni e catalogo di tutte le scene. Offline. |
 | `bsi-scoperte-e.js` | 91 kB | Scoperte simulate: biochimica e matematica. Offline. |
 | `bsi-ricerca-fonti.js` | 54 kB | Ricerca con fonti: rassegne di frasi citate alla lettera da Europe PMC e Crossref. |
 | `bsi-scoperte.js` | 14 kB | Sezione «I maestri» e pulsanti che aprono le scoperte simulate nelle altre sezioni. Offline. |
@@ -319,7 +325,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `366ba11bd9bd081e16b5cf25b5094e9fea738d94ee2b3b0daac6e00e8888f3e9` |
+| `index.html` | `2773ca2bc61ad23e47689bd8f4581d4d146cebabe05d1db60aab807301f43d55` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -412,7 +418,8 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fis-scene3d.js` | `4dcd08819cb31844b361a494eae03010fdc075a1aa49ad19e05212aeba29e4c2` |
 | `bsi-spectra-ponte.js` | `ebaec04063667d7925076879826e9693e88a0e683bed052c14218ae4812a2d0c` |
 | `bsi-spectra-nucleo.js` | `edf6e8b86124d23b3eb857795dbe72f238a864d87cbf34422a58df5b6213d942` |
-| `bsi-spectra-cervello.js` | `63256150f3f8d592b3e807dfbd49f204ede84946cad1d768c0ad895503df0ba7` |
+| `bsi-spectra-cervello3d.js` | `68c1686cfaf60bc7d3337f60556b405e20f35060aa5c069bb576d49081968fe2` |
+| `bsi-spectra-cervello.js` | `9702806d7abb417089112667ca3930672d10c6d6cae167a1b30144d43ee39a72` |
 | `bsi-cosmo-core.js` | `47894f1a6f592477196878a3122fef69a58cc72695b60e874392a828da1368b3` |
 | `bsi-cosmo-h2.js` | `e4b6605e11026675df475965a527631a45b21873037acaae88428e058c802334` |
 | `bsi-cosmo-geodetiche.js` | `a323203ca25552aa9cc37f823d195a5c5409281cff64d1339df0bb2ff1d353f6` |
@@ -444,9 +451,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-dispense-vive.js` | `cd9b0d870d5d0faa5ea35af04746a4cbc177f1e340a076a9b81b2ebbdac9fff3` |
 | `bsi-dispense-campi.js` | `2c8b75c11f09c4f81e3c2350158ccd39a586459752a9defc45b2a053318ccff9` |
 | `bsi-corsi-dati.js` | `35c249f068b7b721de333bca107a1635c41180559e74e03a793b806008f95fe5` |
-| `bsi-corsi.js` | `3e579889bbdc66d2156200faa3247a26947be21b996b372e5cad7afd8e670da9` |
+| `bsi-corsi.js` | `59618b267d923a9485e6c4a265864f0155e630fb7352e5989cafa1aa0f76e460` |
 | `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
-| `bsi-maestri.js` | `c9e06991c868628ca3ccb2913a438b7702f5e95fd9fd5b28e86eadaf5d769ed8` |
+| `bsi-maestri.js` | `86b1e6bd545c87b02d096d528413162e17fd0833dcc5c9b26a65cbeb63635295` |
 | `bsi-scoperte-a.js` | `530b7ab0dbebe99bf4991a3e389d83f50e7b25d7e9bb014904e1097c234a2619` |
 | `bsi-scoperte-b.js` | `319d6fbe593638a454219cc36a42e1bf4eb40197eafa5185037ebd2c7d3a1e94` |
 | `bsi-scoperte-testi.js` | `5970e6f405a06d232c3bb1b5d8089d48cf6bcc19cb0cd6f9bc45d5c5609b53b6` |
@@ -459,11 +466,11 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-ultra3d-vero.js` | `0ccdca026d6d72709cd8598b5f7f27184db6b55936066b62af6f38fc832b98e5` |
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
-| `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
+| `bsi-oltre.js` | `7cd5b50708307edc2b23cc5a9f46d07302445786ddc704f3cf1a08146a578b1f` |
 | `bsi-film.js` | `ee6df8269ff6aabd025c38edd82adcfc3e019564d6db1d0313751b0d4e90c1f3` |
 | `bsi-film-audio.js` | `7ebf64a033c36a18bf64f4556538b49468a0ba63cdef4ab60b9b1910f784cecb` |
 | `bsi-film-lente.js` | `5eb12db7b57a899900ad272c17eb995e1be1be5f30271637258c24ceaf5b89de` |
-| `bsi-cinema-base.js` | `fc41f2187b1419dae543498654717269116464fdf6459fb5c99ea2bf31bc3dc3` |
+| `bsi-cinema-base.js` | `9a3caa06439c731bbf65b3c48ad80aa60fffe05a444e20de7a18310c0b892a40` |
 | `bsi-cinema-pilastri.js` | `3ea063ffc637c4dbb351f3c2e051bcb58000b6db7d8f12afc520f7524f8ddfc2` |
 | `bsi-cinema-buconero.js` | `60577d88ee7656516e134d534245fa542f29eac7949f5721984c6c43a9d3dc8e` |
 | `bsi-cinema-kerr.js` | `454af6d381a6ee800af92de4b757200194ac951500874aa239dc88c878f725fe` |
@@ -471,12 +478,17 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-cinema-galassie.js` | `ff7fd6fedfb1bb531a73c55914892c1408db55dac79a6e1d94ce033eb65daf68` |
 | `bsi-scoperte-c.js` | `5e3930d58ab9599bc1e44304b32fa4cc2042a02a82ff8e96db34811ae96a97a5` |
 | `bsi-scoperte-d.js` | `1c90ee6fcd23d834ceee1baa1b0afbb849c463e3656f12b6ab3d11aa408a2b49` |
-| `bsi-vive-a.js` | `a558ff1c1e0026283314a627412cd576891ffe900f9fb43cf078bb5f3db18df1` |
-| `bsi-vive-b.js` | `d198ee58c71bbb0c151aeb28818cc91f2bee7bea1d411b61e7e26ae3f7a78317` |
-| `bsi-vive.js` | `bb2060441b53abbb0c5cc9bbe343e3779086f7dcecde4fd5c9f46a21853247bb` |
+| `bsi-vive-a.js` | `b387a36cf9db1cd11163db9c54b8341623cc6fc586c5b9980383d28d9e111fb4` |
+| `bsi-vive-b.js` | `05225ca4c901d32a77b16d7736c611ab41ae0b73db12182c91e4316a6f2e5b98` |
+| `bsi-vive-teoria.js` | `3e140d75b2cd500e244b6c620e68a57e183fe243fb38c0851f36fe5927bd4f26` |
+| `bsi-vive-3d.js` | `0d340ee4615c7b68802358ef180de9adfeb1e48d0ea7663083dd4a8600322078` |
+| `bsi-vive-maestri3d.js` | `4bc0ffcdb6b052fb3e028f27b8c96ae1ab72e235fa85cdf24ce3826e0ef94dfc` |
+| `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
+| `bsi-fonti-dati.js` | `e22b97f0e570fe07e36af2cb7f60da958c2e1cc3048b4061e4b1fe80fa750e06` |
+| `bsi-vive.js` | `fb0f761c3244554262b1141de92b22f84beb9839301d35057a21c18dc81093f8` |
 | `bsi-scoperte-e.js` | `0ad32e88271ccfd9004fa71aeddb7214bf7094072906275e8141f09b3b8c3705` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
-| `bsi-scoperte.js` | `038df671922cbc594780c9f53bec4fb0a1b5f9098845062f21c616f84fc1d150` |
+| `bsi-scoperte.js` | `d09d2f9638436ad0516d633a9e15a88683a2e1cdc34ac1e725e02fd5ce9c4de0` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
@@ -485,7 +497,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-emf.js` | `4124ab682f2d4ab0b2c3f8d5f5931d235f7b5ea435a8fe3a620af6b9627c9182` |
 | `bsi-slide.js` | `a922ecaece8c2c7ed700c4280685194257919f18da5afc8c063495aa6cf7ee6e` |
 | `bsi-grafia.js` | `62c57e6ff0fcf4ac46e810d4e1b21658f146f46ad2e276728c331f9c2575e63d` |
-| `bsi-chembl.js` | `522f38c2b5cbd0a4a38026f768f7c93c18e27ddf9da00426264839494a5010c0` |
+| `bsi-chembl.js` | `f89f0977fd599c3399f1b739e76b7fe242d07f37f4f6583de38dae722ba64d82` |
 | `bsi-universo.js` | `98b8183d2cc601d2ae1c5eb26423eb33e36be77cf88a09b5e665d21ffbdcac31` |
 | `bsi-lab-reazioni.js` | `8df83ac95886132159da4a7a11400cb5705bd2e95edbe9e063b505eb0934326f` |
 | `bsi-astro-spaccato.js` | `0a985ea82c1076212e287133513493317f3fcbeed953b6a55c220c58b549db21` |
@@ -564,7 +576,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `caa41bd4d76933ae8f931dd25289e6310cb3c95972feafb0dd7a95b7b93335b0` |
+| `sw.js` | `e72342cbf9d78494810e1a8974451a92fed23597f9a866c4aace19d20fb845e2` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -624,4 +636,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-30T08:45:42.909Z._
+_Generato il 2026-12-30T10:12:20.014Z._
