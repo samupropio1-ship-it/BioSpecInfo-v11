@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**162 benches**, grouped by what they demonstrate.
+**163 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -339,6 +339,8 @@ existed before v238.
 **`test_maestri3d` (v359).** The masters' discoveries for real: each one has its 3D scene; with sliders at their extremes and at random and every button pressed the scene keeps running, every coordinate stays a number and the picture changes. It does not prove that the instruments resemble the historical ones.
 
 **`test_spectra_morfosi` (v359).** Spectra's shapes against their law: pitch, diameter and right-handedness of DNA, benzene, the Schwarzschild surface, dipole lines, mean values of the 3d z² orbital; words call the right shape; the core returns; full screen on a simulated phone, keyboard, reduced motion; Kepler orbits inside the panel.
+
+**`test_spectra_sezioni` (v360).** Thirty laws by the numbers: double-pendulum energy, Ising magnetisation against Onsager, Müller–Brown minima and saddle, ten zeros of ζ, 367 primes, catenoid–helicoid isometry, an elliptic-curve group, lens, transit, cycloid, Bateman, ⟨r²⟩ = 6Dt, equilibrium, SVD. Then the 244 sections: each has its show, every entry is recognised, at least two shapes; on a phone the button, next, pause, five flights, closing.
 
 **`test_spectra_diventa` (v359).** Spectra becomes what is asked: 34 IT/EN requests to the right type, long sentences and broken texts; molecular formulas against ChEMBL, shells, nearest neighbours, planetary tilt, Kepler periods, i → i+4 bonds, surface height against the formula; every element, crystal, constellation, planet and 3D simulation becomes particles with finite coordinates; closing leaves nothing behind. It does not judge how recognisable a shape is by eye.
 

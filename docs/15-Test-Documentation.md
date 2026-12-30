@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**162 banchi**, raggruppati per ciò che dimostrano.
+**163 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -353,6 +353,8 @@ controlli già presenti prima della v238.
 **`test_maestri3d` (v359).** Le scoperte dei maestri dal vero: ognuna ha la scena 3D; con i cursori agli estremi e a caso e con ogni pulsante premuto la scena continua a girare, ogni coordinata resta un numero e l'immagine cambia. Non prova che gli apparecchi somiglino a quelli storici.
 
 **`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
+
+**`test_spectra_sezioni` (v360).** Trenta leggi coi numeri: energia del doppio pendolo, magnetizzazione di Ising contro Onsager, minimi e sella di Müller–Brown, dieci zeri di ζ, 367 primi, isometria catenoide–elicoide, gruppo di una curva ellittica, lente, transito, cicloide, Bateman, ⟨r²⟩ = 6Dt, equilibrio, SVD. Poi le 244 sezioni: tutte hanno lo spettacolo, ogni voce si riconosce, almeno due forme; sul telefono tasto, avanti, pausa, cinque voli, chiusura.
 
 **`test_spectra_diventa` (v359).** Spectra diventa ciò che gli si chiede: 34 richieste IT/EN al tipo giusto, frasi lunghe e testi rotti; formule brute contro ChEMBL, gusci, primi vicini, inclinazione dei pianeti, periodi di Keplero, legami i → i+4, altezza della superficie contro la formula; ogni elemento, cristallo, costellazione, pianeta e simulazione 3D diventa particelle con coordinate finite; chiusura senza residui. Non giudica quanto la forma sia riconoscibile a occhio.
 

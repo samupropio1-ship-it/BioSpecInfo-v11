@@ -7,6 +7,22 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v360] — 2026-12-30
+
+### ✨ Ogni sezione ha il suo spettacolo 3D
+- In **tutte le 244 sezioni** c'è «✨ Spectra 3D»: Spectra diventa, una dopo l'altra, le cose di cui parla quella sezione (molecole, elementi, cristalli,
+  leggi in movimento, simulazioni), con teoria, formula e fonte. Avanti, indietro, pausa; si può chiedere anche «diventa la sezione Teoria del caos».
+- **Trenta leggi vive**, calcolate mentre si guardano: doppio pendolo, pendolo di Foucault, Ising, flusso attorno a un cilindro, tamburo, calore,
+  Müller–Brown, moto browniano, Galton, Bloch, grafene, catenoide ed elicoide, pseudosfera, √z, zeta di Riemann, primi, grafi, SVD, curve ellittiche,
+  sasso-carta-forbici, lente gravitazionale, transito, spirale di Parker, onda elettromagnetica, RLC, brachistocrona, farmaco, equilibrio, trave, volta celeste.
+- Cinque modi di trasformarsi, secondo la materia: a mattoni la chimica, a elica la vita, a scoppio il cielo, a onda la matematica, a vortice il resto.
+- 50 molecole in più (glicolisi, ciclo di Krebs, ATP, vitamine, lipidi), struttura confrontata una per una con ChEMBL.
+
+### ⌬ Molecole con la forma calcolata
+- Le molecole si vedono in una conformazione calcolata con RDKit (ETKDGv3 e campo di forze MMFF94): catene distese, anelli a sedia. È una delle forme
+  possibili nel vuoto, non un cristallo misurato. Dove il calcolo non arriva resta il motore interno, che ora distende le catene.
+
+---
 ## [bsi-v359] — 2026-12-30
 
 ### 🪄 Spectra diventa ciò che gli chiedi
