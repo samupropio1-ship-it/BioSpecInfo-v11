@@ -7,6 +7,18 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v357] — 2026-12-30
+
+### 🎬 Ogni sezione in movimento
+- Tasto **«🎬 Animazione»** accanto a «Teoria» in ogni sezione di scienza. Restano senza solo gli strumenti: lingua, note, file, statistiche d'uso.
+- **30 scene nuove**, tutte calcolate, per le sezioni che ne erano prive: titolazione goccia a goccia, tampone, specie al variare del pH, taratura
+  fotone per fotone, dal ghiaccio al vapore, geometrie che si trovano da sole, simmetria, cristallo di sale, sintesi lineare o convergente, Hammett,
+  elettroforesi, β-ossidazione, pentosi, urea, gluconeogenesi, terpeni, compressa, interazioni, vaso che si restringe, globulo rosso, vapori
+  infiammabili, vibrazioni della CO₂, coloranti, tempo di volo, NOE, media dei segnali, olio o acqua, k-medie, diluizioni, ripasso.
+- **Nessun doppione:** dove una scoperta dei Maestri era già adatta si apre quella. Un **catalogo** con ricerca le raccoglie tutte.
+- Ogni scena ha valori in tempo reale, cursori, fonte, e può diventare un film con musica o commento.
+
+---
 ## [bsi-v356] — 2026-12-30
 
 ### 🔊 I film hanno il suono

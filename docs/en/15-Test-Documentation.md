@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**156 benches**, grouped by what they demonstrate.
+**157 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -331,6 +331,8 @@ existed before v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_vive` (v357).** Sections in motion: the scenes' calculations against known values (Thomson problem energies, Madelung constant, isoelectric points, CO₂ isotopes, NOE limits) or a second method; no section forgotten and no dangling links; every scene mounted in both languages with sliders at their limits; the button tried on a simulated phone.
 
 **`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched. Since v356: the sound reopened and decoded, the ALAC block read back bit by bit, the voice above the music, subtitles in order; the lens compared pixel by pixel with a real canvas at double size and removed without a trace; HTML labels in the film.
 

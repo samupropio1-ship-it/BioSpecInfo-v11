@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**156 banchi**, raggruppati per ciò che dimostrano.
+**157 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -345,6 +345,8 @@ controlli già presenti prima della v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_vive` (v357).** Le sezioni in movimento: i conti delle scene contro valori noti (energie del problema di Thomson, costante di Madelung, punti isoelettrici, isotopi della CO₂, limiti dell'NOE) o contro un secondo metodo; nessuna sezione dimenticata né rimandi a vuoto; ogni scena montata nelle due lingue, con i cursori agli estremi; il tasto provato su un telefono simulato.
 
 **`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, animazioni con un ciclo proprio guidate dall'orologio del film, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena. Dalla v356: il suono riaperto e decodificato, il blocco ALAC riletto bit per bit, la voce sopra la musica, i sottotitoli in ordine; la lente confrontata pixel per pixel con una tela vera a doppia misura e tolta senza lasciare traccia; le scritte HTML nel film.
 

@@ -1027,6 +1027,14 @@ a = 0.998 is Thorne's (1974, doi:10.1086/152991). **Declared simplifications:** 
 gas texture is noise, not a magnetohydrodynamic simulation; colours use star-like temperatures so they can be seen; on the graphics card the
 integration step is coarser than in the bench.
 
+### Sections in motion (v357)
+
+The 30 scenes in `bsi-vive-a.js` and `bsi-vive-b.js` solve the section's model at every frame; the source is written under each one. `test_vive`
+compares them with known values: minimum energies of the Thomson problem from 4 to 8 charges, Madelung 1.7476 for NaCl, 106 ATP from palmitate,
+¹³CO₂ bands predicted at 2282 and 648 cm⁻¹ (measured 2283.5 and 648.5). **Simplifications declared in the notes:** flash points from
+Clausius–Clapeyron, within about ten degrees of the table; dyes with the free-electron model and no end corrections; an isolated vessel, without
+arteriolar compensation; an exponential forgetting curve; one-compartment pharmacokinetics, for study only.
+
 ## Simulated discoveries (v345)
 
 The scenes in `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (the last 51 added in v354) solve the card's equation at every frame. Results are compared by the

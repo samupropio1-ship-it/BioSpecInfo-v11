@@ -1090,6 +1090,14 @@ Teukolsky (1972, doi:10.1086/151796); il limite a = 0,998 è di Thorne (1974, do
 infinitamente sottile, con la legge di temperatura newtoniana; la trama del gas è un rumore, non una simulazione magnetoidrodinamica; i colori usano
 temperature da stella perché si vedano; nella scheda grafica il passo d'integrazione è più grosso che nel banco.
 
+### Sezioni in movimento (v357)
+
+Le 30 scene di `bsi-vive-a.js` e `bsi-vive-b.js` risolvono il modello della sezione a ogni fotogramma; la fonte è scritta sotto ciascuna.
+`test_vive` le confronta con valori noti: energie minime del problema di Thomson da 4 a 8 cariche, Madelung 1,7476 per NaCl, 106 ATP dal
+palmitato, bande della ¹³CO₂ previste a 2282 e 648 cm⁻¹ (misurate 2283,5 e 648,5). **Semplificazioni dichiarate nelle note:** punti di
+infiammabilità da Clausius–Clapeyron, entro una decina di gradi dalla tabella; coloranti con l'elettrone libero senza correzioni alle estremità;
+vaso isolato, senza il compenso delle arteriole; curva dell'oblio esponenziale; farmacocinetica a un compartimento, solo per studio.
+
 ## Le scoperte simulate (v345)
 
 Le scene di `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (le ultime 51 aggiunte nella v354) risolvono l'equazione della scheda a ogni fotogramma. I risultati sono
