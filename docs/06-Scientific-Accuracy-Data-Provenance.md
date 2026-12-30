@@ -1094,9 +1094,42 @@ temperature da stella perché si vedano; nella scheda grafica il passo d'integra
 
 Le 30 scene di `bsi-vive-a.js` e `bsi-vive-b.js` risolvono il modello della sezione a ogni fotogramma; la fonte è scritta sotto ciascuna.
 `test_vive` le confronta con valori noti: energie minime del problema di Thomson da 4 a 8 cariche, Madelung 1,7476 per NaCl, 106 ATP dal
-palmitato, bande della ¹³CO₂ previste a 2282 e 648 cm⁻¹ (misurate 2283,5 e 648,5). **Semplificazioni dichiarate nelle note:** punti di
+palmitato, bande della ¹³CO₂ previste a 2282 e 648 cm⁻¹ (solo previsione: vedi il registro qui sotto). **Semplificazioni dichiarate nelle note:** punti di
 infiammabilità da Clausius–Clapeyron, entro una decina di gradi dalla tabella; coloranti con l'elettrone libero senza correzioni alle estremità;
 vaso isolato, senza il compenso delle arteriole; curva dell'oblio esponenziale; farmacocinetica a un compartimento, solo per studio.
+
+### Registro delle verifiche (v358)
+
+Dati delle scene riscontrati uno per uno il 30 dicembre 2026. «Confermato» vuol dire che la fonte indicata riporta quel numero, non che un
+docente l'abbia validato. Non è un controllo «su tutti i siti»: sono i valori tabulati che le scene usano. Un dato senza conferma si toglie.
+
+| Dato | Nell'app | Nella fonte | Fonte | Esito |
+|---|---|---|---|---|
+| Etanolo, temperatura di infiammabilità | 13 °C | 55 °F (13 °C) | NIOSH npgd0262; OSHA 1034 | confermato |
+| Etanolo, limiti di infiammabilità | 3,3–19% | 3,3–19% | NIOSH npgd0262; OSHA 1034 | confermato |
+| Acetone, infiammabilità e limiti | −18 °C; 2,5–12,8% | 0 °F (−18 °C); 2,5–12,8% | OSHA | confermato, una sola fonte |
+| Toluene, infiammabilità e limiti | 4 °C; 1,1–7,1% | 40 °F (4 °C); 1,1–7,1% | OSHA 89 (CAMEO: 1,27%) | le fonti differono poco: scritto |
+| NaCl, energia reticolare | 753 kJ/mol (Born–Landé) | 786–790 kJ/mol | Wikipedia; LibreTexts (769) | è un modello: scarto dichiarato |
+| NaCl, costante di Madelung | 1,74756 | 1,7476 | Wikipedia; calcolo | confermato |
+| Acqua, calore di fusione | 334 J/g | 6,01 kJ/mol = 334 J/g | UT Austin CH302; Wikipedia | confermato |
+| Acqua, calore di vaporizzazione | 2257 J/g | 40,68 kJ/mol = 2258 J/g | Wikipedia (÷ 18,015) | confermato, una sola fonte |
+| Calore specifico del ghiaccio | 2,09 J/(g·K) | 2,09; 2,108 | UT Austin CH302; Engineering ToolBox | confermato |
+| Calore specifico del vapore | 2,0 J/(g·K) | 2,02; 1,996 | OpenTextBC; Engineering ToolBox | confermato |
+| Fenolftaleina, pKa | 9,4 | 9,4; 9,5 | WiredChemist; LibreTexts | le fonti differono poco: scritto |
+| Palmitato, ATP netti | 106 | 106 (129 con P/O vecchi) | LibreTexts; Wikipedia | confermato |
+| Punti isoelettrici Gly, Glu, Lys | 5,97; 3,22; 9,74 | 5,97; 3,22; 9,74 | tabelle universitarie | confermato, una sola fonte |
+| Punto isoelettrico His | 7,59 | 7,59; 7,64; 7,95 | tabelle universitarie | le fonti differono poco: scritto |
+| Acido citrico, pKa | 3,13; 4,76; 6,40 | 3,13; 4,76; 6,40 | CRC | confermato, una sola fonte |
+| Acido fosforico, pKa | 2,15; 7,20; 12,35 | 2,16; 7,21; 12,32 | CRC | le fonti differono poco: scritto |
+| Acido ossalico, pKa₂ | 4,27 | 4,264 ± 0,014 (I = 0); CRC 3,81 | Kettler, Wesolowski, Palmer 1998 | le fonti differono poco: scritto |
+| Cianine (3, 5, 7, 9 C) | 328, 453, 579, 706 nm (modello) | 313, 416, 519, 625 nm | Rioux, CSB/SJU | è un modello: scarto dichiarato |
+| Globulo rosso, forma | 94 µm³, 135 µm² | 94 µm³, 135 µm² | Evans, Fung 1972, PMID 4635577 (riferimento) | riferimento riscontrato, testo non letto |
+| CO₂, bande ¹³C e ¹⁸O misurate | tolte dall’app | — | ExoMol, HITRAN: non raggiungibili | NON confermato: tolto |
+
+Sotto ogni scena c'è anche il calcolo svolto con i valori dei cursori, fatto per una strada separata dal motore dell'animazione e confrontato con
+quello (`bsi-vive-teoria.js`). Dove i due differiscono per una ragione fisica — un'approssimazione, un sistema non ancora in equilibrio — è scritto.
+Le scene 3D (`bsi-vive-3d.js`) leggono lo stato della simulazione e non aggiungono dati; vetreria, fiamma e colori sono modellati a mano e le
+grandezze non sono in scala fra loro.
 
 ## Le scoperte simulate (v345)
 
