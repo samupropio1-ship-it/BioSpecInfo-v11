@@ -7,6 +7,24 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v356] — 2026-12-30
+
+### 🔊 I film hanno il suono
+- **Musica** composta sul dispositivo, nota per nota, a partire dal titolo: lo stesso titolo dà sempre la stessa musica.
+- **Commento parlato:** si scrive il testo (o si tiene quello proposto, preso dalla spiegazione della scheda) e la voce dell'app lo legge, con i
+  **sottotitoli** a tempo e la musica che si abbassa. Funziona senza rete; con ElevenLabs configurata legge quella voce.
+- **Un proprio file audio**, oppure muto.
+
+### 🔎 Le animazioni più vecchie girate alla misura vera
+- Durante la ripresa le tele nate a misura fissa si **ridisegnano** ai pixel del film: linee e scritte nitide invece che ingrandite. Restano ingrandite
+  solo le immagini e i disegni calcolati punto per punto.
+- Le **scritte HTML** sopra il disegno entrano nel video.
+
+### 🔄 Buco nero rotante
+- Nuova scheda in «Buchi neri»: la soluzione di **Kerr**, un raggio di luce per ogni pixel. Rotazione da −0,998 a 0,998, ombra confrontata con la
+  formula esatta, ergosfera, ultima orbita del gas, rendimento, griglia sul cielo per vedere la deformazione. Teoria con voce, formule e domande.
+
+---
 ## [bsi-v355] — 2026-12-30
 
 ### 🎬 Ogni animazione diventa un film

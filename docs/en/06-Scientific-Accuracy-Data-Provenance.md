@@ -1018,6 +1018,15 @@ single break; traversable wormholes are hypothetical.
 
 ---
 
+### Rotating black hole (v356)
+
+`bsi-cinema-kerr.js` follows every ray of light in the Kerr solution (Boyer-Lindquist coordinates, Mino time), with no weak-field approximation. The
+`test_cosmocinema` bench compares the shadow outline obtained ray by ray with Bardeen's exact formula for five pairs of spin and inclination: the
+difference stays below 0.1 %. Last stable orbit, light orbit and efficiency follow Bardeen, Press and Teukolsky (1972, doi:10.1086/151796); the limit
+a = 0.998 is Thorne's (1974, doi:10.1086/152991). **Declared simplifications:** the disk is infinitely thin, with the Newtonian temperature law; the
+gas texture is noise, not a magnetohydrodynamic simulation; colours use star-like temperatures so they can be seen; on the graphics card the
+integration step is coarser than in the bench.
+
 ## Simulated discoveries (v345)
 
 The scenes in `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (the last 51 added in v354) solve the card's equation at every frame. Results are compared by the

@@ -1081,6 +1081,15 @@ cammini di Feynman con una sola spezzata; wormhole attraversabile solo ipotetico
 
 ---
 
+### Buco nero rotante (v356)
+
+`bsi-cinema-kerr.js` segue ogni raggio di luce nella soluzione di Kerr (coordinate di Boyer-Lindquist, tempo di Mino), senza approssimazioni di
+campo debole. Il banco `test_cosmocinema` confronta il contorno dell'ombra ottenuto raggio per raggio con la formula esatta di Bardeen per cinque
+coppie di rotazione e inclinazione: lo scarto resta sotto lo 0,1 %. Ultima orbita stabile, orbita della luce e rendimento seguono Bardeen, Press e
+Teukolsky (1972, doi:10.1086/151796); il limite a = 0,998 è di Thorne (1974, doi:10.1086/152991). **Semplificazioni dichiarate:** il disco è
+infinitamente sottile, con la legge di temperatura newtoniana; la trama del gas è un rumore, non una simulazione magnetoidrodinamica; i colori usano
+temperature da stella perché si vedano; nella scheda grafica il passo d'integrazione è più grosso che nel banco.
+
 ## Le scoperte simulate (v345)
 
 Le scene di `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (le ultime 51 aggiunte nella v354) risolvono l'equazione della scheda a ogni fotogramma. I risultati sono

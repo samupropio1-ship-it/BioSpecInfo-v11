@@ -332,9 +332,9 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched.
+**`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched. Since v356: the sound reopened and decoded, the ALAC block read back bit by bit, the voice above the music, subtitles in order; the lens compared pixel by pixel with a real canvas at double size and removed without a trace; HTML labels in the film.
 
-**`test_cosmocinema` (v354).** Pillars of Creation, black hole taken apart, birth of a quasar, four galaxies: light deflection and shadow against known formulas, Eddington, Salpeter, Strömgren, conservation of energy and momentum in the encounter, user-written formulas (hostile ones too), the four scenes mounted on a phone.
+**`test_cosmocinema` (v354).** Pillars of Creation, black hole taken apart, birth of a quasar, four galaxies: light deflection and shadow against known formulas, Eddington, Salpeter, Strömgren, conservation of energy and momentum in the encounter, user-written formulas (hostile ones too), the four scenes mounted on a phone. Since v356 the rotating black hole: last stable orbit, light orbits, efficiency and shadow outline against the exact formulas, deflection to fourth order.
 
 **`test_ricerca` (v354).** Research with sources, with mock archives: every sentence shown is compared character by character with the cited abstract; duplicates, retracted articles, question translation, network failures, hostile text, exports.
 
