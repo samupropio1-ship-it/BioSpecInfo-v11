@@ -134,6 +134,7 @@ var PRECACHE = [
   './bsi-astro-wormhole.js',
   './bsi-fis-olografia.js',
   './bsi-articoli-vivi.js',
+  './bsi-ricerca-fonti.js',
   './bsi-chembl.js',
   './bsi-corsi-dati.js',
   './bsi-corsi.js',

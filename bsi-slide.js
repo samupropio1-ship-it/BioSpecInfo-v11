@@ -114,8 +114,8 @@
   function apri(id, opz) {
     opz = opz || {}; stile(); if (V) chiudi(); prima = D.activeElement;
     var box = el('div', { id: 'bsiDP', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Slide' }); D.body.appendChild(box); D.body.classList.toggle('bsi-finestra', !!(D.getElementById('bsiDP') || D.getElementById('bsiGR') || D.getElementById('bsiMAi')));
-    V = { id: id || '', box: box, i: 0, giro: 0, suona: false, zoom: 1, S: id ? mazzo(id) : [] };
-    var h = el('header'); box.appendChild(h); h.appendChild(el('div', { 'class': 'nm', testo: id ? nome(id) : t('Le mie slide', 'My slides') }));
+    V = { id: id || '', box: box, i: 0, giro: 0, suona: false, zoom: 1, S: opz.mazzo || (id ? mazzo(id) : []) };
+    var h = el('header'); box.appendChild(h); h.appendChild(el('div', { 'class': 'nm', testo: opz.nome || (id ? nome(id) : t('Le mie slide', 'My slides') )}));
     if (V.S.length) V.bSez = bott(h, t('🖥 Sezione', '🖥 Section'), null, function () { sezione(0); });
     V.bMie = bott(h, t('📂 Le mie', '📂 Mine'), t('Le mie slide', 'My slides'), function () { mie(); });
     bott(h, '✕', t('Chiudi le slide', 'Close slides'), chiudi);
