@@ -24,6 +24,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Nuova scheda in «Buchi neri»: la soluzione di **Kerr**, un raggio di luce per ogni pixel. Rotazione da −0,998 a 0,998, ombra confrontata con la
   formula esatta, ergosfera, ultima orbita del gas, rendimento, griglia sul cielo per vedere la deformazione. Teoria con voce, formule e domande.
 
+### 📰 Articoli: niente più risposte scambiate
+- Cambiando argomento in fretta, la risposta lenta della richiesta precedente poteva coprire quella giusta. Ora le risposte superate si scartano.
+
 ---
 ## [bsi-v355] — 2026-12-30
 

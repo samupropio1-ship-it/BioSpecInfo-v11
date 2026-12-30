@@ -565,7 +565,7 @@
     var da = new Date(Date.now() - 1000 * 60 * 60 * 24 * 60)
       .toISOString().slice(0, 10);          /* ultimi 60 giorni */
     var url = L.crossref({ query: sel.q, da: da, quanti: 25 });
-    var mat = materia;
+    var mat = materia, mio = turno;
 
     var h = '<div class="bsiART-arg">';
     args.forEach(function (a) {
@@ -583,7 +583,7 @@
 
     prendi(url, 18000).then(function (dati) {
       /* se nel frattempo si e' cambiata materia, questa risposta non serve piu' */
-      if (materia !== mat) return;
+      if (mio !== turno || materia !== mat) return;
       var n = normalizzaArticoli(dati);
       var lista = document.getElementById('bsiART-lista');
       if (!lista) return;
@@ -632,6 +632,7 @@
       });
       lista.innerHTML = hh;
     }).catch(function (e) {
+      if (mio !== turno) return;
       var lista = document.getElementById('bsiART-lista');
       if (lista) lista.innerHTML = panicoRete(url, e);
     });
@@ -640,7 +641,7 @@
   /* ── scheda 2 · i Nobel ─────────────────────────────────────────────── */
   function rendiNobel(corpo) {
     if (materia === 'matematica') return rendiMatematica(corpo);
-    var MM = MATERIE[materia], mat = materia;
+    var MM = MATERIE[materia], mat = materia, mio = turno;
     var url = L.nobelApi(200, MM.cat);
     corpo.innerHTML =
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">' +
@@ -746,7 +747,7 @@
 
     if (cachePremi[mat]) { conPremi(cachePremi[mat]); return; }
     prendi(url, 20000).then(function (dati) {
-      if (materia !== mat) return;
+      if (mio !== turno || materia !== mat) return;
       var n = normalizzaNobel(dati);
       if (!n.premi.length) {
         var lista = document.getElementById('bsiART-nlista');
@@ -762,6 +763,7 @@
       }
       conPremi(n.premi);
     }).catch(function (e) {
+      if (mio !== turno) return;
       var lista = document.getElementById('bsiART-nlista');
       if (lista) lista.innerHTML = panicoRete(url, e);
     });
@@ -770,7 +772,7 @@
 
   /* ── scheda 2 per la matematica · Abel e Fields ─────────────────────── */
   function rendiMatematica(corpo) {
-    var url = L.wikidataPremiMat(), mat = 'matematica';
+    var url = L.wikidataPremiMat(), mat = 'matematica', mio = turno;
     corpo.innerHTML =
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">' +
       '<input id="bsiART-cerca" placeholder="' +
@@ -887,7 +889,7 @@
 
     if (cachePremi[mat]) { conPremi(cachePremi[mat]); return; }
     prendi(url, 25000).then(function (dati) {
-      if (materia !== mat) return;
+      if (mio !== turno || materia !== mat) return;
       var n = normalizzaPremiMat(dati);
       if (!n.premi.length) {
         var lista = document.getElementById('bsiART-nlista');
@@ -902,12 +904,18 @@
       }
       conPremi(n.premi);
     }).catch(function (e) {
+      if (mio !== turno) return;
       var lista = document.getElementById('bsiART-nlista');
       if (lista) lista.innerHTML = panicoRete(url, e);
     });
   }
 
+  /* Ogni disegno ha un numero: una risposta (o un errore) che arriva quando se n'e'
+     gia' chiesto un altro si butta. Prima si guardava solo la materia, e cambiando
+     argomento in fretta la risposta lenta del precedente copriva quella giusta. */
+  var turno = 0;
   function rendi() {
+    turno++;
     var corpo = document.getElementById('bsiART-corpo');
     if (!corpo) return;
     if (scheda === 'nobel') rendiNobel(corpo); else rendiUltimi(corpo);

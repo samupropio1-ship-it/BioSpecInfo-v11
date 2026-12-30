@@ -422,6 +422,32 @@ function sopra(d, minimo, avuto) {
   att('  · e mostra le chiavi che sono arrivate', true,
       /qualcosaDaltro/.test(guasti.strana));
 
+  /* (v356) la risposta lenta di una richiesta superata non copre quella nuova,
+     ne' quando arriva buona ne' quando arriva come errore */
+  const superate = await pg.evaluate(async () => {
+    const vero = window.fetch, esiti = {};
+    const risposta = t => ({ ok: true, json: () => Promise.resolve({ status: 'ok', message: { 'total-results': 1,
+      items: [{ DOI: '10.0000/' + t, title: ['Titolo ' + t], 'container-title': ['Rivista'], author: [] }] } }) });
+    for (const caso of ['buona', 'errore']) {
+      let n = 0;
+      window.fetch = function (u) {
+        if (String(u).indexOf('api.crossref.org') < 0) return vero.apply(window, arguments);
+        if (n++) return Promise.resolve(risposta('nuovo'));
+        return new Promise((ris, rif) => setTimeout(() => caso === 'buona' ? ris(risposta('vecchio')) : rif(new Error('vecchio')), 600));
+      };
+      window.BSIArticoli.scheda('ultimi'); window.BSIArticoli.scheda('ultimi');
+      await new Promise(r => setTimeout(r, 1500));
+      const l = document.getElementById('bsiART-lista');
+      esiti[caso] = l ? l.textContent : '';
+    }
+    window.fetch = vero;
+    return esiti;
+  });
+  att('una risposta superata non copre quella nuova', true,
+      /Titolo nuovo/.test(superate.buona) && !/vecchio/.test(superate.buona));
+  att('  · e nemmeno un errore superato', true,
+      /Titolo nuovo/.test(superate.errore) && !/vecchio/.test(superate.errore));
+
   /* ── §5 · Il Centro spettri: una casa sola, nessuna copia ───────────── */
   console.log('\n── Il Centro spettri ──');
   const cs = await pg.evaluate(() => window.BSICentroSpettri.stato());
