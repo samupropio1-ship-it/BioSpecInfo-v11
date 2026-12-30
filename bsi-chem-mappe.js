@@ -209,7 +209,7 @@
 
   /* ── scheda 1: la mappa delle molecole ── */
   function schedaMappa(div) {
-    var g = griglia(div), pan = g.pan, metodo = 'tsne', perpl = 8, stato = { dati: null };
+    var g = griglia(div), pan = g.pan, metodo = 'tsne', perpl = 8, stato = { dati: null, attesa: 0 };
     F.scelta(pan, ['Proiezione', 'Projection'], [['tsne', ['t-SNE (conserva i vicinati)', 't-SNE (keeps neighbourhoods)']], ['pca', ['PCA (massima varianza)', 'PCA (maximum variance)']]], metodo, function (v) { metodo = v; calcola(); });
     F.cursore(pan, ['Perplessità (quanti vicini contano)', 'Perplexity (how many neighbours count)'], 3, 16, 1, perpl, function (v) { perpl = v; if (metodo === 'tsne') calcola(); });
     var info = nota(pan), scheda = nota(pan), c = F.tela(g.dx, 0.8);
@@ -222,7 +222,10 @@
     }
     function calcola() {
       info.textContent = t('Calcolo le impronte con RDKit…', 'Computing fingerprints with RDKit…');
-      conRDKit(function () {
+      conRDKit(function () { clearTimeout(stato.attesa); stato.attesa = setTimeout(esegui, 40); }, senzaRDKit);
+    }
+    /* un istante dopo: la sezione si vede subito, e trascinando il cursore si fa un conto solo */
+    function esegui() {
         var R = distanzeTanimoto(esempio()), Y, extra = '';
         if (metodo === 'tsne') { var T = tsne(R.D, { perplessita: perpl, seme: 7 }); Y = T.Y; extra = ' · KL = ' + T.kl[T.kl.length - 1].toFixed(3); }
         else {
@@ -237,8 +240,8 @@
           '<br>' + t('Vicino più prossimo della stessa famiglia: ', 'Nearest neighbour of the same family: ') + '<b class="bsiFX-num">' + (pur * 100).toFixed(0) + ' %</b>' +
           '<br><span style="opacity:.85">' + t('Tocca un punto per vedere la molecola. Gli assi non hanno un significato: conta chi sta vicino a chi.', 'Tap a point to see the molecule. The axes mean nothing: what matters is who is near whom.') + '</span>';
         scheda.textContent = ''; mostra();
-      }, function () { info.textContent = t('RDKit non è disponibile qui (serve la rete la prima volta): apri la scheda «Capire il t-SNE», che non ne ha bisogno.', 'RDKit is not available here (the network is needed the first time): open the «Understanding t-SNE» tab, which does not need it.'); });
     }
+    function senzaRDKit() { info.textContent = t('RDKit non è disponibile qui (serve la rete la prima volta): apri la scheda «Capire il t-SNE», che non ne ha bisogno.', 'RDKit is not available here (the network is needed the first time): open the «Understanding t-SNE» tab, which does not need it.'); }
     calcola(); F.alRidimensiona(mostra);
   }
   /* se le impronte non espongono i bit: scalamento multidimensionale classico dalle distanze (equivale alla PCA) */

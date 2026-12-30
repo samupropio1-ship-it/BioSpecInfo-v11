@@ -18,6 +18,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Nessun doppione:** dove una scoperta dei Maestri era già adatta si apre quella. Un **catalogo** con ricerca le raccoglie tutte.
 - Ogni scena ha valori in tempo reale, cursori, fonte, e può diventare un film con musica o commento.
 
+### ⚡ Tre sezioni più pronte
+- **I maestri**, **Spazio chimico** e **Farmacologia** bloccavano la pagina per oltre 100 ms alla prima apertura: ora la sezione si vede subito e
+  i conti pesanti arrivano un istante dopo. L'aveva segnalato il banco della fluidità; corretta l'app, non la soglia.
+
 ---
 ## [bsi-v356] — 2026-12-30
 

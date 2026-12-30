@@ -102,7 +102,10 @@ function sotto(d, limite, avuto){
   const err = [];
   pg.on('pageerror', e => err.push(e.message));
   pg.on('console', m => {
+    /* un archivio esterno che limita le richieste (429) risponde senza intestazioni CORS: è un rifiuto della rete,
+       come «Failed to load resource», non un errore dell'app. Vale solo per gli indirizzi esterni */
     if (m.type() === 'error' &&
+        !/^Access to fetch at 'https:\/\/[^']+' from origin .* blocked by CORS policy/.test(m.text()) &&
         !/Failed to load resource|favicon|wasm streaming compile failed|falling back to ArrayBuffer instantiation/.test(m.text())) {
       err.push('console: ' + m.text());
     }

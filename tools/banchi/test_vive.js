@@ -22,7 +22,7 @@ function circa(d, atteso, avuto, tol) { vero(d + '  → ' + (+avuto).toPrecision
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] }), err = [];
   async function pagina(largo, alto, lingua) {
     const p = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: largo, height: alto }, isMobile: largo < 500, hasTouch: largo < 500 })).newPage();
-    p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|favicon|wasm|ArrayBuffer/.test(m.text())) err.push(m.text().slice(0, 200)); });
+    p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|^Access to fetch at 'https:[^']+' from origin .* blocked by CORS|favicon|wasm|ArrayBuffer/.test(m.text())) err.push(m.text().slice(0, 200)); });
     await p.addInitScript(l => { localStorage.setItem('bsi_guide_v3', '1'); }, lingua); await p.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => window.BSIVive && BSIVive.per && window.BSISpectraLive, null, { timeout: 60000 }); await p.waitForTimeout(1000); return p;
   }

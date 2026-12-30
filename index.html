@@ -6303,7 +6303,7 @@ function initMedAtlas(){
 }
 // loader indipendente di three.js (usa il file locale ./three.min.js)
 function _atlasLoadThree(cb){
-  if(typeof window.THREE!=='undefined'){ cb(true); return; }
+  if(typeof window.THREE!=='undefined'){ setTimeout(function(){ cb(true); },60); return; }   // prima la sezione si vede, poi si costruisce il modello
   var s=document.createElement('script'); s.src='./three.min.js';
   s.onload=function(){ cb(typeof window.THREE!=='undefined'); };
   s.onerror=function(){ cb(false); };

@@ -12,9 +12,12 @@
   var F = g.BSIFisica, D = g.document, TE = g.BSIScoperteTesti, SC = g.BSIScoperte, M = g.BSIMaestri; if (!F || !D || !TE || !SC || !M) return;
   var t = F.t, tt = F.tt, el = F.el, ID = 'smaestri', PER = {}, DI = {};
   TE.schede.forEach(function (x) { DI[x.id] = x; });
-  function suo(x, id) { return x.o.some(function (p) { return id.indexOf(p) === 0; }); }
   /** la scheda padrona del lavoro `id`: una sola. Le schede aggiunte dopo sono dedicate, quindi vincono */
-  function schedaDi(id) { for (var i = TE.schede.length - 1; i >= 0; i--) if (suo(TE.schede[i], id)) return TE.schede[i]; return null; }
+  var PRE = null, quante = -1;
+  function schedaDi(id) {
+    if (!PRE || quante !== TE.schede.length) { PRE = Object.create(null); quante = TE.schede.length; TE.schede.forEach(function (x, i) { x.o.forEach(function (p) { PRE[p] = i; }); }); }
+    for (var n = 0, k = -1; n <= id.length; n++) { var i = PRE[id.slice(0, n)]; if (i > k) k = i; } return k < 0 ? null : TE.schede[k];
+  }
   /** la simulazione che l'app ha già per il lavoro `id`: [sezione, inizio del nome] (vince la chiave più lunga) */
   function link(id) { var k = Object.keys(TE.LINK).filter(function (p) { return id.indexOf(p) === 0; }).sort(function (a, b) { return b.length - a.length; })[0]; return k ? TE.LINK[k] : null; }
   function apriSezione(id) { var L = g.BSISpectraLive; if (L && L.calcolo && L.calcolo.apriSezione) L.calcolo.apriSezione(id); else { var b = D.querySelector('.nav-btn[data-s="' + id + '"]'); if (b) b.click(); } }
