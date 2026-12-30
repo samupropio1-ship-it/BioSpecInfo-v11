@@ -13,8 +13,8 @@
   var t = F.t, tt = F.tt, el = F.el, ID = 'smaestri', PER = {}, DI = {};
   TE.schede.forEach(function (x) { DI[x.id] = x; });
   function suo(x, id) { return x.o.some(function (p) { return id.indexOf(p) === 0; }); }
-  /** la scheda che contiene il lavoro `id` */
-  function schedaDi(id) { return TE.schede.filter(function (x) { return suo(x, id); })[0] || null; }
+  /** la scheda padrona del lavoro `id`: una sola. Le schede aggiunte dopo sono dedicate, quindi vincono */
+  function schedaDi(id) { for (var i = TE.schede.length - 1; i >= 0; i--) if (suo(TE.schede[i], id)) return TE.schede[i]; return null; }
   /** la simulazione che l'app ha già per il lavoro `id`: [sezione, inizio del nome] (vince la chiave più lunga) */
   function link(id) { var k = Object.keys(TE.LINK).filter(function (p) { return id.indexOf(p) === 0; }).sort(function (a, b) { return b.length - a.length; })[0]; return k ? TE.LINK[k] : null; }
   function apriSezione(id) { var L = g.BSISpectraLive; if (L && L.calcolo && L.calcolo.apriSezione) L.calcolo.apriSezione(id); else { var b = D.querySelector('.nav-btn[data-s="' + id + '"]'); if (b) b.click(); } }
@@ -53,7 +53,7 @@
   var CAMPI = [['fisica', '⚛️ Fisica', '⚛️ Physics'], ['astronomia', '🔭 Astronomia', '🔭 Astronomy'], ['chimica', '🧪 Chimica', '🧪 Chemistry'], ['biochimica', '🧬 Biochimica', '🧬 Biochemistry'], ['matematica', '∑ Matematica', '∑ Mathematics']];
   function campoDi(L) { var z = L[0].sezioni[0]; return /^sastro|^snub|^ssaha|^scosmo|^solog/.test(z) ? 'astronomia' : /^sfis|^sqm|^ssch|^snucl|^stempo|^shf|^sfouc|^sdin|^srotov/.test(z) ? 'fisica' : /^smat|^sdistr|^sanimmat|^suniv/.test(z) ? 'matematica' : /^s(mm|bio|struct|aa|krebs|etc|beta|ppp|urea|gluco|gly|farm|dint|pk|med|clin|3d|macro|morb|glic|morb|buffer|voce)/.test(z) ? 'biochimica' : 'chimica'; }
   function tutti() {
-    var usati = {}, o = TE.schede.map(function (x) { var L = M.voci.filter(function (m) { return suo(x, m.id); }); L.forEach(function (m) { usati[m.id] = 1; }); return { id: x.id, n: x.n, c: x.c, q: tt(x.q), x: x, L: L }; }), A = {};
+    var usati = {}, o = TE.schede.map(function (x) { var L = M.voci.filter(function (m) { return schedaDi(m.id) === x; }); L.forEach(function (m) { usati[m.id] = 1; }); return { id: x.id, n: x.n, c: x.c, q: tt(x.q), x: x, L: L }; }), A = {};
     M.voci.forEach(function (m) { if (usati[m.id]) return; var a = m.autori.split(/, | \(|;/)[0]; (A[a] = A[a] || []).push(m); });
     Object.keys(A).forEach(function (a) { o.push({ id: A[a][0].id, n: A[a][0].autori.length < 60 ? A[a][0].autori : a + t(' e altri', ' et al.'), c: campoDi(A[a]), q: A[a][0].titolo, x: null, L: A[a] }); }); return o;
   }
@@ -67,7 +67,7 @@
     i.addEventListener('input', mostra); mostra();
   }
   var ORA = null;
-  F.sezione(ID, { titolo: ['🧠 I maestri', '🧠 The masters'], sotto: ['Le scoperte rifatte al calcolatore: Boltzmann, Schrödinger, Einstein, Curie, Hawking, Archimede e molti altri. Per ciascuno la simulazione, la teoria, le formule, un calcolo a passi e i lavori originali.', 'Discoveries redone by computer: Boltzmann, Schrödinger, Einstein, Curie, Hawking, Archimedes and many more. For each, the simulation, the theory, the formulas, a step-by-step calculation and the original papers.'],
+  F.sezione(ID, { titolo: ['🧠 I maestri', '🧠 The masters'], sotto: ['Le scoperte rifatte al calcolatore: Boltzmann, Schrödinger, Einstein, Maxwell, Meitner, Noether, Rubin, Krebs, Turing, Archimede e molti altri. Per ciascuno la simulazione, la teoria, le formule, un calcolo a passi e i lavori originali.', 'Discoveries redone by computer: Boltzmann, Schrödinger, Einstein, Maxwell, Meitner, Noether, Rubin, Krebs, Turing, Archimedes and many more. For each, the simulation, the theory, the formulas, a step-by-step calculation and the original papers.'],
     schede: [{ nome: ['🧠 Maestri e scoperte', '🧠 Masters and discoveries'], costruisci: function (div) { stile(); M.stile(); div.classList.add('bsiSM'); ORA = div; elenco(div); } }] });
   /** apre la pagina di un maestro (id della scheda, o di un lavoro) */
   function apri(id) { chiudiTutto(); apriSezione(ID); var n = 0; (function prova() { if (ORA && ORA.isConnected && ORA.offsetParent !== null) { var p = tutti().filter(function (z) { return z.id === id || z.L.some(function (m) { return m.id === id; }); })[0]; if (p) pagina(p, ORA); } else if (n++ < 30) setTimeout(prova, 150); })(); }
