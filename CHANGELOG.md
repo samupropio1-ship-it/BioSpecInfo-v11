@@ -10,12 +10,14 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ## [bsi-v355] — 2026-12-30
 
 ### 🎬 Ogni animazione diventa un film
-- Il pulsante **🎬** accanto a ogni animazione dei motori comuni, 2D e 3D, gira un video **MP4** verticale, quadrato o orizzontale, da 6 a
+- Il pulsante **🎬** accanto a ogni animazione, 2D e 3D, gira un video **MP4** verticale, quadrato o orizzontale, da 6 a
   30 secondi, a 30 o 60 fotogrammi al secondo, in 1080p o **4K**. Si salva o si condivide dal telefono.
 - Il film si gira **un fotogramma alla volta**, con il tempo della simulazione che avanza di passi esatti: esce fluido anche se il
   dispositivo è lento. Le scene 2D si ridisegnano alla misura del film; titolo e valori calcolati compaiono nell'immagine.
 - Nelle scene 3D ogni fotogramma è la media di più pose: penombre, **mosso** da otturatore a 180° e **fuori fuoco** dell'obiettivo. La camera
   scorre, gira intorno, si avvicina o resta ferma, e l'inquadratura si adatta al soggetto.
+- Vale anche per le **animazioni più vecchie**: il pulsante compare da sé su ogni disegno che si muove, e durante la ripresa l'orologio
+  della pagina lo guida il film.
 - Tutto avviene sul dispositivo. Dove la codifica per fotogrammi manca, il film si riprende in diretta.
 
 ### ✨ Luce

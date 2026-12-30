@@ -346,7 +346,7 @@ controlli già presenti prima della v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena.
+**`test_film` (v355).** I film delle animazioni: passi di tempo esatti, il file riaperto con il lettore del browser (misure, durata, immagini diverse fra loro), pagina ripristinata, interruzione, ripiego in diretta, animazioni con un ciclo proprio guidate dall'orologio del film, piano a fuoco fermo entro un pixel, bagliore che non tocca la scena.
 
 **`test_cosmocinema` (v354).** Pilastri della Creazione, buco nero smontato, nascita di un quasar, quattro galassie: deflessione della luce e ombra contro le formule note, Eddington, Salpeter, Strömgren, conservazione di energia e quantità di moto nello scontro, formule scritte dall'utente (anche ostili), le quattro scene montate su un telefono.
 

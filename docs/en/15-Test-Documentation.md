@@ -332,7 +332,7 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, focal plane still within one pixel, glow that leaves the scene untouched.
+**`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, self-running animations driven by the film's clock, focal plane still within one pixel, glow that leaves the scene untouched.
 
 **`test_cosmocinema` (v354).** Pillars of Creation, black hole taken apart, birth of a quasar, four galaxies: light deflection and shadow against known formulas, Eddington, Salpeter, Strömgren, conservation of energy and momentum in the encounter, user-written formulas (hostile ones too), the four scenes mounted on a phone.
 

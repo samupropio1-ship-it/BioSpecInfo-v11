@@ -64,7 +64,7 @@
   function fluida() { try { return g.localStorage.getItem('bsi-fluida') !== '0'; } catch (e) { return true; } }
   /** ogni animazione dice quanto è durato il suo fotogramma (ms) */
   function fotogramma(ms) {
-    if (!(ms > 2) || ms > 1500 || g.document.hidden) return; if (salta > 0) { salta -= Math.max(1, ms / 33); return; }
+    if (!(ms > 2) || ms > 1500 || g.document.hidden || g.BSI_RIPRESA) return; if (salta > 0) { salta -= Math.max(1, ms / 33); return; }
     /* 45 fotogrammi, o due secondi e mezzo: chi è lentissimo non deve aspettare di più */
     camp.push(ms); somma += ms; if (camp.length < 45 && !(somma > 2500 && camp.length > 4)) return; var m = camp.sort(function (a, b) { return a - b; })[camp.length >> 1]; camp = []; somma = 0; if (!fluida() || modo() === 'risparmio' || ora() < blocco) return;
     if (prima) { var serve = m < prima * 0.9; prima = 0; if (!serve) { gr--; FATT = GRADINI[gr]; blocco = ora() + 600000; salta = 20; applica(); return; } }
