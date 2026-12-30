@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v356` |
-| Commit | `2fa546a2361e20b553a419b3429456c34ff6faa6` |
-| Generato (UTC) | `2026-12-30T07:11:23.084Z` |
+| Versione applicazione | `bsi-v357` |
+| Commit | `de88d274dd65f7d1503bfb246f1d9c928a4f49df` |
+| Generato (UTC) | `2026-12-30T08:45:42.909Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -64,7 +64,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4810 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4811 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `bsi-ai-hub.js` | 465 kB | Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori. |
 | `bsi-spettri.js` | 36 kB | Motore di predizione spettrale IR/NMR su grafo molecolare. |
 | `bsi-cheminfo.js` | 125 kB | Motore di chemioinformatica: standardizzazione, impronte, raggruppamento, PCA, modelli QSAR con modello nullo. |
@@ -216,6 +216,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-cinema-galassie.js` | 22 kB | Scontro di quattro galassie con gas e nuove stelle. Offline. |
 | `bsi-scoperte-c.js` | 73 kB | Scoperte simulate: quattordici di fisica. Offline. |
 | `bsi-scoperte-d.js` | 91 kB | Scoperte simulate: astronomia e chimica. Offline. |
+| `bsi-vive-a.js` | 43 kB | Sezioni in movimento: scene calcolate di chimica e analitica. Offline. |
+| `bsi-vive-b.js` | 79 kB | Sezioni in movimento: scene calcolate di biochimica, farmacologia, spettri, laboratorio e studio. Offline. |
+| `bsi-vive.js` | 12 kB | Tasto «Animazione» nelle sezioni e catalogo di tutte le scene. Offline. |
 | `bsi-scoperte-e.js` | 91 kB | Scoperte simulate: biochimica e matematica. Offline. |
 | `bsi-ricerca-fonti.js` | 54 kB | Ricerca con fonti: rassegne di frasi citate alla lettera da Europe PMC e Crossref. |
 | `bsi-scoperte.js` | 14 kB | Sezione «I maestri» e pulsanti che aprono le scoperte simulate nelle altre sezioni. Offline. |
@@ -248,7 +251,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fis-foucault.js` | 15 kB | Pendolo di Foucault (Runge–Kutta nel riferimento terrestre), precessione per latitudine, deviazione di Coriolis. |
 | `bsi-mat-frenet.js` | 24 kB | Curve nello spazio: curvatura, torsione, triedro di Frenet, cerchio osculatore, lunghezza d'arco; curve scritte dall'utente. |
 | `bsi-astro-chimica.js` | 29 kB | Chimica di una nube interstellare (formazione e fotodissociazione di H₂ e CO) e equazione di Saha con le classi spettrali. |
-| `bsi-chem-mappe.js` | 55 kB | Mappa dello spazio chimico (t-SNE esatto sulle distanze di Tanimoto) e deconvoluzione di picchi (Levenberg–Marquardt). |
+| `bsi-chem-mappe.js` | 56 kB | Mappa dello spazio chimico (t-SNE esatto sulle distanze di Tanimoto) e deconvoluzione di picchi (Levenberg–Marquardt). |
 | `bsi-fis-spin.js` | 55 kB | Spin, qubit ed entanglement: Stern-Gerlach, sfera di Bloch, CHSH, BB84. |
 | `bsi-fis-statistica.js` | 47 kB | Meccanica statistica: Schottky, Maxwell-Boltzmann, Fermi e Bose, Einstein e Debye. |
 | `bsi-fis-nuclei.js` | 49 kB | Nuclei e reazioni: valle di stabilità, valori Q, tunnel, nucleo 3D, reattore. |
@@ -316,7 +319,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `450d9b07f0e9555649b57fcc5e617cc14251e76946b90769a87e3a38631ac911` |
+| `index.html` | `366ba11bd9bd081e16b5cf25b5094e9fea738d94ee2b3b0daac6e00e8888f3e9` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -468,9 +471,12 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-cinema-galassie.js` | `ff7fd6fedfb1bb531a73c55914892c1408db55dac79a6e1d94ce033eb65daf68` |
 | `bsi-scoperte-c.js` | `5e3930d58ab9599bc1e44304b32fa4cc2042a02a82ff8e96db34811ae96a97a5` |
 | `bsi-scoperte-d.js` | `1c90ee6fcd23d834ceee1baa1b0afbb849c463e3656f12b6ab3d11aa408a2b49` |
+| `bsi-vive-a.js` | `a558ff1c1e0026283314a627412cd576891ffe900f9fb43cf078bb5f3db18df1` |
+| `bsi-vive-b.js` | `d198ee58c71bbb0c151aeb28818cc91f2bee7bea1d411b61e7e26ae3f7a78317` |
+| `bsi-vive.js` | `bb2060441b53abbb0c5cc9bbe343e3779086f7dcecde4fd5c9f46a21853247bb` |
 | `bsi-scoperte-e.js` | `0ad32e88271ccfd9004fa71aeddb7214bf7094072906275e8141f09b3b8c3705` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
-| `bsi-scoperte.js` | `c08f53e1977f1431f366ca70976526069bc2bb65d4777905eabf2e5045ca7309` |
+| `bsi-scoperte.js` | `038df671922cbc594780c9f53bec4fb0a1b5f9098845062f21c616f84fc1d150` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
@@ -500,7 +506,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fis-foucault.js` | `0b55bcbdb1ffc85e0ce2770f6965f7769a562c50f17beaccbf29b4855984ec01` |
 | `bsi-mat-frenet.js` | `b4ae11d41ab8707c824faf8f3a126ece9f20ed57330dafdec4b23b59948e76c4` |
 | `bsi-astro-chimica.js` | `94cd7f3a5eccc50da6c7cef9a70908cbaab2abbfa4f2a2e13cc2e37f4cd17a57` |
-| `bsi-chem-mappe.js` | `ff46d502f440e174e1671e0e589cc057a36d2ebff129ef4c8b442fdb100d7741` |
+| `bsi-chem-mappe.js` | `0e71ba74ab7f9f176d5ae9bc6d35bb9ec39454228a1b12e5ac139fcf41a712cd` |
 | `bsi-fis-spin.js` | `96d1b04280ea7054548be009ed7da9ac6d87b2f8bf6a7e188579006738b4dc5c` |
 | `bsi-fis-statistica.js` | `b4fd532901c0ed72d0d104c85d686d534cc90b59eacd8eaaed98255cfea553b2` |
 | `bsi-fis-nuclei.js` | `7f903d5c69b7c4b28572fe9ab57830524d089c41a401dfd95ef05c9f586f5604` |
@@ -558,7 +564,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `a8184cdc7491a0baf87bf7f1f243463f510227524d403e1d5bd927bf2d98f3c2` |
+| `sw.js` | `caa41bd4d76933ae8f931dd25289e6310cb3c95972feafb0dd7a95b7b93335b0` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -618,4 +624,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2026-12-30T07:11:23.084Z._
+_Generato il 2026-12-30T08:45:42.909Z._
