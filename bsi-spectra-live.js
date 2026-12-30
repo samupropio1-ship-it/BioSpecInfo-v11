@@ -1375,7 +1375,8 @@
       document.head.appendChild(st);
     }
     document.body.classList.add('bsiJV-solo-volto');
-    b.innerHTML = icona(56); b.title = t('Spectra: l\'assistente di questa materia', 'Spectra: this subject\'s assistant'); b.setAttribute('aria-label', t('Spectra, il tuo assistente: apri l\'assistente della materia', 'Spectra, your assistant: open the subject assistant'));
+    if (!b.querySelector('.bsiVO-ico')) b.innerHTML = icona(56);   /* (v362) una volta sola: dentro c'è anche la scena di Spectra */
+    b.title = t('Spectra: l\'assistente di questa materia', 'Spectra: this subject\'s assistant'); b.setAttribute('aria-label', t('Spectra, il tuo assistente: apri l\'assistente della materia', 'Spectra, your assistant: open the subject assistant')); if (globale.BSISpectraAbito) globale.BSISpectraAbito.titolo();
     var colloca = function () {
       var sp = document.getElementById('bsi-spectra-fab'), r = sp && sp.getBoundingClientRect();
       if (!r || !r.width || getComputedStyle(sp).display === 'none') { b.style.display = 'none'; return; }

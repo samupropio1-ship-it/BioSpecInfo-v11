@@ -559,7 +559,7 @@
       OL.passo(dt); if (OL.attuale === 'schermo') { vivoT += dt; if (vivoT > 0.2) { vivoT = 0; vivo(); } }
       if (quando > 6 && !(S.corpo && S.corpo.testo)) statoHud(t('IN ASCOLTO', 'LISTENING'));
       if (!NU) anello.material.color.setHSL(0.55 + (S.corpo && S.corpo.testo ? 0.08 : 0), 1, 0.55 + 0.1 * Math.sin(ora / 600));
-      ren.render(sc, cam);
+      if (!F.nascosta || ora - F.nascosta < 1000) ren.render(sc, cam);   /* (v362) al suo posto c'è la scena dell'argomento: dopo la dissolvenza la sfera non si disegna più */
     }
     requestAnimationFrame(giro);
     F.distruggi = function () { F.attiva = false; if (S.dispose) try { S.dispose(); } catch (e) {} D.removeEventListener('bsi-spectra-stato', suStato); D.removeEventListener('bsi-spectra-risposta', suRisposta); D.removeEventListener('bsi-spectra-dice', suRisposta); D.removeEventListener('bsi-spectra-tema', suTema); try { ren.dispose(); ren.forceContextLoss(); } catch (e) {} if (box.parentNode) box.parentNode.removeChild(box); };

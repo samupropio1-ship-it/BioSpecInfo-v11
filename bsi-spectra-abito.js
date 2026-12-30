@@ -41,7 +41,7 @@
     fab = D.getElementById('bsiJV-fab'); if (!fab) return false;
     if (!tela) { tela = D.createElement('canvas'); tela.width = tela.height = LATO; tela.className = 'bsiAB-tela'; tela.setAttribute('aria-hidden', 'true'); c2 = tela.getContext('2d'); if (!c2) return false; lastra = c2.createImageData(LATO, LATO);
       var st = D.createElement('style'); st.id = 'bsiAB-stile'; st.textContent = '#bsiJV-fab .bsiAB-tela{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#0d2246 0%,#050b1e 72%);pointer-events:none}.bsiAB-nome{position:fixed;z-index:99989;max-width:min(230px,58vw);padding:7px 13px;border-radius:999px;background:rgba(5,11,30,.94);border:1px solid #5eead4;color:#e9fffb;font:600 13px/1.25 system-ui,sans-serif;pointer-events:none;transform:translate(-100%,-50%);opacity:0;transition:opacity .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bsiAB-nome.vis{opacity:1}@media (prefers-reduced-motion:reduce){.bsiAB-nome{transition:none}}@media print{.bsiAB-nome{display:none}}'; D.head.appendChild(st); }
-    if (tela.parentNode !== fab) { fab.appendChild(tela); sporca = true; titolo(); } return true;
+    if (tela.parentNode !== fab) { fab.appendChild(tela); sporca = true; } if (ora.titolo && fab.title.indexOf(ora.titolo) < 0) titolo(); return true;
   }
   function titolo() { if (fab && ora.titolo) fab.title = t('Spectra: l\'assistente di questa materia · ora è: ', 'Spectra: this subject\'s assistant · now it is: ') + ora.titolo; }
   function posto(i, o) {   /* dove sta la particella i in questo momento del volo, e di che colore è */
@@ -51,7 +51,7 @@
   }
   var O = [0, 0, 0, 0, 0, 0];
   function disegna() {
-    if (!A || !c2) return; var W = LATO, i, x, y, cy = Math.cos(giro), sy = Math.sin(giro), cx = Math.cos(incl), sx = Math.sin(incl), k = W * 0.5 / A.raggio * 0.86, d = lastra.data; L.fill(0);
+    if (!A || !c2 || (g.BSISpectraScena && g.BSISpectraScena.attiva())) return; var W = LATO, i, x, y, cy = Math.cos(giro), sy = Math.sin(giro), cx = Math.cos(incl), sx = Math.sin(incl), k = W * 0.5 / A.raggio * 0.86, d = lastra.data; L.fill(0);
     for (i = 0; i < N; i++) {
       posto(i, O); var X1 = O[0] * cy + O[2] * sy, Z1 = -O[0] * sy + O[2] * cy, Y1 = O[1] * cx - Z1 * sx, Z2 = O[1] * sx + Z1 * cx, p = 4.3 / (4.3 - Math.min(2.6, Z2)), px = W / 2 + X1 * k * p, py = W / 2 - Y1 * k * p, ix = Math.round(px), iy = Math.round(py); if (!(ix > 1 && iy > 1 && ix < W - 2 && iy < W - 2)) continue;
       for (y = -1; y < 2; y++) for (x = -1; x < 2; x++) { var ax = ix + x - px, ay = iy + y - py, w = Math.exp(-(ax * ax + ay * ay) * 1.15) * 0.62 * p, e = 3 * ((iy + y) * W + ix + x); L[e] += O[3] * w; L[e + 1] += O[4] * w; L[e + 2] += O[5] * w; }
@@ -74,6 +74,8 @@
     var n = D.querySelector('.bsiAB-nome'); if (!n) { n = D.createElement('div'); n.className = 'bsiAB-nome'; n.setAttribute('aria-hidden', 'true'); D.body.appendChild(n); }
     n.textContent = ora.titolo; n.style.left = Math.round(r.left - 8) + 'px'; n.style.top = Math.round(r.top + r.height / 2) + 'px'; n.classList.add('vis'); clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove('vis'); }, 2400);
   }
+  /** il nome di ciò che Spectra è adesso, quando lo decide la scena 3D */
+  function dichiara(s, zitta) { ora.titolo = s; titolo(); if (!zitta) dilloAccanto(); }
   function vesti() { var FI = g.BSISpectraFigura && g.BSISpectraFigura.figura, S = FI && FI.spectra; if (S && S.veste && ora.k && S.casa !== ora.k) S.veste(ora.k); }
   function cambia(sez) {
     var q = di(sez), x = q && X.trova(q), mio = ++turno; if (!x) return Promise.resolve(false);
@@ -84,7 +86,7 @@
         b = M.punti(k, N); b.Pv = b.P.slice(); b.Cv = b.C.slice(); /* quanto è larga: il 97° percentile delle distanze, così un punto lontano non rimpicciolisce tutto */
         var di2 = []; for (i = 0; i < N; i++) { R = Math.hypot(b.P[3 * i], b.P[3 * i + 1], b.P[3 * i + 2]); if (R === R) di2.push(R); } di2.sort(function (u, v) { return u - v; }); b.raggio = Math.max(0.5, di2[Math.floor(di2.length * 0.97)] || 1); A = b; vuole = f.inclina || 0; tv = 0; sporca = true;
       }
-      attacca(); titolo(); vesti(); if (prima && prima !== k) dilloAccanto(); try { D.dispatchEvent(new CustomEvent('bsi-spectra-abito', { detail: ora })); } catch (e) { } return k;
+      attacca(); titolo(); vesti(); if (prima && prima !== k && !(g.BSISpectraScena && g.BSISpectraScena.possibile())) dilloAccanto();   /* con la scena 3D il nome lo dice lei, quando è pronta */ try { D.dispatchEvent(new CustomEvent('bsi-spectra-abito', { detail: ora })); } catch (e) { } return k;
     }, function () { return false; });
   }
   function guarda() { var s = Z.attuale(); if (s && s !== guarda.sez) { guarda.sez = s; cambia(s); } else vesti(); }
@@ -101,6 +103,6 @@
     var s0 = D.querySelector('.section'); if (g.MutationObserver && s0) new MutationObserver(function (l) { for (var i = 0; i < l.length; i++) if (l[i].target.classList && l[i].target.classList.contains('section')) { presto(); return; } }).observe(s0.parentNode || D.body, { attributes: true, attributeFilter: ['class', 'style'], subtree: true });
     D.addEventListener('click', presto, true); D.addEventListener('bsi-lingua', function () { if (ora.k) { ora.titolo = M.FORME[ora.k] ? M.FORME[ora.k].nome[t(0, 1)] : ora.titolo; setTimeout(titolo, 60); } }); setInterval(vesti, 1500); setTimeout(function () { guarda(); ciclo(); }, 900);
   }
-  g.BSISpectraAbito = { di: di, scelte: scelte, ora: function () { return ora; }, cambia: cambia, passo: passo, disegni: function () { return passi; }, tela: function () { return tela; }, stato: function () { return { m: m, raggio: A && A.raggio, punti: A && A.Pv }; } };
+  g.BSISpectraAbito = { di: di, scelte: scelte, ora: function () { return ora; }, cambia: cambia, dichiara: dichiara, titolo: titolo, passo: passo, disegni: function () { return passi; }, tela: function () { return tela; }, stato: function () { return { m: m, raggio: A && A.raggio, punti: A && A.Pv }; } };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', avvia); else avvia();
 })(typeof window !== 'undefined' ? window : globalThis);

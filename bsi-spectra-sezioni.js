@@ -54,7 +54,9 @@
   }
   var norma = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, ' ').replace(/[^a-z0-9αβσ+]+/g, ' ').trim(); };
   function cerca(testo) { var q = norma(String(testo || '').replace(DI.VERBI, '')).replace(/^(la|il|l|lo|le|i|gli|the) /, '').replace(/^(la |il |l |lo |le |the )?(sezione|section) ?(di |su |del |della |on |about )?/, ''); if (/^(questa|qui|corrente|this|current|questa sezione|this section)?$/.test(q) && /sezione|section/i.test(testo)) return attuale(); if (q.length < 3) return null; var o = null; [].forEach.call(D.querySelectorAll('.nav-btn[data-s]'), function (b) { if (!o && MAPPA[b.dataset.s] && norma(b.textContent) === q) o = b.dataset.s; }); return o; }
-  function attuale() { var b = D.querySelector('.section.active'); if (b && MAPPA[b.id]) return b.id; var o = null; [].forEach.call(D.querySelectorAll('.section'), function (s) { if (!o && MAPPA[s.id] && s.offsetParent !== null && s.getBoundingClientRect().height > 40) o = s.id; }); return o; }
+  /* un centro contiene altre sezioni: conta il pannello aperto più interno (v362) */
+  function attuale() { var o = esterna(), i, L; while (o && (L = D.querySelectorAll('#' + o + ' .section')).length) { for (i = 0; i < L.length; i++) if (MAPPA[L[i].id] && L[i].offsetParent !== null && L[i].getBoundingClientRect().height > 40) break; if (i === L.length) break; o = L[i].id; } return o; }
+  function esterna() { var b = D.querySelector('.section.active'); if (b && MAPPA[b.id]) return b.id; var o = null; [].forEach.call(D.querySelectorAll('.section'), function (s) { if (!o && MAPPA[s.id] && s.offsetParent !== null && s.getBoundingClientRect().height > 40) o = s.id; }); return o; }
   function spettacolo(id) { return { titolo: nome(id), voci: per(id), sez: id }; }
   function apri(id) { id = id || attuale(); if (!id) return Promise.resolve(false); return M.apri(null, spettacolo(id)); }
 

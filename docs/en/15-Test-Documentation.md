@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**166 benches**, grouped by what they demonstrate.
+**167 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -341,6 +341,8 @@ existed before v238.
 **`test_spectra_morfosi` (v359).** Spectra's shapes against their law: pitch, diameter and right-handedness of DNA, benzene, the Schwarzschild surface, dipole lines, mean values of the 3d z² orbital; words call the right shape; the core returns; full screen on a simulated phone, keyboard, reduced motion; Kepler orbits inside the panel.
 
 **`test_regia` (v361).** Contact shadow against the exact result for a resting sphere, 1 − (R/d)³, with no banding on the open plane; the camera opens, settles, drifts and stops on touch, wheel, button, film and "reduce motion"; a slow device steps down one level at a time; in the new scenes atoms, levels, heights and pockets equal the model's values.
+
+**`test_spectra_scena` (v362).** The section's 3D scene replaces the sphere: all 244 have one; it is drawn in the round button, fills the large figure and the sphere is no longer drawn; naming a discovery calls its scene, then it returns; one scene at a time, graphics contexts released; still in Saver mode. The graphics card is simulated.
 
 **`test_spectra_abito` (v362).** The 244 sections one by one: each has a shape taken from its own stops, the flight arrives and the shape shows in the circle; neighbouring menu entries differ; round button and large figure agree; after talking about something else it returns to the section; still with "reduce motion", in Saver mode and when covered.
 

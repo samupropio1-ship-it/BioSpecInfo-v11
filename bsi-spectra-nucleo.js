@@ -247,6 +247,7 @@
     /* se la frase nomina una cosa precisa (una molecola, un elemento, una costellazione) il nucleo diventa quella; altrimenti l'argomento */
     try { x = X && X.dentroFrase(s.slice(0, 240), true); } catch (e) { x = null; }
     if (!this.diventa) return;   /* il nucleo 2D, senza WebGL, non ha lo sciame */
+    if (x && x.tipo === 'scena' && g.BSISpectraScena && g.BSISpectraScena.parla(x.k.slice(5), sec)) return;   /* la scoperta nominata ha la sua scena 3D */
     if (x) x.prepara().then(function (k) { if (mio === self.turnoForma) self.diventa(k, sec); }, function () { if (f && mio === self.turnoForma) self.diventa(f, sec); }); else if (f) this.diventa(f, sec);
   };
   /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
@@ -256,6 +257,9 @@
   };
   /** (v362) la forma di riposo: quella della sezione aperta (bsi-spectra-abito.js); null: il nucleo */
   Nucleo.prototype.veste = function (id) { var M = g.BSISpectraMorfosi; this.casa = id && M && M.FORME[id] ? id : null; if (!this.formaVuole) this.aCasa(); return this.casa; };
+  /** (v362) la sfera scompare: al suo posto c'è la scena 3D (bsi-spectra-scena.js) o la forma di particelle */
+  Nucleo.prototype.eclissi = function (si) { this.eclisse = !!si; };
+  Nucleo.prototype.guscioVia = function (via) { if (this._via === via) return; this._via = via; var ec = this.sciame && this.sciame.oggetto; this.interno.children.forEach(function (o) { if (o !== ec) o.traverse(function (x) { x.layers.set(via ? 1 : 0); }); }); };
   Nucleo.prototype.aCasa = function () { var M = g.BSISpectraMorfosi; if (this.casa && M.FORME[this.casa]) this.indossa(this.casa); else this.casa = null; };
   Nucleo.prototype.indossa = function (id) {
     var M = g.BSISpectraMorfosi;
@@ -329,7 +333,8 @@
     /* (v359) la forma dell'argomento prende il posto della nuvola, poi il nucleo ritorna */
     if (this.sciame) {
       if (this.formaVuole && (this.formaT -= dt) <= 0) { this.formaVuole = null; this.aCasa(); }
-      this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.8 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013 * Math.max(1, oo.scale.x * 1.15); }
+      this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); if (!this.eclisse) this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.8 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013 * Math.max(1, oo.scale.x * 1.15); }
+      if (this.sciame) this.sciame.oggetto.visible = fk > 0 && !this.eclisse; this.guscio.scale.setScalar(1 + 0.9 * fk); this.guscioVia(fk > 0.6 || !!this.eclisse);   /* la sfera si apre e sparisce: resta la forma */
       this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = E.scia.visible = fk < 0.5; });
     }
   };
