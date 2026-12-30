@@ -15,7 +15,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Nella figura grande** la sfera si apre, svanisce e la scena occupa il riquadro: si gira con le dita, si filma, va a tutto schermo. Aprendo l'assistente dal
   pallino Spectra resta l'argomento da cui si arriva. In «Esplora» sta accanto all'ologramma, che segue il capitolo.
 - **Nel pallino** c'è la stessa scena in piccolo, con il nome accanto per due secondi.
-- **Se nomina una scoperta** che ha la sua scena, diventa quella finché ne parla; una molecola o un elemento prendono forma con le particelle.
+- **Se nomina una scoperta** che ha la sua scena, diventa quella finché ne parla; una molecola o un elemento diventano il loro modello solido.
+- **✨ Spectra 3D a tutto schermo è fatto di scene vere, non più di particelle**: molecole con atomi e legami, elementi con i gusci aperti, cristalli, proteine,
+  superfici, nodi, pianeti, costellazioni, le undici forme classiche e le ventotto leggi in movimento (pendoli, Ising, Galton, circuito RLC, tamburo…).
+- **Orbitali come superfici**: racchiudono il 90 % di |ψ|², la soglia è calcolata e ricontrollata con punti indipendenti (1s: 2,64 a₀, valore esatto 2,66).
 - Una scena per volta: quella vecchia restituisce la memoria grafica. In Risparmio e con «riduci movimento» il pallino resta fermo. Senza una scheda grafica
   vera Spectra prende la forma della sezione con le particelle (131 forme).
 - Dentro i centri (Biochimica, Farmacologia…) conta il pannello aperto, non il centro.

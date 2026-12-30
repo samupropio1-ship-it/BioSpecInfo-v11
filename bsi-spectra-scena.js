@@ -47,6 +47,7 @@
     '.bsiSN .bsiV3{position:absolute;inset:0;margin:0;padding:0}.bsiSN .bsiV3>.fonte{display:none}.bsiSN .bsi3d-box{position:absolute;inset:0;border:0;border-radius:0;background:none}.bsiSN .bsi3d-box:not(:fullscreen) .bsi3d-tela{width:100%!important;height:100%!important}.bsiSN .bsiSN-modello{position:absolute;left:-9999px;top:0;width:300px;height:300px;overflow:hidden;visibility:hidden}' +
     '.bsiSN.fig .bsi3d-tela{touch-action:pan-y}.bsiSN.fig .bsi3d-box:not(:fullscreen) .bsi3d-barra{top:8px;left:8px;right:auto}.bsiSN.fig .bsi3d-dida{left:12px;right:12px;bottom:28px;font:600 13px/1.35 system-ui}' +
     '.bsiSN.fig.meta .bsi3d-barra,.bsiSN.fig.meta .bsi3d-dida{display:none}.bsiSN.pal{inset:0;border-radius:50%;pointer-events:none}.bsiSN.pal .bsi3d-barra,.bsiSN.pal .bsi3d-dida{display:none}' +
+    '#bsiMO .bsiSN.palco{position:absolute;display:block;inset:0;padding:0;pointer-events:auto}#bsiMO .bsiSN.palco.via{pointer-events:none}.bsiSN.palco .bsi3d-tela{touch-action:none}.bsiSN.palco .bsi3d-dida{display:none}#bsiMO .bsiSN.palco .bsi3d-box:not(:fullscreen) .bsi3d-barra{top:var(--su,64px);left:12px;right:auto}#bsiMO.vero>canvas{visibility:hidden}' +
     '.bsiSF>canvas{transition:transform .9s,opacity .7s,filter .9s}.bsiSF.bsiSN-si>canvas{transform:scale(1.8);opacity:0;filter:blur(7px)}.bsiSF.bsiSN-meta>canvas{transform:none;opacity:1;filter:none}@media (prefers-reduced-motion:reduce){.bsiSN,.bsiSN.via,.bsiSF>canvas{transition:none}}@media print{.bsiSN{display:none}}';
 
   var C = null, turno = 0, sezione = null, tema = null, voceT = 0, coda = 0;   /* C: la scena di adesso { id, casa, s, h, S, dove } */
@@ -55,7 +56,7 @@
 
   /* dove sta la scena: nella figura se si vede, altrimenti nel pallino */
   function colloca() {
-    if (!C || !C.S) return; var f = figura(), pal = D.getElementById('bsiJV-fab'), casa = C.casa, dove = f ? 'fig' : 'pal', padre = f ? f.box : pal; if (!padre) return; if (C.S._film || D.fullscreenElement === C.S.box) return;
+    if (!C || !C.S || palchi) return; var f = figura(), pal = D.getElementById('bsiJV-fab'), casa = C.casa, dove = f ? 'fig' : 'pal', padre = f ? f.box : pal; if (!padre) return; if (C.S._film || D.fullscreenElement === C.S.box) return;
     if (casa.parentNode !== padre || C.dove !== dove) {
       C.dove = dove; if (f) f.box.insertBefore(casa, f.ren.domElement.nextSibling); else pal.appendChild(casa); casa.classList.toggle('fig', !!f); casa.classList.toggle('pal', !f); casa.inert = !f; if (f) casa.removeAttribute('aria-hidden'); else casa.setAttribute('aria-hidden', 'true');
       C.misura = ''; C.nata = g.performance.now(); C.S.visibile = true;
@@ -67,16 +68,16 @@
   /* mentre Spectra parla di una cosa che non ha una scena, si fa da parte e lascia il posto alle particelle */
   function lascia() { var f = figura(), S = f && f.spectra, altro = !!(S && S.formaVuole && !voceT); if (f) { f.box.classList.toggle('bsiSN-si', !!(C && C.S && C.dove === 'fig' && !altro && C.casa.classList.contains('su'))); if (!f.box.classList.contains('bsiSN-si') || mezza(f)) f.nascosta = 0; else if (!f.nascosta) f.nascosta = g.performance.now(); if (S && S.eclissi) S.eclissi(f.box.classList.contains('bsiSN-si')); } if (C && C.pronta) C.casa.classList.toggle('su', !(altro && C.dove === 'fig')); }
 
-  function nome(id) { var e = (g.BSISpectraDiventa.scene() || []).filter(function (x) { return x.id === id; })[0]; return e ? e.chi || F.tt(e.nome) : id; }
+  function nome(id) { var FF = !V.TRE[id] && g.BSISpectraMorfosi && g.BSISpectraMorfosi.FORME[id]; if (FF) return F.tt(FF.nome); var e = (g.BSISpectraDiventa.scene() || []).filter(function (x) { return x.id === id; })[0]; return e ? e.chi || F.tt(e.nome) : id; }
 
   /** una scena montata qui: stesse funzioni di sempre, ma la misura la decide il posto in cui sta */
-  function addestra(c) {
+  function addestra(c, palco) {
     var S = c.S, T = S.T, prima = S.adatta, dis = S.disegna, ultimo = 0, conta = 0; S.ren.__bsiFisso = true;
     S.adatta = function () {
-      if (S._film || D.fullscreenElement === S.box) { S.cam.fov = 42; return prima.call(S); } var fig = c.dove === 'fig', w = fig ? c.casa.clientWidth : LATO, h = fig ? c.casa.clientHeight : LATO; if (!w || !h) return;
-      var pr = fig ? (g.BSIRisoluzione ? g.BSIRisoluzione.dpr(w, h) : Math.min(2, g.devicePixelRatio || 1)) : 1.25; S.ren.setPixelRatio(pr); S.ren.setSize(w, h, false); S.cam.aspect = w / h;
+      if (S._film || D.fullscreenElement === S.box) { S.cam.fov = 42; if (S.cam.view) S.cam.clearViewOffset(); return prima.call(S); } if (palco) return palco(S); var fig = c.dove === 'fig', w = fig ? c.casa.clientWidth : LATO, h = fig ? c.casa.clientHeight : LATO; if (!w || !h) return;
+      var pr = fig ? (g.BSIRisoluzione ? g.BSIRisoluzione.dpr(w, h) : 1) : 1.25; S.ren.setPixelRatio(pr); S.ren.setSize(w, h, false); S.cam.aspect = w / h;
       /* le scene sono inquadrate per un riquadro largo: se è stretto si apre l'obiettivo finché i lati rientrano */
-      var zoom = fig ? Math.max(1, 1.3 / S.cam.aspect) : 0.8;   /* nel pallino ci si avvicina: conta il soggetto */ S.cam.fov = Math.min(74, 2 * Math.atan(Math.tan(21 * Math.PI / 180) * zoom) * 180 / Math.PI); S.cam.updateProjectionMatrix(); S.sporca = true; S.avvia();
+      var zoom = fig ? Math.max(1, 1.3 / S.cam.aspect) : 0.8;   /* nel pallino ci si avvicina: conta il soggetto */ S.cam.fov = Math.min(74, 2 * Math.atan(Math.tan(21 * Math.PI / 180) * zoom) * 180 / Math.PI); S.cam.updateProjectionMatrix(); S.sporca = true; ultimo = 0;   /* cambiare misura svuota la tela: il prossimo disegno non si salta */ S.avvia();
     };
     S.disegna = function () {
       if (c.dove === 'pal' && !S._film) { var o = g.performance.now(); if (o - ultimo < 45) return; ultimo = o; if (fermo() && o - c.nata > 1200) S.visibile = false; }   /* venti immagini al secondo bastano a 58 px */
@@ -93,24 +94,45 @@
   }
   /** Spectra diventa la scena `id` */
   function mostra(id) {
-    if (C && C.id === id) { colloca(); return C.attesa; } if (!V.TRE[id] || !scheda()) return Promise.resolve(false);
+    if (C && C.id === id) { colloca(); return C.attesa; } if (!cePer(id) || !scheda()) return Promise.resolve(false); var vecchia = C, mio = ++turno;
+    var c = nasci(id, function () { return mio === turno && !palchi; }, null, function (c) { C = c; togli(vecchia); colloca(); }, function (c) { lascia(); A.dichiara(nome(id)); try { D.dispatchEvent(new CustomEvent('bsi-spectra-scena', { detail: { id: id, dove: c.dove } })); } catch (e) { } });
+    return c ? c.attesa : Promise.resolve(false);
+  }
+  /* una scoperta («Dal vero») oppure una forma dello spettacolo, costruita da bsi-spectra-solidi.js */
+  function cePer(id) { var B = g.BSISpectraSolidi; return !!(V.TRE[id] || (B && B.puo(id))); }
+  /** costruisce la scena `id` fuori vista; quando è pronta la consegna a `pronta`, la accende e chiama `poi` */
+  function nasci(id, vale, palco, pronta, poi) {
+    var B = g.BSISpectraSolidi, sc = B && B.scenaDi(id), fa = null; if (sc) id = sc; else if (!V.TRE[id]) fa = B && B.costruisci(id);
     if (!D.getElementById('bsiSN-stile')) { var st = D.createElement('style'); st.id = 'bsiSN-stile'; st.textContent = CSS; D.head.appendChild(st); }
-    var mio = ++turno, vecchia = C, casa = D.createElement('div'), mod = D.createElement('div'), d = D.createElement('div'), c = { id: id, casa: casa, dove: null }; casa.className = 'bsiSN'; mod.className = 'bsiSN-modello'; mod.setAttribute('aria-hidden', 'true'); mod.inert = true;
+    var casa = D.createElement('div'), mod = D.createElement('div'), d = D.createElement('div'), c = { id: id, casa: casa, dove: null }; casa.className = 'bsiSN'; mod.className = 'bsiSN-modello'; mod.setAttribute('aria-hidden', 'true'); mod.inert = true;
     /* si costruisce fuori vista: la scena di prima resta finché quella nuova non è pronta */
     var fuori = D.createElement('div'); fuori.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:320px;overflow:hidden'; fuori.appendChild(casa); casa.style.cssText = 'left:0;top:0;width:320px;height:320px'; D.body.appendChild(fuori); mod.appendChild(d); casa.appendChild(mod);
-    try { c.s = SC.monta(V.SCENE[id] || id, d); var perno = D.createElement('div'); casa.insertBefore(perno, mod); c.h = V.tre(id, c.s, perno); perno.remove(); } catch (e) { fuori.remove(); return Promise.resolve(false); } if (!c.h) { fuori.remove(); return Promise.resolve(false); }
+    try { c.s = fa ? { nome: g.BSISpectraMorfosi.FORME[id].nome, t: 0 } : SC.monta(V.SCENE[id] || id, d); var perno = D.createElement('div'); casa.insertBefore(perno, mod); c.h = V.tre(id, c.s, perno, fa); perno.remove(); } catch (e) { fuori.remove(); return null; } if (!c.h) { fuori.remove(); return null; }
     c.attesa = new Promise(function (ok) {
       var n = 0; (function aspetta() {
-        if (mio !== turno) { togli(c); setTimeout(function () { fuori.remove(); }, 800); return ok(false); }
-        if (c.h.S && c.h.S.fotogrammi.length) { c.S = c.h.S; addestra(c); C = c; c.pronta = true; togli(vecchia); colloca(); fuori.remove(); void casa.offsetWidth; casa.classList.add('su'); lascia(); A.dichiara(nome(id)); try { D.dispatchEvent(new CustomEvent('bsi-spectra-scena', { detail: { id: id, dove: c.dove } })); } catch (e) { } return ok(id); }
+        if (!vale()) { togli(c); setTimeout(function () { fuori.remove(); }, 800); return ok(false); }
+        if (c.h.S && c.h.S.fotogrammi.length) { c.S = c.h.S; addestra(c, palco); c.pronta = true; pronta(c); fuori.remove(); void casa.offsetWidth; casa.classList.add('su'); if (poi) poi(c); return ok(id); }
         if (++n > 300 || !casa.querySelector('.bsiV3')) { togli(c); fuori.remove(); return ok(false); } setTimeout(aspetta, 40);
       })();
-    }); return c.attesa;
+    }); return c;
+  }
+  /* ── il palco: la stessa materia a tutto schermo, per «✨ Spectra 3D» ── */
+  var palchi = 0;
+  /** palco(padre, prima, spazio): spazio() → { w, h, su, giu } dice quanto coprono i tasti in alto e il pannello in basso */
+  function palco(padre, prima, spazio) {
+    if (!scheda() || !g.BSISpectraSolidi) return null; if (!D.getElementById('bsiSN-stile')) { var st = D.createElement('style'); st.id = 'bsiSN-stile'; st.textContent = CSS; D.head.appendChild(st); }
+    var P = null, giro = 0, vivo = true; palchi++; g.BSISpectraSolidi.aperto = true; if (C && C.S) C.S.visibile = false;   /* una scena sola per volta: quella del pallino aspetta */
+    function adatta(S) { var q = spazio(), pr = g.BSIRisoluzione ? g.BSIRisoluzione.dpr(q.w, q.h) : 1, chi = [q.w, q.h, q.su, q.giu, pr].join(); if (S._palco === chi && S.cam.view && S.cam.view.enabled) return; S._palco = chi; var li = Math.max(150, q.h - q.su - q.giu), k = Math.max(1, 1.3 * li / q.w) * q.h / li; S.ren.setPixelRatio(pr); S.ren.setSize(q.w, q.h, false); S.cam.aspect = q.w / q.h; S.cam.fov = Math.min(118, 2 * Math.atan(Math.tan(21 * Math.PI / 180) * k) * 180 / Math.PI); S.cam.setViewOffset(q.w, q.h, 0, (q.giu - q.su) / 2, q.w, q.h); S.cam.updateProjectionMatrix(); S.box.style.setProperty('--su', (q.su - 46) + 'px'); S.sporca = true; if (S.fotogrammi.length) S.disegna();   /* cambiare misura cancella l'immagine: si ridisegna subito, niente lampo nero */ S.avvia(); }
+    return {
+      mostra: function (id) { if (!vivo) return Promise.resolve(false); if (P && P.chiave === id) return P.attesa; var mio = ++giro, v = P, c = nasci(id, function () { return vivo && mio === giro; }, adatta, function (c) { P = c; c.dove = 'palco'; c.chiave = id; togli(v); c.casa.style.cssText = ''; c.casa.classList.add('palco'); padre.insertBefore(c.casa, prima); c.S.visibile = true; c.S.adatta(); }, null); return c ? c.attesa : Promise.resolve(false); },
+      misura: function () { if (P && P.S) P.S.adatta(); }, ora: function () { return P; },
+      spegni: function () { if (!vivo) return; vivo = false; togli(P); P = null; palchi--; g.BSISpectraSolidi.aperto = palchi > 0; if (!palchi && C && C.S) { C.S.visibile = true; colloca(); } }
+    };
   }
   /* l'argomento che resta quando si apre l'area con l'assistente */
   function argomento(s) { return /^sarea(chim|fis|mat)$/.test(s) && tema ? tema : s; }
   function segui(s) { if (!s) return; if (!/^sarea/.test(s)) tema = s; sezione = s; voceT = 0; clearTimeout(coda); coda = setTimeout(function () { var id = di(argomento(s)); if (id) mostra(id); }, 380); }
-  function parla(id, sec) { if (!V.TRE[id] || !scheda()) return false; voceT = 1; clearTimeout(parla._t); mostra(id); parla._t = setTimeout(function () { voceT = 0; var z = di(argomento(sezione)); if (z) mostra(z); }, (sec || 12) * 1000); return true; }
+  function parla(id, sec) { if (!cePer(id) || !scheda()) return false; voceT = 1; clearTimeout(parla._t); mostra(id); parla._t = setTimeout(function () { voceT = 0; var z = di(argomento(sezione)); if (z) mostra(z); }, (sec || 12) * 1000); return true; }
 
   function avvia() {
     D.addEventListener('bsi-spectra-abito', function (e) { if (e.detail && e.detail.sez !== sezione) segui(e.detail.sez); });
@@ -118,6 +140,6 @@
     D.addEventListener('bsi-lingua', function () { if (C) A.dichiara(nome(C.id), true); });
     var o = A.ora(); if (o && o.sez) segui(o.sez);
   }
-  g.BSISpectraScena = { di: di, scelte: scelte, possibile: scheda, nome: nome, mostra: mostra, parla: parla, colloca: colloca, attiva: function () { return !!(C && C.pronta); }, ora: function () { return C ? { id: C.id, dove: C.dove, S: C.S, casa: C.casa } : null; }, sezione: function () { return sezione; } };
+  g.BSISpectraScena = { di: di, scelte: scelte, possibile: scheda, nome: nome, mostra: mostra, palco: palco, cePer: cePer, parla: parla, colloca: colloca, attiva: function () { return !!(C && C.pronta); }, ora: function () { return C ? { id: C.id, dove: C.dove, S: C.S, casa: C.casa } : null; }, sezione: function () { return sezione; } };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', avvia); else avvia();
 })(typeof window !== 'undefined' ? window : globalThis);

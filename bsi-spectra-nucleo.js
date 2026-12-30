@@ -248,7 +248,8 @@
     try { x = X && X.dentroFrase(s.slice(0, 240), true); } catch (e) { x = null; }
     if (!this.diventa) return;   /* il nucleo 2D, senza WebGL, non ha lo sciame */
     if (x && x.tipo === 'scena' && g.BSISpectraScena && g.BSISpectraScena.parla(x.k.slice(5), sec)) return;   /* la scoperta nominata ha la sua scena 3D */
-    if (x) x.prepara().then(function (k) { if (mio === self.turnoForma) self.diventa(k, sec); }, function () { if (f && mio === self.turnoForma) self.diventa(f, sec); }); else if (f) this.diventa(f, sec);
+    var N3 = g.BSISpectraScena; function solida(k) { return !!(N3 && N3.cePer && N3.cePer(k) && N3.parla(k, sec)); }   /* anche molecole, elementi, pianeti: solidi veri */
+    if (x) x.prepara().then(function (k) { if (mio === self.turnoForma && !solida(k)) self.diventa(k, sec); }, function () { if (f && mio === self.turnoForma && !solida(f)) self.diventa(f, sec); }); else if (f && !solida(f)) this.diventa(f, sec);
   };
   /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
   Nucleo.prototype.diventa = function (id, sec) {

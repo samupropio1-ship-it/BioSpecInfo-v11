@@ -287,11 +287,11 @@
   function stile() { var D = g.document; if (D.getElementById('bsiV3-stile')) return; var s = D.createElement('style'); s.id = 'bsiV3-stile'; s.textContent = '.bsiV3-tasto{min-height:40px;border-radius:999px;border:1px solid #2a5f8f;background:#0f2742;color:#dbe6f2;font:600 .9rem system-ui,sans-serif;padding:8px 14px;margin:0 0 8px;cursor:pointer}.bsiV3-tasto[aria-pressed=true]{background:#ffb35c;color:#1a1206;border-color:#ffb35c}.bsiV3{margin:0 0 10px}'; D.head.appendChild(s); }
   function vuole() { try { return g.localStorage.getItem('bsi-vive3d') !== '0'; } catch (e) { return true; } }
   /** monta(id, s, div): la scena 3D prima di div. Restituisce {S, spegni} (S arriva quando three.js è pronto) */
-  function monta(id, s, div) {
-    if (!TRE[id]) return null; var h = { S: null, morta: false }, ca = el('div', { 'class': 'bsiV3' }), at = el('p', { 'class': 'fonte', testo: t('Preparo la scena dal vero…', 'Preparing the realistic scene…') }); L3.stile(); ca.appendChild(at); div.parentNode.insertBefore(ca, div);
+  function monta(id, s, div, fa) {
+    fa = fa || TRE[id]; if (!fa) return null; var h = { S: null, morta: false }, ca = el('div', { 'class': 'bsiV3' }), at = el('p', { 'class': 'fonte', testo: t('Preparo la scena dal vero…', 'Preparing the realistic scene…') }); L3.stile(); ca.appendChild(at); div.parentNode.insertBefore(ca, div);
     h.spegni = function () { if (h.morta) return; h.morta = true; if (h.S) { try { h.S.gira = false; h.S.pulisci(); h.S.ren.dispose(); } catch (e) { } } ca.remove(); };
     L3.caricaThree().then(function () {
-      if (h.morta || !ca.isConnected) return; at.remove(); var S, passo; try { S = new L3.Scena(ca, (g.innerWidth || 900) < 700 ? 0.85 : 0.56); h.S = S; passo = TRE[id](Attrezzi(S.T, S), s); } catch (e) { if (g.console) console.warn('scena dal vero', id, e.message); ca.remove(); return; }
+      if (h.morta || !ca.isConnected) return; at.remove(); var S, passo; try { S = new L3.Scena(ca, (g.innerWidth || 900) < 700 ? 0.85 : 0.56); h.S = S; passo = fa(Attrezzi(S.T, S), s); } catch (e) { if (g.console) console.warn('scena dal vero', id, e.message); ca.remove(); return; }
       S.didascalia.textContent = s.nome ? F.tt(s.nome) : V.SCENE[id] ? F.tt(V.SCENE[id].nome) : F.tt(nomeDi(id)); S.ren.domElement.addEventListener('pointerdown', function () { S._toccata = true; }); var re = g.BSIRegia ? g.BSIRegia.apri(S) : null; S.regia = re; var ult = -1, preso = false, f = s.ctl && s.ctl.tela && s.ctl.tela._film;
       S.ogniFotogramma(function (dt) {
         if (h.morta) return false; var st = s.ctl && s.ctl.stato ? s.ctl.stato() : {}, fermo = st.pausa || st.finita;
@@ -307,5 +307,5 @@
     function metti(si) { o.spegni(); if (si) o.h = monta(id, s, d); b.setAttribute('aria-pressed', String(!!o.h)); }
     b.setAttribute('aria-pressed', 'false'); d.parentNode.insertBefore(b, d); setTimeout(function () { if (d.isConnected && vivo() && !o.h) metti(vuole()); }, 30); return o;
   };
-  V.TRE = TRE; V.tre = monta; V.vuole3d = vuole;
+  V.TRE = TRE; V.tre = monta; V.Attrezzi = Attrezzi; V.vuole3d = vuole;
 })(typeof window !== 'undefined' ? window : globalThis);

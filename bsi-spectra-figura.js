@@ -539,7 +539,7 @@
       if (Math.abs(nuovo - qualita.pr) > 0.01) { qualita.pr = nuovo; ren.setPixelRatio(nuovo); var c = ren.domElement; ren.setSize(c.clientWidth, c.clientHeight, false); F.qualita = nuovo; }
     }
     var visibile = true, prec = 0, idleT = 0;
-    if (globale.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[0] && v[0].isIntersecting; }).observe(box);
+    if (globale.IntersectionObserver) new IntersectionObserver(function (v) { visibile = v[v.length - 1].isIntersecting; }).observe(box);
     function giro(ora) {
       if (!F.attiva) return;
       requestAnimationFrame(giro);
