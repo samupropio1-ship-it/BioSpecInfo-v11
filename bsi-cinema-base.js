@@ -60,7 +60,7 @@
 
   /** Quadro(S, T, {frag, uni, defines, glow, lim, animato}) → prende il posto di S.disegna */
   function Quadro(S, T, o) {
-    var self = this, ren = S.ren, lento = false, tel = false; this.S = S; this.o = o;
+    var self = this, ren = S.ren, lento = false, tel = false; this.S = S; this.o = o; S._quadro = this;
     try { var gl = ren.getContext(), ex = gl.getExtension('WEBGL_debug_renderer_info'); lento = !!(ex && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ex.UNMASKED_RENDERER_WEBGL))); } catch (e) { }
     try { tel = (g.innerWidth || 1000) < 700 || !!(g.matchMedia && g.matchMedia('(pointer: coarse)').matches); } catch (e) { }
     this.lento = lento; this.tel = tel; this.k = lento ? 0.22 : tel ? 0.5 : 0.7; this.kMax = lento ? 0.3 : tel ? 0.75 : 1; this.pose = 0; if (g.BSI_CINEMA_K) { this.k = this.kMax = g.BSI_CINEMA_K; } this.max = lento ? 3 : 28; this.glow = o.glow == null ? 0.5 : o.glow; this.espo = 1; this.media = 16;

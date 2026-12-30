@@ -70,7 +70,7 @@
     out = el('div', { 'class': 'bsiFX-nota', 'aria-live': 'off', style: 'color:#dbe6f2;font-size:.9rem' }); pan.appendChild(out); if (d.nota) pan.appendChild(el('div', { 'class': 'bsiFX-nota', testo: tt(d.nota) }));
     function dillo() { if (d.testo) { var x = d.testo(s); if (out._x !== x) { out._x = x; out.innerHTML = x; } } }
     if (d.init) d.init(s); dillo();
-    s.ctl = F.anima(cv, function (dt) { s.t += dt; var P = F.pennello(cv); d.passo(P, dt, s); if (s.t - ult > 0.25 || s.t < ult) { ult = s.t; dillo(); } return true; }, { ricomincia: function () { s.t = 0; ult = 0; if (d.init) d.init(s); dillo(); } });
+    s.ctl = F.anima(cv, function (dt) { s.t += dt; var P = F.pennello(cv); d.passo(P, dt, s); if (s.t - ult > 0.25 || s.t < ult) { ult = s.t; dillo(); } return true; }, { valori: function () { return d.testo ? d.testo(s) : ''; }, ricomincia: function () { s.t = 0; ult = 0; if (d.init) d.init(s); dillo(); } });
     s.tela = cv; div._s = s; return s;
   }
   g.BSIScoperte = { SIM: SIM, K: K, sim: sim, monta: monta, ut: { fondo: fondo, punti: punti, dettaglio: dettaglio, T: T, O: O, L: L, A: A, R: R, graf: graf, luce: luce, caso: caso, gauss: gauss, esp: esp, nu: nu, sc: sc, CO: CO, c: c, h: h, hb: hb, kB: kB, qe: qe, me: me, G: G, NA: NA, RG: RG, FA: FA, MS: MS } };

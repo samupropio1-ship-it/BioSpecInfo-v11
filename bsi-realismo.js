@@ -84,27 +84,29 @@
   /** dopo ogni disegno: se per un attimo nessuno ridisegna, comincia la fotografia */
   Realismo.prototype.poi = function () { var a = this, mio = this.giro; if (!this.stato) return; clearTimeout(this.att); this.att = setTimeout(function () { if (mio === a.giro) a.fotografa(mio); }, 220); };
   Realismo.prototype.bersagli = function () {
-    var S = this.S, T = S.T, c = S.ren.domElement, w = c.clientWidth, h = c.clientHeight, k = Math.min(2, g.BSIRisoluzione ? g.BSIRisoluzione.nativa() : 1, 2200 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); if (this.p && this.p.width === w && this.p.height === h) return; this.libera();
+    var S = this.S, T = S.T, c = S.ren.domElement, w = c.clientWidth, h = c.clientHeight, k = Math.min(2, g.BSIRisoluzione ? g.BSIRisoluzione.nativa() : 1, 2200 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); if (S._dim) { w = S._dim[0]; h = S._dim[1]; } if (this.p && this.p.width === w && this.p.height === h) return; this.libera();
     var tipo = S.ren.capabilities.isWebGL2 && S.ren.extensions.has('EXT_color_buffer_float') ? T.FloatType : T.HalfFloatType, f = T.LinearFilter, o = { minFilter: f, magFilter: f, format: T.RGBAFormat, depthBuffer: false }; if (tipo === T.FloatType && !S.ren.extensions.has('OES_texture_float_linear')) tipo = T.HalfFloatType; o.type = tipo;
     this.p = new T.WebGLRenderTarget(w, h, { minFilter: f, magFilter: f, format: T.RGBAFormat, stencilBuffer: true }); /* con lo stencil la profondità è a 24 bit, senza a 16 */ this.a = new T.WebGLRenderTarget(w, h, o); this.b = new T.WebGLRenderTarget(w, h, o);
     if (!this.q) { this.qs = new T.Scene(); this.qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.m = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: 'uniform sampler2D a, b; uniform float k; varying vec2 v; void main(){ gl_FragColor = vec4(mix(texture2D(a, v).rgb, texture2D(b, v).rgb, k), 1.); }', uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, depthTest: false, depthWrite: false }); this.q = new T.Mesh(new T.PlaneGeometry(2, 2), this.m); this.q.frustumCulled = false; this.qs.add(this.q); }
   };
   Realismo.prototype.passa = function (a, b, k, dest) { var r = this.S.ren, u = this.m.uniforms; u.a.value = a; u.b.value = b; u.k.value = k; r.setRenderTarget(dest); r.render(this.qs, this.qc); };
   /* una posa: la luce si sposta sul suo pannello, il cielo cambia direzione, l'inquadratura di una frazione di pixel */
-  Realismo.prototype.posa = function () {
+  /* ap = raggio dell'obiettivo: spostandolo sul piano del foro e tenendo fermo il piano a fuoco (quello del soggetto) il resto si sfoca da sé */
+  Realismo.prototype.posa = function (ap) {
     var S = this.S, l = S.luci, i = this.n + 1, c = S.cam, E = c.projectionMatrix.elements, u = halton(i, 2), v = halton(i, 3), a = 2 * PI * u, ra = 1.55 * Math.sqrt(v);
-    var jx = (halton(i, 5) - 0.5) * 2 / this.p.width, jy = (halton(i, 7) - 0.5) * 2 / this.p.height, e8 = E[8], e9 = E[9];
-    punta(l.d1, this.c, this.r, 4 + ra * Math.cos(a), 6 + ra * Math.sin(a) * 0.8, 8 - ra * Math.sin(a) * 0.6, 1.25);
+    var jx = (halton(i, 5) - 0.5) * 2 / this.p.width, jy = (halton(i, 7) - 0.5) * 2 / this.p.height, e8 = E[8], e9 = E[9], px = c.position.x, py = c.position.y, pz = c.position.z, vera = !!this.stato;
+    if (vera) { punta(l.d1, this.c, this.r, 4 + ra * Math.cos(a), 6 + ra * Math.sin(a) * 0.8, 8 - ra * Math.sin(a) * 0.6, 1.25);
     var cz = halton(i, 11), s = Math.sqrt(1 - cz * cz), f = 2 * PI * halton(i, 13); punta(this.cielo, this.c, this.r, s * Math.cos(f), s * Math.sin(f), Math.max(0.06, cz), 1.25);
-    l.d1.castShadow = true; l.em.intensity = this.stato.em * 0.22; this.cielo.intensity = 0.5; this.cielo.castShadow = true; E[8] += jx; E[9] += jy;
-    try { S.ren.setRenderTarget(this.p); S.ren.render(S.sc, c); this.passa(this.a.texture, this.p.texture, 1 / i, this.b); var t = this.a; this.a = this.b; this.b = t; } finally { E[8] = e8; E[9] = e9; S.ren.setRenderTarget(null); }
+    l.d1.castShadow = true; l.em.intensity = this.stato.em * 0.22; this.cielo.intensity = 0.5; this.cielo.castShadow = true; } E[8] += jx; E[9] += jy;
+    if (ap > 0) { var lr = ap * Math.sqrt(halton(i, 17)), la = 2 * PI * halton(i, 19), lx = lr * Math.cos(la), ly = lr * Math.sin(la), df = Math.max(c.near * 2, S.vista.r); E[8] -= E[0] * lx / df; E[9] -= E[5] * ly / df; c.translateX(lx); c.translateY(ly); }
+    try { S.ren.setRenderTarget(this.p); S.ren.render(S.sc, c); this.passa(this.a.texture, this.p.texture, 1 / i, this.b); var t = this.a; this.a = this.b; this.b = t; } finally { E[8] = e8; E[9] = e9; c.position.set(px, py, pz); S.ren.setRenderTarget(null); }
     this.n = i;
   };
   Realismo.prototype.fotografa = function (mio) {
     var a = this, S = this.S; if (!this.stato || S.ren.__perso || S.ren.__dorme || !S.box.offsetParent || S.visibile === false) return; try { this.bersagli(); } catch (e) { return; } this.n = 0; var t0 = g.performance.now(), ult = t0;
     (function giro() {
       if (mio !== a.giro || !a.stato || S.ren.__dorme || S.ren.__perso || !S.box.isConnected) return; if (D.hidden) return;
-      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12 && !S._post) a.passa(a.a.texture, a.a.texture, 1, null); else if (S._post && a.n >= 12 && (a.n === POSE || a.n % 16 < 2)) S._post.render(S.sc, S.cam, a.a.texture); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = 1e13; if (g.console) console.warn('fotografia', e.message); return; }
+      try { var q = a.n < 2 ? 1 : 2; while (q-- && a.n < POSE) a.posa(a.r * 0.012); /* si passa dalla resa in movimento alla fotografia solo quando è già pulita */ if (a.n >= 12 && !S._post) a.passa(a.a.texture, a.a.texture, 1, null); else if (S._post && a.n >= 12 && (a.n === POSE || a.n % 16 < 2)) S._post.render(S.sc, S.cam, a.a.texture); S.ren.setRenderTarget(null); } catch (e) { a.giro++; a.va = false; a.eta = 1e13; if (g.console) console.warn('fotografia', e.message); return; }
       var ora = g.performance.now(), dt = ora - ult; ult = ora; if (a.n < POSE && !(ora - t0 > 6000) && !(a.n >= 16 && dt > 160)) g.requestAnimationFrame(giro); else if (a.n >= 12) S.fotografata = a.n;
     })();
   };

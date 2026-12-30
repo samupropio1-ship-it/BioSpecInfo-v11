@@ -81,6 +81,7 @@
     tasto('📷', t('Salva immagine PNG ad altissima risoluzione', 'Save PNG image at ultra-high resolution'), function () { var url; if (globale.BSIRisoluzione) url = globale.BSIRisoluzione.fotoAlta(ren, function () { self.disegna(); }); else { self.disegna(); url = ren.domElement.toDataURL('image/png'); } var a = D.createElement('a'); a.href = url; a.download = 'laboratorio-3d-8k.png'; D.body.appendChild(a); a.click(); a.remove(); });
     /* v264: la qualità di tutte le animazioni: 4K (supercampionata) → nativa → risparmio */
     if (globale.BSIRisoluzione) { var bq = tasto(globale.BSIRisoluzione.nome(), t('Qualità delle animazioni: 4K, nativa o risparmio', 'Animation quality: 4K, native or saver'), function (b) { globale.BSIRisoluzione.prossimo(); }); bq.className = 'bsi3d-qualita'; bq.style.minWidth = '40px'; bq.style.font = '800 11px system-ui,sans-serif'; var segnaQ = function () { bq.textContent = globale.BSIRisoluzione.nome(); bq.setAttribute('aria-label', t('Qualità delle animazioni: ', 'Animation quality: ') + globale.BSIRisoluzione.nome()); }; globale.addEventListener('bsi-risoluzione', function () { segnaQ(); self.adatta(); }); }
+    if (globale.BSIFilm) tasto('🎬', t('Gira un film di questa scena (MP4, fino a 4K)', 'Shoot a film of this scene (MP4, up to 4K)'), function () { globale.BSIFilm.apri(self); });
     tasto('⛶', t('Schermo intero', 'Full screen'), function () { var fs = D.fullscreenElement || D.webkitFullscreenElement; try { if (fs) (D.exitFullscreen || D.webkitExitFullscreen).call(D); else (box.requestFullscreen || box.webkitRequestFullscreen).call(box); } catch (e) { } setTimeout(function () { self.adatta(); }, 250); });
     box.appendChild(barra);
     this.didascalia = F.el('div', { 'class': 'bsi3d-dida' }); box.appendChild(this.didascalia);
@@ -107,6 +108,7 @@
     if (globale.BSIAR) try { globale.BSIAR.aggancia(this); } catch (e) { }
   }
   Scena.prototype.adatta = function () {
+    if (this._film) return;   /* durante la ripresa le misure le decide il film */
     var fs = D.fullscreenElement === this.box;
     /* una scena nascosta (scheda non aperta) ha larghezza 0: ridimensionarla a 600 px
        riallocava il buffer WebGL a ogni cambio di scheda e bloccava la pagina per
@@ -124,10 +126,13 @@
   };
   Scena.prototype.aggiungi = function (o) { this.radice.add(o); this.sporca = true; this.avvia(); return o; };
   Scena.prototype.ogniFotogramma = function (f) { this.fotogrammi.push(f); this.avvia(); };
-  Scena.prototype.disegna = function () {
+  Scena.prototype.punta = function () {
     var v = this.vista, c = this.cam;
     c.position.set(v.bersaglio.x + v.r * Math.sin(v.ph) * Math.cos(v.th), v.bersaglio.y + v.r * Math.sin(v.ph) * Math.sin(v.th), v.bersaglio.z + v.r * Math.cos(v.ph));
-    c.up.set(0, 0, 1); c.lookAt(v.bersaglio);
+    c.up.set(0, 0, 1); c.lookAt(v.bersaglio); return c;
+  };
+  Scena.prototype.disegna = function () {
+    var c = this.punta();
     var R = this._real; if (R) R.prima();
     if (this._post) this._post.render(this.sc, c); else this.ren.render(this.sc, c); this.sporca = false; if (R) R.poi();
     var et = this.didascalia.textContent || t('Vista 3D interattiva', 'Interactive 3D view');
@@ -188,11 +193,11 @@
     this.sporca = true; this.avvia(); return this;
   };
   Scena.prototype.avvia = function () {
-    if (this.attiva) return;
+    if (this.attiva || this._film) return;
     var self = this; this.attiva = true;
     var prec = 0;
     (function giro(ora) {
-      if (!self.box.isConnected || self.box.offsetParent === null || self.visibile === false) { self.attiva = false; return; }
+      if (!self.box.isConnected || self.box.offsetParent === null || self.visibile === false || self._film) { self.attiva = false; return; }
       var dt = prec ? Math.min(0.05, (ora - prec) / 1000) : 0.016; prec = ora;
       if (self.gira) { self.vista.th += dt * 0.5; self.sporca = true; }
       var vivi = 0;

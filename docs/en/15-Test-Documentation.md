@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**155 benches**, grouped by what they demonstrate.
+**156 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -331,6 +331,8 @@ existed before v238.
 `test_spectra_figura` · `test_spectra_esplora` · `test_spectra_olo` · `test_impronta` · `test_voce` · `test_agenda` · `test_risveglio` · `test_potenzia252` · `test_teoria` · `test_spaziotempo` · `test_correzioni` · `test_memoria` · `test_orbitali` · `test_ar` · `test_eliosfera` · `test_medfarm` · `test_matmappa` · `test_motore` · `test_cinema` · `test_materiaoscura` · `test_elementi3d` · `test_sentinella` · `test_costruttore` · `test_spaccati` · `test_spectra_ponte` · `test_cosmo` · `test_spaccato` · `test_voce_microfono` · `test_meccanismi3d` · `test_animmat` · `test_voce_elevenlabs` · `test_biolab3d` · `test_risoluzione` · `test_quantumstudio` · `test_vocelive` · `test_inorganica` · `test_arrowlab` · `test_spectra_nucleo` ·
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
+
+**`test_film` (v355).** Films of the animations: exact time steps, the file reopened with the browser's player (size, length, differing images), page restored, interruption, live fallback, focal plane still within one pixel, glow that leaves the scene untouched.
 
 **`test_cosmocinema` (v354).** Pillars of Creation, black hole taken apart, birth of a quasar, four galaxies: light deflection and shadow against known formulas, Eddington, Salpeter, Strömgren, conservation of energy and momentum in the encounter, user-written formulas (hostile ones too), the four scenes mounted on a phone.
 

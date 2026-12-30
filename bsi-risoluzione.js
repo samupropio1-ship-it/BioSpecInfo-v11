@@ -49,7 +49,9 @@
   function modo() { try { var m = g.localStorage.getItem(CHIAVE); if (m === 'ultra8k') m = 'max8k'; if (DEF[m]) return m; } catch (e) { } return 'max8k'; }
   function nativa() { return Math.max(1, +g.devicePixelRatio || 1); }
   /** il rapporto pixel/CSS da usare per una tela di w × h px CSS (le misure sono facoltative); pieno = senza l'adattamento */
+  var FORZA = 0;   /* bsi-film.js: durante la ripresa le tele 2D si disegnano alla misura del film */
   function dpr(w, h, pieno) {
+    if (FORZA && !(w > 0)) return FORZA;
     var d = DEF[modo()], n = nativa(), r = d.k === 0 ? 1 : Math.min(d.max, n * d.k);
     if (!pieno) vivo();
     if (!pieno && FATT < 1) r = Math.max(Math.min(r, n, 2), r * FATT);
@@ -150,5 +152,5 @@
     r.setPixelRatio(k); r.setSize(w, h, false); disegna(r); var url = c.toDataURL('image/png');
     r.setPixelRatio(pr); r.setSize(w, h, false); disegna(r); return url;
   }
-  g.BSIRisoluzione = { fotogramma: fotogramma, vivo: vivo, misura: misura, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
+  g.BSIRisoluzione = { forza: function (d) { FORZA = d > 0 ? d : 0; }, fotogramma: fotogramma, vivo: vivo, misura: misura, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
 })(typeof window !== 'undefined' ? window : globalThis);

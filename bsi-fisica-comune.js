@@ -65,6 +65,7 @@
     '.bsiFX-anim{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0 8px}',
     '.bsiFX-anim button{background:#0a1628;color:#e6fffb;border:1px solid #1a3050;border-radius:7px;min-width:34px;min-height:30px;padding:0 8px;font-size:.82rem;cursor:pointer;font-family:inherit}',
     '.bsiFX-anim button[aria-pressed="true"]{border-color:#5eead4;color:#5eead4;background:rgba(94,234,212,.1)}',
+    '.bsiFX-intero:fullscreen{overflow:auto;background:#050914;display:flex;flex-direction:column;align-items:center;justify-content:center}.bsiFX-intero:fullscreen>canvas{width:min(100%,calc((100vh - 64px)/var(--rap,.6)))!important}',
     '.bsiFX-anim span{font-size:.76rem;color:#8494a8;margin-left:4px;font-variant-numeric:tabular-nums}',
     '.bsiFX-num{font-variant-numeric:tabular-nums;color:#e6fffb}',
     '.bsiFX-tab{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}',
@@ -423,6 +424,9 @@
       if (opz.ricomincia) barra.appendChild(el('button', { type: 'button', testo: '↺', title: tt(['Ricomincia', 'Restart']), 'aria-label': tt(['Ricomincia', 'Restart']), onclick: function () { opz.ricomincia(); A.finita = false; A.tempo = 0; A.inPausa = false; aggiorna(); avvia(); } }));
       var vel = [];
       [0.25, 0.5, 1, 2, 4].forEach(function (v) { var b = el('button', { type: 'button', testo: '×' + (v === 0.25 ? '¼' : v === 0.5 ? '½' : v), title: tt(['Velocità ', 'Speed ']) + v, 'aria-label': tt(['Velocità ', 'Speed ']) + v, onclick: function () { A.velocita = v; vel.forEach(function (x) { x[1].setAttribute('aria-pressed', String(x[0] === v)); }); } }); b.setAttribute('aria-pressed', String(v === 1)); vel.push([v, b]); barra.appendChild(b); });
+      /* v355: la scena diventa un film, o riempie lo schermo */
+      if (globale.BSIFilm) barra.appendChild(el('button', { type: 'button', testo: '🎬', title: tt(['Gira un film di questa animazione (MP4, fino a 4K)', 'Shoot a film of this animation (MP4, up to 4K)']), 'aria-label': tt(['Gira un film', 'Shoot a film']), onclick: function () { globale.BSIFilm.apri(c); } }));
+      if (document.fullscreenEnabled && c._rapporto) barra.appendChild(el('button', { type: 'button', testo: '⛶', title: tt(['Schermo intero', 'Full screen']), 'aria-label': tt(['Schermo intero', 'Full screen']), onclick: function () { var p = c.parentNode; if (document.fullscreenElement) { document.exitFullscreen(); return; } p.classList.add('bsiFX-intero'); p.style.setProperty('--rap', c._rapporto); p.requestFullscreen().catch(function () { }); } }));
       eT = el('span'); barra.appendChild(eT);
       c.parentNode.insertBefore(barra, c.nextSibling);
     }
@@ -433,7 +437,7 @@
       var nome = tt(gira ? ['Pausa', 'Pause'] : A.finita ? ['Ricomincia', 'Restart'] : ['Avvia', 'Play']);
       bP.title = nome; bP.setAttribute('aria-label', nome);
     }
-    function puoGirare() { return !A.inPausa && !A.finita && A.visibile && c.isConnected && c.offsetParent !== null && !(document.hidden); }
+    function puoGirare() { return !A.inPausa && !A.presa && !A.finita && A.visibile && c.isConnected && c.offsetParent !== null && !(document.hidden); }
     function giro(ora) {
       A.giro = null;
       if (!puoGirare()) { A.prec = 0; primo(); return; }
@@ -443,6 +447,7 @@
       var r;
       A.disegnato = true;
       try { r = passo(d, A.tempo); A.errori = 0; } catch (e) { rotto(e); return; }
+      if (globale.BSIFilm) globale.BSIFilm.luce(c);
       if (eT) eT.textContent = 't = ' + A.tempo.toFixed(1) + ' s';
       if (r === false) { A.finita = true; aggiorna(); return; }
       A.giro = globale.requestAnimationFrame(giro);
@@ -456,6 +461,8 @@
     /* se parte fuori schermo (o nascosta) il primo fotogramma si disegna comunque: chi scorre fino a li' non trova una tela vuota */
     function primo() { if (A.disegnato || !c.isConnected) return; A.disegnato = true; try { if (passo(0, 0) === false) { A.finita = true; aggiorna(); } } catch (e) { } }
     if (!A.giro) primo();
+    /* per bsi-film.js: finché la scena è «presa» il tempo lo fa scorrere il film */
+    if (c) c._film = { prendi: function () { A.presa = true; if (A.giro) { globale.cancelAnimationFrame(A.giro); A.giro = null; } }, lascia: function () { A.presa = false; A.prec = 0; try { passo(0, A.tempo); } catch (e) { } aggiorna(); avvia(); }, passo: function (dt) { A.tempo += dt; return passo(dt, A.tempo); }, ricomincia: opz.ricomincia ? function () { opz.ricomincia(); A.finita = false; A.tempo = 0; } : null, valori: opz.valori };
     var ctl = { pausa: function () { A.inPausa = true; aggiorna(); }, riprendi: function () { A.inPausa = false; A.finita = false; aggiorna(); avvia(); }, ferma: function () { A.finita = true; aggiorna(); }, tela: c, sveglia: function () { if (A.finita) { A.finita = false; A.tempo = 0; } aggiorna(); avvia(); }, stato: function () { return { pausa: A.inPausa, finita: A.finita, velocita: A.velocita, tempo: A.tempo, gira: !!A.giro }; }, barra: barra };
     /* le animazioni di tele tolte dalla pagina non si tengono: se tornano, le risveglia il loro osservatore */
     if (animazioni.length > 60) animazioni = animazioni.filter(function (a) { return a.tela && a.tela.isConnected; });

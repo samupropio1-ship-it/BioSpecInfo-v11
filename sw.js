@@ -44,6 +44,7 @@ var PRECACHE = [
   './bsi-centrospettri.js',
   './bsi-sellingua.js',
   './bsi-fisica-comune.js',
+  './bsi-film.js',
   './bsi-fis-schrodinger.js',
   './bsi-fis-hartreefock.js',
   './bsi-fis-rotovib.js',
