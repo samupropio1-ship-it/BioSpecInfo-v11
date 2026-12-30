@@ -206,6 +206,7 @@ var PRECACHE = [
   './bsi-conformeri-dati.js',
   './bsi-spectra-leggi.js',
   './bsi-spectra-sezioni.js',
+  './bsi-spectra-abito.js',
   './bsi-spectra-cervello.js',
   './bsi-cosmo-core.js',
   './bsi-cosmo-h2.js',

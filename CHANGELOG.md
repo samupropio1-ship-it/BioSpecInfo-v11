@@ -7,6 +7,18 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v362] — 2026-12-30
+
+### 🧬 Spectra prende la forma della sezione
+- **Si cambia sezione e Spectra cambia corpo.** Nel caos è l'attrattore di Lorenz, in cosmologia una galassia, nei cristalli un reticolo, nell'area chimica una
+  molecola d'acqua. Ognuna delle 244 sezioni ha la sua forma, 131 in tutto, e due voci vicine del menu non hanno mai la stessa.
+- **Nel pallino, sempre visibile**: 1700 particelle volano dalla forma vecchia alla nuova, il nome compare accanto per due secondi e le leggi vive si
+  muovono anche lì. Funziona anche senza scheda grafica.
+- **Nella figura grande** (aree, console, ologramma) è la forma di riposo: se Spectra parla d'altro diventa quello, poi torna alla sezione. Le forme
+  ora riempiono il guscio.
+- Ferma con «riduci movimento» e in Risparmio; coperta non disegna.
+
+---
 ## [bsi-v361] — 2026-12-30
 
 ### 🎬 Le scene «Dal vero» diventano cinema

@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**165 banchi**, raggruppati per ciò che dimostrano.
+**166 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -355,6 +355,8 @@ controlli già presenti prima della v238.
 **`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
 
 **`test_regia` (v361).** L'ombra di contatto contro il conto esatto di una sfera posata, 1 − (R/d)³, senza strisce sul piano aperto; la camera apre, si posa, ondeggia e si ferma a tocco, rotellina, tasto, film e «riduci movimento»; un dispositivo lento scende di un gradino alla volta; nelle scene nuove atomi, livelli, quote e tasche valgono quanto dice il modello.
+
+**`test_spectra_abito` (v362).** Le 244 sezioni una per una: ognuna ha una forma presa dalle sue tappe, il volo arriva e la forma si vede nel cerchio; voci vicine del menu diverse; pallino e figura grande coincidono; dopo aver parlato d'altro si torna alla sezione; ferma con «riduci movimento», in Risparmio e a pagina coperta.
 
 **`test_resa` (v361).** Le 132 scene «Dal vero» una per una con la resa piena forzata: montate, né nere né bruciate, nessun errore. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
 

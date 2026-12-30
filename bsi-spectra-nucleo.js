@@ -251,9 +251,18 @@
   };
   /** (v359) il nucleo diventa la forma `id` per `sec` secondi (senza `sec`: resta; null: torna nucleo) */
   Nucleo.prototype.diventa = function (id, sec) {
-    var M = g.BSISpectraMorfosi; if (!id || !M || !M.FORME[id]) { this.formaVuole = null; return false; }
+    var M = g.BSISpectraMorfosi; if (!id || !M || !M.FORME[id]) { this.formaVuole = null; this.aCasa(); return false; }
+    this.indossa(id); this.formaVuole = id; this.formaT = sec || Infinity; return true;
+  };
+  /** (v362) la forma di riposo: quella della sezione aperta (bsi-spectra-abito.js); null: il nucleo */
+  Nucleo.prototype.veste = function (id) { var M = g.BSISpectraMorfosi; this.casa = id && M && M.FORME[id] ? id : null; if (!this.formaVuole) this.aCasa(); return this.casa; };
+  Nucleo.prototype.aCasa = function () { var M = g.BSISpectraMorfosi; if (this.casa && M.FORME[this.casa]) this.indossa(this.casa); else this.casa = null; };
+  Nucleo.prototype.indossa = function (id) {
+    var M = g.BSISpectraMorfosi;
     if (!this.sciame) { this.sciame = new M.Sciame(this.T, { n: this.opz.leggero || (g.innerWidth || 1000) < 700 ? 9000 : 16000, op: 0.5 }); this.sciame.oggetto.scale.setScalar(0.92); this.interno.add(this.sciame.oggetto); }
-    this.sciame.forma(id); this.formaVuole = id; this.formaT = sec || Infinity; return true;
+    this.sciame.forma(id);
+    /* ogni forma riempie il guscio, qualunque sia la sua misura: si guarda il 97° percentile delle distanze dal centro */
+    var b = this.sciame.fatte[id], R = [], i; if (b) { for (i = 0; i < b.P.length; i += 30) { var r = Math.hypot(b.P[i], b.P[i + 1], b.P[i + 2]); if (r === r) R.push(r); } R.sort(function (x, y) { return x - y; }); this.scalaV = Math.max(0.75, Math.min(1.7, 1.28 / (R[Math.floor(R.length * 0.97)] || 1.28))); }
   };
   Nucleo.prototype.taci = function () { this.corpo.testo = false; this.parole = null; if (this.nome === 'parla') this.stato('online'); if (this.hud) this.hud.didascalia(null); };
   Nucleo.prototype.fai = function (g2, bersaglio, durata) {
@@ -319,8 +328,8 @@
     if (this.hud) this.hud.ambra(P.ambra);
     /* (v359) la forma dell'argomento prende il posto della nuvola, poi il nucleo ritorna */
     if (this.sciame) {
-      if (this.formaVuole && (this.formaT -= dt) <= 0) this.formaVuole = null;
-      this.formaK += ((this.formaVuole ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.55 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013; }
+      if (this.formaVuole && (this.formaT -= dt) <= 0) { this.formaVuole = null; this.aCasa(); }
+      this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.55 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013; }
       this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = E.scia.visible = fk < 0.5; });
     }
   };
