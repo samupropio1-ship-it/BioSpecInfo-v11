@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**163 banchi**, raggruppati per ciò che dimostrano.
+**165 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -353,6 +353,10 @@ controlli già presenti prima della v238.
 **`test_maestri3d` (v359).** Le scoperte dei maestri dal vero: ognuna ha la scena 3D; con i cursori agli estremi e a caso e con ogni pulsante premuto la scena continua a girare, ogni coordinata resta un numero e l'immagine cambia. Non prova che gli apparecchi somiglino a quelli storici.
 
 **`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
+
+**`test_regia` (v361).** L'ombra di contatto contro il conto esatto di una sfera posata, 1 − (R/d)³, senza strisce sul piano aperto; la camera apre, si posa, ondeggia e si ferma a tocco, rotellina, tasto, film e «riduci movimento»; un dispositivo lento scende di un gradino alla volta; nelle scene nuove atomi, livelli, quote e tasche valgono quanto dice il modello.
+
+**`test_resa` (v361).** Le 132 scene «Dal vero» una per una con la resa piena forzata: montate, né nere né bruciate, nessun errore. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
 
 **`test_spectra_sezioni` (v360).** Trenta leggi coi numeri: energia del doppio pendolo, magnetizzazione di Ising contro Onsager, minimi e sella di Müller–Brown, dieci zeri di ζ, 367 primi, isometria catenoide–elicoide, gruppo di una curva ellittica, lente, transito, cicloide, Bateman, ⟨r²⟩ = 6Dt, equilibrio, SVD. Poi le 244 sezioni: tutte hanno lo spettacolo, ogni voce si riconosce, almeno due forme; sul telefono tasto, avanti, pausa, cinque voli, chiusura.
 

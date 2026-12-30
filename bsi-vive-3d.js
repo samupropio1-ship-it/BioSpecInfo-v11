@@ -292,12 +292,12 @@
     h.spegni = function () { if (h.morta) return; h.morta = true; if (h.S) { try { h.S.gira = false; h.S.pulisci(); h.S.ren.dispose(); } catch (e) { } } ca.remove(); };
     L3.caricaThree().then(function () {
       if (h.morta || !ca.isConnected) return; at.remove(); var S, passo; try { S = new L3.Scena(ca, (g.innerWidth || 900) < 700 ? 0.85 : 0.56); h.S = S; passo = TRE[id](Attrezzi(S.T, S), s); } catch (e) { if (g.console) console.warn('scena dal vero', id, e.message); ca.remove(); return; }
-      S.didascalia.textContent = s.nome ? F.tt(s.nome) : V.SCENE[id] ? F.tt(V.SCENE[id].nome) : F.tt(nomeDi(id)); S.ren.domElement.addEventListener('pointerdown', function () { S._toccata = true; }); var ult = -1, preso = false, f = s.ctl && s.ctl.tela && s.ctl.tela._film;
+      S.didascalia.textContent = s.nome ? F.tt(s.nome) : V.SCENE[id] ? F.tt(V.SCENE[id].nome) : F.tt(nomeDi(id)); S.ren.domElement.addEventListener('pointerdown', function () { S._toccata = true; }); var re = g.BSIRegia ? g.BSIRegia.apri(S) : null; S.regia = re; var ult = -1, preso = false, f = s.ctl && s.ctl.tela && s.ctl.tela._film;
       S.ogniFotogramma(function (dt) {
         if (h.morta) return false; var st = s.ctl && s.ctl.stato ? s.ctl.stato() : {}, fermo = st.pausa || st.finita;
         /* durante un film il tempo lo dà il film; se il pannello con il grafico è fuori schermo, il modello lo fa avanzare la scena */
         if (S._film) { if (f && !preso) { f.prendi(); preso = true; } if (f) f.passo(dt); } else { if (preso) { f.lascia(); preso = false; } if (!fermo && s.t === ult && f && !(f.presa && f.presa())) f.passo(dt); /* se si gira il film della tela piatta, il tempo è suo */ } ult = s.t;
-        passo(fermo && !S._film ? 0 : dt); return true;
+        if (re) re.passo(dt); passo(fermo && !S._film ? 0 : dt); return true;
       }); S.adatta(); S.avvia();
     }).catch(function () { ca.remove(); }); return h;
   }
