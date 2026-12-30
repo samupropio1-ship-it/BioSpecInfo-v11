@@ -295,6 +295,7 @@ dati locali, e lo dichiara all'utente.
 | **Fornitori AI** | A scelta dell'utente, o via proxy | Risposte dell'assistente | L'assistente lo dichiara e propone un'alternativa raggiungibile |
 | **Crossref REST** | `https://api.crossref.org/works/{doi}` | Scheda di un'opera per le citazioni (APA 7, IEEE, ISO 690, BibTeX) nelle sezioni Risorse e bibliografia | Lo dichiara, con l'indirizzo della richiesta; resta il modulo da compilare a mano |
 | **Europe PMC REST** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:…` e `/{PMCID}/fullTextXML` | «Articoli vivi»: riassunto e testo ad accesso aperto di un DOI scelto dall'utente. Parte solo il DOI | Resta la scheda di Crossref; l'avviso è mostrato, e si può caricare il PDF |
+| **Europe PMC e Crossref (ricerca)** | `…/europepmc/webservices/rest/search?query=TITLE_ABS:…` e `https://api.crossref.org/works?query.bibliographic=…` | «Ricerca con fonti» (v354): riassunti e dati bibliografici degli articoli sul tema. Parte solo la domanda, quando l'utente preme Cerca | Se uno dei due non risponde si lavora con l'altro e lo si dice; le ricerche salvate restano leggibili senza rete |
 | **Stesso sito dell'app** | `./sw.js?controllo=<ora>` con `cache: 'no-store'` | «Controlla aggiornamenti»: la riga `var CACHE = 'bsi-vNNN'` è la versione pubblicata | Si prova il ripiego su GitHub |
 | **GitHub (ripiego)** | `https://raw.githubusercontent.com/samupropio1-ship-it/BioSpecInfo-v11/main/sw.js` | Stessa lettura, solo se lo stesso sito non risponde | «Impossibile verificare ora», l'app continua offline |
 

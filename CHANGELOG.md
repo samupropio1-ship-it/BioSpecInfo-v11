@@ -7,6 +7,26 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v354] — 2026-12-30
+
+### 🧠 I maestri: da 49 a 100 scoperte simulate
+- **51 pagine nuove**, ognuna con la scena che calcola il fenomeno, la teoria con la voce, le formule, un calcolo a passi e i lavori
+  originali. Fisica: Maxwell, Hertz, Coulomb, Clausius, Kelvin, Dirac, Born, Chadwick, Meitner, Wu, Yukawa, Moseley, Gamow, Noether.
+  Astronomia: Rubin, Zwicky, Payne, Bradley, Bethe, Mayor, Hulse e Taylor, Bell e Hewish, Penzias e Wilson. Chimica: Dalton, Avogadro,
+  Hess, Kekulé, van 't Hoff, Haber, Nernst, Langmuir, Kroto, Molina. Biochimica: Krebs, Sanger, Mullis, Monod, Anfinsen, Doudna e
+  Charpentier, Boyer e Walker, Fleming. Matematica: Euclide, Eulero, Pascal, Fourier, Leibniz, Shannon, Turing, Lorenz, Mandelbrot, Bayes.
+- Ogni lavoro originale sta in una sola pagina: niente doppioni.
+
+### 🎬 Quattro scene di cinema cosmico
+- **🏛️ Pilastri della Creazione**, **🧩 Costruisci un buco nero** (con le formule che si riscrivono), **💫 Nasce un quasar**, **🌠 Quattro
+  galassie e nuove stelle**. Luce calcolata, teoria, formule e domande. Sul telefono la scena sta sopra i comandi.
+
+### 🔎 Ricerca con fonti
+- Una domanda, e l'app legge i riassunti di articoli veri (Europe PMC e Crossref) e compone una rassegna fatta **solo di frasi copiate alla
+  lettera**: il numero accanto apre il punto esatto da cui ciascuna viene. Mappa viva, tabella delle prove, controllo di una frase, slide,
+  BibTeX, RIS, APA, Markdown, CSV. Gli articoli ritirati sono esclusi. Agli archivi arriva solo la domanda.
+
+---
 ## [bsi-v353] — 2026-12-26
 
 ### 🧊 Ultra-3D diventa davvero 3D

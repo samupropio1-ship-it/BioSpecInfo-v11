@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**153 benches**, grouped by what they demonstrate.
+**155 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -332,7 +332,11 @@ existed before v238.
 `test_guidaproxy` ·
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
-**`test_scoperte` (v345).** The 45 simulated discoveries: about 80 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
+**`test_cosmocinema` (v354).** Pillars of Creation, black hole taken apart, birth of a quasar, four galaxies: light deflection and shadow against known formulas, Eddington, Salpeter, Strömgren, conservation of energy and momentum in the encounter, user-written formulas (hostile ones too), the four scenes mounted on a phone.
+
+**`test_ricerca` (v354).** Research with sources, with mock archives: every sentence shown is compared character by character with the cited abstract; duplicates, retracted articles, question translation, network failures, hostile text, exports.
+
+**`test_scoperte` (v345, extended in v354).** The 100 master pages with a simulated discovery: about 150 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 

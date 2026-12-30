@@ -76,7 +76,7 @@ function pdfDueColonne() {
 
   console.log('\n── Le schede, telefono ──');
   await pg.evaluate(() => { const A = BSIArticoliVivi; A.usa({ titolo: A.ESEMPIO.titolo, testo: A.ESEMPIO.testo, avvisi: [] }); });
-  att('otto schede', 8, await pg.$$eval('#sartvivi .bsiFX-schede button', a => a.length));
+  att('nove schede', 9, await pg.$$eval('#sartvivi .bsiFX-schede button', a => a.length));
   for (let i = 0; i < 8; i++) { await pg.evaluate(i => document.querySelectorAll('#sartvivi .bsiFX-schede button')[i].click(), i); await pg.waitForTimeout(i === 3 ? 2500 : 700); const r = await pg.evaluate(() => { const s = document.getElementById('sartvivi'); return { c: [...s.querySelectorAll('canvas')].filter(c => c.offsetParent && c.width * c.height > 40000).length, sb: document.documentElement.scrollWidth - document.documentElement.clientWidth, v: /NaN|undefined|Infinity/.test(s.innerText), l: s.innerText.length }; }); vero('scheda ' + (i + 1) + ': viva, non sborda, nessun valore rotto', ([0, 6, 7].includes(i) || r.c >= 1) && r.sb === 0 && !r.v && r.l > 200); }
   const Q = await pg.evaluate(() => { const A = BSIArticoliVivi, a = A.attuale(), q = A.domande(a); return q.length + '|' + q.every(x => x.g >= 0 && x.g < x.o.length && new Set(x.o).size === x.o.length) + '|' + q.filter(x => /_____/.test(x.q)).every(x => a.testo.replace(/\s+/g, ' ').includes(x.o[x.g])); });
   vero('quiz: opzioni diverse, risposta giusta presa dal testo (' + Q + ')', /^[3-9]\|true\|true$/.test(Q));

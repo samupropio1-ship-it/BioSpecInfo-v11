@@ -1083,7 +1083,7 @@ cammini di Feynman con una sola spezzata; wormhole attraversabile solo ipotetico
 
 ## Le scoperte simulate (v345)
 
-Le 45 scene di `bsi-scoperte-a.js` e `bsi-scoperte-b.js` risolvono l'equazione della scheda a ogni fotogramma. I risultati sono
+Le scene di `bsi-scoperte-a.js` … `bsi-scoperte-e.js` (le ultime 51 aggiunte nella v354) risolvono l'equazione della scheda a ogni fotogramma. I risultati sono
 confrontati dal banco `test_scoperte` con valori noti o con un secondo metodo.
 
 | Semplificazione dichiarata nell'app | Dove |
@@ -1096,3 +1096,12 @@ confrontati dal banco `test_scoperte` con valori noti o con un secondo metodo.
 | Fosfati puntiformi e attenuazione laterale convenzionale | Franklin |
 | Solo Cα, distanza fissa di 3,80 Å | Pauling |
 | Deviazioni ingrandite | Eddington |
+| Il ciclo di Krebs segue due carboni e tratta gli intermedi come serbatoi piccoli; rese ATP con rapporti P/O moderni | Krebs |
+| Catena di 20 perle su una griglia piana, non una proteina vera | Anfinsen |
+| Tolleranza agli errori di Cas9 ridotta a una soglia (nessuno vicino al segnale, al più due lontano) | Doudna e Charpentier |
+| Diffusione da un punto in strato sottile, unità arbitrarie: non è un antibiogramma clinico | Fleming |
+| Entropia stimata su un testo di poche centinaia di lettere: per blocchi lunghi è troppo bassa | Shannon |
+| Ciclo CNO e catena pp con le sole formule di velocità principali | Bethe |
+| Stelle e gas sentono solo i nuclei delle galassie; attrito di Chandrasekhar per alone isotermo | Quattro galassie |
+| Buco nero non rotante; forma dei Pilastri modellata a mano, erosione estrapolata a ritmo costante | Cinema cosmico |
+| Si leggono i riassunti, non gli articoli interi; tipo di studio, campione e numeri sono estratti in automatico | Ricerca con fonti |
