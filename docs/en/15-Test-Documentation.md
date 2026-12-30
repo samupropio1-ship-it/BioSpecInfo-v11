@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**158 benches**, grouped by what they demonstrate.
+**159 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -333,6 +333,8 @@ existed before v238.
 `test_fluidita` · `test_avvio` · `test_giro` · `test_lingue` · `test_mol3d` · `test_spettrolettore` · `test_spectraultra3d`
 
 **`test_vive` (v357).** Sections in motion: the scenes' calculations against known values (Thomson problem energies, Madelung constant, isoelectric points, CO₂ isotopes, NOE limits) or a second method; no section forgotten and no dangling links; every scene mounted in both languages with sliders at their limits; the button tried on a simulated phone.
+
+**`test_fonti` (v358).** Every DOI in the app against the saved Crossref record (author, year, title, volume, page); the record shown next to each masters' entry in IT and EN; the searchable register; Spectra's 3D brain. It does not prove that the work supports the sentence beside it.
 
 **`test_vive3d` (v358).** Theory and calculations of the scenes: the hand calculation against the engine with sliders at their extremes and at random, in both languages; theory and calculation for every masters' discovery; every 3D scene mounts, draws, moves and switches off; the red-cell volume measured on the mesh against the 94 µm³ of Evans and Fung; the “Realistic” button on a phone.
 

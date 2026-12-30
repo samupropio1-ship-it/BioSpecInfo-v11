@@ -1035,6 +1035,10 @@ compares them with known values: minimum energies of the Thomson problem from 4 
 Clausius–Clapeyron, within about ten degrees of the table; dyes with the free-electron model and no end corrections; an isolated vessel, without
 arteriolar compensation; an exponential forgetting curve; one-compartment pharmacokinetics, for study only.
 
+### DOI check on Crossref (v358)
+
+578 DOIs in 605 citations, 575 records obtained on 2026-12-30, no retracted papers, 3 with a correction (10.1038/nbt1344, 10.1038/s41586-022-05424-3, 10.1038/sj.bjc.6603170). Three DOIs are registered elsewhere (e-rara, J-STAGE, arXiv) and are not checked. Accepted differences, with the reason, are in `tools/fonti-accettate.json`. The check covers the reference, not the content; the 94 masters' entries without a DOI are outside it, except the three with a DOI in the link.
+
 ### Verification register (v358)
 
 Values used by the scenes, checked one by one on 30 December 2026. “Confirmed” means the source quoted reports that number, not that a teacher has

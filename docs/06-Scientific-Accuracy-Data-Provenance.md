@@ -1098,6 +1098,10 @@ palmitato, bande della ¹³CO₂ previste a 2282 e 648 cm⁻¹ (solo previsione:
 infiammabilità da Clausius–Clapeyron, entro una decina di gradi dalla tabella; coloranti con l'elettrone libero senza correzioni alle estremità;
 vaso isolato, senza il compenso delle arteriole; curva dell'oblio esponenziale; farmacocinetica a un compartimento, solo per studio.
 
+### Riscontro dei DOI su Crossref (v358)
+
+578 DOI in 605 citazioni, 575 schede ottenute il 2026-12-30, nessun articolo ritirato, 3 con rettifica (10.1038/nbt1344, 10.1038/s41586-022-05424-3, 10.1038/sj.bjc.6603170). Tre DOI sono registrati altrove (e-rara, J-STAGE, arXiv) e non sono riscontrati. Le differenze accettate, con il motivo, sono in `tools/fonti-accettate.json`. Il riscontro riguarda il riferimento, non il contenuto; le 94 voci dei maestri senza DOI non vi rientrano, salvo le tre con DOI nel collegamento.
+
 ### Registro delle verifiche (v358)
 
 Dati delle scene riscontrati uno per uno il 30 dicembre 2026. «Confermato» vuol dire che la fonte indicata riporta quel numero, non che un

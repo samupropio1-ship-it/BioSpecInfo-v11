@@ -16,6 +16,17 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Leggono lo stato del modello: immagine e numeri coincidono. Il tasto «🧊 Dal vero» le spegne, e la scelta resta.
 - Le altre otto scene nuove restano schemi: sono confronti, statistiche o cicli di reazioni.
 
+- **15 scoperte dei Maestri dal vero**, nel riquadro e nella loro pagina: Boltzmann, Rutherford, Thomson, Millikan, Young, Galileo, Newton,
+  Keplero, Joule, Karplus, Pauling, Mitchell, Hodgkin e Huxley, Werner, Michaelis e Menten. Strumenti ricostruiti a mano, non copie di quelli storici.
+- **Spectra**: la rete della memoria sta ora in un cervello tridimensionale che si gira con il dito. Forma costruita con una formula, non un atlante anatomico.
+
+### ✓ Fonti con la scheda dell'archivio
+- `tools/riscontra-fonti.js` chiede a Crossref la scheda di ogni DOI dell'app e confronta autore, anno, titolo, volume e pagina: 578 DOI in 605
+  citazioni, 575 schede, nessun articolo ritirato, 3 con rettifica pubblicata. Undici differenze guardate una per una, con il motivo scritto.
+- Accanto al DOI si apre la scheda **scritta dall'archivio**; in «Riferimenti» c'è il registro cercabile di tutte le opere.
+- Nernst 1889, Grignard 1900 e Haber 1905 rimandavano a un lavoro successivo senza dirlo: ora sono dette fonti secondarie.
+- Limite: si riscontra che l'opera esiste ed è quella citata, non che sostenga ogni frase. Le voci senza DOI restano fuori.
+
 ### 📖 Teoria e calcolo sul posto
 - Sotto ognuna delle 30 scene: teoria (anche a voce), formule e **calcolo passo per passo con i valori dei cursori**, fatto per una strada separata
   dal motore e confrontato con esso.
@@ -27,7 +38,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Corretta la nota del vaso che si restringe: non concordava con il suo stesso modello.
 
 ### Verifiche
-- Nuovo banco `test_vive3d`.
+- Nuovi banchi `test_vive3d` e `test_fonti`. Il primo ha trovato un valore non definito nella titolazione a volume zero e una virgola italiana nel testo inglese: corretti.
 
 ## [bsi-v357] — 2026-12-30
 
