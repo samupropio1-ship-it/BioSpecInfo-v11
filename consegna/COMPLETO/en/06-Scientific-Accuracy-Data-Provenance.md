@@ -4,7 +4,7 @@
 |-------|--------|
 | **Software** | BioSpecInfo |
 | **Author** | Samuele Pio Provenzano |
-| **Version described** | `bsi-v355` |
+| **Version described** | `bsi-v357` |
 | **Purpose** | Document how the scientific data shown by the application are generated, by what method they are verified, and what the declared limits are. |
 
 > **Why this document exists.** A chemistry teaching application can be
@@ -957,7 +957,7 @@ declared rather than presented as verified.
 
 ---
 
-_Document updated to version `bsi-v355`._
+_Document updated to version `bsi-v357`._
 
 ---
 
@@ -1017,6 +1017,23 @@ evaporation with photons only; lifetime without electron mass or radiative corre
 single break; traversable wormholes are hypothetical.
 
 ---
+
+### Rotating black hole (v356)
+
+`bsi-cinema-kerr.js` follows every ray of light in the Kerr solution (Boyer-Lindquist coordinates, Mino time), with no weak-field approximation. The
+`test_cosmocinema` bench compares the shadow outline obtained ray by ray with Bardeen's exact formula for five pairs of spin and inclination: the
+difference stays below 0.1 %. Last stable orbit, light orbit and efficiency follow Bardeen, Press and Teukolsky (1972, doi:10.1086/151796); the limit
+a = 0.998 is Thorne's (1974, doi:10.1086/152991). **Declared simplifications:** the disk is infinitely thin, with the Newtonian temperature law; the
+gas texture is noise, not a magnetohydrodynamic simulation; colours use star-like temperatures so they can be seen; on the graphics card the
+integration step is coarser than in the bench.
+
+### Sections in motion (v357)
+
+The 30 scenes in `bsi-vive-a.js` and `bsi-vive-b.js` solve the section's model at every frame; the source is written under each one. `test_vive`
+compares them with known values: minimum energies of the Thomson problem from 4 to 8 charges, Madelung 1.7476 for NaCl, 106 ATP from palmitate,
+¹³CO₂ bands predicted at 2282 and 648 cm⁻¹ (measured 2283.5 and 648.5). **Simplifications declared in the notes:** flash points from
+Clausius–Clapeyron, within about ten degrees of the table; dyes with the free-electron model and no end corrections; an isolated vessel, without
+arteriolar compensation; an exponential forgetting curve; one-compartment pharmacokinetics, for study only.
 
 ## Simulated discoveries (v345)
 

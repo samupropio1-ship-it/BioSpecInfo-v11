@@ -7,6 +7,43 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v357] — 2026-12-30
+
+### 🎬 Ogni sezione in movimento
+- Tasto **«🎬 Animazione»** accanto a «Teoria» in ogni sezione di scienza. Restano senza solo gli strumenti: lingua, note, file, statistiche d'uso.
+- **30 scene nuove**, tutte calcolate, per le sezioni che ne erano prive: titolazione goccia a goccia, tampone, specie al variare del pH, taratura
+  fotone per fotone, dal ghiaccio al vapore, geometrie che si trovano da sole, simmetria, cristallo di sale, sintesi lineare o convergente, Hammett,
+  elettroforesi, β-ossidazione, pentosi, urea, gluconeogenesi, terpeni, compressa, interazioni, vaso che si restringe, globulo rosso, vapori
+  infiammabili, vibrazioni della CO₂, coloranti, tempo di volo, NOE, media dei segnali, olio o acqua, k-medie, diluizioni, ripasso.
+- **Nessun doppione:** dove una scoperta dei Maestri era già adatta si apre quella. Un **catalogo** con ricerca le raccoglie tutte.
+- Ogni scena ha valori in tempo reale, cursori, fonte, e può diventare un film con musica o commento.
+
+### ⚡ Tre sezioni più pronte
+- **I maestri**, **Spazio chimico** e **Farmacologia** bloccavano la pagina per oltre 100 ms alla prima apertura: ora la sezione si vede subito e
+  i conti pesanti arrivano un istante dopo. L'aveva segnalato il banco della fluidità; corretta l'app, non la soglia.
+
+---
+## [bsi-v356] — 2026-12-30
+
+### 🔊 I film hanno il suono
+- **Musica** composta sul dispositivo, nota per nota, a partire dal titolo: lo stesso titolo dà sempre la stessa musica.
+- **Commento parlato:** si scrive il testo (o si tiene quello proposto, preso dalla spiegazione della scheda) e la voce dell'app lo legge, con i
+  **sottotitoli** a tempo e la musica che si abbassa. Funziona senza rete; con ElevenLabs configurata legge quella voce.
+- **Un proprio file audio**, oppure muto.
+
+### 🔎 Le animazioni più vecchie girate alla misura vera
+- Durante la ripresa le tele nate a misura fissa si **ridisegnano** ai pixel del film: linee e scritte nitide invece che ingrandite. Restano ingrandite
+  solo le immagini e i disegni calcolati punto per punto.
+- Le **scritte HTML** sopra il disegno entrano nel video.
+
+### 🔄 Buco nero rotante
+- Nuova scheda in «Buchi neri»: la soluzione di **Kerr**, un raggio di luce per ogni pixel. Rotazione da −0,998 a 0,998, ombra confrontata con la
+  formula esatta, ergosfera, ultima orbita del gas, rendimento, griglia sul cielo per vedere la deformazione. Teoria con voce, formule e domande.
+
+### 📰 Articoli: niente più risposte scambiate
+- Cambiando argomento in fretta, la risposta lenta della richiesta precedente poteva coprire quella giusta. Ora le risposte superate si scartano.
+
+---
 ## [bsi-v355] — 2026-12-30
 
 ### 🎬 Ogni animazione diventa un film

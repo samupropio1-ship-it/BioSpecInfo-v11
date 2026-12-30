@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v355` |
-| Commit | `6e3962dd00ec8df2448b9da759eb61269b3fabad` |
-| Generated (UTC) | `2026-12-30T02:34:24.948Z` |
+| Application version | `bsi-v357` |
+| Commit | `de88d274dd65f7d1503bfb246f1d9c928a4f49df` |
+| Generated (UTC) | `2026-12-30T08:45:42.909Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -64,7 +64,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4810 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4811 kB | Main application: interface, teaching sections, chemical data. |
 | `bsi-ai-hub.js` | 465 kB | «Spectra» AI agent: agentic loop, tools, provider management. |
 | `bsi-spettri.js` | 36 kB | IR/NMR spectral prediction engine over the molecular graph. |
 | `bsi-cheminfo.js` | 125 kB | Cheminformatics engine: standardisation, fingerprints, clustering, PCA, QSAR models with a null model. |
@@ -205,14 +205,20 @@ availability.
 | `bsi-unici.js` | 7 kB | Register of unique cards: each topic has a single home, with links from the other sections. |
 | `bsi-oltre-testi.js` | 25 kB | Beyond the visible: predictions, three-level explanations, limits and sources. |
 | `bsi-oltre.js` | 29 kB | Beyond the visible: map, experiment page, run comparison, export. |
-| `bsi-film.js` | 41 kB | MP4 film of any animation, shot frame by frame on the device, and glow for 2D scenes. Offline. |
+| `bsi-film.js` | 50 kB | MP4 film of any animation, shot frame by frame on the device, and glow for 2D scenes. Offline. |
+| `bsi-film-audio.js` | 12 kB | Sound for films: music composed on the device, commentary read by the app’s voice with subtitles, user file; AAC, Opus or ALAC encoding. Offline (except the ElevenLabs voice, if configured). |
+| `bsi-film-lente.js` | 13 kB | Older animations redrawn at film size and HTML labels carried into the video. Offline. |
 | `bsi-cinema-base.js` | 18 kB | Cosmic cinema: high-dynamic-range rendering, card scaffolding, safe formula reader. Offline. |
 | `bsi-cinema-pilastri.js` | 15 kB | Pillars of Creation: cloud in a cube, ultraviolet light, erosion. Offline. |
 | `bsi-cinema-buconero.js` | 25 kB | Black hole built step by step, with editable formulas. Offline. |
+| `bsi-cinema-kerr.js` | 22 kB | Rotating black hole: light rays followed in the Kerr solution, shadow, ergosphere, last stable orbit. Offline. |
 | `bsi-cinema-quasar.js` | 21 kB | Birth of a quasar in ten stages, from the galaxy to the horizon. Offline. |
 | `bsi-cinema-galassie.js` | 22 kB | Encounter of four galaxies with gas and new stars. Offline. |
 | `bsi-scoperte-c.js` | 73 kB | Simulated discoveries: fourteen in physics. Offline. |
 | `bsi-scoperte-d.js` | 91 kB | Simulated discoveries: astronomy and chemistry. Offline. |
+| `bsi-vive-a.js` | 43 kB | Sections in motion: computed scenes for chemistry and analytical chemistry. Offline. |
+| `bsi-vive-b.js` | 79 kB | Sections in motion: computed scenes for biochemistry, pharmacology, spectra, laboratory and study. Offline. |
+| `bsi-vive.js` | 12 kB | “Animation” button in the sections and catalogue of all scenes. Offline. |
 | `bsi-scoperte-e.js` | 91 kB | Simulated discoveries: biochemistry and mathematics. Offline. |
 | `bsi-ricerca-fonti.js` | 54 kB | Research with sources: reviews of verbatim quotes from Europe PMC and Crossref. |
 | `bsi-scoperte.js` | 14 kB | “The masters” section and buttons opening simulated discoveries in other sections. Offline. |
@@ -245,7 +251,7 @@ availability.
 | `bsi-fis-foucault.js` | 15 kB | Foucault pendulum (Runge–Kutta in the Earth frame), precession by latitude, Coriolis deflection. |
 | `bsi-mat-frenet.js` | 24 kB | Space curves: curvature, torsion, Frenet frame, osculating circle, arc length; user-written curves. |
 | `bsi-astro-chimica.js` | 29 kB | Chemistry of an interstellar cloud (formation and photodissociation of H₂ and CO) and the Saha equation with the spectral classes. |
-| `bsi-chem-mappe.js` | 55 kB | Chemical space map (exact t-SNE on Tanimoto distances) and peak deconvolution (Levenberg–Marquardt). |
+| `bsi-chem-mappe.js` | 56 kB | Chemical space map (exact t-SNE on Tanimoto distances) and peak deconvolution (Levenberg–Marquardt). |
 | `bsi-fis-spin.js` | 55 kB | Spin, qubits and entanglement: Stern-Gerlach, Bloch sphere, CHSH, BB84. |
 | `bsi-fis-statistica.js` | 47 kB | Statistical mechanics: Schottky, Maxwell-Boltzmann, Fermi and Bose, Einstein and Debye. |
 | `bsi-fis-nuclei.js` | 49 kB | Nuclei and reactions: valley of stability, Q values, tunnelling, 3D nucleus, reactor. |
@@ -313,7 +319,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `fa28af2367dcb7d86ae05fb55a603dd1a512b4f7129e015b9cdd1daa32bdf7ef` |
+| `index.html` | `366ba11bd9bd081e16b5cf25b5094e9fea738d94ee2b3b0daac6e00e8888f3e9` |
 | `bsi-ai-hub.js` | `ef4274f3084714ac318b1693fbe66029e2c64b99ba34b43b64d16c9fc14331cd` |
 | `bsi-spettri.js` | `36911b64fd173917f9151c8ef82fc1c6f903eb93205fc851f20534a46d958921` |
 | `bsi-cheminfo.js` | `59a3111b3b9436add5376fde1be6f90ded3dc08c095cebdc04da50c7f8268bbc` |
@@ -454,17 +460,23 @@ availability.
 | `bsi-unici.js` | `c6c7f92b22693f0a29726a908d63aa4d8e4e6af037bc2b33951cbedabd230815` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `2cb78b6eaf9024b09f90953b5073161f4777f90ebabaa2935690d05f261dcf9b` |
-| `bsi-film.js` | `58b97c3bfaf26eafbc41c39a0c47be735929c438ce5458c3e50c5e9ee4a3ac59` |
+| `bsi-film.js` | `ee6df8269ff6aabd025c38edd82adcfc3e019564d6db1d0313751b0d4e90c1f3` |
+| `bsi-film-audio.js` | `7ebf64a033c36a18bf64f4556538b49468a0ba63cdef4ab60b9b1910f784cecb` |
+| `bsi-film-lente.js` | `5eb12db7b57a899900ad272c17eb995e1be1be5f30271637258c24ceaf5b89de` |
 | `bsi-cinema-base.js` | `fc41f2187b1419dae543498654717269116464fdf6459fb5c99ea2bf31bc3dc3` |
 | `bsi-cinema-pilastri.js` | `3ea063ffc637c4dbb351f3c2e051bcb58000b6db7d8f12afc520f7524f8ddfc2` |
-| `bsi-cinema-buconero.js` | `67891f6dfd90389619ee0de4f285e615120f87b5c16039f4c93c95df79071bd5` |
+| `bsi-cinema-buconero.js` | `60577d88ee7656516e134d534245fa542f29eac7949f5721984c6c43a9d3dc8e` |
+| `bsi-cinema-kerr.js` | `454af6d381a6ee800af92de4b757200194ac951500874aa239dc88c878f725fe` |
 | `bsi-cinema-quasar.js` | `f43f5c79905d1b005df79a41df25946c9de341dcba104c395988c5ccbb0bb85b` |
 | `bsi-cinema-galassie.js` | `ff7fd6fedfb1bb531a73c55914892c1408db55dac79a6e1d94ce033eb65daf68` |
 | `bsi-scoperte-c.js` | `5e3930d58ab9599bc1e44304b32fa4cc2042a02a82ff8e96db34811ae96a97a5` |
 | `bsi-scoperte-d.js` | `1c90ee6fcd23d834ceee1baa1b0afbb849c463e3656f12b6ab3d11aa408a2b49` |
+| `bsi-vive-a.js` | `a558ff1c1e0026283314a627412cd576891ffe900f9fb43cf078bb5f3db18df1` |
+| `bsi-vive-b.js` | `d198ee58c71bbb0c151aeb28818cc91f2bee7bea1d411b61e7e26ae3f7a78317` |
+| `bsi-vive.js` | `bb2060441b53abbb0c5cc9bbe343e3779086f7dcecde4fd5c9f46a21853247bb` |
 | `bsi-scoperte-e.js` | `0ad32e88271ccfd9004fa71aeddb7214bf7094072906275e8141f09b3b8c3705` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
-| `bsi-scoperte.js` | `c08f53e1977f1431f366ca70976526069bc2bb65d4777905eabf2e5045ca7309` |
+| `bsi-scoperte.js` | `038df671922cbc594780c9f53bec4fb0a1b5f9098845062f21c616f84fc1d150` |
 | `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
 | `bsi-tempo-maestri.js` | `7d6857a84ea00a8627cd60e1036e8f0428f40111e93c0997554e526fe0d1d23c` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
@@ -494,7 +506,7 @@ availability.
 | `bsi-fis-foucault.js` | `0b55bcbdb1ffc85e0ce2770f6965f7769a562c50f17beaccbf29b4855984ec01` |
 | `bsi-mat-frenet.js` | `b4ae11d41ab8707c824faf8f3a126ece9f20ed57330dafdec4b23b59948e76c4` |
 | `bsi-astro-chimica.js` | `94cd7f3a5eccc50da6c7cef9a70908cbaab2abbfa4f2a2e13cc2e37f4cd17a57` |
-| `bsi-chem-mappe.js` | `ff46d502f440e174e1671e0e589cc057a36d2ebff129ef4c8b442fdb100d7741` |
+| `bsi-chem-mappe.js` | `0e71ba74ab7f9f176d5ae9bc6d35bb9ec39454228a1b12e5ac139fcf41a712cd` |
 | `bsi-fis-spin.js` | `96d1b04280ea7054548be009ed7da9ac6d87b2f8bf6a7e188579006738b4dc5c` |
 | `bsi-fis-statistica.js` | `b4fd532901c0ed72d0d104c85d686d534cc90b59eacd8eaaed98255cfea553b2` |
 | `bsi-fis-nuclei.js` | `7f903d5c69b7c4b28572fe9ab57830524d089c41a401dfd95ef05c9f586f5604` |
@@ -552,7 +564,7 @@ availability.
 | `bsi-lingue.js` | `915430699a57cbb50673dabdaaf89fff6ee6ca4d6e0d35eb540f789c2511b803` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `d23376fbc5550e6a29dddbe2f6ad8291b8885cd64c1b9ffba4e86f4e939f2509` |
+| `sw.js` | `caa41bd4d76933ae8f931dd25289e6310cb3c95972feafb0dd7a95b7b93335b0` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `9de0c8343d6d7504c99a274fb322c3c7dfbf430ddbe41766d7d825b56eac48b7` |
 | `chimorga.html` | `1b9044805736ea03a8b2f80afe2a002b2b652e9861a06bfdce788c39789371b0` |
@@ -612,4 +624,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-30T02:34:24.948Z._
+_Generated on 2026-12-30T08:45:42.909Z._
