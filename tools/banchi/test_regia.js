@@ -57,7 +57,7 @@ function vero(d, x, extra) { if (x) { ok++; console.log('  ✓ ' + d); } else { 
   const o8 = await r.evaluate(async () => {
     const K = BSIVive.K, out = {}, att = ms => new Promise(r => setTimeout(r, ms)), T3 = () => THREE;
     /* urea: le molecole del carrello, contate atomo per atomo, e la parte giusta della membrana */
-    let o = await apriScena('urea'); await att(900); const C = {}; o.S.radice.children.filter(g => g.isGroup && g.pronta).forEach((g, i) => { C[i] = g.children[0].count; }); out.atomi = Object.values(C);
+    let o = await apriScena('urea'); await att(900); const C = {}; o.S.radice.children.filter(g => g.isGroup && g.pronta).forEach((g, i) => { let n = 0; g.traverse(m => { if (n || !m.isMesh) return; n = m.isInstancedMesh ? m.count : m.geometry && m.geometry.attributes.dove ? m.geometry.instanceCount : 0; }); /* v365: gli atomi sono impostori, uno per copia della geometria */ C[i] = n; }); out.atomi = Object.values(C);
     const dove = {}; [['mat', 0.5], ['sint', 1.5], ['lia', 2.5], ['arg', 3.5]].forEach(x => { o.s.g = x[1]; o.s.ctl.ferma && 0; o.S.fotogrammi.forEach(f => f(0)); const g = o.S.radice.children.filter(z => z.isGroup && z.visible && z.pronta).map(z => z.position.z); dove[x[0]] = [Math.min(...g), Math.max(...g)]; }); out.dove = dove; o.via();
     /* rese: il livello nei due cilindri è la resa calcolata */
     o = await apriScena('rese'); o.giri(3); const li = o.S.radice.children.filter(m => m.isMesh && m.geometry.type === 'CylinderGeometry' && m.renderOrder === 6).map(m => m.scale.y / 2.4); out.rese = [li, [K.resa(o.s.y / 100, o.s.n), K.resa(o.s.y / 100, o.s.n, 1)]]; o.via();
