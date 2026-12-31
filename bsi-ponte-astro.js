@@ -33,20 +33,36 @@
 
   function stile() {
     if (D.getElementById('bsiPT-stile')) return;
-    D.head.appendChild(el('style', { id: 'bsiPT-stile', testo: '.bsiPT{position:fixed;inset:0;z-index:10010;background:#030812;color:#e9eef6;display:flex;flex-direction:column}.bsiPT-testa{display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #1d3550}.bsiPT-testa b{flex:1;min-width:0;font:700 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere}.bsiPT-testa button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid #00c9b7;background:#0c1f33;color:#5eead4;font:700 .9rem system-ui,sans-serif;cursor:pointer}.bsiPT-corpo{flex:1;overflow:auto;padding:12px;padding-bottom:max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}@media(max-width:760px){.bsiPT .bsiFX-griglia{display:flex;flex-direction:column}.bsiPT .bsiFX-griglia>*{width:100%;box-sizing:border-box}.bsiPT .bsiFX-griglia>.bsiFX-pannello:not(:only-child){order:2}}' }));
+    D.head.appendChild(el('style', { id: 'bsiPT-stile', testo: '.bsiPT{position:fixed;inset:0;z-index:1000010;background:#030812;color:#e9eef6;display:flex;flex-direction:column}.bsiPT-testa{display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #1d3550}.bsiPT-testa b{flex:1;min-width:0;font:700 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere}.bsiPT-testa button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid #00c9b7;background:#0c1f33;color:#5eead4;font:700 .9rem system-ui,sans-serif;cursor:pointer}.bsiPT-corpo{flex:1;overflow:auto;padding:12px;padding-bottom:max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}@media(max-width:760px){.bsiPT .bsiFX-griglia{display:flex;flex-direction:column}.bsiPT .bsiFX-griglia>*{width:100%;box-sizing:border-box}.bsiPT .bsiFX-griglia>.bsiFX-pannello:not(:only-child){order:2}}' }));
   }
   /* la scheda grafica regge poche scene insieme: chiudendo si liberano */
   function libera(box) { [].forEach.call(box.querySelectorAll('canvas'), function (c) { var e = c, S = null; for (; e && e !== box && !S; e = e.parentNode) S = e._scena || null; if (S && S.ren) try { S.ren.dispose(); S.ren.forceContextLoss(); } catch (x) { } }); }
-  function chiudi() { if (!ora) return; var o = ora; ora = null; if (o.corpo._sp && o.corpo._sp.distruggi) try { o.corpo._sp.distruggi(); } catch (e) { } D.removeEventListener('keydown', o.tasto, true); libera(o.box); o.box.remove(); if (o.prima && o.prima.focus) try { o.prima.focus(); } catch (e) { } }
-  function apri(n) {
-    if (!ha(n)) return null; chiudi(); stile();
-    var v = SCENE[n], c = scheda(n), corpo = el('div', { 'class': 'bsiPT-corpo bsiFX' }), nm = nome(n), box = el('div', { 'class': 'bsiPT', role: 'dialog', 'aria-modal': 'true', 'aria-label': nm });
-    var ind = el('button', { type: 'button', testo: t('↩ Indietro', '↩ Back'), onclick: chiudi });
-    box.appendChild(el('div', { 'class': 'bsiPT-testa' }, [ind, el('b', { testo: nm }), el('button', { type: 'button', testo: t('Teoria →', 'Theory →'), title: t('Apri la sezione completa', 'Open the full section'), onclick: function () { chiudi(); var o = D.getElementById('bsi-astro-ov'); if (o) o.style.display = 'none'; F.vai(v[0], v[1]); if (v[4]) (function cerca(k) { var d = [].filter.call(D.querySelectorAll('*'), function (e) { return e._stato && e._stato.passa && CO.CORPI[e._stato.id]; })[0]; if (d) { if (d._stato.id !== v[4]) d._stato.passa(v[4]); } else if (k < 40) setTimeout(function () { cerca(k + 1); }, 150); })(0); } })]));
+  function chiudi() { if (!ora) return; var o = ora; ora = null; if (typeof o.spegni === 'function') try { o.spegni(); } catch (e) { } if (o.corpo._sp && o.corpo._sp.distruggi) try { o.corpo._sp.distruggi(); } catch (e) { } D.removeEventListener('keydown', o.tasto, true); libera(o.box); o.box.remove(); if (o.prima && o.prima.focus) try { o.prima.focus(); } catch (e) { } }
+  /** Il riquadro a tutto schermo, comune a tutti i moduli del menu ✨.
+      o = { nome, teoria: funzione del tasto «Teoria →», costruisci(corpo) → funzione che spegne (facoltativa) } */
+  function mostra(o) {
+    chiudi(); stile();
+    var corpo = el('div', { 'class': 'bsiPT-corpo bsiFX' }), box = el('div', { 'class': 'bsiPT', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.nome });
+    var ind = el('button', { type: 'button', testo: t('↩ Indietro', '↩ Back'), onclick: chiudi }), testa = [ind, el('b', { testo: o.nome })];
+    if (o.teoria) testa.push(el('button', { type: 'button', testo: t('Teoria →', 'Theory →'), title: t('Apri la sezione completa', 'Open the full section'), onclick: function () { chiudi(); viaModuli(); o.teoria(); } }));
+    box.appendChild(el('div', { 'class': 'bsiPT-testa' }, testa));
     box.appendChild(corpo); ora = { box: box, corpo: corpo, prima: D.activeElement, tasto: function (e) { if (e.key === 'Escape') { e.stopPropagation(); chiudi(); } } }; D.addEventListener('keydown', ora.tasto, true); D.body.appendChild(box);
-    var ri = []; corpo._ridisegna = ri; if (F.stile) F.stile();
-    try { if (v[2] && g.BSISpaccato) { var q = el('div'); corpo.appendChild(q); corpo._sp = g.BSISpaccato.crea(q, v[2]); } else if (v[4]) { var z = el('div'); corpo.appendChild(z); g.BSICinema.scheda(CO.costruttore([v[4]]), 0.95)(z); } else { c.costruisci(corpo, function (f) { F.alRidimensiona(f); }); if (v[3]) (function aspetta(k) { var S = corpo._scena; if (!ora || ora.corpo !== corpo || k > 80) return; if (S && S._mondo && S._mondo.passa) S._mondo.passa(v[3]); else setTimeout(function () { aspetta(k + 1); }, 150); })(0); } } catch (err) { corpo.textContent = '⚠ ' + ((err && err.message) || err); if (g.console) console.error(err); }
+    corpo._ridisegna = []; if (F.stile) F.stile();
+    try { ora.spegni = o.costruisci(corpo); } catch (err) { corpo.textContent = '⚠ ' + ((err && err.message) || err); if (g.console) console.error(err); }
     setTimeout(function () { g.dispatchEvent(new Event('resize')); }, 40); try { ind.focus({ preventScroll: true }); } catch (e) { } return box;
   }
-  g.BSIPonteAstro = { SCENE: SCENE, ha: ha, nome: nome, apri: apri, chiudi: chiudi, aperto: function () { return ora && ora.box; } };
+  /* i riquadri dei moduli coprono le sezioni: si tolgono quando si va alla teoria */
+  function viaModuli() { ['bsi-astro-ov', 'bsi-chimorga-ov', 'bsi-pro-ov', 'bsi-sim-ov'].forEach(function (i) { var o = D.getElementById(i); if (o) o.style.display = 'none'; }); var q = D.getElementById('bsiQ-ov'), c = D.getElementById('bsiQ-close'); if (q && c && q.style.display === 'flex') c.click(); }
+  function scegliCorpo(id) { (function cerca(k) { var d = [].filter.call(D.querySelectorAll('*'), function (e) { return e._stato && e._stato.passa && CO.CORPI[e._stato.id]; })[0]; if (d) { if (d._stato.id !== id) d._stato.passa(id); } else if (k < 40) setTimeout(function () { cerca(k + 1); }, 150); })(0); }
+  function corpoVero(id, corpo) { var z = el('div'); corpo.appendChild(z); g.BSICinema.scheda(CO.costruttore([id]), 0.95)(z); }
+  function apri(n) {
+    if (!ha(n)) return null; var v = SCENE[n], c = scheda(n);
+    return mostra({ nome: nome(n), teoria: function () { F.vai(v[0], v[1]); if (v[4]) scegliCorpo(v[4]); }, costruisci: function (corpo) {
+      if (v[2] && g.BSISpaccato) { var q = el('div'); corpo.appendChild(q); corpo._sp = g.BSISpaccato.crea(q, v[2]); }
+      else if (v[4]) corpoVero(v[4], corpo);
+      else { c.costruisci(corpo, function (f) { F.alRidimensiona(f); }); if (v[3]) mondo(corpo, v[3]); }
+    } });
+  }
+  function mondo(corpo, id) { (function aspetta(k) { var S = corpo._scena; if (!ora || ora.corpo !== corpo || k > 80) return; if (S && S._mondo && S._mondo.passa) S._mondo.passa(id); else setTimeout(function () { aspetta(k + 1); }, 150); })(0); }
+  g.BSIPonteAstro = { SCENE: SCENE, ha: ha, nome: nome, apri: apri, chiudi: chiudi, mostra: mostra, mondo: mondo, libera: libera, nudo: nudo, aperto: function () { return ora && ora.box; } };
 })(typeof window !== 'undefined' ? window : globalThis);
