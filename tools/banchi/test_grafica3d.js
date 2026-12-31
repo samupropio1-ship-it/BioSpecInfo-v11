@@ -175,9 +175,9 @@ function carica() {
       const g = document.getElementById('bsi-guide'); if (g) g.remove();
       const pausa = ms => new Promise(r => setTimeout(r, ms));
       document.querySelector('.nav-group-tab[data-group="7"]').click();
-      const b = document.querySelector('#navGroup7 .nav-btn[data-s="slab3d"]'); if (!b) return { manca: true };
+      const b = document.querySelector('#navGroup7 .nav-btn[data-s="sfisem"]'); if (!b) return { manca: true };
       b.click(); await pausa(800);
-      const sec = document.getElementById('slab3d'), sch = sec.querySelectorAll('.bsiFX-schede button'), out = { schede: sch.length, tab: [] };
+      const sec = document.getElementById('sfisem'), sch = [...sec.querySelectorAll('.bsiFX-schede button')].slice(-2), out = { schede: sch.length, tab: [] };
       for (let i = 0; i < sch.length; i++) {
         sch[i].click(); await pausa(2600);
         const pan = [...sec.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), S = pan && pan._scena;
@@ -201,9 +201,9 @@ function carica() {
       return out;
     });
     console.log('── ' + nome + ' ──');
-    if (r.manca) { att('il pulsante del Laboratorio 3D esiste', true, false); await ctx.close(); continue; }
-    att('due schede (superfici, orbitali e cristalli stanno nelle loro sezioni, v351)', 2, r.schede);
-    const NOMI = ['moti', 'campi'];
+    if (r.manca) { att('il pulsante di Elettromagnetismo esiste', true, false); await ctx.close(); continue; }
+    att('le due scene del vecchio Laboratorio 3D vivono in Elettromagnetismo (v366)', 2, r.schede);
+    const NOMI = ['campi', 'elica'];
     r.tab.forEach(x => {
       if (x.nessunaScena) { att(NOMI[x.i] + ': la scena 3D si crea', true, false); console.log('      ' + x.testo); return; }
       vero(NOMI[x.i] + ': la scena disegna (' + x.px + ' pixel non di sfondo)', x.px > 300);
@@ -322,8 +322,8 @@ function carica() {
     await pgE.addInitScript(() => { try { localStorage.setItem('bsi_lang', 'en'); localStorage.setItem('bsi-lingua', 'en'); } catch (e) {} });
     await pgE.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 });
     await pgE.waitForTimeout(5000);
-    const tr = await pgE.evaluate(async () => { if (window.BSILingue && window.BSILingue.imposta) window.BSILingue.imposta('en'); await new Promise(r => setTimeout(r, 1500)); return document.querySelector('.nav-btn[data-s="slab3d"]').textContent.trim(); });
-    att('in inglese: «3D Laboratory»', '🧊 3D Laboratory', tr);
+    const tr = await pgE.evaluate(async () => { if (window.BSILingue && window.BSILingue.imposta) window.BSILingue.imposta('en'); await new Promise(r => setTimeout(r, 1500)); return document.querySelector('.nav-btn[data-s="sfisem"]').textContent.trim(); });
+    att('in inglese: «Electromagnetism in motion»', '⚡ Electromagnetism in motion', tr);
     await ctxE.close();
   }
   await browser.close();

@@ -420,6 +420,6 @@
       { nome: ['🔄 Generatore', '🔄 Generator'], costruisci: schedaGeneratore },
       { nome: ['〰️ Onde EM', '〰️ EM waves'], costruisci: schedaOnde },
       { nome: ['🌀 Campi 3D e Lorentz', '🌀 3D fields and Lorentz'], costruisci: scheda3D(schedaCampi3D) }
-    ]
+    ].concat(globale.BSILab3D && globale.BSILab3D.SCHEDE || [])
   });
 })(typeof window !== 'undefined' ? window : globalThis);

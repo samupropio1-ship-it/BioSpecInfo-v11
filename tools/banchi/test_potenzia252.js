@@ -160,7 +160,7 @@ function carica() {
       await pausa(1200); o.dopo = document.body.classList.contains('bsiJV-parla');
       return o;
     });
-    for (const [id, schede, tele] of [['shammett', 3, '0,1,1'], ['sfoucault', 3, '1,1,1'], ['smatfrenet', 3, '1,1,0']]) {
+    for (const [id, schede, tele] of [['shammett', 3, '0,1,1'], ['sfoucault', 2, '1,1'], ['smatfrenet', 3, '1,1,0']]) {
       const v = r[id];
       vero(nome + ' · ' + id + ': nella barra, si apre, ' + schede + ' schede, i grafici ci sono (' + v.tele.join(',') + ')', v.nav && v.aperta === id && v.schede === schede && v.tele.join(',') === tele);
       att(nome + ' · ' + id + ': non sborda e non mostra valori mancanti', '0 null', v.sb + ' ' + v.strano);
