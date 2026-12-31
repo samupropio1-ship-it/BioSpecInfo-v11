@@ -17,10 +17,10 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
-  var NMAX = 72, COLORI = { H: 0xcfc9bc, C: 0x24262a, N: 0x1f3c94, O: 0x931a12, F: 0x8fc46a, Cl: 0x3a8f42, Br: 0x7a2f18, I: 0x5c2480, S: 0xd0a21c, P: 0xc8691c, B: 0xd59a90, Si: 0xa88f6c, Na: 0x7a55b8, K: 0x643a9c, Mg: 0x5b9150, Ca: 0x5a9550, Fe: 0xa8552a, Cu: 0xb87440, Zn: 0x7c82a6, Li: 0x9358bc, Al: 0xa8a2a6, Pd: 0x3b7f90, Pt: 0xb8b8c4, Se: 0xc08420, Mn: 0x8a70b0, Co: 0xc87a8e, Ni: 0x5aa84a, Cr: 0x7684b0, Me: 0x3a3d43, E: 0x18e6cc },
-    RAGGI = { H: 0.23, C: 0.36, N: 0.355, O: 0.35, F: 0.33, Cl: 0.45, Br: 0.49, I: 0.55, S: 0.45, P: 0.45, B: 0.38, Si: 0.48, Me: 0.46, Cr: 0.52, Pd: 0.55, E: 0 };
+  var NMAX = 72, COLORI = { H: 0xcfc9bc, C: 0x24262a, N: 0x1f3c94, O: 0x931a12, F: 0x8fc46a, Cl: 0x3a8f42, Br: 0x7a2f18, I: 0x5c2480, S: 0xd0a21c, P: 0xc8691c, B: 0xd59a90, Si: 0xa88f6c, Na: 0x7a55b8, K: 0x643a9c, Mg: 0x5b9150, Ca: 0x5a9550, Fe: 0xa8552a, Cu: 0xb87440, Zn: 0x7c82a6, Li: 0x9358bc, Al: 0xa8a2a6, Pd: 0x3b7f90, Pt: 0xb8b8c4, Se: 0xc08420, Mn: 0x8a70b0, Co: 0xc87a8e, Ni: 0x5aa84a, Cr: 0x7684b0, Xe: 0x2f7f92, Me: 0x3a3d43, E: 0x18e6cc },
+    RAGGI = { H: 0.23, C: 0.36, N: 0.355, O: 0.35, F: 0.33, Cl: 0.45, Br: 0.49, I: 0.55, S: 0.45, P: 0.45, B: 0.38, Si: 0.48, Me: 0.46, Cr: 0.52, Pd: 0.55, Xe: 0.52, E: 0 };
   /* la nube: raggi di Bondi (1964) in ångström e prima energia di ionizzazione in hartree (valori NIST arrotondati) */
-  var NUBE = { H: [1.20, 0.500], C: [1.70, 0.414], N: [1.55, 0.534], O: [1.52, 0.500], F: [1.47, 0.640], Cl: [1.75, 0.477], Br: [1.85, 0.434], I: [1.98, 0.384], S: [1.80, 0.381], P: [1.80, 0.385], Si: [2.10, 0.300], B: [1.92, 0.305], Me: [2.00, 0.414], E: [1.25, 0.40] }, ISO0 = 0.002, ISO = 0.012;
+  var NUBE = { H: [1.20, 0.500], C: [1.70, 0.414], N: [1.55, 0.534], O: [1.52, 0.500], F: [1.47, 0.640], Cl: [1.75, 0.477], Br: [1.85, 0.434], I: [1.98, 0.384], S: [1.80, 0.381], P: [1.80, 0.385], Si: [2.10, 0.300], B: [1.92, 0.305], Xe: [2.16, 0.446], Me: [2.00, 0.414], E: [1.25, 0.40] }, ISO0 = 0.002, ISO = 0.012;
   /* lontano dal nucleo ρ cala come exp(−2·√(2I)·r): da qui la rapidità, per ångström */
   function calo(e) { return 2 * Math.sqrt(2 * (NUBE[e] || [1.9, 0.33])[1]) / 0.529177; }
   function raggioNube(e, iso) { return (NUBE[e] || [1.9, 0.33])[0] - Math.log((iso || ISO) / ISO0) / calo(e); }
@@ -69,7 +69,7 @@
     '#define NU(i) texelFetch(uD, ivec2(i, 2), 0)\n',
     'float campo(vec3 p){ float s = 1e-20; for (int i = 0; i < uN; i++) { vec4 q = NU(i); if (q.z > .02) s += q.z*exp(-q.y*(distance(p, AT(i).xyz) - q.x)); } return -log(s)/4.05; }',
     'void main(){ vec3 d = normalize(vP); float t = 1e6, fine = 0.; for (int i = 0; i < uN; i++) { vec4 A = AT(i), q = NU(i); if (q.z < .02) continue; float b = dot(d, A.xyz), R = q.x + .45, h = b*b - dot(A.xyz, A.xyz) + R*R; if (h > 0.) { h = sqrt(h); t = min(t, b - h); fine = max(fine, b + h); } } if (t > 1e5) discard;',
-    '  float fm = 1e6, tm = t, f; for (int k = 0; k < 44; k++) { f = campo(d*t); if (f < fm*t/tm) { fm = f; tm = t; } if (f < .0015) break; t += f*1.1; if (t > fine) break; } float cop = clamp(1. - fm/(tm*uPix), 0., 1.); if (cop <= 0.) discard; if (cop > .99) for (int k = 0; k < 2; k++) tm += campo(d*tm); vec3 p = d*tm;',
+    '  float fm = 1e6, tm = t, f; for (int k = 0; k < 44; k++) { f = campo(d*t); if (f < fm*t/tm) { fm = f; tm = t; } if (f < .0015) { fm = 0.; break; } t += f*1.1; if (t > fine) break; } float cop = clamp(1. - fm/(tm*uPix), 0., 1.); if (cop <= 0.) discard; if (cop > .99) for (int k = 0; k < 2; k++) tm += campo(d*tm); vec3 p = d*tm;',
     '  vec3 g = vec3(0.), ti = vec3(0.); float w = 0.; for (int i = 0; i < uN; i++) { vec4 q = NU(i); vec3 e = p - AT(i).xyz; float l = length(e), a = q.z*exp(-q.y*(l - q.x)); g += a*q.y*e/l; ti += a*COL(i); w += a; } vec3 n = normalize(g); ti = pow(ti/w, vec3(.55));',
     /* increspature lentissime: la superficie è viva, non soffiata nel vetro */
     '  vec3 go = uGi*p; vec3 on = vec3(sin(go.y*5.1 + uT*.9) + sin(go.z*7.7 - uT*.6), sin(go.z*4.7 + uT*.7) + sin(go.x*8.3 + uT*.8), sin(go.x*5.6 - uT*.8) + sin(go.y*7.1 + uT*.5)); n = normalize(n + on*.012); vec3 v = -d; float nv = max(dot(n, v), 0.), fr = .028 + .972*pow(1. - nv, 5.);',

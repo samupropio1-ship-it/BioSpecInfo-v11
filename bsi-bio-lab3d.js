@@ -512,18 +512,18 @@
   var COL_EL = { S: '#fcc419', N: '#4c6ef5', R: '#495057' };
   /** posizioni di un insieme di molecole: catena a zig-zag lungo x, rami in z, fosfati in −y */
   function disponi(lista) {
-    var pos = {}, info = {}, x = 0, nomi = [], gap = 2.3, L = 1.42;
+    var pos = {}, info = {}, x = 0, nomi = [], gap = 4, L = 1.42;
     lista.forEach(function (m, im) {
       var main = m.atomi.filter(function (a) { return !a.su; }), x0 = x;
-      main.forEach(function (a, i) { pos[a.k] = [x + i * L, 0, i % 2 ? 0.42 : -0.42]; info[a.k] = { a: a, m: im }; });
-      m.atomi.filter(function (a) { return a.su; }).forEach(function (a) { var p = pos[a.su] || [x, 0, 0], su = p[2] >= 0 ? 1 : -1; pos[a.k] = [p[0] + (info[a.su] && info[a.su].a.su ? 0.7 : 0), p[1], p[2] + su * 1.4]; info[a.k] = { a: a, m: im }; });
+      main.forEach(function (a, i) { pos[a.k] = [x + i * L, 0, i % 2 ? 0.5 : -0.5]; info[a.k] = { a: a, m: im }; });
+      m.atomi.filter(function (a) { return a.su; }).forEach(function (a) { var p = pos[a.su] || [x, 0, 0], su = p[2] >= 0 ? 1 : -1, gs = info[a.su] ? info[a.su].a.g : '', fuori = gs === 'CH' || gs === 'C–OH'; pos[a.k] = [p[0] + (info[a.su] && info[a.su].a.su ? 0.9 : 0), p[1] - (fuori ? 1.417 : 0), p[2] + su * (fuori ? 1.002 : 1.5)]; if (a.anello) pos[a.k] = [p[0] - 0.75, 0, p[2] - su * 1.9]; info[a.k] = { a: a, m: im }; });
       var w = Math.max(0, main.length - 1) * L; nomi.push({ nome: m.nome, x: x0 + w / 2 }); x += w + gap + 0.6;
     });
     var W = Math.max(0, x - gap - 0.6), c = W / 2;
     Object.keys(pos).forEach(function (k) { pos[k][0] -= c; }); nomi.forEach(function (n) { n.x -= c; });
     return { pos: pos, info: info, W: W, nomi: nomi };
   }
-  function legami(lista) { var L = {}; lista.forEach(function (m) { var main = m.atomi.filter(function (a) { return !a.su; }); for (var i = 1; i < main.length; i++) L[main[i - 1].k + '|' + main[i].k] = 1; m.atomi.forEach(function (a) { if (a.su) L[a.su + '|' + a.k] = 1; }); }); return L; }
+  function legami(lista) { var L = {}; lista.forEach(function (m) { var main = m.atomi.filter(function (a) { return !a.su; }); for (var i = 1; i < main.length; i++) L[main[i - 1].k + '|' + main[i].k] = 1; m.atomi.forEach(function (a) { if (a.su) L[a.su + '|' + a.k] = 1; if (a.anello) L[a.anello + '|' + a.k] = 1; }); }); return L; }
   function creaVia(cont, idVia, opz) {
     opz = opz || {}; stile();
     if (cont._bl) cont._bl.distruggi(); cont.textContent = '';
@@ -534,7 +534,7 @@
     [testa, palco, barra, com, isp, leg].forEach(function (e) { cont.appendChild(e); });
     var chiavi = {}; via.passi.forEach(function (p) { p.prima.concat(p.dopo).forEach(function (m) { m.atomi.forEach(function (a) { if (a.el === 'C' && COL_C[a.k]) chiavi[a.k] = 1; }); }); });
     var visti = {}; leg.innerHTML = Object.keys(chiavi).filter(function (k) { var tag = TAG_C[k] || k, gia = visti[tag]; visti[tag] = 1; return !gia; }).map(function (k) { return '<span><i style="background:' + COL_C[k] + '"></i>' + (TAG_C[k] || k) + '</span>'; }).join('') + '<span><i style="background:#ff922b;border-radius:2px"></i>' + t('fosfato', 'phosphate') + '</span><span><i style="background:#fcc419"></i>S</span><span><i style="background:#4c6ef5"></i>N</span><span><i style="background:#495057"></i>' + t('resto (CoA, TPP, ACP…)', 'rest (CoA, TPP, ACP…)') + '</span>';
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Molecole in SCHEMA a catena aperta: si leggono i carboni, i gruppi e i fosfati, non la conformazione (gli zuccheri in soluzione sono ad anello). Ogni carbonio tiene il suo colore dall\'inizio alla fine; il banco controlla che in ogni passo nessun carbonio nasca o sparisca. ΔG°′ dalla dispensa (Lehninger).', 'Molecules as an open-chain SCHEME: you read carbons, groups and phosphates, not the conformation (sugars in solution are rings). Every carbon keeps its colour from start to end; the bench checks that no carbon appears or vanishes in any step. ΔG°′ from the course notes (Lehninger).') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Molecole a catena aperta e distesa, con tutti i loro atomi, lunghezze e angoli tipici e la configurazione naturale dei centri asimmetrici; la conformazione vera è diversa (gli zuccheri in soluzione sono ad anello) e i colori dei carboni servono a seguirli. CoA, TPP, ACP e gli altri «resti» sono una sola sfera scura. Ogni carbonio tiene il suo colore dall\'inizio alla fine; il banco controlla che in ogni passo nessun carbonio nasca o sparisca. ΔG°′ dalla dispensa (Lehninger).', 'Open, stretched-out molecules with all their atoms, typical lengths and angles and the natural configuration of every stereocentre; the real conformation differs (sugars in solution are rings) and carbon colours are there to track them. CoA, TPP, ACP and the other "rests" are a single dark sphere. Every carbon keeps its colour from start to end; the bench checks that no carbon appears or vanishes in any step. ΔG°′ from the course notes (Lehninger).') }));
     var api = { pronto: false, via: via }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) S.pulisci(); if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -545,7 +545,7 @@
       var geoA = new T.SphereGeometry(1, 22, 16), geoC = new T.CylinderGeometry(1, 1, 1, 12, 1), Y = new T.Vector3(0, 1, 0), tmp = new T.Vector3();
       var corrente = -1, att = null;
       function costruisciPasso(k) {
-        if (att) { radice.remove(att.g); att.g.traverse(function (o) { if (o.material) { if (o.material.map && !o.isSprite) o.material.map.dispose(); o.material.dispose(); } }); }
+        if (att) { radice.remove(att.g); if (att.GV) { att.g.remove(att.GV); if (att.GV.libera) att.GV.libera(); } att.g.traverse(function (o) { if (o.material) { if (o.material.map && !o.isSprite) o.material.map.dispose(); o.material.dispose(); } }); }
         var p = via.passi[k], A = disponi(p.prima), Z = disponi(p.dopo), gg = new T.Group(); radice.add(gg);
         var chiaviU = {}; Object.keys(A.pos).concat(Object.keys(Z.pos)).forEach(function (c) { chiaviU[c] = 1; });
         var atomi = {};
@@ -557,17 +557,27 @@
           var fos = new T.Mesh(geoA, new T.MeshStandardMaterial({ color: '#ff922b', emissive: '#ff922b', emissiveIntensity: 0.3, roughness: 0.4, transparent: true })); fos.scale.setScalar(0.24); gg.add(fos); var fl = new T.Mesh(geoC, new T.MeshStandardMaterial({ color: '#ffc078', transparent: true })); gg.add(fl); var fP = testi.sprite('P', '#fff', 0.24); gg.add(fP);
           atomi[c] = { el: el, pa: ia ? A.pos[c] : null, pz: iz ? Z.pos[c] : null, aA: ia && ia.a, aZ: iz && iz.a, mesh: mesh, gA: gA, gZ: gZ, tag: tag, fos: fos, fl: fl, fP: fP, mod: p.mod.indexOf(c) >= 0 };
         });
+        /* v365 · tutto in una sola molecola di atomi veri: ogni carbonio con i suoi satelliti; quelli uguali prima e dopo restano gli stessi */
+        var VA = vestiti(p.prima, A), VZ = vestiti(p.dopo, Z), M = { el: [], x: [], leg: [], colore: [] }, NA = [], NL = [], perK = {}, GV = null;
+        Object.keys(atomi).forEach(function (c) { var o = atomi[c]; perK[c] = M.el.length; M.el.push(o.el === 'R' ? 'Me' : o.el); M.colore.push(new T.Color(o.el === 'C' ? COL_C[c] || '#adb5bd' : COL_EL[o.el]).multiplyScalar(o.el === 'C' ? 0.8 : 0.9).getHex()); NA.push({ k: c, a: [0, 0, 0], z: [0, 0, 0], cen: true }); });
+        Object.keys(atomi).forEach(function (c) { var a = VA[c] || [], z = (VZ[c] || []).slice(), usati = {}, ia = [], iz = [], b0 = perK[c];
+          function nuovo(w, wz) { M.el.push((w || wz).el); M.colore.push(null); NA.push({ k: c, a: w && w.d, z: wz && wz.d }); return M.el.length - 1; }
+          a.forEach(function (w, i) { var j = -1; z.forEach(function (v, q) { if (j < 0 && !usati[q] && v.el === w.el && (v.su < 0 ? w.su < 0 : w.su >= 0 && iz[v.su] === ia[w.su])) j = q; }); ia[i] = nuovo(w, j >= 0 ? z[j] : null); if (j >= 0) { usati[j] = 1; iz[j] = ia[i]; } });
+          z.forEach(function (v, q) { if (!usati[q]) iz[q] = nuovo(null, v); }); var visti = {};
+          a.forEach(function (w, i) { var p0 = w.su < 0 ? b0 : ia[w.su], h = p0 + '|' + ia[i] + '|' + w.ord; visti[h] = NL.length; M.leg.push([p0, ia[i], w.ord]); NL.push({ inA: 1, inZ: 0 }); }); z.forEach(function (v, i) { var p0 = v.su < 0 ? b0 : iz[v.su], h = p0 + '|' + iz[i] + '|' + v.ord; if (visti[h] != null) NL[visti[h]].inZ = 1; else { M.leg.push([p0, iz[i], v.ord]); NL.push({ inA: 0, inZ: 1 }); } }); });
+        [[p.prima, 'inA', A], [p.dopo, 'inZ', Z]].forEach(function (e) { Object.keys(legami(e[0])).forEach(function (l) { var q = l.split('|'), o = doppio(e[2].info[q[0]].a, e[2].info[q[1]].a) ? 2 : 1, i0 = perK[q[0]], i1 = perK[q[1]], j = -1; M.leg.forEach(function (x, i) { if (x[0] === i0 && x[1] === i1 && x[2] === o) j = i; }); if (j < 0) { M.leg.push([i0, i1, o]); NL.push({ inA: 0, inZ: 0 }); j = NL.length - 1; } NL[j][e[1]] = 1; }); });
+        M.x = M.el.map(function () { return [0, 0, 0]; }); if (g.BSIMolVere) { GV = g.BSIMolVere.gruppo(T, M, { lettere: false, nube: true }); GV.scale.setScalar(KA); gg.add(GV); }
         var LA = legami(p.prima), LZ = legami(p.dopo), Lu = {}; Object.keys(LA).concat(Object.keys(LZ)).forEach(function (l) { Lu[l] = 1; });
         var bonds = Object.keys(Lu).map(function (l) { var ab = l.split('|'), m = new T.Mesh(geoC, new T.MeshStandardMaterial({ color: '#c9d3df', roughness: 0.5, transparent: true })); gg.add(m); return { a: ab[0], b: ab[1], inA: !!LA[l], inZ: !!LZ[l], m: m }; });
-        var nomiA = A.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -1.75); gg.add(sp); return sp; }), nomiZ = Z.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -1.75); gg.add(sp); return sp; });
+        var nomiA = A.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -3.1); gg.add(sp); return sp; }), nomiZ = Z.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -3.1); gg.add(sp); return sp; });
         var Wm = Math.max(A.W, Z.W, 3), sx = -Wm / 2 - 1.6, dx = Wm / 2 + 1.6;
-        var gIn = p.in.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, da: [sx, 0, 2.0 + i * 0.62] }; });
-        var gOut = p.out.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, a: [dx, 0, 2.0 + i * 0.62] }; });
-        var enz = testi.sprite('⟶ ' + F.tt(p.enz) + (p.volte > 1 ? '  ×' + p.volte : ''), '#ffe066', 0.36); enz.position.set(0, 0, 3.4 + Math.max(0, Math.max(p.in.length, p.out.length) - 3) * 0.5); gg.add(enz);
+        var gIn = p.in.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, da: [sx, 0, 3.0 + i * 0.62] }; });
+        var gOut = p.out.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, a: [dx, 0, 3.0 + i * 0.62] }; });
+        var enz = testi.sprite('⟶ ' + F.tt(p.enz) + (p.volte > 1 ? '  ×' + p.volte : ''), '#ffe066', 0.36); enz.position.set(0, 0, 4.2 + Math.max(0, Math.max(p.in.length, p.out.length) - 3) * 0.5); gg.add(enz);
         /* da dove entra e dove va un carbonio che compare o scompare */
         var entraC = gIn.filter(function (x) { return x.s === 'HCO₃⁻' || x.s === 'CO₂'; }), esceC = gOut.filter(function (x) { return x.s === 'CO₂'; });
-        att = { g: gg, atomi: atomi, bonds: bonds, nomiA: nomiA, nomiZ: nomiZ, gIn: gIn, gOut: gOut, W: Wm, entraC: entraC, esceC: esceC, p: p };
-        var R = Math.max(3.6, Wm / 2 + 1.4), dd = distanza(S, R); if (!S.vistaIniziale) S.inquadra(dd, -PI / 2 + 0.25, 1.25); else { S.vista.r = dd; S.vistaIniziale.r = dd; } S.vista.bersaglio.set(0, 0, -0.4);
+        att = { g: gg, GV: GV, M: M, NA: NA, NL: NL, atomi: atomi, bonds: bonds, nomiA: nomiA, nomiZ: nomiZ, gIn: gIn, gOut: gOut, W: Wm, entraC: entraC, esceC: esceC, p: p };
+        var R = Math.max(4.9, Wm / 2 + 3), dd = distanza(S, R); if (!S.vistaIniziale) S.inquadra(dd, -PI / 2 + 0.25, 1.25); else { S.vista.r = dd; S.vistaIniziale.r = dd; } S.vista.bersaglio.set(0, 0, -0.4);
       }
       function imposta(x) {
         var k = Math.min(N - 1, Math.floor(x)), u = cl(x - k, 0, 1); if (x >= N) { k = N - 1; u = 1; }
@@ -581,13 +591,18 @@
           A.pos = pos; A.mesh.position.set(pos[0], pos[1], pos[2]); A.mesh.material.opacity = op; A.mesh.visible = op > 0.02;
           var glow = A.mod ? 0.08 + 0.8 * Math.max(0, Math.sin(PI * cl((u - 0.25) / 0.6, 0, 1))) : 0.08; A.mesh.material.emissiveIntensity = glow;
           if (A.mod && u > 0.25 && u < 0.85) A.mesh.material.emissive.set('#ff922b'); else A.mesh.material.emissive.set(A.mesh.material.color);
-          if (A.gA) { A.gA.position.set(pos[0], pos[1], pos[2] + 0.55); A.gA.material.opacity = op * (P1 ? 1 - w : 1); A.gA.visible = A.gA.material.opacity > 0.02; }
-          if (A.gZ) { A.gZ.position.set(pos[0], pos[1], pos[2] + 0.55); A.gZ.material.opacity = op * (P0 ? w : 1); A.gZ.visible = A.gZ.material.opacity > 0.02; }
-          if (A.tag) { A.tag.position.set(pos[0], pos[1], pos[2] - 0.55); A.tag.material.opacity = op * 0.9; A.tag.visible = op > 0.05; }
+          if (A.gA) { A.gA.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.75 : 1.75)); A.gA.material.opacity = op * (P1 ? 1 - w : 1); A.gA.visible = A.gA.material.opacity > 0.02; }
+          if (A.gZ) { A.gZ.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.75 : 1.75)); A.gZ.material.opacity = op * (P0 ? w : 1); A.gZ.visible = A.gZ.material.opacity > 0.02; }
+          if (A.tag) { A.tag.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.42 : 1.42)); A.tag.material.opacity = op * 0.9; A.tag.visible = op > 0.05; }
           var fA = A.aA && A.aA.P ? 1 : 0, fZ = A.aZ && A.aZ.P ? 1 : 0, fo = (P0 && P1 ? lerp(fA, fZ, w) : P0 ? fA : fZ) * op, pf = [pos[0], pos[1] - 0.95, pos[2] - 0.15];
           A.fos.visible = A.fl.visible = A.fP.visible = fo > 0.03; if (A.fos.visible) { A.fos.position.set(pf[0], pf[1], pf[2]); A.fos.material.opacity = fo; cilindro(A.fl, pos, pf, 0.05, Y, tmp); A.fl.material.opacity = fo; A.fP.position.set(pf[0], pf[1] - 0.05, pf[2] + 0.02); A.fP.material.opacity = fo; }
         });
         att.bonds.forEach(function (b) { var a = att.atomi[b.a], c = att.atomi[b.b]; if (!a || !c || !a.pos || !c.pos) { b.m.visible = false; return; } var o = (b.inA ? 1 - w : 0) + (b.inZ ? w : 0); o *= Math.min(a.mesh.material.opacity, c.mesh.material.opacity); cilindro(b.m, a.pos, c.pos, 0.075, Y, tmp); b.m.material.opacity = o; b.m.visible = b.m.visible && o > 0.03; });
+        if (att.GV) {
+          Object.keys(att.atomi).forEach(function (c) { var o = att.atomi[c]; o.mesh.visible = o.fos.visible = o.fl.visible = o.fP.visible = false; }); att.bonds.forEach(function (b) { b.m.visible = false; });
+          var PP = att.NA.map(function (n, i) { var o = att.atomi[n.k], q0 = o.pos, d = n.a && n.z ? lerp3(n.a, n.z, ub) : n.a || n.z, op = o.mesh.material.opacity * (n.cen ? 1 : n.a && n.z ? 1 : o.pa && o.pz ? (n.a ? 1 - w : w) : 1); att.GV.opaco(i, op); att.GV.scala(i, (o.el === 'R' ? 1.35 : 1) * Math.max(0.02, op)); if (n.cen) att.GV.accendiAtomo(i, [1, 0.5, 0.12], o.mod ? 0.55 * Math.max(0, Math.sin(PI * cl((u - 0.25) / 0.6, 0, 1))) : 0); return [(q0[0] + d[0]) / KA, (q0[1] + d[1]) / KA, (q0[2] + d[2]) / KA]; });
+          att.NL.forEach(function (l, i) { att.GV.legameVisibile(i, (l.inA ? 1 - w : 0) + (l.inZ ? w : 0)); }); att.GV.posiziona(PP);
+        }
         att.nomiA.forEach(function (sp) { sp.material.opacity = 1 - w; sp.visible = w < 0.98; }); att.nomiZ.forEach(function (sp) { sp.material.opacity = w; sp.visible = w > 0.02; });
         att.gIn.forEach(function (gt) { var pp = lerp3(gt.da, [0, 0, 0.6], ua); gt.sp.position.set(pp[0], pp[1], pp[2]); gt.sp.material.opacity = 1 - ss((u - 0.22) / 0.1); gt.sp.visible = gt.sp.material.opacity > 0.02; });
         att.gOut.forEach(function (gt) { var pp = lerp3([0, 0, 0.6], gt.a, uc); gt.sp.position.set(pp[0], pp[1], pp[2]); gt.sp.material.opacity = ss((u - 0.72) / 0.06); gt.sp.visible = gt.sp.material.opacity > 0.02; });
@@ -649,6 +664,35 @@
     return api;
   }
 
+  /* ── v365 · gli atomi che il gruppo scritto sottintende: ossigeni, idrogeni e fosfati attorno a ogni carbonio, a distanze e angoli veri.
+     Destra (−1) o sinistra (+1) nella proiezione di Fischer, con il vicino elencato per primo in alto: è la configurazione naturale
+     (D-glucosio, D-gliceraldeide-3-P, L-malato, (2R,3S)-isocitrato, L- e D-β-idrossiacili). Il banco la ricontrolla con le regole CIP. */
+  var KA = 1.737 / 1.53, FISCHER = { g2: -1, g3: 1, g4: -1, g5: -1, t2: -1, o2: -1, o3: 1, b: -1, p1: -1 };
+  function un3(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } function sc3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; } function cr3(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; } function piu(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function sostituenti(a) {   /* [elemento, ordine, lunghezza in Å, prosegue con] */
+    var L = [], q = a.g.replace(/^=/, ''), P = a.P, n, H = function (k) { while (k-- > 0) L.push(['H', 1, a.el === 'N' ? 1.01 : a.el === 'S' ? 1.34 : 1.09]); };
+    if (a.el === 'R') return L; if (a.el === 'S') { if (q === 'SH') H(1); return L; } if (a.el === 'N') { H(/H₂|H2/.test(q) ? 2 : /H/.test(q) ? 1 : 0); return L; }
+    if (q === 'COO⁻') return [['O', 1.5, 1.26], ['O', 1.5, 1.26]]; if (q === 'C=O' || q === 'C(=O)O') { L.push(['O', 2, 1.22]); if (P) L.push(['O', 1, 1.36, 'P']); return L; } if (q === 'CHO' && !P) return [['O', 2, 1.21], ['H', 1, 1.1]];
+    if (/O/.test(q)) L.push(['O', 1, 1.43, P ? 'P' : 'H']); n = /^CH₃/.test(q) ? 3 : /^CH₂/.test(q) ? 2 : /^CH/.test(q) ? 1 : 0; H(n); return L;
+  }
+  function doppio(a, b) { var A = a.g.charAt(0) === '=', B = b.g.charAt(0) === '=', nudo = function (g) { return g === 'C' || g === 'C–O'; }; return A && B || A && nudo(b.g) || B && nudo(a.g); }
+  /** per ogni chiave la lista degli atomi satellite: { el, ord, d (scostamento dal carbonio), su (indice del satellite a cui è legato, −1 = il carbonio) } */
+  function vestiti(lista, D3) {
+    var R = {}, tutti = [], vic = {}; Object.keys(D3.pos).forEach(function (k) { tutti.push(D3.pos[k]); vic[k] = []; }); Object.keys(legami(lista)).forEach(function (l) { var p = l.split('|'); vic[p[0]].push(p[1]); vic[p[1]].push(p[0]); });
+    lista.forEach(function (m) { var ord = {}; m.atomi.forEach(function (a, i) { ord[a.k] = i; }); m.atomi.forEach(function (a) {
+      var c = D3.pos[a.k], Q = sostituenti(a), W = [], nn = vic[a.k].slice().sort(function (x, y) { return ord[x] - ord[y]; }), fis = nn.map(function (k) { return un3(piu(D3.pos[k], c, -1)); }), U = Q.map(function (q, i) { var y = i % 2 ? -1 : 1; return un3([0.13 * (i - 1) + (fis.length === 1 ? -fis[0][0] : 0), y * (i === 2 ? 0.1 : 0.8), -0.3 * (c[2] >= 0 ? -1 : 1)]); }), piano = Q.some(function (q) { return q[1] > 1; }) || a.el === 'N' && /⁺/.test(a.g) || a.g.charAt(0) === '=' || a.g === 'C–O';
+      if (piano) U = U.map(function (u, i) { return un3([u[0] + (Q.length > 1 ? (i ? 0.5 : -0.5) : 0), 0, (c[2] >= 0 ? 1 : -1) * (Q.length > 1 && fis.length === 1 ? (i ? 1 : -1) : 1)]); });
+      for (var g0 = 0; g0 < 260; g0++) U = U.map(function (u, i) { var f = [0, 0, 0]; fis.concat(U.filter(function (_, j) { return j !== i; })).forEach(function (w) { var d = piu(u, w, -1), l = Math.max(0.2, Math.hypot(d[0], d[1], d[2])); f = piu(f, d, 1 / (l * l * l)); }); if (piano) f[1] = 0; return un3(piu(u, f, 0.08)); });
+      if (a.el === 'S' && U.length && fis.length === 1) { var zf = c[2] >= 0 ? 1 : -1; U[0] = un3([-0.17 * fis[0][0] + 0.985 * fis[0][2] * zf, 0, -0.17 * fis[0][2] + 0.985 * Math.abs(fis[0][0]) * zf]); }
+      var F0 = FISCHER[a.k]; if (F0 && a.el === 'C' && Q.length === 2 && nn.length === 2 && Q[0][0] === 'O' && Q[1][0] === 'H' && !piano) { var dt = sc3(fis[0], cr3(fis[1], U[0])); if (dt * F0 < 0) U.reverse(); }
+      function appendi(el, or, dal, u, lung, su) { var p = piu(dal, u, lung * KA); tutti.push(p); W.push({ el: el, ord: or, d: piu(p, c, -1), su: su }); return p; }
+      /* un atomo in fondo a un legame: fra dodici rotazioni quella che sta più lontana da tutto il resto */
+      function gira(p, u, ang, tre, l) { var e = un3(cr3(u, Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), h = cr3(u, e), bene = null, best = -1; for (var z = 0; z < 24; z++) { var f0 = z * PI / 12, V = []; for (var j = 0; j < tre; j++) { var f = f0 + j * 2 * PI / tre; V.push(un3(piu([u[0] * Math.cos(ang), u[1] * Math.cos(ang), u[2] * Math.cos(ang)], piu([e[0] * Math.cos(f), e[1] * Math.cos(f), e[2] * Math.cos(f)], h, Math.sin(f)), Math.sin(ang)))); } var me = 9; V.forEach(function (v) { var x = piu(p, v, l * KA); tutti.forEach(function (y) { if (y === p) return; me = Math.min(me, Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])); }); }); if (me > best) { best = me; bene = V; } } return bene; }
+      var poi = []; Q.forEach(function (q, i) { var p = appendi(q[0], q[1], c, U[i], q[2], -1); if (q[3]) poi.push([q[3], p, U[i], W.length - 1]); });
+      poi.forEach(function (z) { if (z[0] === 'H') appendi('H', 1, z[1], gira(z[1], z[2], 71 * PI / 180, 1, 0.96)[0], 0.96, z[3]); else { var u = gira(z[1], z[2], 60 * PI / 180, 1, 2.2)[0], p = appendi('P', 1, z[1], u, 1.61, z[3]), ip = W.length - 1; gira(p, u, 70.5 * PI / 180, 3, 1.51).forEach(function (v, j) { appendi('O', j ? 1 : 2, p, v, 1.51, ip); }); } });
+      R[a.k] = W;
+    }); }); return R;
+  }
   /* ═══════════════════════════════════════════════════════════════════════
      🎓 4 · TEORIA D'ESAME
      ═══════════════════════════════════════════════════════════════════════ */
@@ -738,7 +782,7 @@
     ]
   });
 
-  g.BSIBioLab3D = { creaATP: creaATP, creaEnzimi: creaEnzimi, creaVia: creaVia, disponi: disponi, legami: legami, SCHEDE: SCHEDE, COL_C: COL_C,
+  g.BSIBioLab3D = { creaATP: creaATP, creaEnzimi: creaEnzimi, creaVia: creaVia, disponi: disponi, legami: legami, vestiti: vestiti, doppio: doppio, SCHEDE: SCHEDE, COL_C: COL_C,
     apri: function (scheda, arg) { if (typeof g.goSection === 'function') g.goSection('sbiolab3d'); setTimeout(function () { vaiA(scheda, arg); }, 400); } };
 
   /* ═══ lo strumento per Spectra ═════════════════════════════════════════ */

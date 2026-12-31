@@ -34,11 +34,12 @@
 
   /* ═══ 1 · molecole: «chiave|gruppo|bandiere» ══════════════════════════════
      bandiere: P = fosfato sul carbonio · ^k = ramo attaccato al carbonio k
+     · ~k = legame in più con k, che chiude un anello
      · S N R = zolfo, azoto, «resto» (CoA, TPP, ACP, Lys…: non è un carbonio) */
   function mol(it, en, atomi) {
     return { nome: [it, en], atomi: atomi.map(function (s) {
-      var p = s.split('|'), f = p[2] || '', a = { k: p[0], g: p[1] || '', el: 'C', P: false, su: null };
-      f.split(',').forEach(function (b) { if (b === 'P') a.P = true; else if (b === 'S' || b === 'N' || b === 'R') a.el = b; else if (b.charAt(0) === '^') a.su = b.slice(1); });
+      var p = s.split('|'), f = p[2] || '', a = { k: p[0], g: p[1] || '', el: 'C', P: false, su: null, anello: null };
+      f.split(',').forEach(function (b) { if (b === 'P') a.P = true; else if (b === 'S' || b === 'N' || b === 'R') a.el = b; else if (b.charAt(0) === '^') a.su = b.slice(1); else if (b.charAt(0) === '~') a.anello = b.slice(1); });
       return a;
     }) };
   }
@@ -59,11 +60,11 @@
   /* PDH */
   var TPP = mol('TPP (E1)', 'TPP (E1)', ['TPP|TPP|R']);
   var HETPP = mol('Idrossietil-TPP', 'Hydroxyethyl-TPP', ['TPP|TPP|R', 't2|C–OH', 't3|CH₃']);
-  var LIP = mol('Lipoamide (E2)', 'Lipoamide (E2)', ['Lip|Lys–lipoile|R', 'S1|S|S', 'S2|S|S']);
-  var ACLIP = mol('Acetil-diidrolipoamide', 'Acetyl-dihydrolipoamide', ['Lip|Lys–lipoile|R', 'S2|SH|S', 'S1|S|S', 't2|C=O', 't3|CH₃']);
+  var LIP = mol('Lipoamide (E2)', 'Lipoamide (E2)', ['Lip|Lys–lipoile|R', 'S1|S|S', 'S2|S|S,^Lip,~S1']);
+  var ACLIP = mol('Acetil-diidrolipoamide', 'Acetyl-dihydrolipoamide', ['Lip|Lys–lipoile|R', 'S2|SH|S,^Lip', 'S1|S|S', 't2|C=O', 't3|CH₃']);
   var COA = mol('CoA-SH', 'CoA-SH', ['CoA|CoA|R', 'Sc|SH|S']);
   var ACCOA_P = mol('Acetil-CoA', 'Acetyl-CoA', ['CoA|CoA|R', 'Sc|S|S', 't2|C=O', 't3|CH₃']);
-  var DHLIP = mol('Diidrolipoamide', 'Dihydrolipoamide', ['Lip|Lys–lipoile|R', 'S1|SH|S', 'S2|SH|S']);
+  var DHLIP = mol('Diidrolipoamide', 'Dihydrolipoamide', ['Lip|Lys–lipoile|R', 'S1|SH|S', 'S2|SH|S,^Lip']);
   /* Krebs: acetile a1 (carbonile) a2 (metile), ossalacetato o1…o4 */
   var ACCOA = mol('Acetil-CoA', 'Acetyl-CoA', ['CoA|CoA|R', 'Sc|S|S', 'a1|C=O', 'a2|CH₃']);
   var OAA = mol('Ossalacetato', 'Oxaloacetate', ['o1|COO⁻', 'o2|C=O', 'o3|CH₂', 'o4|COO⁻']);
