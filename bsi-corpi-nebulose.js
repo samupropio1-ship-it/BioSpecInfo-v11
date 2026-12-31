@@ -22,7 +22,8 @@
       '  if (uA < 1.5) { vec3 q = p; q.yz *= rot(.62); float R2 = length(q.xy); float a = length(vec2(R - 1.32, p.z*.9))/.42, b = length(vec2(R2 - 1.72, q.z*.9))/.30; float l = min(a, b + .25); return vec2(1.05 - .55*exp(-l*l*.9) + step(1.9, r)*.6*smoothstep(1.9, 2.3, r) - .15*(1. - smoothstep(0., 1., r)), 1.35*exp(-a*a*.75) + .8*exp(-b*b*.9) + .05); }',
       '  if (uA < 2.5) { float z = abs(p.z), Rs = .26 + 1.05*pow(z*.62, .72); float q = R/(Rs*(.95 + .12*w)); return vec2(q, 1.15*(1. - smoothstep(1.75, 2.35, z))*(.35 + .65*exp(-z*.7) + .5*exp(-pow((z - 1.75)*2.6, 2.)))); }',
       '  if (uA < 3.5) { float z = abs(p.z), Rs = .12 + .98*z; float q = R/(Rs*(.80 + .50*w)); return vec2(q, 1.35*exp(-z*.42)*(1. - smoothstep(2.1, 3.1, r))); }',
-      '  float a = r/(.62 + .36*m*m), b = length(p*vec3(1., 1., .74))/1.18; float l = min(abs(a - 1.), abs(b - 1.)*1.1); return vec2(b < .96 && a > 1.12 ? .62 + .3*l : min(max(a, b*.72), 2.) , .55 + .9*exp(-l*l*90.)); }',
+      /* Occhio di Gatto: due bolle allungate di traverso, una dentro l’altra, e i lobi in punta */
+      '  vec3 q1 = p; q1.xz *= rot(.42); vec3 q2 = p; q2.xz *= rot(-.55); q2.yz *= rot(.35); float a = length(q1*vec3(1.5, 1.5, .92))*(.93 + .16*w), b = length(q2*vec3(1.02, 1.02, .70))*(.90 + .22*w), l = length(vec2(length(q2.xy)*2.2, abs(q2.z) - 1.35))/.42; float sa = abs(a - 1.), sb = abs(b - 1.), s0 = min(min(sa, sb), abs(l - 1.)*.45); return vec2(b < 1.25 || l < 1. ? .90 - min(s0, .9)*step(b, 1.)*1.0 + max(b - 1., 0.)*.8*step(1., l) : 2., .16 + .85*exp(-sa*sa*190.) + .75*exp(-sb*sb*210.) + .5*exp(-pow((l - 1.)*4.5, 2.))); }',
       'void mezzo(vec3 p, inout vec3 em, inout vec3 ab){ if (uA > 1.5 && uA < 3.5) p *= 1.28; float r = length(p); if (r > 3.3) return; float w = fbm3(p*1.7 + 3.); vec2 g = guscio(p, w); float q = g.x; float ve = uT*.012; float f1 = cre(p*3.4 + 1.6*w - ve), f2 = cre(p*8.6 + 2.*f1), f3 = no3(p*21. + f2);',
       '  float calda = clamp((uB - 30.)/170., 0., 1.); float eta = clamp(uC/4000., .3, 3.); float lum = (uA > 3.5 ? .62 : uA > 1.5 ? .60 : .66)/(.45 + .55*eta);',
       /* gli strati: elio due volte ionizzato al centro, ossigeno doppiamente ionizzato, poi idrogeno e azoto sul bordo */
@@ -50,9 +51,9 @@
       'vec3 AST(int i){ if (i == 0) return vec3(.05, -.02, .03); if (i == 1) return vec3(-.16, .10, -.05); if (i == 2) return vec3(.20, .13, .02); if (i == 3) return vec3(-.05, -.19, .12); if (i == 4) return vec3(.11, -.15, -.13); return vec3(-.23, -.06, .05); }',
       'float corpo(vec3 o, vec3 d, inout vec3 c){ for (int i = 0; i < 6; i++) c += vec3(.72, .84, 1.)*alone(o, d, AST(i), i == 0 ? .013 : .008)*.45; return LONT; }',
       'void mezzo(vec3 p, inout vec3 em, inout vec3 ab){ float r = length(p); if (r > 3.3) return; vec3 n = p/max(r, .01); float w = fbm3(p*1.15 + 7.); vec3 q = p*2.1 + 2.2*w; float f1 = cre(q), f2 = cre(q*2.7 + f1), f3 = no3(p*15. + 2.*f2), f4 = cre(q*6.3 + 1.5*f2);',
-      '  float cav = .28 + 1.0*uC; float R = r + (w - .5)*1.15 + (f1 - .5)*.22; float dens = smoothstep(cav - .06, cav + .26, R); float fronte = 2.05; float ion = 1. - smoothstep(fronte - .28, fronte + .10, R); float den = dens*(.05 + 1.0*w*w*w + 1.5*pow(f1, 4.)*w + .75*pow(f2, 8.)*w + .55*pow(f4, 9.)*w);',
-      '  float cala = 1./(.35 + r*r*.42); vec3 ro = vec3(.95, .10, .125), oss = vec3(.06, .50, .52), hb = vec3(.32, .10, .42);',
-      '  em += den*ion*cala*(ro*1.0 + hb*.30 + oss*2.6*exp(-pow(max(R - cav, 0.)/.62, 2.)))*.50;',
+      '  float cav = .28 + 1.0*uC; float R = r + (w - .5)*1.15 + (f1 - .5)*.22; float dens = smoothstep(cav - .06, cav + .26, R); float fronte = 2.05; float ion = 1. - smoothstep(fronte - .28, fronte + .10, R); float den = dens*(.02 + .75*w*w*w + 2.1*pow(f1, 5.)*w + .75*pow(f2, 8.)*w + .55*pow(f4, 9.)*w);',
+      '  float cala = 1./(.75 + r*r*.34); vec3 ro = vec3(.95, .10, .125), oss = vec3(.06, .50, .52), hb = vec3(.32, .10, .42);',
+      '  em += den*ion*cala*(ro*1.0 + hb*.30 + oss*2.2*exp(-pow(max(R - cav, 0.)/.62, 2.)))*.43;',
       /* il bordo: dove finisce la luce ionizzante il gas è più denso e la polvere si illumina */
       '  float bo = exp(-pow((R - fronte)/.12, 2.)); em += (vec3(1., .22, .12)*.62*pow(f1, 3.) + vec3(.40, .20, .10)*.16)*bo*(.3 + w)*.8;',
       /* proboscidi e globuli: polvere densa con la punta verso le stelle, orlata di luce */
