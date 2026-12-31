@@ -356,8 +356,8 @@
     var cA = F.cursore(pan, ['A', 'A'], 1, 240, 1, st.A, function (v) { st.A = v; st.Z = Math.min(st.Z, v); ricostruisci(); });
     var cZ = F.cursore(pan, ['Z', 'Z'], 0, 100, 1, st.Z, function (v) { st.Z = Math.min(v, st.A); ricostruisci(); });
     var info = nota(pan);
-    nota(pan, t('Il nucleo è una goccia: i nucleoni stanno quasi a contatto, a circa 1,8 fm l’uno dall’altro, e la densità al centro è quasi la stessa per tutti i nuclei (0,16 nucleoni/fm³, 2,7·10¹⁷ kg/m³). Per questo il volume cresce come A e il raggio come A^(1/3). Il disegno impacchetta A sfere uguali con un rilassamento meccanico e le scala fino a riempire il raggio R; quali siano protoni è casuale: nella meccanica quantistica i nucleoni non hanno posizioni definite, il disegno mostra solo dimensioni e proporzioni.',
-      'The nucleus is a droplet: nucleons nearly touch, about 1.8 fm apart, and the central density is nearly the same for all nuclei (0.16 nucleons/fm³, 2.7·10¹⁷ kg/m³). That is why the volume grows as A and the radius as A^(1/3). The drawing packs A equal spheres with a mechanical relaxation and scales them to fill the radius R; which ones are protons is random: in quantum mechanics nucleons have no definite positions, the drawing shows only sizes and proportions.'));
+    nota(pan, t('Il nucleo è una goccia: i nucleoni stanno quasi a contatto, a circa 1,8 fm l’uno dall’altro, e la densità al centro è quasi la stessa per tutti i nuclei (0,16 nucleoni/fm³, 2,7·10¹⁷ kg/m³). Per questo il volume cresce come A e il raggio come A^(1/3). Il disegno impacchetta A nucleoni con un rilassamento meccanico e li scala fino a riempire il raggio R; ognuno è una nube senza bordo con raggio quadratico medio di 0,84 fm (il raggio di carica misurato del protone, usato anche per i neutroni); quali siano protoni è casuale: nella meccanica quantistica i nucleoni non hanno posizioni definite, il disegno mostra solo dimensioni e proporzioni.',
+      'The nucleus is a droplet: nucleons nearly touch, about 1.8 fm apart, and the central density is nearly the same for all nuclei (0.16 nucleons/fm³, 2.7·10¹⁷ kg/m³). That is why the volume grows as A and the radius as A^(1/3). The drawing packs A nucleons with a mechanical relaxation and scales them to fill the radius R; each is an edgeless cloud with a root-mean-square radius of 0.84 fm (the measured proton charge radius, used for neutrons too); which ones are protons is random: in quantum mechanics nucleons have no definite positions, the drawing shows only sizes and proportions.'));
     var tela = F.tela(destra, 0.36), cb = {}, timer = null;
     function ricostruisci() {
       var v = termini(st.A, st.Z), R = raggio(st.A);
@@ -370,7 +370,7 @@
     ricostruisci();
     return {
       tre: function (S, T, L3) {
-        var gr = null, mezzo = new T.Group(); S.aggiungi(mezzo);
+        var gr = null, nube = null, mezzo = new T.Group(); S.aggiungi(mezzo); S.ren.setClearColor(0x03050b, 1);
         var pelle = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshPhongMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.07, depthWrite: false, side: T.DoubleSide })); S.aggiungi(pelle);
         var luce = new T.PointLight(0xffffff, 0.6, 60); luce.position.set(10, -10, 14); S.aggiungi(luce);
         cb.nuovo = function () {
@@ -381,6 +381,15 @@
           /* il grappolo di sfere a contatto si scala fino a riempire il raggio R: i nucleoni distano ~1,8 fm */
           var k = raggio(A) / rmax, Sc = new T.Matrix4().makeScale(k, k, k);
           for (i = 0; i < A; i++) { M4.makeTranslation(P.p[3 * i] * k, P.p[3 * i + 1] * k, P.p[3 * i + 2] * k).multiply(Sc); gr.setMatrixAt(i, M4); gr.setColorAt(i, P.protone[i] ? col.setRGB(0.95, 0.33, 0.33) : col.setRGB(0.42, 0.72, 1)); }
+          /* v365: i nucleoni non hanno un bordo. Ognuno è una gaussiana con raggio quadratico medio 0,84 fm (quello di carica del protone, usato anche per i neutroni) */
+          if (nube) { mezzo.remove(nube); nube.userData.libera(); nube = null; }
+          var NV = globale.BSINubeVolume, Lg = raggio(A) + 1.3, Ng = Math.min((globale.innerWidth || 1000) < 700 ? 64 : 88, Math.ceil(2 * Lg / 0.16)), dg = 2 * Lg / Ng, s2 = 0.84 * 0.84 / 3, GP = new Float32Array(Ng * Ng * Ng), GN = new Float32Array(Ng * Ng * Ng), pr = Math.ceil(1.75 / dg);
+          if (NV && NV.disponibile(T)) {
+            for (i = 0; i < A; i++) { var c3 = [0, 1, 2].map(function (q) { return P.p[3 * i + q] * k; }), g0 = c3.map(function (v) { return Math.round((v + Lg) / dg - 0.5); }), W = P.protone[i] ? GP : GN;
+              for (var iz = Math.max(0, g0[2] - pr); iz <= Math.min(Ng - 1, g0[2] + pr); iz++) for (var iy = Math.max(0, g0[1] - pr); iy <= Math.min(Ng - 1, g0[1] + pr); iy++) for (var ix = Math.max(0, g0[0] - pr); ix <= Math.min(Ng - 1, g0[0] + pr); ix++) { var ex = (ix + 0.5) * dg - Lg - c3[0], ey = (iy + 0.5) * dg - Lg - c3[1], ez = (iz + 0.5) * dg - Lg - c3[2]; W[(iz * Ng + iy) * Ng + ix] += Math.exp(-(ex * ex + ey * ey + ez * ez) / (2 * s2)); } }
+            nube = NV.nube(T, { L: Lg, lati: Ng, due: true, soglia: 0.3, forza: 2.6, griglia: function (x, y, z) { var q = (z * Ng + y) * Ng + x; return { re: GP[q], im: GN[q] }; } });
+            if (nube) { nube.userData.uni.uPos.value.setRGB(1, 0.36, 0.22); nube.userData.uni.uNeg.value.setRGB(0.24, 0.58, 1); mezzo.add(nube); gr.visible = false; pelle.visible = false; }
+          }
           mezzo.add(gr); pelle.scale.setScalar(raggio(A));
           S.didascalia.textContent = nomeNuclide(A, st.Z) + t(': ', ': ') + st.Z + t(' protoni (rossi), ', ' protons (red), ') + (A - st.Z) + t(' neutroni (azzurri) · R = ', ' neutrons (blue) · R = ') + raggio(A).toFixed(2) + ' fm';
           S.inquadra(Math.max(6, raggio(A) * 4.2));

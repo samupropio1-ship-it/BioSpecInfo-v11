@@ -188,7 +188,7 @@
         if (vol && nuv.visible && Math.abs(r - rVol) > 0.012) { rVol = r; vol.userData.aggiorna(sigma(r)); }
         S.didascalia.textContent = 'H₂ · v = ' + st.v + ' · r = ' + num(r, 3) + ' Å · ' + t('MISURATO (costanti) + MODELLO (Morse, LCAO)', 'MEASURED (constants) + MODEL (Morse, LCAO)');
       }
-      pose(M.re); S.inquadra(4.2, -1.2, 1.2);
+      pose(M.re); S.inquadra(5.6, -1.2, 1.2);
       if (!calmo) S.ogniFotogramma(function (dt) { tempo += dt / st.rall; pose(M.r(M.livelli[st.v], tempo)); if (cont % 4 === 0) curva(); return true; });
       div._scena = S;
     });
@@ -208,7 +208,7 @@
     casella(g0.pan, ['Vento solare', 'Solar wind'], true, function (c) { st.vento = c; vis(); });
     casella(g0.pan, ['Ovali aurorali', 'Auroral ovals'], true, function (c) { st.aurore = c; vis(); });
     g0.pan.appendChild(info);
-    var S = null, T = null, L3 = null, gr = {}, sw = null, swP = null, swV = null, Sh = null, conti = null;
+    var tenda = null, ora = { value: 0 }, S = null, T = null, L3 = null, gr = {}, sw = null, swP = null, swV = null, Sh = null, conti = null;
     function vis() { if (!S) return; ['linee', 'mp', 'urto', 'vento', 'aurore'].forEach(function (k) { if (gr[k]) gr[k].visible = st[k]; }); S.avvia(); }
     function calcola() {
       var Pd = pressione(st.n, st.v); Sh = shue(st.Bz, Pd);
@@ -226,8 +226,10 @@
       for (var i = 0; i <= th; i++) { var a = (i / th) * 0.66 * PI, r = rShue(Sh, Math.cos(a)) * fattore; for (var j = 0; j <= fi; j++) { var b = (j / fi) * 2 * PI; pos.push(r * Math.cos(a), r * Math.sin(a) * Math.cos(b), r * Math.sin(a) * Math.sin(b)); } }
       for (i = 0; i < th; i++) for (var j2 = 0; j2 < fi; j2++) { var p = i * (fi + 1) + j2; ind.push(p, p + fi + 1, p + 1, p + 1, p + fi + 1, p + fi + 2); }
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(ind); g.computeVertexNormals();
-      var m = new T.Mesh(g, new T.MeshStandardMaterial({ color: col, transparent: true, opacity: opac, side: T.DoubleSide, depthWrite: false, roughness: 0.6, emissive: col, emissiveIntensity: 0.15 }));
-      var w = new T.LineSegments(new T.WireframeGeometry(g), new T.LineBasicMaterial({ color: col, transparent: true, opacity: opac * 0.6 })); var grp = new T.Group(); grp.add(m); grp.add(w); return grp;
+      /* membrana di plasma: si vede dove la si guarda di taglio, con increspature che scorrono verso la coda (disegnate) */
+      var mt = new T.ShaderMaterial({ uniforms: { uT: ora, uC: { value: new T.Color(col) }, uO: { value: opac } }, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying vec3 vN, vV, vQ; void main(){ vQ = position; vec4 p = modelViewMatrix*vec4(position, 1.); vN = normalMatrix*normal; vV = p.xyz; gl_Position = projectionMatrix*p; }',
+        fragmentShader: 'varying vec3 vN, vV, vQ; uniform float uT, uO; uniform vec3 uC; float h(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7)))*43758.5); } float n(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); } void main(){ float nv = abs(dot(normalize(vN), normalize(vV))), fr = pow(1. - nv, 3.2); vec3 q = vec3(vQ.x*.16 + uT*.55, vQ.yz*.3); float r = n(q)*.55 + n(q*2.7)*.3 + n(q*6.1)*.15; float coda = smoothstep(-26., 4., vQ.x); gl_FragColor = vec4(uC*uO*(.10 + 4.2*fr)*(.35 + 1.3*r*r*1.6)*(.12 + .88*coda), 1.); }' });
+      var grp = new T.Group(); grp.add(new T.Mesh(g, mt)); return grp;
     }
     function costruisci() {
       calcola(); if (!S) return;
@@ -253,29 +255,30 @@
       S.aggiungi(gr.linee);
       gr.mp = superficie(1, 0x6fa8ff, 0.12); gr.mp.name = 'magnetopausa'; S.aggiungi(gr.mp);
       gr.urto = superficie(1.2, 0xff8a5c, 0.07); gr.urto.name = 'onda-d-urto'; S.aggiungi(gr.urto);
-      /* gli ovali aurorali: una fascia appena sotto il confine calcolato, verde 557,7 nm in basso e rosso 630 nm in alto */
+      /* gli ovali aurorali, appena sotto il confine calcolato */
       gr.aurore = new T.Group(); gr.aurore.name = 'ovali-aurorali';
       [true, false].forEach(function (nord) {
-        var pos = [], col = [], ind = [], N = 48;
-        for (var i = 0; i <= N; i++) {
-          var mlt = 24 * i / N, lat = confineCalotta(mlt, st.Bz, nord);
-          [[lat - 4 * PI / 180, 1.012, [0.25, 1, 0.45]], [lat - 0.5 * PI / 180, 1.012, [0.35, 1, 0.55]], [lat - 0.5 * PI / 180, 1.06, [1, 0.25, 0.3]]].forEach(function (c) { var p = piede(c[0], mlt, nord), s = c[1] / 1.01; pos.push(p[0] * s, p[1] * s, p[2] * s); col.push(c[2][0], c[2][1], c[2][2]); });
-        }
-        for (i = 0; i < N; i++) { var a = 3 * i, b = 3 * (i + 1); ind.push(a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2); }
-        var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(ind);
-        gr.aurore.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.75, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false })));
+        /* v365: quattro tende sottili dentro l'ovale, da 100 a 300 km di quota: verde dell'ossigeno a 557,7 nm in basso, rosso a 630 nm in alto; pieghe e raggi sono disegnati */
+        var MA = 720, pa = [], ua = [], ia = [];
+        [0.7, 1.6, 2.6, 3.5].forEach(function (giu, q) { var b0 = pa.length / 3; for (var m = 0; m <= MA; m++) { var ml = 24 * m / MA, an = 2 * PI * m / MA, la = confineCalotta(ml, st.Bz, nord) - (giu + 0.42 * Math.sin(an * 9 + q * 2.1) + 0.22 * Math.sin(an * 23 + q * 5) + 0.1 * Math.sin(an * 61 + q)) * PI / 180; [100, 300].forEach(function (km, v) { var p = piede(la, ml, nord), s = (1 + km / 6371) / Math.hypot(p[0], p[1], p[2]); pa.push(p[0] * s, p[1] * s, p[2] * s); ua.push(an + q * 1.7, v); }); if (m) { var e = b0 + 2 * m; ia.push(e - 2, e - 1, e, e, e - 1, e + 1); } } });
+        var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pa, 3)); g.setAttribute('lungo', new T.Float32BufferAttribute(ua, 2)); g.setIndex(ia);
+        if (!tenda) tenda = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'attribute vec2 lungo; varying vec2 vU; void main(){ vU = lungo; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+          fragmentShader: 'varying vec2 vU; uniform float uT; float h(float x){ return fract(sin(x*127.1)*43758.5); } float n(float x){ float i = floor(x), f = fract(x); f = f*f*(3. - 2.*f); return mix(h(i), h(i + 1.), f); } void main(){ float a = vU.x, v = vU.y; float r = .55*n(a*90. + uT*.5) + .45*n(a*260. - uT*.9), z = smoothstep(.18, .8, n(a*5. + uT*.07)); float alto = .25 + .75*r*z; float k = smoothstep(0., .04, v)*exp(-v/(.16 + .34*alto)); vec3 c = mix(vec3(.16, 1., .42), vec3(1., .12, .22), smoothstep(.28, .75, v)); gl_FragColor = vec4(c*k*(.25 + 1.5*r*z)*(.35 + .65*z), 1.); }' });
+        gr.aurore.add(new T.Mesh(g, tenda));
       });
       S.aggiungi(gr.aurore);
       /* il vento solare: particelle che arrivano dal Sole (+x) e scivolano lungo l'onda d'urto */
       var N = 1400; swP = new Float32Array(N * 3); swV = new Float32Array(N);
       for (var k = 0; k < N; k++) { swP[3 * k] = 30 + Math.random() * 40 - 40; swP[3 * k + 1] = (Math.random() - 0.5) * 60; swP[3 * k + 2] = (Math.random() - 0.5) * 60; swV[k] = 0.7 + Math.random() * 0.6; }
       var gs = new T.BufferGeometry(); gs.setAttribute('position', new T.BufferAttribute(swP, 3));
-      sw = new T.Points(gs, new T.PointsMaterial({ color: 0xffd28a, size: 0.18, transparent: true, opacity: 0.7, depthWrite: false })); gr.vento = sw; sw.name = 'vento-solare'; S.aggiungi(sw);
+      gs.setAttribute('sorte', new T.BufferAttribute(swV, 1));
+      sw = new T.Points(gs, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute float sorte; varying float vL; varying vec2 vD; void main(){ vec4 p = modelViewMatrix*vec4(position, 1.); gl_Position = projectionMatrix*p; vec2 d = (modelViewMatrix*vec4(-1., 0., 0., 0.)).xy; vD = d; vL = .35 + .65*fract(sorte*37.); gl_PointSize = clamp(520./-p.z*(.7 + .6*fract(sorte*91.)), 5., 34.); }',
+        fragmentShader: 'varying float vL; varying vec2 vD; void main(){ vec2 p = gl_PointCoord*2. - 1.; p.y = -p.y; float l = max(length(vD), .05); vec2 d = vD/l; float a = dot(p, d), b = dot(p, vec2(-d.y, d.x)); float k = exp(-b*b*260.)*smoothstep(1., .55, abs(a)/max(l, .12))*(.35 + .65*smoothstep(-1., 1., a/max(l, .12))); if (k < .01) discard; gl_FragColor = vec4(vec3(1., .80, .52)*k*vL*.75, 1.); }' })); gr.vento = sw; sw.name = 'vento-solare'; S.aggiungi(sw);
       var sole = L3.freccia(T, [34, 0, 0], [26, 0, 0], 0xffd24a); S.aggiungi(sole);
       var et = L3.testo3d(T, t('verso il Sole', 'to the Sun'), '#ffd24a', 1.2); et.position.set(30, 0, 3); S.aggiungi(et);
       vis();
       S.didascalia.textContent = t('Magnetosfera · r₀ = ', 'Magnetosphere · r₀ = ') + num(Sh.r0, 1) + ' R_T · B_z = ' + num(st.Bz, 1) + ' nT · ' + t('MODELLO (Dungey + Shue)', 'MODEL (Dungey + Shue)');
-      if (!S.vistaIniziale) S.inquadra(64, -2.3, 1.15);
+      if (!S.vistaIniziale) S.inquadra(46, -1.05, 1.2);
       S.avvia();
     }
     calcola();
@@ -283,6 +286,7 @@
       S = S0; T = T0; L3 = L30; S.ren.setClearColor(0x020509, 1); if (S.cinema) try { S.cinema({ forza: 0.45, soglia: 0.6 }); } catch (e) { }
       costruisci();
       if (!calmo) S.ogniFotogramma(function (dt) {
+        ora.value += dt; if (tenda) tenda.uniforms.uT.value = ora.value;
         if (!sw || !sw.visible) return true;
         var vel = st.v / 400 * 18 * dt;
         for (var k = 0; k < swV.length; k++) {

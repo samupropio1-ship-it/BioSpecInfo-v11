@@ -8,6 +8,7 @@
    vetro. I nodi restano bui perché lì ψ vale davvero zero.
 
    · nube(T, {L, N, psi(x,y,z) → numero o {re, im}, soglia, reale, velo, taglio})
+   · nube con due: true → griglia(x, y, z) = {re, im} sono due densità (per esempio protoni e neutroni), ognuna col suo colore
    · atomo(T, {R, profilo(r) → [densità, r, g, b], nucleo, taglio})
    Restituiscono una Mesh con .userData.uni (uniformi) e .userData.libera().
 
@@ -31,11 +32,11 @@
     '  vec4 t = texture(uT, vec2(length(p)/uL, .5)); c = t.rgb; return length(p) > uL ? 0. : t.a*t.a*9.*smoothstep(1., .93, length(p)/uL);',
     '#else',
     '  vec3 u = p/uL*.5 + .5; if (any(lessThan(u, vec3(0.))) || any(greaterThan(u, vec3(1.)))) { c = vec3(0.); return 0.; }',
-    '  vec2 s = texture(uT, u).rg; float m = dot(s, s); c = uFase < -90. ? mix(uNeg, uPos, smoothstep(-.02, .02, s.x)) : tinta(atan(s.y, s.x)/6.28318 + uFase); return m*m*uRif;',
+    '  vec2 s = texture(uT, u).rg; if (uFase < -150.) { float a = s.x + s.y; c = mix(uNeg, uPos, smoothstep(.25, .75, s.x/max(a, 1e-4))); return a*a*uRif; } float m = dot(s, s); c = uFase < -90. ? mix(uNeg, uPos, smoothstep(-.02, .02, s.x)) : tinta(atan(s.y, s.x)/6.28318 + uFase); return m*m*uRif;',
     '#endif',
     '}',
     'bool via(vec3 p){ return uTaglio > .5 && p.x > 0. && (uTaglio > 1.5 ? p.y < 0. : p.y > 0.); }',
-    'float opaco(float q){ return uForza*(pow(min(q, 90.), .62)*.62); }',
+    'float opaco(float q){ return uForza*pow(min(q, 90.), .62)*.62*mix(.42, 1., smoothstep(0., 1., q)); }',
     'void main(){',
     '  vec3 d = normalize(vP - uO); vec3 a = (-uL - uO)/d, b = (uL - uO)/d, mi = min(a, b), ma = max(a, b); float t0 = max(max(mi.x, mi.y), max(mi.z, 0.)), t1 = min(ma.x, min(ma.y, ma.z));',
     '  float bb = dot(uO, d), cc = dot(uO, uO) - uL*uL*UNO, di = bb*bb - cc; if (di <= 0.) discard; di = sqrt(di); t0 = max(t0, -bb - di); t1 = min(t1, -bb + di);',
@@ -46,12 +47,12 @@
     /* ombra propria: quattro passi verso la luce */
     '    float om = 0., pl = uL*.055, q1 = q; for (int j = 1; j <= 4; j++) { vec3 z = p + uLu*pl*(float(j) - .4); if (!via(z)) { float qz = dens(z, c2); if (j == 1) q1 = qz; om += opaco(qz)*pl; } pl *= 1.45; }',
     '    float verso = clamp((q - q1)/(q + q1 + .02)*2.2, -1., 1.), luce = .16 + exp(-om*3.4/uL)*(1.0 + .75*verso), k = opaco(q)*h/uL*DENSO, al = 1. - exp(-k);',
-    '    float f = smoothstep(0., CIMA, q); vec3 fondo = c*c*vec3(.75, .62, .95), e = mix(fondo, c, smoothstep(.05, .55, f)); e = mix(e, mix(c, vec3(1., .96, .9), .72), smoothstep(.45, 1., f)); e = e*luce + e*e*.55*f;',
+    '    float f = smoothstep(0., CIMA, q); vec3 fondo = mix(c*c, c, .45)*vec3(.78, .80, .92), e = mix(fondo, c, smoothstep(.05, .55, f)); e = mix(e, mix(c, vec3(1., .96, .9), .72), smoothstep(.45, 1., f)); e = e*luce + e*e*.55*f;',
     '    C += (1. - A)*al*e; A += (1. - A)*al;',
     /* il velo al 90 %: riflesso e bordo */
     '#ifndef ATOMO',
     '    if (uVelo > 0. && !prima && (pq - 1.)*(q - 1.) < 0.) { float s = uL*.03; vec3 pv = p - d*h*clamp((q - 1.)/(q - pq), 0., 1.); vec3 n = vec3(dens(pv + vec3(s, 0., 0.), c2) - dens(pv - vec3(s, 0., 0.), c2), dens(pv + vec3(0., s, 0.), c2) - dens(pv - vec3(0., s, 0.), c2), dens(pv + vec3(0., 0., s), c2) - dens(pv - vec3(0., 0., s), c2)); n = -normalize(n + 1e-6);',
-    '      if (dot(n, d) > 0.) n = -n; float nv = abs(dot(n, d)), fr = .04 + .96*pow(1. - nv, 4.); vec3 r = reflect(d, n); float sp = pow(max(dot(r, uLu), 0.), 90.)*2.2 + .5*smoothstep(.86, .93, dot(r, normalize(uLu + vec3(.55, -.2, .1)))); float av = uVelo*(.05 + .55*fr);',
+    '      if (dot(n, d) > 0.) n = -n; float nv = abs(dot(n, d)), fr = .04 + .96*pow(1. - nv, 4.); vec3 r = reflect(d, n); float sp = pow(max(dot(r, uLu), 0.), 90.)*2.2 + .20*smoothstep(.88, .97, dot(r, normalize(uLu + vec3(.55, -.2, .1)))); float av = uVelo*(.05 + .55*fr);',
     '      C += (1. - A)*(av*mix(c, vec3(.82, .92, 1.), .45)*(.55 + .6*fr) + uVelo*vec3(1., .97, .92)*sp*.8); A += (1. - A)*av; }',
     '#endif',
     '    pq = q; prima = false; }',
@@ -74,7 +75,7 @@
     return o;
   }
   function telefono() { return Math.min(g.innerWidth || 1000, g.screen ? g.screen.width : 1000) < 700; }
-  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: 48 }, uPos: { value: new T.Color(0.16, 0.56, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
+  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: 48 }, uPos: { value: new T.Color(0.20, 0.60, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
   function si(T) { try { var c = g.document.createElement('canvas').getContext('webgl2'); if (!c) return false; var e = c.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); return !!T.DataTexture3D; } catch (e2) { return false; } }
   var puo = null; function disponibile(T) { if (puo === null) puo = si(T); return puo; }
 
@@ -86,13 +87,13 @@
   function nube(T, opz) {
     if (!disponibile(T)) return null; var N = opz.lati || opz.N || (telefono() ? 56 : 80), L = opz.L, V = N * N * N, D = new Uint16Array(V * 2), R = new Float32Array(V), I = new Float32Array(V), Q = new Float32Array(V);
     var x = new T.DataTexture3D(D, N, N, N); x.format = T.RGFormat; x.type = T.HalfFloatType; x.internalFormat = 'RG16F'; x.minFilter = x.magFilter = T.LinearFilter; x.unpackAlignment = 1;
-    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: 1 }; u.uFase.value = opz.reale === false ? 0 : -100;
+    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: 1 }; u.uFase.value = opz.due ? -200 : opz.reale === false ? 0 : -100;
     function riempi(psi, griglia, soglia) {
-      var max = 0, i = 0, a, b, c, p; for (a = 0; a < N; a++) for (b = 0; b < N; b++) for (c = 0; c < N; c++) { p = griglia ? griglia(c, b, a) : psi(((c + 0.5) / N * 2 - 1) * L, ((b + 0.5) / N * 2 - 1) * L, ((a + 0.5) / N * 2 - 1) * L); if (typeof p === 'number') { R[i] = p; I[i] = 0; } else { R[i] = p.re; I[i] = p.im; } Q[i] = R[i] * R[i] + I[i] * I[i]; if (Q[i] > max) max = Q[i]; i++; }
+      var max = 0, i = 0, a, b, c, p; for (a = 0; a < N; a++) for (b = 0; b < N; b++) for (c = 0; c < N; c++) { p = griglia ? griglia(c, b, a) : psi(((c + 0.5) / N * 2 - 1) * L, ((b + 0.5) / N * 2 - 1) * L, ((a + 0.5) / N * 2 - 1) * L); if (typeof p === 'number') { R[i] = p; I[i] = 0; } else { R[i] = p.re; I[i] = p.im; } Q[i] = opz.due ? R[i] + I[i] : R[i] * R[i] + I[i] * I[i]; if (Q[i] > max) max = Q[i]; i++; }
       if (!(max > 0)) max = 1e-30; if (!(soglia > 0)) soglia = quota(Q, max, 0.9);
       /* si salva ψ·|ψ|^(−½) in mezza precisione: il segno passa per zero sui nodi. Il tetto taglia solo il picco sul nucleo */
-      var tet = Math.sqrt(Math.min(max, soglia * 90)); for (i = 0; i < V; i++) { var m = Math.sqrt(Q[i]), s = m ? Math.sqrt(Math.min(1, m / tet)) / m : 0; D[i * 2] = mezzo(R[i] * s); D[i * 2 + 1] = mezzo(I[i] * s); }
-      u.uRif.value = tet * tet / soglia; x.needsUpdate = true;
+      var tet = opz.due ? max : Math.sqrt(Math.min(max, soglia * 90)); for (i = 0; i < V; i++) { var m = opz.due ? R[i] + I[i] : Math.sqrt(Q[i]), s = m > 0 ? Math.sqrt(Math.min(1, m / tet)) / m : 0; D[i * 2] = mezzo(R[i] * s); D[i * 2 + 1] = mezzo(I[i] * s); }
+      u.uRif.value = (opz.due ? tet : tet * tet) / soglia; x.needsUpdate = true;
     }
     riempi(opz.psi, opz.griglia, opz.soglia); var o = maglia(T, L, u, false);
     /** cambia la funzione d'onda senza rifare la scena */
