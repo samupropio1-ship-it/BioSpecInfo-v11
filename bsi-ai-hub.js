@@ -1964,6 +1964,7 @@ var NAV_SECTIONS = {
   'spkcurve': '📉 Curve PK',
   'sclinical': '🏥 Casi Clinici',
   'smorb': '🏥 Patologie',
+  'sanatomia': '🫀 Anatomia 3D',
   'smo': '🔵 Orbitali MO',
   'spka': '🧪 pKa/Tamponi',
   'smm': '⚗️ Cinetica Enz.',

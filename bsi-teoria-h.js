@@ -120,6 +120,43 @@
   };
 
   /* ═══ 🫀 Fisiologia come sistema ═══════════════════════════════════════════ */
+  T['sanatomia'] = {
+    titolo: "Il corpo umano: parti, apparati e come si legge un atlante misurato",
+    sintesi: "L'anatomia descrive com'è fatto il corpo e dove sta ogni parte. Qui le superfici vengono dalla risonanza di un uomo adulto, separate da anatomisti e nominate con un vocabolario internazionale: posizioni e grandezze sono misure, non disegni. La forma spiega la funzione: la parete spessa del ventricolo sinistro, la lunghezza dell'intestino, le leve delle ossa.",
+    paragrafi: [
+      { titolo: "Piani e parole", testo: "La posizione di riferimento è in piedi, palmi in avanti. Destra e sinistra sono quelle del corpo, non di chi guarda. Il piano sagittale divide destra e sinistra, il frontale davanti e dietro, il trasverso alto e basso. Prossimale vuol dire più vicino alla radice dell'arto, distale più lontano; mediale verso il centro, laterale verso l'esterno. Queste parole evitano equivoci quando si descrive un punto." },
+      { titolo: "Quattro tessuti, molti organi", testo: "Ogni organo combina quattro tessuti di base: epiteliale, connettivo, muscolare e nervoso. Lo stomaco li ha tutti: un epitelio che secerne, connettivo che sostiene, strati di muscolo liscio che mescolano, reti nervose che coordinano. Osso, cartilagine, tendine, grasso e sangue sono tutti tessuti connettivi, diversi per ciò che sta fra le cellule." },
+      { titolo: "Ossa e muscoli come leve", testo: "Un muscolo si attacca vicino all'articolazione e il carico sta lontano: guadagna velocità e ampiezza, ma paga in forza. Nel gomito piegato a 90 gradi il bicipite tira a circa 4 cm dal fulcro mentre un peso nella mano sta a circa 35 cm: per reggerlo serve una tensione quasi nove volte maggiore del peso. La forza massima dipende dalla sezione del muscolo, non dalla sua lunghezza." },
+      { titolo: "Due circoli in serie", testo: "Il cuore è due pompe affiancate. La destra manda il sangue ai polmoni a bassa pressione, la sinistra al resto del corpo a pressione circa cinque volte maggiore: per questo la sua parete è più spessa. Poiché i due circoli sono in serie, a regime la portata è la stessa. Arteria e vena si distinguono per il verso del sangue rispetto al cuore, non per l'ossigeno: l'arteria polmonare porta sangue venoso." },
+      { titolo: "Che cosa un atlante non dice", testo: "Il corpo mostrato è uno solo. Forma e volume degli organi cambiano con età, sesso, statura, respiro e pasti; anche le arterie hanno varianti frequenti. L'archivio non contiene nervi periferici, linfatici, tiroide e la maggior parte dei piccoli vasi. I volumi sono quelli della superficie esterna: un femore comprende il suo midollo, un vaso il suo sangue." }
+    ],
+    formule: [
+      ["F·b = P·d", "equilibrio di una leva: F tensione del muscolo, b suo braccio, P carico, d distanza del carico dal fulcro"],
+      ["P = 2·h·σ / r", "legge di Laplace per un ventricolo sferico sottile: P pressione, h spessore, σ tensione della parete, r raggio"],
+      ["V = |Σ a·(b × c)| / 6", "volume chiuso da triangoli di vertici a, b, c: così sono calcolati i volumi delle parti"],
+      ["GC = FC · GS", "gittata cardiaca: frequenza per volume espulso a ogni battito"]
+    ],
+    ipotesi: [
+      "Un solo corpo, maschile e adulto, ricostruito dalla risonanza e completato dagli anatomisti dell'archivio.",
+      "Colori, grana dei tessuti, battito e respiro sono aggiunti; la velocità dei percorsi è scelta per farli seguire."
+    ],
+    errori: [
+      "Scambiare la destra del corpo con la destra dello schermo.",
+      "Pensare che tutte le arterie portino sangue ossigenato.",
+      "Prendere le misure di un corpo come valori normali per tutti."
+    ],
+    esempio: {
+      testo: "Un peso di 20 N nella mano, a 35 cm dal gomito, con il bicipite che si inserisce a 4 cm. Trascurando il peso dell'avambraccio: F = P·d/b = 20·0,35/0,04.",
+      risultato: "F = 175 N, quasi nove volte il peso retto"
+    },
+    fonti: [
+      "N. Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37 (2009) D782",
+      "S. Standring (a cura di), Gray's Anatomy, 42ª ed., Elsevier, 2020",
+      "J. E. Hall, M. E. Hall, Guyton and Hall Textbook of Medical Physiology, 14ª ed., Elsevier, 2020"
+    ],
+    collegamenti: ['smedfisio', 'smorb', 'sfarm']
+  };
+
   T['smedfisio'] = {
     titolo: "Quattro modelli dinamici della fisiologia",
     sintesi: "Il corpo si può descrivere con modelli quantitativi semplici e verificabili: il cuore come una camera elastica la cui rigidità cambia nel tempo, il sangue come un tampone bicarbonato in equilibrio con l'anidride carbonica, la glicemia come un sistema regolato dall'insulina, lo scambio di ossigeno come una catena di pressioni parziali. Sono modelli didattici: catturano i meccanismi, non sostituiscono la clinica.",

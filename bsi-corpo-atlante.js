@@ -97,5 +97,5 @@
       fonti: [['Mitsuhashi N. et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Res. 37 (2009) D782–D785.', '10.1093/nar/gkn613']]
     }); }, 0); return r;
   }
-  F.schede('suniverso').unshift({ nome: ['🫀 Corpo umano', '🫀 Human body'], costruisci: C.scheda(tutto, 1.05) }); g.BSICorpo.VISTE = VISTE; g.BSICorpo.luci = luci; g.BSICorpo.nomeTipo = TIPO;
+  g.BSICorpo.scheda = C.scheda(tutto, 1.05);   /* la mostra bsi-anatomia.js */ g.BSICorpo.VISTE = VISTE; g.BSICorpo.luci = luci; g.BSICorpo.nomeTipo = TIPO;
 })(typeof window !== 'undefined' ? window : globalThis);

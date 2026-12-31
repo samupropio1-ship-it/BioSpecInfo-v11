@@ -111,7 +111,11 @@ if __name__ == '__main__':
                 p = np.vstack([leggi(k)[0] for k in ('FMA24464', 'FMA24466', 'FMA24468', 'FMA24470', 'FMA24472', 'FMA24460', 'FMA24461', 'FMA24462', 'FMA24463', 'FMA24459') if k in TUTTI]); lo, hi = p.min(0) - 22, p.max(0) + 22
                 d = ((v > lo) & (v < hi)).all(1); f = f[d[f].all(1)]; u = np.unique(f); q = np.zeros(len(v), int); q[u] = np.arange(len(u)); v, f = v[u], q[f].astype(np.int32)
             if n == 'eyeball': f = f[(v[f][:, :, 2] > 1480).all(1)]; u = np.unique(f); q = np.zeros(len(v), int); q[u] = np.arange(len(u)); v, f = v[u], q[f].astype(np.int32)   # il file originale contiene anche frammenti staccati nel torace
-            L.append([c, n, v, f, area(v, f), volume(v, f)])
+            vol = volume(v, f)
+            if s == 'pelle':   # la pelle ha due facce: si tiene quella che vede l'esterno, l'interna non serve e raddoppia i triangoli
+                S = rs.EmbreeScene(); TriangleMesh(S, v[f].astype(np.float32)); a = luce(v, normali(v, f), S, 1e5) > .03; f = f[a[f].sum(1) >= 2]
+                M = trimesh.Trimesh(v, f, process=False); k = trimesh.graph.connected_component_labels(M.face_adjacency, node_count=len(f)); b = np.bincount(k); f = f[b[k] > .002 * len(f)]; u = np.unique(f); q = np.zeros(len(v), int); q[u] = np.arange(len(u)); v, f = v[u], q[f].astype(np.int32); print('pelle: facce tenute', len(f), 'pezzi', (b > .002 * len(k)).sum())
+            L.append([c, n, v, f, area(v, f), vol])
         # i triangoli si dividono con la radice dell'area: le parti piccole restano leggibili
         w = np.array([x[4] ** .62 * (1.9 if CUORE.search(x[1]) else 1) for x in L]); q = np.minimum(np.maximum(NT * w / w.sum(), 260), [len(x[3]) for x in L])
         P = []
@@ -130,6 +134,7 @@ if __name__ == '__main__':
             for i in ii:
                 p = P[i]; pz.append([p[0], p[1], a, len(p[2]), b, len(p[3]) * 3, p[5]]); ff.append(p[3] + a); a += len(p[2]); b += len(p[3]) * 3
                 if s == 'muscoli': x, t = fibre(p[2], p[3], p[4], p[1]); fi.append(x); te.append(t)
+            assert nv < 65536, s + ': troppi vertici per indici a 16 bit (%d)' % nv
             sel = np.concatenate([np.arange(o[i], o[i + 1]) for i in ii]); f = np.vstack(ff); H.append(dict(nome=s + str(j), nv=int(nv), nf=len(f), fibre=int(s == 'muscoli'), pezzi=pz))
             B += np.round((V[sel] - c0) / R * 32767).astype('<i2').tobytes() + np.round(A[sel] * 255).astype('u1').tobytes() + np.concatenate([np.full(z[3], k) for k, z in enumerate(pz)]).astype('<u2').tobytes() + np.round(N[sel] * 127).astype('i1').tobytes()
             if fi: B += np.round(np.vstack(fi) * 20).clip(-32767, 32767).astype('<i2').tobytes() + np.round(np.concatenate(te) * 255).astype('u1').tobytes()
