@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v365` |
+| **Version described** | `bsi-v366` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**171 benches**, grouped by what they demonstrate.
+**173 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -116,7 +116,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 | `test_matematica` | The eight **mathematics** sections and the **symbolic engine** against independent values: simplifications, table derivatives and a complicated derivative checked by finite differences, verified antiderivatives (by parts, by substitution) and the Gaussian that must **not** have one, ∫e^(−x²) = √π, Taylor series (1/120, 17/315), standard limits and left/right ones; significant figures, pH, acetic acid from the quadratic formula, eˣ = 3 − x against Lambert's W; function analysis; **the integer inverse of the Hilbert matrix** and det 1/2160, a 4×4 det recomputed separately, eigenvalues 2 ± √2, **balanced reactions** (permanganate, redox with charges, Wöhler); the order of Euler, Heun and RK4 measured; Lotka-Volterra and Brusselator equilibria; critical points and the Maxwell relation; e^(iπ) = −1, Gibbs, Parseval; t, F and Grubbs from the tables, **the Miller & Miller calibration line**, propagation against Monte Carlo. Then every section and tab in the browser on two viewports, a real interaction and the translations |
 | `test_esami` | The **exam solvers** for Chemistry (40 models on four levels), Mathematics (Istituzioni I and II plus the advanced level) and Physics (General I and II plus modern physics) and the new physical-chemistry sections: domains, limits, partial fractions, improper integrals, series, constrained extrema, double integrals, differential forms, ODEs with Cauchy checked against SymPy or hand calculation; the 48 physics models against independent formulas; Tafel, Eyring, BET, Langmuir, Mn/Mw, quantum yields; every exercise of the solved papers must produce a working. In the browser the four sections, an opened paper, the solver recomputing, translations |
 | `test_assistente` | The **assistant of the three macro-areas**: over 80 natural-language questions, the kind of exercise or model understood, the data read with units (M vs m, μC, km/h, solar masses, percentages), the result compared with SymPy or an independent formula; the inverse problem; the symbolic engine additions verified by differentiation; in the browser the three areas, a question typed into the box, catalogue, search, levels, Spectra's tools, 390 px and English |
-| `test_grafica3d` | **What is shown is right**: orbitals (nodes, exact ⟨r⟩ on the sampled cloud, lobe fraction), Kepler and Lorenz, crystals (content, packing, Miller planes, NaCl peak), fields (Gauss, loop); in the browser the 3D Laboratory on two screens, the gestures, chart animations ending identical to the direct drawing, the crosshair, «reduce motion», 3Dmol viewers with bar and quality |
+| `test_grafica3d` | **What is shown is right**: orbitals (nodes, exact ⟨r⟩ on the sampled cloud, lobe fraction), Kepler and Lorenz, crystals (content, packing, Miller planes, NaCl peak), fields (Gauss, loop); in the browser the two field scenes on two screens, solid lines, arrows and points from the same numbers with no memory leaks (v366), the gestures, chart animations ending identical to the direct drawing, the crosshair, «reduce motion», 3Dmol viewers with bar and quality |
 | `test_laboratori` | **Simulations recover the exact answer**: projectile in vacuum, collisions, pendulum with the elliptic integral, normal modes, lenses, grating, RLC transients (Kirchhoff), filters, cycles (ΔU = ΔS = 0, efficiencies), disc gas (Maxwell-Boltzmann, virial), numerical method orders, Runge, conics, skew lines, kinetic equilibrium and Le Chatelier both ways; in the browser the 22 tabs on two screens and a perturbation in the page |
 | `test_scienze` | **Astrophysics, relativity, fluids, vector calculus, complex kinetics** against known values (age of the universe, Planck = σT⁴, Hohmann, transits, twins, Poiseuille, Green, vortex, Brusselator) and the **animation engine**: pause, speed, off-screen stop, «reduce motion», on three browser configurations |
 | `test_esplorazioni` | **Probability, visual mathematics, electromagnetism, sound, semiconductors, distillation, voltammetry** against known results (Bayes, central limit, Fourier, logistic map, dipole, n_i, V_bi, Antoine, azeotrope, Fenske, Randles-Ševčík, Nicholson); in the browser the 24 tabs on two screens, a hand drawing rebuilt by epicycles, dragged charges |
@@ -369,6 +369,10 @@ existed before v238.
 **`test_scoperte` (v345, extended in v354).** The 100 master pages with a simulated discovery: about 150 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+
+**`test_corpo` — 14 checks (v366).** Anatomy in its own category, pathways lighting visible parts, 24 recognition questions, every disease in Drugs with its organ. The human body archives: 274 bones and teeth, 441 muscles, 102 organs and vessels, 98 brain parts, all with an Italian name; liver and spleen volume; twelve views that draw.
+
+**`test_palmo` — 18 checks (v366).** The van Wijk and Nuij zoom path at its ends, distances of the Sun, Jupiter, Moon and Proxima, radius of Sagittarius A*, lengths in words; the scene is never empty from 10⁻¹⁵ to 10²⁷ m; eleven flights that arrive.
 
 **`test_ultravero` — 17 checks (v353).** The calculations behind the Ultra-3D scenes (Bessel, Kepler, Lorenz, C₆₀, σ orbital, field lines); 48 scenes that draw and move with no missing values; gas energy conserved; pose and photograph; fallback drawing.
 
@@ -1129,7 +1133,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 1029 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 1043 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1149,4 +1153,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v365`._
+_Document updated to version `bsi-v366`._

@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v365` |
+| **Versione descritta** | `bsi-v366` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**171 banchi**, raggruppati per ciò che dimostrano.
+**173 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -115,7 +115,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 | `test_matematica` | Le otto sezioni di **matematica** e il **motore simbolico** contro valori indipendenti: semplificazioni, derivate di tavola e una derivata complicata controllata con le differenze finite, primitive verificate (per parti, per sostituzione) e la gaussiana che **non** deve averne una, ∫e^(−x²) = √π, serie di Taylor (1/120, 17/315), limiti notevoli e destro/sinistro; cifre significative, pH, acido acetico dalla formula risolutiva, eˣ = 3 − x contro la W di Lambert; studio di funzione; **inversa intera della matrice di Hilbert** e det 1/2160, un det 4×4 rifatto a parte, autovalori 2 ± √2, **reazioni bilanciate** (permanganato, redox con cariche, Wöhler); l'ordine di Eulero, Heun e RK4 misurato; equilibri di Lotka-Volterra e del Bruxellatore; punti critici e relazione di Maxwell; e^(iπ) = −1, Gibbs, Parseval; t, F e Grubbs delle tabelle, **la retta di taratura di Miller & Miller**, propagazione contro Monte Carlo. Poi ogni sezione e scheda nel browser su due viewport, un'interazione vera e le traduzioni |
 | `test_esami` | I **risolutori d'esame** di Chimica (40 modelli su quattro livelli), Matematica (Istituzioni I e II più il livello avanzato) e Fisica (Generale I e II più fisica moderna) e le sezioni di chimica fisica nuove: domini, limiti, fratti semplici, impropri, serie, estremi vincolati, integrali doppi, forme differenziali, EDO con Cauchy confrontati con SymPy o il calcolo a mano; i 48 modelli di fisica contro formule indipendenti; Tafel, Eyring, BET, Langmuir, Mn/Mw, rese quantiche; ogni esercizio degli appelli e delle prove svolte deve produrre uno svolgimento. Nel browser le quattro sezioni, un appello aperto, il risolutore che rifà i conti, le traduzioni |
 | `test_assistente` | L'**assistente delle tre macro-aree**: su 80 domande in linguaggio naturale, il tipo di esercizio o il modello capito, i dati letti con le unità (M e m, μC, km/h, masse solari, percentuali), il risultato confrontato con SymPy o con una formula indipendente; il problema inverso; le aggiunte al motore simbolico verificate derivando; nel browser le tre aree, una domanda scritta nella casella, catalogo, ricerca, livelli, gli strumenti di Spectra, 390 px e inglese |
-| `test_grafica3d` | **Ciò che si vede è giusto**: orbitali (nodi, ⟨r⟩ esatto sulla nuvola campionata, frazione dei lobi), Keplero e Lorenz, cristalli (contenuto, impacchettamento, piani di Miller, picco di NaCl), campi (Gauss, spira); nel browser il Laboratorio 3D su due schermi, i gesti, le animazioni dei grafici che finiscono identiche al disegno diretto, il mirino, «riduci movimento», i visori 3Dmol con barra e qualità |
+| `test_grafica3d` | **Ciò che si vede è giusto**: orbitali (nodi, ⟨r⟩ esatto sulla nuvola campionata, frazione dei lobi), Keplero e Lorenz, cristalli (contenuto, impacchettamento, piani di Miller, picco di NaCl), campi (Gauss, spira); nel browser le due scene di campo su due schermi, linee, frecce e punti solidi dagli stessi numeri senza perdite di memoria (v366), i gesti, le animazioni dei grafici che finiscono identiche al disegno diretto, il mirino, «riduci movimento», i visori 3Dmol con barra e qualità |
 | `test_laboratori` | **Le simulazioni ritrovano la risposta esatta**: proiettile nel vuoto, urti, pendolo con l'integrale ellittico, modi normali, lenti, reticolo, transitori RLC (Kirchhoff), filtri, cicli (ΔU = ΔS = 0, rendimenti), gas di dischi (Maxwell-Boltzmann, viriale), ordini dei metodi numerici, Runge, coniche, rette sghembe, equilibrio cinetico e Le Chatelier nei due versi; nel browser le 22 schede su due schermi e una perturbazione nella pagina |
 | `test_scienze` | **Astrofisica, relatività, fluidi, calcolo vettoriale, cinetica complessa** contro valori noti (età dell'universo, Planck = σT⁴, Hohmann, transiti, gemelli, Poiseuille, Green, vortice, Brusselator) e il **motore delle animazioni**: pausa, velocità, arresto fuori schermo, «riduci movimento», su tre configurazioni del browser |
 | `test_esplorazioni` | **Probabilità, matematica visiva, elettromagnetismo, suono, semiconduttori, distillazione, voltammetria** contro risultati noti (Bayes, limite centrale, Fourier, mappa logistica, dipolo, n_i, V_bi, Antoine, azeotropo, Fenske, Randles-Ševčík, Nicholson); nel browser le 24 schede su due schermi, il disegno a mano ricostruito dagli epicicli, le cariche trascinate |
@@ -383,6 +383,10 @@ controlli già presenti prima della v238.
 **`test_scoperte` (v345, esteso nella v354).** Le 100 pagine dei maestri con scoperta simulata: circa 150 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+
+**`test_corpo` — 14 controlli (v366).** Anatomia con la sua categoria, percorsi che accendono parti visibili, 24 domande di riconoscimento, ogni malattia di Farmaci con il suo organo. Gli archivi del corpo umano: 274 ossa e denti, 441 muscoli, 102 organi e vasi, 98 parti del cervello, tutte con il nome italiano; volume del fegato e della milza; dodici viste che disegnano.
+
+**`test_palmo` — 18 controlli (v366).** Il percorso di zoom di van Wijk e Nuij agli estremi, distanze di Sole, Giove, Luna e Proxima, raggio di Sagittarius A*, misure in parole; la scena non è mai vuota da 10⁻¹⁵ a 10²⁷ m; undici voli che arrivano.
 
 **`test_ultravero` — 17 controlli (v353).** I conti delle scene di Ultra-3D (Bessel, Keplero, Lorenz, C₆₀, orbitale σ, linee di campo); 48 scene che disegnano e si muovono senza valori mancanti; energia del gas conservata; posa e fotografia; disegno di riserva.
 
@@ -1155,7 +1159,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1029 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1043 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1175,4 +1179,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v365`._
+_Documento aggiornato alla versione `bsi-v366`._
