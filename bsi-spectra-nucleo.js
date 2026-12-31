@@ -118,7 +118,7 @@
        · tubi di flusso tenui fra nucleoni vicini (l'interazione forte, suggerita);
        · la nuvola elettronica: 6000 punti campionati da |ψ|² degli orbitali dell'idrogeno 1s, 2s, 2p, 3d_z²; ogni punto ha
          una posizione per ogni orbitale e la nuvola si trasforma dall'uno all'altro con lo stato (easeInOutSine);
-       · tre elettroni su orbite ellittiche inclinate, con la scia che sfuma. */
+       · tre lampi: esiti di misura estratti dalla stessa nuvola (gli elettroni non hanno orbite). */
     var s = 17; function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
     var neb = new T.Sprite(new T.SpriteMaterial({ map: nebbiaTex(T), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.2 })); neb.scale.setScalar(0.9); R.add(this.nebbia = neb);
     this.cuore = new T.Group(); R.add(this.cuore);
@@ -178,7 +178,7 @@
       var NS = 40, gs = new T.BufferGeometry(), ps = new Float32Array(NS * 3), cs = new Float32Array(NS * 3); gs.setAttribute('position', new T.BufferAttribute(ps, 3)); gs.setAttribute('color', new T.BufferAttribute(cs, 3));
       for (var q2 = 0; q2 < NS; q2++) { var w1 = 1 - q2 / NS; cs[3 * q2] = 0.42 * w1; cs[3 * q2 + 1] = 0.81 * w1; cs[3 * q2 + 2] = 1 * w1; }
       var scia = new T.Line(gs, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false })); gr.add(scia);
-      self.elettroni.push({ el: el, scia: scia, a: e0[0], ecc: e0[1] * 0.35, v: e0[3], fase: k * 2.1, NS: NS });
+      self.elettroni.push({ gr: gr, el: el, scia: scia, a: e0[0], ecc: e0[1] * 0.35, v: e0[3], fase: k * 2.1, NS: NS });
     });
     this.filamenti = this.cuore;   /* compatibilità */
     /* 4. anelli HUD */
@@ -296,10 +296,10 @@
     if (vuoi !== O2.a) { O2.da = O2.a; O2.a = vuoi; O2.s = 0; O2.prima = this.nuvola.geometry.attributes.position.array.slice(); }
     if (O2.s < 1) { O2.s = Math.min(1, O2.s + dt / 0.9); var es = sin01(O2.s), A0 = O2.prima, B0 = this.forme[O2.a], pp = this.nuvola.geometry.attributes.position.array; for (var q3 = 0; q3 < pp.length; q3++) pp[q3] = A0[q3] + (B0[q3] - A0[q3]) * es; this.nuvola.geometry.attributes.position.needsUpdate = true; }
     var gonfia = 1 + 0.06 * voce; this.nuvola.scale.setScalar(gonfia * resp); this.nuvola.rotation.y += dt * 0.06 * mv; this.nuvola.material.uniforms.op.value = 0.3 + 0.12 * P.luce; this.nuvola.material.uniforms.t.value = tt; this.nuvola.material.uniforms.voce.value = voce;
-    /* gli elettroni: orbite ellittiche (anomalia eccentrica), più rapide in «cerca»; la scia segue le ultime posizioni */
-    this.elettroni.forEach(function (E) {
-      E.fase += dt * E.v * (0.7 + 0.3 * P.vel) * mv; var Ea = E.fase, x = E.a * (Math.cos(Ea) - E.ecc), y = E.a * Math.sqrt(1 - E.ecc * E.ecc) * Math.sin(Ea); E.el.position.set(x, y, 0);
-      var ps = E.scia.geometry.attributes.position.array; for (var q4 = E.NS - 1; q4 > 0; q4--) { var Eb = Ea - q4 * 0.05; ps[3 * q4] = E.a * (Math.cos(Eb) - E.ecc); ps[3 * q4 + 1] = E.a * Math.sqrt(1 - E.ecc * E.ecc) * Math.sin(Eb); ps[3 * q4 + 2] = 0; } ps[0] = x; ps[1] = y; ps[2] = 0; E.scia.geometry.attributes.position.needsUpdate = true;
+    /* (v365) gli elettroni non orbitano: ogni tanto un lampo in un punto estratto dalla nuvola |ψ|², come l'esito di una misura di posizione */
+    var pn = this.nuvola.geometry.attributes.position.array, Nn = this.nuvola; this.elettroni.forEach(function (E) {
+      E.fase += dt * (0.55 + 0.25 * P.vel) * mv; if (E.fase >= 1 || !E.qui) { E.fase = E.qui ? 0 : E.fase % 1; var iq = 3 * Math.floor(Math.random() * pn.length / 3); E.qui = [pn[iq], pn[iq + 1], pn[iq + 2]]; }
+      E.scia.visible = false; E.gr.rotation.copy(Nn.rotation); E.el.position.set(E.qui[0], E.qui[1], E.qui[2]).multiplyScalar(Nn.scale.x); E.el.scale.setScalar(Math.max(0.001, Math.sin(Math.PI * Math.min(1, E.fase)) * 0.8));
     });
     this.guscio.rotation.y += dt * 0.03 * P.vel * mv; this.guscio.rotation.x += dt * 0.008 * P.vel * mv;
     this.reteTessere.rotation.y -= dt * 0.02 * P.vel * mv; this.tessere.rotation.copy(this.reteTessere.rotation);
@@ -336,7 +336,7 @@
       if (this.formaVuole && (this.formaT -= dt) <= 0) { this.formaVuole = null; this.aCasa(); }
       this.formaK += ((this.formaVuole || this.casa ? 1 : 0) - this.formaK) * Math.min(1, dt * 2.6); var fk = this.formaK < 0.01 ? 0 : this.formaK, oo = this.sciame.oggetto; oo.visible = fk > 0; if (fk) { if (this.scalaV) oo.scale.setScalar(oo.scale.x + (this.scalaV - oo.scale.x) * Math.min(1, dt * 2.5)); if (!this.eclisse) this.sciame.passo(dt, ev); this.sciame.mat.uniforms.op.value = 0.8 * fk; if (this.ren && this.ren.domElement) this.sciame.mat.uniforms.mis.value = this.ren.domElement.height * 0.013 * Math.max(1, oo.scale.x * 1.15); }
       if (this.sciame) this.sciame.oggetto.visible = fk > 0 && !this.eclisse; this.guscio.scale.setScalar(1 + 0.9 * fk); this.guscioVia(fk > 0.6 || !!this.eclisse);   /* la sfera si apre e sparisce: resta la forma */
-      this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = E.scia.visible = fk < 0.5; });
+      this.cuore.scale.setScalar(Math.max(0.001, 1 - fk)); this.nuvola.material.uniforms.op.value *= 1 - fk; this.reteTessere.visible = this.tessere.visible = fk < 0.5; this.nebbia.material.opacity *= 1 - 0.7 * fk; this.elettroni.forEach(function (E) { E.el.visible = fk < 0.5; E.scia.visible = false; });
     }
   };
   Nucleo.prototype.dispose = function () {

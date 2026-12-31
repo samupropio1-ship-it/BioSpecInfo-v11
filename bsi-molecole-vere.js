@@ -165,7 +165,7 @@
   /** per i vecchi disegni 2D: tela(id, ctx, W, H, {el, leg}, P, scala) → true se ha disegnato (P in ångström, z verso chi guarda) */
   var tele = {};
   function tela(id, ctx, W, H, M, P, scala) {
-    var k = M.el.join() + '|' + M.leg.join(), t = tele[id]; if (!t || t.k !== k) { if (t) t.Q.libera(); t = tele[id] = { k: k, Q: quadro({ el: M.el, x: P.map(function (p) { return p.slice(); }), leg: M.leg }) }; }
+    var k = M.el.join() + '|' + M.leg.join(), t = tele[id]; if (!t || t.k !== k) { if (t) t.Q.libera(); t = tele[id] = { k: k, Q: quadro({ el: M.el, x: P.map(function (p) { return p.slice(); }), leg: M.leg, colore: M.colore }) }; }
     if (!t.Q.pronto || !t.Q.fondo(ctx, W, H)) return false; return t.Q.disegna(ctx, W, H, P, scala, M.el.map(function () { return 1; }), M.el.map(function () { return 1; }), M.leg.map(function () { return 1; }));
   }
   g.BSIMolVere = { tela: tela, calo: calo, raggioNube: raggioNube, ISO: ISO, NUBE: NUBE, quadro: quadro, gruppo: gruppo, sfondo: sfondo, COLORI: COLORI, RAGGI: RAGGI, LETTERE: LETTERE, NMAX: NMAX };

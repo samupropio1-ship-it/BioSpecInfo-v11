@@ -11591,247 +11591,35 @@ if(typeof AA_DATA!=='undefined') AA_DATA=AA_DATA.concat(_moreAA);
 if(typeof runCh3D==='undefined')return;
 
 window.runCh3D=function(cv,subs,isR,ac){
-  // Resize canvas for better quality
-  cv.width=320; cv.height=300;
-  var W=cv.width, H=cv.height;
-  var ctx=cv.getContext('2d');if(!ctx)return;
-  cv.style.width='100%'; cv.style.maxWidth='320px'; cv.style.height='auto';
-
-  // State
-  var rotX=0.35, rotY=0.1, autoY=0.008, dragging=false, lastX=0, lastY=0;
-  var arrowAngle=0, hovered=-1, time=0;
-
-  // Regular tetrahedron vertices (perfect)
-  var V0=[
-    [0, 1, 0],
-    [0.9428, -0.3333, 0],
-    [-0.4714, -0.3333, isR?0.8165:-0.8165],
-    [-0.4714, -0.3333, isR?-0.8165:0.8165]
-  ];
-
-  // Sphere colors: R/G/B/Y distinct and beautiful
-  var SCOLS=['#e53935','#06b394','#1e88e5','#fb8c00'];
-  var SLABELS=['1','2','3','4'];
-
-  // 3D rotation
-  function rotVec(v,rx,ry){
-    var y1=v[1]*Math.cos(rx)-v[2]*Math.sin(rx);
-    var z1=v[1]*Math.sin(rx)+v[2]*Math.cos(rx);
-    var x2=v[0]*Math.cos(ry)+z1*Math.sin(ry);
-    var z2=-v[0]*Math.sin(ry)+z1*Math.cos(ry);
-    return[x2,y1,z2];
+  /* v365: il carbonio stereogenico con atomi e nube veri; la freccia 1→2→3 sta nello spazio, quindi dal lato sbagliato si legge al contrario, come nella realtà */
+  var W=340,H=300,dpr=Math.max(1,Math.min(2,window.BSIRisoluzione&&BSIRisoluzione.dpr?BSIRisoluzione.dpr():1.5)),ctx=cv.getContext('2d');if(!ctx)return;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width='100%';cv.style.height='auto';cv.style.background='#070b13';cv.style.touchAction='pan-y';
+  var EN=!!(window.BSILang&&BSILang.isEn&&BSILang.isEn()),id='ch3d'+(window._ch3dN=(window._ch3dN||0)+1);
+  var TINTE=[0xc22f2c,0x0b9a7c,0x1f74c4,0xd9780f],z3=isR?0.8165:-0.8165,V0=[[0,1,0],[0.9428,-0.3333,0],[-0.4714,-0.3333,z3],[-0.4714,-0.3333,-z3]],LUN=1.53;
+  cv.setAttribute('role','img');cv.setAttribute('aria-label',(EN?'Stereocentre with configuration ':'Centro stereogenico di configurazione ')+(isR?'R':'S'));
+  /* si parte guardando dal lato opposto alla priorità 4, il lato da cui si assegna R o S */
+  var d4=V0[3],q=[Math.atan2(-d4[1],Math.hypot(d4[0],d4[2])),Math.atan2(d4[0],-d4[2])],rx=q[0],ry=q[1],drag=false,lx=0,ly=0,t=0,prima=0,M={el:['C','Me','Me','Me','Me'],leg:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],colore:[null].concat(TINTE)};
+  function giu(e){drag=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId);}catch(x){}}
+  function muovi(e){if(!drag)return;ry+=(e.clientX-lx)*0.012;rx=Math.max(-1.5,Math.min(1.5,rx+(e.clientY-ly)*0.012));lx=e.clientX;ly=e.clientY;}
+  cv.addEventListener('pointerdown',giu);cv.addEventListener('pointermove',muovi);['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false;});});
+  function R(v,a,b){var x=v[0]*Math.cos(b)+v[2]*Math.sin(b),z=-v[0]*Math.sin(b)+v[2]*Math.cos(b);return[x,v[1]*Math.cos(a)-z*Math.sin(a),v[1]*Math.sin(a)+z*Math.cos(a)];}
+  var fermo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(ora){
+    if(!cv.isConnected&&t>0)return;requestAnimationFrame(frame);if(cv.offsetParent===null||(ora&&ora-prima<32))return;prima=ora||0;t+=0.016;
+    var a=rx,b=ry+(drag||fermo?0:Math.sin(t*0.5)*0.55),P=[[0,0,0]].concat(V0.map(function(v){return R(v.map(function(c){return c*LUN;}),a,b);})),sc=44,X=function(p){return W/2+p[0]*sc*350/(350-p[2]*sc);},Y=function(p){return H/2-p[1]*sc*350/(350-p[2]*sc);};
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0a1220';ctx.fillRect(0,0,W,H);
+    var ok=window.BSIMolVere&&BSIMolVere.tela(id,ctx,W,H,M,P,sc);
+    if(!ok){P.map(function(p,i){return[p,i];}).sort(function(u,v){return u[0][2]-v[0][2];}).forEach(function(o){ctx.strokeStyle='#93a4bb';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(X(o[0]),Y(o[0]));ctx.stroke();ctx.fillStyle=o[1]?'#'+('00000'+TINTE[o[1]-1].toString(16)).slice(-6):'#333';ctx.beginPath();ctx.arc(X(o[0]),Y(o[0]),16,0,7);ctx.fill();});}
+    /* la freccia: cerchio per 1, 2, 3 nel loro piano, percorso nel verso 1→2→3 */
+    var c=[0,1,2].map(function(k){return(V0[0][k]+V0[1][k]+V0[2][k])/3;}),u=[0,1,2].map(function(k){return V0[0][k]-c[k];}),w=[0,1,2].map(function(k){return V0[1][k]-c[k];}),r2=u[0]*u[0]+u[1]*u[1]+u[2]*u[2],p0=(u[0]*w[0]+u[1]*w[1]+u[2]*w[2])/r2;w=w.map(function(v,k){return v-p0*u[k];});var lw=Math.sqrt((w[0]*w[0]+w[1]*w[1]+w[2]*w[2])/r2);w=w.map(function(v){return v/lw;});
+    var pt=function(f){return R([0,1,2].map(function(k){return(c[k]*1.25+0.6*(u[k]*Math.cos(f)+w[k]*Math.sin(f)))*LUN;}),a,b);},fine=0.35+3.75*Math.min(1,(t*0.35)%1.35),n=40;
+    ctx.lineCap='round';ctx.lineWidth=3.5;ctx.strokeStyle='#ffe08a';ctx.shadowColor='#ffb020';ctx.shadowBlur=8;ctx.beginPath();for(var i=0;i<=n;i++){var g=pt(0.35+(fine-0.35)*i/n);ctx[i?'lineTo':'moveTo'](X(g),Y(g));}ctx.stroke();
+    var e1=pt(fine),e0=pt(fine-0.12),an=Math.atan2(Y(e1)-Y(e0),X(e1)-X(e0));ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.moveTo(X(e1)+11*Math.cos(an),Y(e1)+11*Math.sin(an));ctx.lineTo(X(e1)+8*Math.cos(an+2.3),Y(e1)+8*Math.sin(an+2.3));ctx.lineTo(X(e1)+8*Math.cos(an-2.3),Y(e1)+8*Math.sin(an-2.3));ctx.fill();ctx.shadowBlur=0;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';P.forEach(function(p,i){var s=i?String(i):'C*';if(i&&p[2]<0&&Math.hypot(p[0],p[1])<0.42)return;ctx.globalAlpha=i&&p[2]<-0.8?0.75:1;ctx.strokeText(s,X(p),Y(p));ctx.fillStyle='#fff';ctx.fillText(s,X(p),Y(p));});ctx.globalAlpha=1;
+    var vista=P[4][2]/LUN,s1=vista<-0.35?(isR?(EN?'4 points away: clockwise → R':'4 è lontano: senso orario → R'):(EN?'4 points away: anticlockwise → S':'4 è lontano: senso antiorario → S')):vista>0.35?(EN?'4 is in front: the arrow reads reversed':'4 è davanti: la freccia si legge al contrario'):(EN?'Rotate until 4 is at the back':'Ruota finché 4 va dietro');
+    ctx.font='bold 14px sans-serif';ctx.fillStyle=vista<-0.35?'#7ff0c8':'#ffc98a';ctx.strokeText(s1,W/2,H-16);ctx.fillText(s1,W/2,H-16);
   }
-
-  // Perspective projection
-  function project(v){
-    var fov=3.2, dist=fov-v[2];
-    var s=W*0.32/dist;
-    return{x:W/2+v[0]*s, y:H/2-v[1]*s, z:v[2], s:s/40};
-  }
-
-  // Draw a 3D sphere with realistic lighting
-  function drawSphere(px,py,r,col,light,label,isLow){
-    var alpha=isLow?0.55:1.0;
-    ctx.globalAlpha=alpha;
-
-    // Outer glow
-    var glow=ctx.createRadialGradient(px,py,r*0.2,px,py,r*2.8);
-    glow.addColorStop(0,col+'55'); glow.addColorStop(1,'transparent');
-    ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(px,py,r*2.8,0,Math.PI*2); ctx.fill();
-
-    // Shadow
-    var shadow=ctx.createRadialGradient(px+r*0.15,py+r*0.2,0,px+r*0.15,py+r*0.2,r*1.2);
-    shadow.addColorStop(0,'rgba(0,0,0,0.25)'); shadow.addColorStop(1,'transparent');
-    ctx.fillStyle=shadow; ctx.beginPath(); ctx.arc(px+r*0.2,py+r*0.25,r*1.1,0,Math.PI*2); ctx.fill();
-
-    // Main sphere gradient (Phong-like)
-    var g=ctx.createRadialGradient(px-r*0.35,py-r*0.35,r*0.05,px,py,r*1.1);
-    // Parse hex to RGB for tinting
-    var ri=parseInt(col.slice(1,3),16), gi=parseInt(col.slice(3,5),16), bi=parseInt(col.slice(5,7),16);
-    var lighter='rgb('+Math.min(255,ri+80)+','+Math.min(255,gi+80)+','+Math.min(255,bi+80)+')';
-    var darker='rgb('+Math.max(0,ri-60)+','+Math.max(0,gi-60)+','+Math.max(0,bi-60)+')';
-    g.addColorStop(0,lighter);
-    g.addColorStop(0.45,col);
-    g.addColorStop(1,darker);
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
-
-    // Specular highlight
-    var spec=ctx.createRadialGradient(px-r*0.32,py-r*0.32,0,px-r*0.32,py-r*0.32,r*0.52);
-    spec.addColorStop(0,'rgba(255,255,255,0.85)'); spec.addColorStop(0.5,'rgba(255,255,255,0.25)'); spec.addColorStop(1,'transparent');
-    ctx.fillStyle=spec; ctx.beginPath(); ctx.arc(px-r*0.32,py-r*0.32,r*0.52,0,Math.PI*2); ctx.fill();
-
-    // Label
-    ctx.globalAlpha=alpha;
-    ctx.fillStyle='rgba(255,255,255,0.95)';
-    ctx.font='bold '+Math.round(r*0.72)+'px "Segoe UI",Arial,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(label,px,py);
-
-    // Substituent name label
-    ctx.globalAlpha=alpha*0.92;
-    ctx.fillStyle=col;
-    ctx.font='bold '+Math.round(r*0.55)+'px "Segoe UI",Arial,sans-serif';
-    ctx.strokeStyle='rgba(255,255,255,0.8)'; ctx.lineWidth=3;
-    var tx=px+(px-W/2)*0.55, ty=py+(py-H/2)*0.5-r*0.6;
-    ctx.strokeText(subs[parseInt(label)-1]||'?',tx,ty);
-    ctx.fillText(subs[parseInt(label)-1]||'?',tx,ty);
-
-    ctx.globalAlpha=1;
-  }
-
-  // Draw a bond between two 3D points
-  function drawBond(p1,p2,col1,col2,isLow){
-    var alpha=isLow?0.25:0.6;
-    ctx.globalAlpha=alpha;
-
-    // Gradient bond
-    var grad=ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
-    grad.addColorStop(0,col1); grad.addColorStop(1,col2);
-    ctx.strokeStyle=grad;
-    ctx.lineWidth=Math.max(2, (p1.s+p2.s)*14);
-    ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
-
-    // Cylinder highlight
-    ctx.strokeStyle='rgba(255,255,255,0.25)';
-    ctx.lineWidth=Math.max(1,(p1.s+p2.s)*5);
-    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
-
-    ctx.globalAlpha=1;
-  }
-
-  // CIP arc arrow
-  function drawCIPArrow(isR,ac,t){
-    var r=42, cx2=W/2, cy2=H/2+12;
-    var span=Math.PI*1.5;
-    var startA=t, endA=t+(isR?span:-span);
-
-    // Animated glow ring
-    ctx.globalAlpha=0.15+0.1*Math.sin(time*3);
-    ctx.strokeStyle=ac; ctx.lineWidth=18; ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(cx2,cy2,r,startA,endA,!isR); ctx.stroke();
-
-    ctx.globalAlpha=0.9;
-    ctx.strokeStyle=ac; ctx.lineWidth=3.5;
-    ctx.beginPath(); ctx.arc(cx2,cy2,r,startA,endA,!isR); ctx.stroke();
-
-    // Arrow head
-    var ha=endA+(isR?0.4:-0.4);
-    var hx=cx2+r*Math.cos(endA), hy=cy2+r*Math.sin(endA);
-    ctx.fillStyle=ac; ctx.globalAlpha=0.95;
-    ctx.beginPath();
-    ctx.moveTo(hx,hy);
-    ctx.lineTo(hx+14*Math.cos(ha-0.5),hy+14*Math.sin(ha-0.5));
-    ctx.lineTo(hx+14*Math.cos(ha+0.5),hy+14*Math.sin(ha+0.5));
-    ctx.closePath(); ctx.fill();
-
-    // R / S label with glow
-    ctx.globalAlpha=1;
-    ctx.font='bold 22px "Segoe UI",Arial,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    // Shadow
-    ctx.fillStyle='rgba(0,0,0,0.25)';
-    ctx.fillText(isR?'R':'S', cx2+1, cy2+1);
-    ctx.fillStyle=ac;
-    ctx.fillText(isR?'R':'S', cx2, cy2);
-
-    // Rotation label
-    ctx.font='11px "Segoe UI",Arial,sans-serif';
-    ctx.fillStyle=ac+'cc';
-    ctx.fillText(isR?'↻ (R)':'↺ (S)', cx2, cy2+18);
-
-    ctx.globalAlpha=1;
-  }
-
-  // Main render
-  function frame(){
-    time+=0.015;
-    if(!dragging) rotY+=autoY;
-    arrowAngle+=0.012;
-
-    // Background gradient
-    var bg=ctx.createLinearGradient(0,0,W,H);
-    bg.addColorStop(0,'#eef8ee'); bg.addColorStop(1,'#f8fcf8');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-    // Subtle grid
-    ctx.globalAlpha=0.07; ctx.strokeStyle='#0d1522'; ctx.lineWidth=0.5;
-    for(var i=0;i<W;i+=28){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
-    for(var j=0;j<H;j+=28){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke();}
-    ctx.globalAlpha=1;
-
-    // Rotate vertices
-    var rv=V0.map(function(v){return rotVec(v,rotX,rotY);});
-    var pp=rv.map(project);
-
-    // Sort edges by average z (back to front)
-    var edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
-    edges.sort(function(a,b){
-      return(pp[a[0]].z+pp[a[1]].z)-(pp[b[0]].z+pp[b[1]].z);
-    });
-
-    // Draw bonds (back to front)
-    edges.forEach(function(e){
-      var isLow=(pp[e[0]].z+pp[e[1]].z)/2 < -0.3;
-      drawBond(pp[e[0]],pp[e[1]],SCOLS[e[0]],SCOLS[e[1]],isLow);
-    });
-
-    // Draw center atom (C*)
-    var cz=(pp[0].z+pp[1].z+pp[2].z+pp[3].z)/4;
-    var cSize=12;
-    var cg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,cSize*2);
-    cg.addColorStop(0,'#ffffffcc'); cg.addColorStop(0.4,'#16273eaa'); cg.addColorStop(1,'transparent');
-    ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(W/2,H/2,cSize*2,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#0d1522';
-    ctx.beginPath(); ctx.arc(W/2,H/2,cSize,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,0.7)';
-    ctx.beginPath(); ctx.arc(W/2-4,H/2-4,4,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='white'; ctx.font='bold 10px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('C*',W/2,H/2);
-
-    // Draw spheres (sorted z back→front)
-    var sortedI=[0,1,2,3].sort(function(a,b){return pp[a].z-pp[b].z;});
-    sortedI.forEach(function(i){
-      var p=pp[i];
-      var sz=Math.max(14,18+p.z*6);
-      var isLow=p.z<-0.4;
-      drawSphere(p.x,p.y,sz,SCOLS[i],'top',SLABELS[i],isLow);
-    });
-
-    // CIP arrow (priority visualization)
-    drawCIPArrow(isR,ac,arrowAngle);
-
-    // Priority legend
-    ctx.globalAlpha=0.9;
-    ctx.font='10px "Segoe UI",Arial,sans-serif'; ctx.textAlign='left';
-    for(var i=0;i<4;i++){
-      ctx.fillStyle=SCOLS[i];
-      ctx.beginPath(); ctx.arc(10+i*68,H-22,7,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#333';
-      ctx.fillText((i+1)+'. '+(subs[i]||'?'), 22+i*68, H-18);
-    }
-
-    // Config badge top
-    var badge=isR?'Configurazione R (Rectus)':'Configurazione S (Sinister)';
-    ctx.globalAlpha=0.92;
-    ctx.fillStyle=ac+'22'; ctx.strokeStyle=ac; ctx.lineWidth=1.5;
-    ctx.roundRect(8,8,badge.length*6.2+14,24,6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=ac; ctx.font='bold 11px "Segoe UI",Arial,sans-serif'; ctx.textAlign='left';
-    ctx.fillText(badge,15,25);
-
-    ctx.globalAlpha=1;
-    requestAnimationFrame(frame);
-  }
-
-  // Mouse/touch events
-  cv.onmousedown=function(e){dragging=true;lastX=e.offsetX;lastY=e.offsetY;autoY=0;};
-  cv.onmousemove=function(e){if(!dragging)return;rotY+=(e.offsetX-lastX)*0.012;rotX+=(e.offsetY-lastY)*0.012;lastX=e.offsetX;lastY=e.offsetY;};
-  cv.onmouseup=cv.onmouseleave=function(){dragging=false;autoY=0.008;};
-  cv.ontouchstart=function(e){e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;autoY=0;};
-  cv.ontouchmove=function(e){e.preventDefault();if(!dragging)return;rotY+=(e.touches[0].clientX-lastX)*0.012;rotX+=(e.touches[0].clientY-lastY)*0.012;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;};
-  cv.ontouchend=function(){dragging=false;autoY=0.008;};
-
-  frame();
+  requestAnimationFrame(frame);
 };
 })();
 
