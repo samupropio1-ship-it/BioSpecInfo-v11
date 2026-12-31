@@ -348,7 +348,7 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-fam
     <span class="badge-pro">PRO</span>
   </div>
   <div id="tabs">
-    <button class="tb" onclick="ST('cosmo')">🌌 Cosmo 3D</button><button class="tb" onclick="ST('gallery')">🔭 Galleria</button><button class="tb active" onclick="ST('catalog')">🌌 Catalogo Corpi</button><button class="tb" onclick="ST('mol')">🔭 Molecole ISM</button>
+    <button class="tb" onclick="ST('cosmo')">🌌 Cosmo 3D</button><button class="tb" onclick="ST('gallery')">🔭 Galleria</button><button class="tb" onclick="ST('tasca')">🫴 Universo in tasca</button><button class="tb active" onclick="ST('catalog')">🌌 Catalogo Corpi</button><button class="tb" onclick="ST('mol')">🔭 Molecole ISM</button>
     <button class="tb" onclick="ST('exo')">🪐 Corpi Celesti</button>
     <button class="tb" onclick="ST('neb')">🌠 Nebulose</button>
     <button class="tb" onclick="ST('spec')">📊 Spettri</button>
@@ -357,6 +357,13 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-fam
     <button class="tb" onclick="ST('quiz')">🎯 Quiz</button>
   </div>
   <div id="content">
+
+    <!-- ═══ UN UNIVERSO IN TASCA: tutte le scene vere, dal più piccolo al più grande ═══ -->
+    <div class="pane" id="p-tasca">
+      <div class="sec-head">🫴 Un universo in tasca</div>
+      <div class="sec-sub">Tutte le scene vere dell'app, dal nucleo dell'atomo alla rete delle galassie. Tocca una fotografia e la scena si apre.</div>
+      <div data-galleria></div>
+    </div>
 
     <!-- ═══ MOLECOLE ISM ═══ -->
     <div class="pane" id="p-mol">
@@ -453,14 +460,14 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-fam
   <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;justify-content:center">
     <button class="cosmo-btn" data-scene="journey" style="padding:6px 12px;border-radius:8px;border:1px solid #ffcc44;background:linear-gradient(135deg,rgba(255,204,68,.2),rgba(124,111,255,.1));color:#ffcc44;cursor:pointer;font-size:.78rem;font-weight:800">🎬 Viaggio Cosmico</button>
     <button class="cosmo-btn" data-scene="blackhole" style="padding:6px 12px;border-radius:8px;border:1px solid #a78bfa;background:#a78bfa;color:#0a0a1a;font-weight:700;cursor:pointer;font-size:.78rem">🕳️ Gargantua</button>
-    <button class="cosmo-btn" data-scene="wormhole" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Wormhole</button><button class="cosmo-btn" data-scene="pulsar" style="padding:6px 12px;border-radius:8px;border:1px solid #88ccff;background:rgba(136,204,255,.15);color:#88ccff;cursor:pointer;font-size:.78rem;font-weight:700">💫 Pulsar</button><button class="cosmo-btn" data-scene="quasar" style="padding:6px 12px;border-radius:8px;border:1px solid #9fb8ff;background:rgba(124,111,255,.16);color:#9fb8ff;cursor:pointer;font-size:.78rem;font-weight:700">🌠 Quasar</button><button class="cosmo-btn" data-scene="magnetar" style="padding:6px 12px;border-radius:8px;border:1px solid #b79cff;background:rgba(154,123,255,.16);color:#b79cff;cursor:pointer;font-size:.78rem;font-weight:700">🧲 Magnetar</button><button class="cosmo-btn" data-scene="wolfrayet" style="padding:6px 12px;border-radius:8px;border:1px solid #8fe4ff;background:rgba(107,224,255,.16);color:#8fe4ff;cursor:pointer;font-size:.78rem;font-weight:700">💠 Wolf-Rayet</button><button class="cosmo-btn" data-scene="browndwarf" style="padding:6px 12px;border-radius:8px;border:1px solid #e08b6a;background:rgba(200,106,90,.16);color:#e08b6a;cursor:pointer;font-size:.78rem;font-weight:700">🟤 Nana Bruna</button><button class="cosmo-btn" data-scene="kilonova" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd48a;background:rgba(255,200,120,.16);color:#ffd48a;cursor:pointer;font-size:.78rem;font-weight:700">💛 Kilonova</button><button class="cosmo-btn" data-scene="cepheid" style="padding:6px 12px;border-radius:8px;border:1px solid #f5c451;background:rgba(245,196,81,.16);color:#f5c451;cursor:pointer;font-size:.78rem;font-weight:700">🔆 Cefeide</button><button class="cosmo-btn" data-scene="xraybinary" style="padding:6px 12px;border-radius:8px;border:1px solid #9fc4ff;background:rgba(159,196,255,.16);color:#9fc4ff;cursor:pointer;font-size:.78rem;font-weight:700">✴️ Binaria X</button><button class="cosmo-btn" data-scene="molecularcloud" style="padding:6px 12px;border-radius:8px;border:1px solid #b79cff;background:rgba(154,123,255,.16);color:#b79cff;cursor:pointer;font-size:.78rem;font-weight:700">🌑 Nube Molecolare</button><button class="cosmo-btn" data-scene="globular" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd48a;background:rgba(255,212,138,.16);color:#ffd48a;cursor:pointer;font-size:.78rem;font-weight:700">🔵 Ammasso Globulare</button><button class="cosmo-btn" data-scene="herbigharo" style="padding:6px 12px;border-radius:8px;border:1px solid #9fe4ff;background:rgba(159,228,255,.16);color:#9fe4ff;cursor:pointer;font-size:.78rem;font-weight:700">🚀 Herbig-Haro</button><button class="cosmo-btn" data-scene="einsteinring" style="padding:6px 12px;border-radius:8px;border:1px solid #a8c2ff;background:rgba(168,194,255,.16);color:#a8c2ff;cursor:pointer;font-size:.78rem;font-weight:700">💫 Anello di Einstein</button><button class="cosmo-btn" data-scene="snr" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">🦀 Resto di Supernova</button><button class="cosmo-btn" data-scene="debrisdisk" style="padding:6px 12px;border-radius:8px;border:1px solid #efd9a0;background:rgba(230,210,150,.16);color:#efd9a0;cursor:pointer;font-size:.78rem;font-weight:700">💍 Disco di Detriti</button><button class="cosmo-btn" data-scene="rrlyrae" style="padding:6px 12px;border-radius:8px;border:1px solid #b6cdff;background:rgba(159,192,255,.16);color:#b6cdff;cursor:pointer;font-size:.78rem;font-weight:700">✨ RR Lyrae</button><button class="cosmo-btn" data-scene="microquasar" style="padding:6px 12px;border-radius:8px;border:1px solid #9fd0ff;background:rgba(159,208,255,.16);color:#9fd0ff;cursor:pointer;font-size:.78rem;font-weight:700">🛰️ Microquasar</button><button class="cosmo-btn" data-scene="hypergiant" style="padding:6px 12px;border-radius:8px;border:1px solid #ff865a;background:rgba(255,90,42,.16);color:#ff865a;cursor:pointer;font-size:.78rem;font-weight:700">🔴 Supergigante rossa</button><button class="cosmo-btn" data-scene="imbh" style="padding:6px 12px;border-radius:8px;border:1px solid #c8a0ff;background:rgba(200,160,255,.16);color:#c8a0ff;cursor:pointer;font-size:.78rem;font-weight:700">🕳️ BH Intermedio</button><button class="cosmo-btn" data-scene="whitedwarf" style="padding:6px 12px;border-radius:8px;border:1px solid #cfe4ff;background:rgba(159,208,255,.16);color:#cfe4ff;cursor:pointer;font-size:.78rem;font-weight:700">⚪ Nana Bianca</button><button class="cosmo-btn" data-scene="tde" style="padding:6px 12px;border-radius:8px;border:1px solid #d0e8ff;background:rgba(191,224,255,.16);color:#d0e8ff;cursor:pointer;font-size:.78rem;font-weight:700">🍝 Distruzione Mareale</button><button class="cosmo-btn" data-scene="iomoon" style="padding:6px 12px;border-radius:8px;border:1px solid #e6cf72;background:rgba(216,192,96,.16);color:#e6cf72;cursor:pointer;font-size:.78rem;font-weight:700">🌋 Luna Io</button><button class="cosmo-btn" data-scene="lavaplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #ff865a;background:rgba(255,90,30,.16);color:#ff865a;cursor:pointer;font-size:.78rem;font-weight:700">🌋 Pianeta di Lava</button><button class="cosmo-btn" data-scene="blazar" style="padding:6px 12px;border-radius:8px;border:1px solid #8fc0ff;background:rgba(143,192,255,.16);color:#a8ccff;cursor:pointer;font-size:.78rem;font-weight:700">📡 Blazar</button><button class="cosmo-btn" data-scene="hotjupiter" style="padding:6px 12px;border-radius:8px;border:1px solid #ff9a5a;background:rgba(255,154,90,.16);color:#ffb07a;cursor:pointer;font-size:.78rem;font-weight:700">🪐 Hot Jupiter</button><button class="cosmo-btn" data-scene="oceanworld" style="padding:6px 12px;border-radius:8px;border:1px solid #5aa0ff;background:rgba(90,160,255,.16);color:#7ab4ff;cursor:pointer;font-size:.78rem;font-weight:700">🌊 Mondo Oceano</button><button class="cosmo-btn" data-scene="rogueplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #7890c0;background:rgba(120,140,190,.16);color:#9fb2dc;cursor:pointer;font-size:.78rem;font-weight:700">🌑 Pianeta Errante</button><button class="cosmo-btn" data-scene="frb" style="padding:6px 12px;border-radius:8px;border:1px solid #7fd0ff;background:rgba(127,208,255,.16);color:#a0dcff;cursor:pointer;font-size:.78rem;font-weight:700">📻 Fast Radio Burst</button><button class="cosmo-btn" data-scene="dwarfplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #c9b8a0;background:rgba(201,184,160,.16);color:#dcc9ac;cursor:pointer;font-size:.78rem;font-weight:700">❄️ Pianeta Nano</button><button class="cosmo-btn" data-scene="tzo" style="padding:6px 12px;border-radius:8px;border:1px solid #ff785a;background:rgba(255,120,90,.16);color:#ff9d7a;cursor:pointer;font-size:.78rem;font-weight:700">🌟 Thorne-Żytkow</button><button class="cosmo-btn" data-scene="quarkstar" style="padding:6px 12px;border-radius:8px;border:1px solid #8fd0ff;background:rgba(143,208,255,.16);color:#aadcff;cursor:pointer;font-size:.78rem;font-weight:700">🔮 Stella di Quark</button><button class="cosmo-btn" data-scene="fermibubbles" style="padding:6px 12px;border-radius:8px;border:1px solid #ff6e96;background:rgba(255,110,150,.16);color:#ff92b4;cursor:pointer;font-size:.78rem;font-weight:700">🎈 Bolle di Fermi</button><button class="cosmo-btn" data-scene="cosmicweb" style="padding:6px 12px;border-radius:8px;border:1px solid #7896dc;background:rgba(120,150,220,.16);color:#9fb6ec;cursor:pointer;font-size:.78rem;font-weight:700">🕸️ Rete Cosmica</button><button class="cosmo-btn" data-scene="supernova" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd166;background:rgba(255,209,102,.15);color:#ffd166;cursor:pointer;font-size:.78rem;font-weight:700">💥 Supernova</button><button class="cosmo-btn" data-scene="nebula" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8fa8;background:rgba(255,143,168,.15);color:#ff8fa8;cursor:pointer;font-size:.78rem;font-weight:700">☁️ Nebulosa</button><button class="cosmo-btn" data-scene="collision" style="padding:6px 12px;border-radius:8px;border:1px solid #ff9d5c;background:rgba(255,157,92,.15);color:#ff9d5c;cursor:pointer;font-size:.78rem;font-weight:700">💫 Collisione</button><button class="cosmo-btn" data-scene="protodisk" style="padding:6px 12px;border-radius:8px;border:1px solid #c9a06a;background:rgba(201,160,106,.15);color:#c9a06a;cursor:pointer;font-size:.78rem;font-weight:700">🪐 Disco Protoplanetario</button>
+    <button class="cosmo-btn" data-scene="wormhole" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Wormhole</button><button class="cosmo-btn" data-scene="pulsar" style="padding:6px 12px;border-radius:8px;border:1px solid #88ccff;background:rgba(136,204,255,.15);color:#88ccff;cursor:pointer;font-size:.78rem;font-weight:700">💫 Pulsar</button><button class="cosmo-btn" data-scene="quasar" style="padding:6px 12px;border-radius:8px;border:1px solid #9fb8ff;background:rgba(124,111,255,.16);color:#9fb8ff;cursor:pointer;font-size:.78rem;font-weight:700">🌠 Quasar</button><button class="cosmo-btn" data-scene="magnetar" style="padding:6px 12px;border-radius:8px;border:1px solid #b79cff;background:rgba(154,123,255,.16);color:#b79cff;cursor:pointer;font-size:.78rem;font-weight:700">🧲 Magnetar</button><button class="cosmo-btn" data-scene="wolfrayet" style="padding:6px 12px;border-radius:8px;border:1px solid #8fe4ff;background:rgba(107,224,255,.16);color:#8fe4ff;cursor:pointer;font-size:.78rem;font-weight:700">💠 Wolf-Rayet</button><button class="cosmo-btn" data-scene="browndwarf" style="padding:6px 12px;border-radius:8px;border:1px solid #e08b6a;background:rgba(200,106,90,.16);color:#e08b6a;cursor:pointer;font-size:.78rem;font-weight:700">🟤 Nana Bruna</button><button class="cosmo-btn" data-scene="kilonova" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd48a;background:rgba(255,200,120,.16);color:#ffd48a;cursor:pointer;font-size:.78rem;font-weight:700">💛 Kilonova</button><button class="cosmo-btn" data-scene="cepheid" style="padding:6px 12px;border-radius:8px;border:1px solid #f5c451;background:rgba(245,196,81,.16);color:#f5c451;cursor:pointer;font-size:.78rem;font-weight:700">🔆 Cefeide</button><button class="cosmo-btn" data-scene="xraybinary" style="padding:6px 12px;border-radius:8px;border:1px solid #9fc4ff;background:rgba(159,196,255,.16);color:#9fc4ff;cursor:pointer;font-size:.78rem;font-weight:700">✴️ Binaria X</button><button class="cosmo-btn" data-scene="molecularcloud" style="padding:6px 12px;border-radius:8px;border:1px solid #b79cff;background:rgba(154,123,255,.16);color:#b79cff;cursor:pointer;font-size:.78rem;font-weight:700">🌑 Nube Molecolare</button><button class="cosmo-btn" data-scene="globular" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd48a;background:rgba(255,212,138,.16);color:#ffd48a;cursor:pointer;font-size:.78rem;font-weight:700">🔵 Ammasso Globulare</button><button class="cosmo-btn" data-scene="herbigharo" style="padding:6px 12px;border-radius:8px;border:1px solid #9fe4ff;background:rgba(159,228,255,.16);color:#9fe4ff;cursor:pointer;font-size:.78rem;font-weight:700">🚀 Herbig-Haro</button><button class="cosmo-btn" data-scene="einsteinring" style="padding:6px 12px;border-radius:8px;border:1px solid #a8c2ff;background:rgba(168,194,255,.16);color:#a8c2ff;cursor:pointer;font-size:.78rem;font-weight:700">💫 Anello di Einstein</button><button class="cosmo-btn" data-scene="snr" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">🦀 Resto di Supernova</button><button class="cosmo-btn" data-scene="planetaria" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">💍 Nebulosa planetaria</button><button class="cosmo-btn" data-scene="regionehii" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">🌹 Rosetta e Orione</button><button class="cosmo-btn" data-scene="riflessione" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">🔵 Polvere azzurra</button><button class="cosmo-btn" data-scene="testadicavallo" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8a98;background:rgba(255,90,110,.16);color:#ff8a98;cursor:pointer;font-size:.78rem;font-weight:700">🐴 Testa di Cavallo</button><button class="cosmo-btn" data-scene="debrisdisk" style="padding:6px 12px;border-radius:8px;border:1px solid #efd9a0;background:rgba(230,210,150,.16);color:#efd9a0;cursor:pointer;font-size:.78rem;font-weight:700">💍 Disco di Detriti</button><button class="cosmo-btn" data-scene="rrlyrae" style="padding:6px 12px;border-radius:8px;border:1px solid #b6cdff;background:rgba(159,192,255,.16);color:#b6cdff;cursor:pointer;font-size:.78rem;font-weight:700">✨ RR Lyrae</button><button class="cosmo-btn" data-scene="microquasar" style="padding:6px 12px;border-radius:8px;border:1px solid #9fd0ff;background:rgba(159,208,255,.16);color:#9fd0ff;cursor:pointer;font-size:.78rem;font-weight:700">🛰️ Microquasar</button><button class="cosmo-btn" data-scene="hypergiant" style="padding:6px 12px;border-radius:8px;border:1px solid #ff865a;background:rgba(255,90,42,.16);color:#ff865a;cursor:pointer;font-size:.78rem;font-weight:700">🔴 Supergigante rossa</button><button class="cosmo-btn" data-scene="imbh" style="padding:6px 12px;border-radius:8px;border:1px solid #c8a0ff;background:rgba(200,160,255,.16);color:#c8a0ff;cursor:pointer;font-size:.78rem;font-weight:700">🕳️ BH Intermedio</button><button class="cosmo-btn" data-scene="whitedwarf" style="padding:6px 12px;border-radius:8px;border:1px solid #cfe4ff;background:rgba(159,208,255,.16);color:#cfe4ff;cursor:pointer;font-size:.78rem;font-weight:700">⚪ Nana Bianca</button><button class="cosmo-btn" data-scene="tde" style="padding:6px 12px;border-radius:8px;border:1px solid #d0e8ff;background:rgba(191,224,255,.16);color:#d0e8ff;cursor:pointer;font-size:.78rem;font-weight:700">🍝 Distruzione Mareale</button><button class="cosmo-btn" data-scene="iomoon" style="padding:6px 12px;border-radius:8px;border:1px solid #e6cf72;background:rgba(216,192,96,.16);color:#e6cf72;cursor:pointer;font-size:.78rem;font-weight:700">🌋 Luna Io</button><button class="cosmo-btn" data-scene="lavaplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #ff865a;background:rgba(255,90,30,.16);color:#ff865a;cursor:pointer;font-size:.78rem;font-weight:700">🌋 Pianeta di Lava</button><button class="cosmo-btn" data-scene="blazar" style="padding:6px 12px;border-radius:8px;border:1px solid #8fc0ff;background:rgba(143,192,255,.16);color:#a8ccff;cursor:pointer;font-size:.78rem;font-weight:700">📡 Blazar</button><button class="cosmo-btn" data-scene="hotjupiter" style="padding:6px 12px;border-radius:8px;border:1px solid #ff9a5a;background:rgba(255,154,90,.16);color:#ffb07a;cursor:pointer;font-size:.78rem;font-weight:700">🪐 Hot Jupiter</button><button class="cosmo-btn" data-scene="oceanworld" style="padding:6px 12px;border-radius:8px;border:1px solid #5aa0ff;background:rgba(90,160,255,.16);color:#7ab4ff;cursor:pointer;font-size:.78rem;font-weight:700">🌊 Mondo Oceano</button><button class="cosmo-btn" data-scene="rogueplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #7890c0;background:rgba(120,140,190,.16);color:#9fb2dc;cursor:pointer;font-size:.78rem;font-weight:700">🌑 Pianeta Errante</button><button class="cosmo-btn" data-scene="frb" style="padding:6px 12px;border-radius:8px;border:1px solid #7fd0ff;background:rgba(127,208,255,.16);color:#a0dcff;cursor:pointer;font-size:.78rem;font-weight:700">📻 Fast Radio Burst</button><button class="cosmo-btn" data-scene="dwarfplanet" style="padding:6px 12px;border-radius:8px;border:1px solid #c9b8a0;background:rgba(201,184,160,.16);color:#dcc9ac;cursor:pointer;font-size:.78rem;font-weight:700">❄️ Pianeta Nano</button><button class="cosmo-btn" data-scene="tzo" style="padding:6px 12px;border-radius:8px;border:1px solid #ff785a;background:rgba(255,120,90,.16);color:#ff9d7a;cursor:pointer;font-size:.78rem;font-weight:700">🌟 Thorne-Żytkow</button><button class="cosmo-btn" data-scene="quarkstar" style="padding:6px 12px;border-radius:8px;border:1px solid #8fd0ff;background:rgba(143,208,255,.16);color:#aadcff;cursor:pointer;font-size:.78rem;font-weight:700">🔮 Stella di Quark</button><button class="cosmo-btn" data-scene="fermibubbles" style="padding:6px 12px;border-radius:8px;border:1px solid #ff6e96;background:rgba(255,110,150,.16);color:#ff92b4;cursor:pointer;font-size:.78rem;font-weight:700">🎈 Bolle di Fermi</button><button class="cosmo-btn" data-scene="cosmicweb" style="padding:6px 12px;border-radius:8px;border:1px solid #7896dc;background:rgba(120,150,220,.16);color:#9fb6ec;cursor:pointer;font-size:.78rem;font-weight:700">🕸️ Rete Cosmica</button><button class="cosmo-btn" data-scene="supernova" style="padding:6px 12px;border-radius:8px;border:1px solid #ffd166;background:rgba(255,209,102,.15);color:#ffd166;cursor:pointer;font-size:.78rem;font-weight:700">💥 Supernova</button><button class="cosmo-btn" data-scene="nebula" style="padding:6px 12px;border-radius:8px;border:1px solid #ff8fa8;background:rgba(255,143,168,.15);color:#ff8fa8;cursor:pointer;font-size:.78rem;font-weight:700">🏛️ Pilastri della Creazione</button><button class="cosmo-btn" data-scene="collision" style="padding:6px 12px;border-radius:8px;border:1px solid #ff9d5c;background:rgba(255,157,92,.15);color:#ff9d5c;cursor:pointer;font-size:.78rem;font-weight:700">💫 Collisione</button><button class="cosmo-btn" data-scene="protodisk" style="padding:6px 12px;border-radius:8px;border:1px solid #c9a06a;background:rgba(201,160,106,.15);color:#c9a06a;cursor:pointer;font-size:.78rem;font-weight:700">🪐 Disco Protoplanetario</button>
     <button class="cosmo-btn" data-scene="solar" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">☀️ Sistema Solare</button>
     <button class="cosmo-btn" data-scene="systems" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌟 Sistemi Planetari</button>
     <button class="cosmo-btn" data-scene="starlab" style="padding:6px 12px;border-radius:8px;border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(255,120,89,.12));color:#f5c451;cursor:pointer;font-size:.78rem;font-weight:800">🌡️ Laboratorio Stellare</button>
     <button class="cosmo-btn" data-scene="exo" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🪐 Esopianeti 3D</button>
-    <button class="cosmo-btn" data-scene="galaxy" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Galassie</button>
-    <button class="cosmo-btn" data-scene="galaxies3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌌 Galassie Reali</button>
-    <button class="cosmo-btn" data-scene="map" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🗺️ Mappa Interstellare</button>
+    <button class="cosmo-btn" data-scene="galaxy" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌠 Quattro galassie</button>
+    <button class="cosmo-btn" data-scene="galaxies3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Tipi di Hubble</button>
+    <button class="cosmo-btn" data-scene="map" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🤲 Universo nel palmo</button>
     <button class="cosmo-btn" data-scene="universe" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌌 Mappa Universo</button>
     <button class="cosmo-btn" data-scene="comet3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">☄️ Cometa 3D</button>
   </div>
@@ -1916,10 +1923,11 @@ function initCosmo(){
     var pa=document.getElementById('cosmo-pause'); if(pa&&!pa._w){pa._w=1;pa.onclick=function(){ _cosmo.paused=!_cosmo.paused; pa.textContent=_cosmo.paused?'▶ Riprendi moti':'⏸ Pausa moti'; };}
     var rs=document.getElementById('cosmo-reset'); if(rs&&!rs._w){rs._w=1;rs.onclick=function(){ if(typeof _cosmo._resetView==='function')_cosmo._resetView(); };}
     var tb=document.getElementById('cosmo-tour'); if(tb&&!tb._w){tb._w=1;tb.onclick=function(){ if(_cosmo._tourTimer)_cosmoTourStop(); else _cosmoTourStart(); };}
-    var srch=document.getElementById('cosmo-search'); if(srch&&!srch._w){srch._w=1; srch.oninput=function(){ var q=(srch.value||'').toLowerCase().trim(); var all=document.querySelectorAll('.cosmo-btn'); var vis=0; all.forEach(function(b){ var show=!q||(b.textContent||'').toLowerCase().indexOf(q)>-1; b.style.display=show?'':'none'; if(show)vis++; }); var c=document.getElementById('cosmo-count'); if(c)c.textContent=q?(vis+' corpi'):''; }; }
+    _cosmoFamiglie();
+    var srch=document.getElementById('cosmo-search'); if(srch&&!srch._w){srch._w=1; srch.oninput=function(){ var q=(srch.value||'').toLowerCase().trim(); var all=document.querySelectorAll('.cosmo-btn'); var vis=0; all.forEach(function(b){ var show=q?(b.textContent||'').toLowerCase().indexOf(q)>-1:_cosmoFamDi(b.getAttribute('data-scene'))===_cosmoFam; b.style.display=show?'':'none'; if(show)vis++; }); var c=document.getElementById('cosmo-count'); if(c)c.textContent=q?(vis+' corpi'):''; }; }
     var rnd=document.getElementById('cosmo-random'); if(rnd&&!rnd._w){rnd._w=1; rnd.onclick=function(){ var vv=[].slice.call(document.querySelectorAll('.cosmo-btn')).filter(function(b){return b.style.display!=='none';}); if(!vv.length)vv=[].slice.call(document.querySelectorAll('.cosmo-btn')); var pick=vv[Math.floor(Math.random()*vv.length)]; if(pick){ pick.click(); try{pick.scrollIntoView({block:'nearest',inline:'center'});}catch(e){} } }; }
   }
-  _cosmoLoad(_cosmo.curScene||'blackhole');
+  _cosmoLoad(_cosmo.curScene||'blackhole',true);
 }
 function _cosmoResize(){ if(!_cosmo.ren)return; var wrap=document.getElementById('cosmo-wrap'); if(!wrap)return; var W=wrap.clientWidth,H=wrap.clientHeight; if(W<2||H<2)return; var cv=_cosmo.ren.domElement; cv.style.width='100%'; cv.style.height='100%'; _cosmo.cam.aspect=W/H; _cosmo.cam.updateProjectionMatrix(); _cosmo.ren.setSize(W,H,false); if(_cosmo.composer){try{_cosmo.composer.setSize(W,H);}catch(e){}} _cosmo._w=W; _cosmo._h=H; }
 // Schermo intero per le animazioni Cosmo 3D (+ back). Funziona anche via 2D fallback.
@@ -2064,6 +2072,8 @@ var _COSMO_TOUR=['solar','blackhole','quasar','magnetar','kilonova','hypergiant'
 function _cosmoTourGo(name){ var b=document.querySelector('.cosmo-btn[data-scene="'+name+'"]'); if(b){ b.click(); } else { try{ _cosmoLoad(name); }catch(e){} } }
 function _cosmoTourStart(){
   if(_cosmo._tourTimer)return; _cosmo._tourIdx=0;
+  // il tour passa fra le scene che vivono qui: le altre si aprono nella loro sezione
+  var _P=_ponte(); _COSMO_TOUR=_COSMO_TOUR.filter(function(n){ return !_P||!_P.ha(n); });
   var tb=document.getElementById('cosmo-tour'); if(tb){ tb.textContent='⏹ Ferma tour'; tb.style.background='rgba(255,90,90,.16)'; tb.style.borderColor='#ff6f6f'; tb.style.color='#ffb0b0'; }
   _cosmoTourGo(_COSMO_TOUR[0]);
   _cosmo._tourTimer=setInterval(function(){ if(document.hidden)return; _cosmo._tourIdx=(_cosmo._tourIdx+1)%_COSMO_TOUR.length; _cosmoTourGo(_COSMO_TOUR[_cosmo._tourIdx]); },8000);
@@ -2095,7 +2105,40 @@ function _cosmoAnimate(ts){
 
 
 // ─── Caricamento scene Cosmo ───
-function _cosmoLoad(name){
+// ─── I corpi raccolti in famiglie: sul telefono la scena resta a portata di dito (v367) ───
+var _cosmoFam='buchi', _COSMO_FAM=[
+  ['buchi','🕳️ Buchi neri','blackhole wormhole quasar blazar imbh xraybinary microquasar tde'],
+  ['stelle','⭐ Stelle','starlab pulsar magnetar wolfrayet browndwarf kilonova cepheid rrlyrae hypergiant whitedwarf tzo quarkstar supernova globular frb'],
+  ['pianeti','🪐 Pianeti','solar systems exo iomoon lavaplanet hotjupiter oceanworld rogueplanet dwarfplanet comet3d protodisk debrisdisk'],
+  ['nubi','☁️ Nubi e resti','nebula testadicavallo planetaria regionehii riflessione molecularcloud herbigharo snr'],
+  ['cosmo','🌌 Galassie e cosmo','journey galaxy galaxies3d collision einsteinring fermibubbles cosmicweb map universe']];
+function _cosmoFamDi(n){ for(var i=0;i<_COSMO_FAM.length;i++) if((' '+_COSMO_FAM[i][2]+' ').indexOf(' '+n+' ')>-1) return _COSMO_FAM[i][0]; return 'cosmo'; }
+function _cosmoFamMostra(f){ _cosmoFam=f; var s=document.getElementById('cosmo-search'); if(s)s.value=''; var c=document.getElementById('cosmo-count'); if(c)c.textContent='';
+  [].forEach.call(document.querySelectorAll('.cosmo-btn'),function(b){ b.style.display=_cosmoFamDi(b.getAttribute('data-scene'))===f?'':'none'; });
+  [].forEach.call(document.querySelectorAll('.cosmo-fam'),function(b){ var on=b.getAttribute('data-fam')===f; b.setAttribute('aria-pressed',String(on)); b.style.background=on?'#00c9b7':'#0c1f33'; b.style.color=on?'#04121e':'#e9eef6'; }); }
+function _cosmoFamiglie(){ if(document.querySelector('.cosmo-fam')) return; var p=document.querySelector('.cosmo-btn'); if(!p) return; var r=document.createElement('div'); r.setAttribute('role','group'); r.setAttribute('aria-label','Famiglie'); r.style.cssText='display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 0;justify-content:center';
+  _COSMO_FAM.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.className='cosmo-fam'; b.setAttribute('data-fam',f[0]); b.textContent=f[1]; b.style.cssText='min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #00c9b7;font-weight:700;font-size:.82rem;cursor:pointer'; b.onclick=function(){ _cosmoFamMostra(f[0]); }; r.appendChild(b); });
+  p.parentNode.parentNode.insertBefore(r,p.parentNode); _cosmoFamMostra(_cosmoFam); }
+// ─── Una sola versione per argomento (v367): dentro l'app le scene che hanno una casa nelle sezioni si aprono da lì ───
+function _ponte(){ try{ return window.parent!==window && window.parent.BSIPonteAstro || null; }catch(e){ return null; } }
+function _cosmoVera(name,auto){
+  var P=_ponte(); if(!P||!P.ha(name)) return false;
+  try{ _c2dStop(); }catch(e){}
+  if(!_cosmo)_cosmo={}; _cosmo.curScene=name;
+  if(_cosmo.ren){ _cosmoClear(); _cosmo._tick=null; try{ _cosmoBackdrop(_bgOptsFor(name)); }catch(e){} }
+  var id=function(x){ return document.getElementById(x); }, w=id('cosmo-wrap'), c=id('cosmo-vera'), jn=id('cosmo-jnav'), ld=id('cosmo-loading');
+  if(ld)ld.style.display='none'; if(jn){ jn.classList.remove('on'); jn.innerHTML=''; }
+  if(!c){ c=document.createElement('button'); c.id='cosmo-vera'; c.type='button'; c.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(86%,420px);padding:20px 18px;border-radius:18px;border:1px solid #00c9b7;background:rgba(6,20,36,.88);color:#e9eef6;font:700 1.05rem/1.4 system-ui,sans-serif;cursor:pointer'; w.appendChild(c); }
+  c.style.display='block'; c.textContent=''; var a=document.createElement('div'); a.textContent=P.nome(name); var b=document.createElement('div'); b.style.cssText='margin-top:10px;color:#5eead4;font-size:.95rem'; b.textContent='▶ Apri la scena'; c.appendChild(a); c.appendChild(b);
+  c.onclick=function(){ P.apri(name); };
+  id('cosmo-hud').innerHTML=''; var f=Object.keys(window).filter(function(k){ return k.toLowerCase()==='_info'+name; })[0], h=''; try{ if(f) h=window[f](); }catch(e){} id('cosmo-info').innerHTML=h||'';
+  if(!auto) P.apri(name);
+  return true;
+}
+function _cosmoLoad(name,auto){
+  if(_cosmoVera(name,auto)) return;
+  if(/^(planetaria|regionehii|riflessione|testadicavallo)$/.test(name)) name='nebula';   // fuori dall'app non c'è la scena vera: resta la nebulosa del modulo
+  var _cv=document.getElementById('cosmo-vera'); if(_cv)_cv.style.display='none';
   // se il motore 3D non è attivo, uso le animazioni 2D (sempre funzionanti)
   if(!_cosmo || !_cosmo.ren){
     _cosmo=_cosmo||{}; _cosmo.curScene=name;
@@ -5598,6 +5641,8 @@ var BODY_3D={
 };
 var _body3d={ren:null,scene:null,cam:null,raf:null,mesh:null};
 function _showBody3D(name){
+  var _u=(typeof UNIVERSE_DB!=='undefined')?UNIVERSE_DB.filter(function(x){return x.n===name;})[0]:null;
+  if(window.BSIPonteAstri && _u && BSIPonteAstri.apri(_u.n,_u.type,_u.cat)) return;   // la scena vera, se c'è
   var b=BODY_3D[name]||_guessBody3D(name); if(b)b._name=name; var phys=BODY_PHYSICS[name]||_guessPhys(name);
   var ov=document.getElementById('body3d-ov');
   if(!ov){
@@ -7731,13 +7776,14 @@ window.bsiNebOpen = function(name){
   ov.querySelector('.ov-tabs').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.ov-tab') : null;
     if(!b) return;
-    var m = b.getAttribute('data-m');
+    var m = b.getAttribute('data-m'), _vera = m==='d3' && window.BSIPonteAstri && BSIPonteAstri.apri(n.n, n.tipo, 'Nebulosa');
+    if(_vera) return;                        // la scena vera si apre sopra; il vecchio modello resta solo fuori dall'app
     Array.prototype.forEach.call(ov.querySelectorAll('.ov-tab'), function(t){ t.classList.toggle('on', t===b); });
     ['img','d3','data'].forEach(function(k){
       var p = $('nv-'+ (k==='d3'?'3d':k));
       if(p) p.classList.toggle('on', k===m);
     });
-    if(m==='d3') setTimeout(function(){ _nebBuild3D(n); }, 60);
+    if(m==='d3' && !_vera) setTimeout(function(){ _nebBuild3D(n); }, 60);
   });
   _bindImgPanZoom();
 };
@@ -8066,7 +8112,8 @@ window.bsiExplore = function(name){
   if(!ov){ ov = document.createElement('div'); ov.id='exp-ov'; ov.className='bsi-ov'; document.body.appendChild(ov); }
   ov.style.display='flex';
 
-  var tabs = [
+  var _v = window.BSIPonteAstri && BSIPonteAstri.trova(b.n, b.tipo||b.type, b.cat);
+  var tabs = (_v ? [['vero', _v.esatta ? '🌟 Dal vero' : '🌟 Uno di questo tipo']] : []).concat([
     ['eyes','🛰️ NASA Eyes (live)'],
     ['orbit','🪐 Sistema &amp; orbite'],
     ['mag','🧲 Campo magnetico'],
@@ -8074,20 +8121,21 @@ window.bsiExplore = function(name){
     ['atmo','🌫️ Atmosfera'],
     ['moons','🌙 Satelliti'],
     ['src','🔗 Fonti ufficiali']
-  ];
+  ]);
   ov.innerHTML =
     '<div class="ov-head">'+
       '<div class="ov-title" style="color:'+b.col+'">'+esc(b.n)+'<span class="ov-cat">'+esc(b.cat)+'</span></div>'+
       '<button class="ov-x" onclick="bsiExploreClose()" aria-label="Chiudi">✕</button>'+
     '</div>'+
     '<div class="ov-tabs" id="exp-tabs">'+ tabs.map(function(t,i){
-        return '<button class="ov-tab'+(i===0?' on':'')+'" data-m="'+t[0]+'">'+t[1]+'</button>';
+        return '<button class="ov-tab'+(t[0]==='eyes'?' on':'')+'" data-m="'+t[0]+'">'+t[1]+'</button>';
       }).join('') +'</div>'+
     '<div class="ov-body" id="exp-body"></div>';
 
   $('exp-tabs').addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.ov-tab') : null;
     if(!btn) return;
+    if(btn.getAttribute('data-m')==='vero'){ BSIPonteAstri.apri(b.n, b.tipo||b.type, b.cat); return; }
     Array.prototype.forEach.call($('exp-tabs').querySelectorAll('.ov-tab'), function(t){ t.classList.toggle('on', t===btn); });
     _exShow(btn.getAttribute('data-m'));
   });
@@ -8626,5 +8674,7 @@ document.addEventListener('keydown', function(e){
 })();
 
 </script>
+<script src="./bsi-ponte-dentro.js" defer></script>
+<script src="./bsi-ponte-astri.js" defer></script>
 </body>
 </html>

@@ -33,6 +33,118 @@
   function posa(G, p, s, giro) { G.visible = G.pronta && s > 0.01; if (!G.visible) return; G.position.set(p[0], p[1], p[2]); G.scale.setScalar(s); if (giro) G.rotation.set(giro[0], giro[1], giro[2]); }
   function pallone(A, x, y, z, R) { var p = [], i; for (i = 0; i <= 40; i++) { var a = -PI / 2 + i / 40 * (PI - 0.3); p.push([R * Math.cos(a), R * Math.sin(a)]); } var c = p[p.length - 1]; p.push([c[0] * 0.96, R * 1.55], [c[0] * 1.15, R * 1.58], [c[0] * 1.15, R * 1.64], [c[0] * 0.92, R * 1.64]); var m = A.cristalleria(p, 72); m.position.set(x, y, z); return m; }
 
+  /* ══════════ (v367) molecole intere al posto delle palline: geometrie di models/scene-molecole.json ══════════ */
+  var DM = null; function datiMol() { return DM || (DM = g.fetch('./models/scene-molecole.json').then(function (r) { if (!r.ok) throw Error('scene-molecole ' + r.status); return r.json(); }).catch(function (e) { DM = null; throw e; })); }
+  /** prepara la molecola quando arrivano i dati; finché non ci sono la scena resta vuota ma viva */
+  function conDati(A, fai) { var fn = null, G0 = A.metti(new A.T.Group()); A.S.attesa = datiMol().then(function (d) { if (G0.parent && g.BSIMolVere) fn = fai(d); }).catch(function (e) { g.console && g.console.warn('molecola dal vero', e); }); return function (dt) { if (fn) fn(dt); }; }
+  function mol(A, M, o) { var G = g.BSIMolVere.gruppo(A.T, M, Object.assign({ nube: false }, o || {})); A.metti(G); return G; }
+  function mostra(G, i, a) { a = lim(a, 0, 1); G.opaco(i, a); G.scala(i, a < 0.02 ? 0.001 : 1); }
+
+  /* ═══ ISOPRENE: ogni unità è C1 C2 C3 C4 C5, 8 H, un H di troppo (dell'IPP, o del metile di partenza) e il pirofosfato ═══ */
+  var CUN = [0xff9d3c, 0x35d0b8, 0xa78bfa, 0x4f9dff, 0xff7a5c, 0xffc93c, 0x6fdc78, 0xf078ad];
+  R3.isoprene = function (A, s) {
+    A.S.inquadra(9, -PI / 2, 1.2);
+    return conDati(A, function (d) {
+      var U = d.prenile, EL = 'C C C C C H H H H H H H H H O P O O O P O O O'.split(' '), N = U.length, KA = 0.5, el = [], x = [], leg = [], col = [], TY = [], tm = 0;
+      function P0(p) { return [p[0] * KA, -p[2] * KA, p[1] * KA]; }
+      U.forEach(function (u, i) {
+        var b = i * 23; u.forEach(function (p, j) { el.push(EL[j]); x.push(P0(p)); col.push(j < 5 ? CUN[i] : null); });
+        [[0, 1, 1, ''], [1, 2, 2, 'preso'], [1, 2, 1, 'ipp'], [2, 3, 1, 'preso'], [2, 3, 2, 'ipp'], [2, 4, 1, ''], [0, 5, 1, ''], [0, 6, 1, ''], [1, 7, 1, ''], [3, 8, 1, ''], [3, 9, 1, ''], [4, 10, 1, ''], [4, 11, 1, ''], [4, 12, 1, ''], [i ? 1 : 3, 13, 1, 'h'], [0, 14, 1, 'esce'], [14, 15, 1, ''], [15, 16, 2, ''], [15, 17, 1, ''], [15, 18, 1, ''], [18, 19, 1, ''], [19, 20, 2, ''], [19, 21, 1, ''], [19, 22, 1, '']].forEach(function (l) { leg.push([b + l[0], b + l[1], l[2]]); TY.push([i, l[3]]); });
+        if (i) { leg.push([b - 23, b + 3, 1]); TY.push([i, 'ponte']); }
+      });
+      var ra = {}; EL.forEach(function (e) { ra[e] = 1; }); var G = mol(A, { el: el, x: x.map(function (p) { return p.slice(); }), leg: leg, colore: col }, { raggio: KA * 1.15, legame: 0.095 * KA * 1.35 }), Q = x.map(function (p) { return p.slice(); });
+      return function (dt) {
+        tm += dt; var n = lim(s.k, 0, s.n - 1), k = Math.min(s.n, Math.floor(n + 0.15) + 1), fr = n + 0.15 - Math.floor(n + 0.15), ar = k < s.n, a = x[0], z = x[(k - 1) * 23], cx = (a[0] + z[0]) / 2, cy = (a[1] + z[1]) / 2, cz = (a[2] + z[2]) / 2, i, j, via = ar ? lim((fr - 0.25) / 0.6, 0, 1) : 0;
+        for (i = 0; i < N; i++) {
+          var qui = i < k, vie = i === k && ar, e = vie ? liscio(fr) : 1, su = vie ? (1 - e) * 3 : 0, y = 0.1 * Math.sin(tm * 1.2 + i * 0.6);
+          for (j = 0; j < 23; j++) {
+            var o = i * 23 + j, p = x[o], v = 1, dz = 0, dx = 0; if (!qui && !vie) v = 0; else if (vie) v = lim(fr * 5, 0, 1); if (j === 13 && i && qui) v = 0;
+            if (j > 13 && qui) { if (i < k - 1) v = 0; else if (ar) { v = 1 - liscio((via - 0.45) / 0.55); dz = -2.4 * liscio(via); dx = 0.5 * liscio(via); } }
+            Q[o][0] = p[0] - cx + su * 0.95 + dx; Q[o][1] = p[1] - cy + y; Q[o][2] = p[2] - cz + su * 0.75 + dz; mostra(G, o, v);
+          }
+        }
+        TY.forEach(function (l, m) { var i = l[0], c = l[1], on = i < k || i === k && ar; if (c === 'preso') on = on && i < k || i === 0; else if (c === 'ipp') on = i === k && ar && i > 0; else if (c === 'ponte') on = i < k; else if (c === 'esce') on = on && !(i === k - 1 && via > 0.02); G.legameVisibile(m, on ? 1 : 0); });
+        G.posiziona(Q); if (!A.S._toccata) A.S.vista.r += (7.4 + k * 1.9 - A.S.vista.r) * Math.min(1, dt * 1.5);
+      };
+    });
+  };
+
+  /* ═══ PENTOSI: tre zuccheri in forma aperta; ogni carbonio porta con sé ossigeno e idrogeni ═══ */
+  R3.pentosi = function (A, s) {
+    A.S.inquadra(11.5, -PI / 2 + 0.2, 1.25); A.S.vista.bersaglio.set(0, 0, 1.75);
+    var CP = ['#5eead4', '#ffd24a', '#c4b5fd'], ta = [0, 1, 2].map(function (i) { var q = A.quadro(2.6, 0.62, 520); q.rotation.x = PI / 2; q.position.set((i - 1) * 3, -0.4, -1.95); q._n = ''; return q; });
+    return conDati(A, function (d) {
+      var KA = 0.5, Z = d.zuccheri, el = [], col = [], leg = [], TY = [], i, j, k, ori = {}, coppie = {}, tm = 0; K.pentosiMosse(0).forEach(function (c, i) { c.forEach(function (id) { ori[id] = i; }); });
+      for (i = 0; i < 15; i++) { ['C', 'O', 'H', 'H', 'H'].forEach(function (e, j) { el.push(e); col.push(j ? null : [0x35d0b8, 0xffc93c, 0xa78bfa][ori[i]]); }); [[0, 1, 1], [0, 1, 2], [0, 2, 1], [0, 3, 1], [1, 4, 1]].forEach(function (l, m) { leg.push([5 * i + l[0], 5 * i + l[1], l[2]]); TY.push(['c', i, m]); }); }
+      for (i = 0; i < 3; i++) for (j = 0; j < 4; j++) { el.push(j ? 'O' : 'P'); col.push(null); if (j) { leg.push([75 + 4 * i, 75 + 4 * i + j, j === 1 ? 2 : 1]); TY.push(['p']); } }
+      /* i legami carbonio–carbonio di tutti e quattro gli stati, più quello fra l'ultimo ossigeno e il fosforo */
+      var ST = [0, 1, 2, 3].map(function (k) { var M = K.pentosiMosse(k), nomi = K.pentosi[k][1], P = [], v = [], dop = [], cc = {}, col = []; M.forEach(function (c, i) { var z = Z[nomi[i]], X = (i - 1) * 3; if (z.c.length !== c.length) throw Error('zucchero ' + nomi[i]); function q(p) { return [X + p[0] * KA, p[1] * KA, p[2] * KA]; } c.forEach(function (id, j) { var a = z.c[j]; for (var m = 0; m < 5; m++) { P[5 * id + m] = q(a[m] || a[m === 4 ? 1 : 0]); v[5 * id + m] = a[m] ? 1 : 0; } dop[id] = a[5] === 2; col[id] = i; if (j) { var h = c[j - 1] + ',' + id; cc[h] = 1; coppie[h] = [c[j - 1], id]; } }); z.p.forEach(function (p, m) { P[75 + 4 * i + m] = q(p); v[75 + 4 * i + m] = 1; }); }); return { P: P, v: v, dop: dop, cc: cc, col: col, nomi: nomi, M: M }; });
+      Object.keys(coppie).forEach(function (h) { leg.push([5 * coppie[h][0], 5 * coppie[h][1], 1]); TY.push(['cc', h]); }); ST[0].M.forEach(function (c, i) { leg.push([5 * c[c.length - 1] + 1, 75 + 4 * i, 1]); TY.push(['p']); });
+      var Q = ST[0].P.map(function (p) { return p.slice(); }), G = mol(A, { el: el, x: Q.map(function (p) { return p.slice(); }), leg: leg, colore: col }, { raggio: KA * 1.15, legame: 0.095 * KA * 1.35 });
+      return function (dt) {
+        tm += dt; k = Math.min(3, Math.floor(s.f)); var f = s.f - k, e = liscio(f), a = ST[k], b = ST[Math.min(3, k + 1)], c = e < 0.5 ? a : b, o;
+        for (o = 0; o < 87; o++) { var id = o / 5 | 0, mo = o < 75 && a.col[id] !== b.col[id], p = a.P[o], q = b.P[o], y = 0.05 * Math.sin(tm * 1.1 + p[0]); Q[o][0] = p[0] + (q[0] - p[0]) * e; Q[o][1] = p[1] + (q[1] - p[1]) * e + y - (mo ? 1.5 * Math.sin(PI * e) : 0); Q[o][2] = p[2] + (q[2] - p[2]) * e + (mo ? 0.5 * Math.sin(PI * e) : 0); mostra(G, o, a.v[o] + (b.v[o] - a.v[o]) * e); }
+        TY.forEach(function (l, m) { var on = 1; if (l[0] === 'c') { if (l[2] === 0) on = !c.dop[l[1]]; else if (l[2] === 1) on = c.dop[l[1]]; } else if (l[0] === 'cc') { var h = coppie[l[1]], u = Q[5 * h[0]], w = Q[5 * h[1]]; on = c.cc[l[1]] && Math.hypot(u[0] - w[0], u[1] - w[1], u[2] - w[2]) < 1; } G.legameVisibile(m, on ? 1 : 0); }); G.posiziona(Q);
+        ta.forEach(function (q, i) { var n = c.nomi[i] + ' · C' + c.M[i].length; if (n !== q._n) { q._n = n; q.disegna(function (z, W, H) { z.fillStyle = '#eaf2fb'; z.font = '700 ' + Math.round(H * 0.62) + 'px system-ui'; z.textAlign = 'center'; z.textBaseline = 'middle'; z.fillText(n, W / 2, H / 2); }); } });
+      };
+    });
+  };
+
+  /* ═══ COLORANTE: la cianina intera (geometria ideale: legami da 1,39 Å a 120°, gli stessi del modello) e i suoi elettroni π ═══ */
+  function cianina(p) {
+    var n = p + 2, el = [], x = [], leg = [], i, h = 1.39 * Math.sin(PI / 3), v = 1.39 / 4; function at(e, q) { el.push(e); x.push(q); return el.length - 1; } function lega(a, b, o) { leg.push([a, b, o]); }
+    for (i = 0; i < n; i++) { at(i && i < n - 1 ? 'C' : 'N', [(i - (n - 1) / 2) * h, i % 2 ? v : -v, 0]); if (i) lega(i - 1, i, 1.5); }
+    for (i = 1; i < n - 1; i++) lega(i, at('H', [x[i][0], x[i][1] + (i % 2 ? 1.09 : -1.09), 0]), 1);
+    [0, n - 1].forEach(function (i) { var s = i ? 1 : -1, g0 = i % 2 ? 1 : -1; [[0, g0], [s * Math.sin(PI / 3), -g0 / 2]].forEach(function (d) { var c = at('C', [x[i][0] + 1.46 * d[0], x[i][1] + 1.46 * d[1], 0]), a = PI / 180 * 70.5, u = [-d[1], d[0]]; lega(i, c, 1); for (var k = 0; k < 3; k++) { var w = k * 2 * PI / 3 + PI / 2; lega(c, at('H', [x[c][0] + 1.09 * (d[0] * Math.cos(a) + u[0] * Math.sin(a) * Math.cos(w)), x[c][1] + 1.09 * (d[1] * Math.cos(a) + u[1] * Math.sin(a) * Math.cos(w)), 1.09 * Math.sin(a) * Math.sin(w)]), 1); } }); });
+    return { el: el, x: x, leg: leg };
+  }
+  K.cianinaMol = cianina;
+  R3.colorante = function (A, s) {
+    var T = A.T, m = V.ut.cuvetta(A, 3.9, 0, 0xffffff, 0.6), KA = 0.4, G = null, pp = -1, nu3 = A.tanti(26, new T.SphereGeometry(1, 32, 24), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, roughness: 0.12, depthWrite: false, clearcoat: 1 })), r = A.raggio(0.12, 0xffffff), tm = 0; nu3.renderOrder = 9; nu3.userData.ombra = false; A.S.inquadra(10.4, -1.35, 0.98); A.S.vista.bersaglio.set(0.55, 0, 1);
+    return function (dt) {
+      tm += dt; if (!g.BSIMolVere) return; var n = s.p + 2, l = K.cianina(s.p), i, L = s.p + 3, h = L / 2; if (pp !== s.p) { pp = s.p; if (G) { A.S.radice.remove(G); G.libera(); } G = mol(A, cianina(s.p)); G.scale.setScalar(KA); G.position.set(-1.3, 0, 1.3); }
+      /* ampiezza su ogni atomo: l'ultimo orbitale pieno più il primo vuoto, che battono l'uno contro l'altro */
+      for (i = 0; i < 13; i++) { if (i >= n) { nu3.via(2 * i); nu3.via(2 * i + 1); continue; } var u = PI * (i + 1) / L, a = 0.75 * Math.sin(h * u) + 0.55 * Math.sin((h + 1) * u) * Math.cos(tm * 4), q = G.X[i], R = 0.07 + 0.2 * Math.abs(a), z = 0.16 + R * 0.9, x = -1.3 + q[0] * KA, y = q[1] * KA; nu3.dai(2 * i, x, y, 1.3 + z, R, a > 0 ? '#38e0c4' : '#ff7d55'); nu3.dai(2 * i + 1, x, y, 1.3 - z, R, a > 0 ? '#ff7d55' : '#38e0c4'); } nu3.fatto();
+      r.material.color.copy(A.colore(g.BSIScoperte.ut.luce(lim(l, 380, 760)))); r.material.opacity = l < 390 || l > 750 ? 0.16 : 0.6; A.stendi(r, [-1.3, -4, 1.3], [-1.3, -0.3, 1.3]); m.color.copy(A.colore(V.ut.tintaDopo(l)));
+    };
+  };
+
+  /* ═══ β-OSSIDAZIONE: l'acile intero, distanze e angoli ideali; del coenzima A si vede solo lo zolfo ═══ */
+  R3.betaox = function (A, s) {
+    A.S.inquadra(14, -PI / 2 + 0.15, 1.12); if (!g.BSIMolVere) return function () { };
+    var KA = 0.488, w = 1.27 * KA, el = [], x = [], leg = [], i, tm = 0, n0 = 0; for (i = 0; i < 24; i++) { el.push('C', 'H', 'H', 'H', 'O', 'S'); for (var j = 0; j < 6; j++) x.push([i * w, 0, j * 0.1]); [1, 2, 3].forEach(function (j) { leg.push([6 * i, 6 * i + j, 1]); }); leg.push([6 * i, 6 * i + 4, 2], [6 * i, 6 * i + 5, 1]); if (i) leg.push([6 * i - 6, 6 * i, 1]); }
+    var G = mol(A, { el: el, x: x.map(function (p) { return p.slice(); }), leg: leg }, { raggio: KA * 1.15, legame: 0.095 * KA * 1.35 }), Q = x;
+    return function (dt) {
+      tm += dt; var n = s.n, u = n / 2, g0 = Math.floor(s.g), fine = u - 1 - Math.min(u - 1, g0), P = [], on = [], c, m = 0, d;
+      for (i = 0; i < 24; i++) {
+        var o = 6 * i; if (i >= n) { for (j = 0; j < 6; j++) mostra(G, o + j, 0); P.push(null); on.push(0); continue; }
+        var cp = i >> 1, et = Math.max(0, s.g - Math.min(u - cp, u - 1)), x0 = (i - (n - 1) / 2) * w, z = i % 2 ? 0.2 : -0.2, su = i % 2 ? 1 : -1, y = 0.1 * Math.sin(tm * 1.3 + (et > 0 ? cp * 2 : i) * 0.5), co = 0; if (et > 0) { var e = liscio(et); z -= 2.6 * e; y += 0.5 * e; x0 += (seme(cp) - 0.5) * 0.8 * e; }
+        /* carbonile: il carbonio 1 di ogni acetile staccato e quello in fondo alla catena che resta */
+        if (i % 2 && (et > 0 || cp === fine)) co = 1; var ch3 = i === 0 || !(i % 2) && et > 0; P.push(et); on.push(1);
+        Q[o] = [x0, y, z]; Q[o + 1] = [x0, y - 0.89 * KA, z + su * 0.63 * KA]; Q[o + 2] = [x0, y + 0.89 * KA, z + su * 0.63 * KA]; Q[o + 3] = [x0 - 0.9 * KA, y, z - su * 0.6 * KA]; Q[o + 4] = [x0, y, z + 1.21 * KA]; Q[o + 5] = [x0 + 1.46 * KA, y, z - 0.98 * KA];
+        mostra(G, o, 1); mostra(G, o + 1, co ? 0 : 1); mostra(G, o + 2, co ? 0 : 1); mostra(G, o + 3, ch3 ? 1 : 0); mostra(G, o + 4, co); mostra(G, o + 5, co);
+      }
+      for (i = 0; i < 24; i++) { for (d = 0; d < 5; d++) G.legameVisibile(m++, on[i]); if (i) { c = on[i] && (i % 2 === 1 || !(P[i] > 0 || P[i - 1] > 0)); G.legameVisibile(m++, c ? 1 : 0); } } G.posiziona(Q);
+    };
+  };
+
+  /* ═══ NOE: la stricnina fra i poli di un magnete; si accendono i due protoni alla distanza più vicina a quella chiesta ═══ */
+  R3.noe = function (A, s) {
+    var T = A.T, gr = A.metti(new T.Group()), ro = A.tanti(22, new T.SphereGeometry(1, 12, 8), A.mat(0xffd24a, { emissive: 0x8a6400 })), tm = 0; [-3.1, 3.1].forEach(function (z) { var m = A.metti(new T.Mesh(new T.CylinderGeometry(1.9, 2.3, 0.7, 96), new T.MeshStandardMaterial({ color: z < 0 ? 0x3465b8 : 0xb83a3a, roughness: 0.35, metalness: 0.7 }))); m.rotation.x = z < 0 ? PI / 2 : -PI / 2; m.position.z = z; });
+    for (var a = 0; a < 6; a++) { var l = A.asta(0.012, new T.MeshBasicMaterial({ color: 0x7db8ff, transparent: true, opacity: 0.4 })), k = a * PI / 3; A.stendi(l, [1.6 * Math.cos(k), 1.6 * Math.sin(k), -2.7], [1.6 * Math.cos(k), 1.6 * Math.sin(k), 2.7]); } A.etichetta('B₀', 2.2, 0, 1.9, 0.4, '#9ccaff'); A.S.inquadra(13.6, 0.7, 1.35); A.S.vista.bersaglio.set(0, 0, -0.3);
+    var q = A.quadro(3.4, 0.5, 680), qn = ''; A.S.radice.remove(q); q.rotation.set(PI / 2, 0, 0); var perno = A.metti(new T.Group()); perno.add(q); q.position.set(0, -2.4, -3.75);
+    return conDati(A, function (d) {
+      var M = d.stricnina, H = [], CO = [], i, j, G = g.BSIMolVere.gruppo(T, { el: M.el, x: M.x.map(function (p) { return p.slice(); }), leg: M.leg }, { nube: false }), scelta = '', ab = null, KA = 0.42; G.scale.setScalar(KA); gr.add(G); M.el.forEach(function (e, i) { if (e === 'H') H.push(i); });
+      function D(a, b) { return Math.hypot(M.x[a][0] - M.x[b][0], M.x[a][1] - M.x[b][1], M.x[a][2] - M.x[b][2]); } for (i = 0; i < H.length; i++) for (j = 0; j < i; j++) CO.push([H[i], H[j], D(H[i], H[j])]);
+      return function (dt) {
+        tm += dt; perno.rotation.z = A.S.vista.th + PI / 2; if (s.r !== scelta) { scelta = s.r; if (ab) [0, 1].forEach(function (k) { G.accendiAtomo(ab[k], [0, 0, 0], 0); G.scala(ab[k], 1); }); ab = CO.reduce(function (a, b) { return Math.abs(b[2] - s.r) < Math.abs(a[2] - s.r) ? b : a; }); G.accendiAtomo(ab[0], [1, 0.35, 0.2], 0.9); G.accendiAtomo(ab[1], [1, 0.75, 0.1], 0.9); G.scala(ab[0], 1.4); G.scala(ab[1], 1.4); G.posiziona(); }
+        gr.rotation.set(s.R[1], s.R[0] * 0.7, s.R[0]); gr.updateMatrixWorld(true); var v0 = new T.Vector3().fromArray(M.x[ab[0]]).multiplyScalar(KA).applyMatrix4(gr.matrix), v1 = new T.Vector3().fromArray(M.x[ab[1]]).multiplyScalar(KA).applyMatrix4(gr.matrix), e = K.noe(Math.pow(10, s.lt), s.mh), f = Math.min(1, Math.pow(2.5 / s.r, 6) + 0.15) * Math.min(1, Math.abs(e) * 2);
+        for (var i = 0; i < 22; i++) { var u = (tm * 0.7 + i / 22) % 1; if (f < 0.03) ro.via(i); else ro.dai(i, v0.x + (v1.x - v0.x) * u, v0.y + (v1.y - v0.y) * u, v0.z + (v1.z - v0.z) * u + 0.05 * Math.sin(u * 18 + tm * 6), 0.015 + 0.03 * f, e > 0 ? '#5eead4' : '#ff8f6b'); } ro.fatto();
+        var n = t('stricnina, H···H ', 'strychnine, H···H ') + nu(ab[2], 2) + ' Å'; if (n !== qn) { qn = n; q.disegna(function (z, W, H) { z.fillStyle = '#ffe3a3'; z.font = '700 ' + Math.round(H * 0.62) + 'px system-ui'; z.textAlign = 'center'; z.textBaseline = 'middle'; z.fillText(n, W / 2, H / 2); }); }
+      };
+    });
+  };
+
   /* ═══ RESE: due impianti con lo stesso numero di reattori ═══ */
   R3.rese = function (A, s) {
     var T = A.T, M = [A.tanti(150, null, A.mat(0xffffff, { emissive: 0x0c1c30 })), A.tanti(150, null, A.mat(0xffffff, { emissive: 0x08261f }))], TI = [0x7db8ff, 0x5eead4], gr = A.metti(new T.Group()), chi = '', X0 = -4.6, X1 = 3.3, tubi = A.vetro(0xbfe0ff), me = A.metallo(0x8a97a6), pi = A.mat(0x16283c, { roughness: 0.75, clearcoat: 0.1 }), liq = [A.liquido(0x7db8ff, 0.6), A.liquido(0x5eead4, 0.6)], lv = [], et = [];

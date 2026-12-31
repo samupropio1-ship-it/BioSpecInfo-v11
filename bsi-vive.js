@@ -62,6 +62,9 @@
     });
   }
   function avvia() { setInterval(pulsanti, 1500); D.addEventListener('click', function () { setTimeout(pulsanti, 450); }, true); setTimeout(pulsanti, 1100); D.addEventListener('bsi-lingua', function () { [].forEach.call(D.querySelectorAll('.bsiVV-avvia[aria-expanded]'), function (b) { var s = b.closest('.section'); chiudi(s); b.textContent = '🎬 ' + t('Animazione', 'Animation'); }); }); }
+  /** una scena in un riquadro qualsiasi (la usano i moduli del menu ✨): torna la funzione che la spegne, o null */
+  V.mostraIn = function (div, id) { var x = una(id); if (!x) return null; stile(); var p = el('div', { 'class': 'bsiVV' }); p.appendChild(el('div', { 'class': 'scena' })); div.appendChild(p); mostra(p, x); return function () { p._via = true; if (p._s && p._s.ctl && p._s.ctl.ferma) p._s.ctl.ferma(); if (p._3) { p._3.spegni(); p._3 = null; } }; };
+  V.nomeScena = function (id) { var x = una(id); return x ? x.nome : ''; };
   V.per = per; V.tutte = tutte; V.apri = apri; V.chiudi = function (id) { chiudi(D.getElementById(id)); }; V.pulsanti = pulsanti; V.EXTRA = EXTRA; V.CATALOGO = CATALOGO; V.SENZA = SENZA;
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', avvia); else avvia();
 })(typeof window !== 'undefined' ? window : globalThis);

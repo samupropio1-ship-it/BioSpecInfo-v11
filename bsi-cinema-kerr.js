@@ -72,6 +72,7 @@
     '    if (uCielo > 0.) { vec2 gg = vec2(acos(clamp(m.z, -1., 1.)), atan(m.y, m.x))*3.8197186; vec2 z = abs(fract(gg + .5) - .5); float li = 1. - smoothstep(.02, .05, min(z.x, z.y*max(sqrt(1. - m.z*m.z), .1))); vec3 qu = m.x > 0. ? (m.y > 0. ? vec3(.9, .35, .3) : vec3(.95, .75, .25)) : (m.y > 0. ? vec3(.3, .75, .45) : vec3(.35, .5, .95)); ci += uCielo*qu*(.05 + .45*li); } col += tr*ci; }',
     '  gl_FragColor = vec4(min(col, 30.), 1.); }'
   ].join('\n');
+  R.FRAG = FRAG; /* lo usa anche la scena «Interstellar» del Tempo */
 
   function costruisci(pan, dx, div) {
     var s = { a: 0.94, incl: 12, T0: 6500, beam: 1, ergo: false, cielo: false, gira: true, lM: 6.6, re: 18 }, U, Q, S3, T0t = 0, gn, g1, g2, ca; div._stato = s; s.kerr = R;
