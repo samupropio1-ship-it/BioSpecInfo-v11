@@ -162,5 +162,6 @@
     A.forEach(function (a, i) { var r = (tutti > n ? 3.3 : RV[a.e] || 1.75) * k; M.makeScale(r, r, r); M.setPosition((a.x - c[0]) * k, (a.y - c[1]) * k, (a.z - c[2]) * k); me.setMatrixAt(i, M); var t0 = CATENE[cat.indexOf(a.c) % CATENE.length]; col.set(a.h ? ELE[a.e] || 0x6b7078 : a.e === 'C' ? t0 : ELE[a.e] ? mescola(t0, ELE[a.e], 0.3) : t0).multiplyScalar(Math.max(0.26, Math.min(1, 1.2 - 0.9 * viz[i] / mx))); me.setColorAt(i, col); }); S.radice.add(me); S.inquadra(9.4, 0.5, 1.3);
     if (S.didascalia) S.didascalia.textContent = tutti.toLocaleString(t('it-IT', 'en-GB')) + ' ' + t('atomi', 'atoms') + ' · ' + cat.length + ' ' + (cat.length === 1 ? t('catena', 'chain') : t('catene', 'chains')) + (tutti > n ? ' · ' + t('una pallina per residuo', 'one ball per residue') : ''); return { atomi: tutti, palline: n, catene: cat };
   };
+  API.dati = dati;
   g.BSIStruttureVere = API;
 })(typeof window !== 'undefined' ? window : globalThis);

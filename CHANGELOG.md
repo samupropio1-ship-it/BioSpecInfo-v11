@@ -7,6 +7,14 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v367] — in lavorazione
+
+### 🧬 Molecole intere al posto delle palline
+- **Isoprene, pentosi, β-ossidazione, coloranti, NOE**: ogni atomo e ogni doppio legame al suo posto. Catena poliprenilica, sei zuccheri fosfato (codici R/S verificati) e stricnina (InChIKey verificato) calcolati con
+  RDKit ETKDGv3 + MMFF94 (`tools/genera-scene-molecole.py` → `models/scene-molecole.json`); cianine e catene grasse con distanze e angoli ideali. Catene tenute distese e zuccheri in forma aperta: in acqua non stanno così.
+- **Meselson e Stahl**: doppie eliche con le posizioni atomiche misurate (1BNA) su asse diritto, un colore per isotopo.
+- **Interstellar** (sezione Tempo): al posto di un disco di puntini, il buco nero di Kerr calcolato raggio per raggio. L'immagine si ferma ad a = 0,9995; il pianeta è un segno rotondo ingrandito.
+
 ## [bsi-v366] — 2026-12-31
 
 ### 🤲 L'universo nel palmo

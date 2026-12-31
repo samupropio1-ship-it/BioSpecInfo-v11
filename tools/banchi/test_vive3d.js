@@ -52,6 +52,14 @@ function vero(d, x, extra) { if (x) { ok++; console.log('  ✓ ' + d); } else { 
 
   await p.evaluate(() => { if (window.BSILingue && BSILingue.imposta) BSILingue.imposta('en'); else { document.documentElement.lang = 'en'; localStorage.setItem('bsi_lang', 'en'); document.dispatchEvent(new CustomEvent('bsi-lingua')); } }); await p.waitForTimeout(500);
   const en = await conti('inglese'); vero('in inglese la teoria cambia davvero', en.every((y, i) => y.testo !== it[i].testo), en.filter((y, i) => y.testo === it[i].testo).map(y => y.id));
+  /* (v367) le molecole intere: distanze plausibili, atomi giusti, carboni conservati */
+  const mo = await p.evaluate(async () => { const d = await (await fetch('./models/scene-molecole.json')).json(), D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), o = {}, u = d.prenile;
+    o.cc = []; u.forEach((x, i) => { o.cc.push(D(x[0], x[1]), D(x[2], x[3]), D(x[2], x[4])); if (i) o.cc.push(D(u[i - 1][0], x[3])); }); o.dop = u.map(x => D(x[1], x[2])); o.n = u.map(x => x.length); o.co = u.map(x => D(x[0], x[14]));
+    o.zuc = Object.keys(d.zuccheri).map(k => { const c = d.zuccheri[k].c, L = []; for (let j = 1; j < c.length; j++) L.push(D(c[j - 1][0], c[j][0])); return [k, c.length, c.filter(a => a[5] === 2).length, Math.min(...L), Math.max(...L), D(c[c.length - 1][1], d.zuccheri[k].p[0])]; });
+    o.nomi = BSIVive.K.pentosi.every(P => P[0].every((n, i) => d.zuccheri[P[1][i]].c.length === n)); const c = BSIVive.K.cianinaMol(7), q = c.el.reduce((a, e) => (a[e] = (a[e] || 0) + 1, a), {}); o.cia = [q.C, q.H, q.N, c.leg.filter(l => l[2] === 1.5).map(l => D(c.x[l[0]], c.x[l[1]]))]; const s = d.stricnina.el.reduce((a, e) => (a[e] = (a[e] || 0) + 1, a), {}); o.str = [s.C, s.H, s.N, s.O].join(); return o; });
+  vero('catena isoprenica: legami semplici fra 1,48 e 1,56 Å, doppi fra 1,32 e 1,37', mo.cc.every(x => x > 1.47 && x < 1.57) && mo.dop.every(x => x > 1.32 && x < 1.37) && mo.co.every(x => x > 1.36 && x < 1.48) && mo.n.every(x => x === 23), mo);
+  vero('zuccheri: un solo carbonile, C–C fra 1,48 e 1,58 Å, fosforo legato', mo.zuc.length === 6 && mo.nomi && mo.zuc.every(z => z[2] === 1 && z[3] > 1.47 && z[4] < 1.58 && z[5] > 1.5 && z[5] < 1.75), mo.zuc);
+  vero('cianina C₁₁H₁₉N₂⁺ con legami da 1,39 Å; stricnina C₂₁H₂₂N₂O₂', mo.cia[0] === 11 && mo.cia[1] === 19 && mo.cia[2] === 2 && mo.cia[3].every(x => Math.abs(x - 1.39) < 1e-6) && mo.str === '21,22,2,2', [mo.cia, mo.str]);
   vero('nessun errore', err.length === 0, [...new Set(err)].slice(0, 5));
   await b.close(); console.log('\n' + (ko ? '✗ ' + ko + ' FALLITI, ' : '') + ok + ' controlli passati'); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
