@@ -7,6 +7,25 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v363] — 2026-12-31
+
+### 🔬 Spectra e le scene 3D: materia vera, forme misurate
+- **La luce si somma come nella realtà** (spazio lineare, con curva da pellicola): via l'aspetto di plastica. Ogni superficie ha la sua materia — tessuto,
+  proteina, metallo, pietra, carta — con grana, ruvidità irregolare e un po' di luce che entra. Vale per tutte le scene «Dal vero» e per Spectra.
+- **Forme prese da misure, non disegnate**: il cervello è il modello medio MNI152 (risonanze di 152 persone), il DNA è quello di Drew e Dickerson atomo per
+  atomo, e arrivano **emoglobina, nucleosoma, anticorpo e ATP sintasi** dal Protein Data Bank. Basta chiederli a Spectra.
+- **Il buco nero** è calcolato fotone per fotone nello spazio di Schwarzschild: l'ombra misurata coincide con la formula entro il 4 %.
+- **La Terra** usa le mappe NASA con mari che riflettono, nubi e atmosfera, anche in Newton, Eratostene (Siene e Alessandria al loro posto) e Chandrasekhar.
+- **Boyer, Mitchell e CRISPR** mostrano gli enzimi veri (PDB 6N2Y e 4OO8) al posto dei modellini.
+- Pianeti con fasce e macchie indicative al posto del reticolo; orbitali e gusci lisci.
+- **Corretto**: in Boyer e in Mitchell il motore dell'ATP girava al contrario. Sintetizzando ATP gira in senso orario visto dalla membrana (Noji et al. 1997,
+  10.1038/386299a0, hanno visto il verso opposto durante l'idrolisi).
+- I modelli (5 MB in tutto) si scaricano solo quando servono e poi restano disponibili senza rete; se non arrivano torna la forma di prima. Sui dispositivi
+  lenti e nel pallino la grana si spegne.
+- Limiti: colori delle proteine convenzionali; il cervello è una media resa simmetrica; moto dell'enzima rallentato e teste tenute ferme; Cas9 aperta a metà
+  con il DNA davanti ancora schematico.
+
+---
 ## [bsi-v362] — 2026-12-30
 
 ### 🧊 Spectra non è più una sfera: è la scena 3D dell'argomento

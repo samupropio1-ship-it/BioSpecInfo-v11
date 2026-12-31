@@ -146,7 +146,7 @@
      sfocature gaussiane separabili. Si accende per scena (S.cinema()); chi ha «riduci movimento» non riceve la grana che
      cambia. Le tele restano leggibili dai banchi e dal pulsante 📷 (si disegna sempre sul buffer visibile). */
   var VQ = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-  var F_LUCE = 'uniform sampler2D t; uniform float soglia; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); float k = smoothstep(soglia, soglia + 0.25, l); gl_FragColor = vec4(c * k, 1.0); }';
+  var F_LUCE = 'uniform sampler2D t; uniform float soglia; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); float k = smoothstep(soglia, soglia + 0.25, l); gl_FragColor = vec4(min(c, vec3(4.0)) * k, 1.0); }';
   var F_SFOCA = 'uniform sampler2D t; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227027; c += texture2D(t, vUv + dir * 1.3846).rgb * 0.316216; c += texture2D(t, vUv - dir * 1.3846).rgb * 0.316216; c += texture2D(t, vUv + dir * 3.2308).rgb * 0.070270; c += texture2D(t, vUv - dir * 3.2308).rgb * 0.070270; gl_FragColor = vec4(c, 1.0); }';
   /* (v361) ombra di contatto: dove due superfici si avvicinano arriva meno cielo. Si legge la profondità appena disegnata, si ricostruiscono
      punto e normale e si guarda quanta materia c'è sopra il piano entro un raggio (stimatore di McGuire et al., 2012, «Scalable Ambient Obscurance»). */
@@ -168,6 +168,8 @@
     /* v264: niente grana di serie (si vedeva come «sgranato»); chi la vuole la chiede con opz.grana */
     this.grana = (globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : (opz.grana == null ? 0 : opz.grana);
     var p = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat };
+    /* (v363) in virgola mobile: una luce più forte del bianco resta più forte, e la curva da pellicola ha qualcosa da comprimere */
+    if (S.ren.capabilities.isWebGL2 && S.ren.extensions.has('EXT_color_buffer_float')) p.type = T.HalfFloatType;
     /* v264: la scena si disegna su un bersaglio MULTICAMPIONATO (MSAA fino a 8×) quando c'è WebGL2: prima il
        passaggio intermedio non aveva antialiasing e i bordi uscivano seghettati */
     var caps = S.ren.capabilities || {};

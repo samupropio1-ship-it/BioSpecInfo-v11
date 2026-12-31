@@ -410,6 +410,7 @@
     '}'
   ].join('\n');
   var QUALITA = { bassa: { passi: 90, px: 0.5 }, media: { passi: 170, px: 0.75 }, alta: { passi: 300, px: 1 } };
+  globale.BSIBuchiNeri = { VERT: VERT, FRAG: FRAG, TNORM: Math.pow(49 / 6, -0.75) * Math.pow(1 - Math.sqrt(36 / 49), 0.25) };   /* (v363) lo stesso shader per la forma di Spectra */
   function qualitaIniziale(ren) {
     var lento = false;
     try { var gl = ren.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); if (ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))) lento = true; } catch (e) { }

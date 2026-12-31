@@ -56,3 +56,30 @@ Il volto «Noir» che va nel cappuccio è quello della tabella qui sopra
 **Rigenerare il blocco**: `node tools/impacchetta-corpo.js <corpo.glb>
 models/spectra-corpo.bsi` (il programma verifica che il blocco si riapra
 identico al `.glb`).
+
+## Forme dal vero di Spectra (`models/vere/`, v363)
+
+Superfici calcolate da `tools/genera-forme-vere.py` a partire da dati pubblici. I colori sono convenzionali.
+
+| File | Contenuto | Origine | Articolo | Licenza |
+|---|---|---|---|---|
+| `cervello.bin` | corteccia, cervelletto e tronco | MNI ICBM152 2009a non lineare **simmetrico**, 1 mm, media di 152 persone (copia distribuita con nilearn 0.14.1) | Fonov et al. 2011, [10.1016/j.neuroimage.2010.07.033](https://doi.org/10.1016/j.neuroimage.2010.07.033) | avviso qui sotto |
+| `dna.bin` | dodecamero di DNA | [PDB 1BNA](https://www.ebi.ac.uk/pdbe/entry/pdb/1bna) | [10.1073/pnas.78.4.2179](https://doi.org/10.1073/pnas.78.4.2179) | CC0 1.0 |
+| `emoglobina.bin` | emoglobina umana | [PDB 4HHB](https://www.ebi.ac.uk/pdbe/entry/pdb/4hhb) | [10.1016/0022-2836(84)90472-8](https://doi.org/10.1016/0022-2836(84)90472-8) | CC0 1.0 |
+| `nucleosoma.bin` | nucleosoma | [PDB 1AOI](https://www.ebi.ac.uk/pdbe/entry/pdb/1aoi) | [10.1038/38444](https://doi.org/10.1038/38444) | CC0 1.0 |
+| `anticorpo.bin` | IgG2a intera | [PDB 1IGT](https://www.ebi.ac.uk/pdbe/entry/pdb/1igt) | [10.1021/bi962514+](https://doi.org/10.1021/bi962514+) | CC0 1.0 |
+| `atpsintasi.bin` | ATP sintasi di *Bacillus* PS3 | [PDB 6N2Y](https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y) | [10.7554/eLife.43128](https://doi.org/10.7554/eLife.43128) | CC0 1.0 |
+| `cas9.bin` | Cas9 con RNA guida e DNA | [PDB 4OO8](https://www.ebi.ac.uk/pdbe/entry/pdb/4oo8) | [10.1016/j.cell.2014.02.001](https://doi.org/10.1016/j.cell.2014.02.001) | CC0 1.0 |
+
+**Modifiche al modello del cervello**: somma delle probabilità di sostanza grigia e bianca, maschera di contrasto,
+soglia 0,5, lisciatura e semplificazione. Il modello è reso simmetrico dagli autori: i due emisferi sono uno lo specchio
+dell'altro, come in nessuna persona vera.
+
+Avviso richiesto dalla licenza del modello ICBM152 (testo riportato dalle pagine della McGill come compare nei risultati di
+ricerca: le pagine non erano raggiungibili direttamente, e alcune riportano gli anni 1993–2004):
+
+> Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is
+> hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no
+> representations about the suitability of this software for any purpose. It is provided "as is" without express or implied
+> warranty.

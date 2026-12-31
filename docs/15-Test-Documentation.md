@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**168 banchi**, raggruppati per ciò che dimostrano.
+**169 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -359,6 +359,8 @@ controlli già presenti prima della v238.
 **`test_spectra_scena` (v362).** Al posto della sfera c'è la scena 3D della sezione: tutte le 244 ne hanno una; nel pallino è disegnata, nella figura grande occupa il riquadro e la sfera non si disegna più; una scoperta nominata chiama la sua scena e poi si torna; una scena sola per volta, contesti grafici restituiti; ferma in Risparmio. La scheda grafica è simulata.
 
 **`test_spectra_solidi` (v362).** «Spectra 3D» è fatto di solidi: oltre 200 forme costruite e mosse per due secondi senza numeri non validi; la superficie di cinque orbitali racchiude il 90 % di |ψ|² (punti estratti con un altro seme, tolleranza 1,5 punti); C₆₀, benzene e caffeina hanno atomi e legami giusti; a tutto schermo una scena sola e le particelle nascoste; senza scheda grafica vera restano le particelle.
+
+**`test_materia` (v363).** Materia e forme dal vero: i sette modelli si leggono e sono superfici chiuse con il volume giusto; DNA destrorso, dieci pezzi nell'anello dell'ATP sintasi, motore che gira nel verso della sintesi anche nelle scene di Boyer e Mitchell; undici scene senza errori degli shader; ombra del buco nero entro il 4 % dalla formula; Siene e Alessandria al loro posto; senza i file tornano le forme costruite. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
 
 **`test_spectra_abito` (v362).** Le 244 sezioni una per una: ognuna ha una forma presa dalle sue tappe, il volo arriva e la forma si vede nel cerchio; voci vicine del menu diverse; pallino e figura grande coincidono; dopo aver parlato d'altro si torna alla sezione; ferma con «riduci movimento», in Risparmio e a pagina coperta.
 

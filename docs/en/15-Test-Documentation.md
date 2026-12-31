@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**168 benches**, grouped by what they demonstrate.
+**169 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -345,6 +345,8 @@ existed before v238.
 **`test_spectra_scena` (v362).** The section's 3D scene replaces the sphere: all 244 have one; it is drawn in the round button, fills the large figure and the sphere is no longer drawn; naming a discovery calls its scene, then it returns; one scene at a time, graphics contexts released; still in Saver mode. The graphics card is simulated.
 
 **`test_spectra_solidi` (v362).** “Spectra 3D” is made of solids: over 200 shapes built and run for two seconds with no invalid numbers; the surface of five orbitals encloses 90% of |ψ|² (points drawn with another seed, tolerance 1.5 points); C₆₀, benzene and caffeine have the right atoms and bonds; full screen shows a single scene with the particles hidden; without a real graphics card the particles stay.
+
+**`test_materia` (v363).** Matter and shapes from reality: the seven models load and are closed surfaces with the right volume; right-handed DNA, ten pieces in the ATP synthase ring, a motor turning in the synthesis direction in the Boyer and Mitchell scenes too; eleven scenes without shader errors; black-hole shadow within 4% of the formula; Syene and Alexandria in place; without the files the constructed shapes return. The graphics card is simulated: smoothness on a real phone is not measured.
 
 **`test_spectra_abito` (v362).** The 244 sections one by one: each has a shape taken from its own stops, the flight arrives and the shape shows in the circle; neighbouring menu entries differ; round button and large figure agree; after talking about something else it returns to the section; still with "reduce motion", in Saver mode and when covered.
 
