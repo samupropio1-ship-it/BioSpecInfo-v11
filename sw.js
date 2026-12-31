@@ -172,6 +172,8 @@ var PRECACHE = [
   './bsi-unici.js',
   './bsi-cinema-base.js',
   './bsi-mondi-scheda.js',
+  './bsi-molecole-vere.js',
+  './bsi-ftir-vivo.js',
   './bsi-cinema-pilastri.js',
   './bsi-cinema-buconero.js',
   './bsi-cinema-quasar.js',

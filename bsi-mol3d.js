@@ -172,7 +172,7 @@
       var d = Math.sqrt((a.x-cx)*(a.x-cx) + (a.y-cy)*(a.y-cy) + ((a.z||0)-cz)*((a.z||0)-cz));
       if (d > maxD) maxD = d;
     });
-    var scalaBase = maxD > 0 ? Math.min(W, H) * 0.35 / maxD : 1;
+    var scalaBase = maxD > 0 ? Math.min(W, H) * 0.41 / maxD : 1;
 
     var info = angoliDi(mol);
     var vicini = info.vicini;
@@ -259,9 +259,10 @@
       var z1 = x0 * Math.sin(rotY) + z0 * Math.cos(rotY);
       var y2 = y0 * Math.cos(rotX) - z1 * Math.sin(rotX);
       var z2 = y0 * Math.sin(rotX) + z1 * Math.cos(rotX);
-      var f = 350, dz = f + z2 * scalaBase * scala;
+      /* z verso chi guarda: più vicino, più grande (v364: prima la prospettiva era rovesciata) */
+      var f = 350, dz = Math.max(60, f - z2 * scalaBase * scala);
       return { sx: W/2 + x1 * scalaBase * scala * (f/dz),
-               sy: H/2 - y2 * scalaBase * scala * (f/dz), z: z2, depth: dz };
+               sy: H/2 - y2 * scalaBase * scala * (f/dz), z: z2, depth: dz, v: [x1, y2, z2] };
     }
     function rgb(h) {
       return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
@@ -401,18 +402,25 @@
                z: s.z + ((a.z || 0) - s.z) * e, q: q };
     }
 
+    /* v364: atomi e legami come oggetti veri (bsi-molecole-vere.js); finché non è pronto, o senza WebGL, resta il disegno 2D */
+    var vera = globale.BSIMolVere && n <= 160 ? globale.BSIMolVere.quadro({ el: mol.atoms.map(function (a) { return a.el; }), x: mol.atoms.map(function (a) { return [a.x, a.y, a.z || 0]; }), leg: mol.bonds.map(function (b) { return [b.a, b.b, b.t === 4 ? 1.5 : b.t || 1]; }), colore: mol.atoms.map(function (a) { return a.color ? parseInt(a.color.slice(1), 16) : null; }) }) : null;
+    var prec = 0;
     function frame() {
       if (!canvas.isConnected) {
-        cancelAnimationFrame(raf); raf = null; if (barra) barra.remove(); return;
+        cancelAnimationFrame(raf); raf = null; if (barra) barra.remove(); if (vera) vera.libera(); return;
       }
       var adesso = ora();
+      /* un fotogramma lento (la prima volta che si preparano le luci) non deve mangiarsi la nascita */
+      if (prec && adesso - prec > 90 && nascita < 1) t0 += adesso - prec - 34;
+      prec = adesso;
       nascita = Math.min(1, (adesso - t0) / DURATA);
       if (!drag && nascita >= 1 && !scelti.length) rotY += 0.005;
 
       etichetteFrame = []; codaEtichette = [];
       ctx.clearRect(0, 0, W, H);
       var bg = ctx.createRadialGradient(W/2, H/2, 20, W/2, H/2, Math.max(W, H) * 0.8);
-      bg.addColorStop(0, '#0d1b2e'); bg.addColorStop(1, '#060d1a');
+      if (vera && vera.pronto) { bg.addColorStop(0, '#26384f'); bg.addColorStop(1, '#05080f'); }
+      else { bg.addColorStop(0, '#0d1b2e'); bg.addColorStop(1, '#060d1a'); }
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
       var pts = mol.atoms.map(function (a, i) {
@@ -468,6 +476,14 @@
       }
       var qualcosaInEvidenza = Object.keys(evidenti).length > 0;
 
+      var reso = false;
+      if (vera && vera.pronto) {
+        reso = vera.disegna(ctx, W, H, pts.map(function (x) { return x.p.v; }), scalaBase * scala,
+          pts.map(function (x) { return 0.15 + 0.85 * Math.min(1, x.q * 1.15); }),
+          pts.map(function (x) { return (qualcosaInEvidenza && !evidenti[x.i] ? 0.22 : 1) * Math.min(1, x.q * 2.5); }),
+          mol.bonds.map(function (bd, k) { return legameNato[k] ? Math.min(1, (adesso - legameNato[k]) / 420) : 0; }));
+      }
+
       /* legami: si chiudono quando entrambi gli atomi sono arrivati, con una
          scintilla che li percorre */
       mol.bonds.forEach(function (bd, bi) {
@@ -484,6 +500,7 @@
         var mx = (p1.p.sx + p2.p.sx)/2, my = (p1.p.sy + p2.p.sy)/2;
         var ax = p1.p.sx + (mx - p1.p.sx) * facile(cresci), ay = p1.p.sy + (my - p1.p.sy) * facile(cresci);
         var bx = p2.p.sx + (mx - p2.p.sx) * facile(cresci), by = p2.p.sy + (my - p2.p.sy) * facile(cresci);
+        if (!reso) {
         var grd = ctx.createLinearGradient(p1.p.sx, p1.p.sy, p2.p.sx, p2.p.sy);
         grd.addColorStop(0, 'rgba(' + c1[0] + ',' + c1[1] + ',' + c1[2] + ',' + alfa + ')');
         grd.addColorStop(1, 'rgba(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ',' + alfa + ')');
@@ -500,6 +517,7 @@
           ctx.beginPath();
           ctx.moveTo(p1.p.sx+ox, p1.p.sy+oy); ctx.lineTo(p2.p.sx+ox, p2.p.sy+oy);
           ctx.lineWidth = 1.5; ctx.stroke();
+        }
         }
         /* la scintilla percorre il legame appena nato */
         if (eta < 1) {
@@ -537,6 +555,8 @@
         var scelto = scelti.indexOf(pt.i) >= 0;
         var col = rgb(colore(pt.a));
         var chiaro = spento ? 0.3 : 1;
+        if (reso) r = Math.max(5, (globale.BSIMolVere.RAGGI[pt.a.el] || 0.46) * scalaBase * scala * 350 / pt.p.depth) * (0.2 + 0.8 * Math.min(1, pt.q * 1.15));
+        else {
         var g = ctx.createRadialGradient(pt.p.sx - r*0.3, pt.p.sy - r*0.3, 1, pt.p.sx, pt.p.sy, r);
         g.addColorStop(0, 'rgba(' + Math.min(255,col[0]+80) + ',' + Math.min(255,col[1]+80) +
                           ',' + Math.min(255,col[2]+80) + ',' + chiaro + ')');
@@ -544,6 +564,7 @@
                           ',' + Math.round(col[2]*0.25) + ',' + chiaro + ')');
         ctx.beginPath(); ctx.arc(pt.p.sx, pt.p.sy, r, 0, 2*Math.PI);
         ctx.fillStyle = g; ctx.fill();
+        }
 
         /* l'anello d'urto dell'atomo che si posa */
         if (arrivato[pt.i]) {
@@ -573,7 +594,7 @@
           ctx.fillStyle = '#06141f';
           ctx.fillText(String(scelti.indexOf(pt.i) + 1), pt.p.sx + r + 6, pt.p.sy - r - 4);
         }
-        if (r >= 7 && pt.a.el !== 'H' && !spento) {
+        if (!reso && r >= 7 && pt.a.el !== 'H' && !spento) {
           ctx.font = 'bold ' + Math.round(r*0.9) + 'px Arial';
           ctx.fillStyle = 'rgba(255,255,255,.9)';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -770,6 +791,7 @@
     return {
       stop: function () {
         if (raf) { cancelAnimationFrame(raf); raf = null; }
+        if (vera) vera.libera();
         if (barra) barra.remove();
       },
       /* porte per il banco: selezionare senza simulare il mouse */
