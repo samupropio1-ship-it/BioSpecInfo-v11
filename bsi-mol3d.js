@@ -163,6 +163,8 @@
     var rotX = 0.3, rotY = 0, drag = false, mosso = 0, lx = 0, ly = 0, raf = null;
     var scala = 1, minS = 0.5, maxS = 4;
 
+    /* le strutture di bsi-geom3d.js chiamano l'ordine «bo»: prima il visore non lo leggeva e i doppi legami sparivano */
+    mol.bonds.forEach(function (b) { if (b.t == null && b.bo) b.t = b.bo === 1.5 ? 4 : b.bo; });
     var n = mol.atoms.length;
     var cx = 0, cy = 0, cz = 0;
     mol.atoms.forEach(function (a) { cx += a.x; cy += a.y; cz += (a.z || 0); });
@@ -172,7 +174,7 @@
       var d = Math.sqrt((a.x-cx)*(a.x-cx) + (a.y-cy)*(a.y-cy) + ((a.z||0)-cz)*((a.z||0)-cz));
       if (d > maxD) maxD = d;
     });
-    var scalaBase = maxD > 0 ? Math.min(W, H) * 0.41 / maxD : 1;
+    var scalaBase = maxD > 0 ? Math.min(W, H) * 0.47 / (maxD + 1.25) : 1;   /* 1,25 Å: lo spazio della nube di elettroni */
 
     var info = angoliDi(mol);
     var vicini = info.vicini;
@@ -403,7 +405,10 @@
     }
 
     /* v364: atomi e legami come oggetti veri (bsi-molecole-vere.js); finché non è pronto, o senza WebGL, resta il disegno 2D */
-    var vera = globale.BSIMolVere && n <= 160 ? globale.BSIMolVere.quadro({ el: mol.atoms.map(function (a) { return a.el; }), x: mol.atoms.map(function (a) { return [a.x, a.y, a.z || 0]; }), leg: mol.bonds.map(function (b) { return [b.a, b.b, b.t === 4 ? 1.5 : b.t || 1]; }), colore: mol.atoms.map(function (a) { return a.color ? parseInt(a.color.slice(1), 16) : null; }) }) : null;
+    var vera = globale.BSIMolVere && n <= 160 ? globale.BSIMolVere.quadro({ el: mol.atoms.map(function (a) { return a.el; }), x: mol.atoms.map(function (a) { return [a.x, a.y, a.z || 0]; }), leg: mol.bonds.map(function (b) { return [b.a, b.b, b.t === 4 ? 1.5 : b.t || 1]; }), colore: coloriScelti() }) : null;
+    /* i colori passano al motore solo se dicono qualcosa di più dell'elemento (due atomi uguali con colori diversi) */
+    function coloriScelti() { var visti = {}, scelti_ = false; mol.atoms.forEach(function (a) { if (!a.color) return; if (visti[a.el] && visti[a.el] !== a.color) scelti_ = true; visti[a.el] = a.color; }); return scelti_ ? mol.atoms.map(function (a) { return a.color ? parseInt(a.color.slice(1), 16) : null; }) : null; }
+    var conLettere = false, conNube = true, nubeForza = 0;
     var prec = 0;
     function frame() {
       if (!canvas.isConnected) {
@@ -418,10 +423,11 @@
 
       etichetteFrame = []; codaEtichette = [];
       ctx.clearRect(0, 0, W, H);
-      var bg = ctx.createRadialGradient(W/2, H/2, 20, W/2, H/2, Math.max(W, H) * 0.8);
-      if (vera && vera.pronto) { bg.addColorStop(0, '#26384f'); bg.addColorStop(1, '#05080f'); }
-      else { bg.addColorStop(0, '#0d1b2e'); bg.addColorStop(1, '#060d1a'); }
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+if (!(vera && vera.fondo && vera.fondo(ctx, W, H))) {
+        var bg = ctx.createRadialGradient(W/2, H/2, 20, W/2, H/2, Math.max(W, H) * 0.8);
+        bg.addColorStop(0, '#0d1b2e'); bg.addColorStop(1, '#060d1a');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      }
 
       var pts = mol.atoms.map(function (a, i) {
         var q = posizione(i);
@@ -478,6 +484,9 @@
 
       var reso = false;
       if (vera && vera.pronto) {
+        /* la nube si forma quando la molecola è completa e si ritira quando si misura qualcosa */
+        nubeForza += ((nascita >= 1 && !qualcosaInEvidenza ? 1 : 0) - nubeForza) * 0.07; if (nubeForza > 0.985) nubeForza = 1;
+        vera.aspetto(conLettere, conNube, nubeForza); vera.gira(rotX, rotY);
         reso = vera.disegna(ctx, W, H, pts.map(function (x) { return x.p.v; }), scalaBase * scala,
           pts.map(function (x) { return 0.15 + 0.85 * Math.min(1, x.q * 1.15); }),
           pts.map(function (x) { return (qualcosaInEvidenza && !evidenti[x.i] ? 0.22 : 1) * Math.min(1, x.q * 2.5); }),
@@ -603,7 +612,7 @@
       });
 
       scriviEtichette();
-      scriviLegenda(sel);
+      scriviLegenda(sel); if (reso) legendaElementi();
       raf = requestAnimationFrame(frame);
     }
 
@@ -706,6 +715,17 @@
       return true;
     }
 
+    /* al posto delle lettere stampate sugli atomi: quali elementi ci sono e di che colore */
+    function legendaElementi() {
+      if (nascita < 1 || conLettere) return;
+      var V = globale.BSIMolVere, visti = [], x = W - 10; mol.atoms.forEach(function (a) { if (visti.indexOf(a.el) < 0) visti.push(a.el); });
+      ctx.font = '600 11px system-ui,Arial,sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      visti.slice(0, 7).forEach(function (e, k) {
+        var y = 16 + k * 17, c = V.COLORI[e] || 0xb0a0b8; ctx.fillStyle = 'rgba(215,228,240,.9)'; ctx.fillText(e, x - 14, y);
+        ctx.beginPath(); ctx.arc(x - 4, y, 4.5, 0, 2 * Math.PI); ctx.fillStyle = '#' + ('00000' + c.toString(16)).slice(-6); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    }
+
     function scriviLegenda(sel) {
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       if (nascita < 1) {
@@ -782,7 +802,10 @@
       pulisci: function () { scelti = []; carosello = false; aggiornaBarra(); },
       quanti: angoli.length, piatta: molPiatta,
       prendiEtichetta: function (el) { etSel = el; },
-      prendiCarosello: function (b) { btnCar = b; }
+      prendiCarosello: function (b) { btnCar = b; },
+      vera: !!vera, nube: n <= (globale.BSIMolVere || {}).NMAX,
+      cambiaNube: function () { if (conNube && vera.lenta()) { vera.insisti(); return true; } conNube = !conNube; return conNube; },
+      cambiaLettere: function () { conLettere = !conLettere; return conLettere; }
     });
     aggiornaBarra();
 
@@ -809,6 +832,7 @@
       },
       illuminati: function () { return illuminati.slice(); },
       misura: misura,
+      nube: function () { return nubeForza; },
       nascita: function () { return nascita; },
       /* l'avanzamento di ogni atomo, perché «prima lo scheletro, poi gli
          idrogeni» sia una proprietà misurabile e non un'intenzione */
@@ -857,6 +881,13 @@
                      t('Togli la selezione di atomi', 'Clear the atom selection'));
     b3.onclick = function () { attivo = false; opz.pulisci(); };
 
+    /* che cosa guardare: la nube di elettroni, le lettere degli elementi */
+    if (opz.vera) {
+      var stato = function (b, si) { b.setAttribute('aria-pressed', si ? 'true' : 'false'); b.style.borderColor = si ? '#5eead4' : '#1e3a52'; };
+      if (opz.nube) { var bn = bottone(t('☁ Nube di elettroni', '☁ Electron cloud'), t('Mostra o togli la nube di elettroni', 'Show or hide the electron cloud')); stato(bn, true); bn.onclick = function () { stato(bn, opz.cambiaNube()); }; }
+      var bl = bottone(t('Aa Lettere', 'Aa Letters'), t('Scrivi il simbolo sugli atomi', 'Write the symbol on the atoms')); stato(bl, false); bl.onclick = function () { stato(bl, opz.cambiaLettere()); };
+    }
+
     if (!opz.quanti || opz.piatta) {
       b2.disabled = true; b2.style.opacity = '.45'; b2.style.cursor = 'default';
       b2.title = opz.piatta
@@ -895,6 +926,12 @@
                           '1 atom → all its angles · 2 → the bond length · ' +
                           '3 → the angle, vertex at the second · 4 → the dihedral');
     barra.appendChild(aiuto);
+    if (opz.vera && opz.nube) {
+      var on = document.createElement('div'); on.style.cssText = aiuto.style.cssText;
+      on.textContent = t('La nube segna dove la densità di elettroni scende a 0,012 e/bohr³, stimata sommando gli atomi isolati (raggi di Bondi, calo dato dall’energia di ionizzazione): il legame vero la deforma un poco. Colori, vetro e riflessi sono scelte di disegno.',
+        'The cloud marks where the electron density falls to 0.012 e/bohr³, estimated by summing isolated atoms (Bondi radii, decay set by the ionisation energy): real bonding deforms it slightly. Colours, glass and reflections are drawing choices.');
+      barra.appendChild(on);
+    }
 
     canvas.parentNode.insertBefore(barra, canvas.nextSibling);
     return barra;

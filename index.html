@@ -42049,13 +42049,19 @@ const VIB={
    modes:[{n:"stretch C=O",cm:1746,ir:true,d:[[0,-0.3,0],[0,0.45,0],[0,-0.05,0],[0,-0.05,0]]},
           {n:"scissoring CH₂",cm:1500,ir:true,d:[[0,0.05,0],[0,0,0],[0.4,0.3,0],[-0.4,0.3,0]]},
           {n:"stretch sim. C–H",cm:2782,ir:true,d:[[0,-0.1,0],[0,0,0],[-0.4,-0.35,0],[0.4,-0.35,0]]}]}};
-let vibMolName="H₂O",vibIdx=0,vibT=0,vibYaw=0.4;
+/* il motore delle molecole vive nella pagina che contiene questo riquadro */
+function MOLV(){try{return window.BSIMolVere||window.parent.BSIMolVere||null;}catch(e){return null;}}
+let vibVera=false,vibMolName="H₂O",vibIdx=0,vibT=0,vibYaw=0.4;
 function drawVib(){const o=ctx2('cVib');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(x,w,h);
   const cx=w/2,cy=h/2,S=Math.min(w,h)*0.30;const M=VIB[vibMolName],mode=M.modes[vibIdx];
   vibT+=0.075;vibYaw+=0.006;const osc=Math.sin(vibT)*0.5;
   const cyA=Math.cos(vibYaw),syA=Math.sin(vibYaw),cp=Math.cos(-0.32),sp=Math.sin(-0.32);
   function proj(P){var X=P[0],Y=P[1],Z=P[2];var x1=X*cyA-Z*syA,z1=X*syA+Z*cyA,y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;var sc=3.0/(3.0+z2);return{px:cx+x1*S*sc,py:cy-y2*S*sc,z:z2,sc:sc};}
   function atomPos(i){const a=M.atoms[i],d=mode.d[i]||[0,0,0];return [a.p[0]+d[0]*osc,a.p[1]+d[1]*osc,a.p[2]+d[2]*osc];}
+  if(MOLV()){var VE={'#f77f00':'O','#cfe8ff':'H','#5a5a5a':'C','#e8d44a':'S','#6b8cff':'N'},ORD={'CO₂':[2,2],'SO₂':[2,2],'HCN':[1,3],'H₂CO':[2,1,1]}[vibMolName]||[],KA=vibMolName==='CO₂'||vibMolName==='SO₂'||vibMolName==='H₂CO'||vibMolName==='HCN'?1.36:1;
+    var PV=M.atoms.map(function(a,i){var P=atomPos(i),x1=P[0]*cyA-P[2]*syA,z1=P[0]*syA+P[2]*cyA;return[x1*KA,(P[1]*cp-z1*sp)*KA,-(P[1]*sp+z1*cp)*KA];});
+    vibVera=MOLV().tela('cVib',x,w,h,{el:M.atoms.map(function(a){return VE[a.c]||'C';}),leg:M.bonds.map(function(b,k){return[b[0],b[1],ORD[k]||1];})},PV,S*0.86/KA);}
+  if(!vibVera){
   /* legami con gradiente */
   M.bonds.forEach(function(b){const A=proj(atomPos(b[0])),B2=proj(atomPos(b[1]));
     var grd=x.createLinearGradient(A.px,A.py,B2.px,B2.py);
@@ -42067,7 +42073,7 @@ function drawVib(){const o=ctx2('cVib');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(
   pr.forEach(function(o2){const q=o2.q,a=o2.a,r=a.r*q.sc;
     var g=x.createRadialGradient(q.px-r*0.35,q.py-r*0.35,r*0.12,q.px,q.py,r);
     g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.32,a.c);g.addColorStop(1,a.c);
-    x.fillStyle=g;x.shadowColor=a.c;x.shadowBlur=13*q.sc;x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});
+    x.fillStyle=g;x.shadowColor=a.c;x.shadowBlur=13*q.sc;x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});}
   document.getElementById('vibInfo').innerHTML='<b>'+vibMolName+' ('+M.geo+') — '+mode.n+'</b><br>Frequenza sperimentale: <span class="hl">'+mode.cm+' cm⁻¹</span> · IR: <b>'+(mode.ir?'<span class="hl">attiva</span>':'<span class="hl2">inattiva</span> (dipolo invariato)')+'</b><br>Gli spostamenti atomici sono <b>schematici</b> (qualitativi); le frequenze sono valori sperimentali di letteratura.';}
 function vibUI(){const HM=document.getElementById('vibMol');HM.innerHTML='';Object.keys(VIB).forEach(function(m){const b=document.createElement('div');b.className='chip'+(m===vibMolName?' on':'');b.textContent=m;b.onclick=function(){vibMolName=m;vibIdx=0;vibUI();};HM.appendChild(b);});const HD=document.getElementById('vibMode');HD.innerHTML='';VIB[vibMolName].modes.forEach(function(md,i){const b=document.createElement('div');b.className='chip'+(i===vibIdx?' on':'');b.textContent=md.n.split(' ')[0];b.onclick=function(){vibIdx=i;vibUI();};HD.appendChild(b);});}
 
@@ -42203,8 +42209,11 @@ function drawVsepr(){const o=ctx2('cVsepr');if(!o)return;const x=o.x,w=o.w,h=o.h
   var M=vseprData,cx=w/2,cy=h/2,S=Math.min(w,h)*0.30,tNow=vseprYaw*3;
   var cyA=Math.cos(vseprYaw),syA=Math.sin(vseprYaw),cp=Math.cos(vseprPitch),sp=Math.sin(vseprPitch);
   function proj(P){var X=P[0],Y=P[1],Z=P[2];var x1=X*cyA-Z*syA,z1=X*syA+Z*cyA,y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;var sc=3.0/(3.0+z2);return{px:cx+x1*S*sc,py:cy-y2*S*sc,z:z2,sc:sc};}
+  var vVera=false;if(MOLV()){var VG=function(P,k){var x1=P[0]*cyA-P[2]*syA,z1=P[0]*syA+P[2]*cyA;return[x1*k,(P[1]*cp-z1*sp)*k,-(P[1]*sp+z1*cp)*k];},LE=(M.pos.E||[]),fr=vseprFormula.replace(/\s/g,''),LG=({HCN:[['H',1],['N',3]],N2O:[['N',2],['O',2]]})[fr]||M.pos.X.map(function(){return[M.lig||'O',M.note?2:1];});
+    vVera=MOLV().tela('cVsepr',x,w,h,{el:[M.central].concat(LG.map(function(a){return a[0];}),LE.map(function(){return 'E';})),leg:M.pos.X.map(function(p,i){return[0,i+1,LG[i][1]];})},[[0,0,0]].concat(M.pos.X.map(function(p){return VG(p,1.65);}),LE.map(function(p){return VG(p,1.15);})),S*0.86/1.65);}
   var c0=proj([0,0,0]);
   var colC=eColor(M.central),colL=eColor(M.lig||'H');
+  if(!vVera){
   /* legami: filo sottile + flusso di particelle elettroniche */
   M.pos.X.forEach(function(p,bi){var q=proj(p);
     x.strokeStyle='rgba(159,179,200,.28)';x.lineWidth=3.5*q.sc;x.beginPath();x.moveTo(c0.px,c0.py);x.lineTo(q.px,q.py);x.stroke();
@@ -42225,8 +42234,8 @@ function drawVsepr(){const o=ctx2('cVsepr');if(!o)return;const x=o.x,w=o.w,h=o.h
     var g=x.createRadialGradient(q.px-r*0.35,q.py-r*0.35,r*0.12,q.px,q.py,r);
     g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.3,it.col);g.addColorStop(1,it.col);
     x.fillStyle=g;x.shadowColor=it.col;x.shadowBlur=(13+4*Math.sin(tNow*1.8))*q.sc;
-    x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});
-  document.getElementById('vseprInfo').innerHTML='<b>'+vseprFormula+' — geometria '+M.geo+'</b> · <span class="hl">AX'+M.pos.X.length+'E'+(M.pos.E?M.pos.E.length:0)+'</span>'+(M.ang?' · angolo <span class="hl">'+M.ang+'°</span>':'')+'<br>Sfera grande = <b style="color:'+colC+'">'+M.central+'</b> (centrale) · sfere piccole = <b style="color:'+colL+'">'+(M.lig||'leganti')+'</b> · aloni <span style="color:#00c9b7">teal</span> = coppie solitarie. Il flusso di particelle lungo i legami rappresenta la densità elettronica condivisa.';}
+    x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});}
+  document.getElementById('vseprInfo').innerHTML='<b>'+vseprFormula+' — geometria '+M.geo+'</b> · <span class="hl">AX'+M.pos.X.length+'E'+(M.pos.E?M.pos.E.length:0)+'</span>'+(M.ang?' · angolo <span class="hl">'+M.ang+'°</span>':'')+'<br>Sfera grande = <b style="color:'+colC+'">'+M.central+'</b> (centrale) · sfere piccole = <b style="color:'+colL+'">'+(M.lig||'leganti')+'</b> · aloni <span style="color:#00c9b7">teal</span> = coppie solitarie. La superficie trasparente è la densità elettronica stimata sommando gli atomi; i lobi delle coppie solitarie sono schematici.';}
 function vseprUI(){var H=document.getElementById('vseprChips');H.innerHTML='';['CH4','NH3','H2O','CO2','BF3','SF6','PCl5','XeF4','ClF3','SF4'].forEach(function(m){var b=document.createElement('div');b.className='chip'+(m===vseprFormula?' on':'');b.textContent=m;b.onclick=function(){vseprFormula=m;document.getElementById('vseprInput').value=m;vseprBuild();vseprUI();};H.appendChild(b);});}
 
 

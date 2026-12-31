@@ -1090,6 +1090,13 @@
       var car = sprite(T, '+', '#ffd24a', 0.42); car.visible = false; radice.add(car);
       atomi[id] = { el: el, mesh: mesh, et: et, car: car, segno: 0 };
     });
+    /* v365: atomi, legami e nube di elettroni veri (bsi-molecole-vere.js). La nube si calcola a ogni istante: si vede fondersi e strapparsi */
+    var V = D.defaultView && D.defaultView.BSIMolVere, ids = Object.keys(m.atomi), vera = null;
+    if (V && ids.length <= V.NMAX) {
+      var dop = []; m.legami.forEach(function (l) { var a = ids.indexOf(l[0]), b = ids.indexOf(l[1]); dop.push([a, b, 1], [a, b, 1]); });
+      vera = V.gruppo(T, { el: ids.map(function (k) { return m.atomi[k]; }), x: ids.map(function (k) { return G0.pos[k].slice(); }), leg: dop }, { manuale: true }); radice.add(vera);
+      ids.forEach(function (k) { atomi[k].mesh.material.visible = false; }); if (!S._fondoVero) { S._fondoVero = V.sfondo(T); S.sc.add(S._fondoVero); }
+    }
     var geoC = new T.CylinderGeometry(1, 1, 1, 24, 1), legami = [], Y = new T.Vector3(0, 1, 0);
     m.legami.forEach(function (l) {
       var mat = function (op) { return new T.MeshStandardMaterial({ color: '#cfdae8', roughness: 0.33, metalness: 0.18, transparent: true, opacity: op }); };
@@ -1099,7 +1106,7 @@
     });
     /* le frecce curve degli elettroni */
     var frecce = m.frecce.map(function (f) { var g0 = new T.Group(); radice.add(g0); var punta = new T.Mesh(new T.ConeGeometry(0.11, 0.3, 14), new T.MeshBasicMaterial({ color: '#ff5f7a', transparent: true })); g0.add(punta); return { f: f, g: g0, punta: punta, tubo: null, chiave: '' }; });
-    var asseCam = new T.Vector3(), tmp = new T.Vector3(), tmp2 = new T.Vector3();
+    var su = new T.Vector3(), destra = new T.Vector3(), asseCam = new T.Vector3(), tmp = new T.Vector3(), tmp2 = new T.Vector3();
     function punto(G, rif) { if (Array.isArray(rif)) return lerp(G.pos[rif[0]], G.pos[rif[1]], 0.5); return G.pos[rif]; }
     function aggiornaFreccia(F0, G, x) {
       var f = F0.f, a0 = f.x[0], a1 = f.x[1], p = cl((x - a0) / ((a1 - a0) * 0.45), 0, 1), fine = cl((a1 - x) / ((a1 - a0) * 0.2), 0, 1), vis = x >= a0 && x <= a1 && opz.frecce !== false;
@@ -1120,28 +1127,30 @@
       var G = m.geom(x); risultato.G = G; risultato.x = x;
       Object.keys(atomi).forEach(function (id) {
         var A = atomi[id], p = G.pos[id]; A.mesh.position.set(p[0], p[1], p[2]);
-        if (A.et) { A.et.position.set(p[0], p[1], p[2]); A.et.visible = opz.etichette !== false; }
+        if (A.et) { if (vera) { su.setFromMatrixColumn(S.cam.matrixWorld, 1).multiplyScalar((CPK[A.el] || CPK.C)[1] + 0.12); A.et.position.set(p[0] + su.x, p[1] + su.y, p[2] + su.z); } else A.et.position.set(p[0], p[1], p[2]); if (vera) { A.et.material.opacity = 0.8; } A.et.visible = opz.etichette !== false; }
         var q = (G.car && G.car[id]) || 0, r = (G.rad && G.rad[id]) || 0, segno = r > 0.15 ? 'r' : q > 0.12 ? '+' : q < -0.12 ? '−' : '';
         if (segno !== A.segno) { A.segno = segno; if (segno) { var nuovo = sprite(T, segno === 'r' ? '•' : (Math.abs(q) < 0.9 && segno !== 'r' ? 'δ' : '') + segno, segno === '+' ? '#ffd24a' : segno === 'r' ? '#ffb547' : '#6bcfff', 0.44); radice.remove(A.car); A.car.material.map.dispose(); A.car.material.dispose(); A.car = nuovo; radice.add(nuovo); } }
-        A.car.visible = !!segno; if (segno) { var k = Math.min(1, Math.abs(segno === 'r' ? r : q)); A.car.material.opacity = 0.35 + 0.65 * k; A.car.position.set(p[0] + 0.32, p[1] + 0.42, p[2]); }
+        A.car.visible = !!segno; if (segno) { var k = Math.min(1, Math.abs(segno === 'r' ? r : q)); A.car.material.opacity = 0.35 + 0.65 * k; A.car.position.set(p[0] + 0.32, p[1] + 0.42, p[2]); if (vera) { su.setFromMatrixColumn(S.cam.matrixWorld, 1).multiplyScalar((CPK[A.el] || CPK.C)[1] + 0.12); destra.setFromMatrixColumn(S.cam.matrixWorld, 0).multiplyScalar((CPK[A.el] || CPK.C)[1] + 0.2); A.car.position.set(p[0] + su.x * 0.6 + destra.x, p[1] + su.y * 0.6 + destra.y, p[2] + su.z * 0.6 + destra.z); } }
       });
       S.cam.getWorldDirection(asseCam);
-      legami.forEach(function (Lg) {
+      if (vera) vera.posiziona(ids.map(function (k) { return G.pos[k]; }));
+      legami.forEach(function (Lg, nL) {
         var o = (G.ord && G.ord[Lg.id]) != null ? G.ord[Lg.id] : 1, pa = G.pos[Lg.a], pb = G.pos[Lg.b], d = sub(pb, pa), L = len(d) || 1e-6, dir = mul(d, 1 / L);
         tmp.set(dir[0], dir[1], dir[2]);
         function cil(mesh, p0, p1, r, op) { var dd = sub(p1, p0), l = len(dd); mesh.visible = op > 0.02 && l > 1e-4; if (!mesh.visible) return; mesh.position.set((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2); mesh.scale.set(r, l, r); tmp2.set(dd[0] / l, dd[1] / l, dd[2] / l); mesh.quaternion.setFromUnitVectors(Y, tmp2); mesh.material.opacity = op; }
+        function pieno(k, mesh, p0, p1, r, op) { if (vera) { mesh.visible = false; vera.tubo(2 * nL + k, p0, p1, r, op); } else cil(mesh, p0, p1, r, op); }
         var solido = cl((o - 0.75) / 0.25, 0, 1), parz = o > 0.04 && o < 0.98 ? 1 : 0;
         var lat = nrm(crs(dir, [asseCam.x, asseCam.y, asseCam.z])); if (!isFinite(lat[0])) lat = [0, 1, 0];
         var off = o > 1.04 ? 0.11 : 0;
-        cil(Lg.m1, add(pa, mul(lat, off)), add(pb, mul(lat, off)), 0.085, solido);
-        cil(Lg.m2, add(pa, mul(lat, -off)), add(pb, mul(lat, -off)), 0.065, o > 1.04 ? cl(o - 1, 0, 1) : 0);
+        pieno(0, Lg.m1, add(pa, mul(lat, off)), add(pb, mul(lat, off)), 0.085, solido);
+        pieno(1, Lg.m2, add(pa, mul(lat, -off)), add(pb, mul(lat, -off)), 0.065, o > 1.04 ? cl(o - 1, 0, 1) : 0);
         for (var k = 0; k < Lg.tr.length; k++) { var u0 = (k + 0.25) / Lg.tr.length, u1 = (k + 0.7) / Lg.tr.length; cil(Lg.tr[k], lerp(pa, pb, u0), lerp(pa, pb, u1), 0.05, parz ? 0.35 + 0.6 * Math.min(1, o * 1.6) * (1 - solido) : 0); }
       });
       frecce.forEach(function (F0) { aggiornaFreccia(F0, G, x); });
       return G;
     }
     var ing = ingombro(m), cc = ing.centro; radice.position.set(-cc[0], -cc[1], -cc[2]);
-    return { imposta: imposta, risultato: risultato, raggio: ing.raggio, distruggi: function () { radice.traverse(function (o) { if (o.geometry && o.geometry !== geoS && o.geometry !== geoC) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); geoS.dispose(); geoC.dispose(); S.radice.remove(radice); } };
+    return { imposta: imposta, risultato: risultato, raggio: ing.raggio, distruggi: function () { if (vera) { radice.remove(vera); vera.libera(); } radice.traverse(function (o) { if (o.geometry && o.geometry !== geoS && o.geometry !== geoC) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); geoS.dispose(); geoC.dispose(); S.radice.remove(radice); } };
   }
 
   /* ═══ la pagina ═════════════════════════════════════════════════════════ */

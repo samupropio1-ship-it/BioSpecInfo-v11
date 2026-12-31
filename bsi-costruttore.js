@@ -424,16 +424,19 @@
       }
       disegna(nuova);
     }
+    var vera = null, fondo = null;
     function disegna(nuova) {
       if (!S) return;
-      S.pulisci(); mesh = [];
+      S.pulisci(); mesh = []; if (vera) { vera.libera(); vera = null; }
       var M = stato.M; gruppo = new T.Group(); gruppo.name = 'molecola';
       var sfG = new T.SphereGeometry(1, 28, 20), ciG = new T.CylinderGeometry(1, 1, 1, 14, 1);
       M.atomi.forEach(function (a, i) {
         var e = EL[a.el], r = 0.18 + 0.26 * e.rc, m = new T.MeshStandardMaterial({ color: e.col, roughness: 0.38, metalness: 0.08, emissive: i === stato.scelto ? 0x1e6f63 : 0x000000 });
         var s = new T.Mesh(sfG, m); s.scale.setScalar(r); s.position.set(a.x, a.y, a.z); s.userData.atomo = i; s.name = 'atomo-' + a.el; gruppo.add(s); mesh.push(s);
       });
-      var matL = new T.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.5, metalness: 0.1 });
+      /* si vedono gli atomi veri e la nube di elettroni; le sfere restano, invisibili, per il tocco e per chi non ha WebGL 2 */
+      var V = globale.BSIMolVere; if (V && M.atomi.length) { vera = V.gruppo(T, { el: M.atomi.map(function (a) { return a.el; }), x: M.atomi.map(function (a) { return [a.x, a.y, a.z]; }), leg: M.legami.map(function (l) { return [l.a, l.b, l.o]; }) }); if (stato.scelto != null && stato.scelto >= 0 && stato.scelto < M.atomi.length) vera.accendiAtomo(stato.scelto, [0.12, 0.75, 0.62], 0.42); gruppo.add(vera); mesh.forEach(function (x) { x.material.visible = false; }); if (!fondo) { fondo = V.sfondo(T); S.sc.add(fondo); } }
+      var matL = new T.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.5, metalness: 0.1, visible: !vera });
       M.legami.forEach(function (l) {
         var a = M.atomi[l.a], b = M.atomi[l.b], A = new T.Vector3(a.x, a.y, a.z), B = new T.Vector3(b.x, b.y, b.z), dir = B.clone().sub(A), L = dir.length();
         /* direzione di spostamento dei legami multipli: nel piano dei vicini, perpendicolare al legame */
@@ -449,7 +452,7 @@
       });
       S.aggiungi(gruppo);
       var R = 1; M.atomi.forEach(function (a) { R = Math.max(R, Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z)); });
-      if (nuova || !S.vistaIniziale) S.inquadra(Math.max(5, R * 3.4), 0.6, 1.15);
+      if (nuova || !S.vistaIniziale) S.inquadra(Math.max(5, (R + (vera ? 1.2 : 0)) * 3.2), 0.6, 1.15);
       S.didascalia.textContent = stato.titolo + ' · ' + formula(M) + ' · ' + t('MODELLO: campo di forze semplificato', 'MODEL: simplified force field');
       S.avvia();
     }

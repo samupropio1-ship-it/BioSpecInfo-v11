@@ -312,10 +312,11 @@
         S.aggiungi(gr);
         var geoS = new T.SphereGeometry(1, 28, 18), geoC = new T.CylinderGeometry(0.07, 0.07, 1, 12), up = new T.Vector3(0, 1, 0);
         function libera(o) { o.traverse(function (x) { if (x.geometry && x.geometry !== geoS && x.geometry !== geoC) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); }
-        function svuota() { while (gr.children.length) libera(gr.children.pop()); atomi = []; legami = []; frecciaD = null; }
+        var vera = null; function vesti() { var V = globale.BSIMolVere, n = atomi.length; if (!V) return; vera = V.gruppo(T, { el: atomi.map(function (a) { return a.el; }), x: atomi.map(function (a, i) { return [i * 1.2, 0, 0]; }), leg: dati.co2 ? [[0, 1, 2], [1, 2, 2]] : [[0, 1, ({ '12C16O': 3, NO: 2 })[st.mol] || 1]] }); vera.scale.setScalar(K); gr.add(vera); atomi.forEach(function (a) { a.m.material.visible = false; }); legami.forEach(function (c) { c.material.visible = false; }); if (!S._fondoVero) { S._fondoVero = V.sfondo(T); S.sc.add(S._fondoVero); } }
+        function svuota() { if (vera) { gr.remove(vera); vera.libera(); vera = null; } while (gr.children.length) libera(gr.children.pop()); atomi = []; legami = []; frecciaD = null; }
         function atomo(el) { var m = new T.Mesh(geoS, new T.MeshStandardMaterial({ color: COL_EL[el], roughness: 0.3, metalness: 0.1 })); var r = RAGGIO_EL[el]; m.scale.set(r, r, r); gr.add(m); var et = L3.testo3d(T, el, '#e6fffb', 0.3); gr.add(et); atomi.push({ m: m, et: et, el: el }); }
         function legame() { var c = new T.Mesh(geoC, new T.MeshStandardMaterial({ color: 0xdfe8f2, roughness: 0.5 })); gr.add(c); legami.push(c); }
-        function metti(i, p) { var A = atomi[i]; A.m.position.set(p[0], p[1], p[2]); A.et.position.set(p[0], p[1], p[2] + RAGGIO_EL[A.el] + 0.35); }
+        function metti(i, p) { var A = atomi[i]; A.m.position.set(p[0], p[1], p[2]); A.et.position.set(p[0], p[1], p[2] + (vera || globale.BSIMolVere ? 2.55 : RAGGIO_EL[A.el] + 0.35)); }
         function unisci(c, a, b) { var A = new T.Vector3(a[0], a[1], a[2]), B = new T.Vector3(b[0], b[1], b[2]), d = B.clone().sub(A); c.position.copy(A).add(B).multiplyScalar(0.5); c.scale.set(1, d.length(), 1); c.quaternion.setFromUnitVectors(up, d.normalize()); }
         cb.sveglia = function () { S.avvia(); };
         cb.nuova = function () {
@@ -332,9 +333,10 @@
               gr.add(L3.linea(T, pts, 0x34465f));
             }
           }
-          posa(); S.sporca = true; S.avvia();
+          vesti(); posa(); S.sporca = true; S.avvia();
         };
-        function posa() {
+        function posa() { posa0(); if (vera) vera.posiziona(atomi.map(function (a) { var p = a.m.position; return [p.x / K, p.y / K, p.z / K]; })); }
+        function posa0() {
           if (dati.co2) {
             var s = Math.sin(2 * Math.PI * tempo / dati.Tdisp), q = dati.Q * s * st.amp, r = CO2.r * K, base = [[-r, 0, 0], [0, 0, 0], [r, 0, 0]], P = [];
             for (var i = 0; i < 3; i++) P.push([base[i][0] + q * dati.M.d[i][0] * K, base[i][1] + q * dati.M.d[i][1] * K, base[i][2] + q * dati.M.d[i][2] * K]);
@@ -354,7 +356,7 @@
         }
         cb.nuova();
         S.ogniFotogramma(function (dt) { if (st.pausa) return false; tempo += dt; posa(); return true; });
-        S.inquadra(7.5, -1.2, 1.05);
+        S.inquadra(globale.BSIMolVere ? 10.5 : 7.5, -1.2, 1.05);
       }
     };
   }
