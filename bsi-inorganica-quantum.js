@@ -51,6 +51,29 @@
       sfera: function (r, c, p, o) { var m = new T.Mesh(geoS, this.mat(c, o)); m.scale.setScalar(r); if (p) m.position.set(p[0], p[1], p[2]); G.add(m); return m; },
       bastone: function (a, b, r, c) { var m = new T.Mesh(geoC, this.mat(c || '#9fb3c8', { ei: 0.05 })), dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy, dz); m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); m.scale.set(r, l, r); tmp.set(dx / l, dy / l, dz / l); m.quaternion.setFromUnitVectors(Y, tmp); G.add(m); return m; } };
   }
+  /* ═══ v365 · orbitali e molecole veri ═════════════════════════════════════
+     lobi: la superficie dove |ψ|² racchiude la frazione data della probabilità, calcolata punto per punto (tetraedri marcianti), nei due segni di ψ */
+  function lobi(T, psi, L, N, fraz, tinte, opaco) {
+    var O = F.calcolo.orbitali; if (!O || !O.isosuperficie) return null; var h = 2 * L / N, v = new Float32Array((N + 1) * (N + 1) * (N + 1)), n = 0, a, b, c; for (a = 0; a <= N; a++) for (b = 0; b <= N; b++) for (c = 0; c <= N; c++) { var q = psi(-L + c * h, -L + b * h, -L + a * h); v[n++] = q * q; }
+    var liv = Math.sqrt(O.soglia(v, h * h * h, fraz)), G = new T.Group(), e = L * 1e-3; G.livello = liv;
+    [1, -1].forEach(function (seg, k) {
+      var f = function (x, y, z) { return seg * psi(x, y, z); }, tri = O.isosuperficie(f, L, N, liv); if (!tri.length) return; var P = new Float32Array(tri.length * 9), M = new Float32Array(tri.length * 9);
+      tri.forEach(function (t3, i) { var nn = t3.map(function (p) { var d = [f(p[0] - e, p[1], p[2]) - f(p[0] + e, p[1], p[2]), f(p[0], p[1] - e, p[2]) - f(p[0], p[1] + e, p[2]), f(p[0], p[1], p[2] - e) - f(p[0], p[1], p[2] + e)], l = Math.hypot(d[0], d[1], d[2]) || 1; return [d[0] / l, d[1] / l, d[2] / l]; }), u = [0, 1, 2].map(function (x) { return t3[1][x] - t3[0][x]; }), w = [0, 1, 2].map(function (x) { return t3[2][x] - t3[0][x]; }), g0 = (u[1] * w[2] - u[2] * w[1]) * nn[0][0] + (u[2] * w[0] - u[0] * w[2]) * nn[0][1] + (u[0] * w[1] - u[1] * w[0]) * nn[0][2]; (g0 < 0 ? [0, 2, 1] : [0, 1, 2]).forEach(function (x, j) { P.set(t3[x], i * 9 + j * 3); M.set(nn[x], i * 9 + j * 3); }); });
+      var ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(P, 3)); ge.setAttribute('normal', new T.BufferAttribute(M, 3)); var m = new T.Mesh(ge, new T.MeshPhysicalMaterial({ color: tinte[k], roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: opaco || 0.7, depthWrite: false })); m.renderOrder = 4; m.name = seg > 0 ? 'lobo +' : 'lobo −'; G.add(m);
+    }); return G;
+  }
+  var SEGNI = [0x2b7fc4, 0xb8573a];
+  function molecola(T, G, M, k, nube) { if (!g.BSIMolVere) return null; var V = g.BSIMolVere.gruppo(T, M, { lettere: false, nube: nube !== false }); V.scale.setScalar(k); G.add(V); return V; }
+  /* le geometrie dei sistemi di Hückel, in ångström (lunghezze sperimentali arrotondate), nel piano xy; gli idrogeni puntano verso fuori */
+  function geometriaHuckel(sys, n) {
+    var C = [], leg = [], el = [], i, a = PI / 180, d; if (sys === 'LiH') return { el: ['Li', 'H'], x: [[-0.8, 0, 0], [0.8, 0, 0]], leg: [[0, 1, 1]], n: 2 };
+    if (sys === 'allile') { d = [1.39 * Math.sin(62 * a), 1.39 * Math.cos(62 * a)]; C = [[-d[0], -d[1] / 2, 0], [0, d[1] / 2, 0], [d[0], -d[1] / 2, 0]]; leg = [[0, 1, 1.5], [1, 2, 1.5]]; }
+    else if (sys === 'butadiene') { var b = 0.727, c = Math.cos(56.4 * a), s = Math.sin(56.4 * a); C = [[-b - 1.338 * c, -1.338 * s, 0], [-b, 0, 0], [b, 0, 0], [b + 1.338 * c, 1.338 * s, 0]]; leg = [[0, 1, 2], [1, 2, 1], [2, 3, 2]]; }
+    else { var l = { 3: 1.37, 4: 1.44, 6: 1.395 }[n] || 1.4, R = l / 2 / Math.sin(PI / n); for (i = 0; i < n; i++) { C.push([R * Math.cos(2 * PI * i / n + PI / 2), R * Math.sin(2 * PI * i / n + PI / 2), 0]); leg.push([i, (i + 1) % n, n === 4 ? (i % 2 ? 1 : 2) : 1.5]); } }
+    var X = C.slice(); el = C.map(function () { return 'C'; }); C.forEach(function (p, i) { var v = leg.filter(function (q) { return q[0] === i && q[1] < C.length || q[1] === i; }).map(function (q) { return C[q[0] === i ? q[1] : q[0]]; }).map(function (q) { var x = q[0] - p[0], y = q[1] - p[1], m = Math.hypot(x, y); return Math.atan2(y / m, x / m); }), D = v.length > 1 ? [Math.atan2(-Math.sin(v[0]) - Math.sin(v[1]), -Math.cos(v[0]) - Math.cos(v[1]))] : [v[0] + 2 * PI / 3, v[0] - 2 * PI / 3]; D.forEach(function (f) { leg.push([i, X.length, 1]); X.push([p[0] + 1.09 * Math.cos(f), p[1] + 1.09 * Math.sin(f), 0]); el.push('H'); }); });
+    return { el: el, x: X, leg: leg, n: C.length };
+  }
+  var A0 = 0.529177;
   /* una scena BSILab3D con intestazione */
   function scena(palco, L3, titolo, sotto, poi) {
     var largo = (g.innerWidth || 400) > 1000, S = new L3.Scena(palco, largo ? 0.66 : 1.05); palco.insertBefore(S.box, palco.firstChild); S.adatta(); S.ren.setClearColor(0x03060d, 1);
@@ -106,16 +129,13 @@
       },
       render: function (T, G, K, testi, st) {
         var e = Q().elemento(st.sym); if (!e) return { vista: 5 };
-        K.sfera(0.42, '#ef4444', [0, 0, 0], { ei: 0.4 });   /* nucleo */
-        var rvis = cl(e.rmp_a0 * 0.9, 1.1, 4.2);
-        K.sfera(rvis, '#38bdf8', [0, 0, 0], { wire: true, op: 0.3, doppio: true });   /* guscio al r_mp */
-        /* lobo angolare |Y|² come superficie di rivoluzione */
-        var A = Q().ANGOLARI[st.orb]; if (A) { var pts = []; for (var i = 0; i <= 40; i++) { var th = i / 40 * PI, rr = A.f(th) / A.f(A.max * PI / 180) * rvis * 0.9; pts.push(new T.Vector2(Math.sin(th) * rr, Math.cos(th) * rr)); }
-          var geoL = new T.LatheGeometry(pts, 96), fz = st.orb === 'px' || st.orb === 'dxz' ? function (p) { return Math.pow(Math.cos(p), 2); } : st.orb === 'dx2y2' ? function (p) { return Math.pow(Math.cos(2 * p), 2); } : null;
-          if (fz) { var PL = geoL.attributes.position; for (var iv = 0; iv < PL.count; iv++) { var kf = fz(Math.atan2(PL.getZ(iv), PL.getX(iv))); PL.setXYZ(iv, PL.getX(iv) * kf, PL.getY(iv) * kf, PL.getZ(iv) * kf); } geoL.computeVertexNormals(); }   /* la dipendenza da φ: cos²φ o cos²2φ */
-          var lathe = new T.Mesh(geoL, K.mat('#f5c451', { op: 0.45, ei: 0.35, doppio: true })); G.add(lathe); }
-        var et = testi.sprite(st.sym, '#ffffff', 0.6); et.position.set(0, 0, rvis + 0.6); G.add(et);
-        return { vista: rvis + 1.5, th: 0.9, ph: 1.0 };
+        K.sfera(0.1, '#f4d9a0', [0, 0, 0], { ei: 0.6 });   /* il nucleo: un punto, cento volte più grande del vero anche così */
+        var rvis = 1.25, kS = rvis / e.rmp_a0;
+        var gu = K.sfera(rvis, '#9fc4e8', [0, 0, 0], { op: 0.1, r: 0.05, ei: 0 }); gu.material.depthWrite = false; gu.renderOrder = 6; gu.castShadow = false; gu.userData.ombra = false;   /* guscio al r_mp */
+        /* l'orbitale di Slater vero: r^(n*−1)·e^(−ζr/n*)·Y, superficie che racchiude il 90 % della probabilità */
+        var Y = { s: function () { return 1; }, pz: function (x, y, z) { return z; }, px: function (x) { return x; }, dz2: function (x, y, z) { return 3 * z * z - 1; }, 'dx2y2': function (x, y) { return x * x - y * y; }, dxz: function (x, y, z) { return x * z; } }[st.orb] || function () { return 1; }, LS = lobi(T, function (x, y, z) { var q = Math.max(1e-6, Math.hypot(x, y, z)); return Math.pow(q, e.nStar - 1) * Math.exp(-e.zeta * q / e.nStar) * Y(x / q, y / q, z / q); }, e.rmp_a0 * 3.6, 44, 0.9, SEGNI, 0.62), rL = rvis * 2.6; if (LS) { LS.scale.setScalar(kS); G.add(LS); }
+        var et = testi.sprite(st.sym, '#ffffff', 0.6); et.position.set(0, 0, rL + 0.35); G.add(et);
+        return { vista: rL + 0.9, th: 0.9, ph: 1.0 };
       },
       report: function (st) {
         var e = Q().elemento(st.sym), a = Q().angolo(st.orb) || {};
@@ -142,15 +162,13 @@
       },
       render: function (T, G, K, testi, st) {
         var r = Q().huckel(Q().HUCKEL[st.sys]), n = r.n, orb = r.orbitali[st.orb] || r.orbitali[0], anello = Q().HUCKEL[st.sys].legami.length >= n;
-        var pos = []; for (var i = 0; i < n; i++) { var ang = i * 2 * PI / n, rad = n <= 2 ? 1.4 : n === 3 ? 2.0 : 2.4; pos.push(n === 2 ? [i * 2.4 - 1.2, 0, 0] : [Math.cos(ang) * rad, 0, Math.sin(ang) * rad]); }
-        Q().HUCKEL[st.sys].legami.forEach(function (l) { K.bastone(pos[l[0]], pos[l[1]], 0.07, '#64748b'); });
-        pos.forEach(function (p, i) { K.sfera(0.33, '#94a3b8', p, { ei: 0.1 }); var c = orb.coeff[i] || 0, sz = cl(Math.abs(c) * 2.2, 0.35, 1.2);
-          if (st.sys === 'LiH') K.sfera(sz * 0.8, c >= 0 ? '#38bdf8' : '#a855f7', p, { op: 0.6, ei: 0.3 });   /* σ da orbitali s: una sfera, non due lobi */
-          else {
-          K.sfera(sz * 0.5, c >= 0 ? '#38bdf8' : '#a855f7', [p[0], sz * 0.7, p[2]], { op: 0.8, ei: 0.3 });
-          K.sfera(sz * 0.5, c >= 0 ? '#a855f7' : '#38bdf8', [p[0], -sz * 0.7, p[2]], { op: 0.8, ei: 0.3 }); }
-          var et = testi.sprite((c >= 0 ? '+' : '−') + fmt(Math.abs(c), 2), '#e6f2ff', 0.3); et.position.set(p[0], sz * 0.7 + 0.5, p[2]); G.add(et); });
-        return { vista: (n <= 2 ? 2.2 : 2.6) + 2.2, th: -1.0, ph: 1.15 };
+        var M = geometriaHuckel(st.sys, n), k = 1.5, li = st.sys === 'LiH', ze = 1.625 / A0; molecola(T, G, M, k, false);
+        /* ψ = Σ cᵢ·φᵢ con orbitali di Slater: 2p_z del carbonio (ζ = 1,625); per LiH 2s del litio (ζ = 0,65) e 1s dell'idrogeno (ζ = 1) */
+        var psi = li ? function (x, y, z) { var a = Math.hypot(x - M.x[0][0], y, z) / A0, b = Math.hypot(x - M.x[1][0], y, z) / A0; return (orb.coeff[0] || 0) * 0.1967 * a * Math.exp(-0.65 * a) + (orb.coeff[1] || 0) * 0.5642 * Math.exp(-b); }
+          : function (x, y, z) { var s = 0; for (var i = 0; i < n; i++) { var p = M.x[i], c = orb.coeff[i]; if (c) s += c * Math.exp(-ze * Math.hypot(x - p[0], y - p[1], z)); } return s * z; };
+        var LB = lobi(T, psi, li ? 5 : 3.9, li ? 48 : 60, 0.8, SEGNI, 0.6); if (LB) { LB.scale.setScalar(k); G.add(LB); }
+        for (var i = 0; i < n; i++) { var c = orb.coeff[i] || 0, et = testi.sprite((c >= 0 ? '+' : '−') + fmt(Math.abs(c), 2), '#e6f2ff', 0.3), p = M.x[i], m0 = Math.hypot(p[0], p[1]) || 1; et.position.set(p[0] * k * (1 + 0.5 / m0), p[1] * k * (1 + 0.5 / m0), 1.9); G.add(et); }
+        return { vista: 5.2, th: -1.0, ph: 1.0 };
       },
       report: function (st) {
         var r = Q().huckel(Q().HUCKEL[st.sys]);
@@ -158,7 +176,7 @@
         return '<h4>' + r.nome + '</h4><div class="bsiIQ-grid"><div>' + t('centri', 'centres') + '<b>' + r.n + '</b></div><div>' + t('elettroni π', 'π electrons') + '<b>' + r.elettroni + '</b></div><div>E_π<b>' + r.elettroni + 'α ' + (r.Epi_coeffBeta >= 0 ? '+ ' : '− ') + fmt(Math.abs(r.Epi_coeffBeta), 3) + 'β</b></div>' + (r.deloc_coeffBeta != null ? '<div>E_deloc<b>' + fmt(r.deloc_coeffBeta, 3) + 'β</b></div>' : '') + '</div>' +
           '<table class="bsiIQ-tab"><tr><th>MO</th><th>E</th><th>occ</th><th>' + t('coefficienti (∑c² = 1)', 'coefficients (∑c² = 1)') + '</th></tr>' + righe + '</table>' +
           (r.note || []).map(function (x) { return '<div class="bsiIQ-box bsiIQ-vbt">' + x + '</div>'; }).join('') +
-          '<div class="bsiFX-nota">' + t('Metodo di Hückel: diagonalizzazione esatta (Jacobi) della matrice secolare, autovettori normalizzati.', 'Hückel method: exact (Jacobi) diagonalisation of the secular matrix, normalised eigenvectors.') + '</div>';
+          '<div class="bsiFX-nota">' + t('Metodo di Hückel: diagonalizzazione esatta (Jacobi) della matrice secolare, autovettori normalizzati. Le superfici racchiudono l\'80 % della probabilità di ψ = Σ cᵢφᵢ con orbitali di Slater, senza sovrapposizione nella norma; blu e rosso sono i due segni. Il ciclobutadiene è disegnato quadrato perché il metodo usa β uguali: quello vero è un rettangolo.', 'Hückel method: exact (Jacobi) diagonalisation of the secular matrix, normalised eigenvectors. Surfaces enclose 80 % of the probability of ψ = Σ cᵢφᵢ with Slater orbitals, neglecting overlap in the norm; blue and red are the two signs. Cyclobutadiene is drawn square because the method uses equal βs: the real one is a rectangle.') + '</div>';
       }
     });
   }
@@ -177,11 +195,11 @@
         sliders.appendChild(F.el('label', {}, [F.el('span', {}, [F.el('span', { testo: t('Soglia ΔE (σ e π)', 'Threshold ΔE (σ and π)') }), val]), rng]));
       },
       render: function (T, G, K, testi, st) {
-        var m = Q().MOLECOLE[st.mol]; K.sfera(0.7, '#8b5cf6', [0, 0, 0], { ei: 0.2 }); var et = testi.sprite(m.centrale, '#fff', 0.5); et.position.set(0, 0, 0.95); G.add(et);
-        var dirs = geometriaSALC(m), i = 0;
-        m.leganti.forEach(function (lig) { for (var k = 0; k < lig.n; k++) { var dconf = dirs[i++] || [0, 0, 2.6]; var p = [dconf[0], dconf[1], dconf[2]]; K.bastone([0, 0, 0], p, 0.06, '#334155'); K.sfera(0.46, lig.el === 'O' ? '#ef4444' : lig.el === 'F' ? '#22c55e' : '#a3e635', p, { ei: 0.2 }); } });
-        solitariSALC(m).forEach(function (d) { var cone = new T.Mesh(new T.ConeGeometry(0.7, 2.0, 24), K.mat('#facc15', { op: 0.4, ei: 0.2 })); cone.position.set(d[0] * 1.3, d[1] * 1.3, d[2] * 1.3); cone.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-d[0], -d[1], -d[2])); G.add(cone); });
-        return { vista: 4.4, th: 0.7, ph: 1.05 };
+        var m = Q().MOLECOLE[st.mol], dirs = geometriaSALC(m), i = 0, M = { el: [m.centrale], x: [[0, 0, 0]], leg: [] }, k = 1.45;
+        m.leganti.forEach(function (lig) { for (var j = 0; j < lig.n; j++) { var d = dirs[i++] || [0, 0, 1], l = Math.hypot(d[0], d[1], d[2]), L = LUNGHEZZE[m.centrale + lig.el] || 1.9; M.leg.push([0, M.el.length, lig.el === 'O' ? 2 : 1]); M.el.push(lig.el); M.x.push([d[0] / l * L, d[1] / l * L, d[2] / l * L]); } });
+        solitariSALC(m).forEach(function (d) { M.el.push('E'); M.x.push([d[0] * 1.25, d[1] * 1.25, d[2] * 1.25]); }); molecola(T, G, M, k);
+        var et = testi.sprite(m.centrale, '#fff', 0.42); et.position.set(0, 0, 0.05); G.add(et);
+        return { vista: 6.2, th: 0.7, ph: 1.05 };
       },
       report: function (st) {
         var r = Q().salc(st.mol, st.cut, st.cut);
@@ -189,10 +207,12 @@
         return '<h4>' + r.formula + ' — ' + F.tt(r.vsepr) + '</h4><div class="bsiIQ-grid"><div>' + t('n. sterico', 'steric no.') + '<b>' + r.sterico + '</b></div><div>' + t('ibridazione', 'hybridisation') + '<b>' + r.ibr + '</b></div><div>' + t('doppietti sol.', 'lone pairs') + '<b>' + r.solitari + '</b></div><div>OA totali<b>' + r.oaTot + '</b></div><div>' + t('interazioni σ', 'σ interactions') + '<b>' + r.attiveSigma + '</b></div><div>' + t('interazioni π', 'π interactions') + '<b>' + r.attivePi + '</b></div></div>' +
           '<div class="bsiIQ-eq">soglia ΔE ≤ ' + r.cutS + ' eV → OL ≈ ' + r.OL + ', AL ≈ ' + r.AL + ', non-legame ≈ ' + r.NL + '</div>' +
           '<table class="bsiIQ-tab"><tr><th>' + t('coppia di orbitali', 'orbital pair') + '</th><th>ΔE (eV)</th><th>σ</th><th>π</th></tr>' + righe + '</table>' +
-          '<div class="bsiFX-nota">' + t('Energie orbitali di valenza da letteratura (ordini di grandezza). Il conteggio OL/AL/non-legame è un MODELLO didattico: conta le interazioni sotto soglia; i numeri esatti di un testo possono differire.', 'Valence orbital energies from the literature (orders of magnitude). The bonding/antibonding/non-bonding count is a teaching MODEL: it counts interactions below the threshold; a textbook\'s exact figures may differ.') + '</div>';
+          '<div class="bsiFX-nota">' + t('Energie orbitali di valenza da letteratura (ordini di grandezza). Il conteggio OL/AL/non-legame è un MODELLO didattico: conta le interazioni sotto soglia; i lobi verdi dei doppietti solitari sono schematici; i numeri esatti di un testo possono differire.', 'Valence orbital energies from the literature (orders of magnitude). The bonding/antibonding/non-bonding count is a teaching MODEL: it counts interactions below the threshold; the green lone-pair lobes are schematic; a textbook\'s exact figures may differ.') + '</div>';
       }
     });
   }
+  /* lunghezze di legame sperimentali arrotondate, in ångström */
+  var LUNGHEZZE = { XeO: 1.70, XeF: 1.92, IO: 1.72, IF: 1.82, SF: 1.60, BrF: 1.77, SO: 1.43, II: 2.92, FeCl: 2.19, MnF: 2.10, IrCl: 2.33, NiN: 2.13, 'Ni(CN': 1.86, 'Pd(CN': 2.00, 'Ni(CO': 1.84, 'Ag(CN': 2.06 };
   /* i doppietti solitari (versori): equatoriali nella bipiramide trigonale, opposti nell'ottaedro */
   function solitariSALC(m) {
     var r3 = Math.sqrt(3) / 2;
@@ -221,10 +241,12 @@
         Object.keys(Q().COMPLESSI).forEach(function (k) { chip(scelte, Q().complesso(k).formula, k === api.stato.key, function () { api.stato.key = k; ric(); }); });
       },
       render: function (T, G, K, testi, st) {
-        var c = Q().complesso(st.key); K.sfera(0.72, '#f59e0b', [0, 0, 0], { me: 0.5, ei: 0.25 }); var et = testi.sprite(c.metallo, '#fff', 0.5); et.position.set(0, 0, 1.0); G.add(et);
-        var dirs = geometriaComplesso(c.geom);
-        dirs.forEach(function (d) { var n = Math.hypot(d[0], d[1], d[2]) || 1, p = [d[0] / n * 2.8, d[1] / n * 2.8, d[2] / n * 2.8]; K.bastone([0, 0, 0], p, 0.07, '#334155'); K.sfera(0.46, '#38bdf8', p, { ei: 0.2 }); });
-        return { vista: 4.4, th: 0.9, ph: 1.1 };
+        var c = Q().complesso(st.key), sy = c.metallo.replace(/[^A-Za-z]/g, ''), lg = c.leg.replace(/[⁻⁺]/g, ''), due = lg === 'CN' || lg === 'CO', nh = lg === 'NH₃', L = LUNGHEZZE[due ? sy + '(' + lg : sy + (nh ? 'N' : lg)] || 2.1, k = due ? 1.05 : 1.2, M = { el: [sy], x: [[0, 0, 0]], leg: [] };
+        geometriaComplesso(c.geom).forEach(function (d, j) { var n = Math.hypot(d[0], d[1], d[2]), u = d.map(function (v) { return v / n; }), i0 = M.el.length, a = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], e = [u[1] * a[2] - u[2] * a[1], u[2] * a[0] - u[0] * a[2], u[0] * a[1] - u[1] * a[0]], le = Math.hypot(e[0], e[1], e[2]); e = e.map(function (v) { return v / le; }); var h = [u[1] * e[2] - u[2] * e[1], u[2] * e[0] - u[0] * e[2], u[0] * e[1] - u[1] * e[0]];
+          M.el.push(due ? 'C' : nh ? 'N' : lg); M.x.push(u.map(function (v) { return v * L; })); M.leg.push([0, i0, 1]); if (due) { M.el.push(lg === 'CN' ? 'N' : 'O'); M.x.push(u.map(function (v) { return v * (L + 1.15); })); M.leg.push([i0, i0 + 1, 3]); }
+          if (nh) for (var q = 0; q < 3; q++) { var f = q * 2 * PI / 3 + j * 0.5, cx = 0.354, sx = 0.947; M.el.push('H'); M.x.push([0, 1, 2].map(function (z) { return u[z] * (L + cx * 1.02) + (e[z] * Math.cos(f) + h[z] * Math.sin(f)) * sx * 1.02; })); M.leg.push([i0, M.el.length - 1, 1]); } });
+        molecola(T, G, M, k); var et = testi.sprite(c.metallo, '#fff', 0.42); et.position.set(0, 0, 0.05); G.add(et);
+        return { vista: due ? 5.6 : nh ? 6.2 : 6.4, th: 0.9, ph: 1.1 };
       },
       report: function (st) {
         var c = Q().complesso(st.key);

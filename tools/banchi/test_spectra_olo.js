@@ -155,7 +155,7 @@ function vicino(d, x, y, tol) { vero(d + ' (' + (typeof x === 'number' ? x.toPre
     vero('cambiando tipo (IR) e scrivendo una traccia, lo spettro e i passaggi si rifanno (' + r.traccia + ')', r.ir >= 5 && /1715 cm⁻¹/.test(r.traccia) && /2950 cm⁻¹/.test(r.traccia));
     vero('traccia di massa: due picchi, due passaggi (' + r.ms + ')', r.ms === 2);
     vero('toccando il picco 43 si sceglie il suo passaggio e Spectra lo dice (' + r.tocco + ')', /m\/z 43/.test(r.tocco || '') && /m\/z 43/.test(r.detto));
-    vero('universo: Marte con i suoi passaggi, nella scena 3D (' + r.marte + ')', /^Marte 6$/.test(r.marte) && r.canvas3d);
+    vero('universo: Marte con i suoi passaggi, nella scena 3D (' + r.marte + ')', /^Marte 7$/.test(r.marte) && r.canvas3d);
     att('matematica: zeri −√3, 0, √3 e punti stazionari ±1', 'funzione -1.732,0.000,1.732 -1.000,1.000', r.mat);
     vero('matematica: i passaggi dell\'assistente (' + r.matPassi + ')', r.matPassi >= 8);
     att('fisica: la traiettoria del proiettile, gittata 35,31 m', 'proiettile 35.31', r.proj);

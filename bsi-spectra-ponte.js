@@ -159,12 +159,14 @@
     if (a === 'focus') return Motore.setCameraFocus(p.pos, p.target);
     return { ok: false, errore: 'azione non ammessa: ' + a };
   }
+  var fila = Promise.resolve();
   function ricevi(ev) {
     var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (!m || typeof m !== 'object') return;
     annota('ricevuto', m.channel);
     if (m.channel === 'SPECTRA_3D_BRIDGE') {
-      esegui(m.payload).then(function (r) { annota('eseguito', r); try { D.dispatchEvent(new CustomEvent('bsi-spectra-3d', { detail: { comando: m.payload, esito: r } })); } catch (e) { } setTimeout(function () { telemetria(true); }, 300); });
+      /* v365: in fila. «load» può durare secondi: un comando arrivato intanto agirebbe sulla scena vecchia, o finirebbe prima */
+      fila = fila.then(function () { return esegui(m.payload); }).catch(function (e) { return { ok: false, errore: String(e && e.message || e) }; }).then(function (r) { annota('eseguito', r); try { D.dispatchEvent(new CustomEvent('bsi-spectra-3d', { detail: { comando: m.payload, esito: r } })); } catch (e) { } setTimeout(function () { telemetria(true); }, 300); });
     } else if (m.channel === 'SPECTRA_EMBODIMENT') {
       try { D.dispatchEvent(new CustomEvent('bsi-spectra-embodiment', { detail: m.payload || {} })); } catch (e) { }
     } else if (m.channel === 'SPECTRA_RESPONSE' || m.channel === 'SPECTRA_ERROR' || m.channel === 'SPECTRA_CONFIRMED') {

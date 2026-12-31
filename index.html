@@ -846,7 +846,7 @@ input::placeholder, textarea::placeholder { color: #888888; }
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
    leggeva un numero vecchio di mesi. Ora e' la stessa versione della cache
    (sw.js), e va cambiata insieme a quella ad ogni pubblicazione. */
-window.BSI_APP_VERSION='bsi-v364';
+window.BSI_APP_VERSION='bsi-v365';
 /* Il distintivo accanto al nome diceva «v13l»: una stringa scritta a mano
    nell'HTML e rimasta ferma mentre l'applicazione arrivava alla v195. Era la
    cosa piu' visibile della pagina, e la piu' vecchia. Ora lo riempie il
@@ -11071,105 +11071,70 @@ window.showEl=function(el){
   setTimeout(function(){_drawAtom(el);},50);
 };
 
+/* v365: niente orbite. La nube è la densità elettronica calcolata con gli orbitali di Slater, R(r) ∝ r^(n*−1)·e^(−ζr/n*),
+   una per gruppo, con le cariche efficaci delle sue regole (Phys. Rev. 36, 57, 1930); qui è mediata su tutte le direzioni.
+   Il bagliore è la somma della densità lungo la linea di vista; i punti sono possibili esiti di una misura di posizione. */
+function _gruppiSlater(Z){
+  var NS=[0,1,2,3,3.7,4,4.2,4.3],ord=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]],cap=[2,6,10,14],G={},rem=Z,i,n;
+  function agg(n,l,e){var k=n*10+(l<2?0:l);G[k]=G[k]||{n:n,l:l<2?0:l,e:0};G[k].e+=e;}
+  for(i=0;i<ord.length&&rem>0;i++){var q=Math.min(rem,cap[ord[i][1]]);rem-=q;agg(ord[i][0],ord[i][1],q);}
+  /* le configurazioni osservate che non seguono il riempimento regolare (Cr, Cu, Pd, Ce…) */
+  var SH=_getShells(Z);[0,1,2,3,4,5,6].forEach(function(g){var ne=SH[g]||0;n=g+1;var S=Object.keys(G).filter(function(k){return G[k].n===n;}),d=ne-S.reduce(function(a,k){return a+G[k].e;},0);if(!d)return;var k=S.sort(function(a,b){return b-a;})[0];if(d>0&&G[k].l===0&&G[k].e>=8)agg(n,2,d);else G[k].e+=d;});
+  var L=Object.keys(G).map(function(k){return G[k];}).filter(function(o){return o.e>0;}).sort(function(a,b){return a.n-b.n||a.l-b.l;});
+  L.forEach(function(o,i){var s=(o.e-1)*(o.n===1?0.3:0.35);for(var j=0;j<i;j++){var p=L[j];s+=p.e*(o.l>=2||p.n<o.n-1?1:p.n===o.n?0.35:0.85);}o.nS=NS[o.n];o.zeta=Math.max(0.3,Z-s);o.k=o.zeta/o.nS;});
+  return L;
+}
+window._bsiAtomoSlater=_gruppiSlater;
 function _drawAtom(el){
-  var container=document.getElementById('el-detail');
-  if(!container)return;
-
-  // Create or reuse canvas
-  var cv=document.getElementById('atomAnimCanvas');
-  if(!cv){
-    cv=document.createElement('canvas');
-    cv.id='atomAnimCanvas';
-    cv.width=320; cv.height=220;
-    cv.style.cssText='display:block;margin:14px auto 0;border-radius:12px;background:#f8fcf8;border:1px solid #1a3050;';
-    container.appendChild(cv);
+  var container=document.getElementById('el-detail'); if(!container)return;
+  var EN=!!(window.BSILang&&BSILang.isEn&&BSILang.isEn()),Z=el[0],A0=52.9177,G=_gruppiSlater(Z),cv=document.getElementById('atomAnimCanvas');
+  if(!cv){ cv=document.createElement('canvas'); cv.id='atomAnimCanvas'; container.appendChild(cv); }
+  var W=720,HN=560,HG=210,H=HN+HG; cv.width=W; cv.height=H; cv.setAttribute('role','img');
+  cv.setAttribute('aria-label',(EN?'Computed electron density of ':'Densità elettronica calcolata di ')+el[1]);
+  cv.style.cssText='display:block;margin:14px auto 0;border-radius:14px;background:#03060d;width:100%;max-width:440px;height:auto;';
+  var x=cv.getContext('2d'); if(!x)return; if(cv._animId)cancelAnimationFrame(cv._animId);
+  var TINTE=[0,[255,214,150],[120,190,255],[120,240,205],[255,150,120],[205,160,255],[250,225,110],[255,130,190]];
+  /* griglia logaritmica in r (a₀): probabilità radiale di ogni gruppo, normalizzata al numero dei suoi elettroni */
+  var NR=420,r=[],lr0=Math.log(0.002),lr1=Math.log(60),dl=(lr1-lr0)/(NR-1),i,b;
+  for(i=0;i<NR;i++)r.push(Math.exp(lr0+dl*i));
+  G.forEach(function(o){var t=0;o.D=r.map(function(q){return Math.exp(2*o.nS*Math.log(o.k*q)-2*o.k*q);});o.D.forEach(function(v,i){t+=v*r[i]*dl;});o.D=o.D.map(function(v){return v*o.e/t;});o.rm=o.nS/o.k;var c=0;o.cum=o.D.map(function(v,i){c+=v*r[i]*dl;return c/o.e;});});
+  var fuori=0; for(i=0;i<NR;i++){var c=G.reduce(function(a,o){return a+o.cum[i]*o.e;},0);if(c<Z-Math.min(0.12,Z*0.06))fuori=r[i];}
+  var px=(HN*0.46)/fuori,cx=W/2,cy=HN/2;
+  /* densità di colonna ∫ρ dz a distanza b dal nucleo */
+  var NB=300,col=[];
+  for(b=0;b<NB;b++){var bb=(b+0.35)/px*(HN*0.72/NB),R=0,V=0,B=0,TT=0;G.forEach(function(o){var a=0;for(var k=0;k<70;k++){var u=(k+0.5)/70,z=fuori*1.6*u*u,dz=fuori*1.6*2*u/70,q=Math.hypot(bb,z),p=(Math.log(q)-lr0)/dl,i0=Math.max(0,Math.min(NR-2,Math.floor(p)));a+=2*dz*(o.D[i0]+(o.D[i0+1]-o.D[i0])*(p-i0))/(4*Math.PI*q*q);}var c=TINTE[o.n];R+=a*c[0];V+=a*c[1];B+=a*c[2];TT+=a;});col.push([TT,R/TT,V/TT,B/TT]);}
+  var basso=Math.log(col[Math.floor(NB*0.80)][0]),alto=Math.log(col[0][0]);
+  var fondo=document.createElement('canvas');fondo.width=W;fondo.height=HN;var fx=fondo.getContext('2d'),im=fx.createImageData(W,HN),k=0;
+  for(var yy=0;yy<HN;yy++)for(var xx=0;xx<W;xx++){var d=Math.hypot(xx-cx,yy-cy)*NB/(HN*0.72),i1=Math.min(NB-2,Math.floor(d)),f=Math.min(1,d-i1),c1=col[i1],c2=col[i1+1],v=Math.max(0,Math.min(1,(Math.log(c1[0])*(1-f)+Math.log(c2[0])*f-basso)/(alto-basso)));v=v*v*(0.55+0.75*v);var bi=Math.max(0,v-0.75)*2.2,gr=(((xx*73+yy*151)%7)-3)*0.35;for(var h=1;h<4;h++){var t0=(c1[h]*(1-f)+c2[h]*f)*v;im.data[k++]=Math.min(255,3+h*2+t0+(255-t0)*Math.min(1,bi)+gr);}im.data[k++]=255;}
+  fx.putImageData(im,0,0);
+  /* punti estratti dalla stessa densità */
+  var P=[],seme=7;function ca(){seme=(seme*16807)%2147483647;return seme/2147483647;}
+  function punto(){var u=ca()*Z,o=G[G.length-1];for(var i=0;i<G.length;i++){if(u<G[i].e){o=G[i];break;}u-=G[i].e;}var q=ca(),lo=0,hi=NR-1;while(lo<hi){var m=(lo+hi)>>1;if(o.cum[m]<q)lo=m+1;else hi=m;}var ct=2*ca()-1,st=Math.sqrt(1-ct*ct),a=2*Math.PI*ca(),R=r[lo]*px;return [R*st*Math.cos(a),R*ct,R*st*Math.sin(a),o.n,ca()];}
+  for(i=0;i<1500;i++)P.push(punto());
+  /* grafico: probabilità di trovare un elettrone a distanza r, asse logaritmico */
+  var gx0=34,gx1=W-22,gy0=HN+34,gy1=H-34,p0=Math.log(0.004),p1=Math.log(Math.max(12,fuori*1.6)),X=function(q){return gx0+(Math.log(q)-p0)/(p1-p0)*(gx1-gx0);},tot=r.map(function(q,i){return G.reduce(function(a,o){return a+o.D[i]*q;},0);}),mx=Math.max.apply(null,tot),Y=function(v){return gy1-(gy1-gy0)*v/mx;};
+  var graf=document.createElement('canvas');graf.width=W;graf.height=HG;(function(){var c=graf.getContext('2d');c.translate(0,-HN);c.fillStyle='#060b16';c.fillRect(0,HN,W,HG);
+    G.forEach(function(o){var t=TINTE[o.n];c.beginPath();c.moveTo(gx0,gy1);r.forEach(function(q,i){if(Math.log(q)>=p0&&Math.log(q)<=p1)c.lineTo(X(q),Y(o.D[i]*q));});c.lineTo(gx1,gy1);c.closePath();c.fillStyle='rgba('+t+',.28)';c.fill();c.strokeStyle='rgba('+t+',.9)';c.lineWidth=2;c.stroke();});
+    c.beginPath();var primo=true;r.forEach(function(q,i){if(Math.log(q)<p0||Math.log(q)>p1)return;c[primo?'moveTo':'lineTo'](X(q),Y(tot[i]));primo=false;});c.strokeStyle='#fff';c.lineWidth=2.4;c.stroke();
+    c.fillStyle='#b9c7da';c.font='17px sans-serif';c.textAlign='center';[0.5,1,5,10,50,100,500].forEach(function(p){var q=p/A0;if(Math.log(q)<p0||Math.log(q)>p1)return;c.fillRect(X(q),gy1,1.5,6);c.fillText(String(p).replace('.',EN?'.':','),X(q),gy1+24);});
+    c.textAlign='left';c.fillText(EN?'electrons at distance r (pm, log scale)':'elettroni a distanza r (pm, scala logaritmica)',gx0,HN+22);})();
+  var gusci={};G.forEach(function(o){var q=gusci[o.n]=gusci[o.n]||{e:0,m:0};q.e+=o.e;q.m+=o.e*o.rm;});
+  var passo=[1,2,5,10,20,50,100,200].filter(function(p){return p/A0*px<W*0.22;}).pop()||1,fermo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,prima=0;
+  function draw(ora){
+    if(!cv.isConnected)return; cv._animId=fermo?0:requestAnimationFrame(draw);
+    if(ora&&ora-prima<30)return; prima=ora||0; if(cv.offsetParent===null&&!fermo)return; t+=0.006;
+    x.globalCompositeOperation='source-over';x.drawImage(fondo,0,0);x.globalCompositeOperation='lighter';
+    if(!fermo)for(var q=0;q<14;q++){var nuovo=punto();nuovo[5]=1;P[Math.floor(ca()*P.length)]=nuovo;}
+    var c=Math.cos(t),s=Math.sin(t);
+    P.forEach(function(p){var X1=p[0]*c+p[2]*s,Z1=-p[0]*s+p[2]*c,Y1=p[1]*0.94-Z1*0.34,pr=1/(1-(p[1]*0.34+Z1*0.94)/(HN*2.4)),T=TINTE[p[3]],a=0.34+(p[5]||0)*0.6;if(p[5])p[5]*=0.93;var g=(p[5]>0.1?2.6:1.5)*pr;x.fillStyle='rgba('+T+','+a.toFixed(2)+')';x.fillRect(cx+X1*pr-g/2,cy-Y1*pr-g/2,g,g);});
+    x.globalCompositeOperation='source-over';x.drawImage(graf,0,HN);
+    x.fillStyle='#fff';x.textAlign='left';x.font='bold 30px sans-serif';x.fillText(el[1],20,42);x.font='17px sans-serif';x.fillStyle='#b9c7da';x.fillText('Z = '+Z+(el[8]?'  ·  '+el[8]:''),20,68);
+    Object.keys(gusci).forEach(function(n,i){var T=TINTE[n];x.fillStyle='rgb('+T+')';x.fillRect(20,90+i*25,12,12);x.fillStyle='#dfe8f5';x.fillText('n = '+n+'  '+gusci[n].e+' e⁻',40,102+i*25);});
+    var lb=passo/A0*px;x.fillStyle='#fff';x.fillRect(W-24-lb,HN-30,lb,3);x.textAlign='right';x.fillText(passo+' pm',W-24,HN-40);
   }
-  var ctx=cv.getContext('2d');if(!ctx)return;
-
-  // Parse electron configuration
-  var config=el[8]||''; // config_short field
-  var Z=el[0];
-  var cat=el[6];
-
-  // Shell distribution: use simple Bohr model
-  var shells=_getShells(Z);
-
-  // Colors per category
-  var catCols=['','#c62828','#e65100','#0277bd','#6a1b9a','#4e342e','#33691e','#00838f','#bf360c','#546e7a'];
-  var elemCol=catCols[cat]||'#0d1522';
-
-  var t=0,animId;
-  if(cv._animId)cancelAnimationFrame(cv._animId);
-
-  function draw(){
-    t+=0.018;
-    var W=cv.width,H=cv.height,cx=W/2,cy=H/2;
-
-    // Background
-    ctx.fillStyle='#f8fcf8'; ctx.fillRect(0,0,W,H);
-
-    // Nucleus glow
-    var nucR=Math.min(12,6+shells.length*1.5);
-    var ng=ctx.createRadialGradient(cx,cy,0,cx,cy,nucR*3);
-    ng.addColorStop(0,elemCol+'cc'); ng.addColorStop(0.5,elemCol+'44'); ng.addColorStop(1,'transparent');
-    ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(cx,cy,nucR*3,0,Math.PI*2); ctx.fill();
-
-    // Nucleus
-    ctx.fillStyle=elemCol;
-    ctx.beginPath(); ctx.arc(cx,cy,nucR,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='white'; ctx.font='bold '+Math.round(nucR*0.8)+'px monospace';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(el[1],cx,cy);
-
-    // Shells
-    shells.forEach(function(ne,s){
-      var r=32+s*Math.min(32,68/Math.max(1,shells.length-1));
-      if(r>Math.min(W,H)/2-10)return;
-
-      // Orbit ellipse (perspective)
-      var rx2=r, ry2=r*0.35;
-      var tiltAngle=s*0.3+0.2;
-
-      // Draw orbit
-      ctx.strokeStyle=elemCol+'33';
-      ctx.lineWidth=1; ctx.setLineDash([4,4]);
-      ctx.beginPath(); ctx.ellipse(cx,cy,rx2,ry2,tiltAngle,0,Math.PI*2); ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Electrons on orbit
-      for(var e=0;e<ne;e++){
-        var angle=t*(1.8/(s+1))+(2*Math.PI*e/ne);
-        var ex2=cx+rx2*Math.cos(angle)*Math.cos(tiltAngle)-ry2*Math.sin(angle)*Math.sin(tiltAngle);
-        var ey2=cy+rx2*Math.cos(angle)*Math.sin(tiltAngle)+ry2*Math.sin(angle)*Math.cos(tiltAngle);
-        var zDepth=Math.sin(angle);
-
-        // Glow
-        var eg=ctx.createRadialGradient(ex2,ey2,0,ex2,ey2,8);
-        eg.addColorStop(0,'rgba(2,119,189,0.6)'); eg.addColorStop(1,'transparent');
-        ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex2,ey2,8,0,Math.PI*2); ctx.fill();
-
-        // Electron
-        var eSize=4+zDepth*1.5;
-        ctx.fillStyle='#0277bd';
-        ctx.beginPath(); ctx.arc(ex2,ey2,Math.max(2,eSize),0,Math.PI*2); ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,0.7)';
-        ctx.beginPath(); ctx.arc(ex2-1,ey2-1,Math.max(0.8,eSize*0.35),0,Math.PI*2); ctx.fill();
-      }
-
-      // Shell label
-      var lx=cx+rx2+4, ly=cy-ry2-4;
-      ctx.fillStyle=elemCol+'cc'; ctx.font='9px monospace'; ctx.textAlign='left';
-      ctx.fillText('n='+(s+1)+' ('+ne+'e⁻)',lx,ly);
-    });
-
-    // Bottom info
-    ctx.textAlign='center'; ctx.textBaseline='bottom';
-    ctx.fillStyle='#555'; ctx.font='9px monospace';
-    ctx.fillText('Z='+Z+'  '+config+'  Massa='+el[3].toFixed(3)+' u',cx,H-4);
-
-    cv._animId=requestAnimationFrame(draw);
-  }
-  cv._animId=requestAnimationFrame(draw);
+  var nota=document.getElementById('atomAnimNota');if(!nota){nota=document.createElement('div');nota.id='atomAnimNota';nota.style.cssText='max-width:440px;margin:8px auto 0;font-size:13px;line-height:1.5;opacity:.85;';cv.insertAdjacentElement('afterend',nota);}
+  nota.textContent=EN?'Electrons do not travel on orbits: this is their computed density, with Slater’s rules. Each dot is a possible outcome of a position measurement. Averaged over all directions, without relativistic effects: for heavy elements the sizes are only indicative.':'Gli elettroni non girano su orbite: questa è la loro densità, calcolata con le regole di Slater. Ogni punto è un possibile esito di una misura di posizione. È mediata su tutte le direzioni e senza effetti relativistici: per gli elementi pesanti le dimensioni sono solo indicative.';
+  draw(0);
 }
 
 function _getShells(Z){
@@ -11626,247 +11591,35 @@ if(typeof AA_DATA!=='undefined') AA_DATA=AA_DATA.concat(_moreAA);
 if(typeof runCh3D==='undefined')return;
 
 window.runCh3D=function(cv,subs,isR,ac){
-  // Resize canvas for better quality
-  cv.width=320; cv.height=300;
-  var W=cv.width, H=cv.height;
-  var ctx=cv.getContext('2d');if(!ctx)return;
-  cv.style.width='100%'; cv.style.maxWidth='320px'; cv.style.height='auto';
-
-  // State
-  var rotX=0.35, rotY=0.1, autoY=0.008, dragging=false, lastX=0, lastY=0;
-  var arrowAngle=0, hovered=-1, time=0;
-
-  // Regular tetrahedron vertices (perfect)
-  var V0=[
-    [0, 1, 0],
-    [0.9428, -0.3333, 0],
-    [-0.4714, -0.3333, isR?0.8165:-0.8165],
-    [-0.4714, -0.3333, isR?-0.8165:0.8165]
-  ];
-
-  // Sphere colors: R/G/B/Y distinct and beautiful
-  var SCOLS=['#e53935','#06b394','#1e88e5','#fb8c00'];
-  var SLABELS=['1','2','3','4'];
-
-  // 3D rotation
-  function rotVec(v,rx,ry){
-    var y1=v[1]*Math.cos(rx)-v[2]*Math.sin(rx);
-    var z1=v[1]*Math.sin(rx)+v[2]*Math.cos(rx);
-    var x2=v[0]*Math.cos(ry)+z1*Math.sin(ry);
-    var z2=-v[0]*Math.sin(ry)+z1*Math.cos(ry);
-    return[x2,y1,z2];
+  /* v365: il carbonio stereogenico con atomi e nube veri; la freccia 1→2→3 sta nello spazio, quindi dal lato sbagliato si legge al contrario, come nella realtà */
+  var W=340,H=300,dpr=Math.max(1,Math.min(2,window.BSIRisoluzione&&BSIRisoluzione.dpr?BSIRisoluzione.dpr():1.5)),ctx=cv.getContext('2d');if(!ctx)return;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width='100%';cv.style.height='auto';cv.style.background='#070b13';cv.style.touchAction='pan-y';
+  var EN=!!(window.BSILang&&BSILang.isEn&&BSILang.isEn()),id='ch3d'+(window._ch3dN=(window._ch3dN||0)+1);
+  var TINTE=[0xc22f2c,0x0b9a7c,0x1f74c4,0xd9780f],z3=isR?0.8165:-0.8165,V0=[[0,1,0],[0.9428,-0.3333,0],[-0.4714,-0.3333,z3],[-0.4714,-0.3333,-z3]],LUN=1.53;
+  cv.setAttribute('role','img');cv.setAttribute('aria-label',(EN?'Stereocentre with configuration ':'Centro stereogenico di configurazione ')+(isR?'R':'S'));
+  /* si parte guardando dal lato opposto alla priorità 4, il lato da cui si assegna R o S */
+  var d4=V0[3],q=[Math.atan2(-d4[1],Math.hypot(d4[0],d4[2])),Math.atan2(d4[0],-d4[2])],rx=q[0],ry=q[1],drag=false,lx=0,ly=0,t=0,prima=0,M={el:['C','Me','Me','Me','Me'],leg:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],colore:[null].concat(TINTE)};
+  function giu(e){drag=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId);}catch(x){}}
+  function muovi(e){if(!drag)return;ry+=(e.clientX-lx)*0.012;rx=Math.max(-1.5,Math.min(1.5,rx+(e.clientY-ly)*0.012));lx=e.clientX;ly=e.clientY;}
+  cv.addEventListener('pointerdown',giu);cv.addEventListener('pointermove',muovi);['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false;});});
+  function R(v,a,b){var x=v[0]*Math.cos(b)+v[2]*Math.sin(b),z=-v[0]*Math.sin(b)+v[2]*Math.cos(b);return[x,v[1]*Math.cos(a)-z*Math.sin(a),v[1]*Math.sin(a)+z*Math.cos(a)];}
+  var fermo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(ora){
+    if(!cv.isConnected&&t>0)return;requestAnimationFrame(frame);if(cv.offsetParent===null||(ora&&ora-prima<32))return;prima=ora||0;t+=0.016;
+    var a=rx,b=ry+(drag||fermo?0:Math.sin(t*0.5)*0.55),P=[[0,0,0]].concat(V0.map(function(v){return R(v.map(function(c){return c*LUN;}),a,b);})),sc=44,X=function(p){return W/2+p[0]*sc*350/(350-p[2]*sc);},Y=function(p){return H/2-p[1]*sc*350/(350-p[2]*sc);};
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0a1220';ctx.fillRect(0,0,W,H);
+    var ok=window.BSIMolVere&&BSIMolVere.tela(id,ctx,W,H,M,P,sc);
+    if(!ok){P.map(function(p,i){return[p,i];}).sort(function(u,v){return u[0][2]-v[0][2];}).forEach(function(o){ctx.strokeStyle='#93a4bb';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(X(o[0]),Y(o[0]));ctx.stroke();ctx.fillStyle=o[1]?'#'+('00000'+TINTE[o[1]-1].toString(16)).slice(-6):'#333';ctx.beginPath();ctx.arc(X(o[0]),Y(o[0]),16,0,7);ctx.fill();});}
+    /* la freccia: cerchio per 1, 2, 3 nel loro piano, percorso nel verso 1→2→3 */
+    var c=[0,1,2].map(function(k){return(V0[0][k]+V0[1][k]+V0[2][k])/3;}),u=[0,1,2].map(function(k){return V0[0][k]-c[k];}),w=[0,1,2].map(function(k){return V0[1][k]-c[k];}),r2=u[0]*u[0]+u[1]*u[1]+u[2]*u[2],p0=(u[0]*w[0]+u[1]*w[1]+u[2]*w[2])/r2;w=w.map(function(v,k){return v-p0*u[k];});var lw=Math.sqrt((w[0]*w[0]+w[1]*w[1]+w[2]*w[2])/r2);w=w.map(function(v){return v/lw;});
+    var pt=function(f){return R([0,1,2].map(function(k){return(c[k]*1.25+0.6*(u[k]*Math.cos(f)+w[k]*Math.sin(f)))*LUN;}),a,b);},fine=0.35+3.75*Math.min(1,(t*0.35)%1.35),n=40;
+    ctx.lineCap='round';ctx.lineWidth=3.5;ctx.strokeStyle='#ffe08a';ctx.shadowColor='#ffb020';ctx.shadowBlur=8;ctx.beginPath();for(var i=0;i<=n;i++){var g=pt(0.35+(fine-0.35)*i/n);ctx[i?'lineTo':'moveTo'](X(g),Y(g));}ctx.stroke();
+    var e1=pt(fine),e0=pt(fine-0.12),an=Math.atan2(Y(e1)-Y(e0),X(e1)-X(e0));ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.moveTo(X(e1)+11*Math.cos(an),Y(e1)+11*Math.sin(an));ctx.lineTo(X(e1)+8*Math.cos(an+2.3),Y(e1)+8*Math.sin(an+2.3));ctx.lineTo(X(e1)+8*Math.cos(an-2.3),Y(e1)+8*Math.sin(an-2.3));ctx.fill();ctx.shadowBlur=0;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';P.forEach(function(p,i){var s=i?String(i):'C*';if(i&&p[2]<0&&Math.hypot(p[0],p[1])<0.42)return;ctx.globalAlpha=i&&p[2]<-0.8?0.75:1;ctx.strokeText(s,X(p),Y(p));ctx.fillStyle='#fff';ctx.fillText(s,X(p),Y(p));});ctx.globalAlpha=1;
+    var vista=P[4][2]/LUN,s1=vista<-0.35?(isR?(EN?'4 points away: clockwise → R':'4 è lontano: senso orario → R'):(EN?'4 points away: anticlockwise → S':'4 è lontano: senso antiorario → S')):vista>0.35?(EN?'4 is in front: the arrow reads reversed':'4 è davanti: la freccia si legge al contrario'):(EN?'Rotate until 4 is at the back':'Ruota finché 4 va dietro');
+    ctx.font='bold 14px sans-serif';ctx.fillStyle=vista<-0.35?'#7ff0c8':'#ffc98a';ctx.strokeText(s1,W/2,H-16);ctx.fillText(s1,W/2,H-16);
   }
-
-  // Perspective projection
-  function project(v){
-    var fov=3.2, dist=fov-v[2];
-    var s=W*0.32/dist;
-    return{x:W/2+v[0]*s, y:H/2-v[1]*s, z:v[2], s:s/40};
-  }
-
-  // Draw a 3D sphere with realistic lighting
-  function drawSphere(px,py,r,col,light,label,isLow){
-    var alpha=isLow?0.55:1.0;
-    ctx.globalAlpha=alpha;
-
-    // Outer glow
-    var glow=ctx.createRadialGradient(px,py,r*0.2,px,py,r*2.8);
-    glow.addColorStop(0,col+'55'); glow.addColorStop(1,'transparent');
-    ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(px,py,r*2.8,0,Math.PI*2); ctx.fill();
-
-    // Shadow
-    var shadow=ctx.createRadialGradient(px+r*0.15,py+r*0.2,0,px+r*0.15,py+r*0.2,r*1.2);
-    shadow.addColorStop(0,'rgba(0,0,0,0.25)'); shadow.addColorStop(1,'transparent');
-    ctx.fillStyle=shadow; ctx.beginPath(); ctx.arc(px+r*0.2,py+r*0.25,r*1.1,0,Math.PI*2); ctx.fill();
-
-    // Main sphere gradient (Phong-like)
-    var g=ctx.createRadialGradient(px-r*0.35,py-r*0.35,r*0.05,px,py,r*1.1);
-    // Parse hex to RGB for tinting
-    var ri=parseInt(col.slice(1,3),16), gi=parseInt(col.slice(3,5),16), bi=parseInt(col.slice(5,7),16);
-    var lighter='rgb('+Math.min(255,ri+80)+','+Math.min(255,gi+80)+','+Math.min(255,bi+80)+')';
-    var darker='rgb('+Math.max(0,ri-60)+','+Math.max(0,gi-60)+','+Math.max(0,bi-60)+')';
-    g.addColorStop(0,lighter);
-    g.addColorStop(0.45,col);
-    g.addColorStop(1,darker);
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
-
-    // Specular highlight
-    var spec=ctx.createRadialGradient(px-r*0.32,py-r*0.32,0,px-r*0.32,py-r*0.32,r*0.52);
-    spec.addColorStop(0,'rgba(255,255,255,0.85)'); spec.addColorStop(0.5,'rgba(255,255,255,0.25)'); spec.addColorStop(1,'transparent');
-    ctx.fillStyle=spec; ctx.beginPath(); ctx.arc(px-r*0.32,py-r*0.32,r*0.52,0,Math.PI*2); ctx.fill();
-
-    // Label
-    ctx.globalAlpha=alpha;
-    ctx.fillStyle='rgba(255,255,255,0.95)';
-    ctx.font='bold '+Math.round(r*0.72)+'px "Segoe UI",Arial,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(label,px,py);
-
-    // Substituent name label
-    ctx.globalAlpha=alpha*0.92;
-    ctx.fillStyle=col;
-    ctx.font='bold '+Math.round(r*0.55)+'px "Segoe UI",Arial,sans-serif';
-    ctx.strokeStyle='rgba(255,255,255,0.8)'; ctx.lineWidth=3;
-    var tx=px+(px-W/2)*0.55, ty=py+(py-H/2)*0.5-r*0.6;
-    ctx.strokeText(subs[parseInt(label)-1]||'?',tx,ty);
-    ctx.fillText(subs[parseInt(label)-1]||'?',tx,ty);
-
-    ctx.globalAlpha=1;
-  }
-
-  // Draw a bond between two 3D points
-  function drawBond(p1,p2,col1,col2,isLow){
-    var alpha=isLow?0.25:0.6;
-    ctx.globalAlpha=alpha;
-
-    // Gradient bond
-    var grad=ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
-    grad.addColorStop(0,col1); grad.addColorStop(1,col2);
-    ctx.strokeStyle=grad;
-    ctx.lineWidth=Math.max(2, (p1.s+p2.s)*14);
-    ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
-
-    // Cylinder highlight
-    ctx.strokeStyle='rgba(255,255,255,0.25)';
-    ctx.lineWidth=Math.max(1,(p1.s+p2.s)*5);
-    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
-
-    ctx.globalAlpha=1;
-  }
-
-  // CIP arc arrow
-  function drawCIPArrow(isR,ac,t){
-    var r=42, cx2=W/2, cy2=H/2+12;
-    var span=Math.PI*1.5;
-    var startA=t, endA=t+(isR?span:-span);
-
-    // Animated glow ring
-    ctx.globalAlpha=0.15+0.1*Math.sin(time*3);
-    ctx.strokeStyle=ac; ctx.lineWidth=18; ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(cx2,cy2,r,startA,endA,!isR); ctx.stroke();
-
-    ctx.globalAlpha=0.9;
-    ctx.strokeStyle=ac; ctx.lineWidth=3.5;
-    ctx.beginPath(); ctx.arc(cx2,cy2,r,startA,endA,!isR); ctx.stroke();
-
-    // Arrow head
-    var ha=endA+(isR?0.4:-0.4);
-    var hx=cx2+r*Math.cos(endA), hy=cy2+r*Math.sin(endA);
-    ctx.fillStyle=ac; ctx.globalAlpha=0.95;
-    ctx.beginPath();
-    ctx.moveTo(hx,hy);
-    ctx.lineTo(hx+14*Math.cos(ha-0.5),hy+14*Math.sin(ha-0.5));
-    ctx.lineTo(hx+14*Math.cos(ha+0.5),hy+14*Math.sin(ha+0.5));
-    ctx.closePath(); ctx.fill();
-
-    // R / S label with glow
-    ctx.globalAlpha=1;
-    ctx.font='bold 22px "Segoe UI",Arial,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    // Shadow
-    ctx.fillStyle='rgba(0,0,0,0.25)';
-    ctx.fillText(isR?'R':'S', cx2+1, cy2+1);
-    ctx.fillStyle=ac;
-    ctx.fillText(isR?'R':'S', cx2, cy2);
-
-    // Rotation label
-    ctx.font='11px "Segoe UI",Arial,sans-serif';
-    ctx.fillStyle=ac+'cc';
-    ctx.fillText(isR?'↻ (R)':'↺ (S)', cx2, cy2+18);
-
-    ctx.globalAlpha=1;
-  }
-
-  // Main render
-  function frame(){
-    time+=0.015;
-    if(!dragging) rotY+=autoY;
-    arrowAngle+=0.012;
-
-    // Background gradient
-    var bg=ctx.createLinearGradient(0,0,W,H);
-    bg.addColorStop(0,'#eef8ee'); bg.addColorStop(1,'#f8fcf8');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-    // Subtle grid
-    ctx.globalAlpha=0.07; ctx.strokeStyle='#0d1522'; ctx.lineWidth=0.5;
-    for(var i=0;i<W;i+=28){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
-    for(var j=0;j<H;j+=28){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke();}
-    ctx.globalAlpha=1;
-
-    // Rotate vertices
-    var rv=V0.map(function(v){return rotVec(v,rotX,rotY);});
-    var pp=rv.map(project);
-
-    // Sort edges by average z (back to front)
-    var edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
-    edges.sort(function(a,b){
-      return(pp[a[0]].z+pp[a[1]].z)-(pp[b[0]].z+pp[b[1]].z);
-    });
-
-    // Draw bonds (back to front)
-    edges.forEach(function(e){
-      var isLow=(pp[e[0]].z+pp[e[1]].z)/2 < -0.3;
-      drawBond(pp[e[0]],pp[e[1]],SCOLS[e[0]],SCOLS[e[1]],isLow);
-    });
-
-    // Draw center atom (C*)
-    var cz=(pp[0].z+pp[1].z+pp[2].z+pp[3].z)/4;
-    var cSize=12;
-    var cg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,cSize*2);
-    cg.addColorStop(0,'#ffffffcc'); cg.addColorStop(0.4,'#16273eaa'); cg.addColorStop(1,'transparent');
-    ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(W/2,H/2,cSize*2,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#0d1522';
-    ctx.beginPath(); ctx.arc(W/2,H/2,cSize,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,0.7)';
-    ctx.beginPath(); ctx.arc(W/2-4,H/2-4,4,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='white'; ctx.font='bold 10px monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('C*',W/2,H/2);
-
-    // Draw spheres (sorted z back→front)
-    var sortedI=[0,1,2,3].sort(function(a,b){return pp[a].z-pp[b].z;});
-    sortedI.forEach(function(i){
-      var p=pp[i];
-      var sz=Math.max(14,18+p.z*6);
-      var isLow=p.z<-0.4;
-      drawSphere(p.x,p.y,sz,SCOLS[i],'top',SLABELS[i],isLow);
-    });
-
-    // CIP arrow (priority visualization)
-    drawCIPArrow(isR,ac,arrowAngle);
-
-    // Priority legend
-    ctx.globalAlpha=0.9;
-    ctx.font='10px "Segoe UI",Arial,sans-serif'; ctx.textAlign='left';
-    for(var i=0;i<4;i++){
-      ctx.fillStyle=SCOLS[i];
-      ctx.beginPath(); ctx.arc(10+i*68,H-22,7,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#333';
-      ctx.fillText((i+1)+'. '+(subs[i]||'?'), 22+i*68, H-18);
-    }
-
-    // Config badge top
-    var badge=isR?'Configurazione R (Rectus)':'Configurazione S (Sinister)';
-    ctx.globalAlpha=0.92;
-    ctx.fillStyle=ac+'22'; ctx.strokeStyle=ac; ctx.lineWidth=1.5;
-    ctx.roundRect(8,8,badge.length*6.2+14,24,6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=ac; ctx.font='bold 11px "Segoe UI",Arial,sans-serif'; ctx.textAlign='left';
-    ctx.fillText(badge,15,25);
-
-    ctx.globalAlpha=1;
-    requestAnimationFrame(frame);
-  }
-
-  // Mouse/touch events
-  cv.onmousedown=function(e){dragging=true;lastX=e.offsetX;lastY=e.offsetY;autoY=0;};
-  cv.onmousemove=function(e){if(!dragging)return;rotY+=(e.offsetX-lastX)*0.012;rotX+=(e.offsetY-lastY)*0.012;lastX=e.offsetX;lastY=e.offsetY;};
-  cv.onmouseup=cv.onmouseleave=function(){dragging=false;autoY=0.008;};
-  cv.ontouchstart=function(e){e.preventDefault();dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;autoY=0;};
-  cv.ontouchmove=function(e){e.preventDefault();if(!dragging)return;rotY+=(e.touches[0].clientX-lastX)*0.012;rotX+=(e.touches[0].clientY-lastY)*0.012;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;};
-  cv.ontouchend=function(){dragging=false;autoY=0.008;};
-
-  frame();
+  requestAnimationFrame(frame);
 };
 })();
 
@@ -20296,7 +20049,7 @@ document.addEventListener('DOMContentLoaded', function(){
       +'<div id="mech3d" style="display:none;background:#050e18;border:1px solid #14273e;border-radius:12px;height:300px;position:relative;overflow:hidden;cursor:grab;touch-action:none"></div>'
       +'<div id="mechCap" style="color:#cdd9e6;font-size:.86rem;line-height:1.5;min-height:44px;margin:10px 2px;padding:8px 10px;background:#0c1f33;border-left:3px solid '+accent+';border-radius:0 8px 8px 0"></div>'
       +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button id="mReset" style="padding:7px 12px;border:1px solid #26406a;background:#16273e;color:#e9eef6;border-radius:8px;font-weight:700;cursor:pointer">⏮</button><button id="mPrev" style="padding:7px 12px;border:1px solid #26406a;background:#16273e;color:#e9eef6;border-radius:8px;font-weight:700;cursor:pointer">◀ passo</button><button id="mPlay" style="padding:7px 16px;border:none;background:linear-gradient(135deg,'+accent+',#00c9b7);color:#04121e;border-radius:8px;font-weight:800;cursor:pointer">▶ Play</button><button id="mNext" style="padding:7px 12px;border:1px solid #26406a;background:#16273e;color:#e9eef6;border-radius:8px;font-weight:700;cursor:pointer">passo ▶</button><span style="flex:1"></span><span id="mStep" style="color:#8fa3b8;font-size:.8rem"></span></div>'
-      +'<div style="color:#7a8aa0;font-size:.72rem;margin-top:8px">🟡 Le frecce curve gialle mostrano lo <b>spostamento del doppietto di elettroni</b>; i pallini gialli sono gli elettroni in moto. I frame intermedi sono gli <b>intermedi di reazione</b>; in retrosintesi la molecola si scompone nei <b>sintoni</b>. Passa a <b>🧊 3D</b> per vedere gli <b>atomi come sfere</b> che si riorganizzano (trascina per ruotare).</div>';
+      +'<div style="color:#7a8aa0;font-size:.72rem;margin-top:8px">🟡 Le frecce curve gialle mostrano lo <b>spostamento del doppietto di elettroni</b>; i pallini gialli sono gli elettroni in moto. I frame intermedi sono gli <b>intermedi di reazione</b>; in retrosintesi la molecola si scompone nei <b>sintoni</b>. Passa a <b>🧊 3D</b> per vedere gli <b>atomi con la loro nube di elettroni</b> che si riorganizzano (trascina per ruotare).</div>';
     ov.appendChild(card); document.body.appendChild(ov);
     var svg=card.querySelector('#mechSvg'), capEl=card.querySelector('#mechCap'), stepEl=card.querySelector('#mStep');
 
@@ -20319,7 +20072,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var ren=new THREE.WebGLRenderer({antialias:true,alpha:true}); if(!ren.getContext||!ren.getContext())return null; ren.setPixelRatio((window.BSIRisoluzione?BSIRisoluzione.dpr():Math.min(window.devicePixelRatio||1,2))); ren.setSize(W,H); host.appendChild(ren.domElement);
       var vero3=false; var am3=new THREE.AmbientLight(0x8fa6c8,0.95); scene.add(am3); var d=new THREE.DirectionalLight(0xffffff,0.9); d.position.set(4,6,8); scene.add(d); if(window.BSIRealismo&&BSIRealismo.vesti(THREE,ren,scene,d,9)){ vero3=true; am3.intensity=0.22; d.intensity=0.8;
         /* la parete di fondo: una pozza di luce che raccoglie le ombre (v353) */
-        var cW=document.createElement('canvas'); cW.width=cW.height=256; var qW=cW.getContext('2d'), gW=qW.createRadialGradient(128,128,8,128,128,128); gW.addColorStop(0,'#2b4766'); gW.addColorStop(.55,'#12243a'); gW.addColorStop(1,'#050e18'); qW.fillStyle=gW; qW.fillRect(0,0,256,256); var wall=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cW)})); wall.position.z=-3.1; scene.add(wall); var om=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.ShadowMaterial({opacity:.42})); om.position.z=-3; om.receiveShadow=true; scene.add(om); } var d2=new THREE.PointLight(0x88ccff,vero3?0.25:0.6,60); d2.position.set(-6,-3,7); scene.add(d2);
+        var cW=document.createElement('canvas'); cW.width=cW.height=256; var qW=cW.getContext('2d'), gW=qW.createRadialGradient(128,128,8,128,128,128); gW.addColorStop(0,'#2b4766'); gW.addColorStop(.55,'#12243a'); gW.addColorStop(1,'#050e18'); qW.fillStyle=gW; qW.fillRect(0,0,256,256); var wall=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cW),depthWrite:false})); wall.renderOrder=-10; wall.position.z=-3.1; scene.add(wall); var om=new THREE.Mesh(new THREE.PlaneGeometry(34,22),new THREE.ShadowMaterial({opacity:.42})); om.position.z=-3; om.receiveShadow=true; scene.add(om); } var d2=new THREE.PointLight(0x88ccff,vero3?0.25:0.6,60); d2.position.set(-6,-3,7); scene.add(d2);
       var grp=new THREE.Group(); scene.add(grp);
       three={scene:scene,cam:cam,ren:ren,grp:grp,host:host,ry:0.3,rx:0.15,drag:false,px:0,py:0,raf:null};
       host.addEventListener('pointerdown',function(e){ three.drag=true; three.px=e.clientX; three.py=e.clientY; host.style.cursor='grabbing'; host.setPointerCapture&&host.setPointerCapture(e.pointerId); });
@@ -20329,24 +20082,35 @@ document.addEventListener('DOMContentLoaded', function(){
       return three;
     }
     function render3D(fA,fB,t){ var T=init3D(); if(!T)return; var g=T.grp;
-      for(var i=g.children.length-1;i>=0;i--){ var c=g.children[i]; g.remove(c); if(c.geometry)c.geometry.dispose(); if(c.material)c.material.dispose&&c.material.dispose(); }
+      for(var i=g.children.length-1;i>=0;i--){ var c=g.children[i]; if(c===T.vera)continue; g.remove(c); if(c.geometry)c.geometry.dispose(); if(c.material)c.material.dispose&&c.material.dispose(); }
       var ids={}; Object.keys(fA.at).forEach(function(k){ids[k]=1;}); Object.keys(fB.at).forEach(function(k){ids[k]=1;});
       function pos(id){ var a=fA.at[id],b=fB.at[id]; if(a&&b)return map3(lerp(a.x,b.x,t),lerp(a.y,b.y,t)); if(a)return map3(a.x,a.y); return map3(b.x,b.y); }
       function op(id){ var a=fA.at[id],b=fB.at[id]; if(a&&b)return 1; if(a)return 1-t; return t; }
       var P={};
-      Object.keys(ids).forEach(function(id){ var p=pos(id); P[id]=p; var o=op(id); if(o<0.05)return; var src=(fA.at[id]&&(t<0.5||!fB.at[id]))?fA.at[id]:(fB.at[id]||fA.at[id]); var r=(src.e==='H'?0.34:src.e.length>1?0.58:0.5);
+      /* v365: atomi veri e nube di elettroni, una molecola sola per tutto il passaggio; i raggi dei legami seguono i due fotogrammi */
+      var MV=window.BSIMolVere, chi=Object.keys(ids), chiave=dir+'|'+frames.indexOf(fA)+'|'+frames.indexOf(fB); chi.forEach(function(id){ P[id]=pos(id); });
+      if(MV&&T.ren.capabilities.isWebGL2){
+        if(T.chiave!==chiave){ if(T.vera){ g.remove(T.vera); T.vera.libera(); } T.chiave=chiave; var ix={}, L3=[], pre={}; chi.forEach(function(id,i){ ix[id]=i; });
+          var El=chi.map(function(id){ var a=(fA.at[id]||fB.at[id]).e, m=/^(Cl|Br|Si|Na|Li|Mg|Pd|Al|Cr|Cu|Zn|Se|Sn|Mn|Fe|Ti|Ni|Ph|Me|Et|Ts|[A-Z])/.exec(a); m=m?m[1]:'Me'; return /^(R|X|Ph|Et|Ts|M|L|Z|Y|G|E|A|D|Q|T|W|J|U|V)$/.test(m)?'Me':m; });
+          [fA,fB].forEach(function(fr,j){ fr.bo.forEach(function(bd){ if(ix[bd[0]]==null||ix[bd[1]]==null)return; var o=bd[2]===0?0.5:(bd[2]||1), k=[bd[0],bd[1]].sort().join('|')+'|'+o; if(!pre[k]){ pre[k]={l:[ix[bd[0]],ix[bd[1]],o===0.5?1:o],f:[0,0]}; L3.push(pre[k]); } pre[k].f[j]=o===0.5?0.45:1; }); });
+          T.leg=L3; T.vera=MV.gruppo(THREE,{el:El,x:chi.map(function(){return [0,0,0];}),leg:L3.map(function(q){return q.l;}),colore:chi.map(function(id,i){ return El[i]==='Me'?new THREE.Color(colHex((fA.at[id]||fB.at[id]).e)).multiplyScalar(.75).getHex():null; })},{lettere:false,nube:true}); var lm=0,ln=0; fA.bo.forEach(function(bd){ if(bd[2]!==0&&P[bd[0]]&&P[bd[1]]){ lm+=P[bd[0]].distanceTo(P[bd[1]]); ln++; } }); T.kv=ln?Math.max(1.1,Math.min(1.9,lm/ln/1.5)):1.5; T.vera.scale.setScalar(T.kv); g.add(T.vera); }
+        chi.forEach(function(id,i){ var o=op(id), a=fA.at[id], b=fB.at[id], q=((a&&(t<.5||!b))?a:(b||a)).c||0; T.vera.opaco(i,o); T.vera.scala(i,Math.max(.02,o)); T.vera.accendiAtomo(i,q>0?[1,.35,.1]:[.1,.8,.6],q?.3:0); });
+        T.leg.forEach(function(q,j){ T.vera.legameVisibile(j,q.f[0]*(1-t)+q.f[1]*t); }); T.vera.posiziona(chi.map(function(id){ var p=P[id]; return [p.x/T.kv,p.y/T.kv,p.z/T.kv]; }));
+      }
+      else { T.sfere=true; }
+      if(T.sfere) chi.forEach(function(id){ var p=P[id]; var o=op(id); if(o<0.05)return; var src=(fA.at[id]&&(t<0.5||!fB.at[id]))?fA.at[id]:(fB.at[id]||fA.at[id]); var r=(src.e==='H'?0.34:src.e.length>1?0.58:0.5);
         var mat=new THREE.MeshStandardMaterial({color:new THREE.Color(colHex(src.e)),roughness:0.32,metalness:0.12,transparent:o<1,opacity:o,emissive:new THREE.Color(src.c>0?0x552200:(src.c<0?0x004a3a:0x000000)),emissiveIntensity:src.c?0.7:0});
         mat.envMapIntensity=0.6; if(o>=1)mat.roughness=0.22; var s=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),mat); s.position.copy(p); s.castShadow=s.receiveShadow=o>0.6; g.add(s); });
       var bset={}; function bkey(x){return x[0]<x[1]?x[0]+'|'+x[1]:x[1]+'|'+x[0];}
       function addBonds(fr){ fr.bo.forEach(function(bd){ var k=bkey(bd); if(bset[k])return; bset[k]=1; var p1=P[bd[0]],p2=P[bd[1]]; if(!p1||!p2)return; var o=Math.min(op(bd[0]),op(bd[1])); var order=bd[2]||0; var dir=new THREE.Vector3().subVectors(p2,p1); var len=dir.length(); if(len<0.02)return; var q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize()); var perp=new THREE.Vector3().crossVectors(dir.clone().normalize(),new THREE.Vector3(0,0,1)).normalize(); var mid=new THREE.Vector3().addVectors(p1,p2).multiplyScalar(0.5); var offs=(bd[2]===2)?[-0.13,0.13]:(bd[2]===3?[-0.18,0,0.18]:[0]); var rad=(bd[2]===0)?0.045:0.07;
         offs.forEach(function(off){ var cyl=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,14),new THREE.MeshStandardMaterial({color:0xa3b3c4,roughness:0.4,transparent:(o<1||bd[2]===0),opacity:(bd[2]===0?0.45*o:o)})); cyl.position.copy(mid).addScaledVector(perp,off); cyl.setRotationFromQuaternion(q); cyl.material.envMapIntensity=0.6; cyl.castShadow=cyl.receiveShadow=o>0.6&&bd[2]!==0; g.add(cyl); }); }); }
-      addBonds(fA); addBonds(fB);
+      if(T.sfere){ addBonds(fA); addBonds(fB); }
       (fA.ar||[]).forEach(function(a){ var f=map3(a.f[0],a.f[1]), tt=map3(a.t[0],a.t[1]); var mid=new THREE.Vector3().addVectors(f,tt).multiplyScalar(0.5); mid.z+=1.9*(a.bow||1); mid.y+=0.45*(a.bow||1); var curve=new THREE.QuadraticBezierCurve3(f,mid,tt), oro=new THREE.MeshStandardMaterial({color:0xffc23d,emissive:0xff9a00,emissiveIntensity:.45,roughness:.35});
         /* la freccia è un tubo pieno con la sua punta: si legge da ogni lato */
         var fine=curve.getPoint(.9), dirz=curve.getTangent(.95).normalize(); var cor=new THREE.QuadraticBezierCurve3(f,new THREE.Vector3().lerpVectors(f,mid,.9),fine); var tb=new THREE.Mesh(new THREE.TubeGeometry(cor,28,.055,10,false),oro); tb.castShadow=true; g.add(tb); var pn=new THREE.Mesh(new THREE.ConeGeometry(.17,.42,20),oro); pn.position.copy(curve.getPoint(.95)); pn.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dirz); pn.castShadow=true; g.add(pn);
         var pe=curve.getPoint(Math.min(1,t)); [-.13,.13].forEach(function(o2){ var el=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),new THREE.MeshStandardMaterial({color:0xfff2b0,emissive:0xffd84a,emissiveIntensity:.9})); el.position.set(pe.x+o2,pe.y,pe.z+.05); g.add(el); }); });
       /* la molecola riempie la scena: distanza e centro dalla sua misura */
-      var bx=new THREE.Box3(), k3=Object.keys(P); if(k3.length){ k3.forEach(function(q){ bx.expandByPoint(P[q]); }); var c3=bx.getCenter(new THREE.Vector3()), dm=bx.getSize(new THREE.Vector3()), as=T.cam.aspect||2, z=Math.max(6.2,(Math.max(dm.y+2.4,(dm.x+2.6)/as)/2)/Math.tan(T.cam.fov*Math.PI/360)+1); T.cam.position.z+=(z-T.cam.position.z)*.25; T.cam.position.x+=(c3.x-T.cam.position.x)*.25; T.cam.position.y+=(c3.y-T.cam.position.y)*.25; }
+      var bx=new THREE.Box3(), k3=Object.keys(P); if(k3.length){ k3.forEach(function(q){ bx.expandByPoint(P[q]); }); var c3=bx.getCenter(new THREE.Vector3()), dm=bx.getSize(new THREE.Vector3()), as=T.cam.aspect||2, mz=T.vera?T.kv*1.9:0, z=Math.max(6.2,(Math.max(dm.y+2.4+mz,(dm.x+2.6+mz)/as)/2)/Math.tan(T.cam.fov*Math.PI/360)+1); T.cam.position.z+=(z-T.cam.position.z)*.25; T.cam.position.x+=(c3.x-T.cam.position.x)*.25; T.cam.position.y+=(c3.y-T.cam.position.y)*.25; }
     }
     function dispose3D(){ if(three){ if(three.raf)cancelAnimationFrame(three.raf); try{ three.ren.forceContextLoss&&three.ren.forceContextLoss(); }catch(e){} try{ three.ren.dispose&&three.ren.dispose(); if(three.ren.domElement&&three.ren.domElement.parentNode)three.ren.domElement.parentNode.removeChild(three.ren.domElement); }catch(e){} three=null; } }
 
@@ -30559,40 +30323,11 @@ var BC={A:'#ef4444',T:'#3b82f6',G:'#22c55e',C:'#f59e0b',U:'#a78bfa'};
 var BP={A:'T',T:'A',G:'C',C:'G',U:'A'};
 var SEQ=['A','T','G','C','A','A','T','G','C','T','G','A','T','C'];
 
+window.renderDNAHelix=renderDNAHelix;   /* prima restava chiusa qui dentro e il riquadro del DNA appariva vuoto */
 function renderDNAHelix(canvas,isRNA){
-  if(!canvas)return;
-  var W=canvas.width||canvas.offsetWidth||460,H=canvas.height||280;
-  canvas.width=W;canvas.height=H;
-  var ctx=bsiNitido(canvas);if(!ctx)return;
-  var seq=isRNA?SEQ.map(function(b){return b==='T'?'U':b;}):SEQ;
-  var rX=0.2,rY=0,drag=false,lx=0,ly=0,raf=null;
-  canvas.addEventListener('mousedown',function(e){drag=true;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mousemove',function(e){if(!drag)return;rY+=(e.clientX-lx)*.012;rX+=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mouseup',function(){drag=false;});canvas.addEventListener('mouseleave',function(){drag=false;});
-  canvas.addEventListener('touchstart',function(e){e.preventDefault();drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchmove',function(e){e.preventDefault();if(!drag)return;rY+=(e.touches[0].clientX-lx)*.012;rX+=(e.touches[0].clientY-ly)*.012;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchend',function(){drag=false;});
-  function proj(x,y,z){var x1=x*Math.cos(rY)-z*Math.sin(rY),z1=x*Math.sin(rY)+z*Math.cos(rY),y2=y*Math.cos(rX)-z1*Math.sin(rX),z2=y*Math.sin(rX)+z1*Math.cos(rX),f=300,dz=f+z2;return{sx:W/2+x1*(f/dz)*1.1,sy:H/2-y2*(f/dz)*1.1,z:z2};}
-  function atom(px,py,r,hex,lbl){var cr=parseInt(hex.slice(1,3),16),cg=parseInt(hex.slice(3,5),16),cb=parseInt(hex.slice(5,7),16);var g=ctx.createRadialGradient(px-r*.3,py-r*.3,1,px,py,r);g.addColorStop(0,'rgba('+(Math.min(255,cr+80))+','+(Math.min(255,cg+80))+','+(Math.min(255,cb+80))+',1)');g.addColorStop(1,'rgba('+Math.round(cr*.25)+','+Math.round(cg*.25)+','+Math.round(cb*.25)+',1)');ctx.beginPath();ctx.arc(px,py,r,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();if(lbl&&r>5){ctx.font='bold '+(Math.round(r*.9))+'px Arial';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,px,py);}}
-  function frame(){
-    if(!canvas.isConnected){cancelAnimationFrame(raf);return;}
-    if(!drag)rY+=.008;
-    ctx.clearRect(0,0,W,H);var bg=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,'#0d1b2e');bg.addColorStop(1,'#060d1a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-    var N=seq.length,R=65,pitch=22,tw=Math.PI*2/10.5,items=[];
-    for(var i=0;i<N;i++){var a=i*tw,y=i*pitch-N*pitch/2,b=seq[i],p=BP[b]||'A';var x1=Math.cos(a)*R,z1=Math.sin(a)*R,x2=Math.cos(a+Math.PI)*R,z2=Math.sin(a+Math.PI)*R;items.push({tp:'bp',x1:x1,y1:y,z1:z1,x2:x2,y2:y,z2:z2,c1:BC[b],c2:BC[p]});items.push({tp:'at',x:x1,y:y,z:z1,c:BC[b],l:b});items.push({tp:'at',x:x2,y:y,z:z2,c:BC[p],l:p});if(i<N-1){var a2=(i+1)*tw,yn=(i+1)*pitch-N*pitch/2,x1n=Math.cos(a2)*R,z1n=Math.sin(a2)*R,x2n=Math.cos(a2+Math.PI)*R,z2n=Math.sin(a2+Math.PI)*R;items.push({tp:'bb',x1:x1,y1:y,z1:z1,x2:x1n,y2:yn,z2:z1n,c:'#60a5fa'});items.push({tp:'bb',x1:x2,y1:y,z1:z2,x2:x2n,y2:yn,z2:z2n,c:isRNA?'#f59e0b':'#60a5fa'});}}
-    items.sort(function(a,b){var az=a.tp==='bp'?(a.z1+a.z2)/2:a.z||0,bz=b.tp==='bp'?(b.z1+b.z2)/2:b.z||0;return az-bz;});
-    items.forEach(function(it){
-      if(it.tp==='bb'){var p1=proj(it.x1,it.y1,it.z1),p2=proj(it.x2,it.y2,it.z2);ctx.beginPath();ctx.moveTo(p1.sx,p1.sy);ctx.lineTo(p2.sx,p2.sy);ctx.strokeStyle=it.c;ctx.lineWidth=3;ctx.stroke();}
-      else if(it.tp==='bp'){var pa=proj(it.x1,it.y1,it.z1),pb=proj(it.x2,it.y2,it.z2);var grd=ctx.createLinearGradient(pa.sx,pa.sy,pb.sx,pb.sy);grd.addColorStop(0,it.c1+'99');grd.addColorStop(.5,'#ffffff33');grd.addColorStop(1,it.c2+'99');ctx.beginPath();ctx.moveTo(pa.sx,pa.sy);ctx.lineTo(pb.sx,pb.sy);ctx.strokeStyle=grd;ctx.lineWidth=2;ctx.stroke();}
-      else{var pp=proj(it.x,it.y,it.z);atom(pp.sx,pp.sy,6,it.c,it.l);}
-    });
-    var bases=isRNA?['A','U','G','C']:['A','T','G','C'];
-    ctx.font='10px Arial';ctx.textAlign='left';
-    bases.forEach(function(b,i){ctx.fillStyle=BC[b];ctx.fillRect(8,8+i*16,10,10);ctx.fillStyle='rgba(200,220,255,.7)';ctx.fillText(b,22,16+i*16);});
-    ctx.font='9px Arial';ctx.fillStyle='rgba(150,180,255,.4)';ctx.textAlign='right';ctx.fillText((isRNA?'RNA':'DNA B-helix')+' · drag',W-6,H-6);
-    raf=requestAnimationFrame(frame);
-  }
-  frame();
+  /* v365: gli atomi misurati (PDB 1BNA e 1ZIH) al posto dell'elica disegnata */
+  var V=window.BSIStruttureVere; if(!V||!canvas)return;
+  V.vetrina(canvas,'comparsa',function(U,S,T){ S.inquadra(isRNA?8.6:12.6,.5,1.35); V[isRNA?'rna':'dna'](U,S,T,{ap:0,pi:1}); S.didascalia.textContent=isRNA?'5′-GGGCGCAAGCCU-3′ · PDB 1ZIH':(document.documentElement.lang==='en'?'B-DNA · atoms from PDB 1BNA':'DNA B · atomi da PDB 1BNA'); });
 }
 
 window.show3DPopup = function(name, formula, isPDB){
@@ -30607,7 +30342,7 @@ window.show3DPopup = function(name, formula, isPDB){
     var isRNA=mn==='rna';
     pop.innerHTML='<div style="background:#0d1b2e;border:1px solid '+(isRNA?'#f59e0b':'#4f8ef7')+';border-radius:16px;overflow:hidden;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.8)">'
       +'<div style="background:#0f2040;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">'
-      +'<span style="color:'+(isRNA?'#f59e0b':'#4f8ef7')+';font-weight:800;font-size:.95rem">\ud83e\uddec '+(isRNA?'RNA — Filamento singolo':'DNA — Doppia Elica B')+'</span>'
+      +'<span style="color:'+(isRNA?'#f59e0b':'#4f8ef7')+';font-weight:800;font-size:.95rem">\ud83e\uddec '+(isRNA?'RNA — Forcina':'DNA — Doppia elica B')+'</span>'
       +'<div style="display:flex;gap:8px"><button onclick="show3DPopup(\''+(isRNA?'4TXD':'1BNA')+'\',\'\',true)" style="background:#1a2840;border:1px solid #a78bfa;border-radius:6px;padding:3px 8px;color:#a78bfa;cursor:pointer;font-size:.72rem">\ud83e\uddec PDB Reale</button>'
       +'<button onclick="document.getElementById(\'mol3dPopup\').remove()" style="background:none;border:none;color:#8aadcc;cursor:pointer;font-size:1.2rem">\u2715</button></div></div>'
       +'<canvas id="mol3dDNACanvas" style="width:100%;display:block;touch-action:none;height:280px;background:#060d1a"></canvas>'
@@ -31460,10 +31195,10 @@ window.show3DPopup = function(name, formula, isPDB, cid){
     var isRNA=mn==='rna';
     pop.innerHTML='<div style="background:#1a2035;border:1.5px solid #2563eb;border-radius:16px;overflow:hidden;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.8)">'
       +'<div style="background:#0f1a2e;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">'
-      +'<span style="color:#60a5fa;font-weight:700">🧬 '+(isRNA?'RNA — Filamento singolo':'DNA — Doppia Elica B')+'</span>'
+      +'<span style="color:#60a5fa;font-weight:700">🧬 '+(isRNA?'RNA — Forcina':'DNA — Doppia elica B')+'</span>'
       +'<button aria-label="Chiudi" onclick="document.getElementById(\'mol3dPopup\').remove()" style="background:none;border:none;color:#c9d3df;cursor:pointer;font-size:1.3rem">✕</button></div>'
       +'<canvas id="dnaHelixCanvas" style="width:100%;height:300px;display:block;touch-action:none;background:#0d1420"></canvas>'
-      +'<div style="color:#c9d3df;font-size:.7rem;text-align:center;padding:5px">Drag · A=rosso, T=blu, G=verde, C=arancio</div></div>';
+      +'<div style="color:#c9d3df;font-size:.7rem;text-align:center;padding:5px">Trascina per ruotare · A verde, T rosa, G giallo, C azzurro, U viola</div></div>';
     document.body.appendChild(pop);
     pop.addEventListener('click',function(e){if(e.target===pop)pop.remove();});
     setTimeout(function(){
@@ -31589,147 +31324,10 @@ function catmullRom(p0,p1,p2,p3,t){
 }
 
 // Renderizza proteina su Canvas
-window.renderProteinOnCanvas = function(canvas, chains){
-  if(!canvas || !chains) return null;
-  var W = canvas.width || canvas.offsetWidth || 460;
-  var H = canvas.height || canvas.offsetHeight || 320;
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext('2d');if(!ctx)return;
-
-  // Raccoglie tutti gli atomi per centrare
-  var allAtoms = [];
-  Object.keys(chains).forEach(function(ch){ allAtoms = allAtoms.concat(chains[ch]); });
-  if(!allAtoms.length) return null;
-
-  var cx=0,cy=0,cz=0,n=allAtoms.length;
-  allAtoms.forEach(function(a){cx+=a.x;cy+=a.y;cz+=a.z;});
-  cx/=n; cy/=n; cz/=n;
-  var maxD=0;
-  allAtoms.forEach(function(a){
-    var d=Math.sqrt((a.x-cx)*(a.x-cx)+(a.y-cy)*(a.y-cy)+(a.z-cz)*(a.z-cz));
-    if(d>maxD)maxD=d;
-  });
-  var S = maxD>0 ? Math.min(W,H)*0.38/maxD : 10;
-
-  var rotX=0.3, rotY=0, drag=false, lx=0, ly=0, scale=1.0, raf=null;
-  var chainKeys = Object.keys(chains);
-
-  // Event listeners
-  canvas.addEventListener('mousedown',function(e){drag=true;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mousemove',function(e){
-    if(!drag)return;
-    rotY+=(e.clientX-lx)*0.012; rotX+=(e.clientY-ly)*0.012;
-    lx=e.clientX; ly=e.clientY;
-  });
-  canvas.addEventListener('mouseup',function(){drag=false;});
-  canvas.addEventListener('mouseleave',function(){drag=false;});
-  canvas.addEventListener('wheel',function(e){
-    e.preventDefault();
-    scale=Math.max(0.3,Math.min(5,scale*(e.deltaY<0?1.15:0.87)));
-  },{passive:false});
-  canvas.addEventListener('touchstart',function(e){e.preventDefault();drag=true;
-    lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchmove',function(e){e.preventDefault();if(!drag)return;
-    rotY+=(e.touches[0].clientX-lx)*0.012;rotX+=(e.touches[0].clientY-ly)*0.012;
-    lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchend',function(){drag=false;});
-
-  function proj(x,y,z){
-    var x0=x-cx,y0=y-cy,z0=z-cz;
-    var x1=x0*Math.cos(rotY)-z0*Math.sin(rotY);
-    var z1=x0*Math.sin(rotY)+z0*Math.cos(rotY);
-    var y2=y0*Math.cos(rotX)-z1*Math.sin(rotX);
-    var z2=y0*Math.sin(rotX)+z1*Math.cos(rotX);
-    var f=420, dz=f+z2*S*scale;
-    return {sx:W/2+x1*S*scale*(f/dz), sy:H/2-y2*S*scale*(f/dz), z:z2};
-  }
-
-  function hexToRGB(h){
-    return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-  }
-
-  function drawChain(atoms, color){
-    if(atoms.length < 2) return;
-    var pts = atoms.map(function(a){ return proj(a.x,a.y,a.z); });
-    // Backbone tube usando catmull-rom con 6 punti intermedi
-    var steps = 6;
-    var rgb = hexToRGB(color);
-    for(var i=0; i<atoms.length-1; i++){
-      var p0=atoms[Math.max(0,i-1)], p1=atoms[i], p2=atoms[i+1], p3=atoms[Math.min(atoms.length-1,i+2)];
-      var prev3d = p1;
-      for(var t=0; t<=steps; t++){
-        var tt = t/steps;
-        var pt3d = catmullRom(p0,p1,p2,p3,tt);
-        var pp = proj(prev3d.x,prev3d.y,prev3d.z);
-        var cp = proj(pt3d.x,pt3d.y,pt3d.z);
-        // Width varies with depth
-        var depth = Math.max(0.3, Math.min(2, 380/(380+cp.z*S*scale*0.5)));
-        ctx.beginPath();
-        ctx.moveTo(pp.sx,pp.sy);
-        ctx.lineTo(cp.sx,cp.sy);
-        ctx.strokeStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+(0.6+depth*0.3)+')';
-        ctx.lineWidth = depth*4;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        prev3d = pt3d;
-      }
-    }
-    // Sfere CA agli estremi e ogni 5 residui
-    atoms.forEach(function(a, i){
-      if(i % 5 !== 0 && i !== 0 && i !== atoms.length-1) return;
-      var p = proj(a.x,a.y,a.z);
-      var r = Math.max(3, Math.min(8, 5*(380/(380+p.z*S*scale*0.5))));
-      var grd = ctx.createRadialGradient(p.sx-r*.3,p.sy-r*.3,1,p.sx,p.sy,r);
-      grd.addColorStop(0,'rgba('+Math.min(255,rgb[0]+70)+','+Math.min(255,rgb[1]+70)+','+Math.min(255,rgb[2]+70)+',1)');
-      grd.addColorStop(1,'rgba('+Math.round(rgb[0]*.4)+','+Math.round(rgb[1]*.4)+','+Math.round(rgb[2]*.4)+',1)');
-      ctx.beginPath();
-      ctx.arc(p.sx,p.sy,r,0,2*Math.PI);
-      ctx.fillStyle=grd;
-      ctx.fill();
-    });
-  }
-
-  function frame(){
-    if(!canvas.isConnected){cancelAnimationFrame(raf);return;}
-    if(!drag) rotY+=0.005;
-    ctx.clearRect(0,0,W,H);
-    var bg=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*0.8);
-    bg.addColorStop(0,'#1a2035'); bg.addColorStop(1,'#0d1420');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-    // Ordina catene per profondità media
-    var chainDepths = chainKeys.map(function(ch){
-      var atoms = chains[ch];
-      var avgZ = atoms.reduce(function(s,a){
-        var p=proj(a.x,a.y,a.z); return s+p.z;
-      },0)/atoms.length;
-      return {ch:ch, z:avgZ};
-    });
-    chainDepths.sort(function(a,b){return a.z-b.z;});
-
-    chainDepths.forEach(function(cd, i){
-      var color = CHAIN_COLORS[chainKeys.indexOf(cd.ch) % CHAIN_COLORS.length];
-      drawChain(chains[cd.ch], color);
-    });
-
-    // Legenda catene
-    ctx.font = '10px Arial';
-    chainKeys.forEach(function(ch, i){
-      var color = CHAIN_COLORS[i % CHAIN_COLORS.length];
-      ctx.fillStyle = color;
-      ctx.fillRect(8, 8+i*16, 10, 10);
-      ctx.fillStyle = 'rgba(200,220,255,.75)';
-      ctx.textAlign = 'left';
-      ctx.fillText('Chain '+ch+' ('+chains[ch].length+' res)', 22, 17+i*16);
-    });
-
-    ctx.font='9px Arial'; ctx.fillStyle='rgba(150,180,255,.4)';
-    ctx.textAlign='right';
-    ctx.fillText('drag · scroll zoom · '+allAtoms.length+' residui CA',W-6,H-6);
-    raf=requestAnimationFrame(frame);
-  }
-  frame();
-  return {stop:function(){if(raf){cancelAnimationFrame(raf);raf=null;}}};
+window.renderProteinOnCanvas = function(canvas, chains, testo, chiave){
+  /* v365: tutti gli atomi del file, non più un filo di carboni α */
+  var V=window.BSIStruttureVere; if(!V||!canvas||!testo)return null;
+  V.vetrina(canvas,chiave||'comparsa',function(U,S,T){ V.proteina(T,S,testo); }); return null;
 };
 
 // ── Override show3DPopup per proteine ────────────────────────────────────
@@ -31796,11 +31394,11 @@ window.show3DPopup = function(name, formula, isPDB, cid){
         var c = document.getElementById('prot3dCanvas');
         if(!c) return;
         c.width = c.offsetWidth||500; c.height=340;
-        window.renderProteinOnCanvas(c, chains);
+        window.renderProteinOnCanvas(c, chains, pdbText, 'comparsa');
         var chainInfo = Object.keys(chains).map(function(ch){
           return 'Chain '+ch+': '+chains[ch].length+' res';
         }).join(' · ');
-        if(status) status.textContent=chainInfo+' · drag/scroll';
+        if(status) status.textContent=chainInfo+' · trascina per ruotare';
       })
       .catch(function(){tryFetch();});
   }
@@ -31828,7 +31426,7 @@ window.build3D = function(d){
 
   var hdr = document.createElement('div');
   hdr.style.cssText='background:var(--g900,#0d1522);color:#fff;padding:8px 14px;font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;align-items:center';
-  hdr.innerHTML='<span>🧬 '+pdbId+' — Backbone 3D Interattivo</span>'
+  hdr.innerHTML='<span>🧬 '+pdbId+' — Struttura 3D, atomo per atomo</span>'
     +'<a href="https://www.rcsb.org/structure/'+pdbId+'" target="_blank" style="color:#e9eef6;font-size:.72rem;text-decoration:none">RCSB ↗</a>';
 
   var canvas = document.createElement('canvas');
@@ -31869,9 +31467,9 @@ window.build3D = function(d){
         var total=Object.values(chains).reduce(function(s,a){return s+a.length;},0);
         if(!total){tryFetch(i+1);return;}
         canvas.width=canvas.offsetWidth||460;canvas.height=300;
-        window.renderProteinOnCanvas(canvas,chains);
+        window.renderProteinOnCanvas(canvas,chains,pdbText,'scheda');
         var info=Object.keys(chains).map(function(ch){return 'Ch.'+ch+':'+chains[ch].length+'res';}).join(' ');
-        status.textContent=info+' · drag/scroll zoom';
+        status.textContent=info+' · trascina per ruotare';
       })
       .catch(function(){tryFetch(i+1);});
   }
@@ -32847,6 +32445,7 @@ window.addEventListener('load', init);
 <script src="./bsi-esomondi.js" defer></script>
 <script src="./bsi-mondi-scheda.js" defer></script>
 <script src="./bsi-molecole-vere.js" defer></script>
+<script src="./bsi-nube-volume.js" defer></script>
 <script src="./bsi-ftir-vivo.js" defer></script>
 <script src="./bsi-galassie-vere.js" defer></script>
 <script src="./bsi-cinema-pilastri.js" defer></script>
@@ -32909,6 +32508,7 @@ window.addEventListener('load', init);
 <script src="./bsi-spectra-abito.js" defer></script>
 <script src="./bsi-spectra-solidi.js" defer></script>
 <script src="./bsi-spectra-vere.js" defer></script>
+<script src="./bsi-strutture-vere.js" defer></script>
 <script src="./bsi-spectra-scena.js" defer></script>
 <script src="./bsi-spectra-cervello.js" defer></script>
 <script src="./bsi-spectra-risveglio.js" defer></script>
@@ -41742,8 +41342,8 @@ console.log('BioSpecInfo v17 — Questionario & Feedback ✔');
   </div></div>
 
   <div class="mod" id="m-hyd"><div class="panel">
-    <div class="mtitle">Emissione dell'idrogeno · atomo di Bohr animato</div>
-    <div class="mdesc">L'elettrone orbita lasciando una scia; alla transizione scelta ricade su un livello inferiore ed emette un fotone come onda elettromagnetica del colore corrispondente.</div>
+    <div class="mtitle">Emissione dell'idrogeno · la nube che oscilla</div>
+    <div class="mdesc">Nessuna orbita: si vede la densità |Ψ|² calcolata con le funzioni d'onda esatte. Durante il passaggio i due stati si sovrappongono e la nube oscilla su e giù come un'antenna, proprio alla frequenza della luce emessa.</div>
     <canvas id="cHyd" width="1000" height="440"></canvas>
     <div class="ctrls"><span class="lab">serie</span><div class="chiprow" id="hydSerie"></div></div>
     <div class="ctrls"><span class="lab">transizione</span><div class="chiprow" id="hydTrans"></div></div>
@@ -41957,26 +41557,25 @@ const SERIE={1:{name:"Lyman (UV)"},2:{name:"Balmer (visibile)"},3:{name:"Paschen
 let hN1=2,hN2=3,hAngle=0,hClock=0,hTrail=[],hWaves=[],hSpectrum={},hYaw=0.4,hPitch=-0.42;
 function hydSerieUI(){const Hh=document.getElementById('hydSerie');Hh.innerHTML='';[1,2,3].forEach(function(s){const b=document.createElement('div');b.className='chip'+(s===hN1?' on':'');b.textContent=SERIE[s].name;b.onclick=function(){hN1=s;hN2=s+1;hClock=0;hTrail=[];hWaves=[];hSpectrum={};hydSerieUI();hydTransUI();};Hh.appendChild(b);});}
 function hydTransUI(){const Hh=document.getElementById('hydTrans');Hh.innerHTML='';for(let n2=hN1+1;n2<=hN1+5;n2++){(function(n2){const b=document.createElement('div');b.className='chip'+(n2===hN2?' on':'');b.textContent=n2+'→'+hN1;b.onclick=function(){hN2=n2;hClock=0;hTrail=[];hWaves=[];hydTransUI();};Hh.appendChild(b);})(n2);}}
+/* stati esatti dell'idrogeno con m = 0: quello alto ha l = n₁, quello basso l = n₁ − 1 (regola di selezione Δl = 1); sezione nel piano che contiene l'asse z */
+function hydPsi(n,l,r,c){let L0=1,L1=0,i;const p=2*r/n,k=n-l-1,a=2*l+1;for(i=0;i<k;i++){const t=((2*i+1+a-p)*L0-(i+a)*L1)/(i+1);L1=L0;L0=t;}
+  let f=1;for(i=n-l;i<=n+l;i++)f*=i;const P=[1,c,(3*c*c-1)/2,(5*c*c*c-3*c)/2][l];return Math.sqrt(8/(n*n*n)/(2*n*f))*Math.exp(-p/2)*Math.pow(p,l)*L0*P*Math.sqrt((2*l+1)/(4*Math.PI));}
+let hDati=null;
+function hydDati(n1,n2){if(hDati&&hDati.n1===n1&&hDati.n2===n2)return hDati;const N=190,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),R=1.35*n2*n2+6,D={n1:n1,n2:n2,N:N,c:c,x:x,im:x.createImageData(N,N),R:R,su:new Float32Array(N*N),giu:new Float32Array(N*N),sin2:new Float32Array(N*N),rag:new Float32Array(N*N)};let m1=0,m2=0;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+0.5)/N*2-1,Z=1-(j+0.5)/N*2,d=Math.hypot(X,Z)||1e-6,k=j*N+i;D.su[k]=hydPsi(n2,n1,d*R,Z/d);D.giu[k]=hydPsi(n1,n1-1,d*R,Z/d);D.sin2[k]=X*X/(d*d)*Math.max(0,Math.min(1,(d-0.35)/0.4));D.rag[k]=d*N/2;m1=Math.max(m1,Math.abs(D.su[k]));m2=Math.max(m2,Math.abs(D.giu[k]));}
+  D.rif=0.16*m1*m1+0.02*m2*m2;return hDati=D;}
 function drawHyd(){const o=ctx2('cHyd');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(x,w,h);
   const lam=lamNM(hN1,hN2),rgb=hN1===2?nm2rgb(lam):(hN1===1?[150,90,255]:[210,70,60]);const col='rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')';
-  hAngle+=0.05;hClock+=0.01;if(hClock>2)hClock=0;
-  let rN,emitting=false;
-  if(hClock<0.9){rN=hN2;}
-  else if(hClock<1.2){const t=ease((hClock-0.9)/0.30);rN=hN2-(hN2-hN1)*t;emitting=true;}
-  else{rN=hN1;}
-  // --- atomo di Bohr 2D (a sinistra) ---
-  const cx=w*0.30,cy=h*0.50,rStep=Math.min(w*0.20,h*0.40)/5;
-  for(let n=1;n<=5;n++){x.strokeStyle=n===hN1?'rgba(0,201,183,.5)':(n===hN2?'rgba(247,127,0,.5)':'rgba(159,179,200,.15)');
-    x.lineWidth=(n===hN1||n===hN2)?1.6:1;x.beginPath();x.arc(cx,cy,n*rStep,0,2*Math.PI);x.stroke();
-    x.fillStyle='rgba(159,179,200,.55)';x.font='11px sans-serif';x.fillText('n='+n,cx+n*rStep-14,cy-3);}
-  // nucleo
-  x.fillStyle='#f77f00';x.shadowColor='#f77f00';x.shadowBlur=14;x.beginPath();x.arc(cx,cy,7,0,2*Math.PI);x.fill();x.shadowBlur=0;
-  // elettrone
-  const er=rN*rStep,ex=cx+er*Math.cos(hAngle),ey=cy+er*Math.sin(hAngle);
-  x.fillStyle=emitting?col:'#6bcfff';x.shadowColor=emitting?col:'#6bcfff';x.shadowBlur=14;x.beginPath();x.arc(ex,ey,6,0,2*Math.PI);x.fill();x.shadowBlur=0;
-  // freccia di transizione (raggio n2 -> n1) quando emette
-  if(emitting){x.strokeStyle=col;x.lineWidth=2;x.globalAlpha=0.7;x.beginPath();x.moveTo(cx,cy);
-    x.lineTo(cx+hN1*rStep*Math.cos(hAngle),cy+hN1*rStep*Math.sin(hAngle));x.stroke();x.globalAlpha=1;}
+  hAngle+=0.05;hClock+=0.0045;if(hClock>2)hClock=0;
+  const q=hClock<0.45?0:hClock<1.55?ease((hClock-0.45)/1.1):1,emitting=q>0.02&&q<0.98;
+  const D=hydDati(hN1,hN2),N=D.N,im=D.im,A=Math.sqrt(1-q),B=Math.sqrt(q),fase=Math.cos(hAngle*3),mis=2*A*B,onda=hAngle*3;let k=0;
+  for(let i=0;i<N*N;i++){const u=D.su[i],g=D.giu[i];let d=A*A*u*u+B*B*g*g+mis*u*g*fase;const v=1-Math.exp(-Math.pow(Math.max(0,d)/D.rif,0.42)*1.15);
+    /* la luce emessa: onda di dipolo, intensità sin²θ, nulla lungo l'asse */
+    const l=emitting?mis*D.sin2[i]*Math.pow(0.5+0.5*Math.cos(D.rag[i]*0.33-onda),6)*0.55:0;
+    im.data[k++]=Math.min(255,7+v*v*255+v*30+l*rgb[0]);im.data[k++]=Math.min(255,15+v*170+v*v*70+l*rgb[1]);im.data[k++]=Math.min(255,28+v*225+l*rgb[2]);im.data[k++]=255;}
+  D.x.putImageData(im,0,0);const lato=Math.min(h*0.96,w*0.52),cx=w*0.29,cy=h*0.5;x.imageSmoothingQuality='high';x.save();x.beginPath();x.arc(cx,cy,lato/2,0,2*Math.PI);x.clip();x.drawImage(D.c,cx-lato/2,cy-lato/2,lato,lato);x.restore();
+  const nmO=function(n){return n+'spdfg'[n===hN1?hN1-1:hN1];};x.fillStyle='#e9eef6';x.font='13px sans-serif';x.textAlign='left';x.fillText(q<0.02?nmO(hN2):q>0.98?nmO(hN1):nmO(hN2)+' + '+nmO(hN1),12,20);
+  const u0=[5,10,20,50].filter(function(p){return p/D.R*lato/2<lato*0.3;}).pop()||5,lb=u0/D.R*lato/2;x.fillRect(12,h-14,lb,2);x.fillText((u0*0.0529177).toFixed(2)+' nm',12,h-20);
   // --- spettro a righe (a destra) ---
   const sx0=w*0.60,sx1=w-24,sy=h*0.74,sT=h*0.26;
   x.fillStyle='#9fb3c8';x.font='12px serif';x.textAlign='left';x.fillText('spettro di emissione',sx0,sT-14);
@@ -41990,7 +41589,7 @@ function drawHyd(){const o=ctx2('cHyd');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(
   x.fillStyle='#9fb3c8';x.font='10px sans-serif';x.textAlign='center';
   for(let st=0;st<=3;st++){const nm=rng[0]+(rng[1]-rng[0])*st/3;x.fillText(Math.round(nm),SX(nm),sy+15);}
   x.textAlign='left';
-  document.getElementById('hydInfo').innerHTML='<b>Serie di '+SERIE[hN1].name+'</b> — transizione <span class="hl2">'+hN2+'→'+hN1+'</span><br>λ = <span class="hl">'+lam.toFixed(1)+' nm</span> · E = <span class="hl">'+(1240/lam).toFixed(2)+' eV</span> · ΔE = '+(13.6*(1/(hN1*hN1)-1/(hN2*hN2))).toFixed(2)+' eV<br>L\'elettrone salta dal livello n='+hN2+' al livello n='+hN1+', emettendo un fotone che accende la riga corrispondente nello spettro.';}
+  document.getElementById('hydInfo').innerHTML='<b>Serie di '+SERIE[hN1].name+'</b> — transizione <span class="hl2">'+hN2+'→'+hN1+'</span><br>λ = <span class="hl">'+lam.toFixed(1)+' nm</span> · E = <span class="hl">'+(1240/lam).toFixed(2)+' eV</span> · ΔE = '+(13.6*(1/(hN1*hN1)-1/(hN2*hN2))).toFixed(2)+' eV<br>L\'atomo passa dal livello n='+hN2+' al livello n='+hN1+' ed emette un fotone della riga accesa. L\'oscillazione vera è circa 10¹⁴–10¹⁵ volte al secondo: qui è rallentata, e la durata del passaggio e l\'onda sono disegnate, non in scala.';}
 
 /* ===== ORBITALI MOLECOLARI con tavola periodica ===== */
 const ELEM={1:['H',1],2:['He',2],3:['Li',1],4:['Be',2],5:['B',3],6:['C',4],7:['N',5],8:['O',6],9:['F',7],10:['Ne',8]};
@@ -42049,13 +41648,19 @@ const VIB={
    modes:[{n:"stretch C=O",cm:1746,ir:true,d:[[0,-0.3,0],[0,0.45,0],[0,-0.05,0],[0,-0.05,0]]},
           {n:"scissoring CH₂",cm:1500,ir:true,d:[[0,0.05,0],[0,0,0],[0.4,0.3,0],[-0.4,0.3,0]]},
           {n:"stretch sim. C–H",cm:2782,ir:true,d:[[0,-0.1,0],[0,0,0],[-0.4,-0.35,0],[0.4,-0.35,0]]}]}};
-let vibMolName="H₂O",vibIdx=0,vibT=0,vibYaw=0.4;
+/* il motore delle molecole vive nella pagina che contiene questo riquadro */
+function MOLV(){try{return window.BSIMolVere||window.parent.BSIMolVere||null;}catch(e){return null;}}
+let vibVera=false,vibMolName="H₂O",vibIdx=0,vibT=0,vibYaw=0.4;
 function drawVib(){const o=ctx2('cVib');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(x,w,h);
   const cx=w/2,cy=h/2,S=Math.min(w,h)*0.30;const M=VIB[vibMolName],mode=M.modes[vibIdx];
   vibT+=0.075;vibYaw+=0.006;const osc=Math.sin(vibT)*0.5;
   const cyA=Math.cos(vibYaw),syA=Math.sin(vibYaw),cp=Math.cos(-0.32),sp=Math.sin(-0.32);
   function proj(P){var X=P[0],Y=P[1],Z=P[2];var x1=X*cyA-Z*syA,z1=X*syA+Z*cyA,y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;var sc=3.0/(3.0+z2);return{px:cx+x1*S*sc,py:cy-y2*S*sc,z:z2,sc:sc};}
   function atomPos(i){const a=M.atoms[i],d=mode.d[i]||[0,0,0];return [a.p[0]+d[0]*osc,a.p[1]+d[1]*osc,a.p[2]+d[2]*osc];}
+  if(MOLV()){var VE={'#f77f00':'O','#cfe8ff':'H','#5a5a5a':'C','#e8d44a':'S','#6b8cff':'N'},ORD={'CO₂':[2,2],'SO₂':[2,2],'HCN':[1,3],'H₂CO':[2,1,1]}[vibMolName]||[],KA=vibMolName==='CO₂'||vibMolName==='SO₂'||vibMolName==='H₂CO'||vibMolName==='HCN'?1.36:1;
+    var PV=M.atoms.map(function(a,i){var P=atomPos(i),x1=P[0]*cyA-P[2]*syA,z1=P[0]*syA+P[2]*cyA;return[x1*KA,(P[1]*cp-z1*sp)*KA,-(P[1]*sp+z1*cp)*KA];});
+    vibVera=MOLV().tela('cVib',x,w,h,{el:M.atoms.map(function(a){return VE[a.c]||'C';}),leg:M.bonds.map(function(b,k){return[b[0],b[1],ORD[k]||1];})},PV,S*0.86/KA);}
+  if(!vibVera){
   /* legami con gradiente */
   M.bonds.forEach(function(b){const A=proj(atomPos(b[0])),B2=proj(atomPos(b[1]));
     var grd=x.createLinearGradient(A.px,A.py,B2.px,B2.py);
@@ -42067,7 +41672,7 @@ function drawVib(){const o=ctx2('cVib');if(!o)return;const x=o.x,w=o.w,h=o.h;bg(
   pr.forEach(function(o2){const q=o2.q,a=o2.a,r=a.r*q.sc;
     var g=x.createRadialGradient(q.px-r*0.35,q.py-r*0.35,r*0.12,q.px,q.py,r);
     g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.32,a.c);g.addColorStop(1,a.c);
-    x.fillStyle=g;x.shadowColor=a.c;x.shadowBlur=13*q.sc;x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});
+    x.fillStyle=g;x.shadowColor=a.c;x.shadowBlur=13*q.sc;x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});}
   document.getElementById('vibInfo').innerHTML='<b>'+vibMolName+' ('+M.geo+') — '+mode.n+'</b><br>Frequenza sperimentale: <span class="hl">'+mode.cm+' cm⁻¹</span> · IR: <b>'+(mode.ir?'<span class="hl">attiva</span>':'<span class="hl2">inattiva</span> (dipolo invariato)')+'</b><br>Gli spostamenti atomici sono <b>schematici</b> (qualitativi); le frequenze sono valori sperimentali di letteratura.';}
 function vibUI(){const HM=document.getElementById('vibMol');HM.innerHTML='';Object.keys(VIB).forEach(function(m){const b=document.createElement('div');b.className='chip'+(m===vibMolName?' on':'');b.textContent=m;b.onclick=function(){vibMolName=m;vibIdx=0;vibUI();};HM.appendChild(b);});const HD=document.getElementById('vibMode');HD.innerHTML='';VIB[vibMolName].modes.forEach(function(md,i){const b=document.createElement('div');b.className='chip'+(i===vibIdx?' on':'');b.textContent=md.n.split(' ')[0];b.onclick=function(){vibIdx=i;vibUI();};HD.appendChild(b);});}
 
@@ -42203,8 +41808,11 @@ function drawVsepr(){const o=ctx2('cVsepr');if(!o)return;const x=o.x,w=o.w,h=o.h
   var M=vseprData,cx=w/2,cy=h/2,S=Math.min(w,h)*0.30,tNow=vseprYaw*3;
   var cyA=Math.cos(vseprYaw),syA=Math.sin(vseprYaw),cp=Math.cos(vseprPitch),sp=Math.sin(vseprPitch);
   function proj(P){var X=P[0],Y=P[1],Z=P[2];var x1=X*cyA-Z*syA,z1=X*syA+Z*cyA,y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;var sc=3.0/(3.0+z2);return{px:cx+x1*S*sc,py:cy-y2*S*sc,z:z2,sc:sc};}
+  var vVera=false;if(MOLV()){var VG=function(P,k){var x1=P[0]*cyA-P[2]*syA,z1=P[0]*syA+P[2]*cyA;return[x1*k,(P[1]*cp-z1*sp)*k,-(P[1]*sp+z1*cp)*k];},LE=(M.pos.E||[]),fr=vseprFormula.replace(/\s/g,''),LG=({HCN:[['H',1],['N',3]],N2O:[['N',2],['O',2]]})[fr]||M.pos.X.map(function(){return[M.lig||'O',M.note?2:1];});
+    vVera=MOLV().tela('cVsepr',x,w,h,{el:[M.central].concat(LG.map(function(a){return a[0];}),LE.map(function(){return 'E';})),leg:M.pos.X.map(function(p,i){return[0,i+1,LG[i][1]];})},[[0,0,0]].concat(M.pos.X.map(function(p){return VG(p,1.65);}),LE.map(function(p){return VG(p,1.15);})),S*0.86/1.65);}
   var c0=proj([0,0,0]);
   var colC=eColor(M.central),colL=eColor(M.lig||'H');
+  if(!vVera){
   /* legami: filo sottile + flusso di particelle elettroniche */
   M.pos.X.forEach(function(p,bi){var q=proj(p);
     x.strokeStyle='rgba(159,179,200,.28)';x.lineWidth=3.5*q.sc;x.beginPath();x.moveTo(c0.px,c0.py);x.lineTo(q.px,q.py);x.stroke();
@@ -42225,8 +41833,8 @@ function drawVsepr(){const o=ctx2('cVsepr');if(!o)return;const x=o.x,w=o.w,h=o.h
     var g=x.createRadialGradient(q.px-r*0.35,q.py-r*0.35,r*0.12,q.px,q.py,r);
     g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.3,it.col);g.addColorStop(1,it.col);
     x.fillStyle=g;x.shadowColor=it.col;x.shadowBlur=(13+4*Math.sin(tNow*1.8))*q.sc;
-    x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});
-  document.getElementById('vseprInfo').innerHTML='<b>'+vseprFormula+' — geometria '+M.geo+'</b> · <span class="hl">AX'+M.pos.X.length+'E'+(M.pos.E?M.pos.E.length:0)+'</span>'+(M.ang?' · angolo <span class="hl">'+M.ang+'°</span>':'')+'<br>Sfera grande = <b style="color:'+colC+'">'+M.central+'</b> (centrale) · sfere piccole = <b style="color:'+colL+'">'+(M.lig||'leganti')+'</b> · aloni <span style="color:#00c9b7">teal</span> = coppie solitarie. Il flusso di particelle lungo i legami rappresenta la densità elettronica condivisa.';}
+    x.beginPath();x.arc(q.px,q.py,r,0,2*Math.PI);x.fill();x.shadowBlur=0;});}
+  document.getElementById('vseprInfo').innerHTML='<b>'+vseprFormula+' — geometria '+M.geo+'</b> · <span class="hl">AX'+M.pos.X.length+'E'+(M.pos.E?M.pos.E.length:0)+'</span>'+(M.ang?' · angolo <span class="hl">'+M.ang+'°</span>':'')+'<br>Sfera grande = <b style="color:'+colC+'">'+M.central+'</b> (centrale) · sfere piccole = <b style="color:'+colL+'">'+(M.lig||'leganti')+'</b> · aloni <span style="color:#00c9b7">teal</span> = coppie solitarie. La superficie trasparente è la densità elettronica stimata sommando gli atomi; i lobi delle coppie solitarie sono schematici.';}
 function vseprUI(){var H=document.getElementById('vseprChips');H.innerHTML='';['CH4','NH3','H2O','CO2','BF3','SF6','PCl5','XeF4','ClF3','SF4'].forEach(function(m){var b=document.createElement('div');b.className='chip'+(m===vseprFormula?' on':'');b.textContent=m;b.onclick=function(){vseprFormula=m;document.getElementById('vseprInput').value=m;vseprBuild();vseprUI();};H.appendChild(b);});}
 
 

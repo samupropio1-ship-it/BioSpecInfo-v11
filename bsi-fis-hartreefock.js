@@ -493,7 +493,7 @@
           var adatta = S.adatta; S.adatta = function () { if (this.box.offsetParent === null) return; adatta.call(this); };
           destra.insertBefore(S.box, destra.firstChild);
           S.box.setAttribute('role', 'group'); S.box.setAttribute('aria-label', F.tt(ctx.nome));
-          div._scena = S;
+          div._scena = S; S.ren.setClearColor(0x03050b, 1);
           setTimeout(function () { ctx.tre(S, globale.THREE, L3); }, 0);
         }, 0);
       }).catch(function (e) { attesa.textContent = t('Motore 3D non disponibile: ', '3D engine unavailable: ') + e.message; });
@@ -560,17 +560,21 @@
         cb.molecola = function () {
           svuota(gMol); if (!ris) return;
           centro = [0, 1, 2].map(function (d) { var a = ris.atomi.map(function (x) { return x.r[d]; }); return (Math.min.apply(null, a) + Math.max.apply(null, a)) / 2; });
+          var MV = globale.BSIMolVere, vera = null; if (MV) { var lg = [], kk = s / 0.529177; ris.atomi.forEach(function (a, i) { for (var j = 0; j < i; j++) { var b = ris.atomi[j]; if (Math.hypot(a.r[0] - b.r[0], a.r[1] - b.r[1], a.r[2] - b.r[2]) < (a.Z === 1 && b.Z === 1 ? 2 : 3.4)) lg.push([j, i, 1]); } }); vera = MV.gruppo(T, { el: ris.atomi.map(function (a) { return SIMBOLI[a.Z]; }), x: ris.atomi.map(function (a) { return [0, 1, 2].map(function (d) { return (a.r[d] - centro[d]) * 0.529177; }); }), leg: lg }, { lettere: false, nube: false }); vera.scale.setScalar(kk); gMol.add(vera); }
           ris.atomi.forEach(function (a, i) {
             var p = [(a.r[0] - centro[0]) * s, (a.r[1] - centro[1]) * s, (a.r[2] - centro[2]) * s];
-            gMol.add(L3.sfera(T, a.Z > 1 ? 0.2 : 0.13, COL_ATOMO[a.Z] || 0xffffff, p[0], p[1], p[2]));
+            if (!vera) gMol.add(L3.sfera(T, a.Z > 1 ? 0.2 : 0.13, COL_ATOMO[a.Z] || 0xffffff, p[0], p[1], p[2]));
             var et = L3.testo3d(T, SIMBOLI[a.Z], '#e6fffb', 0.28); et.position.set(p[0], p[1], p[2] + 0.38); gMol.add(et);
-            for (var j = 0; j < i; j++) { var b = ris.atomi[j], d = Math.hypot(a.r[0] - b.r[0], a.r[1] - b.r[1], a.r[2] - b.r[2]); if (d < (a.Z === 1 && b.Z === 1 ? 2 : 3.4)) gMol.add(L3.linea(T, [p, [(b.r[0] - centro[0]) * s, (b.r[1] - centro[1]) * s, (b.r[2] - centro[2]) * s]], 0xdfe8f2, 0.85)); }
+            if (!vera) for (var j = 0; j < i; j++) { var b = ris.atomi[j], d = Math.hypot(a.r[0] - b.r[0], a.r[1] - b.r[1], a.r[2] - b.r[2]); if (d < (a.Z === 1 && b.Z === 1 ? 2 : 3.4)) gMol.add(L3.linea(T, [p, [(b.r[0] - centro[0]) * s, (b.r[1] - centro[1]) * s, (b.r[2] - centro[2]) * s]], 0xdfe8f2, 0.85)); }
           });
           S.sporca = true; S.avvia();
         };
         cb.disegna = function (pos, neg) {
           svuota(gOrb);
-          [[pos, 0x5eead4], [neg, 0xff7890]].forEach(function (q) {
+          /* v365: l'orbitale come volume di luce; il velo di vetro è la superficie calcolata qui sopra */
+          var NV = globale.BSINubeVolume, n1 = G.n + 1, c0 = sogliaIso(G, st.frazione), vol = NV && NV.nube(T, { L: n1 * G.h / 2 * s, lati: n1, soglia: c0 * c0, griglia: function (x, y, z) { return G.v[(x * n1 + y) * n1 + z]; } });
+          if (vol) { vol.userData.uni.uPos.value.setRGB(0.10, 0.78, 0.62); vol.userData.uni.uNeg.value.setRGB(1, 0.27, 0.42); vol.position.set((G.x0[0] + G.n * G.h / 2 - centro[0]) * s, (G.x0[1] + G.n * G.h / 2 - centro[1]) * s, (G.x0[2] + G.n * G.h / 2 - centro[2]) * s); gOrb.add(vol); }
+          else [[pos, 0x5eead4], [neg, 0xff7890]].forEach(function (q) {
             if (!q[0].idx.length) return;
             var p = q[0].pos, pp = new Float32Array(p.length);
             for (var i = 0; i < p.length; i += 3) { pp[i] = (p[i] - centro[0]) * s; pp[i + 1] = (p[i + 1] - centro[1]) * s; pp[i + 2] = (p[i + 2] - centro[2]) * s; }

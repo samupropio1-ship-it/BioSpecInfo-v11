@@ -210,7 +210,7 @@
      Richiesta dell'autore: «alla mia destra di Spectra appaiano le immagini dei grafici e dei movimenti
      delle sezioni con animazioni 3D o 2D, ad esempio pianeti che orbitano». Uno schermo olografico con
      scene vive calcolate davvero (non filmati):
-     · pianeti — quattro pianeti su ellissi di Keplero: l'equazione M = E − e sin E si risolve a ogni
+     · pianeti — Mercurio, Venere, Terra e Marte sulle loro ellissi vere: l'equazione M = E − e sin E si risolve a ogni
        fotogramma (Newton), il periodo segue la terza legge (T ∝ a^1,5): piu' veloci al perielio;
      · molecola — il benzene a sfere e bastoncini, con la nube π sopra e sotto l'anello;
      · spettro — uno spettro IR che si traccia (bande gaussiane a 3400, 2925, 1715, 1405, 1130 cm⁻¹);
@@ -251,15 +251,23 @@
     if (nome === 'pianeti') {
       var sole = new T.Mesh(new T.SphereGeometry(0.05, 24, 16), mat(0xffd27a, 0.95)); g.add(sole);
       var alone = new T.Mesh(new T.SphereGeometry(0.085, 24, 16), mat(0xffb347, 0.18)); g.add(alone);
-      U.p = [[0.16, 0.05, 0x9fe7ff], [0.25, 0.2, 0x00c9b7], [0.34, 0.09, 0x6b8cff], [0.45, 0.32, 0xff9fd2]].map(function (d, i) {
-        var a = d[0] * 0.8, e = d[1], b = a * Math.sqrt(1 - e * e), pts = [];   /* (v359) 0,8: anche l'afelio dell'orbita più lunga, 0,48, resta nel pannello (0,55) */
-        for (var k = 0; k <= 96; k++) { var E = k / 96 * Math.PI * 2; pts.push(new T.Vector3(a * (Math.cos(E) - e), 0, b * Math.sin(E))); }
-        g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), lin(d[2], 0.45)));
-        var pl = new T.Mesh(new T.SphereGeometry(0.018 + 0.006 * (i % 2), 16, 12), mat(d[2], 0.95)); g.add(pl);
-        return { a: a, e: e, b: b, pl: pl, T: Math.pow(d[0] / 0.16, 1.5) * 2.2, M0: i * 1.7 };
+      /* (v365) Mercurio, Venere, Terra e Marte con le orbite vere: a, e, inclinazione, nodo Ω, perielio ϖ e longitudine media J2000 (elementi JPL di Standish) */
+      U.p = [['mercurio', 0.38710, 0.20564, 7.005, 48.331, 77.458, 252.250, 0xb9b0a3], ['venere', 0.72334, 0.00678, 3.395, 76.680, 131.602, 181.979, 0xffd27a], ['terra', 1.00000, 0.01671, 0, 0, 102.938, 100.465, 0x6bcfff], ['marte', 1.52371, 0.09339, 1.850, 49.560, 336.056, 355.447, 0xff7b54]].map(function (d) {
+        var G = Math.PI / 180, a = d[1] * 0.31, e = d[2], b = a * Math.sqrt(1 - e * e), O = d[4] * G, w = (d[5] - d[4]) * G, si = Math.sin(d[3] * G), ci = Math.cos(d[3] * G), pts = [];
+        var dove = function (E) { var x = a * (Math.cos(E) - e), y = b * Math.sin(E), u = x * Math.cos(w) - y * Math.sin(w), v = x * Math.sin(w) + y * Math.cos(w); return new T.Vector3(u * Math.cos(O) - v * ci * Math.sin(O), v * si, -(u * Math.sin(O) + v * ci * Math.cos(O))); };
+        for (var k = 0; k <= 96; k++) pts.push(dove(k / 96 * Math.PI * 2));
+        g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), lin(d[7], 0.45)));
+        var pl = new T.Mesh(new T.SphereGeometry({ mercurio: 0.012, venere: 0.021, terra: 0.022, marte: 0.015 }[d[0]], 20, 14), mat(d[7], 0.95)); g.add(pl);
+        return { a: a, e: e, b: b, pl: pl, dove: dove, T: Math.pow(d[1], 1.5) * 9, M0: (d[6] - d[5]) * G };
       });
       g.rotation.x = 0.55;
-      U.passo = function (t) { U.p.forEach(function (q) { var M = q.M0 + 2 * Math.PI * t / q.T, E = M; for (var k = 0; k < 6; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); q.pl.position.set(q.a * (Math.cos(E) - q.e), 0, q.b * Math.sin(E)); }); g.rotation.y = t * 0.05; };
+      U.passo = function (t) { U.p.forEach(function (q) { var M = q.M0 + 2 * Math.PI * t / q.T, E = M; for (var k = 0; k < 7; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); q.pl.position.copy(q.dove(E)); }); g.rotation.y = t * 0.05; };
+    } else if (nome === 'molecola' && globale.BSIMolVere) {
+      /* v365: benzene con le distanze misurate, C–C 1,397 Å e C–H 1,084 Å, e la sua nube elettronica */
+      var xB = [], elB = [], legB = []; for (var kb = 0; kb < 6; kb++) { var aB = kb * Math.PI / 3; xB.push([1.397 * Math.cos(aB), 1.397 * Math.sin(aB), 0]); elB.push('C'); legB.push([kb, (kb + 1) % 6, 1.5]); }
+      for (kb = 0; kb < 6; kb++) { aB = kb * Math.PI / 3; xB.push([2.481 * Math.cos(aB), 2.481 * Math.sin(aB), 0]); elB.push('H'); legB.push([kb, kb + 6, 1]); }
+      var bz = globale.BSIMolVere.gruppo(T, { el: elB, x: xB, leg: legB }, { lettere: false, nube: true }); bz.scale.setScalar(0.135); g.add(bz);
+      U.passo = function (t) { g.rotation.set(0.9 + 0.25 * Math.sin(t * 0.4), t * 0.5, 0); };
     } else if (nome === 'molecola') {
       var C = [], R = 0.2;
       for (var k = 0; k < 6; k++) { var a2 = k * Math.PI / 3, c = new T.Vector3(R * Math.cos(a2), R * Math.sin(a2), 0); C.push(c); var at = new T.Mesh(new T.SphereGeometry(0.035, 16, 12), mat(0x9fb6dd, 0.6)); at.position.copy(c); g.add(at);

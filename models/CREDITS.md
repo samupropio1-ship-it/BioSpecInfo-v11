@@ -70,6 +70,13 @@ Superfici calcolate da `tools/genera-forme-vere.py` e, per il cervello, da `tool
 | `anticorpo.bin` | IgG2a intera | [PDB 1IGT](https://www.ebi.ac.uk/pdbe/entry/pdb/1igt) | [10.1021/bi962514+](https://doi.org/10.1021/bi962514+) | CC0 1.0 |
 | `atpsintasi.bin` | ATP sintasi di *Bacillus* PS3 | [PDB 6N2Y](https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y) | [10.7554/eLife.43128](https://doi.org/10.7554/eLife.43128) | CC0 1.0 |
 | `cas9.bin` | Cas9 con RNA guida e DNA | [PDB 4OO8](https://www.ebi.ac.uk/pdbe/entry/pdb/4oo8) | [10.1016/j.cell.2014.02.001](https://doi.org/10.1016/j.cell.2014.02.001) | CC0 1.0 |
+| `coppie-dna.json` | coppie di basi del DNA, ripetute per il DNA lungo | [PDB 1BNA](https://www.ebi.ac.uk/pdbe/entry/pdb/1bna) | [10.1073/pnas.78.4.2179](https://doi.org/10.1073/pnas.78.4.2179) | CC0 1.0 |
+| `canale.bin` | canale del potassio KcsA | [PDB 1BL8](https://www.ebi.ac.uk/pdbe/entry/pdb/1bl8) | [10.1126/science.280.5360.69](https://doi.org/10.1126/science.280.5360.69) | CC0 1.0 |
+| `forcina-rna.json` | forcina di RNA (NMR) | [PDB 1ZIH](https://www.ebi.ac.uk/pdbe/entry/pdb/1zih) | [10.1006/jmbi.1996.0690](https://doi.org/10.1006/jmbi.1996.0690) | CC0 1.0 |
+| `ribosoma.bin` | ribosoma | [PDB 7K00](https://www.ebi.ac.uk/pdbe/entry/pdb/7k00) | [10.7554/eLife.60482](https://doi.org/10.7554/eLife.60482) | CC0 1.0 |
+| `poro.bin` | poro nucleare, solo impalcatura | [PDB 5A9Q](https://www.ebi.ac.uk/pdbe/entry/pdb/5a9q) | [10.1038/nature15381](https://doi.org/10.1038/nature15381) | CC0 1.0 |
+| `enzima.bin` | adenilato chinasi: forma aperta | [PDB 4AKE](https://www.ebi.ac.uk/pdbe/entry/pdb/4ake) | [10.1016/s0969-2126(96)00018-4](https://doi.org/10.1016/s0969-2126(96)00018-4) | CC0 1.0 |
+| `subunita-c.bin` | subunità c dell’ATP sintasi, ripetuta in cerchio | [PDB 6N2Y](https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y) | [10.7554/eLife.43128](https://doi.org/10.7554/eLife.43128) | CC0 1.0 |
 
 **Che cosa è misurato e che cosa no.** Misurati: la superficie della corteccia, il cervelletto e il tronco. Modifiche: la
 corteccia è spostata verso l'interno di un quinto del suo spessore, perché i solchi si vedano; superfici lisciate e
@@ -91,3 +98,6 @@ Licenza di pycortex:
 > 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
 >
 > THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+La forma chiusa dell’enzima viene da [PDB 1AKE](https://www.ebi.ac.uk/pdbe/entry/pdb/1ake); il suo articolo non è stato ritrovato nell’archivio Crossref, quindi qui non si cita un DOI.
+`lipidi.bin`, `lipidi-lievi.bin` e `mitocondrio.bin` sono modelli costruiti al calcolatore da `tools/genera-forme-vere.py`: non sono misure.

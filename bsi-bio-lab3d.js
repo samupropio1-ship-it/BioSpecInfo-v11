@@ -119,7 +119,7 @@
     var com = F.el('div', { 'class': 'bsiBL-com', role: 'toolbar', 'aria-label': t('Aggiunte nella camera dell\'ossigrafo', 'Additions to the oxygraph chamber') }), regola = F.el('div', { 'class': 'bsiBL-com' }), spiega = F.el('div', { 'class': 'bsiBL-box', 'aria-live': 'polite' });
     var leg = F.el('div', { 'class': 'bsiBL-leg', html: '<span><i style="background:#ffd43b"></i>β in L: lega ADP + Pᵢ</span><span><i style="background:#ff6b6b"></i>β in T: forma ATP</span><span><i style="background:#51cf66"></i>β in O: rilascia ATP</span><span><i style="background:#ff4d8d"></i>H⁺</span><span><i style="background:#3fd0c0"></i>' + t('anello c (rotore)', 'c ring (rotor)') + '</span><span><i style="background:#ff9f43"></i>' + t('subunità a e braccio (statore)', 'a subunit and stalk (stator)') + '</span>' });
     [palco, conti, vista, com, regola, spiega, leg].forEach(function (e) { cont.appendChild(e); });
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Struttura SCHEMATICA in scala approssimata (anello c₈ dei mammiferi, Watt 2010; ATP sintasi umana PDB 8H9T). La rotazione è RALLENTATA (quella vera arriva a ~100 giri/s) e continua (quella vera procede a scatti di 120°, divisi in 80° + 40°). L\'ossigrafo è un MODELLO qualitativo: i numeri sono INDICATIVI, il comportamento (stati 2, 3, 4, oligomicina, disaccoppiante, cianuro) è quello degli esperimenti. I contatori vengono dall\'angolo del rotore: 8 H⁺ e 3 ATP per giro.', 'SCHEMATIC structure at approximate scale (mammalian c₈ ring, Watt 2010; human ATP synthase PDB 8H9T). Rotation is SLOWED DOWN (the real one reaches ~100 turns/s) and continuous (the real one moves in 120° steps, split 80° + 40°). The oxygraph is a qualitative MODEL: numbers are INDICATIVE, the behaviour (states 2, 3, 4, oligomycin, uncoupler, cyanide) matches experiments. Counters come from the rotor angle: 8 H⁺ and 3 ATP per turn.') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('La proteina è quella misurata del batterio Bacillus PS3 (PDB 6N2Y, criomicroscopia, 3 Å), che ha un anello di dieci subunità c; per otto o quindici (mammiferi: c₈, Watt 2010) la stessa subunità è ripetuta su un cerchio in proporzione. L\'attacco del braccio e i dettagli umani (PDB 8H9T) sono diversi; i lipidi sono un modello. La rotazione è RALLENTATA (quella vera arriva a ~100 giri/s) e continua (quella vera procede a scatti di 120°, divisi in 80° + 40°). L\'ossigrafo è un MODELLO qualitativo: i numeri sono INDICATIVI, il comportamento (stati 2, 3, 4, oligomicina, disaccoppiante, cianuro) è quello degli esperimenti. I contatori vengono dall\'angolo del rotore: 8 H⁺ e 3 ATP per giro.', 'The protein is the measured one from the bacterium Bacillus PS3 (PDB 6N2Y, cryo-EM, 3 Å), whose ring has ten c subunits; for eight or fifteen (mammals: c₈, Watt 2010) the same subunit is repeated on a circle scaled in proportion. The stalk attachment and human details (PDB 8H9T) differ; the lipids are a model. Rotation is SLOWED DOWN (the real one reaches ~100 turns/s) and continuous (the real one moves in 120° steps, split 80° + 40°). The oxygraph is a qualitative MODEL: numbers are INDICATIVE, the behaviour (states 2, 3, 4, oligomycin, uncoupler, cyanide) matches experiments. Counters come from the rotor angle: 8 H⁺ and 3 ATP per turn.') }));
     var api = { pronto: false }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) { S.pulisci(); } if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -151,8 +151,9 @@
           var hp = new T.Mesh(new T.SphereGeometry(0.11, 12, 10), new T.MeshBasicMaterial({ color: '#ff4d8d' })); hp.position.copy(glu.position); hp.position.multiplyScalar(1.09); hp.visible = false; anello.add(hp);
           siti.push({ a: a, hp: hp, carico: false });
         }
-        api.R = R;
+        api.R = R; if (VERA) VERA.anello(c);
       }
+      var VERA = null, finti = [];
       costruisciAnello(s.c);
       var gamma = new T.Group(); rotore.add(gamma);
       [0, PI].forEach(function (f0) { var pts = []; for (var k = 0; k <= 60; k++) { var z = 0.72 + k / 60 * 2.95, a = f0 + k / 60 * PI * 2.2; pts.push(new T.Vector3(0.13 * Math.cos(a), 0.13 * Math.sin(a), z)); } gamma.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, 0.11, 10, false), mat('#c77dff', { r: 0.3, ei: 0.25 }))); });
@@ -194,8 +195,29 @@
       var segnoOligo = testi.sprite('⛔ ' + t('oligomicina', 'oligomycin'), '#ff8787', 0.36); segnoOligo.position.set(1.15, -0.9, 0.2); segnoOligo.visible = false; rig.add(segnoOligo);
       var segnoDNP = testi.sprite('DNP / UCP1 ↑', '#ffc078', 0.36); segnoDNP.position.set(-3.6, -2.2, 0.0); segnoDNP.visible = false; rig.add(segnoDNP);
       var segnoCN = testi.sprite('CN⁻: ' + t('catena ferma, nessun H⁺ pompato', 'chain stopped, no H⁺ pumped'), '#adb5bd', 0.32); segnoCN.position.set(-1, 3.4, -2.6); segnoCN.visible = false; rig.add(segnoCN);
+      /* v365 · la macchina misurata (Bacillus PS3, PDB 6N2Y) prende il posto dei solidi disegnati; se il file non arriva restano quelli */
+      var VE = g.BSISpectraVere, SV = g.BSIStruttureVere;
+      if (VE && SV) {
+        finti = [].concat(membrana.children, gamma.children, statore.children.filter(function (o) { return !(o.material && o.material.transparent); }), betas.map(function (b) { return b.m; }), testa.children.filter(function (o) { return o.isMesh && o.scale.x > 0.5 && o.geometry.type === 'SphereGeometry' && o !== betas[0].adp && !betas.some(function (b) { return b.adp === o || b.pi === o || b.atp === o; }); })); finti.forEach(function (o) { o.visible = false; }); anello.visible = false;
+        Promise.all([VE.carica('atpsintasi'), VE.carica('subunita-c')]).then(function (W) {
+          if (!vivo) return; var H = W[0], C = W[1], KA = 0.032, MO = VE.motore(T, H, KA), P = MO.parti, pos = P.statore.geometry.attributes.position, sx = 0, sy = 0, i;
+          for (i = 0; i < pos.count; i += 3) if (Math.abs(pos.getZ(i)) < 0.5) { sx += pos.getX(i); sy += pos.getY(i); } var rho = -Math.atan2(sy, sx);   /* la subunità a verso +x, dove stanno i semicanali */
+          function pezzo(o, gr, tag) { gr.add(o); o.rotation.z = rho; if (tag) { o.material = o.material.clone(); o.material.userData.materia = 'proteina'; o.material.side = T.DoubleSide; tagliabili.push(o.material); } }
+          pezzo(P.albero, gamma, false); pezzo(P.statore, statore, true); pezzo(P.teste, testa, true); P.anello.visible = false;
+          /* l'anello c: dieci subunità misurate; per gli altri organismi la stessa subunità ripetuta su un raggio in proporzione */
+          var Rc = C.raggio, cc = C.centro, uno = VE.maglia({ T: T }, C, C.parti[0], function (x, y, z) { return MO.porta(x * Rc + cc[0], y * Rc + cc[1], z * Rc + cc[2]); }, [0x7fb3a8], VE.materia({ T: T }, 'proteina')), glu = MO.porta(C.glu[0], C.glu[1], C.glu[2]), aG = Math.atan2(glu[1], glu[0]), rG = Math.hypot(glu[0], glu[1]), vero_ = new T.Group(), tin = [0x7fb3a8, 0x9cc4b4]; uno.geometry.rotateZ(-aG); anello.parent.add(vero_);
+          VERA = { MO: MO, vero: vero_, anello: function (c) {
+            while (vero_.children.length) vero_.children.pop(); var d = (Math.sin(PI / 10) / Math.sin(PI / c) - 1) * rG * 0.82;
+            for (var j = 0; j < c; j++) { var a = j * 2 * PI / c, m = new T.Mesh(uno.geometry, uno.material); m.rotation.z = a; m.position.set(d * Math.cos(a), d * Math.sin(a), 0); vero_.add(m); var x = siti[j]; x.hp.position.set((rG + d + 0.13) * Math.cos(a), (rG + d + 0.13) * Math.sin(a), glu[2]); } api.R = rG + d - 0.2; } };
+          anello.visible = true; anello.children.forEach(function (o) { if (!siti.some(function (x) { return x.hp === o; })) o.visible = false; }); VERA.anello(s.c);
+          /* ogni sito catalitico va sulla β vera più vicina, nello stesso ordine di rotazione */
+          var libere = [0, 1, 2]; betas.forEach(function (b) { var ang = (60 + 120 * b.i) * PI / 180, me = libere.slice().sort(function (p, q) { var f = function (k) { var d = Math.abs((PI / 2 + k * 2 * PI / 3 + rho - ang) % (2 * PI)); return Math.min(d, 2 * PI - d); }; return f(p) - f(q); })[0]; libere.splice(libere.indexOf(me), 1); b.posto = me; var a = PI / 2 + me * 2 * PI / 3 + rho; [b.adp, b.pi, b.atp].forEach(function (o) { o.position.x = 0.85 * Math.cos(a); o.position.y = 0.85 * Math.sin(a); }); b.et.position.set(1.75 * Math.cos(a), 1.75 * Math.sin(a), 4.1); });
+          VERA.tinge = function () { var bs = betas.map(function (b) { return b.st || 'L'; }).join(''); if (bs === VERA.stati) return; VERA.stati = bs; var tre = []; betas.forEach(function (b) { tre[b.posto] = { L: 0xd9b24a, T: 0xc4554d, O: 0x5fa36a }[b.st || 'L']; }); MO.colora(tre); }; VERA.tinge(); S.sporca = true; if (S._real) S._real.eta = -1e9; S.avvia();
+          var ml = VE.materia({ T: T }, 'proteina'); ml.side = T.DoubleSide; tagliabili.push(ml); return SV.strato(T, KA, MO.tutto.children.length ? MO.tutto : rig, 92, false, ml).then(function (m) { if (!vivo) return; membrana.add(m); VERA.lipidi = m.userData.lipidi; tagliato = null; S.sporca = true; S.avvia(); });
+        }).catch(function (e) { if (VERA) return; finti.forEach(function (o) { o.visible = true; }); anello.visible = true; if (g.console) console.warn('ATP sintasi misurata:', e.message); });
+      }
       /* inquadratura */
-      S.inquadra(distanza(S, 5.4), 1.15, 1.2); S.vista.bersaglio.set(0, 0, 0.5);
+      S.inquadra(distanza(S, 5.4), 1.15, 1.2); S.vista.bersaglio.set(0, 0, SV ? 1.15 : 0.5);
       var vel = 4, vistaV = { taglio: 0, esplosa: 0 }, obiettivo = { taglio: 0, esplosa: 0 }, etichetteOn = true, ultimoATP = 0, ultimoUI = -1, accTraccia = 0, accPerdita = 0;
       /* comandi della vista */
       function tasto(barra, tx, f, aria) { var b = F.el('button', { type: 'button', testo: tx, 'aria-label': aria || tx, onclick: function () { f(b); S.avvia(); } }); barra.appendChild(b); return b; }
@@ -261,6 +283,7 @@
         var th = s.angolo; rotore.rotation.z = th;
         /* le tre β: L → T → O, e un ATP che esce a ogni 120° */
         betas.forEach(function (b) { var st = B().statoBeta(th, b.i); if (st !== b.st) { b.st = st; b.m.material.color.set(COL_BETA[st]); b.m.material.emissive.set(COL_BETA[st]); testi.cambia(b.et, st, COL_BETA[st]); } b.adp.visible = st === 'L'; b.pi.visible = st === 'L'; b.atp.visible = st === 'T'; });
+        if (VERA) VERA.tinge();
         var R0 = B().rotore(th, s.c);
         if (R0.atp > ultimoATP) {
           for (var na = ultimoATP; na < R0.atp && na < ultimoATP + 3; na++) { var bo = betas.filter(function (b) { return b.st === 'O'; })[0] || betas[0], p0 = [bo.atp.position.x, bo.atp.position.y, bo.atp.position.z], dir = [p0[0] * 2.4, p0[1] * 2.4, 5.6];
@@ -297,7 +320,7 @@
         vistaV.taglio += (obiettivo.taglio - vistaV.taglio) * Math.min(1, dt * 5); vistaV.esplosa += (obiettivo.esplosa - vistaV.esplosa) * Math.min(1, dt * 4);
         var cx = Math.cos(S.vista.th), cy = Math.sin(S.vista.th); taglio.normal.set(-cx, -cy, 0); taglio.constant = 0.02 + (1 - vistaV.taglio) * 20;
         var conTaglio = vistaV.taglio > 0.01; if (conTaglio !== tagliato) { tagliato = conTaglio; tagliabili.forEach(function (m) { m.clippingPlanes = conTaglio ? piani : null; m.needsUpdate = true; }); }
-        var e = ss(vistaV.esplosa); testa.position.z = 2.1 * e; statore.position.set(1.7 * e, 0, 0.5 * e); membrana.position.z = -0.9 * e; matTeste.opacity = 1 - 0.55 * e; matTeste.transparent = e > 0.01; anello.position.z = -0.35 * e;
+        var e = ss(vistaV.esplosa); testa.position.z = 2.1 * e; statore.position.set(1.7 * e, 0, 0.5 * e); membrana.position.z = -0.9 * e; matTeste.opacity = 1 - 0.55 * e; matTeste.transparent = e > 0.01; anello.position.z = -0.35 * e; if (VERA) VERA.vero.position.z = -0.35 * e;
         etich.visible = etichetteOn;
         var kUI = Math.round(s.t * 8); if (kUI !== ultimoUI) {
           ultimoUI = kUI; ossigrafo();
@@ -333,7 +356,7 @@
     var palco = F.el('div', { 'class': 'bsiBL-palco' }), conti = F.el('div', { 'class': 'bsiBL-cont', 'aria-live': 'polite' }), c1 = F.el('div', { 'class': 'bsiBL-com' }), c2 = F.el('div', { 'class': 'bsiBL-com' }), c3 = F.el('div', { 'class': 'bsiBL-com', role: 'toolbar', 'aria-label': t('Grafico', 'Chart') }), spiega = F.el('div', { 'class': 'bsiBL-box', 'aria-live': 'polite' });
     var leg = F.el('div', { 'class': 'bsiBL-leg', html: '<span><i style="background:#ffd43b"></i>' + t('substrato S', 'substrate S') + '</span><span><i style="background:#51cf66"></i>' + t('prodotto P', 'product P') + '</span><span><i style="background:#ff6b6b"></i>' + t('inibitore I', 'inhibitor I') + '</span><span><i style="background:#748ffc"></i>' + t('enzima aperto', 'open enzyme') + '</span><span><i style="background:#22b8cf"></i>' + t('enzima chiuso sul substrato (adattamento indotto)', 'enzyme closed on substrate (induced fit)') + '</span>' });
     [palco, conti, c1, c2, c3, spiega, leg].forEach(function (e) { cont.appendChild(e); });
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Enzimi SCHEMATICI (due lobi con una cerniera, come l\'esochinasi). La frazione di enzimi in E, ES, EI, ESI segue l\'equilibrio rapido (MODELLO), quindi la velocità misurata contando i prodotti torna con la formula: le due cifre sotto lo mostrano. Velocità di catalisi RALLENTATA per vederla.', 'SCHEMATIC enzymes (two hinged lobes, like hexokinase). The fraction of enzymes in E, ES, EI, ESI follows rapid equilibrium (MODEL), so the rate measured by counting products matches the formula: the two numbers below show it. Catalysis SLOWED DOWN to be visible.') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('La forma è quella misurata dell\'adenilato chinasi di E. coli, aperta (PDB 4AKE) e chiusa sul substrato (PDB 1AKE), uguale per tutti gli enzimi dell\'elenco; i passaggi intermedi sono interpolati, il sito allosterico è messo da noi (<a href="https://doi.org/10.1016/S0969-2126(96)00018-4" target="_blank" rel="noopener">Müller et al., Structure 4, 147, 1996</a>). La frazione di enzimi in E, ES, EI, ESI segue l\'equilibrio rapido (MODELLO), quindi la velocità misurata contando i prodotti torna con la formula: le due cifre sotto lo mostrano. Velocità di catalisi RALLENTATA per vederla.', 'The shape is the measured one of E. coli adenylate kinase, open (PDB 4AKE) and closed on the substrate (PDB 1AKE), the same for every enzyme in the list; the steps in between are interpolated and the allosteric site is our choice (<a href="https://doi.org/10.1016/S0969-2126(96)00018-4" target="_blank" rel="noopener">Müller et al., Structure 4, 147, 1996</a>). The fraction of enzymes in E, ES, EI, ESI follows rapid equilibrium (MODEL), so the rate measured by counting products matches the formula: the two numbers below show it. Catalysis SLOWED DOWN to be visible.') }));
     var api = { pronto: false }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) S.pulisci(); if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -356,8 +379,17 @@
         var cern = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.7, 12), new T.MeshStandardMaterial({ color: '#5c7cfa', roughness: 0.6 })); cern.rotation.x = PI / 2; cern.position.set(0, 0, -0.7); gE.add(cern);
         var allo = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), new T.MeshStandardMaterial({ color: '#364fc7', roughness: 0.5 })); allo.position.set(0, -0.62, -0.25); gE.add(allo);
         var sito = new T.Mesh(geoP, matS), sitoI = new T.Mesh(geoI, matI), alloI = new T.Mesh(geoI, matI); sito.position.set(0, 0, 0.55); sitoI.position.set(0, 0, 0.55); alloI.position.set(0, -0.86, -0.25); sito.visible = sitoI.visible = alloI.visible = false; gE.add(sito); gE.add(sitoI); gE.add(alloI);
-        enzimi.push({ g: gE, pA: pA, pB: pB, mA: mA, mB: mB, sito: sito, sitoI: sitoI, alloI: alloI, st: 'E', timer: Math.random() * 0.6, ap: 0.4 });
+        enzimi.push({ g: gE, pA: pA, pB: pB, mA: mA, mB: mB, allo: allo, disegno: [lA, lB, cern, allo], sito: sito, sitoI: sitoI, alloI: alloI, st: 'E', timer: Math.random() * 0.6, ap: 0.4 });
       }
+      /* v365 · due lobi disegnati → la superficie misurata di un enzima che si chiude davvero: adenilato chinasi, da 4AKE (aperta) a 1AKE (chiusa) */
+      var SV = g.BSIStruttureVere, MOL = null;
+      if (SV) { enzimi.forEach(function (z) { z.disegno.forEach(function (o) { o.visible = false; }); });
+        SV.enzima(T, 0.045).then(function (E) {
+          if (!vivo) return; MOL = E; var P = E.geo.attributes.position, basso = 0, i; for (i = 1; i < P.count; i++) if (-P.getY(i) - 0.5 * P.getZ(i) > -P.getY(basso) - 0.5 * P.getZ(basso)) basso = i;
+          matS.color.set('#d9b24a'); matP.color.set('#5fa36a'); matI.color.set('#c4554d'); [matS, matP, matI].forEach(function (m) { m.emissiveIntensity = 0.06; m.vertexColors = true; m.needsUpdate = true; });
+          enzimi.forEach(function (z) { var m = new T.MeshPhysicalMaterial({ vertexColors: true, morphTargets: true, morphNormals: true, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.45 }); m.userData.materia = 'proteina'; z.mesh = new T.Mesh(E.geo, m); z.mesh.updateMorphTargets(); z.g.add(z.mesh); z.sito.geometry = E.substrato; z.sitoI.geometry = E.substrato; z.alloI.geometry = E.prodotto; z.sito.position.fromArray(E.centri[0]); z.sitoI.position.fromArray(E.centri[0]); z.alloI.position.set(P.getX(basso), P.getY(basso) - 0.12, P.getZ(basso) - 0.05); });
+          liberiS.forEach(function (m) { m.geometry = E.substrato; m.rotation.set(m.userData.f, 2 * m.userData.f, 0); }); liberiI.forEach(function (m) { m.geometry = E.substrato; }); S.sporca = true; if (S._real) S._real.eta = -1e9; S.avvia();
+        }).catch(function (e) { enzimi.forEach(function (z) { z.disegno.forEach(function (o) { o.visible = true; }); }); if (g.console) console.warn('enzima misurato:', e.message); }); }
       /* particelle libere */
       function nube(n, geo, matx) { var a = []; for (var i = 0; i < n; i++) { var m = new T.Mesh(geo, matx), r = 4 + Math.random() * 2.2, an = Math.random() * 2 * PI; m.userData = { x: r * Math.cos(an), y: r * Math.sin(an), z: (Math.random() - 0.5) * 3, f: Math.random() * 10 }; m.visible = false; radice.add(m); a.push(m); } return a; }
       var liberiS = nube(40, geoP, matS), liberiI = nube(24, geoI, matI), volanti = [];
@@ -442,10 +474,11 @@
               z.st = nuovo;
             }
           }
-          if (z.st === 'ES' && Math.random() < KV * dt) { nProd++; finestra.push(orologio); var s0 = posMondo(z.sito); vola(new T.Mesh(geoP, matP), s0, [s0[0] * 2.3, s0[1] * 2.3, s0[2] + 2.2], 1.1, true); /* il prodotto esce e un nuovo substrato entra: la frazione di ES resta quella dell'equilibrio */ }
+          if (z.st === 'ES' && Math.random() < KV * dt) { nProd++; finestra.push(orologio); var s0 = posMondo(z.sito); vola(new T.Mesh(MOL ? MOL.prodotto : geoP, matP), s0, [s0[0] * 2.3, s0[1] * 2.3, s0[2] + 2.2], 1.1, true); /* il prodotto esce e un nuovo substrato entra: la frazione di ES resta quella dell'equilibrio */ }
           var chiuso = z.st === 'ES' || z.st === 'ESI', bersaglio = chiuso ? 0.03 : 0.38; z.ap += (bersaglio - z.ap) * Math.min(1, dt * 7);
+          if (z.mesh) z.mesh.morphTargetInfluences[0] = cl((z.ap - 0.03) / 0.35, 0, 1);
           z.pA.rotation.y = -z.ap; z.pB.rotation.y = z.ap;
-          var col = o.tipo === 'allosterico' ? (o.effettore < 1 ? '#40c057' : o.effettore > 1 ? '#4263eb' : chiuso ? '#22b8cf' : '#748ffc') : chiuso ? '#22b8cf' : '#748ffc'; z.mA.color.set(col); z.mB.color.set(col); z.mA.emissive.set(col); z.mB.emissive.set(col);
+          var col = o.tipo === 'allosterico' ? (o.effettore < 1 ? '#40c057' : o.effettore > 1 ? '#4263eb' : chiuso ? '#22b8cf' : '#748ffc') : chiuso ? '#22b8cf' : '#748ffc'; if (z.mesh) z.mesh.material.color.set({ '#40c057': '#7dbb8e', '#4263eb': '#6f86c9', '#22b8cf': '#6fb0b8', '#748ffc': '#a3aed6' }[col]); z.mA.color.set(col); z.mB.color.set(col); z.mA.emissive.set(col); z.mB.emissive.set(col);
           z.sito.visible = chiuso; z.sitoI.visible = z.st === 'EI'; z.alloI.visible = z.st === 'ESI' || (z.st === 'EI' && (o.tipo === 'noncompetitivo' || o.tipo === 'misto'));
           if (z.st === 'EI' && (o.tipo === 'noncompetitivo' || o.tipo === 'misto')) z.sitoI.visible = false;
         });
@@ -479,18 +512,18 @@
   var COL_EL = { S: '#fcc419', N: '#4c6ef5', R: '#495057' };
   /** posizioni di un insieme di molecole: catena a zig-zag lungo x, rami in z, fosfati in −y */
   function disponi(lista) {
-    var pos = {}, info = {}, x = 0, nomi = [], gap = 2.3, L = 1.42;
+    var pos = {}, info = {}, x = 0, nomi = [], gap = 4, L = 1.42;
     lista.forEach(function (m, im) {
       var main = m.atomi.filter(function (a) { return !a.su; }), x0 = x;
-      main.forEach(function (a, i) { pos[a.k] = [x + i * L, 0, i % 2 ? 0.42 : -0.42]; info[a.k] = { a: a, m: im }; });
-      m.atomi.filter(function (a) { return a.su; }).forEach(function (a) { var p = pos[a.su] || [x, 0, 0], su = p[2] >= 0 ? 1 : -1; pos[a.k] = [p[0] + (info[a.su] && info[a.su].a.su ? 0.7 : 0), p[1], p[2] + su * 1.4]; info[a.k] = { a: a, m: im }; });
+      main.forEach(function (a, i) { pos[a.k] = [x + i * L, 0, i % 2 ? 0.5 : -0.5]; info[a.k] = { a: a, m: im }; });
+      m.atomi.filter(function (a) { return a.su; }).forEach(function (a) { var p = pos[a.su] || [x, 0, 0], su = p[2] >= 0 ? 1 : -1, gs = info[a.su] ? info[a.su].a.g : '', fuori = gs === 'CH' || gs === 'C–OH'; pos[a.k] = [p[0] + (info[a.su] && info[a.su].a.su ? 0.9 : 0), p[1] - (fuori ? 1.417 : 0), p[2] + su * (fuori ? 1.002 : 1.5)]; if (a.anello) pos[a.k] = [p[0] - 0.75, 0, p[2] - su * 1.9]; info[a.k] = { a: a, m: im }; });
       var w = Math.max(0, main.length - 1) * L; nomi.push({ nome: m.nome, x: x0 + w / 2 }); x += w + gap + 0.6;
     });
     var W = Math.max(0, x - gap - 0.6), c = W / 2;
     Object.keys(pos).forEach(function (k) { pos[k][0] -= c; }); nomi.forEach(function (n) { n.x -= c; });
     return { pos: pos, info: info, W: W, nomi: nomi };
   }
-  function legami(lista) { var L = {}; lista.forEach(function (m) { var main = m.atomi.filter(function (a) { return !a.su; }); for (var i = 1; i < main.length; i++) L[main[i - 1].k + '|' + main[i].k] = 1; m.atomi.forEach(function (a) { if (a.su) L[a.su + '|' + a.k] = 1; }); }); return L; }
+  function legami(lista) { var L = {}; lista.forEach(function (m) { var main = m.atomi.filter(function (a) { return !a.su; }); for (var i = 1; i < main.length; i++) L[main[i - 1].k + '|' + main[i].k] = 1; m.atomi.forEach(function (a) { if (a.su) L[a.su + '|' + a.k] = 1; if (a.anello) L[a.anello + '|' + a.k] = 1; }); }); return L; }
   function creaVia(cont, idVia, opz) {
     opz = opz || {}; stile();
     if (cont._bl) cont._bl.distruggi(); cont.textContent = '';
@@ -501,7 +534,7 @@
     [testa, palco, barra, com, isp, leg].forEach(function (e) { cont.appendChild(e); });
     var chiavi = {}; via.passi.forEach(function (p) { p.prima.concat(p.dopo).forEach(function (m) { m.atomi.forEach(function (a) { if (a.el === 'C' && COL_C[a.k]) chiavi[a.k] = 1; }); }); });
     var visti = {}; leg.innerHTML = Object.keys(chiavi).filter(function (k) { var tag = TAG_C[k] || k, gia = visti[tag]; visti[tag] = 1; return !gia; }).map(function (k) { return '<span><i style="background:' + COL_C[k] + '"></i>' + (TAG_C[k] || k) + '</span>'; }).join('') + '<span><i style="background:#ff922b;border-radius:2px"></i>' + t('fosfato', 'phosphate') + '</span><span><i style="background:#fcc419"></i>S</span><span><i style="background:#4c6ef5"></i>N</span><span><i style="background:#495057"></i>' + t('resto (CoA, TPP, ACP…)', 'rest (CoA, TPP, ACP…)') + '</span>';
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Molecole in SCHEMA a catena aperta: si leggono i carboni, i gruppi e i fosfati, non la conformazione (gli zuccheri in soluzione sono ad anello). Ogni carbonio tiene il suo colore dall\'inizio alla fine; il banco controlla che in ogni passo nessun carbonio nasca o sparisca. ΔG°′ dalla dispensa (Lehninger).', 'Molecules as an open-chain SCHEME: you read carbons, groups and phosphates, not the conformation (sugars in solution are rings). Every carbon keeps its colour from start to end; the bench checks that no carbon appears or vanishes in any step. ΔG°′ from the course notes (Lehninger).') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Molecole a catena aperta e distesa, con tutti i loro atomi, lunghezze e angoli tipici e la configurazione naturale dei centri asimmetrici; la conformazione vera è diversa (gli zuccheri in soluzione sono ad anello) e i colori dei carboni servono a seguirli. CoA, TPP, ACP e gli altri «resti» sono una sola sfera scura. Ogni carbonio tiene il suo colore dall\'inizio alla fine; il banco controlla che in ogni passo nessun carbonio nasca o sparisca. ΔG°′ dalla dispensa (Lehninger).', 'Open, stretched-out molecules with all their atoms, typical lengths and angles and the natural configuration of every stereocentre; the real conformation differs (sugars in solution are rings) and carbon colours are there to track them. CoA, TPP, ACP and the other "rests" are a single dark sphere. Every carbon keeps its colour from start to end; the bench checks that no carbon appears or vanishes in any step. ΔG°′ from the course notes (Lehninger).') }));
     var api = { pronto: false, via: via }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) S.pulisci(); if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -512,7 +545,7 @@
       var geoA = new T.SphereGeometry(1, 22, 16), geoC = new T.CylinderGeometry(1, 1, 1, 12, 1), Y = new T.Vector3(0, 1, 0), tmp = new T.Vector3();
       var corrente = -1, att = null;
       function costruisciPasso(k) {
-        if (att) { radice.remove(att.g); att.g.traverse(function (o) { if (o.material) { if (o.material.map && !o.isSprite) o.material.map.dispose(); o.material.dispose(); } }); }
+        if (att) { radice.remove(att.g); if (att.GV) { att.g.remove(att.GV); if (att.GV.libera) att.GV.libera(); } att.g.traverse(function (o) { if (o.material) { if (o.material.map && !o.isSprite) o.material.map.dispose(); o.material.dispose(); } }); }
         var p = via.passi[k], A = disponi(p.prima), Z = disponi(p.dopo), gg = new T.Group(); radice.add(gg);
         var chiaviU = {}; Object.keys(A.pos).concat(Object.keys(Z.pos)).forEach(function (c) { chiaviU[c] = 1; });
         var atomi = {};
@@ -524,17 +557,27 @@
           var fos = new T.Mesh(geoA, new T.MeshStandardMaterial({ color: '#ff922b', emissive: '#ff922b', emissiveIntensity: 0.3, roughness: 0.4, transparent: true })); fos.scale.setScalar(0.24); gg.add(fos); var fl = new T.Mesh(geoC, new T.MeshStandardMaterial({ color: '#ffc078', transparent: true })); gg.add(fl); var fP = testi.sprite('P', '#fff', 0.24); gg.add(fP);
           atomi[c] = { el: el, pa: ia ? A.pos[c] : null, pz: iz ? Z.pos[c] : null, aA: ia && ia.a, aZ: iz && iz.a, mesh: mesh, gA: gA, gZ: gZ, tag: tag, fos: fos, fl: fl, fP: fP, mod: p.mod.indexOf(c) >= 0 };
         });
+        /* v365 · tutto in una sola molecola di atomi veri: ogni carbonio con i suoi satelliti; quelli uguali prima e dopo restano gli stessi */
+        var VA = vestiti(p.prima, A), VZ = vestiti(p.dopo, Z), M = { el: [], x: [], leg: [], colore: [] }, NA = [], NL = [], perK = {}, GV = null;
+        Object.keys(atomi).forEach(function (c) { var o = atomi[c]; perK[c] = M.el.length; M.el.push(o.el === 'R' ? 'Me' : o.el); M.colore.push(new T.Color(o.el === 'C' ? COL_C[c] || '#adb5bd' : COL_EL[o.el]).multiplyScalar(o.el === 'C' ? 0.8 : 0.9).getHex()); NA.push({ k: c, a: [0, 0, 0], z: [0, 0, 0], cen: true }); });
+        Object.keys(atomi).forEach(function (c) { var a = VA[c] || [], z = (VZ[c] || []).slice(), usati = {}, ia = [], iz = [], b0 = perK[c];
+          function nuovo(w, wz) { M.el.push((w || wz).el); M.colore.push(null); NA.push({ k: c, a: w && w.d, z: wz && wz.d }); return M.el.length - 1; }
+          a.forEach(function (w, i) { var j = -1; z.forEach(function (v, q) { if (j < 0 && !usati[q] && v.el === w.el && (v.su < 0 ? w.su < 0 : w.su >= 0 && iz[v.su] === ia[w.su])) j = q; }); ia[i] = nuovo(w, j >= 0 ? z[j] : null); if (j >= 0) { usati[j] = 1; iz[j] = ia[i]; } });
+          z.forEach(function (v, q) { if (!usati[q]) iz[q] = nuovo(null, v); }); var visti = {};
+          a.forEach(function (w, i) { var p0 = w.su < 0 ? b0 : ia[w.su], h = p0 + '|' + ia[i] + '|' + w.ord; visti[h] = NL.length; M.leg.push([p0, ia[i], w.ord]); NL.push({ inA: 1, inZ: 0 }); }); z.forEach(function (v, i) { var p0 = v.su < 0 ? b0 : iz[v.su], h = p0 + '|' + iz[i] + '|' + v.ord; if (visti[h] != null) NL[visti[h]].inZ = 1; else { M.leg.push([p0, iz[i], v.ord]); NL.push({ inA: 0, inZ: 1 }); } }); });
+        [[p.prima, 'inA', A], [p.dopo, 'inZ', Z]].forEach(function (e) { Object.keys(legami(e[0])).forEach(function (l) { var q = l.split('|'), o = doppio(e[2].info[q[0]].a, e[2].info[q[1]].a) ? 2 : 1, i0 = perK[q[0]], i1 = perK[q[1]], j = -1; M.leg.forEach(function (x, i) { if (x[0] === i0 && x[1] === i1 && x[2] === o) j = i; }); if (j < 0) { M.leg.push([i0, i1, o]); NL.push({ inA: 0, inZ: 0 }); j = NL.length - 1; } NL[j][e[1]] = 1; }); });
+        M.x = M.el.map(function () { return [0, 0, 0]; }); if (g.BSIMolVere) { GV = g.BSIMolVere.gruppo(T, M, { lettere: false, nube: true }); GV.scale.setScalar(KA); gg.add(GV); }
         var LA = legami(p.prima), LZ = legami(p.dopo), Lu = {}; Object.keys(LA).concat(Object.keys(LZ)).forEach(function (l) { Lu[l] = 1; });
         var bonds = Object.keys(Lu).map(function (l) { var ab = l.split('|'), m = new T.Mesh(geoC, new T.MeshStandardMaterial({ color: '#c9d3df', roughness: 0.5, transparent: true })); gg.add(m); return { a: ab[0], b: ab[1], inA: !!LA[l], inZ: !!LZ[l], m: m }; });
-        var nomiA = A.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -1.75); gg.add(sp); return sp; }), nomiZ = Z.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -1.75); gg.add(sp); return sp; });
+        var nomiA = A.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -3.1); gg.add(sp); return sp; }), nomiZ = Z.nomi.map(function (n) { var sp = testi.sprite(F.tt(n.nome), '#9fe7ff', 0.34); sp.position.set(n.x, 0, -3.1); gg.add(sp); return sp; });
         var Wm = Math.max(A.W, Z.W, 3), sx = -Wm / 2 - 1.6, dx = Wm / 2 + 1.6;
-        var gIn = p.in.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, da: [sx, 0, 2.0 + i * 0.62] }; });
-        var gOut = p.out.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, a: [dx, 0, 2.0 + i * 0.62] }; });
-        var enz = testi.sprite('⟶ ' + F.tt(p.enz) + (p.volte > 1 ? '  ×' + p.volte : ''), '#ffe066', 0.36); enz.position.set(0, 0, 3.4 + Math.max(0, Math.max(p.in.length, p.out.length) - 3) * 0.5); gg.add(enz);
+        var gIn = p.in.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, da: [sx, 0, 3.0 + i * 0.62] }; });
+        var gOut = p.out.map(function (s0, i) { var tk = B().gettone(s0), sp = testi.sprite((tk.n > 1 ? tk.n + ' ' : '') + tk.s, COL_GET[tk.s] || '#fff', 0.36, 'rgba(6,12,24,.85)'); gg.add(sp); return { sp: sp, s: tk.s, a: [dx, 0, 3.0 + i * 0.62] }; });
+        var enz = testi.sprite('⟶ ' + F.tt(p.enz) + (p.volte > 1 ? '  ×' + p.volte : ''), '#ffe066', 0.36); enz.position.set(0, 0, 4.2 + Math.max(0, Math.max(p.in.length, p.out.length) - 3) * 0.5); gg.add(enz);
         /* da dove entra e dove va un carbonio che compare o scompare */
         var entraC = gIn.filter(function (x) { return x.s === 'HCO₃⁻' || x.s === 'CO₂'; }), esceC = gOut.filter(function (x) { return x.s === 'CO₂'; });
-        att = { g: gg, atomi: atomi, bonds: bonds, nomiA: nomiA, nomiZ: nomiZ, gIn: gIn, gOut: gOut, W: Wm, entraC: entraC, esceC: esceC, p: p };
-        var R = Math.max(3.6, Wm / 2 + 1.4), dd = distanza(S, R); if (!S.vistaIniziale) S.inquadra(dd, -PI / 2 + 0.25, 1.25); else { S.vista.r = dd; S.vistaIniziale.r = dd; } S.vista.bersaglio.set(0, 0, -0.4);
+        att = { g: gg, GV: GV, M: M, NA: NA, NL: NL, atomi: atomi, bonds: bonds, nomiA: nomiA, nomiZ: nomiZ, gIn: gIn, gOut: gOut, W: Wm, entraC: entraC, esceC: esceC, p: p };
+        var R = Math.max(4.9, Wm / 2 + 3), dd = distanza(S, R); if (!S.vistaIniziale) S.inquadra(dd, -PI / 2 + 0.25, 1.25); else { S.vista.r = dd; S.vistaIniziale.r = dd; } S.vista.bersaglio.set(0, 0, -0.4);
       }
       function imposta(x) {
         var k = Math.min(N - 1, Math.floor(x)), u = cl(x - k, 0, 1); if (x >= N) { k = N - 1; u = 1; }
@@ -548,13 +591,18 @@
           A.pos = pos; A.mesh.position.set(pos[0], pos[1], pos[2]); A.mesh.material.opacity = op; A.mesh.visible = op > 0.02;
           var glow = A.mod ? 0.08 + 0.8 * Math.max(0, Math.sin(PI * cl((u - 0.25) / 0.6, 0, 1))) : 0.08; A.mesh.material.emissiveIntensity = glow;
           if (A.mod && u > 0.25 && u < 0.85) A.mesh.material.emissive.set('#ff922b'); else A.mesh.material.emissive.set(A.mesh.material.color);
-          if (A.gA) { A.gA.position.set(pos[0], pos[1], pos[2] + 0.55); A.gA.material.opacity = op * (P1 ? 1 - w : 1); A.gA.visible = A.gA.material.opacity > 0.02; }
-          if (A.gZ) { A.gZ.position.set(pos[0], pos[1], pos[2] + 0.55); A.gZ.material.opacity = op * (P0 ? w : 1); A.gZ.visible = A.gZ.material.opacity > 0.02; }
-          if (A.tag) { A.tag.position.set(pos[0], pos[1], pos[2] - 0.55); A.tag.material.opacity = op * 0.9; A.tag.visible = op > 0.05; }
+          if (A.gA) { A.gA.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.75 : 1.75)); A.gA.material.opacity = op * (P1 ? 1 - w : 1); A.gA.visible = A.gA.material.opacity > 0.02; }
+          if (A.gZ) { A.gZ.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.75 : 1.75)); A.gZ.material.opacity = op * (P0 ? w : 1); A.gZ.visible = A.gZ.material.opacity > 0.02; }
+          if (A.tag) { A.tag.position.set(pos[0], pos[1], pos[2] + (pos[2] < 0 ? -1.42 : 1.42)); A.tag.material.opacity = op * 0.9; A.tag.visible = op > 0.05; }
           var fA = A.aA && A.aA.P ? 1 : 0, fZ = A.aZ && A.aZ.P ? 1 : 0, fo = (P0 && P1 ? lerp(fA, fZ, w) : P0 ? fA : fZ) * op, pf = [pos[0], pos[1] - 0.95, pos[2] - 0.15];
           A.fos.visible = A.fl.visible = A.fP.visible = fo > 0.03; if (A.fos.visible) { A.fos.position.set(pf[0], pf[1], pf[2]); A.fos.material.opacity = fo; cilindro(A.fl, pos, pf, 0.05, Y, tmp); A.fl.material.opacity = fo; A.fP.position.set(pf[0], pf[1] - 0.05, pf[2] + 0.02); A.fP.material.opacity = fo; }
         });
         att.bonds.forEach(function (b) { var a = att.atomi[b.a], c = att.atomi[b.b]; if (!a || !c || !a.pos || !c.pos) { b.m.visible = false; return; } var o = (b.inA ? 1 - w : 0) + (b.inZ ? w : 0); o *= Math.min(a.mesh.material.opacity, c.mesh.material.opacity); cilindro(b.m, a.pos, c.pos, 0.075, Y, tmp); b.m.material.opacity = o; b.m.visible = b.m.visible && o > 0.03; });
+        if (att.GV) {
+          Object.keys(att.atomi).forEach(function (c) { var o = att.atomi[c]; o.mesh.visible = o.fos.visible = o.fl.visible = o.fP.visible = false; }); att.bonds.forEach(function (b) { b.m.visible = false; });
+          var PP = att.NA.map(function (n, i) { var o = att.atomi[n.k], q0 = o.pos, d = n.a && n.z ? lerp3(n.a, n.z, ub) : n.a || n.z, op = o.mesh.material.opacity * (n.cen ? 1 : n.a && n.z ? 1 : o.pa && o.pz ? (n.a ? 1 - w : w) : 1); att.GV.opaco(i, op); att.GV.scala(i, (o.el === 'R' ? 1.35 : 1) * Math.max(0.02, op)); if (n.cen) att.GV.accendiAtomo(i, [1, 0.5, 0.12], o.mod ? 0.55 * Math.max(0, Math.sin(PI * cl((u - 0.25) / 0.6, 0, 1))) : 0); return [(q0[0] + d[0]) / KA, (q0[1] + d[1]) / KA, (q0[2] + d[2]) / KA]; });
+          att.NL.forEach(function (l, i) { att.GV.legameVisibile(i, (l.inA ? 1 - w : 0) + (l.inZ ? w : 0)); }); att.GV.posiziona(PP);
+        }
         att.nomiA.forEach(function (sp) { sp.material.opacity = 1 - w; sp.visible = w < 0.98; }); att.nomiZ.forEach(function (sp) { sp.material.opacity = w; sp.visible = w > 0.02; });
         att.gIn.forEach(function (gt) { var pp = lerp3(gt.da, [0, 0, 0.6], ua); gt.sp.position.set(pp[0], pp[1], pp[2]); gt.sp.material.opacity = 1 - ss((u - 0.22) / 0.1); gt.sp.visible = gt.sp.material.opacity > 0.02; });
         att.gOut.forEach(function (gt) { var pp = lerp3([0, 0, 0.6], gt.a, uc); gt.sp.position.set(pp[0], pp[1], pp[2]); gt.sp.material.opacity = ss((u - 0.72) / 0.06); gt.sp.visible = gt.sp.material.opacity > 0.02; });
@@ -616,6 +664,35 @@
     return api;
   }
 
+  /* ── v365 · gli atomi che il gruppo scritto sottintende: ossigeni, idrogeni e fosfati attorno a ogni carbonio, a distanze e angoli veri.
+     Destra (−1) o sinistra (+1) nella proiezione di Fischer, con il vicino elencato per primo in alto: è la configurazione naturale
+     (D-glucosio, D-gliceraldeide-3-P, L-malato, (2R,3S)-isocitrato, L- e D-β-idrossiacili). Il banco la ricontrolla con le regole CIP. */
+  var KA = 1.737 / 1.53, FISCHER = { g2: -1, g3: 1, g4: -1, g5: -1, t2: -1, o2: -1, o3: 1, b: -1, p1: -1 };
+  function un3(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } function sc3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; } function cr3(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; } function piu(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function sostituenti(a) {   /* [elemento, ordine, lunghezza in Å, prosegue con] */
+    var L = [], q = a.g.replace(/^=/, ''), P = a.P, n, H = function (k) { while (k-- > 0) L.push(['H', 1, a.el === 'N' ? 1.01 : a.el === 'S' ? 1.34 : 1.09]); };
+    if (a.el === 'R') return L; if (a.el === 'S') { if (q === 'SH') H(1); return L; } if (a.el === 'N') { H(/H₂|H2/.test(q) ? 2 : /H/.test(q) ? 1 : 0); return L; }
+    if (q === 'COO⁻') return [['O', 1.5, 1.26], ['O', 1.5, 1.26]]; if (q === 'C=O' || q === 'C(=O)O') { L.push(['O', 2, 1.22]); if (P) L.push(['O', 1, 1.36, 'P']); return L; } if (q === 'CHO' && !P) return [['O', 2, 1.21], ['H', 1, 1.1]];
+    if (/O/.test(q)) L.push(['O', 1, 1.43, P ? 'P' : 'H']); n = /^CH₃/.test(q) ? 3 : /^CH₂/.test(q) ? 2 : /^CH/.test(q) ? 1 : 0; H(n); return L;
+  }
+  function doppio(a, b) { var A = a.g.charAt(0) === '=', B = b.g.charAt(0) === '=', nudo = function (g) { return g === 'C' || g === 'C–O'; }; return A && B || A && nudo(b.g) || B && nudo(a.g); }
+  /** per ogni chiave la lista degli atomi satellite: { el, ord, d (scostamento dal carbonio), su (indice del satellite a cui è legato, −1 = il carbonio) } */
+  function vestiti(lista, D3) {
+    var R = {}, tutti = [], vic = {}; Object.keys(D3.pos).forEach(function (k) { tutti.push(D3.pos[k]); vic[k] = []; }); Object.keys(legami(lista)).forEach(function (l) { var p = l.split('|'); vic[p[0]].push(p[1]); vic[p[1]].push(p[0]); });
+    lista.forEach(function (m) { var ord = {}; m.atomi.forEach(function (a, i) { ord[a.k] = i; }); m.atomi.forEach(function (a) {
+      var c = D3.pos[a.k], Q = sostituenti(a), W = [], nn = vic[a.k].slice().sort(function (x, y) { return ord[x] - ord[y]; }), fis = nn.map(function (k) { return un3(piu(D3.pos[k], c, -1)); }), U = Q.map(function (q, i) { var y = i % 2 ? -1 : 1; return un3([0.13 * (i - 1) + (fis.length === 1 ? -fis[0][0] : 0), y * (i === 2 ? 0.1 : 0.8), -0.3 * (c[2] >= 0 ? -1 : 1)]); }), piano = Q.some(function (q) { return q[1] > 1; }) || a.el === 'N' && /⁺/.test(a.g) || a.g.charAt(0) === '=' || a.g === 'C–O';
+      if (piano) U = U.map(function (u, i) { return un3([u[0] + (Q.length > 1 ? (i ? 0.5 : -0.5) : 0), 0, (c[2] >= 0 ? 1 : -1) * (Q.length > 1 && fis.length === 1 ? (i ? 1 : -1) : 1)]); });
+      for (var g0 = 0; g0 < 260; g0++) U = U.map(function (u, i) { var f = [0, 0, 0]; fis.concat(U.filter(function (_, j) { return j !== i; })).forEach(function (w) { var d = piu(u, w, -1), l = Math.max(0.2, Math.hypot(d[0], d[1], d[2])); f = piu(f, d, 1 / (l * l * l)); }); if (piano) f[1] = 0; return un3(piu(u, f, 0.08)); });
+      if (a.el === 'S' && U.length && fis.length === 1) { var zf = c[2] >= 0 ? 1 : -1; U[0] = un3([-0.17 * fis[0][0] + 0.985 * fis[0][2] * zf, 0, -0.17 * fis[0][2] + 0.985 * Math.abs(fis[0][0]) * zf]); }
+      var F0 = FISCHER[a.k]; if (F0 && a.el === 'C' && Q.length === 2 && nn.length === 2 && Q[0][0] === 'O' && Q[1][0] === 'H' && !piano) { var dt = sc3(fis[0], cr3(fis[1], U[0])); if (dt * F0 < 0) U.reverse(); }
+      function appendi(el, or, dal, u, lung, su) { var p = piu(dal, u, lung * KA); tutti.push(p); W.push({ el: el, ord: or, d: piu(p, c, -1), su: su }); return p; }
+      /* un atomo in fondo a un legame: fra dodici rotazioni quella che sta più lontana da tutto il resto */
+      function gira(p, u, ang, tre, l) { var e = un3(cr3(u, Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), h = cr3(u, e), bene = null, best = -1; for (var z = 0; z < 24; z++) { var f0 = z * PI / 12, V = []; for (var j = 0; j < tre; j++) { var f = f0 + j * 2 * PI / tre; V.push(un3(piu([u[0] * Math.cos(ang), u[1] * Math.cos(ang), u[2] * Math.cos(ang)], piu([e[0] * Math.cos(f), e[1] * Math.cos(f), e[2] * Math.cos(f)], h, Math.sin(f)), Math.sin(ang)))); } var me = 9; V.forEach(function (v) { var x = piu(p, v, l * KA); tutti.forEach(function (y) { if (y === p) return; me = Math.min(me, Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])); }); }); if (me > best) { best = me; bene = V; } } return bene; }
+      var poi = []; Q.forEach(function (q, i) { var p = appendi(q[0], q[1], c, U[i], q[2], -1); if (q[3]) poi.push([q[3], p, U[i], W.length - 1]); });
+      poi.forEach(function (z) { if (z[0] === 'H') appendi('H', 1, z[1], gira(z[1], z[2], 71 * PI / 180, 1, 0.96)[0], 0.96, z[3]); else { var u = gira(z[1], z[2], 60 * PI / 180, 1, 2.2)[0], p = appendi('P', 1, z[1], u, 1.61, z[3]), ip = W.length - 1; gira(p, u, 70.5 * PI / 180, 3, 1.51).forEach(function (v, j) { appendi('O', j ? 1 : 2, p, v, 1.51, ip); }); } });
+      R[a.k] = W;
+    }); }); return R;
+  }
   /* ═══════════════════════════════════════════════════════════════════════
      🎓 4 · TEORIA D'ESAME
      ═══════════════════════════════════════════════════════════════════════ */
@@ -705,7 +782,7 @@
     ]
   });
 
-  g.BSIBioLab3D = { creaATP: creaATP, creaEnzimi: creaEnzimi, creaVia: creaVia, disponi: disponi, legami: legami, SCHEDE: SCHEDE, COL_C: COL_C,
+  g.BSIBioLab3D = { creaATP: creaATP, creaEnzimi: creaEnzimi, creaVia: creaVia, disponi: disponi, legami: legami, vestiti: vestiti, doppio: doppio, SCHEDE: SCHEDE, COL_C: COL_C,
     apri: function (scheda, arg) { if (typeof g.goSection === 'function') g.goSection('sbiolab3d'); setTimeout(function () { vaiA(scheda, arg); }, 400); } };
 
   /* ═══ lo strumento per Spectra ═════════════════════════════════════════ */
