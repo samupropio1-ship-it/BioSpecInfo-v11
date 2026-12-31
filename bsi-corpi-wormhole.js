@@ -19,13 +19,13 @@
   function cono(l, a) { var u = Math.max(0, Math.abs(l) - (a || 0)); return Math.asin(1 / Math.sqrt(1 + u * u)); }
   B.K = B.K || {}; B.K.wormhole = { raggio: raggio, cono: cono };
   /* andata e ritorno: fermo un momento davanti, poi il passaggio */
-  function dove(eta) { var q = (eta % 32) / 32, u = q < 0.5 ? q * 2 : 2 - q * 2; u = Math.min(1, Math.max(0, (u - 0.12) / 0.76)); return 5.5 - 11 * u * u * (3 - 2 * u); }
+  function dove(eta) { var q = (eta % 32) / 32, u = q < 0.5 ? q * 2 : 2 - q * 2; u = Math.min(1, Math.max(0, (u - 0.04) / 0.88)); return 5.5 - 11 * u * u * (3 - 2 * u); }
   /* lo sguardo: avanti fino alla gola, poi si volta a rivedere la bocca; al ritorno finisce il giro */
   function volta(l) { var x = Math.min(1, Math.max(0, (l - 0.4) / 3)); return Math.PI * x * x * (3 - 2 * x); }
   function sguardo(eta) { var l = dove(eta); return (eta % 32) < 16 ? volta(-l) : Math.PI + volta(l); }
 
   B.aggiungi({ id: 'wormhole', sez: 'sastrowh', nome: ['🌀 Attraversa il wormhole', '🌀 Cross the wormhole'], frase: ['Un wormhole non è un buco: è una sfera. Dentro la sfera si vede, piegato e intero, il cielo di un altro posto.', 'A wormhole is not a hole: it is a sphere. Inside the sphere you see, bent and whole, the sky of another place.'],
-    rag: 0.01, vista: [6, -1.35, 1.42], glow: 0.5, orbita: 0.035, cur: [[['Viaggia: avanti e indietro', 'Travel: back and forth'], 0, 1, 1, 0, 'casella'], [['Dove sei (in raggi della gola)', 'Where you are (in throat radii)'], -6, 6, 0.1, 4.2, function (v) { return Math.abs(v) < 0.05 ? t('nella gola', 'in the throat') : nu(Math.abs(v), 1) + (v > 0 ? t(' · di qua', ' · this side') : t(' · di là', ' · other side')); }], [['Lunghezza della gola', 'Throat length'], 0, 4, 0.1, 0, function (v) { return nu(2 * v, 1) + ' b'; }], [['Raggio della gola', 'Throat radius'], 0, 9, 0.1, 3, function (v) { var m = Math.pow(10, v); return m < 1000 ? nu(m, m < 10 ? 1 : 0) + ' m' : nu(m / 1000, m < 1e4 ? 1 : 0) + ' km'; }]],
+    rag: 0.01, vista: [6, -1.35, 1.42], glow: 0.5, orbita: 0.035, cur: [[['Viaggia: avanti e indietro', 'Travel: back and forth'], 0, 1, 1, 1, 'casella'], [['Dove sei (in raggi della gola)', 'Where you are (in throat radii)'], -6, 6, 0.1, 4.2, function (v) { return Math.abs(v) < 0.05 ? t('nella gola', 'in the throat') : nu(Math.abs(v), 1) + (v > 0 ? t(' · di qua', ' · this side') : t(' · di là', ' · other side')); }], [['Lunghezza della gola', 'Throat length'], 0, 4, 0.1, 0, function (v) { return nu(2 * v, 1) + ' b'; }], [['Raggio della gola', 'Throat radius'], 0, 9, 0.1, 3, function (v) { var m = Math.pow(10, v); return m < 1000 ? nu(m, m < 10 ? 1 : 0) + ' m' : nu(m / 1000, m < 1e4 ? 1 : 0) + ' km'; }]],
     frag: ['uniform float uFi, uMq;',
       'float cre(vec3 q){ return 1. - abs(2.*no3(q) - 1.); }',
       'float punti(vec3 d, float n, float so){ vec3 a = abs(d); vec2 u = a.x > a.y && a.x > a.z ? d.yz/a.x : a.y > a.z ? d.xz/a.y + 7. : d.xy/a.z + 13.; u *= n; vec2 i = floor(u), f = fract(u) - .5; float h = dado(i); vec2 c = (vec2(dado(i + 3.1), dado(i + 8.7)) - .5)*.6; float r2 = dot(f - c, f - c); return h < so ? 0. : exp(-r2*500.)*pow((h - so)/(1. - so), 2.); }',
