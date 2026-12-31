@@ -36,7 +36,7 @@
   /* ══════════ (v367) molecole intere al posto delle palline: geometrie di models/scene-molecole.json ══════════ */
   var DM = null; function datiMol() { return DM || (DM = g.fetch('./models/scene-molecole.json').then(function (r) { if (!r.ok) throw Error('scene-molecole ' + r.status); return r.json(); }).catch(function (e) { DM = null; throw e; })); }
   /** prepara la molecola quando arrivano i dati; finché non ci sono la scena resta vuota ma viva */
-  function conDati(A, fai) { var fn = null, G0 = A.metti(new A.T.Group()); datiMol().then(function (d) { if (G0.parent && g.BSIMolVere) fn = fai(d); }).catch(function (e) { g.console && g.console.warn('molecola dal vero', e); }); return function (dt) { if (fn) fn(dt); }; }
+  function conDati(A, fai) { var fn = null, G0 = A.metti(new A.T.Group()); A.S.attesa = datiMol().then(function (d) { if (G0.parent && g.BSIMolVere) fn = fai(d); }).catch(function (e) { g.console && g.console.warn('molecola dal vero', e); }); return function (dt) { if (fn) fn(dt); }; }
   function mol(A, M, o) { var G = g.BSIMolVere.gruppo(A.T, M, Object.assign({ nube: false }, o || {})); A.metti(G); return G; }
   function mostra(G, i, a) { a = lim(a, 0, 1); G.opaco(i, a); G.scala(i, a < 0.02 ? 0.001 : 1); }
 
