@@ -36,7 +36,7 @@
     pasteur: ['v', 'pasteur', 'sform'], kekule: ['v', 'kekule', 'smo'], hammett: ['v', 'hammett', 'shammett'], pentosi: ['v', 'pentosi', 'sppp'], isoprene: ['v', 'isoprene', 'sbiosyn'], pauling: ['v', 'pauling', 'smacro3d'], franklin: ['v', 'franklin', 'smacro3d'], anfinsen: ['v', 'anfinsen', 'smacro3d'], betaox: ['v', 'betaox', 'sbeta'], colorante: ['v', 'colorante', 'suvvis'], rese: ['v', 'rese', 'ssyn']
   };
   (g.BSIMeccanismi3D ? g.BSIMeccanismi3D.M : []).forEach(function (m) { VERE['mecc-' + m.id] = ['m', m.id]; });
-  Object.keys(P.SCENE).forEach(function (k) { VERE['astro-' + k] = ['p', k]; });
+  Object.keys(P.SCENE).forEach(function (k) { VERE[(P.SCENE[k][0] === 'sfotosup' ? '' : 'astro-') + k] = ['p', k]; });
   if (g.BSIMondi) Object.keys(g.BSIMondi.DATI).forEach(function (k) { VERE['mondo-' + k] = ['w', k]; });
   var V = g.BSIVive, M3 = g.BSIMeccanismi3D;
   function scheda(v) { var q = P.nudo(v[2]); return F.schede(v[1]).filter(function (x) { return P.nudo(x.nome[0]).indexOf(q) >= 0; })[0] || null; }
@@ -70,7 +70,7 @@
     [['⚛️ Dentro l’atomo', '⚛️ Inside the atom'], ['Dal nucleo alla nube degli elettroni: milionesimi di miliardesimo di metro, poi decimi di miliardesimo.', 'From the nucleus to the electron cloud: millionths of a billionth of a metre, then tenths of a billionth.'], ['atomo', 'orbitali', 'correnti', 'nuvola', 'bohr', 'h2p', 'molecolari']],
     [['🌊 L’onda di un elettrone', '🌊 The wave of an electron'], ['Calcolata mentre la guardi, su pochi miliardesimi di metro.', 'Computed as you watch, over a few billionths of a metre.'], ['onda-tunnel', 'onda-fenditure', 'onda-scatola', 'onda-oscillatore', 'onda-recinto', 'fenditure', 'foto', 'planck']],
     [['🧪 Molecole che cambiano', '🧪 Molecules that change'], ['Conformazioni, vibrazioni e reazioni, passo per passo.', 'Conformations, vibrations and reactions, step by step.'], ['conf-etano', 'conf-butano', 'conf-cicloesano', 'conf-metilcicloesano', 'valli', 'vibra', 'coppie'].concat(PREF('mecc-', 'sn2 sn1 e2 markovnikov dielsalder nitrazione acilica aldolica wittig crosscoupling'))],
-    [['⚗️ In laboratorio', '⚗️ In the laboratory'], ['Quello che si vede nel vetro: qualche centimetro.', 'What you see in the glass: a few centimetres.'], ['titola', 'tampone', 'taratura', 'boltzmann', 'arrhenius', 'urti', 'michaelis', 'pasteur', 'nernst']],
+    [['⚗️ In laboratorio', '⚗️ In the laboratory'], ['Quello che si vede nel vetro: qualche centimetro.', 'What you see in the glass: a few centimetres.'], ['titola', 'tampone', 'cuvetta', 'taratura', 'boltzmann', 'arrhenius', 'urti', 'michaelis', 'pasteur', 'nernst']],
     [['🪐 Mondi', '🪐 Worlds'], ['Da pochi chilometri a centoquarantamila.', 'From a few kilometres to a hundred and forty thousand.'], PREF('mondo-', 'fobos encelado cerere plutone luna europa io titano mercurio marte venere terra nettuno urano saturno giove').concat(PREF('astro-', 'comet3d oceanworld lavaplanet hotjupiter rogueplanet'))],
     [['⭐ Stelle, vive e morte', '⭐ Stars, alive and dead'], ['Da venti chilometri a un miliardo.', 'From twenty kilometres to a billion.'], PREF('astro-', 'magnetar pulsar quarkstar whitedwarf browndwarf starlab wolfrayet rrlyrae cepheid hypergiant tzo xraybinary microquasar kilonova supernova frb')],
     [['🕳️ Buchi neri', '🕳️ Black holes'], ['Dove lo spazio si piega fino a chiudersi.', 'Where space bends until it closes.'], PREF('astro-', 'blackhole wormhole tde quasar blazar imbh')],
