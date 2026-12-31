@@ -37,9 +37,9 @@ function vero(d, x, extra) { if (x) { ok++; console.log('  ✓ ' + d); } else { 
         if (mx >= q.nv || q.I.length !== 3 * q.nf || q.P.length !== 3 * q.nv || q.K.length !== q.nv) r.male++; r.parti[q.nome] = { nv: q.nv, nf: q.nf, vol: vol * Math.pow(H.raggio / 32767, 3), cat: [...s].sort((x, y) => x - y) }; });
       if (H.atomi) r.atomi = H.atomi.length; if (H.eme) r.eme = H.eme.length; o[n] = r; } return o; });
   vero('sette modelli letti, ogni triangolo punta a vertici che esistono', Object.values(M).every(m => !m.male) && Object.keys(M).length === 7, M);
-  vero('ogni superficie è chiusa e guarda verso fuori (volume positivo)', Object.values(M).every(m => Object.values(m.parti).every(q => q.vol > 0)), M);
+  vero('ogni superficie guarda verso fuori (volume positivo; i vasi del cervello sono nastri aperti)', Object.values(M).every(m => Object.entries(m.parti).every(([k, q]) => /arterie|vene/.test(k) || q.vol > 0)), M);
   const vEmo = Object.values(M.emoglobina.parti).reduce((a, q) => a + q.vol, 0); vero('emoglobina: quattro catene, eme presenti, volume fra 70 e 105 mila Å³ (64,5 kDa × 1,21 Å³/Da ≈ 78 mila)', Object.keys(M.emoglobina.parti).length === 4 && M.emoglobina.eme === 4 * 43 && vEmo > 70e3 && vEmo < 105e3, [vEmo, M.emoglobina.eme]);
-  const vC = M.cervello.parti.cervello.vol / 1000; vero('cervello: volume fra 1,2 e 2,1 litri (modello medio di 152 persone)', vC > 1200 && vC < 2100, vC);
+  const cP = M.cervello.parti, vL = cP.corteccia_lh.vol / 1000, vR = cP.corteccia_rh.vol / 1000, vCb = (cP.cervelletto.vol + cP.tronco.vol) / 1000; vero('cervello: due emisferi simili ma non uguali, 400–700 cm³ l’uno', vL > 400 && vL < 700 && vR > 400 && vR < 700 && Math.abs(vL / vR - 1) < 0.08 && cP.corteccia_lh.vol !== cP.corteccia_rh.vol, [vL, vR]); vero('cervelletto e tronco: 100–200 cm³', vCb > 100 && vCb < 200, vCb); vero('arterie e vene su tutti e due i lati', ['arterie_lh', 'arterie_rh', 'vene_lh', 'vene_rh'].every(k => cP[k] && cP[k].nf > 1000), Object.keys(cP));
   vero('nucleosoma: istoni e due filamenti di DNA', M.nucleosoma.parti.dna.cat.join() === '4,5' && M.nucleosoma.parti.istoni.cat.length === 4, M.nucleosoma.parti);
 
   console.log('\n── La biologia ──');

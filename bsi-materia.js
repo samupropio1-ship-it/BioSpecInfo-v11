@@ -29,7 +29,7 @@
     corpo:   { ri: 0.0005, fr: 34, ma: 0.05, ru: 0.12, en: [0.30, 0.24, 0.20], lu: 0.45, rm: 0.34, gr: 0 },
     tessuto: { ri: 0.0042, fr: 15, ma: 0.16, ru: 0.16, en: [0.62, 0.20, 0.13], lu: 0.75, rm: 0.42, gr: 0 },
     proteina: { ri: 0.0022, fr: 30, ma: 0.05, ru: 0.12, en: [0.42, 0.34, 0.28], lu: 0.4, rm: 0.5, gr: 0 },
-    metallo: { ri: 0.00006, fr: 40, ma: 0.05, ru: 0.22, en: [0, 0, 0], lu: 0, rm: 0.16, gr: 1 },
+    metallo: { ri: 0.00002, fr: 90, ma: 0.03, ru: 0.09, en: [0, 0, 0], lu: 0, rm: 0.16, gr: 1 },
     pietra:  { ri: 0.012, fr: 20, ma: 0.32, ru: 0.15, en: [0.05, 0.05, 0.05], lu: 0, rm: 0.62, gr: 0 },
     carta:   { ri: 0.004, fr: 60, ma: 0.05, ru: 0.08, en: [0.20, 0.18, 0.15], lu: 0, rm: 0.75, gr: 0 },
     liscia:  { ri: 0, fr: 20, ma: 0.03, ru: 0.05, en: [0.14, 0.14, 0.14], lu: 0.5, rm: 0.2, gr: 0 }
@@ -54,6 +54,9 @@
   var F_ENT = '\n#if NUM_DIR_LIGHTS > 0\nif (mAcceso > .5) { float nl = dot(normal, directionalLights[0].direction), w = max(0., (nl + .55)/1.55); w = w*w - max(0., nl)*max(0., nl); vec3 al = material.diffuseColor/max(.05, max(material.diffuseColor.r, max(material.diffuseColor.g, material.diffuseColor.b))); float bordo = pow(1. - max(0., dot(normal, geometry.viewDir)), 3.); reflectedLight.directDiffuse += directionalLights[0].color*material.diffuseColor*mEn*al*(max(0., w)*1.3 + .22*bordo); }\n#endif\n';
   var F_FIN = '\nif (mAcceso > .5) { vec3 c = max(gl_FragColor.rgb, vec3(0.)); if (mTono > .5) c = mACES(c*1.12); gl_FragColor.rgb = pow(c, vec3(1./2.2)); }\n';
 
+  /* le lamelle del cervelletto: solchi fini in piani che passano per l'asse destra–sinistra della sua sostanza bianca. Sotto il millimetro la risonanza non le vede: sono aggiunte */
+  var L0 = 'uniform vec3 mLc, mLa; vec3 mLg = vec3(0.); float mLs = 0.;\n';
+  var L_COL = '\nif (mAcceso > .5) { vec3 d = vMat - mLc, e1 = normalize(cross(mLa, vec3(0., 1., 0.))), e2 = cross(mLa, e1); float a = dot(d, e1), b = dot(d, e2), r2 = max(a*a + b*b, .002); vec4 w0 = mN(vMat*9. + 4.); float f = atan(b, a)*96. + w0.x*5.; float px = max(length(vec2(dFdx(a), dFdy(a))), length(vec2(dFdx(b), dFdy(b))))*96./sqrt(r2); float k = 1. - smoothstep(1.1, 3., px), s = sin(f*.5), g = exp(-7.*s*s); mLs = g*k; mLg = k*7.*g*s*cos(f*.5)*((e2*a - e1*b)*96./r2 + w0.yzw*45.); diffuseColor.rgb *= 1. - .62*mLs - .2*(1. - k); }\n';
   function famiglia(o, m) { var f = o.userData.materia || m.userData.materia; if (f && FAM[f]) return f; if (m.metalness > 0.5) return 'metallo'; if (m.transparent || o.userData.ombra === false) return 'liscia'; return 'corpo'; }
   function comuni(S) { return S._mat || (S._mat = { mAcceso: { value: 0 }, mGrana: { value: 1 }, mTono: { value: 1 }, mUni: { value: 1 } }); }
   function aggancia(testo, dopo, cosa) { var k = '#include <' + dopo + '>'; if (testo.indexOf(k) < 0) throw new Error('manca ' + dopo); return testo.replace(k, k + cosa); }
@@ -61,14 +64,14 @@
   function vesti(S, o, m) {
     if (!m || m.__materia || !m.isMeshStandardMaterial || !S.ren.capabilities.isWebGL2 || m.hasOwnProperty('onBeforeCompile')) return false;
     var nome = famiglia(o, m), f = FAM[nome], u = comuni(S), p = { mRi: { value: f.ri }, mFr: { value: f.fr }, mMa: { value: m.map ? 0 : f.ma }, mRu: { value: f.ru }, mGr: { value: f.gr }, mRm: { value: m.userData.specchio ? 0 : f.rm }, mEn: { value: new S.T.Vector3().fromArray(f.en) } };
-    m.__materia = nome; m.__prima = { clearcoat: m.clearcoat, roughness: m.roughness }; if (m.clearcoat != null && m.clearcoat > 0) m.clearcoat *= f.lu;
+    var la = m.userData.lamelle; m.__materia = nome; m.__prima = { clearcoat: m.clearcoat, roughness: m.roughness }; if (m.clearcoat != null && m.clearcoat > 0) m.clearcoat *= f.lu;
     m.onBeforeCompile = function (s) {
       var k; for (k in u) s.uniforms[k] = u[k]; for (k in p) s.uniforms[k] = p[k];
       s.vertexShader = V0 + aggancia(s.vertexShader, 'begin_vertex', V1); var F = F0 + s.fragmentShader;
-      F = aggancia(F, 'color_fragment', F_COL); F = aggancia(F, 'roughnessmap_fragment', F_RUV); F = aggancia(F, 'normal_fragment_maps', F_NOR); F = aggancia(F, 'clearcoat_normal_fragment_begin', F_CC); F = aggancia(F, 'emissivemap_fragment', F_EM); F = aggancia(F, 'lights_fragment_end', F_ENT);
+      if (la) { s.uniforms.mLc = { value: la.centro }; s.uniforms.mLa = { value: la.asse }; F = L0 + F; } F = aggancia(F, 'color_fragment', F_COL + (la ? L_COL : '')); F = aggancia(F, 'roughnessmap_fragment', F_RUV); F = aggancia(F, 'normal_fragment_maps', la ? F_NOR.replace(/dot\(mR\.yzw, (d[xy])\)\*mFr\*mRi/g, '(dot(mR.yzw, $1)*mFr*mRi + dot(mLg, $1)*.0045)') : F_NOR); F = aggancia(F, 'clearcoat_normal_fragment_begin', F_CC); F = aggancia(F, 'emissivemap_fragment', F_EM); F = aggancia(F, 'lights_fragment_end', F_ENT);
       s.fragmentShader = aggancia(F, 'tonemapping_fragment', F_FIN);
     };
-    m.customProgramCacheKey = function () { return 'bsi-materia'; }; m.needsUpdate = true; return true;
+    m.customProgramCacheKey = function () { return la ? 'bsi-materia-lamelle' : 'bsi-materia'; }; m.needsUpdate = true; return true;
   }
   /** a ogni disegno: accesa o spenta, e chi fa la curva da pellicola (la resa «cinema» se c'è, altrimenti il materiale) */
   function stato(S, si, raggio) { var u = comuni(S), Q = g.BSIRisoluzione; u.mGrana.value = S.ren.domElement.width < 260 || Q && Q.fattore && Q.fattore() < 0.6 ? 0 : 1;   /* nel pallino e su un telefono che fatica la grana si spegne: restano luce e tono */ u.mAcceso.value = si ? 1 : 0; u.mTono.value = S._post ? 0 : 1; if (raggio) u.mUni.value = 1 / raggio; }

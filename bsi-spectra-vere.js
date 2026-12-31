@@ -2,7 +2,8 @@
    bsi-spectra-vere.js — 🔬 LE FORME PRESE DAL VERO (v363)
 
    Qui Spectra non è un disegno: è un oggetto misurato.
-     · cervello      superficie del modello medio MNI152 2009a: 152 persone in risonanza magnetica, 1 mm
+     · cervello      corteccia, cervelletto e tronco di una persona (soggetto S1 di pycortex), dalla risonanza magnetica;
+                     i vasi sono calcolati, non misurati
      · DNA           dodecamero di Drew e Dickerson, atomo per atomo (PDB 1BNA, raggi X, 1,9 Å)
      · emoglobina    PDB 4HHB, raggi X, 1,74 Å
      · nucleosoma    PDB 1AOI, raggi X, 2,8 Å
@@ -10,13 +11,14 @@
      · ATP sintasi   Bacillus PS3, PDB 6N2Y, criomicroscopia elettronica, 3,0 Å
 
    Le superfici delle proteine sono quelle che una molecola d'acqua (sfera di 1,4 Å) può toccare, calcolate sugli
-   atomi con i raggi di Bondi; quella del cervello è la soglia 0,5 della probabilità di sostanza grigia + bianca.
+   atomi con i raggi di Bondi; la corteccia è la superficie esterna
+   ricostruita dalla risonanza, con i solchi aperti di un quinto dello spessore (vedi tools/genera-cervello-vero.py).
    I vertici portano già l'ombra di contatto. I colori sono scelti per distinguere le parti: una proteina non ha colore.
    La Terra usa le mappe di textures/ (immagini NASA). Il buco nero è calcolato, fotone per fotone.
    Se il file non arriva resta la forma costruita con la formula (cervello, DNA).
 
    File: models/vere/*.bin — «BSR1», lunghezza, intestazione JSON, poi per ogni parte vertici int16 × 3,
-   ombra uint8, catena uint8, triangoli uint16 × 3.
+   ombra uint8, catena uint8, [se n = 1: normali int8 × 3], triangoli uint16 × 3.
    API: BSISpectraVere.carica(nome) → Promise · .VOCI · .per(testo) → nome | null · .fatta(nome) → forma per bsi-spectra-diventa.js
    ════════════════════════════════════════════════════════════════════════════ */
 (function (g) {
@@ -29,13 +31,13 @@
   }
   function leggi(b) {
     var u = new Uint8Array(b), d = new DataView(b); if (String.fromCharCode(u[0], u[1], u[2], u[3]) !== 'BSR1') throw new Error('modello non riconosciuto'); var l = d.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(u.subarray(8, 8 + l))), p = 8 + l;
-    H.parti.forEach(function (q) { q.P = new Int16Array(b.slice(p, p + 6 * q.nv)); p += 6 * q.nv; q.A = u.slice(p, p + q.nv); p += q.nv; q.K = u.slice(p, p + q.nv); p += q.nv; q.I = new Uint16Array(b.slice(p, p + 6 * q.nf)); p += 6 * q.nf; p += (4 - (8 * q.nv + 6 * q.nf) % 4) % 4; }); return H;
+    H.parti.forEach(function (q) { q.P = new Int16Array(b.slice(p, p + 6 * q.nv)); p += 6 * q.nv; q.A = u.slice(p, p + q.nv); p += q.nv; q.K = u.slice(p, p + q.nv); p += q.nv; if (q.n) { q.N = new Int8Array(b.slice(p, p + 3 * q.nv)); p += 3 * q.nv; } q.I = new Uint16Array(b.slice(p, p + 6 * q.nf)); p += 6 * q.nf; p += (4 - ((q.n ? 11 : 8) * q.nv + 6 * q.nf) % 4) % 4; }); return H;
   }
   /** la maglia di una parte: gira porta gli assi del file in quelli della forma (y in alto, raggio 1) */
-  function maglia(A, H, q, gira, tinte, mat) {
+  function maglia(A, H, q, gira, tinte, mat, fondo) {
     var T = A.T, n = q.nv, P = new Float32Array(3 * n), C = new Float32Array(3 * n), G = new T.BufferGeometry(), c = new T.Color(), i, v, k; var TI = tinte.map(function (x) { return c.set(x).toArray(); });
-    for (i = 0; i < n; i++) { v = gira(q.P[3 * i] / 32767, q.P[3 * i + 1] / 32767, q.P[3 * i + 2] / 32767); P[3 * i] = v[0]; P[3 * i + 1] = v[1]; P[3 * i + 2] = v[2]; k = TI[q.K[i] % TI.length]; var a = 0.42 + 0.58 * Math.pow(q.A[i] / 255, 0.8); C[3 * i] = k[0] * a; C[3 * i + 1] = k[1] * a; C[3 * i + 2] = k[2] * a; }
-    G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setAttribute('color', new T.BufferAttribute(C, 3)); G.setIndex(new T.BufferAttribute(q.I, 1)); G.computeVertexNormals(); return new T.Mesh(G, mat);
+    for (i = 0; i < n; i++) { v = gira(q.P[3 * i] / 32767, q.P[3 * i + 1] / 32767, q.P[3 * i + 2] / 32767); P[3 * i] = v[0]; P[3 * i + 1] = v[1]; P[3 * i + 2] = v[2]; k = TI[q.K[i] % TI.length]; var a = 0.42 + 0.58 * Math.pow(q.A[i] / 255, 0.8); if (fondo) { a = q.A[i] / 255; C[3 * i] = fondo[0] + (k[0] - fondo[0]) * a; C[3 * i + 1] = fondo[1] + (k[1] - fondo[1]) * a; C[3 * i + 2] = fondo[2] + (k[2] - fondo[2]) * a; } else { C[3 * i] = k[0] * a; C[3 * i + 1] = k[1] * a; C[3 * i + 2] = k[2] * a; } }
+    G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setAttribute('color', new T.BufferAttribute(C, 3)); G.setIndex(new T.BufferAttribute(q.I, 1)); if (q.N) { var N = new Float32Array(3 * n), o = gira(0, 0, 0); for (i = 0; i < n; i++) { v = gira(q.N[3 * i], q.N[3 * i + 1], q.N[3 * i + 2]); k = Math.hypot(v[0] - o[0], v[1] - o[1], v[2] - o[2]) || 1; N[3 * i] = (v[0] - o[0]) / k; N[3 * i + 1] = (v[1] - o[1]) / k; N[3 * i + 2] = (v[2] - o[2]) / k; } G.setAttribute('normal', new T.BufferAttribute(N, 3)); } else G.computeVertexNormals(); return new T.Mesh(G, mat);   /* le normali del file vengono dalla superficie piena, molto più fitta */
   }
   /** cambia i colori delle catene di una maglia già fatta */
   function ritingi(T, m, q, tinte) { var c = new T.Color(), C = m.geometry.attributes.color, TI = tinte.map(function (x) { return c.set(x).toArray(); }), i, k, a; for (i = 0; i < q.nv; i++) { k = TI[q.K[i] % TI.length]; a = 0.42 + 0.58 * Math.pow(q.A[i] / 255, 0.8); C.array[3 * i] = k[0] * a; C.array[3 * i + 1] = k[1] * a; C.array[3 * i + 2] = k[2] * a; } C.needsUpdate = true; }
@@ -47,7 +49,11 @@
 
   var RVDW = { C: 1.70, N: 1.55, O: 1.52, S: 1.80, P: 1.80, FE: 1.8 };   /* Å, Bondi */
   var FATTE = {
-    cervello: function (A, K, H) { var m = materia(A, 'tessuto', { roughness: 0.46, clearcoat: 0.6, clearcoatRoughness: 0.3 }); H.parti.forEach(function (q) { A.metti(maglia(A, H, q, function (x, y, z) { return [0.34 * x + 0.94 * y, z, 0.94 * x - 0.34 * y]; }, [0xe2aaa0], m)); }); },   /* di tre quarti, la fronte a destra */
+    cervello: function (A, K, H) {   /* dal lato sinistro, la fronte a sinistra, un po' di tre quarti */
+      var ca = Math.cos(0.32), sa = Math.sin(0.32), gira = function (x, y, z) { return [-y * ca - x * sa, z, -x * ca + y * sa]; }, b = gira(H.arbor[0], H.arbor[1], H.arbor[2]), x = gira(1, 0, 0), T = A.T;
+      var co = materia(A, 'tessuto', { roughness: 0.36, clearcoat: 1, clearcoatRoughness: 0.16, envMapIntensity: 0.6 }), ce = materia(A, 'tessuto', { roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.24, envMapIntensity: 0.5 }), va = materia(A, 'liscia', { roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.2 }); ce.userData.lamelle = { centro: new T.Vector3().fromArray(b), asse: new T.Vector3().fromArray(x) };
+      H.parti.forEach(function (q) { var v = /arterie|vene/.test(q.nome), m = A.metti(maglia(A, H, q, gira, [0xf7c7ab, 0xa86454, 0xe8b096, 0xc0504a, 0x8d5f70], v ? va : q.nome === 'cervelletto' ? ce : co, v ? [0.34, 0.1, 0.09] : [0.46, 0.17, 0.12])); if (v) m.userData.ombra = false; });
+    },
     dna: function (A, K, H) {
       var T = A.T, n = H.atomi.length, R = H.raggio, c = H.centro, m = A.tanti(n, new T.SphereGeometry(1, 28, 20), A.mat(0xffffff, { roughness: 0.5, clearcoat: 0.3 })), col = new T.Color(), a = new T.Vector3().fromArray(H.asse), q = new T.Quaternion().setFromUnitVectors(a, new T.Vector3(0, 1, 0)), v = new T.Vector3(), BA = { A: 0x6fbf8b, T: 0xe08a7d, G: 0xe6c36a, C: 0x7da7d9 };
       H.atomi.forEach(function (x, i) { v.set(x[1] - c[0], x[2] - c[1], x[3] - c[2]).applyQuaternion(q).multiplyScalar(1 / R); col.set(x[0] === 'P' ? 0xf0933a : x[6] ? (x[0] === 'O' ? (x[4] === 'A' ? 0xc4554d : 0xb9574f) : x[4] === 'A' ? 0xbfcad6 : 0xd9cdb8) : BA[x[5]] || 0xffffff); if (!x[6] && x[0] !== 'C') col.lerp(new T.Color(x[0] === 'N' ? 0x3f62c8 : 0xc4554d), 0.35); col.multiplyScalar(0.45 + 0.55 * x[7]); m.dai(i, v.x, v.y, v.z, RVDW[x[0]] / R, col.getHex()); }); m.fatto();

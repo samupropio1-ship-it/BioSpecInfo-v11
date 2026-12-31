@@ -2,20 +2,18 @@
 """genera-forme-vere.py — le forme di Spectra prese dal vero: models/vere/*.bin (v363)
 
 Uso:  python3 -I tools/genera-forme-vere.py cartella-dati models/vere nome…
-      nome: cervello, dna, emoglobina, nucleosoma, anticorpo, atpsintasi, cas9
-      (serve `pip install numpy scipy scikit-image nibabel fast-simplification`)
+      nome: dna, emoglobina, nucleosoma, anticorpo, atpsintasi, cas9
+      (serve `pip install numpy scipy scikit-image fast-simplification`)
 
 Dati da mettere nella cartella:
-  nilearn-0.14.1-py3-none-any.whl     da PyPI: contiene il modello MNI ICBM152 2009a non lineare simmetrico
   1bna.ent 4hhb.ent 1aoi.ent 1igt.ent 4oo8.ent 6n2y.cif     dal Protein Data Bank (www.ebi.ac.uk/pdbe/entry-files)
 
 Metodo. Proteine: superficie esclusa al solvente (Connolly), cioè il volume degli atomi con i raggi di Bondi gonfiato di 1,4 Å
 e ritirato della stessa misura, su una griglia di 0,5–0,8 Å; poi cubi in marcia, lisciatura di Taubin e semplificazione.
-Cervello: soglia 0,5 della probabilità di sostanza grigia + bianca, dopo una maschera di contrasto (1,1 × la differenza dalla
-versione sfocata, σ 2,2 mm) che recupera parte della sfocatura dovuta alla media fra persone. L'ombra di contatto è stimata
+Il cervello si fa con genera-cervello-vero.py. L'ombra di contatto è stimata
 dalla quantità di materia attorno a ogni vertice. Formato del file: vedi bsi-spectra-vere.js.
 """
-import gzip, json, re, struct, sys, zipfile
+import json, struct, sys
 import numpy as np, scipy.sparse as sp, fast_simplification as fs
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
@@ -63,35 +61,6 @@ def maglia(X,r,h,tri,s1=3.,s2=8.):
     occ=(F>0).astype('f4'); o1=nd.map_coordinates(nd.gaussian_filter(occ,s1/h),v.T,order=1); o2=nd.map_coordinates(nd.gaussian_filter(occ,s2/h),v.T,order=1)
     ao=np.clip(1-1.5*np.clip(o1-.42,0,1)-1.1*np.clip(o2-.42,0,1),.12,1); return v*h+lo,f,ao
 
-def cervello():
-    # corteccia, cervelletto e tronco dal modello medio MNI152 2009a (152 persone, 1 mm)
-    import nibabel as nib
-    z=zipfile.ZipFile(S+'nilearn-0.14.1-py3-none-any.whl')
-    def vol(k):
-        d=gzip.decompress(z.read(f'nilearn/datasets/data/mni_icbm152_{k}_tal_nlin_sym_09a_converted.nii.gz'))
-        return nib.Nifti1Image.from_bytes(d)
-    gm,wm=vol('gm'),vol('wm'); A=gm.affine; G,W=gm.get_fdata(),wm.get_fdata(); print(G.shape,G.max(),W.max(),A.tolist())
-    G/=G.max(); W/=W.max(); P=G+W
-    P=np.clip(G+W,0,1)
-    # contrasto: si toglie una parte della sfocatura della media fra persone (maschera di contrasto)
-    P2=P+1.1*(P-nd.gaussian_filter(P,2.2))
-    M=P2>.5; l,n=nd.label(M); k=np.bincount(l.ravel()); k[0]=0; M=l==k.argmax(); fill=nd.binary_fill_holes(M)
-    P2=np.where(nd.binary_dilation(M,iterations=1),P2,np.minimum(P2,0)); P2=np.where(fill&~M,1,P2)
-    v,f,_,_=measure.marching_cubes(P2,.5); print(len(v),len(f))
-    # lisciatura di Taubin: toglie i gradini senza restringere
-    def taubin(v,f,n=8):
-        e=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]); a=sp.coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(v),)*2).tocsr(); a=((a+a.T)>0).astype(float); D=sp.diags(1/np.maximum(1,np.asarray(a.sum(1)).ravel()))@a
-        for _ in range(n):
-            v=v+.5*(D@v-v); v=v-.53*(D@v-v)
-        return v
-    v=taubin(v,f); v2,f2=fs.simplify(v.astype('f4'),f.astype('i4'),target_count=86000); 
-    # componente maggiore
-    e=sp.coo_matrix((np.ones(len(f2)*2),(np.r_[f2[:,0],f2[:,1]],np.r_[f2[:,1],f2[:,2]])),shape=(len(v2),)*2); nc,c=sp.csgraph.connected_components(e,directed=False); b=np.bincount(c).argmax(); use=c==b; m=np.cumsum(use)-1; f2=m[f2[use[f2].all(1)]]; v2=v2[use]
-    occ=M.astype('f4'); o1=nd.map_coordinates(nd.gaussian_filter(occ,3),v2.T,order=1); o2=nd.map_coordinates(nd.gaussian_filter(occ,8),v2.T,order=1)
-    ao=np.clip(1-1.9*np.clip(o1-.42,0,1)-.8*np.clip(o2-.5,0,1),.08,1)
-    mm=v2@A[:3,:3].T+A[:3,3]; print(len(v2),len(f2),mm.min(0),mm.max(0),np.percentile(ao,[1,25,50,75,99]))
-    return mm,f2,ao
-
 def scrivi(nome,parti,extra={}):
     B=b'';H=[]
     allv=np.vstack([p['v'] for p in parti]); c=(allv.min(0)+allv.max(0))/2; R=np.abs(allv-c).max(); 
@@ -112,8 +81,6 @@ def parte(nome,a,cat,h,tri,tutti=None,**k):
 def atomi(a): return [[q[5]]+[round(x,2) for x in q[6:9]]+[q[2]] for q in a]
 
 for w in sys.argv[3:]:
-    if w=='cervello':
-        v,f,occ=cervello(); f=orienta(f,v); scrivi('cervello',[dict(nome='cervello',v=v,f=f,a=occ,k=np.zeros(len(v)))])
     if w=='emoglobina':
         a=pdb('4hhb.ent'); p=[q for q in a if q[1] not in('HEM','PO4')]; cat=dict(A=0,B=1,C=2,D=3)
         scrivi(w,[parte(c,[q for q in p if q[2]==c],cat,.5,17000,tutti=p) for c in 'ABCD'],dict(eme=atomi([q for q in a if q[1]=='HEM'])))

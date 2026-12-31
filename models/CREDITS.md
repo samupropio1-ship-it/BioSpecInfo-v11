@@ -59,11 +59,11 @@ identico al `.glb`).
 
 ## Forme dal vero di Spectra (`models/vere/`, v363)
 
-Superfici calcolate da `tools/genera-forme-vere.py` a partire da dati pubblici. I colori sono convenzionali.
+Superfici calcolate da `tools/genera-forme-vere.py` e, per il cervello, da `tools/genera-cervello-vero.py`, a partire da dati pubblici. I colori sono convenzionali.
 
 | File | Contenuto | Origine | Articolo | Licenza |
 |---|---|---|---|---|
-| `cervello.bin` | corteccia, cervelletto e tronco | MNI ICBM152 2009a non lineare **simmetrico**, 1 mm, media di 152 persone (copia distribuita con nilearn 0.14.1) | Fonov et al. 2011, [10.1016/j.neuroimage.2010.07.033](https://doi.org/10.1016/j.neuroimage.2010.07.033) | avviso qui sotto |
+| `cervello.bin` | corteccia, cervelletto e tronco di una persona; vasi calcolati | soggetto S1 distribuito con [pycortex 1.4.0](https://pypi.org/project/pycortex/) | Gao et al. 2015, [10.3389/fninf.2015.00023](https://doi.org/10.3389/fninf.2015.00023) | BSD, testo qui sotto |
 | `dna.bin` | dodecamero di DNA | [PDB 1BNA](https://www.ebi.ac.uk/pdbe/entry/pdb/1bna) | [10.1073/pnas.78.4.2179](https://doi.org/10.1073/pnas.78.4.2179) | CC0 1.0 |
 | `emoglobina.bin` | emoglobina umana | [PDB 4HHB](https://www.ebi.ac.uk/pdbe/entry/pdb/4hhb) | [10.1016/0022-2836(84)90472-8](https://doi.org/10.1016/0022-2836(84)90472-8) | CC0 1.0 |
 | `nucleosoma.bin` | nucleosoma | [PDB 1AOI](https://www.ebi.ac.uk/pdbe/entry/pdb/1aoi) | [10.1038/38444](https://doi.org/10.1038/38444) | CC0 1.0 |
@@ -71,15 +71,23 @@ Superfici calcolate da `tools/genera-forme-vere.py` a partire da dati pubblici. 
 | `atpsintasi.bin` | ATP sintasi di *Bacillus* PS3 | [PDB 6N2Y](https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y) | [10.7554/eLife.43128](https://doi.org/10.7554/eLife.43128) | CC0 1.0 |
 | `cas9.bin` | Cas9 con RNA guida e DNA | [PDB 4OO8](https://www.ebi.ac.uk/pdbe/entry/pdb/4oo8) | [10.1016/j.cell.2014.02.001](https://doi.org/10.1016/j.cell.2014.02.001) | CC0 1.0 |
 
-**Modifiche al modello del cervello**: somma delle probabilità di sostanza grigia e bianca, maschera di contrasto,
-soglia 0,5, lisciatura e semplificazione. Il modello è reso simmetrico dagli autori: i due emisferi sono uno lo specchio
-dell'altro, come in nessuna persona vera.
+**Che cosa è misurato e che cosa no.** Misurati: la superficie della corteccia, il cervelletto e il tronco. Modifiche: la
+corteccia è spostata verso l'interno di un quinto del suo spessore, perché i solchi si vedano; superfici lisciate e
+semplificate. Calcolati: arterie e vene, percorsi più brevi sulla superficie a partire dalle zone delle arterie cerebrali e
+del seno sagittale, con calibri secondo la legge di Murray. Aggiunti: le lamelle più fini del cervelletto e i colori.
+Della risonanza si usa solo il cervello: il volto non è mai stato ricostruito né distribuito. Per sapere dove cercare il
+cervelletto si usa il modello MNI ICBM152 2009a (Fonov et al. 2011,
+[10.1016/j.neuroimage.2010.07.033](https://doi.org/10.1016/j.neuroimage.2010.07.033)), che non è distribuito con l'app.
 
-Avviso richiesto dalla licenza del modello ICBM152 (testo riportato dalle pagine della McGill come compare nei risultati di
-ricerca: le pagine non erano raggiungibili direttamente, e alcune riportano gli anni 1993–2004):
+Licenza di pycortex:
 
-> Copyright (C) 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
-> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is
-> hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no
-> representations about the suitability of this software for any purpose. It is provided "as is" without express or implied
-> warranty.
+> Copyright (c) 2013, Regents of the University of California
+> All rights reserved.
+>
+> Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+>
+> 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+>
+> 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+>
+> THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
