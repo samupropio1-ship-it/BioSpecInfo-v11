@@ -3,11 +3,11 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-30T23:30:04.396Z",
+    "timestamp": "2026-12-31T13:14:03.618Z",
     "component": {
       "type": "application",
       "name": "BioSpecInfo",
-      "version": "bsi-v362",
+      "version": "bsi-v365",
       "description": "Piattaforma di chemioinformatica interattiva client-side",
       "licenses": [
         {
@@ -20,7 +20,7 @@
     "properties": [
       {
         "name": "git.commit",
-        "value": "b809cebd598a5dd94d61854856e5cf987beb4a41"
+        "value": "8ae769a0bf36ba8b6798ac8f8d50ac422cdf28c4"
       }
     ]
   },
@@ -347,6 +347,356 @@
         {
           "alg": "SHA-256",
           "content": "b781b54819d1d2aabf751788a813d8da830dabaddb913085352b572140903479"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Cervello, dal soggetto S1 di pycortex",
+      "publisher": "Regents of the University of California (pycortex)",
+      "description": "Corteccia, cervelletto e tronco dal soggetto S1 di pycortex, vasi calcolati. Superficie calcolata da tools/genera-cervello-vero.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pypi.org/project/pycortex/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b10f840063db06f6b9651a23c13a94e56ec26c3c5af809eadd2173fb6424cc3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Canale del potassio KcsA, da PDB 1BL8",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Canale del potassio KcsA, da PDB 1BL8. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1bl8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dba3ddf7233a95fa1030f901b36746e9aa1fcd29ac23a4c85236c3f2110e84af"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Ribosoma, da PDB 7K00",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Ribosoma, da PDB 7K00. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/7k00"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "97b5970238e7c5f6034c2f00be9d6b3954438aac96dd18e077f41617639dc5d9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Poro nucleare (impalcatura), da PDB 5A9Q",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Poro nucleare (impalcatura), da PDB 5A9Q. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/5a9q"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eda1885d41165bf6c90ce56bc2f2230da802ad3ea4485d402b4ee5fb80a07014"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Forcina di RNA, da PDB 1ZIH",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Forcina di RNA, da PDB 1ZIH. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1zih"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3baaca558f2f4da7e30143183acbe77595f936d98bead86db2b8312d5da8686a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Coppie di basi del DNA, da PDB 1BNA",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Coppie di basi del DNA, da PDB 1BNA. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1bna"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cec5948fddae382e8a14e1c9207826357f6616efeb226f76a603d28dfb76d72"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Adenilato chinasi aperta e chiusa, da PDB 4AKE e 1AKE",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Adenilato chinasi aperta e chiusa, da PDB 4AKE e 1AKE. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/4ake"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "679a5e073d6e3ea9805a01574b3a681e90a5bc0c925ee3988d4dd6cc9ac73dc4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Subunità c dell'ATP sintasi, da PDB 6N2Y",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Subunità c dell'ATP sintasi, da PDB 6N2Y. Forma calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0fbf33d82261782b1b3826b1da60a871a875b0717d2914edb1e35c686548551a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "DNA, da PDB 1BNA",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "DNA, da PDB 1BNA. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1bna"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5236f28ddbfaf562a00967b59302beb8256f0aa7e9f8248da35f1ab9197ff332"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Emoglobina, da PDB 4HHB",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Emoglobina, da PDB 4HHB. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/4hhb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0aaeeeade2c84570123d1f7a591ae3227e672b2f2f2d130de645973e25ff82f2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Nucleosoma, da PDB 1AOI",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Nucleosoma, da PDB 1AOI. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1aoi"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40c9442382c7dd6c9a947f13d98ae206109e702d88b7676048f059d2e624c04e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Anticorpo IgG2a, da PDB 1IGT",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Anticorpo IgG2a, da PDB 1IGT. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/1igt"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b50614f4c96fb3c47fb6cc6c1da238b01899bee3f1e2a265cd7e1e9a288a6a6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ATP sintasi, da PDB 6N2Y",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "ATP sintasi, da PDB 6N2Y. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/6n2y"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8dc5b8d90a7adf9ca9b8636e08f2b3bd23512c06acbd329a180fba6c60586d1b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Cas9 con RNA guida e DNA, da PDB 4OO8",
+      "publisher": "Protein Data Bank (wwPDB)",
+      "description": "Cas9 con RNA guida e DNA, da PDB 4OO8. Superficie calcolata da tools/genera-forme-vere.py; crediti in models/CREDITS.md.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ebi.ac.uk/pdbe/entry/pdb/4oo8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e0334f862bfd0318593b7819c683c08381c1d81ac48fa5793c76d558f9733b7"
         }
       ]
     },

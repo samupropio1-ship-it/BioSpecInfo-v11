@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v362` |
+| **Version described** | `bsi-v365` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**168 benches**, grouped by what they demonstrate.
+**171 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -346,6 +346,8 @@ existed before v238.
 
 **`test_spectra_solidi` (v362).** “Spectra 3D” is made of solids: over 200 shapes built and run for two seconds with no invalid numbers; the surface of five orbitals encloses 90% of |ψ|² (points drawn with another seed, tolerance 1.5 points); C₆₀, benzene and caffeine have the right atoms and bonds; full screen shows a single scene with the particles hidden; without a real graphics card the particles stay.
 
+**`test_materia` (v363).** Matter and shapes from reality: the seven models load and are closed surfaces with the right volume; right-handed DNA, ten pieces in the ATP synthase ring, a motor turning in the synthesis direction in the Boyer and Mitchell scenes too; eleven scenes without shader errors; black-hole shadow within 4% of the formula; Syene and Alexandria in place; without the files the constructed shapes return. The graphics card is simulated: smoothness on a real phone is not measured.
+
 **`test_spectra_abito` (v362).** The 244 sections one by one: each has a shape taken from its own stops, the flight arrives and the shape shows in the circle; neighbouring menu entries differ; round button and large figure agree; after talking about something else it returns to the section; still with "reduce motion", in Saver mode and when covered.
 
 **`test_resa` (v361).** All 132 "For real" scenes one by one with the full look forced on: mounted, neither black nor burnt out, no errors. The graphics card is simulated: smoothness on a real phone is not measured.
@@ -353,6 +355,8 @@ existed before v238.
 **`test_spectra_sezioni` (v360).** Thirty laws by the numbers: double-pendulum energy, Ising magnetisation against Onsager, Müller–Brown minima and saddle, ten zeros of ζ, 367 primes, catenoid–helicoid isometry, an elliptic-curve group, lens, transit, cycloid, Bateman, ⟨r²⟩ = 6Dt, equilibrium, SVD. Then the 244 sections: each has its show, every entry is recognised, at least two shapes; on a phone the button, next, pause, five flights, closing.
 
 **`test_spectra_diventa` (v359).** Spectra becomes what is asked: 34 IT/EN requests to the right type, long sentences and broken texts; molecular formulas against ChEMBL, shells, nearest neighbours, planetary tilt, Kepler periods, i → i+4 bonds, surface height against the formula; every element, crystal, constellation, planet and 3D simulation becomes particles with finite coordinates; closing leaves nothing behind. It does not judge how recognisable a shape is by eye.
+
+**`test_dalvero` (v364).** Worlds, molecules, spectrum, galaxies and flight: for each molecule 3N − 6 modes, real, orthogonal and free of translation; frequencies against measurements (mean deviation below 5%); symmetric CO₂ does not absorb; gravity of Earth, Jupiter and Moon; eleven doors opening real sections; six scenes on a phone, non-empty, with sliders at their extremes and no shader errors.
 
 **`test_vive3d` (v358).** Theory and calculations of the scenes: the hand calculation against the engine with sliders at their extremes and at random, in both languages; theory and calculation for every masters' discovery; every 3D scene mounts, draws, moves and switches off; the red-cell volume measured on the mesh against the 94 µm³ of Evans and Fung; the “Realistic” button on a phone.
 
@@ -1125,7 +1129,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 954 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 1029 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1145,4 +1149,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v362`._
+_Document updated to version `bsi-v365`._

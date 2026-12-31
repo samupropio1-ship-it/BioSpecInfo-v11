@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v362` |
+| **Versione descritta** | `bsi-v365` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**168 banchi**, raggruppati per ciò che dimostrano.
+**171 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -360,6 +360,8 @@ controlli già presenti prima della v238.
 
 **`test_spectra_solidi` (v362).** «Spectra 3D» è fatto di solidi: oltre 200 forme costruite e mosse per due secondi senza numeri non validi; la superficie di cinque orbitali racchiude il 90 % di |ψ|² (punti estratti con un altro seme, tolleranza 1,5 punti); C₆₀, benzene e caffeina hanno atomi e legami giusti; a tutto schermo una scena sola e le particelle nascoste; senza scheda grafica vera restano le particelle.
 
+**`test_materia` (v363).** Materia e forme dal vero: i sette modelli si leggono e sono superfici chiuse con il volume giusto; DNA destrorso, dieci pezzi nell'anello dell'ATP sintasi, motore che gira nel verso della sintesi anche nelle scene di Boyer e Mitchell; undici scene senza errori degli shader; ombra del buco nero entro il 4 % dalla formula; Siene e Alessandria al loro posto; senza i file tornano le forme costruite. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
+
 **`test_spectra_abito` (v362).** Le 244 sezioni una per una: ognuna ha una forma presa dalle sue tappe, il volo arriva e la forma si vede nel cerchio; voci vicine del menu diverse; pallino e figura grande coincidono; dopo aver parlato d'altro si torna alla sezione; ferma con «riduci movimento», in Risparmio e a pagina coperta.
 
 **`test_resa` (v361).** Le 132 scene «Dal vero» una per una con la resa piena forzata: montate, né nere né bruciate, nessun errore. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
@@ -367,6 +369,8 @@ controlli già presenti prima della v238.
 **`test_spectra_sezioni` (v360).** Trenta leggi coi numeri: energia del doppio pendolo, magnetizzazione di Ising contro Onsager, minimi e sella di Müller–Brown, dieci zeri di ζ, 367 primi, isometria catenoide–elicoide, gruppo di una curva ellittica, lente, transito, cicloide, Bateman, ⟨r²⟩ = 6Dt, equilibrio, SVD. Poi le 244 sezioni: tutte hanno lo spettacolo, ogni voce si riconosce, almeno due forme; sul telefono tasto, avanti, pausa, cinque voli, chiusura.
 
 **`test_spectra_diventa` (v359).** Spectra diventa ciò che gli si chiede: 34 richieste IT/EN al tipo giusto, frasi lunghe e testi rotti; formule brute contro ChEMBL, gusci, primi vicini, inclinazione dei pianeti, periodi di Keplero, legami i → i+4, altezza della superficie contro la formula; ogni elemento, cristallo, costellazione, pianeta e simulazione 3D diventa particelle con coordinate finite; chiusura senza residui. Non giudica quanto la forma sia riconoscibile a occhio.
+
+**`test_dalvero` (v364).** Mondi, molecole, spettro, galassie e volo: per ogni molecola 3N − 6 modi, reali, ortogonali e senza traslazione; frequenze contro le misure (scarto medio sotto il 5 %); la CO₂ simmetrica non assorbe; gravità di Terra, Giove e Luna; undici porte che aprono sezioni vere; sei scene su telefono non vuote, con i cursori agli estremi e senza errori di shader.
 
 **`test_vive3d` (v358).** Teoria e calcoli delle scene: il conto a mano contro il motore con i cursori agli estremi e a caso, nelle due lingue; teoria e calcolo di ogni scoperta dei maestri; ogni scena 3D si monta, disegna, si muove e si spegne; il volume del globulo rosso misurato sulla maglia contro i 94 µm³ di Evans e Fung; tasto «Dal vero» sul telefono.
 
@@ -1151,7 +1155,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 954 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1029 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1171,4 +1175,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v362`._
+_Documento aggiornato alla versione `bsi-v365`._

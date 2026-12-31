@@ -7,6 +7,66 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v365] — 2026-12-31
+
+### ⚛️ Atomi, orbite e molecole come sono davvero
+- **La nube di probabilità è un volume di luce** (`bsi-nube-volume.js`): orbitali dell'idrogeno, H₂⁺, H₂ che vibra, orbitali molecolari Hartree–Fock, orbitali di Spectra e del volo sono attraversati
+  raggio per raggio. La luce viene da |ψ|², i nodi restano bui, un velo di vetro segna il 90 % della probabilità. L'atomo della tavola periodica si apre a spicchio e mostra i gusci.
+  Colori, assorbimento e ombre sono scelte di disegno.
+- **Il nucleo atomico** non è più un grappolo di sfere: ogni nucleone è una nube senza bordo con raggio quadratico medio di 0,84 fm.
+- **Magnetosfera**: Terra con le immagini della NASA e le luci notturne, aurore a tende fra 100 e 300 km, magnetopausa e onda d'urto come membrane di plasma. Pieghe, raggi e increspature sono disegnati.
+- **Corretto:** i comandi 3D di Spectra Prime si eseguono uno alla volta. Prima un comando arrivato durante un caricamento lento poteva finire prima di quello in corso.
+- **Gli elettroni non girano più in tondo.** Nella tavola periodica ogni elemento mostra la sua densità elettronica, calcolata con le regole di Slater, con scala in picometri e il grafico
+  degli elettroni a ogni distanza dal nucleo. Nel laboratorio quantistico l'idrogeno che emette luce è la nube esatta |Ψ|² che oscilla mentre passa da uno stato all'altro.
+  Il modello di Bohr resta solo dove si racconta la sua storia, con il suo nome.
+- **Orbite dei pianeti** nell'ologramma di Spectra: inclinazione, nodo, perielio e posizione di oggi dagli elementi del JPL. Prima stavano tutte su un piano, con i perieli allineati e il verso sbagliato.
+- **Molecole di vetro**: attorno agli atomi c'è la nube di elettroni, che piega la luce come vetro. Il tasto ☁ la accende e la spegne.
+- **Strutture misurate** al posto dei disegni: DNA, RNA, ribosoma, canale del potassio, poro nucleare, ATP sintasi, un enzima che si chiude sul substrato. Mitocondrio e membrana costruiti al calcolatore.
+- **Vie metaboliche** con le molecole complete, nella configurazione naturale. Corretta la diidrolipoamide, che aveva un legame zolfo–zolfo inesistente.
+- **Inorganica quantistica**: orbitali di Slater e di Hückel come superfici calcolate, molecole con le geometrie sperimentali. Il butadiene non è più un quadrato aperto.
+- **Chiralità**: la freccia 1→2→3 sta nello spazio. Prima girava sempre nello stesso verso, da qualunque lato si guardasse.
+- **Meccanismi** e **VSEPR** con atomi e nubi veri.
+- Limiti: le densità degli atomi sono mediate su tutte le direzioni e senza effetti relativistici; la nube delle molecole è la somma di atomi isolati, il legame vero la deforma; colori, vetro e riflessi
+  sono scelte di disegno; distanze fra i pianeti compresse e pianeti ingranditi; mitocondrio e membrana sono modelli, non misure; il moto fra enzima aperto e chiuso è interpolato.
+
+## [bsi-v364] — 2026-12-31
+
+### 🪐 Mondi, galassie e molecole veri; un universo in cui volare
+- **🌍 Mondi dal vero** (Sistema solare): Sole, pianeti, lune, Cerere e Vesta — 34 corpi — dalle mappe delle sonde, con crateri che fanno ombra, aria calcolata lungo il
+  raggio di luce, nubi e luci delle città sulla Terra, venti di Giove, anelli di Saturno con la loro ombra. Densità, gravità e velocità di fuga si calcolano sotto.
+- **Il cielo è quello vero**: stelle del catalogo Hipparcos al loro posto e con il loro colore, e la Via Lattea, dietro le scene di astronomia. Gli stessi mondi e lo stesso Sole
+  entrano in Viaggio, eliosfera, telo di gomma, scale dell'universo, aurora, GPS, pulsar, stelle in sezione, spaccati e nella Terra di Spectra.
+- **🚀 Vola nell'universo** (Universo vivo): undici oggetti attorno alla Terra, ognuno porta di una sezione. Si tocca, ci si vola dentro, si entra.
+- **🎻 Ogni valle è un moto** (Rotazioni e vibrazioni): si tocca una banda dello spettro infrarosso e la molecola vibra come dice il calcolo quantistico (B3LYP/6-31G(d)); i legami che si muovono si
+  accendono del colore della banda. Per cinque molecole il confronto con le frequenze misurate.
+- **Molecole**: sfere e legami lucidi disegnati pixel per pixel, con le lettere degli elementi, in tutti i visori e in Spectra.
+- **Galassie** con braccia, polvere che assorbe e nodi di idrogeno; negli scontri le stesse regole vestono le particelle calcolate. Pilastri della Creazione più fini.
+- **Esopianeti**: mondi di oceano, roccia, lava, ghiaccio e gas al posto delle palline, con il tasto «Avvicinati al pianeta». L'aspetto è un'ipotesi: nessuno li ha mai visti così.
+- Limiti: le zone mai fotografate (sud di Plutone e Caronte, nord di Tritone) restano lisce; atmosfere circa tre volte più spesse del vero, rilievo lunare esagerato quattro volte, venti accelerati;
+  il Sole è calcolato, con granuli e protuberanze ingranditi; vibrazioni di una molecola isolata, ampiezze esagerate e rallentate; nel volo distanze e grandezze non sono in scala.
+
+---
+## [bsi-v363] — 2026-12-31
+
+### 🔬 Spectra e le scene 3D: materia vera, forme misurate
+- **La luce si somma come nella realtà** (spazio lineare, con curva da pellicola): via l'aspetto di plastica. Ogni superficie ha la sua materia — tessuto,
+  proteina, metallo, pietra, carta — con grana, ruvidità irregolare e un po' di luce che entra. Vale per tutte le scene «Dal vero» e per Spectra.
+- **Forme prese da misure, non disegnate**: il cervello è quello di una persona, dalla risonanza magnetica (dati di pycortex), con giri, solchi, cervelletto e tronco; il DNA è quello di Drew e Dickerson atomo per
+  atomo, e arrivano **emoglobina, nucleosoma, anticorpo e ATP sintasi** dal Protein Data Bank. Basta chiederli a Spectra.
+- **Il buco nero** è calcolato fotone per fotone nello spazio di Schwarzschild: l'ombra misurata coincide con la formula entro il 4 %.
+- **La Terra** usa le mappe NASA con mari che riflettono, nubi e atmosfera, anche in Newton, Eratostene (Siene e Alessandria al loro posto) e Chandrasekhar.
+- **Boyer, Mitchell e CRISPR** mostrano gli enzimi veri (PDB 6N2Y e 4OO8) al posto dei modellini.
+- **Più definizione ovunque**: ombre a risoluzione doppia dove la scheda grafica regge, luce diffusa ridotta così le ombre tornano profonde, sfere e
+  cilindri molto più fitti, lipidi con testa e due code (una piegata) al posto di palline e bastoncini.
+- **CRISPR**: il DNA è una doppia elica destrorsa in proporzione, e l'RNA guida prende il posto del filamento che spinge fuori (anello R).
+- Pianeti con fasce e macchie indicative al posto del reticolo; orbitali e gusci lisci.
+- **Corretto**: in Boyer e in Mitchell il motore dell'ATP girava al contrario. Sintetizzando ATP gira in senso orario visto dalla membrana (Noji et al. 1997,
+  10.1038/386299a0, hanno visto il verso opposto durante l'idrolisi).
+- I modelli (10 MB in tutto) si scaricano solo quando servono e poi restano disponibili senza rete; se non arrivano torna la forma di prima. Sui dispositivi
+  lenti e nel pallino la grana si spegne.
+- Limiti: colori delle proteine convenzionali; nel cervello i vasi sono calcolati e non misurati, i solchi sono aperti un poco e le lamelle fini del cervelletto sono aggiunte; moto dell'enzima rallentato e teste tenute ferme; Cas9 aperta a metà.
+
+---
 ## [bsi-v362] — 2026-12-30
 
 ### 🧊 Spectra non è più una sfera: è la scena 3D dell'argomento
