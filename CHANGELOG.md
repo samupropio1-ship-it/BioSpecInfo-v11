@@ -7,6 +7,14 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v368] — in lavorazione
+
+### 💎 Dentro la materia
+- **Dentro un cristallo** (`bsi-corpi-cristallo.js`): volo senza fine fra gli atomi di rame, ferro, sale e diamante. Celle misurate; densità, spazio occupato e vibrazione termica (Debye, punto zero compreso) calcolati.
+- **Stern e Gerlach, dal vero** (`bsi-corpi-spin.js`): forno, fenditure, magnete a coltello e lastra. La macchia d'argento è la distribuzione calcolata per la velocità del fascio, con i quanti o con la fisica classica.
+- **Urti molecolari**: cella di vetro, scie lunghe quanto è veloce la molecola, lampo dove avviene la reazione. I conti sono quelli di prima.
+
+---
 ## [bsi-v367] — in lavorazione
 
 ### 🧬 Molecole intere al posto delle palline

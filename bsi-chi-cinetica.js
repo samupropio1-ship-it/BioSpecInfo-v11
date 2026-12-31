@@ -259,23 +259,31 @@
     return {
       nome: ['Urti molecolari in una scatola 3D', 'Molecular collisions in a 3D box'],
       tre: function (S, T, L3) {
-        var k = 6.4 / L_BOX, off = -3.2, mesh = null, M4 = new T.Matrix4(), col = new T.Color(), COL = [[0.37, 0.92, 0.83], [1, 0.54, 0.5], [1, 0.82, 0.29], [0.7, 0.53, 1]], lampi = [], letti = 0;
-        S.aggiungi(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(6.4, 6.4, 6.4)), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.5 })));
-        var geoL = new T.SphereGeometry(0.3, 12, 8);
-        for (var q = 0; q < 24; q++) { var m = new T.Mesh(geoL, new T.MeshBasicMaterial({ color: 0xfff1a8, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); m.visible = false; m.userData.v = 0; S.aggiungi(m); lampi.push(m); }
+        var k = 6.4 / L_BOX, off = -3.2, mesh = null, M4 = new T.Matrix4(), col = new T.Color(), COL = [[0.10, 0.55, 0.50], [0.75, 0.13, 0.10], [0.92, 0.58, 0.08], [0.36, 0.18, 0.80]], lampi = [], letti = 0;
+        /* la cella: lastre di vetro con gli spigoli molati, su una base scura */
+        var vetro = new T.MeshPhysicalMaterial({ color: 0xbfe6ee, transparent: true, opacity: 0.07, roughness: 0.04, metalness: 0, clearcoat: 1, side: T.BackSide, depthWrite: false }), cella = new T.Mesh(new T.BoxGeometry(6.4, 6.4, 6.4), vetro); cella.userData.ombra = false; S.aggiungi(cella);
+        var spigolo = new T.MeshPhysicalMaterial({ color: 0xa9dfe8, roughness: 0.08, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.42, depthWrite: false }), gs = new T.CylinderGeometry(0.035, 0.035, 6.47, 14);
+        [0, 1, 2].forEach(function (a) { [-3.2, 3.2].forEach(function (u) { [-3.2, 3.2].forEach(function (w) { var c = new T.Mesh(gs, spigolo); c.userData.ombra = false; if (a === 0) { c.rotation.z = Math.PI / 2; c.position.set(0, u, w); } else if (a === 1) c.position.set(u, 0, w); else { c.rotation.x = Math.PI / 2; c.position.set(u, w, 0); } S.aggiungi(c); }); }); });
+        /* scie: dove la molecola era poco prima; lunghe quanto è veloce */
+        var sp = new Float32Array(6 * N_SF), sc = new Float32Array(6 * N_SF), gScie = new T.BufferGeometry(); gScie.setAttribute('position', new T.BufferAttribute(sp, 3).setUsage(T.DynamicDrawUsage)); gScie.setAttribute('color', new T.BufferAttribute(sc, 3).setUsage(T.DynamicDrawUsage));
+        var scie = new T.LineSegments(gScie, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false })); scie.frustumCulled = false; S.aggiungi(scie);
+        var cvL = document.createElement('canvas'); cvL.width = cvL.height = 128; var qL = cvL.getContext('2d'), gL = qL.createRadialGradient(64, 64, 0, 64, 64, 64); [[0, 1], [0.08, 0.9], [0.2, 0.35], [0.5, 0.08], [1, 0]].forEach(function (z) { gL.addColorStop(z[0], 'rgba(255,255,255,' + z[1] + ')'); }); qL.fillStyle = gL; qL.fillRect(0, 0, 128, 128); var txL = new T.CanvasTexture(cvL);
+                for (var q = 0; q < 24; q++) { var m = new T.Sprite(new T.SpriteMaterial({ map: txL, color: 0xffd9a0, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); m.visible = false; m.userData.v = 0; S.aggiungi(m); lampi.push(m); }
         cb.sveglia = function () { S.avvia(); };
         cb.nuovo = function () {
-          if (!mesh) { mesh = new T.InstancedMesh(new T.SphereGeometry(R_SF * k, 12, 8), new T.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 }), G.N); mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); for (var i0 = 0; i0 < G.N; i0++) mesh.setColorAt(i0, col.setRGB(1, 1, 1)); /* il colore per istanza deve esistere prima del primo disegno */ S.aggiungi(mesh); }
+          if (!mesh) { mesh = new T.InstancedMesh(new T.SphereGeometry(R_SF * k, 32, 20), new T.MeshPhysicalMaterial({ roughness: 0.28, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.12 }), G.N); mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); for (var i0 = 0; i0 < G.N; i0++) mesh.setColorAt(i0, col.setRGB(1, 1, 1)); /* il colore per istanza deve esistere prima del primo disegno */ S.aggiungi(mesh); }
           letti = 0; aggiorna(); S.sporca = true; S.avvia();
         };
         function aggiorna() {
-          for (var i = 0; i < G.N; i++) { M4.makeTranslation(G.x[3 * i] * k + off, G.x[3 * i + 1] * k + off, G.x[3 * i + 2] * k + off); mesh.setMatrixAt(i, M4); var c = COL[G.sp[i]]; mesh.setColorAt(i, col.setRGB(c[0], c[1], c[2])); }
+          for (var i = 0; i < G.N; i++) { M4.makeTranslation(G.x[3 * i] * k + off, G.x[3 * i + 1] * k + off, G.x[3 * i + 2] * k + off); mesh.setMatrixAt(i, M4); var c = COL[G.sp[i]]; mesh.setColorAt(i, col.setRGB(c[0], c[1], c[2]));
+            for (var a = 0; a < 3; a++) { var w = G.x[3 * i + a] * k + off; sp[6 * i + a] = w; sp[6 * i + 3 + a] = Math.max(-3.2, Math.min(3.2, w - G.v[3 * i + a] * k * 0.22)); sc[6 * i + a] = 0.9 * c[a] + 0.1; sc[6 * i + 3 + a] = 0; } }
+          gScie.attributes.position.needsUpdate = gScie.attributes.color.needsUpdate = true;
           mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
         }
         cb.nuovo();
         var tt = 0, lib = 0;
         S.ogniFotogramma(function (dt) {
-          lampi.forEach(function (m) { if (m.userData.v > 0) { m.userData.v -= dt / 0.6; var f = Math.max(0, m.userData.v); m.material.opacity = f; m.scale.setScalar(0.4 + 1.6 * (1 - f)); m.visible = f > 0; } });
+          lampi.forEach(function (m) { if (m.userData.v > 0) { m.userData.v -= dt / 0.6; var f = Math.max(0, m.userData.v); m.material.opacity = f * f; m.scale.setScalar(1 + 1.7 * (1 - f)); m.visible = f > 0; } });
           if (st.pausa) return lampi.some(function (m) { return m.visible; });
           var ns = Math.max(1, Math.round(dt * 2 / 0.01));
           for (var i = 0; i < ns; i++) passoUrti(G, 0.01, E0());
