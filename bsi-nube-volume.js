@@ -66,7 +66,7 @@
     o.onBeforeRender = function (ren, sc, cam) {
       inv.copy(o.matrixWorld).invert(); uni.uO.value.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(inv);
       v.set(-0.55, 0.75, 0.55).applyMatrix4(cam.matrixWorld).applyMatrix4(inv); z.copy(uni.uO.value); uni.uLu.value.copy(v.sub(z).normalize());
-      /* si parte con 48 passi per raggio: si sale fino a 120 se il dispositivo regge, si scende fino a 24 se arranca */
+      /* si parte con 36 o 48 passi per raggio: si sale fino a 120 se il dispositivo regge, si scende fino a 24 se arranca */
       var ora = g.performance.now(), dt = ora - prec, n = uni.uN.value; prec = ora; if (g.BSINubeVolume.piena) { uni.uN.value = 120; return; } if (dt < 26) lente = Math.max(-12, lente - 1); else if (dt > 55 && dt < 4000) lente += dt > 250 ? 3 : 1;
       if (lente <= -12 && n < tetto) { lente = 0; uni.uN.value = Math.min(tetto, n + 8); } else if (lente > 8 && n > 24) { lente = 0; tetto = Math.max(24, Math.round(n * 0.75)); uni.uN.value = tetto; }
     };
@@ -75,9 +75,11 @@
     return o;
   }
   function telefono() { return Math.min(g.innerWidth || 1000, g.screen ? g.screen.width : 1000) < 700; }
-  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: 48 }, uPos: { value: new T.Color(0.20, 0.60, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
-  function si(T) { try { var c = g.document.createElement('canvas').getContext('webgl2'); if (!c) return false; var e = c.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); return !!T.DataTexture3D; } catch (e2) { return false; } }
-  var puo = null; function disponibile(T) { if (puo === null) puo = si(T); return puo; }
+  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: telefono() ? 36 : 48 }, uPos: { value: new T.Color(0.20, 0.60, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
+  function si(T) { try { var c = g.document.createElement('canvas').getContext('webgl2'); if (!c) return false; var e = c.getExtension('WEBGL_lose_context'), i = c.getExtension('WEBGL_debug_renderer_info');
+      /* senza una scheda grafica vera un solo fotogramma può durare venti secondi: lì resta il disegno leggero di prima */
+      if (i && /swiftshader|llvmpipe|software/i.test(c.getParameter(i.UNMASKED_RENDERER_WEBGL))) lentaScheda = true; if (e) e.loseContext(); return !!T.DataTexture3D; } catch (e2) { return false; } }
+  var puo = null, lentaScheda = false; function disponibile(T) { if (puo === null) puo = si(T); return puo && (!lentaScheda || !!g.BSI_SCENA_PIENA || !!g.BSINubeVolume.piena); }
 
   /* numero in mezza precisione (16 bit) */
   var F1 = new Float32Array(1), U1 = new Uint32Array(F1.buffer);
@@ -104,5 +106,5 @@
     V.forEach(function (q, i) { D[i * 4] = 255 * Math.min(1, q[1]); D[i * 4 + 1] = 255 * Math.min(1, q[2]); D[i * 4 + 2] = 255 * Math.min(1, q[3]); D[i * 4 + 3] = 255 * Math.sqrt(q[0] / max); });
     var x = new T.DataTexture(D, N, 1, T.RGBAFormat); x.minFilter = x.magFilter = T.LinearFilter; x.needsUpdate = true; var u = comuni(T, opz.R, opz); u.uT.value = x; return maglia(T, opz.R, u, true);
   }
-  g.BSINubeVolume = { nube: nube, atomo: atomo, disponibile: disponibile };
+  g.BSINubeVolume = { nube: nube, atomo: atomo, disponibile: disponibile, attrezzi: { mezzo: mezzo, quota: quota } };
 })(typeof window !== 'undefined' ? window : globalThis);
