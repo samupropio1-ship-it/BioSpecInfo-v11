@@ -27,6 +27,25 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
   mondo oceano, pianeta errante, sistemi veri. Stanno anche in Stelle, Nubi, Galassie, Esopianeti e Sistema solare.
 - **I 48 pulsanti sono raccolti in cinque famiglie**, così sul telefono la scena resta visibile. La ricerca guarda in tutte.
 
+### 🫴 Un universo in tasca
+- **Astrochimica 3D PRO, nuova scheda «Universo in tasca»**: tutte le scene vere dell'app in ordine di grandezza, dal nucleo alla rete delle galassie, con la fotografia di ognuna (`img/vere/`, scattate dalle scene stesse).
+- **Ogni corpo porta alla sua scena** (`bsi-ponte-astri.js`): catalogo (873 corpi su 889), galleria dei telescopi, nebulose, esploratore, comete, corpi estremi, fenomeni. Il pulsante dice se è proprio quel corpo
+  o «un corpo di questo tipo». Restano senza scena gli ammassi aperti e pochi altri.
+- **Quattro nebulose nuove** (`bsi-corpi-nebulose.js`): planetaria in cinque forme (Anello, Elica, Clessidra, Farfalla, Occhio di Gatto) con i colori in ordine di ionizzazione, regione di idrogeno ionizzato con il raggio di
+  Strömgren, riflessione, Testa di Cavallo anche all'infrarosso. Forme modellate a mano, filamenti di rumore.
+- **Lab Quantistico, Simulazioni, Chimica Organica e PRO Hub** hanno accanto a ogni argomento le schede delle scene vere (`bsi-ponte-menu.js`, `bsi-ponte-dentro.js`); i vecchi disegni piatti restano ripiegati, con i loro comandi.
+
+### 🌊 L'onda di un elettrone, calcolata mentre la guardi
+- **`bsi-quanti-dal-vero.js`**: equazione di Schrödinger in due dimensioni, passo per passo: effetto tunnel, due fenditure, scatola, oscillatore, recinto di atomi. Il passaggio attraverso la barriera è confrontato con la
+  teoria (scarto sotto il 12%), la probabilità totale resta 1. L'aspetto liquido è disegnato e l'altezza è compressa.
+
+### 🔄 Conformazioni dal vero
+- **Etano, butano, cicloesano, metilcicloesano** (`bsi-conformazioni.js`, `tools/genera-conformazioni.py`): il movimento segue il cammino di minima energia MMFF94, con la curva dell'energia accanto e il confronto con le misure.
+
+### 🩹 Errori corretti nel PRO Hub
+- Energia della particella nella scatola dieci volte troppo piccola; funzione di partizione (rotazione, simmetria, acqua, entropia); parabola e funzioni dell'oscillatore non in scala; asse di Arrhenius; temperatura di
+  inversione mostrata anche quando non esiste; curve invisibili per colori non validi. Ora un banco confronta le entropie con le tabelle.
+
 ## [bsi-v366] — 2026-12-31
 
 ### 🛠️ Trovati dalla batteria
