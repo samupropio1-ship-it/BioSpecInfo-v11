@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v364] — 2026-12-31
+
+### 🪐 Mondi, galassie e molecole veri; un universo in cui volare
+- **🌍 Mondi dal vero** (Sistema solare): Sole, pianeti, lune, Cerere e Vesta — 34 corpi — dalle mappe delle sonde, con crateri che fanno ombra, aria calcolata lungo il
+  raggio di luce, nubi e luci delle città sulla Terra, venti di Giove, anelli di Saturno con la loro ombra. Densità, gravità e velocità di fuga si calcolano sotto.
+- **Il cielo è quello vero**: stelle del catalogo Hipparcos al loro posto e con il loro colore, e la Via Lattea, dietro le scene di astronomia. Gli stessi mondi e lo stesso Sole
+  entrano in Viaggio, eliosfera, telo di gomma, scale dell'universo, aurora, GPS, pulsar, stelle in sezione, spaccati e nella Terra di Spectra.
+- **🚀 Vola nell'universo** (Universo vivo): undici oggetti attorno alla Terra, ognuno porta di una sezione. Si tocca, ci si vola dentro, si entra.
+- **🎻 Ogni valle è un moto** (Rotazioni e vibrazioni): si tocca una banda dello spettro infrarosso e la molecola vibra come dice il calcolo quantistico (B3LYP/6-31G(d)); i legami che si muovono si
+  accendono del colore della banda. Per cinque molecole il confronto con le frequenze misurate.
+- **Molecole**: sfere e legami lucidi disegnati pixel per pixel, con le lettere degli elementi, in tutti i visori e in Spectra.
+- **Galassie** con braccia, polvere che assorbe e nodi di idrogeno; negli scontri le stesse regole vestono le particelle calcolate. Pilastri della Creazione più fini.
+- **Esopianeti**: mondi di oceano, roccia, lava, ghiaccio e gas al posto delle palline, con il tasto «Avvicinati al pianeta». L'aspetto è un'ipotesi: nessuno li ha mai visti così.
+- Limiti: le zone mai fotografate (sud di Plutone e Caronte, nord di Tritone) restano lisce; atmosfere circa tre volte più spesse del vero, rilievo lunare esagerato quattro volte, venti accelerati;
+  il Sole è calcolato, con granuli e protuberanze ingranditi; vibrazioni di una molecola isolata, ampiezze esagerate e rallentate; nel volo distanze e grandezze non sono in scala.
+
+---
 ## [bsi-v363] — 2026-12-31
 
 ### 🔬 Spectra e le scene 3D: materia vera, forme misurate

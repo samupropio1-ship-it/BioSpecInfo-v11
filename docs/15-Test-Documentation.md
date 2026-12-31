@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**169 banchi**, raggruppati per ciò che dimostrano.
+**170 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -369,6 +369,8 @@ controlli già presenti prima della v238.
 **`test_spectra_sezioni` (v360).** Trenta leggi coi numeri: energia del doppio pendolo, magnetizzazione di Ising contro Onsager, minimi e sella di Müller–Brown, dieci zeri di ζ, 367 primi, isometria catenoide–elicoide, gruppo di una curva ellittica, lente, transito, cicloide, Bateman, ⟨r²⟩ = 6Dt, equilibrio, SVD. Poi le 244 sezioni: tutte hanno lo spettacolo, ogni voce si riconosce, almeno due forme; sul telefono tasto, avanti, pausa, cinque voli, chiusura.
 
 **`test_spectra_diventa` (v359).** Spectra diventa ciò che gli si chiede: 34 richieste IT/EN al tipo giusto, frasi lunghe e testi rotti; formule brute contro ChEMBL, gusci, primi vicini, inclinazione dei pianeti, periodi di Keplero, legami i → i+4, altezza della superficie contro la formula; ogni elemento, cristallo, costellazione, pianeta e simulazione 3D diventa particelle con coordinate finite; chiusura senza residui. Non giudica quanto la forma sia riconoscibile a occhio.
+
+**`test_dalvero` (v364).** Mondi, molecole, spettro, galassie e volo: per ogni molecola 3N − 6 modi, reali, ortogonali e senza traslazione; frequenze contro le misure (scarto medio sotto il 5 %); la CO₂ simmetrica non assorbe; gravità di Terra, Giove e Luna; undici porte che aprono sezioni vere; sei scene su telefono non vuote, con i cursori agli estremi e senza errori di shader.
 
 **`test_vive3d` (v358).** Teoria e calcoli delle scene: il conto a mano contro il motore con i cursori agli estremi e a caso, nelle due lingue; teoria e calcolo di ogni scoperta dei maestri; ogni scena 3D si monta, disegna, si muove e si spegne; il volume del globulo rosso misurato sulla maglia contro i 94 µm³ di Evans e Fung; tasto «Dal vero» sul telefono.
 

@@ -119,6 +119,8 @@ const vicino = (a, b, e) => Math.abs(a - b) <= (e || 1e-9);
     let e = pan()[1]._bl; for (let i = 0; i < 80 && !e.pronto; i++) await P(200);
     e.imposta({ tipo: 'competitivo', I: 3, logS: 0 }); e.S.box.scrollIntoView({ block: 'center' }); await P(22000);
     o.enz = { px: pix(e.S), graf: vivo(e.S.box.querySelector('.bsiBL-vivo')), formula: e.ultimo.formula, misurata: e.ultimo.misurata, prodotti: e.ultimo.prodotti };
+    /* v364: 600 s di tempo simulato, media di 30 finestre da 20 s. A tempo reale una macchina lenta contava 4 eventi, e il caso da solo superava il margine */
+    { const giri = e.S.fotogrammi.slice(); let so = 0; e.imposta({ tipo: 'competitivo', I: 3, logS: 0 }); for (let k = 0; k < 31; k++) { for (let i = 0; i < 400; i++) giri.forEach(f => f(0.05)); if (k) so += e.ultimo.misurata; } o.enz.misurata = so / 30; o.enz.prodotti = e.ultimo.prodotti; o.enz.formula = e.ultimo.formula; }
     e.imposta({ grafico: 'lb' }); await P(300); o.enz.lb = vivo(e.S.box.querySelector('.bsiBL-vivo'));
     /* vie */
     document.querySelectorAll('#sbiolab3d .bsiFX-schede button')[2].click(); await P(300);
@@ -142,8 +144,8 @@ const vicino = (a, b, e) => Math.abs(a - b) <= (e || 1e-9);
   vero('ATP sintasi: in 30 s il rotore gira (' + r.atp.giri.toFixed(2) + ' giri) e i contatori seguono l\'angolo (' + r.atp.h + ' H⁺, ' + r.atp.atp + ' ATP: ≈ 8 e 3 per giro)', r.atp.gira && Math.abs(r.atp.h - 8 * r.atp.giri) <= 1.01 && Math.abs(r.atp.atp - 3 * r.atp.giri) <= 1.01);
   vero('le tre β in tre stati diversi (' + r.atp.stati + ')', r.atp.stati.split('').sort().join('') === 'LOT');
   vero('con l\'oligomicina il rotore si ferma', r.atp.fermo);
-  vero('enzimi: disegnano (' + r.enz.px + ' px), grafici MM e LB vivi (' + r.enz.graf + ', ' + r.enz.lb + '), ' + r.enz.prodotti + ' prodotti contati', r.enz.px > 300 && r.enz.graf > 20 && r.enz.lb > 10 && r.enz.prodotti > 5);
-  vero('enzimi: la velocità contata (' + r.enz.misurata.toFixed(2) + ') torna con la formula (' + r.enz.formula.toFixed(2) + ') entro 0,1', Math.abs(r.enz.misurata - r.enz.formula) < 0.1);
+  vero('enzimi: disegnano (' + r.enz.px + ' px), grafici MM e LB vivi (' + r.enz.graf + ', ' + r.enz.lb + '), ' + r.enz.prodotti + ' prodotti contati', r.enz.px > 300 && r.enz.graf > 20 && r.enz.lb > 10 && r.enz.prodotti > 500);
+  vero('enzimi: la velocità contata (' + r.enz.misurata.toFixed(2) + ') torna con la formula (' + r.enz.formula.toFixed(2) + ') entro 0,05', Math.abs(r.enz.misurata - r.enz.formula) < 0.05);
   r.vie.forEach(v => vero(v.id + ': disegna (' + v.px + ' px), grafico vivo (' + v.g + '), ispettore del passo, arriva in fondo col conto giusto', v.px > 80 && v.g > 10 && v.isp > 80 && v.fine && v.conto));
   vero('teoria: 12 capitoli, risposta all\'orale, ' + r.teoria.nonDire + ' «non dire» nel cap. 6, quiz con ' + r.teoria.quiz + ' risposte, C8 = 50 ATP', r.teoria.capitoli === 12 && r.teoria.orale && r.teoria.nonDire === 3 && r.teoria.quiz >= 2 && r.teoria.c8);
   vero('lo strumento di Spectra apre la via chiesta (' + r.strumento + ')', /Krebs/.test(r.strumento || ''));

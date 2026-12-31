@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**169 benches**, grouped by what they demonstrate.
+**170 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -355,6 +355,8 @@ existed before v238.
 **`test_spectra_sezioni` (v360).** Thirty laws by the numbers: double-pendulum energy, Ising magnetisation against Onsager, Müller–Brown minima and saddle, ten zeros of ζ, 367 primes, catenoid–helicoid isometry, an elliptic-curve group, lens, transit, cycloid, Bateman, ⟨r²⟩ = 6Dt, equilibrium, SVD. Then the 244 sections: each has its show, every entry is recognised, at least two shapes; on a phone the button, next, pause, five flights, closing.
 
 **`test_spectra_diventa` (v359).** Spectra becomes what is asked: 34 IT/EN requests to the right type, long sentences and broken texts; molecular formulas against ChEMBL, shells, nearest neighbours, planetary tilt, Kepler periods, i → i+4 bonds, surface height against the formula; every element, crystal, constellation, planet and 3D simulation becomes particles with finite coordinates; closing leaves nothing behind. It does not judge how recognisable a shape is by eye.
+
+**`test_dalvero` (v364).** Worlds, molecules, spectrum, galaxies and flight: for each molecule 3N − 6 modes, real, orthogonal and free of translation; frequencies against measurements (mean deviation below 5%); symmetric CO₂ does not absorb; gravity of Earth, Jupiter and Moon; eleven doors opening real sections; six scenes on a phone, non-empty, with sliders at their extremes and no shader errors.
 
 **`test_vive3d` (v358).** Theory and calculations of the scenes: the hand calculation against the engine with sliders at their extremes and at random, in both languages; theory and calculation for every masters' discovery; every 3D scene mounts, draws, moves and switches off; the red-cell volume measured on the mesh against the 94 µm³ of Evans and Fung; the “Realistic” button on a phone.
 
