@@ -17,8 +17,8 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
-  var NMAX = 72, COLORI = { H: 0xcfc9bc, C: 0x24262a, N: 0x1f3c94, O: 0x931a12, F: 0x8fc46a, Cl: 0x3a8f42, Br: 0x7a2f18, I: 0x5c2480, S: 0xd0a21c, P: 0xc8691c, B: 0xd59a90, Si: 0xa88f6c, Na: 0x7a55b8, K: 0x643a9c, Mg: 0x5b9150, Ca: 0x5a9550, Fe: 0xa8552a, Cu: 0xb87440, Zn: 0x7c82a6, Li: 0x9358bc, Al: 0xa8a2a6, Pd: 0x3b7f90, Pt: 0xb8b8c4, Se: 0xc08420, Mn: 0x8a70b0, Co: 0xc87a8e, Ni: 0x5aa84a, Cr: 0x7684b0, Xe: 0x2f7f92, Me: 0x3a3d43, E: 0x18e6cc },
-    RAGGI = { H: 0.23, C: 0.36, N: 0.355, O: 0.35, F: 0.33, Cl: 0.45, Br: 0.49, I: 0.55, S: 0.45, P: 0.45, B: 0.38, Si: 0.48, Me: 0.46, Cr: 0.52, Pd: 0.55, Xe: 0.52, E: 0 };
+  var NMAX = 72, COLORI = { H: 0xcfc9bc, C: 0x24262a, N: 0x1f3c94, O: 0x931a12, F: 0x8fc46a, Cl: 0x3a8f42, Br: 0x7a2f18, I: 0x5c2480, S: 0xd0a21c, P: 0xc8691c, B: 0xd59a90, Si: 0xa88f6c, Na: 0x7a55b8, K: 0x643a9c, Mg: 0x5b9150, Ca: 0x5a9550, Fe: 0xa8552a, Cu: 0xb87440, Zn: 0x7c82a6, Li: 0x9358bc, Al: 0xa8a2a6, Pd: 0x3b7f90, Pt: 0xb8b8c4, Se: 0xc08420, Mn: 0x8a70b0, Co: 0xc87a8e, Ni: 0x5aa84a, Cr: 0x7684b0, Xe: 0x2f7f92, Ir: 0x3f6f9a, Ag: 0xb4bac2, Me: 0x3a3d43, E: 0x18e6cc },
+    RAGGI = { H: 0.23, C: 0.36, N: 0.355, O: 0.35, F: 0.33, Cl: 0.45, Br: 0.49, I: 0.55, S: 0.45, P: 0.45, B: 0.38, Si: 0.48, Me: 0.46, Cr: 0.52, Pd: 0.55, Xe: 0.52, Ir: 0.55, Ag: 0.56, Fe: 0.52, Mn: 0.53, Ni: 0.52, E: 0 };
   /* la nube: raggi di Bondi (1964) in ångström e prima energia di ionizzazione in hartree (valori NIST arrotondati) */
   var NUBE = { H: [1.20, 0.500], C: [1.70, 0.414], N: [1.55, 0.534], O: [1.52, 0.500], F: [1.47, 0.640], Cl: [1.75, 0.477], Br: [1.85, 0.434], I: [1.98, 0.384], S: [1.80, 0.381], P: [1.80, 0.385], Si: [2.10, 0.300], B: [1.92, 0.305], Xe: [2.16, 0.446], Me: [2.00, 0.414], E: [1.25, 0.40] }, ISO0 = 0.002, ISO = 0.012;
   /* lontano dal nucleo ρ cala come exp(−2·√(2I)·r): da qui la rapidità, per ångström */
