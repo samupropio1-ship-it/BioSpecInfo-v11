@@ -18,9 +18,13 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Macchina del tempo di Thorne**: dentro ogni bocca il cielo dell'altra parte, deviato con la formula esatta della metrica di Ellis, φ = 2β K(β) (confrontata con l'integrale numerico). Cieli, colori e tubo disegnati.
 
 ### ✨ Astrochimica 3D PRO: una sola versione per argomento
-- **Venti corpi di «Cosmo 3D» aprono la scena vera della loro sezione** (`bsi-ponte-astro.js`): buco nero di Kerr al posto di Gargantua, quasar, wormhole, Sistema solare alla data, Io fra i mondi
-  dal vero, esopianeti, quattro galassie, tipi di Hubble, collisione, lente, rete cosmica, Pilastri, supernova, pulsar, kilonova, Cefeide, nane brune e bianche, distruzione mareale, palmo.
-  I testi del modulo restano; gli altri 28 corpi restano come prima. Se il modulo è aperto da solo, fuori dall'app, usa le sue scene di sempre.
+- **Quarantasette dei 48 corpi di «Cosmo 3D» aprono la scena vera della loro sezione** (`bsi-ponte-astro.js`): buco nero di Kerr al posto di Gargantua, quasar, wormhole, Sistema solare alla data, Io fra i mondi
+  dal vero, Plutone, esopianeti, quattro galassie, tipi di Hubble, collisione, lente, rete cosmica, Pilastri, supernova, pulsar, kilonova, Cefeide, nane brune e bianche, distruzione mareale, palmo.
+  I testi del modulo restano; «Mappa Universo» resta com'era perché è un catalogo da toccare. Se il modulo è aperto da solo, fuori dall'app, usa le sue scene di sempre.
+- **Ventiquattro corpi nuovi calcolati raggio per raggio** (`bsi-corpi-motore.js`, `-stelle`, `-nubi`, `-mondi`), ognuno con comandi, conti, teoria, voce, domanda e fonti: magnetar, Wolf-Rayet,
+  binaria a raggi X (potenziale di Roche e traiettoria del gas), SS 433 (getti in precessione), Betelgeuse, RR Lyrae, Thorne–Żytkow, stella di quark, lampo radio, blazar (la luce cambia con l'angolo),
+  nube molecolare, Herbig–Haro, Granchio, HL Tauri (solchi misurati da ALMA), Fomalhaut, bolle di Fermi, cometa, ammasso globulare, buco nero intermedio, Giove caldo, mondo di lava,
+  mondo oceano, pianeta errante, sistemi veri. Stanno anche in Stelle, Nubi, Galassie, Esopianeti e Sistema solare.
 - **I 48 pulsanti sono raccolti in cinque famiglie**, così sul telefono la scena resta visibile. La ricerca guarda in tutte.
 
 ## [bsi-v366] — 2026-12-31
