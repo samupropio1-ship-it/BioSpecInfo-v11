@@ -129,7 +129,7 @@
   function scena3D(dx, pronto) {
     var L3 = globale.BSILab3D, attesa = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); dx.appendChild(attesa);
     if (!L3) { attesa.textContent = t('Il motore 3D non è disponibile in questa pagina.', 'The 3D engine is not available on this page.'); return; }
-    L3.stile(); L3.caricaThree().then(function () { attesa.remove(); var S = new L3.Scena(dx, 0.78); dx.insertBefore(S.box, dx.firstChild); setTimeout(function () { pronto(S, globale.THREE); }, 0); }).catch(function (e) { attesa.textContent = '⚠ ' + e.message; });
+    L3.stile(); L3.caricaThree().then(function () { attesa.remove(); var S = new L3.Scena(dx, 0.78); dx.insertBefore(S.box, dx.firstChild); S.ren.setClearColor(0x03050b, 1); setTimeout(function () { pronto(S, globale.THREE); }, 0); }).catch(function (e) { attesa.textContent = '⚠ ' + e.message; });
   }
   function telefono() { return Math.min(globale.innerWidth || 1000, globale.screen ? globale.screen.width : 1000) < 700; }
   /** Controlli n, l, m, forma, Z: chiama cambia(o) a ogni modifica. */
@@ -146,6 +146,7 @@
     return { aggiorna: function () { sn.value = String(o.n); opzioniL(); sf.value = o.reale ? 'r' : 'c'; } };
   }
 
+  var PUNTINO = null; function puntino(T) { if (PUNTINO) return PUNTINO; var c = globale.document.createElement('canvas'); c.width = c.height = 32; var q = c.getContext('2d'), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(0.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 32, 32); return PUNTINO = new T.CanvasTexture(c); }
   function schedaOrbitale(div) {
     var g = griglia(div), o = { n: 3, l: 2, m: 0, reale: true, Z: 1 }, S = null, T = null, gruppo = null, fase = 0, mostra = { superficie: true, nuvola: true, nodi: true, taglio: false, corrente: true };
     selettore(g.pan, o, function () { ricostruisci(); });
@@ -172,7 +173,10 @@
       /* la soglia al 90 % dalla griglia */
       var vals = new Float32Array((N + 1) * (N + 1) * (N + 1)), k = 0; for (var a = 0; a <= N; a++) for (var b = 0; b <= N; b++) for (var c = 0; c <= N; c++) vals[k++] = campo(-L + c * h, -L + b * h, -L + a * h);
       var c90 = soglia(vals, h * h * h, 0.9);
-      if (mostra.superficie) {
+      /* v365: la nube come volume di luce, con il velo di vetro al 90 % */
+      var NV = globale.BSINubeVolume, vol = NV && (mostra.superficie || mostra.nuvola) ? NV.nube(T, { L: L, psi: function (x, y, z) { return psi(o, x, y, z); }, soglia: c90, reale: o.reale, velo: mostra.superficie ? 1 : 0, taglio: mostra.taglio, forza: mostra.nuvola ? 1 : 0.35 }) : null;
+      if (vol) { gruppo.add(vol); vol.userData.colora = function (f) { if (!o.reale) vol.userData.uni.uFase.value = f / (2 * PI); }; vol.userData.colora(fase); gruppo.userData.superficie = vol; }
+      if (mostra.superficie && !vol) {
         var tri = isosuperficie(campo, L, N, c90), pos = new Float32Array(tri.length * 9), col = new Float32Array(tri.length * 9), ps = [];
         tri.forEach(function (T3, i) { T3.forEach(function (p, j) { pos.set(p, i * 9 + j * 3); ps.push(p); }); });
         var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -183,15 +187,15 @@
         mesh.userData.colora(fase); gruppo.userData.superficie = mesh;
       }
       if (mostra.nuvola) {
-        var NP = telefono() ? 9000 : 22000, pts = campiona(o, NP, 11), pp = new Float32Array(NP * 3), cp = new Float32Array(NP * 3), pv = [];
+        var NP = vol ? 1400 : telefono() ? 9000 : 22000, pts = campiona(o, NP, 11), pp = new Float32Array(NP * 3), cp = new Float32Array(NP * 3), pv = [];
         pts.forEach(function (p, i) { pp.set(p, i * 3); pv.push(psi(o, p[0], p[1], p[2])); });
         var gp = new T.BufferGeometry(); gp.setAttribute('position', new T.BufferAttribute(pp, 3)); gp.setAttribute('color', new T.BufferAttribute(cp, 3));
-        var pm = new T.Points(gp, new T.PointsMaterial({ size: L * 0.012, vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false, blending: T.AdditiveBlending }));
+        var pm = new T.Points(gp, new T.PointsMaterial({ size: L * (vol ? 0.017 : 0.012), map: vol ? puntino(T) : null, vertexColors: true, transparent: true, opacity: vol ? 0.55 : 0.75, depthWrite: false, blending: T.AdditiveBlending }));
         pm.userData.colora = function (f) { for (var i = 0; i < pv.length; i++) { var cc = coloreFase(pv[i].re, pv[i].im, !o.reale, f); cp[i * 3] = cc[0] * 0.8; cp[i * 3 + 1] = cc[1] * 0.8; cp[i * 3 + 2] = cc[2] * 0.8; } gp.attributes.color.needsUpdate = true; };
         pm.userData.colora(fase); pm.userData.punti = pts; gruppo.add(pm); gruppo.userData.nuvola = pm;
       }
-      if (mostra.nodi) radialeInfo(o.n, o.l, o.Z).nodiRadiali.forEach(function (rn) { var sf = new T.Mesh(new T.SphereGeometry(rn, 40, 24), new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.16 })); gruppo.add(sf); });
-      if (mostra.taglio) {
+      if (mostra.nodi) radialeInfo(o.n, o.l, o.Z).nodiRadiali.forEach(function (rn) { var sf = new T.Mesh(new T.SphereGeometry(rn, 40, 24), new T.MeshBasicMaterial({ color: 0xffffff, wireframe: !vol, transparent: true, depthWrite: false, opacity: vol ? 0.05 : 0.16 })); gruppo.add(sf); });
+      if (mostra.taglio && !vol) {
         var R = 220, cv = globale.document.createElement('canvas'); cv.width = R; cv.height = R; var q = cv.getContext('2d'), im = q.createImageData(R, R), max = 0, buf = [];
         for (var yy = 0; yy < R; yy++) for (var xx = 0; xx < R; xx++) { var X = -L + 2 * L * xx / (R - 1), Zz = L - 2 * L * yy / (R - 1), p2 = psi(o, X, 0, Zz); buf.push(p2); max = Math.max(max, p2.re * p2.re + p2.im * p2.im); }
         buf.forEach(function (p2, i) { var d = Math.pow((p2.re * p2.re + p2.im * p2.im) / max, 0.45), cc = coloreFase(p2.re, p2.im, !o.reale, fase); im.data[i * 4] = 255 * cc[0] * d; im.data[i * 4 + 1] = 255 * cc[1] * d; im.data[i * 4 + 2] = 255 * cc[2] * d; im.data[i * 4 + 3] = 235; });
@@ -204,7 +208,7 @@
       if (mostra.corrente && !o.reale && o.m !== 0) {
         var NT = 260, pt = campiona(o, NT, 29), tp = new Float32Array(NT * 3), st = pt.map(function (p) { var rr = Math.sqrt(p[0] * p[0] + p[1] * p[1]); return { rho: rr, z: p[2], ph: Math.atan2(p[1], p[0]), r: Math.sqrt(rr * rr + p[2] * p[2]) }; });
         var gt = new T.BufferGeometry(); gt.setAttribute('position', new T.BufferAttribute(tp, 3));
-        traccianti = new T.Points(gt, new T.PointsMaterial({ size: L * 0.035, color: 0xffffff, transparent: true, opacity: 0.95 }));
+        traccianti = new T.Points(gt, new T.PointsMaterial({ size: L * 0.045, map: puntino(T), depthWrite: false, color: 0xffffff, transparent: true, opacity: 0.95 }));
         traccianti.userData.muovi = function (dt) { st.forEach(function (s, i) { var w = o.m / Math.max(0.25, s.rho * s.rho); s.ph += w * dt * 0.6; tp[i * 3] = s.rho * Math.cos(s.ph); tp[i * 3 + 1] = s.rho * Math.sin(s.ph); tp[i * 3 + 2] = s.z; }); gt.attributes.position.needsUpdate = true; };
         traccianti.userData.muovi(0); gruppo.add(traccianti);
       }
@@ -307,11 +311,14 @@
       if (!S) return;
       S.pulisci(); var Lb = R / 2 + 4, N = telefono() ? 34 : 46, h = 2 * Lb / N, campo = function (x, y, z) { var v = h2piu(R, legante, x, y, z); return v * v; };
       var vals = new Float32Array((N + 1) * (N + 1) * (N + 1)), k = 0; for (var aa = 0; aa <= N; aa++) for (var bb = 0; bb <= N; bb++) for (var cc = 0; cc <= N; cc++) vals[k++] = campo(-Lb + cc * h, -Lb + bb * h, -Lb + aa * h);
-      var tri = isosuperficie(campo, Lb, N, soglia(vals, h * h * h, 0.9)), pos = new Float32Array(tri.length * 9), col = new Float32Array(tri.length * 9);
+      var s90 = soglia(vals, h * h * h, 0.9), NV = globale.BSINubeVolume, vol = NV && NV.nube(T, { L: Lb, soglia: s90, psi: function (x, y, z) { return h2piu(R, legante, x, y, z); } });
+      if (vol) S.aggiungi(vol); else {
+      var tri = isosuperficie(campo, Lb, N, s90), pos = new Float32Array(tri.length * 9), col = new Float32Array(tri.length * 9);
       tri.forEach(function (T3, i) { T3.forEach(function (p, j) { pos.set(p, i * 9 + j * 3); var v = h2piu(R, legante, p[0], p[1], p[2]), cl = v >= 0 ? POS : NEG; col.set(cl, i * 9 + j * 3); }); });
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
       S.aggiungi(new T.Mesh(geo, new T.MeshPhongMaterial({ vertexColors: true, transparent: true, opacity: 0.7, side: T.DoubleSide, depthWrite: false })));
-      [R / 2, -R / 2].forEach(function (z) { var nu = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff })); nu.position.set(0, 0, z); S.aggiungi(nu); });
+      }
+      [R / 2, -R / 2].forEach(function (z) { var nu = new T.Mesh(new T.SphereGeometry(vol ? 0.06 : 0.12, 24, 16), new T.MeshBasicMaterial({ color: 0xfff1d8, transparent: true })); nu.renderOrder = 5; nu.position.set(0, 0, z); S.aggiungi(nu); });
       S.aggiungi(new T.AmbientLight(0xffffff, 0.55)); var dl = new T.DirectionalLight(0xffffff, 0.7); dl.position.set(4, -4, 6); S.aggiungi(dl);
       S.inquadra(Lb * 3, 0.5, 1.2); S.didascalia.textContent = 'H₂⁺ · ' + (legante ? 'σg' : 'σu*') + ' · R = ' + R.toFixed(2).replace('.', ',') + ' a₀ · ' + t('isosuperficie al 90 %', '90 % isosurface');
     }
