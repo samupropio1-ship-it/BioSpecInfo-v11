@@ -197,9 +197,10 @@ const GEOMETRIE = [
   /* ── §5 · I comandi sono pulsanti veri, con un nome ─────────────────── */
   console.log('\n── I comandi ──');
   att('la barra dei comandi compare accanto alla tela', true, nascita.barraEsiste);
-  att('ha tre pulsanti', 3, nascita.bottoni.length);
+  /* v365: formazione, angoli e filmato, più i due della resa dal vero */
+  att('ha cinque pulsanti', 5, nascita.bottoni.length);
   /* non vacuo: si pretende che i pulsanti ci siano E che ognuno abbia un nome */
-  att('ognuno ha un nome accessibile', '3 pulsanti, 0 senza nome',
+  att('ognuno ha un nome accessibile', '5 pulsanti, 0 senza nome',
       nascita.bottoni.length + ' pulsanti, ' +
       nascita.bottoni.filter(x => !x.aria || x.aria.length < 8).length + ' senza nome');
   nascita.bottoni.forEach(x => console.log('      · ' + x.testo + '  [' + x.aria + ']'));
