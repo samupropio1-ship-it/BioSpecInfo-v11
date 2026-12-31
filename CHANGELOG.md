@@ -35,6 +35,14 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
   Strömgren, riflessione, Testa di Cavallo anche all'infrarosso. Forme modellate a mano, filamenti di rumore.
 - **Lab Quantistico, Simulazioni, Chimica Organica e PRO Hub** hanno accanto a ogni argomento le schede delle scene vere (`bsi-ponte-menu.js`, `bsi-ponte-dentro.js`); i vecchi disegni piatti restano ripiegati, con i loro comandi.
 
+### 🌀 Attraversare un wormhole
+- **`bsi-corpi-wormhole.js`**: ogni raggio di luce è una geodetica della metrica di Ellis, con gola lunga a piacere; si passa dall'altra parte e, voltandosi, si rivede il proprio cielo nella bocca. La deviazione coincide
+  con la formula esatta 2K(b/h) entro 4·10⁻⁶ rad. I due cieli sono disegnati; il wormhole resta un'ipotesi. In Astrochimica prende il posto del disegno a linee.
+
+### 🧫 La fluorescenza dal vero
+- **`bsi-corpi-luce.js`**, in Fotochimica, Lab Quantistico e Simulazioni: laser in una cuvetta da 1 cm con fluoresceina, rodamina 6G o chinino; assorbimento, filtro interno, spegnimento e l'impulso al rallentatore,
+  dai picosecondi ai nanosecondi. Costanti tipiche arrotondate, luminosità compressa.
+
 ### 🌊 L'onda di un elettrone, calcolata mentre la guardi
 - **`bsi-quanti-dal-vero.js`**: equazione di Schrödinger in due dimensioni, passo per passo: effetto tunnel, due fenditure, scatola, oscillatore, recinto di atomi. Il passaggio attraverso la barriera è confrontato con la
   teoria (scarto sotto il 12%), la probabilità totale resta 1. L'aspetto liquido è disegnato e l'altezza è compressa.

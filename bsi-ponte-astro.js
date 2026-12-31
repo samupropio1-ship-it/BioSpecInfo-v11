@@ -16,14 +16,14 @@
   /* scena del modulo → [sezione, inizio del nome della scheda, scenario dello spaccato] */
   var SP = ['sastrospaccato', 'Gli scenari'];
   var SCENE = {
-    blackhole: ['sastrobh', 'Buco nero rotante'], quasar: ['sastrobh', 'Nasce un quasar'], wormhole: ['sastrowh', 'Il wormhole'],
+    blackhole: ['sastrobh', 'Buco nero rotante'], quasar: ['sastrobh', 'Nasce un quasar'],
     solar: ['sastrosole', 'Sistema solare alla data'], iomoon: ['sastrosole', 'Mondi dal vero', null, 'io'], dwarfplanet: ['sastrosole', 'Mondi dal vero', null, 'plutone'], journey: ['suniverso', 'Vola nell’universo'], starlab: ['sastrostelle', 'Stella in sezione'], exo: ['sastroeso', 'Sistema e zona abitabile'],
     galaxy: ['sastrogal', 'Quattro galassie'], galaxies3d: ['sastrogal', 'Tipi di Hubble'], collision: ['sastrogal', 'Collisione'], map: ['suniverso', 'L’universo nel palmo'],
     einsteinring: ['sastrooscura', 'La lente gravitazionale'], cosmicweb: ['sastrooscura', 'La rete cosmica'], nebula: ['snubeism', 'Pilastri'],
     supernova: SP.concat('supernova'), pulsar: SP.concat('pulsar'), kilonova: SP.concat('kilonova'), cepheid: SP.concat('cefeide'), browndwarf: SP.concat('nanabruna'), whitedwarf: SP.concat('nanabianca'), tde: SP.concat('tde')
   };
   /* i corpi del motore «dal vero»: un pulsante, un corpo (bsi-corpi-*.js) */
-  var CO = g.BSICorpi, CASA = { sastrostelle: 'Stelle estreme', snubeism: 'Nubi, dischi', sastrogal: 'Blazar e bolle', sastroeso: 'Mondi lontani', sastrosole: 'La cometa', sfotosup: 'Fluorescenza dal vero' };
+  var CO = g.BSICorpi, CASA = { sastrostelle: 'Stelle estreme', snubeism: 'Nubi, dischi', sastrogal: 'Blazar e bolle', sastroeso: 'Mondi lontani', sastrosole: 'La cometa', sfotosup: 'Fluorescenza dal vero', sastrowh: 'Attraversa il wormhole' };
   if (CO) Object.keys(CO.CORPI).forEach(function (k) { SCENE[k] = [CO.CORPI[k].sez, CASA[CO.CORPI[k].sez], null, null, k]; });
   function nudo(s) { return String(s).replace(/[^\wÀ-ÿ’' ]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function scheda(n) { var v = SCENE[n]; if (!v) return null; var q = nudo(v[1]); return F.schede(v[0]).filter(function (x) { return nudo(x.nome[0]).indexOf(q) >= 0; })[0] || null; }

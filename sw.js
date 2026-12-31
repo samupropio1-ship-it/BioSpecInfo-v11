@@ -189,6 +189,7 @@ var PRECACHE = [
   './bsi-corpi-nubi.js',
   './bsi-corpi-nebulose.js',
   './bsi-corpi-luce.js',
+  './bsi-corpi-wormhole.js',
   './bsi-corpi-mondi.js',
   './bsi-ponte-astro.js',
   './bsi-quanti-dal-vero.js',
