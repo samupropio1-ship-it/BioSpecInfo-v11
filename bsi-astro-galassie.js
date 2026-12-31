@@ -502,7 +502,8 @@
     F.cursore(pan, ['Bracci m', 'Arms m'], 2, 4, 1, st.m, function (v) { st.m = v; costruisci(); });
     F.cursore(pan, ['Ω_p del disegno (km/s/kpc)', 'Pattern Ω_p (km/s/kpc)'], 10, 60, 1, st.Omp, function (v) { st.Omp = v; if (gal3) gal3.uniformi('uOmP', v * OM_MYR); scriviRis(); });
     var cEps = F.cursore(pan, ['Ampiezza dell’onda ε', 'Wave amplitude ε'], 0, 0.6, 0.02, st.eps, function (v) { if (Math.abs(v - st.eps) > 1e-9) { st.eps = v; costruisci(); } }, function (v) { return v.toFixed(2); });
-    casella(pan, ['Corsie di polvere', 'Dust lanes'], st.polv, function (v) { st.polv = v; if (gal3 && gal3.userData.polvere) gal3.userData.polvere.visible = v; S.sporca = true; });
+    casella(pan, ['Corsie di polvere', 'Dust lanes'], st.polv, function (v) { st.polv = v; if (gal3 && gal3.userData.polvere) gal3.userData.polvere.visible = v && !Q; vera(); S.sporca = true; });
+    casella(pan, ['Stelle del calcolo, una per una', 'Computed stars, one by one'], false, function (v) { st.punti = v; if (gal3) gal3.visible = v || !Q; S.sporca = true; S.avvia(); });
     var vista = F.el('div'); pan.appendChild(vista);
     F.bottone(vista, ['Di faccia', 'Face-on'], function () { S.inquadra(34, -1.2, 0.08); });
     F.bottone(vista, ['Di taglio', 'Edge-on'], function () { S.inquadra(34, -1.2, Math.PI / 2 - 0.02); });
@@ -519,6 +520,10 @@
       var r = risonanze(st.Omp, st.m, fv), f = function (x) { return x == null ? '—' : x.toFixed(1) + ' kpc'; };
       ris.innerHTML = t('Con la curva di rotazione del modello (v ≈ 220 km/s): corotazione R_CR = ', 'With the model rotation curve (v ≈ 220 km/s): corotation R_CR = ') + '<b>' + f(r.cr) + '</b>, ' + t('Lindblad interna ', 'inner Lindblad ') + f(r.ilr) + ', ' + t('esterna ', 'outer ') + f(r.olr) + '. ' + t('Periodo del disegno 2π/Ω_p = ', 'Pattern period 2π/Ω_p = ') + Math.round(2 * Math.PI / (st.Omp * OM_MYR)) + ' Myr.';
     }
+    /* v364: la galassia è un volume attraversato raggio per raggio (bsi-galassie-vere.js); le stelle del calcolo restano, sottili, davanti */
+    var V = globale.BSIGalVere, C = globale.BSICinema, Uv = V && C ? V.uniformi(T) : null, Q = Uv ? new C.Quadro(S, T, { frag: V.FR, uni: Uv, defines: { PASSI: 30 }, glow: 0.45, lim: [4, 90], passo: function (dt) { if (st.pausa) return false; Uv.uTe.value = st.t; Uv.uFa.value = st.Omp * OM_MYR * st.t; return true; } }) : null;
+    if (Q) { if (Q.lento) { Q.mat.defines.PASSI = 14; st.pausa = true; } else if (Q.tel) Q.mat.defines.PASSI = 22; fondo.visible = false; }
+    function vera() { if (Q) { V.tipo(Uv, parametriTipo(st.tipo), { m: st.m, eps: st.eps, polv: st.polv }); Uv.uTe.value = st.t; Uv.uFa.value = st.Omp * OM_MYR * st.t; Q.cambia(); } }
     function costruisci() {
       if (gal3) { S.radice.remove(gal3); gal3.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
       var P = parametriTipo(st.tipo);
@@ -527,10 +532,10 @@
       gal3 = galassia3D(T, gal, fv);
       gal3.uniformi('uOmP', st.Omp * OM_MYR); gal3.uniformi('uT', st.t); gal3.uniformi('uPx', pxScala(S));
       if (gal3.userData.polvere) gal3.userData.polvere.visible = st.polv;
-      S.aggiungi(gal3);
+      if (Q) { gal3.visible = !!st.punti; if (gal3.userData.polvere) gal3.userData.polvere.visible = false; } S.aggiungi(gal3); vera();
       info.innerHTML = descrizioneTipo(st.tipo);
       scriviRis();
-      S.didascalia.textContent = t('Galassia ' + st.tipo + ' — ', 'Galaxy ' + st.tipo + ' — ') + gal.stelle.n.toLocaleString() + t(' stelle', ' stars');
+      S.didascalia.textContent = t('Galassia ' + st.tipo + ' — ', 'Galaxy ' + st.tipo + ' — ') + (Q ? t('disco, gas, polvere e bulbo sommati lungo ogni raggio di luce', 'disc, gas, dust and bulge summed along every light ray') : gal.stelle.n.toLocaleString() + t(' stelle', ' stars'));
       grafico();
     }
     function grafico() {
@@ -645,7 +650,7 @@
   /* ─── scheda 3: la collisione ─────────────────────────────────────────── */
   function schedaCollisione(pan, S, destra) {
     var T = S.T, SC = 4;  /* unita' di scena per unita' di simulazione (10 kpc) */
-    var st = { preset: 'antenne', N: 3500, pausa: false, vel: 1 }, par = {};
+    var debole = (globale.innerWidth || 1000) < 700, st = { preset: 'antenne', N: globale.BSI_CINEMA_N ? Math.min(20000, globale.BSI_CINEMA_N) : debole ? 5000 : 10000, pausa: false, vel: 1 }, par = {};
     function carica(nome) { var q = PRESET[nome]; for (var k in q) par[k] = q[k]; }
     carica(st.preset);
     var info = nota(pan), cur = {};
@@ -654,7 +659,7 @@
     cur.q = F.cursore(pan, ['Pericentro (×10 kpc)', 'Pericentre (×10 kpc)'], 0.05, 3, 0.05, par.q, function (v) { par.q = v; ricominciaPoi(); }, function (v) { return v.toFixed(2); });
     cur.i1 = F.cursore(pan, ['Inclinazione disco 1 (°)', 'Disc 1 inclination (°)'], 0, 180, 5, par.i1, function (v) { par.i1 = v; ricominciaPoi(); });
     cur.i2 = F.cursore(pan, ['Inclinazione disco 2 (°)', 'Disc 2 inclination (°)'], 0, 180, 5, par.i2, function (v) { par.i2 = v; ricominciaPoi(); });
-    F.cursore(pan, ['Particelle (galassia 1)', 'Particles (galaxy 1)'], 1000, 6000, 500, st.N, function (v) { st.N = v; ricominciaPoi(); });
+    F.cursore(pan, ['Particelle (galassia 1)', 'Particles (galaxy 1)'], 1000, 20000, 500, st.N, function (v) { st.N = v; ricominciaPoi(); });
     F.bottone(pan, ['↺ Ricomincia', '↺ Restart'], function () { ricomincia(); });
     var ctl = controlliTempo(pan, st);
     nota(pan, t('N corpi <b>ristretto</b> (Toomre & Toomre 1972): i due nuclei (masse M₁, M₂, potenziale di Plummer Φ = −GM/√(r²+ε²)) si muovono su un’orbita parabolica e si attraggono; le stelle dei dischi sono particelle di prova che sentono solo i nuclei. È poco costoso (2 forze per particella invece di N) e già mostra la fisica delle maree: le forze differenziali ∝ GM d/r³ strappano dal lato vicino un <i>ponte</i> e dal lato lontano una <i>coda</i>. I dischi che ruotano nello stesso verso dell’orbita (inclinazione piccola, «progradi») risuonano con la marea e fanno code lunghissime come le Antenne; i retrogradi (≈ 180°) quasi non reagiscono; un urto frontale attraverso il disco lancia un’onda di densità ad anello (Ruota del Carro). Integratore leapfrog simplettico: l’energia dei nuclei oscilla ma non deriva. Unità: 10 kpc, 10¹¹ M☉, 47 Myr.',
@@ -662,9 +667,16 @@
     var cv = F.tela(destra, 0.38);
     S.sc.add(fondoStelle(T, 2500, 900, 5));
     var sim = null, punti = null, nuclei = [], scie = [], storia = { t: [], d: [], dE: [] }, tGraf = 0, tAtt = null;
+    /* v364: luce e polvere ordinate per profondità. Il moto resta quello calcolato, cambia solo il pennello:
+       un quarto delle particelle fa da polvere, alcune da nodi di stelle appena nate (scelte a caso) */
+    var V = globale.BSIGalVere, C = globale.BSICinema, vN = null, QC = V && C ? new C.Quadro(S, T, { frag: 'void main(){ gl_FragColor = vec4(0.); }', punti: true, glow: 0.6, lim: [6, 160] }) : null; if (QC) { QC.k = QC.lento ? 0.6 : 1; S.sc.children.forEach(function (o) { if (o.isPoints) o.visible = false; }); S.sc.add(V.fondo(T, 400)); }
+    function vesti(n) {
+      vN = V.nuvola(T, n + 2); var r = mulberry32(77), L = vN.luce, K = vN.come, f = 7000 / n, fs = Math.pow(f, 0.33); for (var i = 0; i < n; i++) { var x = sim.rag[i], u = r(), c, s, a = 0, k = 0, w = 1; if (u < 0.24) { a = 0.30 * Math.pow(f, 0.4); s = 0.75 + 0.5 * r(); c = [0.010, 0.005, 0.003]; k = 1; } else if (u < 0.44 && x > 0.18) { w = f * (0.3 + r()); c = u < 0.27 ? [1.5 * w, 0.14 * w, 0.36 * w] : [0.10 * w, 0.21 * w, 0.52 * w]; s = u < 0.27 ? 0.5 : 0.8; k = u < 0.32 ? 3 : 0; } else { /* le particelle di prova non pesano: la luce di ognuna segue il disco esponenziale */ w = f * (0.075 + 0.62 * Math.exp(-4.2 * x)); c = [w, w * (0.66 + 0.08 * x), w * (0.34 + 0.45 * x)]; s = 0.72 + 0.35 * x; } L.set(c, 3 * i); K.set([s * fs, a, k, r()], 4 * i); }
+      for (i = 0; i < 2; i++) { var m = i ? par.rapp : 1; L.set([2.3 * Math.sqrt(m), 1.45 * Math.sqrt(m), 0.70 * Math.sqrt(m)], 3 * (n + i)); K.set([6 * Math.cbrt(m), 0, 2, 0], 4 * (n + i)); } vN.pronta(); S.aggiungi(vN);
+    }
     function ricominciaPoi() { clearTimeout(tAtt); tAtt = setTimeout(ricomincia, 120); }
     function ricomincia() {
-      S.pulisci();
+      S.pulisci(); vN = null;
       sim = collisioneCrea({ rapp: par.rapp, q: par.q, i1: par.i1, w1: par.w1, i2: par.i2, w2: par.w2, N1: st.N, N2: st.preset === 'ruota' ? Math.round(st.N * 0.15) : undefined }, 4242);
       var n = sim.n, pos = new Float32Array(3 * n), col = new Float32Array(3 * n);
       for (var i = 0; i < n; i++) {
@@ -672,9 +684,11 @@
         col[3 * i] = c[0] * l; col[3 * i + 1] = c[1] * l; col[3 * i + 2] = c[2] * l;
       }
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
-      punti = new T.Points(g, new T.PointsMaterial({ size: 0.42, map: texBagliore(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-      punti.frustumCulled = false; S.aggiungi(punti);
-      nuclei = [sprite(T, 0xfff1c8, 3.2), sprite(T, 0xffd6a0, 3.2 * Math.sqrt(par.rapp))]; nuclei.forEach(function (s) { S.aggiungi(s); });
+      if (vN) { S.radice.remove(vN); vN.libera(); vN = null; }
+      if (QC) { vesti(n); punti = { geometry: { attributes: { position: { array: vN.p, set needsUpdate(x) { vN.pronta(1); } } } } }; g.dispose(); }
+      else { punti = new T.Points(g, new T.PointsMaterial({ size: 0.42, map: texBagliore(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+      punti.frustumCulled = false; S.aggiungi(punti); }
+      nuclei = [sprite(T, 0xfff1c8, 3.2), sprite(T, 0xffd6a0, 3.2 * Math.sqrt(par.rapp))]; nuclei.forEach(function (s) { S.aggiungi(s); s.visible = !QC; });
       scie = [0, 1].map(function (k) { var gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * 3000), 3)); gg.setDrawRange(0, 0); var L = new T.Line(gg, new T.LineBasicMaterial({ color: k ? 0xffb070 : 0x9fd7ff, transparent: true, opacity: 0.45 })); L.frustumCulled = false; S.aggiungi(L); return L; });
       storia = { t: [], d: [], dE: [] }; tGraf = 0;
       copia(); grafico();
@@ -686,7 +700,7 @@
       for (var i = 0, n3 = 3 * sim.n; i < n3; i++) a[i] = P[i] * SC;
       punti.geometry.attributes.position.needsUpdate = true;
       for (var g = 0; g < 2; g++) {
-        nuclei[g].position.set(sim.cm[3 * g] * SC, sim.cm[3 * g + 1] * SC, sim.cm[3 * g + 2] * SC);
+        nuclei[g].position.set(sim.cm[3 * g] * SC, sim.cm[3 * g + 1] * SC, sim.cm[3 * g + 2] * SC); if (vN) nuclei[g].position.toArray(vN.p, 3 * (sim.n + g));
         var L = scie[g], arr = L.geometry.attributes.position.array, nn = L.geometry.drawRange.count;
         if (nn < 3000 && (nn === 0 || Math.hypot(arr[3 * nn - 3] - nuclei[g].position.x, arr[3 * nn - 2] - nuclei[g].position.y, arr[3 * nn - 1] - nuclei[g].position.z) > 0.15)) {
           arr[3 * nn] = nuclei[g].position.x; arr[3 * nn + 1] = nuclei[g].position.y; arr[3 * nn + 2] = nuclei[g].position.z;

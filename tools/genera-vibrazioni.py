@@ -13,6 +13,7 @@ Hessiana analitica, modi normali e intensità infrarosse dalla derivata analitic
 import json, os, sys
 import numpy as np
 SCALA = 0.9614
+DF = bool(os.environ.get('BSI_DF'))   # integrali a due elettroni con density fitting: sopra 9 atomi sempre; sull'etanolo lo scarto massimo è 0,2 cm⁻¹ e 0,07 km/mol
 MOL = {  # id: (SMILES, italiano, inglese)
     'acqua': ('O', 'Acqua', 'Water'), 'co2': ('O=C=O', 'Anidride carbonica', 'Carbon dioxide'), 'ammoniaca': ('N', 'Ammoniaca', 'Ammonia'), 'metano': ('C', 'Metano', 'Methane'),
     'formaldeide': ('C=O', 'Formaldeide', 'Formaldehyde'), 'acetonitrile': ('CC#N', 'Acetonitrile', 'Acetonitrile'), 'etanolo': ('CCO', 'Etanolo', 'Ethanol'), 'acetone': ('CC(C)=O', 'Acetone', 'Acetone'),
@@ -23,7 +24,7 @@ BOHR = 0.529177210903; AMU = 1822.888486209
 
 def campo(mol):
     from pyscf import dft
-    mf = dft.RKS(mol); mf.xc = 'b3lypg'; mf.grids.level = 3; mf.conv_tol = 1e-10; return mf   # b3lypg: la forma di Gaussian (VWN3)
+    mf = dft.RKS(mol); mf.xc = 'b3lypg'; mf.grids.level = 3; mf.conv_tol = 1e-10; mf = mf.density_fit(auxbasis='def2-universal-jkfit') if DF or mol.natm > 9 else mf; return mf   # b3lypg: la forma di Gaussian (VWN3)
 
 
 def derivata_dipolo(mol, mf, mo1):
