@@ -458,9 +458,9 @@ html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-fam
     <button class="cosmo-btn" data-scene="systems" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌟 Sistemi Planetari</button>
     <button class="cosmo-btn" data-scene="starlab" style="padding:6px 12px;border-radius:8px;border:1px solid #f5c451;background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(255,120,89,.12));color:#f5c451;cursor:pointer;font-size:.78rem;font-weight:800">🌡️ Laboratorio Stellare</button>
     <button class="cosmo-btn" data-scene="exo" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🪐 Esopianeti 3D</button>
-    <button class="cosmo-btn" data-scene="galaxy" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Galassie</button>
-    <button class="cosmo-btn" data-scene="galaxies3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌌 Galassie Reali</button>
-    <button class="cosmo-btn" data-scene="map" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🗺️ Mappa Interstellare</button>
+    <button class="cosmo-btn" data-scene="galaxy" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌠 Quattro galassie</button>
+    <button class="cosmo-btn" data-scene="galaxies3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌀 Tipi di Hubble</button>
+    <button class="cosmo-btn" data-scene="map" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🤲 Universo nel palmo</button>
     <button class="cosmo-btn" data-scene="universe" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">🌌 Mappa Universo</button>
     <button class="cosmo-btn" data-scene="comet3d" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(0,201,183,.3);background:#0c1f33;color:#e9eef6;cursor:pointer;font-size:.78rem">☄️ Cometa 3D</button>
   </div>
@@ -1916,10 +1916,11 @@ function initCosmo(){
     var pa=document.getElementById('cosmo-pause'); if(pa&&!pa._w){pa._w=1;pa.onclick=function(){ _cosmo.paused=!_cosmo.paused; pa.textContent=_cosmo.paused?'▶ Riprendi moti':'⏸ Pausa moti'; };}
     var rs=document.getElementById('cosmo-reset'); if(rs&&!rs._w){rs._w=1;rs.onclick=function(){ if(typeof _cosmo._resetView==='function')_cosmo._resetView(); };}
     var tb=document.getElementById('cosmo-tour'); if(tb&&!tb._w){tb._w=1;tb.onclick=function(){ if(_cosmo._tourTimer)_cosmoTourStop(); else _cosmoTourStart(); };}
-    var srch=document.getElementById('cosmo-search'); if(srch&&!srch._w){srch._w=1; srch.oninput=function(){ var q=(srch.value||'').toLowerCase().trim(); var all=document.querySelectorAll('.cosmo-btn'); var vis=0; all.forEach(function(b){ var show=!q||(b.textContent||'').toLowerCase().indexOf(q)>-1; b.style.display=show?'':'none'; if(show)vis++; }); var c=document.getElementById('cosmo-count'); if(c)c.textContent=q?(vis+' corpi'):''; }; }
+    _cosmoFamiglie();
+    var srch=document.getElementById('cosmo-search'); if(srch&&!srch._w){srch._w=1; srch.oninput=function(){ var q=(srch.value||'').toLowerCase().trim(); var all=document.querySelectorAll('.cosmo-btn'); var vis=0; all.forEach(function(b){ var show=q?(b.textContent||'').toLowerCase().indexOf(q)>-1:_cosmoFamDi(b.getAttribute('data-scene'))===_cosmoFam; b.style.display=show?'':'none'; if(show)vis++; }); var c=document.getElementById('cosmo-count'); if(c)c.textContent=q?(vis+' corpi'):''; }; }
     var rnd=document.getElementById('cosmo-random'); if(rnd&&!rnd._w){rnd._w=1; rnd.onclick=function(){ var vv=[].slice.call(document.querySelectorAll('.cosmo-btn')).filter(function(b){return b.style.display!=='none';}); if(!vv.length)vv=[].slice.call(document.querySelectorAll('.cosmo-btn')); var pick=vv[Math.floor(Math.random()*vv.length)]; if(pick){ pick.click(); try{pick.scrollIntoView({block:'nearest',inline:'center'});}catch(e){} } }; }
   }
-  _cosmoLoad(_cosmo.curScene||'blackhole');
+  _cosmoLoad(_cosmo.curScene||'blackhole',true);
 }
 function _cosmoResize(){ if(!_cosmo.ren)return; var wrap=document.getElementById('cosmo-wrap'); if(!wrap)return; var W=wrap.clientWidth,H=wrap.clientHeight; if(W<2||H<2)return; var cv=_cosmo.ren.domElement; cv.style.width='100%'; cv.style.height='100%'; _cosmo.cam.aspect=W/H; _cosmo.cam.updateProjectionMatrix(); _cosmo.ren.setSize(W,H,false); if(_cosmo.composer){try{_cosmo.composer.setSize(W,H);}catch(e){}} _cosmo._w=W; _cosmo._h=H; }
 // Schermo intero per le animazioni Cosmo 3D (+ back). Funziona anche via 2D fallback.
@@ -2064,6 +2065,8 @@ var _COSMO_TOUR=['solar','blackhole','quasar','magnetar','kilonova','hypergiant'
 function _cosmoTourGo(name){ var b=document.querySelector('.cosmo-btn[data-scene="'+name+'"]'); if(b){ b.click(); } else { try{ _cosmoLoad(name); }catch(e){} } }
 function _cosmoTourStart(){
   if(_cosmo._tourTimer)return; _cosmo._tourIdx=0;
+  // il tour passa fra le scene che vivono qui: le altre si aprono nella loro sezione
+  var _P=_ponte(); _COSMO_TOUR=_COSMO_TOUR.filter(function(n){ return !_P||!_P.ha(n); });
   var tb=document.getElementById('cosmo-tour'); if(tb){ tb.textContent='⏹ Ferma tour'; tb.style.background='rgba(255,90,90,.16)'; tb.style.borderColor='#ff6f6f'; tb.style.color='#ffb0b0'; }
   _cosmoTourGo(_COSMO_TOUR[0]);
   _cosmo._tourTimer=setInterval(function(){ if(document.hidden)return; _cosmo._tourIdx=(_cosmo._tourIdx+1)%_COSMO_TOUR.length; _cosmoTourGo(_COSMO_TOUR[_cosmo._tourIdx]); },8000);
@@ -2095,7 +2098,39 @@ function _cosmoAnimate(ts){
 
 
 // ─── Caricamento scene Cosmo ───
-function _cosmoLoad(name){
+// ─── I corpi raccolti in famiglie: sul telefono la scena resta a portata di dito (v367) ───
+var _cosmoFam='buchi', _COSMO_FAM=[
+  ['buchi','🕳️ Buchi neri','blackhole wormhole quasar blazar imbh xraybinary microquasar tde'],
+  ['stelle','⭐ Stelle','starlab pulsar magnetar wolfrayet browndwarf kilonova cepheid rrlyrae hypergiant whitedwarf tzo quarkstar supernova globular frb'],
+  ['pianeti','🪐 Pianeti','solar systems exo iomoon lavaplanet hotjupiter oceanworld rogueplanet dwarfplanet comet3d protodisk debrisdisk'],
+  ['nubi','☁️ Nubi e resti','nebula molecularcloud herbigharo snr'],
+  ['cosmo','🌌 Galassie e cosmo','journey galaxy galaxies3d collision einsteinring fermibubbles cosmicweb map universe']];
+function _cosmoFamDi(n){ for(var i=0;i<_COSMO_FAM.length;i++) if((' '+_COSMO_FAM[i][2]+' ').indexOf(' '+n+' ')>-1) return _COSMO_FAM[i][0]; return 'cosmo'; }
+function _cosmoFamMostra(f){ _cosmoFam=f; var s=document.getElementById('cosmo-search'); if(s)s.value=''; var c=document.getElementById('cosmo-count'); if(c)c.textContent='';
+  [].forEach.call(document.querySelectorAll('.cosmo-btn'),function(b){ b.style.display=_cosmoFamDi(b.getAttribute('data-scene'))===f?'':'none'; });
+  [].forEach.call(document.querySelectorAll('.cosmo-fam'),function(b){ var on=b.getAttribute('data-fam')===f; b.setAttribute('aria-pressed',String(on)); b.style.background=on?'#00c9b7':'#0c1f33'; b.style.color=on?'#04121e':'#e9eef6'; }); }
+function _cosmoFamiglie(){ if(document.querySelector('.cosmo-fam')) return; var p=document.querySelector('.cosmo-btn'); if(!p) return; var r=document.createElement('div'); r.setAttribute('role','group'); r.setAttribute('aria-label','Famiglie'); r.style.cssText='display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 0;justify-content:center';
+  _COSMO_FAM.forEach(function(f){ var b=document.createElement('button'); b.type='button'; b.className='cosmo-fam'; b.setAttribute('data-fam',f[0]); b.textContent=f[1]; b.style.cssText='min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid #00c9b7;font-weight:700;font-size:.82rem;cursor:pointer'; b.onclick=function(){ _cosmoFamMostra(f[0]); }; r.appendChild(b); });
+  p.parentNode.parentNode.insertBefore(r,p.parentNode); _cosmoFamMostra(_cosmoFam); }
+// ─── Una sola versione per argomento (v367): dentro l'app le scene che hanno una casa nelle sezioni si aprono da lì ───
+function _ponte(){ try{ return window.parent!==window && window.parent.BSIPonteAstro || null; }catch(e){ return null; } }
+function _cosmoVera(name,auto){
+  var P=_ponte(); if(!P||!P.ha(name)) return false;
+  try{ _c2dStop(); }catch(e){}
+  if(!_cosmo)_cosmo={}; _cosmo.curScene=name;
+  if(_cosmo.ren){ _cosmoClear(); _cosmo._tick=null; try{ _cosmoBackdrop(_bgOptsFor(name)); }catch(e){} }
+  var id=function(x){ return document.getElementById(x); }, w=id('cosmo-wrap'), c=id('cosmo-vera'), jn=id('cosmo-jnav'), ld=id('cosmo-loading');
+  if(ld)ld.style.display='none'; if(jn){ jn.classList.remove('on'); jn.innerHTML=''; }
+  if(!c){ c=document.createElement('button'); c.id='cosmo-vera'; c.type='button'; c.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(86%,420px);padding:20px 18px;border-radius:18px;border:1px solid #00c9b7;background:rgba(6,20,36,.88);color:#e9eef6;font:700 1.05rem/1.4 system-ui,sans-serif;cursor:pointer'; w.appendChild(c); }
+  c.style.display='block'; c.textContent=''; var a=document.createElement('div'); a.textContent=P.nome(name); var b=document.createElement('div'); b.style.cssText='margin-top:10px;color:#5eead4;font-size:.95rem'; b.textContent='▶ Apri la scena'; c.appendChild(a); c.appendChild(b);
+  c.onclick=function(){ P.apri(name); };
+  id('cosmo-hud').innerHTML=''; var f=Object.keys(window).filter(function(k){ return k.toLowerCase()==='_info'+name; })[0], h=''; try{ if(f) h=window[f](); }catch(e){} id('cosmo-info').innerHTML=h||'';
+  if(!auto) P.apri(name);
+  return true;
+}
+function _cosmoLoad(name,auto){
+  if(_cosmoVera(name,auto)) return;
+  var _cv=document.getElementById('cosmo-vera'); if(_cv)_cv.style.display='none';
   // se il motore 3D non è attivo, uso le animazioni 2D (sempre funzionanti)
   if(!_cosmo || !_cosmo.ren){
     _cosmo=_cosmo||{}; _cosmo.curScene=name;

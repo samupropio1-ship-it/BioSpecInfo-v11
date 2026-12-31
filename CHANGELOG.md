@@ -17,6 +17,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Hawking** (sezione Tempo): stelle piegate attorno al buco nero con lo stesso motore; mentre evapora si accende il disco dell'ombra (raggio √27 GM/c²). Colori, puntini e lampo disegnati.
 - **Macchina del tempo di Thorne**: dentro ogni bocca il cielo dell'altra parte, deviato con la formula esatta della metrica di Ellis, φ = 2β K(β) (confrontata con l'integrale numerico). Cieli, colori e tubo disegnati.
 
+### ✨ Astrochimica 3D PRO: una sola versione per argomento
+- **Venti corpi di «Cosmo 3D» aprono la scena vera della loro sezione** (`bsi-ponte-astro.js`): buco nero di Kerr al posto di Gargantua, quasar, wormhole, Sistema solare alla data, Io fra i mondi
+  dal vero, esopianeti, quattro galassie, tipi di Hubble, collisione, lente, rete cosmica, Pilastri, supernova, pulsar, kilonova, Cefeide, nane brune e bianche, distruzione mareale, palmo.
+  I testi del modulo restano; gli altri 28 corpi restano come prima. Se il modulo è aperto da solo, fuori dall'app, usa le sue scene di sempre.
+- **I 48 pulsanti sono raccolti in cinque famiglie**, così sul telefono la scena resta visibile. La ricerca guarda in tutte.
+
 ## [bsi-v366] — 2026-12-31
 
 ### 🛠️ Trovati dalla batteria

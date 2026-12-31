@@ -429,6 +429,7 @@ const PROPRI = [
   { file: 'bsi-corpo.js', ruolo: 'Corpo umano: lettore delle superfici BodyParts3D, tessuti, battito, respiro, taglio.', ruoloEn: 'Human body: BodyParts3D surface reader, tissues, heartbeat, breathing, section.' },
   { file: 'bsi-corpo-atlante.js', ruolo: 'Atlante del corpo umano: strati, dissezione, taglio, ricerca, teoria.', ruoloEn: 'Human body atlas: layers, dissection, section, search, theory.' },
   { file: 'bsi-anatomia.js', ruolo: 'Sezione Anatomia: apparati e percorsi, riconoscimento delle parti, bersagli dei farmaci sul corpo misurato.', ruoloEn: 'Anatomy section: systems and journeys, naming the parts, drug targets on the measured body.' },
+  { file: 'bsi-ponte-astro.js', ruolo: 'Ponte fra il modulo Astrochimica 3D PRO e le scene delle sezioni: una sola versione per argomento.', ruoloEn: 'Bridge between the Astrochemistry 3D PRO module and the section scenes: one version per topic.' },
   { file: 'bsi-palmo.js', ruolo: 'Universo nel palmo: un solo zoom in scala dal protone all\'orizzonte.', ruoloEn: 'Universe in your palm: a single true-scale zoom from the proton to the horizon.' },
   { file: 'bsi-vive-maestri3d-f.js', ruolo: 'Einstein, Thorne, Hawking, Fermi e Feynman in 3D. Offline.', ruoloEn: 'Einstein, Thorne, Hawking, Fermi and Feynman in 3D. Offline.' },
   { file: 'bsi-fonti.js', ruolo: 'Fonti: accanto a ogni DOI la scheda bibliografica dell’archivio, e il registro cercabile. Offline.', ruoloEn: 'Sources: the archive’s bibliographic record next to each DOI, and the searchable register. Offline.' },
