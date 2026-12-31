@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**171 benches**, grouped by what they demonstrate.
+**173 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -369,6 +369,10 @@ existed before v238.
 **`test_scoperte` (v345, extended in v354).** The 100 master pages with a simulated discovery: about 150 comparisons with known values or a second method (hydrogen levels, Balmer, white-dwarf limiting mass, Bessel functions, 30 zeta zeros with the Riemann–Siegel formula, Ramanujan's π against Machin); every scene mounted, moved and pushed to its extremes; all links to existing simulations followed.
 
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
+
+**`test_corpo` — 8 checks (v366).** The human body archives: 274 bones and teeth, 441 muscles, 102 organs and vessels, 98 brain parts, all with an Italian name; liver and spleen volume; twelve views that draw.
+
+**`test_palmo` — 18 checks (v366).** The van Wijk and Nuij zoom path at its ends, distances of the Sun, Jupiter, Moon and Proxima, radius of Sagittarius A*, lengths in words; the scene is never empty from 10⁻¹⁵ to 10²⁷ m; eleven flights that arrive.
 
 **`test_ultravero` — 17 checks (v353).** The calculations behind the Ultra-3D scenes (Bessel, Kepler, Lorenz, C₆₀, σ orbital, field lines); 48 scenes that draw and move with no missing values; gas energy conserved; pose and photograph; fallback drawing.
 

@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**171 banchi**, raggruppati per ciò che dimostrano.
+**173 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -383,6 +383,10 @@ controlli già presenti prima della v238.
 **`test_scoperte` (v345, esteso nella v354).** Le 100 pagine dei maestri con scoperta simulata: circa 150 confronti con valori noti o con un secondo metodo (livelli dell'idrogeno, Balmer, massa limite delle nane bianche, funzioni di Bessel, 30 zeri della zeta con la formula di Riemann–Siegel, π di Ramanujan contro Machin); ogni scena montata, mossa e portata agli estremi; tutti i collegamenti alle simulazioni esistenti seguiti.
 
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
+
+**`test_corpo` — 8 controlli (v366).** Gli archivi del corpo umano: 274 ossa e denti, 441 muscoli, 102 organi e vasi, 98 parti del cervello, tutte con il nome italiano; volume del fegato e della milza; dodici viste che disegnano.
+
+**`test_palmo` — 18 controlli (v366).** Il percorso di zoom di van Wijk e Nuij agli estremi, distanze di Sole, Giove, Luna e Proxima, raggio di Sagittarius A*, misure in parole; la scena non è mai vuota da 10⁻¹⁵ a 10²⁷ m; undici voli che arrivano.
 
 **`test_ultravero` — 17 controlli (v353).** I conti delle scene di Ultra-3D (Bessel, Keplero, Lorenz, C₆₀, orbitale σ, linee di campo); 48 scene che disegnano e si muovono senza valori mancanti; energia del gas conservata; posa e fotografia; disegno di riserva.
 

@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+/* ═══════════════════════════════════════════════════════════════════════════
+   test_palmo — l'universo nel palmo (v366)
+   BioSpecInfo · © Samuele Pio Provenzano
+
+   I conti dello zoom (percorso di van Wijk e Nuij, unità di misura, posizioni dei pianeti,
+   raggio del buco nero) contro valori noti; lo zoom attraversa tutta la scala senza errori, i voli arrivano dove promettono, a 390 px
+   niente sborda.
+
+   USO   node tools/banchi/test_palmo.js      (serve un server su :8899)
+   ═══════════════════════════════════════════════════════════════════════════ */
+'use strict';
+const { chromium } = require('playwright-core'), BASE = process.env.BSI_URL_BASE || 'http://127.0.0.1:8899/';
+let ok = 0, ko = 0; function att(n, a, b) { if (String(a) === String(b)) { ok++; console.log('  ✓ ' + n); } else { ko++; console.log('  ✗ ' + n + '\n      atteso: ' + a + '\n      trovato: ' + b); } } function vero(n, c) { att(n, true, !!c); } function circa(n, a, b, e) { if (Math.abs(a - b) <= e) { ok++; console.log('  ✓ ' + n + ' = ' + b); } else { ko++; console.log('  ✗ ' + n + ': atteso ' + a + ' ± ' + e + ', trovato ' + b); } }
+(async () => {
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox', '--enable-unsafe-swiftshader'] }), errs = [];
+  const p = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' })).newPage(); p.setDefaultTimeout(120000); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (/THREE.*rror|palmo/.test(m.text())) errs.push(m.text().slice(0, 200)); });
+  await p.goto(BASE + 'index.html', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.BSIPalmo && window.BSICorpo && window.BSICorpoNomi && window.goSection);
+  console.log('── I conti dello zoom ──');
+  const C = await p.evaluate(() => { const K = BSIPalmo, o = {}, R = K.rotta(0.24, 2e8, 6e11), a = R.a(0), z = R.a(R.S), m = [0, Math.max(...[...Array(99)].map((_, i) => R.a(R.S * i / 98)[1]))], Q = K.rotta(1, 100, 0); o.ini = Math.abs(a[0]) < 1 && Math.abs(a[1] / 0.24 - 1) < 1e-6; o.fin = Math.abs(z[0] / 6e11 - 1) < 1e-6 && Math.abs(z[1] / 2e8 - 1) < 1e-6; o.largo = m[1] > 1e10; o.puro = Math.abs(Q.a(Q.S)[1] - 100) < 1e-9; o.mono = true; let u = -1; for (let i = 0; i <= 200; i++) { const x = R.a(R.S * i / 200)[0]; if (x < u - 1e3) o.mono = false; u = x; }
+    const c = K.cielo(2451545.0), d = (x, y) => Math.hypot(...x.map((v, i) => v - y[i])); o.ts = d(c.P.terra, c.P.sole) / 1.495978707e11; o.gs = d(c.P.giove, c.P.sole) / 1.495978707e11; o.tl = d(c.P.terra, c.P.luna) / 1000; o.rs = K.RS_SGR / 1e9; const pr = c.da(217.43, -62.68, 4.246 * 9.4607304726e15); o.px = d(pr, c.P.sole) / 9.4607304726e15; const e = K.eqEcl(270, 66.5607); o.polo = e[2];
+    o.mis = [1.7e-15, 2e-9, 0.17, 12742e3, 1.496e11, 9.46e15 * 4.2].map(K.misura).join(' | '); o.ord = K.TAPPE.every((t, i) => !i || t[0] > K.TAPPE[i - 1][0]); o.sez = K.TAPPE.filter(t => t[3] && t[3] !== 'corpo' && !document.getElementById(t[3])).map(t => t[3]).join(); return o; });
+  vero('il viaggio parte e arriva dove deve', C.ini && C.fin); vero('a metà strada si allarga, e non torna mai indietro', C.largo && C.mono); vero('senza spostamento è zoom puro', C.puro); circa('Terra–Sole il 1° gennaio 2000 (UA)', 0.9833, +C.ts.toFixed(4), 0.0005); circa('Giove–Sole (UA)', 4.965, +C.gs.toFixed(3), 0.005); circa('Terra–Luna (km)', 384400, Math.round(C.tl), 5); circa('raggio di Sagittarius A* (milioni di km)', 12.7, +C.rs.toFixed(2), 0.05); circa('Proxima (anni luce)', 4.246, +C.px.toFixed(3), 0.001); circa('polo nord dell’eclittica', 1, +C.polo.toFixed(5), 1e-4);
+  att('le misure in parole', '1,7 fm | 2,0 nm | 17 cm | 12.742 km | 1,0 UA | 4,2 anni luce', C.mis); vero('tappe in ordine di grandezza', C.ord); att('ogni tappa apre una sezione che esiste', '', C.sez);
+  console.log('\n── Dalla scheda ──');
+  const apri = async (re, k) => { await p.evaluate(() => goSection('suniverso')); await p.evaluate(r => { [...document.querySelectorAll('#suniverso [role=tab]')].find(x => new RegExp(r, 'u').test(x.textContent)).click(); }, re); await p.waitForFunction(q => [...document.querySelectorAll('#suniverso *')].some(e => e[q]), k); };
+  await apri('🤲', '_palmo'); await p.evaluate(() => { window.__D = [...document.querySelectorAll('#suniverso *')].find(e => e._palmo); });
+  const Z = await p.evaluate(async () => { const P = __D._palmo, A = ms => new Promise(r => setTimeout(r, ms)), male = []; for (let L = -14.8; L <= 27; L += 1.1) { P.zoom(L); P.S.fotogrammi.forEach(f => f(0.02)); await Promise.all(P.OG.filter(o => o.G && o.G.visible && o.x.attesa).map(o => o.x.attesa)); P.S.disegna(); if (!P.OG.some(o => o.G && o.G.visible)) male.push('vuoto a ' + L.toFixed(1)); P.OG.forEach(o => { if (o.G && o.G.visible && !isFinite(o.G.position.length() + o.G.scale.x)) male.push(o.id + ' NaN'); }); await A(20); } return male.join(); }); att('a nessuna scala la scena è vuota', '', Z);
+  const V = await p.evaluate(async () => { const P = __D._palmo, o = []; for (const m of ['mercurio', 'venere', 'marte', 'giove', 'saturno', 'urano', 'nettuno', 'luna', 'sole', 'sgr', 'M31', 'palmo']) { P.vai(m); for (let i = 0; i < 1500 && P.stato().viaggio; i++) P.S.fotogrammi.forEach(f => f(0.05)); const s = P.stato(), q = P.METE[m]; if (s.viaggio || Math.hypot(...s.F.map((x, i) => x - q.p[i])) > q.W * 1e-3 || Math.abs(s.L - Math.log10(q.W)) > 0.01) o.push(m); } return o.join(); }); att('undici voli e il ritorno a casa', '', V);
+  const G = await p.evaluate(() => { const P = __D._palmo; P.vai('giove'); for (let i = 0; i < 1500 && P.stato().viaggio; i++) P.S.fotogrammi.forEach(f => f(0.05)); P.S.fotogrammi.forEach(f => f(0.05)); const t = document.getElementById('suniverso').innerText, z = [...__D.querySelectorAll('.bsiPA-hud span')].map(x => x.textContent).join(); P.zoom(3); P.S.fotogrammi.forEach(f => f(0.05)); return [z, /69\D?911 km/.test(t), /minuti/.test(t), P.stato().L > 7.8].join(); }); att('Giove dice raggio e tempo della luce, e non ci si entra dentro', 'Giove,true,true,true', G);
+  att('a 390 px niente sborda', 0, await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)); vero('pulsanti alti almeno 44 px', await p.evaluate(() => [...__D.querySelectorAll('.bsiUV-chips button')].filter(x => x.offsetParent).every(x => x.offsetHeight >= 44)));
+  att('errori JavaScript', '', errs.join(' | ')); await b.close(); console.log('\n' + (ko ? '✗ ' : '✓ ') + ok + ' superate, ' + ko + ' fallite'); process.exit(ko ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -121,5 +121,5 @@
     if (o.fonti) nota(d, '<b>' + t('Fonti', 'Sources') + '</b><br>' + o.fonti.map(function (f) { return f[0] + ' <a href="https://doi.org/' + f[1] + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">doi:' + f[1] + '</a>'; }).join('<br>')); if (g.BSIFonti) g.BSIFonti.segna(d);
     return d;
   }
-  g.BSICinema = { Quadro: Quadro, scheda: scheda, studio: studio, nota: nota, casella: casella, formula: formula, tavola: tavola, seme: seme, nu: nu, sc: sc, TAN: TAN, K: {} };
+  g.BSICinema = { RUMORE: RUMORE, Quadro: Quadro, scheda: scheda, studio: studio, nota: nota, casella: casella, formula: formula, tavola: tavola, seme: seme, nu: nu, sc: sc, TAN: TAN, K: {} };
 })(typeof window !== 'undefined' ? window : globalThis);

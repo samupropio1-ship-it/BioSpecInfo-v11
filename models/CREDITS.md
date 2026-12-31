@@ -101,3 +101,16 @@ Licenza di pycortex:
 
 La forma chiusa dell’enzima viene da [PDB 1AKE](https://www.ebi.ac.uk/pdbe/entry/pdb/1ake); il suo articolo non è stato ritrovato nell’archivio Crossref, quindi qui non si cita un DOI.
 `lipidi.bin`, `lipidi-lievi.bin` e `mitocondrio.bin` sono modelli costruiti al calcolatore da `tools/genera-forme-vere.py`: non sono misure.
+
+
+## Corpo umano (sezione **Universo ▸ Corpo umano** e **L'universo nel palmo**)
+
+I file `models/vere/corpo-*.bin` derivano da **BodyParts3D, © The Database Center for Life Science (DBCLS)**,
+licenza **CC BY-SA 2.1 JP** (https://creativecommons.org/licenses/by-sa/2.1/jp/).
+Fonte: Mitsuhashi N. et al., *Nucleic Acids Research* 37 (2009) D782–D785, doi 10.1093/nar/gkn613; superfici STL
+dalla raccolta pubblica `Kevin-Mattheus-Moerman/BodyParts3D` (commit 2c83c698).
+
+**Modifiche fatte da noi** (`tools/genera-corpo.py`): superfici alleggerite e lisciate, riunite per strato, con ombra
+propria, direzione delle fibre e quota di tendine calcolate; tolte alcune parti. Questi file derivati restano
+sotto la **stessa licenza CC BY-SA 2.1 JP**; il resto del progetto non ne è toccato.
+Colori e grana dei tessuti sono scelte di disegno, non misure.

@@ -7,6 +7,21 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v366] — 2026-12-31
+
+### 🤲 L'universo nel palmo
+- **Un solo zoom, tutto in scala** (`bsi-palmo.js`): dal protone (10⁻¹⁵ m) all'orizzonte cosmico (10²⁷ m) passando per nucleo, atomo, DNA (1BNA), nucleosomi (1AOI), cellula, pelle, mano, corpo, Terra, pianeti, stelle,
+  galassie e rete cosmica. Ogni oggetto ha posizione e grandezza in metri. 24 tappe raccontate, viaggio automatico, regolo, voli verso Sole, Luna, pianeti, Sagittarius A* e Andromeda.
+- **I pianeti stanno dove sono oggi** (elementi del JPL): ogni meta dice raggio, distanza di oggi e tempo della luce.
+- **Le galassie in volume diventano oggetti della scena** (`BSIGalVere.oggetto`): stelle, gas e polvere attraversati raggio per raggio; Andromeda e Triangolo con la loro inclinazione vera.
+- Modelli, non misure: cellula, disposizione della cromatina, nube di Oort, bracci della Via Lattea, rete cosmica, trama dell'orizzonte. Disegnati: colori, pieghe del palmo, paesaggio fra 10 m e 300 km.
+
+### 🫀 Corpo umano
+- **Più di 900 parti misurate** (`bsi-corpo.js`, `bsi-corpo-atlante.js`): ossa, muscoli, organi, vasi e cervello dalla risonanza di un uomo adulto (BodyParts3D, © DBCLS, CC BY-SA 2.1 JP). Dodici viste, strati,
+  dissezione, taglio con l'interno dei tessuti, ricerca in italiano e inglese, volumi, cuore che batte e respiro.
+- Non misurati: colori, grana, grasso attorno alle coronarie, verso delle fibre, ampiezza di battito e respiro. Mancano nervi periferici, linfatici e piccoli vasi. Solo studio.
+
+---
 ## [bsi-v365] — 2026-12-31
 
 ### ⚛️ Atomi, orbite e molecole come sono davvero

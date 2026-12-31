@@ -181,6 +181,7 @@ var PRECACHE = [
   './bsi-corpo-nomi.js',
   './bsi-corpo.js',
   './bsi-corpo-atlante.js',
+  './bsi-palmo.js',
   './bsi-cinema-pilastri.js',
   './bsi-cinema-buconero.js',
   './bsi-cinema-quasar.js',
