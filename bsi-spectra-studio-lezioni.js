@@ -206,8 +206,10 @@
       var arco = new T.Line(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x6bcfff })); g.add(arco);
       var lab = etichetta(T, '', '#9fe8ff'); lab.position.set(0.18, 0.78, 0); g.add(lab);
       var st = { bersaglio: R.punti, va: false, fase: 0, t: 0 };
+      /* (v365) ossigeno, idrogeni e doppietti con la nube di elettroni; O–H = 0,958 Å; i lobi dei doppietti sono schematici */
+      var MV = globale.BSIMolVere, vera = null, kv = 0.22 / 0.958; if (MV) { vera = MV.gruppo(T, { el: ['O', 'H', 'H', 'E', 'E'], x: [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1]], leg: [[0, 1, 1], [0, 2, 1]] }, { lettere: false, nube: true }); vera.scale.setScalar(kv); vera.position.copy(O.position); g.add(vera); [O].concat(H, LP, legami).forEach(function (m) { m.visible = false; }); }
       function disegna() {
-        var c = O.position, L = 0.22;
+        var c = O.position, L = 0.22; if (vera) vera.posiziona([[0, 0, 0]].concat(cur.map(function (p, i) { var n = Math.hypot(p[0], p[1], p[2]) || 1, d = (i < 2 ? 0.958 : 0.75) / n; return [p[0] * d, p[1] * d, p[2] * d]; })));
         for (var i = 0; i < 2; i++) {
           var p = new T.Vector3(cur[i][0], cur[i][1], cur[i][2]).normalize(); H[i].position.copy(c).addScaledVector(p, L);
           var mid = c.clone().addScaledVector(p, L / 2); legami[i].position.copy(mid); legami[i].scale.set(1, L, 1); legami[i].quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), p);

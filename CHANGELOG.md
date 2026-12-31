@@ -7,6 +7,22 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v365] — 2026-12-31
+
+### ⚛️ Atomi, orbite e molecole come sono davvero
+- **Gli elettroni non girano più in tondo.** Nella tavola periodica ogni elemento mostra la sua densità elettronica, calcolata con le regole di Slater, con scala in picometri e il grafico
+  degli elettroni a ogni distanza dal nucleo. Nel laboratorio quantistico l'idrogeno che emette luce è la nube esatta |Ψ|² che oscilla mentre passa da uno stato all'altro.
+  Il modello di Bohr resta solo dove si racconta la sua storia, con il suo nome.
+- **Orbite dei pianeti** nell'ologramma di Spectra: inclinazione, nodo, perielio e posizione di oggi dagli elementi del JPL. Prima stavano tutte su un piano, con i perieli allineati e il verso sbagliato.
+- **Molecole di vetro**: attorno agli atomi c'è la nube di elettroni, che piega la luce come vetro. Il tasto ☁ la accende e la spegne.
+- **Strutture misurate** al posto dei disegni: DNA, RNA, ribosoma, canale del potassio, poro nucleare, ATP sintasi, un enzima che si chiude sul substrato. Mitocondrio e membrana costruiti al calcolatore.
+- **Vie metaboliche** con le molecole complete, nella configurazione naturale. Corretta la diidrolipoamide, che aveva un legame zolfo–zolfo inesistente.
+- **Inorganica quantistica**: orbitali di Slater e di Hückel come superfici calcolate, molecole con le geometrie sperimentali. Il butadiene non è più un quadrato aperto.
+- **Chiralità**: la freccia 1→2→3 sta nello spazio. Prima girava sempre nello stesso verso, da qualunque lato si guardasse.
+- **Meccanismi** e **VSEPR** con atomi e nubi veri.
+- Limiti: le densità degli atomi sono mediate su tutte le direzioni e senza effetti relativistici; la nube delle molecole è la somma di atomi isolati, il legame vero la deforma; colori, vetro e riflessi
+  sono scelte di disegno; distanze fra i pianeti compresse e pianeti ingranditi; mitocondrio e membrana sono modelli, non misure; il moto fra enzima aperto e chiuso è interpolato.
+
 ## [bsi-v364] — 2026-12-31
 
 ### 🪐 Mondi, galassie e molecole veri; un universo in cui volare

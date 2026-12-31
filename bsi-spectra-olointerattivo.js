@@ -145,6 +145,7 @@
     var passi = [
       { tit: 'Terza legge di Keplero', html: 'T² = a³ (T in anni, a in UA, attorno al Sole): T = a^1,5 = ' + f(a, 3) + '^1,5 = <b>' + f(T, 3) + ' anni</b>' + (extra ? ' (misurato: ' + f(extra.T, 3) + ' anni).' : '.') },
       { tit: 'Perielio e afelio', html: 'q = a(1 − e) = <b>' + f(q, 3) + ' UA</b> (' + f(q * UA / 1e9, 1) + ' milioni di km) · Q = a(1 + e) = <b>' + f(Q, 3) + ' UA</b> (' + f(Q * UA / 1e9, 1) + ' milioni di km).' },
+      { tit: 'Nello spazio', html: 'Nell\'ologramma ogni pianeta parte da dove si trova oggi, con inclinazione, nodo e perielio veri (elementi del JPL, validi dal 1800 al 2050) e gira in senso antiorario visto da nord. Le distanze sono compresse (radice quadrata) e i pianeti ingranditi, altrimenti non si vedrebbero.' },
       { tit: 'Velocità: l\'equazione vis-viva', html: 'v² = GM☉(2/r − 1/a), GM☉ = 1,327·10²⁰ m³/s². Al perielio <b>' + f(vq, 2) + ' km/s</b>, all\'afelio <b>' + f(vQ, 2) + ' km/s</b>: il rapporto ' + f(vq / vQ, 3) + ' = (1+e)/(1−e) = ' + f((1 + e) / (1 - e), 3) + ' (seconda legge). Velocità media ≈ ' + f(vm, 2) + ' km/s.' }
     ];
     if (extra) {
@@ -543,13 +544,22 @@
 
   /* ── l'universo in 3D ── */
   var U = null;
+  /* (v365) posizione vera nello spazio, dagli elementi orbitali JPL (inclinazione, nodo, perielio, data di oggi): piano dell'eclittica = piano xz,
+     nord in alto, quindi i pianeti girano in senso antiorario visti dall'alto. Un'orbita scritta dall'utente sta nell'eclittica. */
+  function SOLARE() { return globale.BSIFisica && globale.BSIFisica.calcolo && globale.BSIFisica.calcolo.sistemasolare; }
+  function dovE(q, anni, E) {
+    var K = SOLARE(), p; if (K && !q.mia && K.ELEMENTI[q.nome.toLowerCase()]) p = E == null ? K.posizione(q.nome.toLowerCase(), U.jd0 + anni * 365.25) : (q.giro = q.giro || K.orbita(q.nome.toLowerCase(), U.jd0, 160))[Math.round(E / (2 * Math.PI) * 160)];
+    else { if (E == null) { var M = 2 * Math.PI * anni / q.T; E = M; for (var k = 0; k < 8; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); } p = [q.a * (Math.cos(E) - q.e), q.a * Math.sqrt(1 - q.e * q.e) * Math.sin(E), 0]; }
+    var d = Math.hypot(p[0], p[1], p[2]), z = 1.2 * Math.sqrt(d) / d; return [p[0] * z, p[2] * z, -p[1] * z];
+  }
   function avviaUniverso() {
     var T = globale.THREE, box = D.getElementById('bsiOI-tela'); if (!T) return;
     if (!U) {
       var ren = new T.WebGLRenderer({ antialias: true, alpha: true }); ren.setPixelRatio((globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2.5, globale.devicePixelRatio || 1))); ren.domElement.id = 'bsiOI-3d'; box.appendChild(ren.domElement);
-      var sc = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.01, 200); sc.add(new T.AmbientLight(0xffffff, 0.6));
+      var sc = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.01, 200); sc.background = new T.Color(0x050a16); sc.add(new T.AmbientLight(0xffffff, 0.6));
       var sole = new T.Mesh(new T.SphereGeometry(0.16, 32, 24), new T.MeshBasicMaterial({ color: 0xffd27a })); sc.add(sole); sc.add(new T.Mesh(new T.SphereGeometry(0.26, 32, 24), new T.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.18, blending: T.AdditiveBlending, depthWrite: false })));
-      U = { T: T, ren: ren, sc: sc, cam: cam, gruppi: [], t: 0, az: 0.6, el: 0.55, r: 9 };
+      U = { T: T, ren: ren, sc: sc, cam: cam, gruppi: [], t: 0, jd0: Date.now() / 86400000 + 2440587.5, az: 0.6, el: 0.55, r: 9 };
+      if (globale.BSIMondi) { sc.children[0].intensity = 0.25; globale.BSIMondi.vestiSole(T, sole, 0.16); }
       var tr = null; ren.domElement.addEventListener('pointerdown', function (e) { tr = { x: e.clientX, y: e.clientY, az: U.az, el: U.el, mosso: false }; });
       globale.addEventListener('pointerup', function (e) { if (tr && !tr.mosso) sceltaPianeta(e); tr = null; });
       globale.addEventListener('pointermove', function (e) { if (!tr) return; if (Math.abs(e.clientX - tr.x) + Math.abs(e.clientY - tr.y) > 6) tr.mosso = true; U.az = tr.az - (e.clientX - tr.x) * 0.006; U.el = Math.max(0.05, Math.min(1.4, tr.el + (e.clientY - tr.y) * 0.004)); });
@@ -560,14 +570,14 @@
     var lista = PIANETI.map(function (p) { return { nome: p[0], a: p[1], e: p[2], col: p[7], T: p[3] }; }), P = ST.dati.P;
     if (typeof ST.pianeta !== 'string') lista.push({ nome: P.nome, a: P.a, e: P.e, col: 0x00c9b7, T: P.T, mia: true });
     lista.forEach(function (q) {
-      var T = U.T, grp = new T.Group(), s = function (r) { return 1.2 * Math.sqrt(r); }, pts = [], b = q.a * Math.sqrt(1 - q.e * q.e);
-      for (var k = 0; k <= 160; k++) { var E = k / 160 * Math.PI * 2, x = q.a * (Math.cos(E) - q.e), z = b * Math.sin(E), r = Math.hypot(x, z); pts.push(new T.Vector3(x / r * s(r), 0, z / r * s(r))); }
+      var T = U.T, grp = new T.Group(), pts = [];
+      for (var k = 0; k <= 160; k++) { pts.push(new T.Vector3().fromArray(dovE(q, 0, k / 160 * Math.PI * 2))); }
       var sel = q.nome === P.nome, ln = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: q.col, transparent: true, opacity: sel ? 0.95 : 0.35 })); grp.add(ln);
-      var pl = new T.Mesh(new T.SphereGeometry(sel ? 0.12 : 0.075, 20, 14), new T.MeshBasicMaterial({ color: q.col })); pl.userData.nome = q.nome; grp.add(pl);
-      U.sc.add(grp); U.gruppi.push({ q: q, grp: grp, pl: pl, s: s, b: b, sel: sel });
+      var pl = new T.Mesh(new T.SphereGeometry(sel ? 0.12 : 0.075, 20, 14), new T.MeshBasicMaterial({ color: q.col })); pl.userData.nome = q.nome; grp.add(pl); if (globale.BSIMondi && !q.mia) globale.BSIMondi.vesti(T, pl, q.nome.toLowerCase(), sel ? 0.12 : 0.075);
+      U.sc.add(grp); U.gruppi.push({ q: q, grp: grp, pl: pl, sel: sel });
     });
     if (!U.raf) { var prec = 0; (function giro(ora) { if (!ST.aperto || ST.modo !== 'universo') { U.raf = 0; return; } U.raf = requestAnimationFrame(giro); var dt = prec ? Math.min(0.1, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora; U.t += dt * 0.25;
-      U.gruppi.forEach(function (g) { var q = g.q, M = 2 * Math.PI * U.t / q.T, E = M; for (var k = 0; k < 6; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); var x = q.a * (Math.cos(E) - q.e), z = g.b * Math.sin(E), r = Math.hypot(x, z); g.pl.position.set(x / r * g.s(r), 0, z / r * g.s(r)); });
+      U.gruppi.forEach(function (g) { g.pl.position.fromArray(dovE(g.q, U.t)); });
       var w = box.clientWidth, h = box.clientHeight; if (U.w !== w || U.h !== h) { U.ren.setSize(w, h, false); U.cam.aspect = w / h; U.cam.updateProjectionMatrix(); U.w = w; U.h = h; }
       U.cam.position.set(U.r * Math.sin(U.az) * Math.cos(U.el), U.r * Math.sin(U.el), U.r * Math.cos(U.az) * Math.cos(U.el)); U.cam.lookAt(0, 0, 0); U.ren.render(U.sc, U.cam); })(0); }
   }
