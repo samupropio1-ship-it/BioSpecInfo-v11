@@ -14,6 +14,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
   RDKit ETKDGv3 + MMFF94 (`tools/genera-scene-molecole.py` → `models/scene-molecole.json`); cianine e catene grasse con distanze e angoli ideali. Catene tenute distese e zuccheri in forma aperta: in acqua non stanno così.
 - **Meselson e Stahl**: doppie eliche con le posizioni atomiche misurate (1BNA) su asse diritto, un colore per isotopo.
 - **Interstellar** (sezione Tempo): al posto di un disco di puntini, il buco nero di Kerr calcolato raggio per raggio. L'immagine si ferma ad a = 0,9995; il pianeta è un segno rotondo ingrandito.
+- **Hawking** (sezione Tempo): stelle piegate attorno al buco nero con lo stesso motore; mentre evapora si accende il disco dell'ombra (raggio √27 GM/c²). Colori, puntini e lampo disegnati.
 
 ## [bsi-v366] — 2026-12-31
 

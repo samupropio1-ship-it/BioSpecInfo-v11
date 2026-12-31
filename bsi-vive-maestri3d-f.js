@@ -2,8 +2,8 @@
    bsi-vive-maestri3d-f.js — 🧊 i maestri del tempo dal vero (v359)
    BioSpecInfo · © Samuele Pio Provenzano
    Einstein, Thorne (due scene), Hawking, Fermi, Feynman: leggono lo stato dei pannelli di
-   bsi-tempo-maestri.js. Modelli per capire: il disco del buco nero non mostra la luce
-   piegata, e il wormhole è un'ipotesi, disegnata come due bocche unite da una gola.
+   bsi-tempo-maestri.js. I buchi neri di Interstellar e di Hawking seguono la luce
+   raggio per raggio; il wormhole è un'ipotesi, disegnata come due bocche unite da una gola.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
@@ -46,10 +46,27 @@
     return function () { if (!s.T) return; var sf = K.sfasamento(s.b, s.T), y = K.gamma(s.b), giro = s.t % 12, z = Math.min(1, giro / 7) * s.T, d = z < s.T / 2 ? s.b * z : s.b * (s.T - z), k = 6.6 / (s.L + s.b * s.T / 2), xB = xA + 0.9 + (s.L + d) * k * 0.86, tb = z / y, X = [xA, xB], tt = [z, tb], i, p = []; bo.forEach(function (o, j) { o.a.position.set(X[j], 0, 0.5); o.l.position.set(X[j], 0, 0.5); o.l.material.uniforms.t.value = s.t; o.e.position.set(X[j], -0.1, 1.85); var n = (j ? 'B: ' : 'A: ') + num(tt[j].toFixed(1)) + t(' anni', ' years'); if (n !== o.n) { o.n = n; o.e.disegna(function (q, W, H) { q.fillStyle = o.c; q.font = '700 74px system-ui'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(n, W / 2, H / 2); }); } }); for (i = 0; i <= 60; i++) { var u = i / 60; p.push([xA + (xB - xA) * (u - Math.sin(2 * PI * u) / (2 * PI) * 0.6), 0.7 * Math.sin(PI * u), 0.5 - 2.3 * Math.pow(Math.sin(PI * u), 0.8)]); } go.traccia(p, null, 0.42); fi.traccia(p); var anello = sf > s.L && giro > 7, f = (giro - 7) / 5 * 2 % 1; vi.visible = anello; va.luce(anello ? 0.8 : 0); if (anello) { if (f < 0.5) { var h = f * 2 * 60, j = Math.min(59, Math.floor(60 - h)), a = p[j], b = p[j + 1], w = 60 - h - j; vi.position.set(a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w); } else vi.position.set(xA + (xB - xA) * (f - 0.5) * 2, -0.9 * Math.sin((f - 0.5) * 2 * PI), 0.5); va.position.copy(vi.position); } };
   };
 
-  /* ═══ HAWKING: più è piccolo, più scotta ═══ */
+  /* ═══ HAWKING: più è piccolo, più scotta. Buco nero di Schwarzschild (motore di Kerr con a = 0, senza disco): le stelle
+     dietro sono piegate raggio per raggio. In ottica geometrica la radiazione che arriva lontano riempie il disco
+     dell'ombra, di raggio √27 GM/c²: per questo è l'ombra stessa ad accendersi. Colore, luminosità e puntini sono disegnati ═══ */
   R3.hawking = function (A, s) {
-    var T = A.T, bh = senza(A.sfera(1, luc(A, 0x000000))), al = A.alone(3, 0xffb060, 0.5), an = senza(A.metti(new T.Mesh(new T.TorusGeometry(1, 0.02, 12, 140), luc(A, 0xffcf8a)))), Q = senza(A.tanti(260, new T.SphereGeometry(1, 10, 8), luc(A))), Tr = senza(A.segmenti(260, luc(A, 0xffffff, { transparent: true, opacity: 0.5 }))), la = A.alone(7, 0xfff0d2, 0), C = new T.Color(), v = new T.Vector3(); A.cielo(420, 30); A.S.inquadra(10.5, -PI / 2, 1.2); var et = A.quadro(3.4, 0.5, 680), n0 = ''; et.position.set(0, 0, -2.75); et.rotation.x = PI / 2;
-    return function () { var S = s.S || [], u = 1.7 / ((s.H || 300) * 0.3), m = s.m == null ? 1 : s.m, r = Math.max(0.03, 1.7 * m), i, cal = 1 - m; bh.visible = an.visible = m > 0; bh.scale.setScalar(r); an.scale.setScalar(r * 1.01); an.quaternion.copy(A.S.cam ? A.S.cam.quaternion : an.quaternion); C.setRGB(1, 0.6 + 0.4 * cal, 0.3 + 0.7 * cal); al.luce(m > 0 ? 0.35 + 0.6 * cal : 0, r * 1.9 + 0.5 * cal, C); la.luce(m > 0 ? 0 : lim((1.12 - s.p) / 0.12, 0, 1)); for (i = 0; i < 260; i++) { var z = S[i]; if (!z || z[1] * u > 9) { Q.via(i); Tr.via(i); continue; } if (!z._d) { var c = 2 * Math.random() - 1, h = Math.sqrt(1 - c * c); z._d = [h * Math.cos(z[0]), h * Math.sin(z[0]), c]; } var q = z[1] * u, e = 1 - z[2]; C.setRGB(1, (110 + 130 * e) / 255, (60 + 195 * e) / 255); Q.dai(i, z._d[0] * q, z._d[1] * q, z._d[2] * q, 0.05, C); Tr.dai(i, [z._d[0] * q, z._d[1] * q, z._d[2] * q], [z._d[0] * (q - 0.45), z._d[1] * (q - 0.45), z._d[2] * (q - 0.45)], 0.012, C); } Q.fatto(); Tr.fatto(); void v; var n = t('massa ', 'mass ') + Math.round(100 * m) + '% · T × ' + (m > 0 ? num((1 / m).toFixed(1)) : '∞'); if (n !== n0) { n0 = n; et.disegna(function (q, W, H) { q.fillStyle = '#ffd9a0'; q.font = '700 52px system-ui'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(n, W / 2, H / 2); }); } };
+    var C = g.BSICinema, R = C && C.K && C.K.kerr, T = A.T, U = {}, M0 = 0.45, N = 260, tm = 0; if (!R || !R.FRAG) throw Error('manca il motore di Kerr');
+    ['uA', 'uIn', 'uOut', 'uT', 'uT0', 'uBeam', 'uErgo', 'uCielo', 'uSpin'].forEach(function (k) { U[k] = { value: 0 }; }); U.uIn.value = 6; U.uMas = { value: M0 }; U.uTem = { value: 1500 }; U.uEm = { value: 0 }; U.uLampo = { value: 0 };
+    var fr = R.FRAG.replace('void main(){ vec3 d = raggio(), x = uPos;', 'uniform float uMas, uTem, uEm, uLampo;\nvoid main(){ vec3 d = raggio(), x = uPos/uMas;').replace('  gl_FragColor = vec4(min(col', '  if (fine == 1) col += nero(uTem)*uEm; float qb = length(cross(uPos, d)); col += nero(uTem)*uLampo*exp(-qb*qb*.35);\n  gl_FragColor = vec4(min(col');
+    var Q = new C.Quadro(A.S, T, { frag: fr, uni: U, defines: { PASSI: 200 }, glow: 0.7, lim: [6, 30], passo: function () { return true; }, vista: function (v) { v.ph = lim(v.ph, 0.03, PI - 0.03); } }); Q.mat.defines.PASSI = Q.lento ? 130 : Q.tel ? 140 : 200; Q.espo = 0.8;
+    var P = senza(A.tanti(N, new T.SphereGeometry(1, 10, 8), luc(A))), Tr = senza(A.segmenti(N, luc(A, 0xffffff, { transparent: true, opacity: 0.45 }))), co = new T.Color(), v = new T.Vector3(), n0 = ''; A.S.vista.bersaglio.set(0, 0, 0); A.S.inquadra(10.5, -PI / 2, 1.3);
+    return function (dt) {
+      tm += dt; var S = s.S || [], u = 1.7 / ((s.H || 300) * 0.3), m = s.m == null ? 1 : s.m, viva = m > 0, k = Math.max(0.004, m), Rs = Math.sqrt(27) * M0 * k, cp = Q.U.uPos.value, i;
+      U.uT.value = tm; U.uMas.value = M0 * k; U.uTem.value = lim(1500 / k, 1500, 16000); U.uEm.value = viva ? 0.5 * Math.pow(1 / Math.max(0.08, k) - 1, 1.2) : 0; U.uLampo.value = viva ? 0 : 6 * lim((1.12 - s.p) / 0.12, 0, 1);
+      for (i = 0; i < N; i++) {
+        var z = S[i], q = z ? z[1] * u : 0; if (!z || q > 9) { P.via(i); Tr.via(i); continue; }
+        if (!z._d) { var c = 2 * Math.random() - 1, h = Math.sqrt(1 - c * c); z._d = [h * Math.cos(z[0]), h * Math.sin(z[0]), c]; }
+        var d = z._d, e = 1 - z[2]; v.set(d[0] * q, d[1] * q, d[2] * q); /* dietro l'ombra non si vede */
+        var L = cp.length() || 1, lungo = v.dot(cp) / L, lato = Math.sqrt(Math.max(0, v.lengthSq() - lungo * lungo)); if (lungo < 0 && lato < Rs * (1 - lungo / L)) { P.via(i); Tr.via(i); continue; }
+        co.setRGB(1, (110 + 130 * e) / 255, (60 + 195 * e) / 255); P.dai(i, v.x, v.y, v.z, 0.035, co); var b = Math.max(q - 0.45, 0); Tr.dai(i, [v.x, v.y, v.z], [d[0] * b, d[1] * b, d[2] * b], 0.009, co);
+      }
+      P.fatto(); Tr.fatto(); var n = t('Luce piegata attorno al buco nero, un raggio per pixel · massa ', 'Light bent around the black hole, one ray per pixel · mass ') + Math.round(100 * m) + '% · T × ' + (viva ? num((1 / m).toFixed(1)) : '∞'); if (n !== n0) { n0 = n; A.S.didascalia.textContent = n; }
+    };
   };
 
   /* ═══ FERMI: centosessanta particelle, ognuna finisce quando capita ═══ */
