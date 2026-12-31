@@ -23,8 +23,8 @@
     supernova: SP.concat('supernova'), pulsar: SP.concat('pulsar'), kilonova: SP.concat('kilonova'), cepheid: SP.concat('cefeide'), browndwarf: SP.concat('nanabruna'), whitedwarf: SP.concat('nanabianca'), tde: SP.concat('tde')
   };
   /* i corpi del motore «dal vero»: un pulsante, un corpo (bsi-corpi-*.js) */
-  var CO = g.BSICorpi, CASA = { sastrostelle: 'Stelle estreme', snubeism: 'Nubi, dischi', sastrogal: 'Blazar e bolle', sastroeso: 'Mondi lontani', sastrosole: 'La cometa', sfotosup: 'Fluorescenza dal vero', sastrowh: 'Attraversa il wormhole' };
-  if (CO) Object.keys(CO.CORPI).forEach(function (k) { SCENE[k] = [CO.CORPI[k].sez, CASA[CO.CORPI[k].sez], null, null, k]; });
+  var CO = g.BSICorpi, CASA = { sastrostelle: 'Stelle estreme', snubeism: 'Nubi, dischi', sastrogal: 'Blazar e bolle', sastroeso: 'Mondi lontani', sastrosole: 'La cometa', sfotosup: 'Fluorescenza dal vero', sastrowh: 'Attraversa il wormhole', interstellar: 'Interstellar: le scene' };
+  if (CO) Object.keys(CO.CORPI).forEach(function (k) { SCENE[k] = [CO.CORPI[k].sez === 'interstellar' ? 'sastrobh' : CO.CORPI[k].sez, CASA[CO.CORPI[k].sez], null, null, k]; });
   function nudo(s) { return String(s).replace(/[^\wÀ-ÿ’' ]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function scheda(n) { var v = SCENE[n]; if (!v) return null; var q = nudo(v[1]); return F.schede(v[0]).filter(function (x) { return nudo(x.nome[0]).indexOf(q) >= 0; })[0] || null; }
   function spaccato(v) { var d = v[2] && g.BSISpaccatoDati; return d ? d.perId(v[2]) : null; }

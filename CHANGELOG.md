@@ -35,6 +35,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
   Strömgren, riflessione, Testa di Cavallo anche all'infrarosso. Forme modellate a mano, filamenti di rumore.
 - **Lab Quantistico, Simulazioni, Chimica Organica e PRO Hub** hanno accanto a ogni argomento le schede delle scene vere (`bsi-ponte-menu.js`, `bsi-ponte-dentro.js`); i vecchi disegni piatti restano ripiegati, con i loro comandi.
 
+### 🎬 La fisica di Interstellar
+- **`bsi-interstellar.js`**, in Buchi neri: Gargantua con i parametri pubblicati da James, von Tunzelmann, Franklin e Thorne (2015) e gli effetti che il film ha tolto; il wormhole del film (raggio 1 km, 2a = 0,01 ρ, W = 0,05 ρ);
+  il pianeta di Miller con un'onda di 1200 m; la scheda dei dati, 23 numeri ciascuno con fonte o conto. Immagini calcolate da noi. Il libro di Thorne non è stato letto per intero.
+
 ### 🌀 Attraversare un wormhole
 - **`bsi-corpi-wormhole.js`**: ogni raggio di luce è una geodetica della metrica di Ellis, con gola lunga a piacere; si passa dall'altra parte e, voltandosi, si rivede il proprio cielo nella bocca. La deviazione coincide
   con la formula esatta 2K(b/h) entro 4·10⁻⁶ rad. I due cieli sono disegnati; il wormhole resta un'ipotesi. In Astrochimica prende il posto del disegno a linee.
