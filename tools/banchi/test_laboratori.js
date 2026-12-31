@@ -233,7 +233,7 @@ function carica() {
       }
       /* Le Chatelier nella pagina: aggiungo N₂ e guardo NH₃ salire */
       document.querySelector('.nav-group-tab[data-group="4"]').click(); document.querySelector('.nav-btn[data-s="schiequil"]').click(); await pausa(500);
-      const sq = document.getElementById('schiequil'); sq.querySelectorAll('.bsiFX-schede button')[0].click(); await pausa(4000);
+      const sq = document.getElementById('schiequil'); sq.querySelectorAll('.bsiFX-schede button')[0].click(); await pausa(300); /* fuori vista l'animazione dorme: la si porta al centro */ [...sq.querySelectorAll('canvas')].find(x => x.offsetParent).scrollIntoView({ block: 'center' }); await pausa(4000);
       const pq = [...sq.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), leggiNH3 = () => +(/NH₃ ([\d.]+) M/.exec(pq.textContent) || [0, NaN])[1];
       const prima = leggiNH3(); [...pq.querySelectorAll('.bsiFX-bott')].find(x => x.textContent.trim() === '+ N₂').click(); await pausa(3500);
       out.chatelier = { prima, dopo: leggiNH3(), testo: /verso destra|to the right|all’equilibrio|at equilibrium/.test(pq.textContent) };

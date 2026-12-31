@@ -9,6 +9,11 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v366] — 2026-12-31
 
+### 🛠️ Trovati dalla batteria
+- **Voce di Spectra**: la fine in ritardo di un discorso vecchio poteva zittire a metà quello nuovo; ora ogni discorso chiude solo sé stesso.
+- **Palmo**: dalla tappa della cellula il tasto «Apri la sezione» porta a Strutture 3D (puntava al Laboratorio 3D, che non c'è più).
+- **Anatomia** ha il suo lavoro dei Maestri (Hodgkin e Huxley, 1952).
+
 ### 🤲 L'universo nel palmo
 - **Un solo zoom, tutto in scala** (`bsi-palmo.js`): dal protone (10⁻¹⁵ m) all'orizzonte cosmico (10²⁷ m) passando per nucleo, atomo, DNA (1BNA), nucleosomi (1AOI), cellula, pelle, mano, corpo, Terra, pianeti, stelle,
   galassie e rete cosmica. Ogni oggetto ha posizione e grandezza in metri. 24 tappe raccontate, viaggio automatico, regolo, voli verso Sole, Luna, pianeti, Sagittarius A* e Andromeda.

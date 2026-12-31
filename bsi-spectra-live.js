@@ -325,7 +325,8 @@
       /* (v282) la voce non deve restare «bloccata»: se la voce integrata finisce, è annullata O
          fallisce (decodifica/AudioContext), voce.inCorso va SEMPRE azzerato, altrimenti la frase
          successiva (promemoria, risposta) non parte più. Il ramo d'errore chiude come la fine. */
-      var chiudiVoce = function () { voce.inCorso = false; if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); };
+      /* (v366) la fine in ritardo di un discorso vecchio non deve spegnere quello nuovo */
+      var mioVQ = voce.giro, chiudiVoce = function () { if (mioVQ !== voce.giro) return; voce.inCorso = false; if (hud.volto) hud.volto.taci(); stato('attesa'); if (fatto) fatto(); };
       VQ.parla(detto, { suBocca: function (b) { hud.energia = Math.max(0.35, b.energia); if (hud.volto && hud.volto.allinea && b.frazione != null) hud.volto.allinea(Math.floor(b.frazione * detto.length)); } })
         .then(function (r) { if (r && r.annullato) return; chiudiVoce(); }, chiudiVoce);
       return true;
