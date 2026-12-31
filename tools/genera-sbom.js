@@ -146,6 +146,12 @@ const COMPONENTI = [
 const PROPRI = [
   { file: 'index.html',     ruolo: 'Applicazione principale: interfaccia, sezioni didattiche, dati chimici.',
     ruoloEn: 'Main application: interface, teaching sections, chemical data.' },
+  { file: 'models/vere/lipidi-lievi.bin', ruolo: 'Lipidi della membrana, versione leggera.',
+    ruoloEn: 'Membrane lipids, light version.' },
+  { file: 'models/vere/lipidi.bin', ruolo: 'Lipidi della membrana costruiti al calcolatore.',
+    ruoloEn: 'Computer-built membrane lipids.' },
+  { file: 'models/vere/mitocondrio.bin', ruolo: 'Mitocondrio costruito al calcolatore (modello, non misura).',
+    ruoloEn: 'Computer-built mitochondrion (a model, not a measurement).' },
   { file: 'bsi-ai-hub.js',  ruolo: 'Agente AI «Spectra»: ciclo agentico, strumenti, gestione dei fornitori.',
     ruoloEn: '«Spectra» AI agent: agentic loop, tools, provider management.' },
   { file: 'bsi-spettri.js', ruolo: 'Motore di predizione spettrale IR/NMR su grafo molecolare.',
