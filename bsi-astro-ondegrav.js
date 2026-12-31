@@ -501,7 +501,7 @@
         var orb = new T.Group(); S.aggiungi(orb);
         orb.add(ellisse(q, 0x6bcfff)); var e2 = ellisse(1 - q, 0xffb86b); e2.rotation.z = Math.PI; orb.add(e2);
         var pulsar = new T.Mesh(new T.SphereGeometry(0.12, 24, 16), new T.MeshStandardMaterial({ color: 0x9fd8ff, emissive: 0x335577 })); orb.add(pulsar);
-        var comp = new T.Mesh(new T.SphereGeometry(0.12, 24, 16), new T.MeshStandardMaterial({ color: 0xffd0a0, emissive: 0x553311 })); orb.add(comp);
+        var comp = new T.Mesh(new T.SphereGeometry(0.12, 24, 16), new T.MeshStandardMaterial({ color: 0xffd0a0, emissive: 0x553311 })); orb.add(comp); if (globale.BSIMondi) { globale.BSIMondi.vestiSole(T, pulsar, 0.12, { K: 20000, macchie: 0 }); globale.BSIMondi.vestiSole(T, comp, 0.12, { K: 9000, macchie: 0 }); }
         pulsar.add(bagliore(T, 0x88ccff, 0.8)); comp.add(bagliore(T, 0xffc080, 0.6));
         /* i due fasci della pulsar: coni additivi che ruotano */
         var fasci = new T.Group(); pulsar.add(fasci);

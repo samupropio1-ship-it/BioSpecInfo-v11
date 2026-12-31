@@ -685,7 +685,7 @@
       for (var i = 0; i < 70; i++) { var x = rnd() * 512, y = 40 + rnd() * 176, rr = 8 + rnd() * 30; q.fillStyle = rnd() < 0.5 ? '#3f7a3a' : '#7a6a3a'; q.beginPath(); q.ellipse(x, y, rr * 1.6, rr, rnd() * 3, 0, 2 * Math.PI); q.fill(); }
       q.fillStyle = '#e8f1f6'; q.fillRect(0, 0, 512, 18); q.fillRect(0, 238, 512, 18);
       var tex = new T.CanvasTexture(cvT);
-      var terra = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ map: tex, roughness: 0.8 })); terra.rotation.x = Math.PI / 2; gruppo.add(terra);
+      var terra = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ map: tex, roughness: 0.8 })); terra.rotation.x = Math.PI / 2; gruppo.add(terra); if (globale.BSIMondi) globale.BSIMondi.vesti(T, terra, 'terra', 1, { poloY: true, sole: 'camera' });
       var atm = new T.Mesh(new T.SphereGeometry(1.06, 48, 32), new T.MeshBasicMaterial({ color: 0x6bcfff, transparent: true, opacity: 0.12, blending: T.AdditiveBlending, depthWrite: false })); gruppo.add(atm);
       var R = R_GPS / R_TERRA; sat = [];
       for (var p = 0; p < 6; p++) {

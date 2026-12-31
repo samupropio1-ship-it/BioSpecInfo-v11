@@ -65,20 +65,20 @@
       }
       /* B: il vicinato (anni luce) */
       var gB = gruppo('vicinato'); VICINE.forEach(function (st) { var p = vec(st[2], st[3], st[1]), m = new T.Mesh(new T.SphereGeometry(0.06 + 0.04 * Math.cbrt(st[4]), 12, 8), new T.MeshBasicMaterial({ color: st[4] > 1 ? 0xd7f7f3 : 0xff9a70 })); m.position.set(p[0], p[1], p[2]); m.userData.nome = st[0]; m.userData.al = st[1]; gB.add(m); gB.add(ctx.L3.linea(T, [[0, 0, 0], p], 0x2f6bff, 0.25)); });
-      var sole = new T.Mesh(new T.SphereGeometry(0.1, 16, 12), new T.MeshBasicMaterial({ color: 0xffd24a })); gB.add(sole);
+      var sole = new T.Mesh(new T.SphereGeometry(0.1, 16, 12), new T.MeshBasicMaterial({ color: 0xffd24a })); gB.add(sole); if (g.BSIMondi) g.BSIMondi.vestiSole(T, sole, 0.1);
       /* C: il Sole che diventa una pallina da tennis */
       var gC = gruppo('sole');
       var granuli = trama(T, function (q, W, H) { q.fillStyle = '#ff8a2a'; q.fillRect(0, 0, W, H); for (var k = 0; k < 2600; k++) { q.fillStyle = 'rgba(255,' + (150 + Math.floor(rnd() * 70)) + ',40,' + (0.2 + rnd() * 0.3) + ')'; q.beginPath(); q.arc(rnd() * W, rnd() * H, 2 + rnd() * 5, 0, 2 * PI); q.fill(); } });
       var tennis = trama(T, function (q, W, H) { q.fillStyle = '#d8e85a'; q.fillRect(0, 0, W, H); q.strokeStyle = '#f4f8e6'; q.lineWidth = 9; q.beginPath(); for (var x = 0; x <= W; x += 4) { var y = H / 2 + Math.sin(x / W * 4 * PI) * H * 0.28; if (!x) q.moveTo(x, y); else q.lineTo(x, y); } q.stroke(); });
-      var palla = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ map: granuli })); gC.add(palla);
+      var palla = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ map: granuli })); gC.add(palla); if (g.BSIMondi) g.BSIMondi.vestiSole(T, palla, 1, { corona: false });
       /* D–E: lo schema in scala (metri del modello) */
       var gD = gruppo('schema'), griglia = new T.GridHelper(600, 60, 0x2f6bff, 0x13244a); griglia.rotation.x = PI / 2; griglia.material.transparent = true; griglia.material.opacity = 0.35; gD.add(griglia);
-      var palla2 = new T.Mesh(new T.SphereGeometry(CONST.pallina / 2, 32, 24), new T.MeshBasicMaterial({ color: 0xffd24a })); gD.add(palla2);
+      var palla2 = new T.Mesh(new T.SphereGeometry(CONST.pallina / 2, 32, 24), new T.MeshBasicMaterial({ color: 0xffd24a })); gD.add(palla2); if (g.BSIMondi) g.BSIMondi.vestiSole(T, palla2, CONST.pallina / 2);
       var orbite = [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { var r = oggi(k) * CONST.UA / CONST.scala, c = new T.Mesh(new T.RingGeometry(r * 0.998, r * 1.002, 256), new T.MeshBasicMaterial({ color: k === 2 ? 0x6fa8ff : 0x8aa0c8, transparent: true, opacity: 0.5, side: T.DoubleSide })); gD.add(c); return r; });
-      var terra = new T.Mesh(new T.SphereGeometry(CONST.Dterra / CONST.scala / 2 * 40, 16, 12), new T.MeshBasicMaterial({ color: 0x6fa8ff })); terra.position.set(orbite[2], 0, 0); gD.add(terra);   /* ingrandita ×40 per vederla; la lente mostra la misura vera */
-      var nettuno = new T.Mesh(new T.SphereGeometry(2, 12, 8), new T.MeshBasicMaterial({ color: 0x6f8fff })); nettuno.position.set(-orbite[7] * 0.7, orbite[7] * 0.714, 0); gD.add(nettuno);
+      var terra = new T.Mesh(new T.SphereGeometry(CONST.Dterra / CONST.scala / 2 * 40, 16, 12), new T.MeshBasicMaterial({ color: 0x6fa8ff })); terra.position.set(orbite[2], 0, 0); gD.add(terra); if (g.BSIMondi) g.BSIMondi.vesti(T, terra, 'terra', CONST.Dterra / CONST.scala / 2 * 40, { fine: true });   /* ingrandita ×40 per vederla; la lente mostra la misura vera */
+      var nettuno = new T.Mesh(new T.SphereGeometry(2, 12, 8), new T.MeshBasicMaterial({ color: 0x6f8fff })); nettuno.position.set(-orbite[7] * 0.7, orbite[7] * 0.714, 0); gD.add(nettuno); if (g.BSIMondi) g.BSIMondi.vesti(T, nettuno, 'nettuno', 2);
       /* F: il globo con i cerchi delle stelle vicine alla stessa scala */
-      var gF = gruppo('globo'), RT = 6.371e6, globo = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ color: 0x3a6fb0 })); gF.add(globo);
+      var gF = gruppo('globo'), RT = 6.371e6, globo = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ color: 0x3a6fb0 })); gF.add(globo); if (g.BSIMondi) g.BSIMondi.vesti(T, globo, 'terra', 1, { poloY: true, sole: 'camera' });
       try { new T.TextureLoader().load('./textures/earth_day.jpg', function (tx) { globo.material.map = tx; globo.material.color.set(0xffffff); globo.material.needsUpdate = true; }); } catch (e) { }
       var lat0 = 41.9 * PI / 180, lon0 = 12.5 * PI / 180;   /* il Sole posato a Roma */
       function sulGlobo(lat, lon) { return new T.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)).multiplyScalar(1.004); }

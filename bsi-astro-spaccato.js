@@ -163,11 +163,14 @@
     '  return vec2(sqrt(d1), sqrt(d2)); }'
   ].join('\n');
   function matSuperficie(T) {
+    var MO = g.BSIMondi, vera = MO && MO.PELLE;   /* v364: superficie del Sole vero per le stelle */
     return new T.ShaderMaterial({
+      extensions: { derivatives: true },
       uniforms: { uCol: { value: new T.Color(1, 0.7, 0.3) }, uCol2: { value: new T.Color(0.35, 0.06, 0.06) }, uTempo: { value: 0 }, uScala: { value: 9 }, uModo: { value: 0 }, uCaldo: { value: 0 }, uOpac: { value: 1 }, uMacchie: { value: 0 }, uLampo: { value: 0 }, uFronte: { value: 0 }, uColL: { value: new T.Color(0.85, 0.92, 1) } },
       vertexShader: 'varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
-      fragmentShader: ['uniform vec3 uCol; uniform vec3 uCol2; uniform float uTempo; uniform float uScala; uniform float uModo; uniform float uCaldo; uniform float uOpac; uniform float uMacchie; uniform float uLampo; uniform float uFronte; uniform vec3 uColL; varying vec3 vP; varying vec3 vN; varying vec3 vV;', RUMORE,
+      fragmentShader: ['uniform vec3 uCol; uniform vec3 uCol2; uniform float uTempo; uniform float uScala; uniform float uModo; uniform float uCaldo; uniform float uOpac; uniform float uMacchie; uniform float uLampo; uniform float uFronte; uniform vec3 uColL; varying vec3 vP; varying vec3 vN; varying vec3 vV;', RUMORE, vera ? (MO.RUM.split('\n').slice(1).join('\n').replace('vec3 lin(', 'vec3 lin_(') + '\n' + MO.PELLE) : '',
         'void main(){ vec3 q = normalize(vP); float mu = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); vec3 col; float a = uOpac;',
+        vera ? '  if (uModo < 0.5) { vec3 cc = pow(uCol/max(uCol.r, max(uCol.g, uCol.b)), vec3(1.45)); float blu = step(cc.r, cc.b + .15); col = pelle(q.xzy, mu, length(fwidth(q)), uScala*3.1, cc, max(uMacchie, .0)*(1. - blu), uTempo); } else' : '',
         '  if (uModo < 0.5) { vec2 v = voronoi(q*uScala, uTempo*0.5); float bordo = smoothstep(0.0, 0.2, v.y - v.x); vec2 v2 = voronoi(q*uScala*3.1 + 7., uTempo*0.8); float fine = smoothstep(0.0, 0.25, v2.y - v2.x);',
         '    float gr = clamp(0.3 + 0.7*bordo*(0.8 + 0.2*fine) - 0.2*v.x, 0., 1.); col = mix(uCol2, uCol, gr);',
         '    float sp = fbm(q*2.1 + vec3(uTempo*0.004, 1.3, 0.)); float umbra = smoothstep(0.69, 0.72, sp)*uMacchie; float pen = (smoothstep(0.63, 0.69, sp)*uMacchie) - umbra; col *= 1. - 0.78*umbra - 0.38*pen;',
@@ -319,7 +322,7 @@
     var tipo = sc.corpo.tipo;
     /* cielo */
     /* (v261) cielo: stelle con il loro colore e la fascia della Via Lattea, più fitta verso il centro galattico */
-    (function () { var n = 2400, nv = 9000, N = n + nv, p = new Float32Array(N * 3), cl = new Float32Array(N * 3), r2 = rnd32(3), R = 60, inc = 0.9;
+    if (!(g.BSIMondi && g.BSIMondi.cielo)) (function () { var n = 2400, nv = 9000, N = n + nv, p = new Float32Array(N * 3), cl = new Float32Array(N * 3), r2 = rnd32(3), R = 60, inc = 0.9;
       for (var i = 0; i < N; i++) { var x, y, z, k;
         if (i < n) { z = 2 * r2() - 1; var a = 2 * PI * r2(), s0 = Math.sqrt(1 - z * z); x = s0 * Math.cos(a); y = s0 * Math.sin(a); k = 0.35 + 0.65 * Math.pow(r2(), 4); }
         else { var lo = 2 * PI * r2(), g1 = r2() + r2() + r2() - 1.5, la = g1 * (0.09 + 0.12 * Math.exp(-Math.pow((lo - 3.4) / 0.6, 2))); x = Math.cos(la) * Math.cos(lo); y = Math.cos(la) * Math.sin(lo); z = Math.sin(la); var yy = y * Math.cos(inc) - z * Math.sin(inc); z = y * Math.sin(inc) + z * Math.cos(inc); y = yy; k = 0.12 + 0.28 * r2() * (1 + 1.5 * Math.exp(-Math.pow((lo - 3.4) / 0.5, 2))); }

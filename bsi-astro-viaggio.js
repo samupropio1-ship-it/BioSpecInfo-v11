@@ -125,13 +125,13 @@
       var E = F.calcolo.eliosfera, rnd = mulberry(42), n = E.versore(E.NASO.lon, E.NASO.lat), R0 = E.modelloAsimmetrico().R0;
       S.pulisci(); oggetti = []; radice = new T.Group(); S.aggiungi(radice);
       /* il Sole */
-      var sole = new T.Mesh(new T.SphereGeometry(1, 24, 16), new T.MeshBasicMaterial({ color: 0xffd27a })); radice.add(sole); radice.userData.sole = sole;
+      var sole = new T.Mesh(new T.SphereGeometry(1, 24, 16), new T.MeshBasicMaterial({ color: 0xffd27a })); radice.add(sole); if (globale.BSIMondi) globale.BSIMondi.vestiSole(T, sole, 1); radice.userData.sole = sole;
       /* pianeti e fascia di Kuiper */
       var oggi = Date.now();
       PIANETI.forEach(function (P, ip) {
         var orb = [], e = P[3], a = P[2], w = P[6] * RAD; for (var k = 0; k <= 160; k++) { var E2 = 2 * PI * k / 160, xv = a * (Math.cos(E2) - e), yv = a * Math.sqrt(1 - e * e) * Math.sin(E2); orb.push(new T.Vector3(xv * Math.cos(w) - yv * Math.sin(w), xv * Math.sin(w) + yv * Math.cos(w), 0)); }
         aggiungi(new T.Line(new T.BufferGeometry().setFromPoints(orb), new T.LineBasicMaterial({ color: 0x7fa6c9, transparent: true, opacity: 0.55 })), a * 2.4, 0.012);
-        var q = pianeta(ip, oggi), m = new T.Mesh(new T.SphereGeometry(a * 0.035 + 0.02, 16, 10), new T.MeshBasicMaterial({ color: P[8] })); m.position.set(q.x, q.y, 0); aggiungi(m, a * 2.4, 0.012);
+        var q = pianeta(ip, oggi), m = new T.Mesh(new T.SphereGeometry(a * 0.035 + 0.02, 16, 10), new T.MeshBasicMaterial({ color: P[8] })); m.position.set(q.x, q.y, 0); aggiungi(m, a * 2.4, 0.012); if (globale.BSIMondi) globale.BSIMondi.vesti(T, m, P[0].toLowerCase(), a * 0.035 + 0.02, { fine: true });
         etichetta(t(P[0], P[1]), '#cfe3f7', [q.x, q.y, a * 0.09], a * 2.4, 0.06);
       });
       var kb = { pos: [] }; for (var i = 0; i < 2500; i++) { var r = 30 + 20 * rnd(), f = 2 * PI * rnd(); kb.pos.push(r * Math.cos(f), r * Math.sin(f), (rnd() - 0.5) * 6); } aggiungi(punti(kb, 0x9fb3c8, 1.5), 100, 0.01);
@@ -251,12 +251,12 @@
       var qEcl = new T.Quaternion().setFromUnitVectors(new T.Vector3(NGP[0], NGP[1], NGP[2]), new T.Vector3(0, 0, 1)), ecl = new T.Group(); ecl.quaternion.copy(qEcl); gr.add(ecl);
       function lab(txt, col, x, y, z, h, gruppo) { var e = L3.testo3d(T, txt, col, h || 0.32); e.position.set(x, y, z); (gruppo || gr).add(e); return e; }
       /* il Sole e i pianeti (nell'eclittica) */
-      var sole = new T.Mesh(new T.SphereGeometry(0.22, 32, 24), new T.MeshBasicMaterial({ color: 0xffd27a })); ecl.add(sole);
+      var sole = new T.Mesh(new T.SphereGeometry(0.22, 32, 24), new T.MeshBasicMaterial({ color: 0xffd27a })); ecl.add(sole); if (globale.BSIMondi) globale.BSIMondi.vestiSole(T, sole, 0.22);
       var oggi = Date.now(), pianeti = [];
       PIANETI.forEach(function (P, ip) {
         var orb = []; for (var k = 0; k <= 160; k++) { var f = 2 * PI * k / 160, E2 = f, xv = P[2] * (Math.cos(E2) - P[3]), yv = P[2] * Math.sqrt(1 - P[3] * P[3]) * Math.sin(E2), w = P[6] * RAD, x = xv * Math.cos(w) - yv * Math.sin(w), y = xv * Math.sin(w) + yv * Math.cos(w), r = Math.hypot(x, y), sc = d(r) / r; orb.push(new T.Vector3(x * sc, y * sc, 0)); }
         ecl.add(new T.Line(new T.BufferGeometry().setFromPoints(orb), new T.LineBasicMaterial({ color: 0x9fb3c8, transparent: true, opacity: 0.45 })));
-        var m = new T.Mesh(new T.SphereGeometry(0.05 + 0.025 * Math.min(4, P[2] / 2), 16, 12), new T.MeshStandardMaterial({ color: P[8], roughness: 0.6, emissive: P[8], emissiveIntensity: 0.25 })); ecl.add(m);
+        var m = new T.Mesh(new T.SphereGeometry(0.05 + 0.025 * Math.min(4, P[2] / 2), 16, 12), new T.MeshStandardMaterial({ color: P[8], roughness: 0.6, emissive: P[8], emissiveIntensity: 0.25 })); ecl.add(m); if (globale.BSIMondi) globale.BSIMondi.vesti(T, m, P[0].toLowerCase(), 0.05 + 0.025 * Math.min(4, P[2] / 2));
         var et = lab(t(P[0], P[1]), '#dfe9f5', 0, 0, 0, 0.3, ecl); pianeti.push({ i: ip, m: m, et: et });
       });
       function posPianeti(data) { pianeti.forEach(function (q) { var p = pianeta(q.i, data), r = Math.hypot(p.x, p.y), sc = d(r) / r; q.m.position.set(p.x * sc, p.y * sc, 0); q.et.position.set(p.x * sc, p.y * sc, 0.2); }); }

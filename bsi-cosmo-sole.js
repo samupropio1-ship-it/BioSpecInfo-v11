@@ -34,8 +34,8 @@
       function gruppo(n) { var x = new T.Group(); x.visible = false; S.aggiungi(x); gr[n] = x; return x; }
       function mat(c, o) { return new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }); }
       /* A: il Sole, i pianeti, il foglio di corrente e la spirale di Parker (UA, non in scala per il Sole) */
-      var gA = gruppo('foglio'), sole = new T.Mesh(new T.SphereGeometry(0.35, 48, 32), new T.MeshBasicMaterial({ color: 0xffb347 })); gA.add(sole);
-      var alone = new T.Mesh(new T.SphereGeometry(0.55, 32, 24), mat(0xff8a2a, 0.12)); gA.add(alone);
+      var gA = gruppo('foglio'), sole = new T.Mesh(new T.SphereGeometry(0.35, 48, 32), new T.MeshBasicMaterial({ color: 0xffb347 })); gA.add(sole); if (g.BSIMondi) g.BSIMondi.vestiSole(T, sole, 0.35, { corona: false });
+      var alone = new T.Mesh(new T.SphereGeometry(0.55, 32, 24), mat(0xff8a2a, 0.12)); gA.add(alone); alone.visible = !g.BSIMondi;
       function strato(r0, r1, dPhi, col, op) {
         var NR = 24, NF = 72, pos = [], idx = [];
         for (var i = 0; i <= NR; i++) { var r = r0 + (r1 - r0) * i / NR; for (var j = 0; j <= NF; j++) { var ph = j / NF * 2 * PI, la = foglio(r, ph + dPhi); pos.push(r * Math.cos(la) * Math.cos(ph), r * Math.cos(la) * Math.sin(ph), r * Math.sin(la)); } }
@@ -46,10 +46,10 @@
       gA.add(strato(0.6, 9, 0, 0xffc04a, 0.06)); gA.add(strato(0.6, 9, 0.12, 0xff5aa8, 0.04));
       var ciano = strato(0.2, 1.6, 0.05, 0x3fe0e0, 0.12); gA.add(ciano);
       for (var k = 0; k < 8; k++) { var pts = []; for (var r = 0.4; r < 9; r += 0.05) { var ph = k * PI / 4 - CONST.Omega * r * CONST.UA / CONST.vVento; pts.push(new T.Vector3(r * Math.cos(ph), r * Math.sin(ph), 0)); } gA.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xd7f7f3, transparent: true, opacity: 0.25 }))); }
-      var pianeti = [[1, 0x6fa8ff, 0.06], [1.52, 0xff7a4a, 0.05], [5.2, 0xb08a60, 0.14]].map(function (p) { var m = new T.Mesh(new T.SphereGeometry(p[2], 16, 12), new T.MeshBasicMaterial({ color: p[1] })); gA.add(m); return { m: m, a: p[0], w: 2 * PI / Math.pow(p[0], 1.5) * 0.3 }; });
+      var pianeti = [[1, 0x6fa8ff, 0.06, 'terra'], [1.52, 0xff7a4a, 0.05, 'marte'], [5.2, 0xb08a60, 0.14, 'giove']].map(function (p) { var m = new T.Mesh(new T.SphereGeometry(p[2], 16, 12), new T.MeshBasicMaterial({ color: p[1] })); gA.add(m); if (g.BSIMondi) g.BSIMondi.vesti(T, m, p[3], p[2]); return { m: m, a: p[0], w: 2 * PI / Math.pow(p[0], 1.5) * 0.3 }; });
       /* B–C: la magnetosfera (raggi terrestri) col vento solare */
       var gB = gruppo('magnetosfera'), Mo = M(), Bz = -5, Sh = Mo ? Mo.shue(Bz, Mo.pressione(5, 450)) : { r0: 10, alfa: 0.6 };
-      var terra = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshBasicMaterial({ color: 0x1b2a40 })); gB.add(terra);
+      var terra = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshBasicMaterial({ color: 0x1b2a40 })); gB.add(terra); if (g.BSIMondi) g.BSIMondi.vesti(T, terra, 'terra', 1, { sole: [1e4, 0, 0] });
       if (Mo) [0, 3, 6, 9, 12, 15, 18, 21].forEach(function (mlt) { [52, 60, 66, 70, 74, 79, 84].forEach(function (lat) { [true, false].forEach(function (nord) { var tr = Mo.traccia(Mo.piede(lat * PI / 180, mlt, nord), nord ? -1 : 1, Bz, Sh, 45, 2400); if (tr.esito === 'chiusa' && !nord) return; gB.add(ctx.L3.linea(T, tr.punti, tr.esito === 'chiusa' ? 0xd7f7f3 : 0x9fb3c8, tr.esito === 'chiusa' ? 0.45 : 0.28)); }); }); });
       (function () { var p = []; for (var i = 0; i <= 64; i++) { var a = i / 64 * 0.62 * PI, rr = (Mo ? Mo.rShue(Sh, Math.cos(a)) : 10) * 1.2; for (var j = 0; j <= 48; j++) { var b = j / 48 * 2 * PI; p.push(rr * Math.cos(a), rr * Math.sin(a) * Math.cos(b), rr * Math.sin(a) * Math.sin(b)); } } var gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(p, 3)); gB.add(new T.Points(gg, new T.PointsMaterial({ color: 0x9fb3c8, size: 0.12, transparent: true, opacity: 0.35 }))); })();
       var NV = 2600, vp = new Float32Array(NV * 3), gv = new T.BufferGeometry(); gv.setAttribute('position', new T.BufferAttribute(vp, 3));
@@ -57,7 +57,7 @@
       gB.add(new T.Points(gv, new T.PointsMaterial({ color: 0x5aff9a, size: 0.7, transparent: true, opacity: 0.75, blending: T.AdditiveBlending, depthWrite: false })));
       var discoSole = new T.Mesh(new T.CircleGeometry(30, 64), new T.MeshBasicMaterial({ color: 0xff9a3c })); discoSole.position.set(170, -40, -30); discoSole.lookAt(0, 0, 0); gB.add(discoSole);
       /* D: la Terra vista dal polo, con l'ovale calcolato */
-      var gD = gruppo('polo'), globo = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ color: 0x24456e })); globo.rotation.x = PI / 2; gD.add(globo);
+      var gD = gruppo('polo'), globo = new T.Mesh(new T.SphereGeometry(1, 64, 48), new T.MeshBasicMaterial({ color: 0x24456e })); globo.rotation.x = PI / 2; gD.add(globo); if (g.BSIMondi) g.BSIMondi.vesti(T, globo, 'terra', 1, { poloY: true, sole: [1e4, 0, 0] });
       try { new T.TextureLoader().load('./textures/earth_day.jpg', function (tx) { globo.material.map = tx; globo.material.color.set(0x5a6878); globo.material.needsUpdate = true; }); } catch (e) { }
       if (Mo) { var pos = [], col = [], ind = [], N = 64; for (var i = 0; i <= N; i++) { var mlt = 24 * i / N, lat = Mo.confineCalotta(mlt, Bz, true); [[lat - 4 * PI / 180, 1.01, [0.25, 1, 0.45]], [lat, 1.01, [0.35, 1, 0.55]], [lat, 1.05, [1, 0.25, 0.3]]].forEach(function (c) { var p = Mo.piede(c[0], mlt, true), s = c[1] / 1.01; pos.push(p[0] * s, p[1] * s, p[2] * s); col.push(c[2][0], c[2][1], c[2][2]); }); } for (i = 0; i < N; i++) { var a = 3 * i, b = 3 * (i + 1); ind.push(a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2); } var go = new T.BufferGeometry(); go.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); go.setAttribute('color', new T.Float32BufferAttribute(col, 3)); go.setIndex(ind); gD.add(new T.Mesh(go, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }))); }
       /* E: il cielo con le montagne e le tende (shader illustrativo) */

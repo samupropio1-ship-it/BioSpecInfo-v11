@@ -204,6 +204,13 @@
     '  return vec2(sqrt(d1), sqrt(d2)); }'
   ].join('\n');
   function materialeSuperficie(T) {
+    var MO = globale.BSIMondi;
+    if (MO && MO.PELLE) return new T.ShaderMaterial({   /* v364: la stessa superficie del Sole vero: granuli, rete, macchie, bordo scuro */
+      uniforms: { uCol: { value: new T.Color(1, 0.85, 0.6) }, uTempo: { value: 0 }, uScala: { value: 9 }, uU: { value: 0.6 } }, extensions: { derivatives: true }, side: 2,
+      vertexShader: 'varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+      fragmentShader: ['uniform vec3 uCol; uniform float uTempo; uniform float uScala; varying vec3 vP; varying vec3 vN; varying vec3 vV;', MO.RUM, MO.PELLE,
+        'void main(){ vec3 q = normalize(vP).xzy; vec3 c = pow(uCol/max(uCol.r, max(uCol.g, uCol.b)), vec3(2.2)); float calda = step(c.r, c.b + .15); c *= mix(vec3(1., .82, .5), vec3(1.), calda); gl_FragColor = vec4(pelle(q, abs(dot(normalize(vN), normalize(vV))), length(fwidth(q)), uScala*7., c, 1. - calda, uTempo), 1.); }'].join('\n')
+    });
     return new T.ShaderMaterial({
       uniforms: { uCol: { value: new T.Color(1, 0.85, 0.6) }, uTempo: { value: 0 }, uScala: { value: 9 }, uU: { value: 0.6 } },
       vertexShader: 'varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',

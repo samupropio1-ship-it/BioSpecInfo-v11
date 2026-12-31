@@ -342,7 +342,7 @@
       var R = 5, mondo = new T.Group(); S.aggiungi(mondo);
       S.aggiungi(new T.AmbientLight(0xffffff, 0.6));
       /* l'osservatore al centro: una piccola Terra */
-      mondo.add(new T.Mesh(new T.SphereGeometry(0.35, 32, 20), new T.MeshStandardMaterial({ color: 0x3a6ea8, roughness: 0.6 })));
+      var terrina = new T.Mesh(new T.SphereGeometry(0.35, 32, 20), new T.MeshStandardMaterial({ color: 0x3a6ea8, roughness: 0.6 })); mondo.add(terrina); if (globale.BSIMondi) globale.BSIMondi.vesti(T, terrina, 'terra', 0.35, { sole: 'camera' });
       mondo.add(new T.Mesh(new T.SphereGeometry(R, 48, 32), new T.MeshBasicMaterial({ color: 0x0b1a2e, transparent: true, opacity: 0.25, side: T.BackSide, depthWrite: false })));
       function cerchioDa(M, lat, col, opac) { /* cerchio a latitudine lat nel riferimento M (v_rif = M v_eq ⇒ v_eq = Mᵀ v_rif) */ var Mt = tr(M), pts = []; for (var k = 0; k <= 180; k++) pts.push(mv(Mt, versore(k * 2, lat)).map(function (x) { return x * R; })); return lab.linea(T, pts, col, opac); }
       function meridianoDa(M, lon, col, opac) { var Mt = tr(M), pts = []; for (var k = -90; k <= 90; k += 2) pts.push(mv(Mt, versore(lon, k)).map(function (x) { return x * R; })); return lab.linea(T, pts, col, opac); }

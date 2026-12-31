@@ -43,10 +43,10 @@
       var M = Mo ? Mo.modelloAsimmetrico() : null, naso = M ? M.n : [1, 0, 0];
       var hp = superficie(T, function (d) { return Mo ? Mo.eliopausaDir(d) : 120; }, 0xff3b2f, 0.55, CONST.rMax), ts = superficie(T, function (d) { return Mo ? Mo.shockDir(d) : 90; }, 0x3fd0ff, 0.35, CONST.rMax * 0.8);
       hp.name = 'eliopausa'; ts.name = 'shock-di-terminazione'; eli.add(hp); eli.add(ts);
-      var sole = new T.Mesh(new T.SphereGeometry(4, 32, 24), new T.MeshBasicMaterial({ color: 0xffe08a })); eli.add(sole);
+      var sole = new T.Mesh(new T.SphereGeometry(4, 32, 24), new T.MeshBasicMaterial({ color: 0xffe08a })); eli.add(sole); if (g.BSIMondi) { g.BSIMondi.vestiSole(T, sole, 4); if (g.BSIMondi.cielo) eli.add(g.BSIMondi.cielo(T, 1500, { forza: 0.35 })); }
       /* pianeti esterni (orbite in UA, vere): Giove 5,2, Saturno 9,6, Nettuno 30,1 */
       var orbite = [[5.2, 0xd9b38c, 'Giove'], [9.6, 0xe8d39b, 'Saturno'], [30.1, 0x7fa6ff, 'Nettuno']], pianeti = [];
-      orbite.forEach(function (o) { var c = new T.Mesh(new T.RingGeometry(o[0] - 0.25, o[0] + 0.25, 128), new T.MeshBasicMaterial({ color: 0x8aa0c8, transparent: true, opacity: 0.35, side: T.DoubleSide })); eli.add(c); var p = new T.Mesh(new T.SphereGeometry(1.4, 16, 12), new T.MeshBasicMaterial({ color: o[1] })); eli.add(p); pianeti.push([p, o[0], 2 * PI / Math.pow(o[0], 1.5), o[2]]); });
+      orbite.forEach(function (o) { var c = new T.Mesh(new T.RingGeometry(o[0] - 0.25, o[0] + 0.25, 128), new T.MeshBasicMaterial({ color: 0x8aa0c8, transparent: true, opacity: 0.35, side: T.DoubleSide })); eli.add(c); var p = new T.Mesh(new T.SphereGeometry(1.4, 16, 12), new T.MeshBasicMaterial({ color: o[1] })); eli.add(p); if (g.BSIMondi) g.BSIMondi.vesti(T, p, o[2].toLowerCase(), 1.4); pianeti.push([p, o[0], 2 * PI / Math.pow(o[0], 1.5), o[2]]); });
       /* vento solare: particelle radiali che rallentano e piegano oltre lo shock */
       var NV = 3000, vp = new Float32Array(NV * 3), vv = new Float32Array(NV * 3), gv = new T.BufferGeometry(); gv.setAttribute('position', new T.BufferAttribute(vp, 3));
       function nasci(k) { var u = Math.random() * 2 - 1, a = Math.random() * 2 * PI, s = Math.sqrt(1 - u * u), d = [s * Math.cos(a), s * Math.sin(a), u], r = 5 + Math.random() * 6; vp[3 * k] = d[0] * r; vp[3 * k + 1] = d[1] * r; vp[3 * k + 2] = d[2] * r; var v = 40 + Math.random() * 40; vv[3 * k] = d[0] * v; vv[3 * k + 1] = d[1] * v; vv[3 * k + 2] = d[2] * v; }

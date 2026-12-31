@@ -40,7 +40,7 @@
   ].join('\n');
   var VS = 'varying vec3 vO, vP, vNv; varying vec2 vUv; varying mat3 vM; void main(){ vO = normal; vUv = uv; vNv = normalMatrix*normal; vec4 m = modelViewMatrix*vec4(position, 1.); vP = m.xyz; vM = mat3(modelViewMatrix); gl_Position = projectionMatrix*m; }';
   var FS = [
-    'varying vec3 vO, vP, vNv; varying vec2 vUv; varying mat3 vM; uniform sampler2D map, map2, map3, map4; uniform float uT, uEsp, uRil, uGra, uHa2, uSch, uAcceso; uniform vec2 uPx; uniform float uV[19]; uniform vec3 uMio;',
+    'varying vec3 vO, vP, vNv; varying vec2 vUv; varying mat3 vM; uniform sampler2D map, map2, map3, map4; uniform vec3 uSole; uniform float uT, uEsp, uRil, uGra, uHa2, uSch, uAcceso; uniform vec2 uPx; uniform float uV[19]; uniform vec3 uMio;',
     '#include <common>', '#include <bsdfs>', '#include <lights_pars_begin>', RUM,
     'float vento(float la){ float x = clamp((la/PI + .5)*18., 0., 17.999); int k = int(floor(x)); float a = 0., b = 0.; for (int i = 0; i < 19; i++) { if (i == k) a = uV[i]; if (i == k + 1) b = uV[i]; } return mix(a, b, smoothstep(0., 1., fract(x))); }',
     /* la mappa portata dal vento: due copie sfasate che si danno il cambio, così le bande scorrono senza mai strapparsi */
@@ -68,8 +68,8 @@
     '#ifdef TERRA\n#define RESA { float gi = smoothstep(-.12, .2, g0); vec3 H = normalize(L + V); vec2 so = vec2(dot(L, Ev), dot(L, Av))*.0035; float om = texture2D(map3, un + so).a*uAcceso; float m0 = max(g0, 0.); vec3 sole = I*mix(vec3(1., .55, .3), vec3(1.), smoothstep(0., .3, g0)); vec3 su = al*m0*(1. - .55*om); float nh = max(dot(Ng, H), 0.); su += mare*(vec3(1., .93, .8)*(pow(nh, 260.)*1.6 + pow(nh, 36.)*.16) + vec3(.02, .05, .09)*pow(1. - mu, 4.))*smoothstep(0., .15, g0)*(1. - nf); su = mix(su, vec3(.93, .95, 1.)*(m0*.92 + .02*gi), nf); col += sole*su; if (dot(I, I) > .4) col += lucine*vec3(1.5, 1.05, .6)*(1. - smoothstep(-.16, .04, g0))*(1. - nf*.8)*1.4; }\n#endif',
     '#ifdef ARIA\n#define RESA { float m0 = max(g0*.93 + .07, 0.); col += I*al*pow(m0, 1.05)*pow(mu, .22); }\n#endif',
     '#ifdef GAS\n#define RESA { float m0 = max(g0, 0.), om = 1.; vec3 lo = transpose3(vM)*L; lo.z /= uSch*uSch; lo = normalize(lo); if (uHa2 > .5 && lo.z*o.z < 0.) { float k = -o.z/lo.z; float r = length(o.xy + lo.xy*k); float w = (r - 1.2844)/(2.3532 - 1.2844); if (w > 0. && w < 1.) om = 1. - .88*texture2D(map2, vec2(w, .5)).a; } col += I*al*om*pow(m0, .95)*pow(max(mu, .02), .28)*1.12; }\n#endif',
-    '#if NUM_DIR_LIGHTS > 0\n for (int i = 0; i < NUM_DIR_LIGHTS; i++) { L = directionalLights[i].direction; I = directionalLights[i].color; LUCE_SU RESA } }\n#endif',
-    '#if NUM_POINT_LIGHTS > 0\n for (int i = 0; i < NUM_POINT_LIGHTS; i++) { L = normalize(pointLights[i].position - vP); I = pointLights[i].color; LUCE_SU RESA } }\n#endif',
+    '#ifdef SOLE_FISSO\n L = normalize(uSole - vP); I = vec3(1.75); LUCE_SU RESA } \n#else\n#if NUM_DIR_LIGHTS > 0\n for (int i = 0; i < NUM_DIR_LIGHTS; i++) { L = directionalLights[i].direction; I = directionalLights[i].color; LUCE_SU RESA } }\n#endif',
+    '#if NUM_POINT_LIGHTS > 0\n for (int i = 0; i < NUM_POINT_LIGHTS; i++) { L = normalize(pointLights[i].position - vP); I = pointLights[i].color; LUCE_SU RESA } }\n#endif\n#endif',
     '  col += al*(ambientLightColor)*.012; gl_FragColor = vec4(pell(col*uEsp*.95), 1.); }'
   ].join('\n').replace('void main(){', 'mat3 transpose3(mat3 m){ return mat3(vec3(m[0].x, m[1].x, m[2].x), vec3(m[0].y, m[1].y, m[2].y), vec3(m[0].z, m[1].z, m[2].z)); }\nvoid main(){');
 
@@ -143,19 +143,24 @@
 
   /* ═══ UNA STELLA VIVA ═══ granuli, macchie, facole, protuberanze, corona. Colore dal corpo nero (Tanner Helland, approssimazione), saturato per leggerlo */
   function neroK(K) { var x = K / 100, r = x <= 66 ? 255 : 329.7 * Math.pow(x - 60, -0.1332), v = x <= 66 ? 99.47 * Math.log(x) - 161.12 : 288.12 * Math.pow(x - 60, -0.0755), b = x >= 66 ? 255 : x <= 19 ? 0 : 138.52 * Math.log(x - 10) - 305.04; return [r, v, b].map(function (q) { return Math.pow(Math.max(0, Math.min(255, q)) / 255, 2.2); }); }
+  function tinta(K) { var c = neroK(K); return [c[0], c[1] * (K < 7000 ? 0.74 : 1), c[2] * (K < 7000 ? 0.36 : 1)]; }
+  /* la pelle di una stella: punto p della sfera (polo z), coseno mu verso chi guarda, larghezza px di un pixel, gK celle per raggio; uC colore, uM macchie, uT tempo */
+  var PELLE = [
+    'vec2 celle(vec3 p, float uT){ vec3 i = floor(p), f = fract(p); float a = 9., b = 9.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 k = vec3(float(x), float(y), float(z)), h = vec3(h31(i + k), h31(i + k + 17.3), h31(i + k + 41.7)); h = .5 + .42*sin(uT*.22 + 6.283*h); vec3 q = k + h - f; float d = dot(q, q); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return sqrt(vec2(a, b)); }',
+    'vec3 pelle(vec3 p, float mu, float px, float gK, vec3 uC, float uM, float uT){',
+    '  vec3 w = p*3. + .5*vec3(fb(p*4. + uT*.02), fb(p*4. + 7. - uT*.017), fb(p*4. + 13.)); float gz = fb(w*2.6), rete = 1. - abs(2.*fb(w*3.7 + 3.) - 1.);',
+        '  vec2 g1 = celle(p*gK + fb(p*9.)*3., uT); float gran = smoothstep(.02, .34, g1.y - g1.x); gran = mix(gran, .62, smoothstep(.0014, .0045, px*gK/62.)); float fine = mix(fb(p*150. + uT*.1), .5, smoothstep(.002, .008, px));',
+        /* macchie: solo fra 5° e 40° di latitudine, a coppie */
+        '  float la = abs(p.z), fa = smoothstep(.08, .2, la)*smoothstep(.66, .5, la), m = fb(p*vec3(4.6, 4.6, 7.5) + 31. + .5*fb(p*13.)); float omb = smoothstep(.69, .715, m)*fa*uM, pen = smoothstep(.655, .69, m)*fa*uM, fac = smoothstep(.60, .66, m)*fa*uM*(1. - mu);',
+        '  float e = .60 + .50*gz + .30*(gran - .6) + .22*(fine - .5) + .32*(fb(p*24. - uT*.03) - .48) + .22*(fb(p*70.) - .48) + .13*pow(rete, 5.); e *= 1. - .45*pen - .42*omb; e += fac*.7; float bordo = 1. - .62*(1. - mu) - .1*(1. - mu)*(1. - mu);',
+        '  vec3 t = pow(uC, vec3(1.25 + 1.3*(1. - clamp(e, 0., 1.15)) + .55*(1. - mu))); return pell(t*e*e*bordo*1.75); }'
+  ].join('\n');
   function stella(T, r, opz) {
-    opz = opz || {}; var K = opz.K || 5772, c = neroK(K), gr = new T.Group(), tinta = new T.Vector3(c[0], c[1] * (K < 7000 ? 0.74 : 1), c[2] * (K < 7000 ? 0.36 : 1)), U = { uT: tempo(), uC: { value: tinta }, uM: { value: opz.macchie == null ? (K < 7000 ? 1 : 0) : opz.macchie } };
+    opz = opz || {}; var K = opz.K || 5772, gr = new T.Group(), col = new T.Vector3().fromArray(tinta(K)), U = { uT: tempo(), uC: { value: col }, uM: { value: opz.macchie == null ? (K < 7000 ? 1 : 0) : opz.macchie } };
     var su = new T.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec3 vO, vN, vV; void main(){ vO = normal; vN = normalMatrix*normal; vec4 m = modelViewMatrix*vec4(position, 1.); vV = -m.xyz; gl_Position = projectionMatrix*m; }', extensions: { derivatives: true },
       fragmentShader: 'varying vec3 vO, vN, vV; uniform float uT, uM; uniform vec3 uC;\n' + RUM + '\n' + [
-        /* granuli: celle calde separate da solchi freddi */
-        'vec2 celle(vec3 p){ vec3 i = floor(p), f = fract(p); float a = 9., b = 9.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 k = vec3(float(x), float(y), float(z)), h = vec3(h31(i + k), h31(i + k + 17.3), h31(i + k + 41.7)); h = .5 + .42*sin(uT*.22 + 6.283*h); vec3 q = k + h - f; float d = dot(q, q); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return sqrt(vec2(a, b)); }',
-        'void main(){ vec3 o = normalize(vO); float ro = uT*.02*(1. - .18*o.z*o.z), co = cos(ro), si = sin(ro); vec3 p = vec3(o.x*co + o.y*si, o.y*co - o.x*si, o.z); float mu = clamp(dot(normalize(vN), normalize(vV)), 0., 1.), px = length(fwidth(o));',
-        '  vec3 w = p*3. + .5*vec3(fb(p*4. + uT*.02), fb(p*4. + 7. - uT*.017), fb(p*4. + 13.)); float gz = fb(w*2.6), rete = 1. - abs(2.*fb(w*3.7 + 3.) - 1.);',
-        '  vec2 g1 = celle(p*62. + fb(p*9.)*3.); float gran = smoothstep(.02, .34, g1.y - g1.x); gran = mix(gran, .62, smoothstep(.0014, .0045, px)); float fine = mix(fb(p*150. + uT*.1), .5, smoothstep(.002, .008, px));',
-        /* macchie: solo fra 5° e 40° di latitudine, a coppie */
-        '  float la = abs(o.z), fa = smoothstep(.08, .2, la)*smoothstep(.66, .5, la), m = fb(p*vec3(4.6, 4.6, 7.5) + 31. + .5*fb(p*13.)); float omb = smoothstep(.69, .715, m)*fa*uM, pen = smoothstep(.655, .69, m)*fa*uM, fac = smoothstep(.60, .66, m)*fa*uM*(1. - mu);',
-        '  float e = .60 + .50*gz + .30*(gran - .6) + .22*(fine - .5) + .32*(fb(p*24. - uT*.03) - .48) + .22*(fb(p*70.) - .48) + .13*pow(rete, 5.); e *= 1. - .45*pen - .42*omb; e += fac*.7; float bordo = 1. - .62*(1. - mu) - .1*(1. - mu)*(1. - mu);',
-        '  vec3 t = pow(uC, vec3(1.25 + 1.3*(1. - clamp(e, 0., 1.15)) + .55*(1. - mu))); gl_FragColor = vec4(pell(t*e*e*bordo*1.75), 1.); }'].join('\n') }); su.toneMapped = false;
+        PELLE,
+        'void main(){ vec3 o = normalize(vO); float ro = uT*.02*(1. - .18*o.z*o.z), co = cos(ro), si = sin(ro); vec3 p = vec3(o.x*co + o.y*si, o.y*co - o.x*si, o.z); gl_FragColor = vec4(pelle(p, clamp(dot(normalize(vN), normalize(vV)), 0., 1.), length(fwidth(o)), 62., uC, uM, uT), 1.); }'].join('\n') }); su.toneMapped = false;
     var s = new T.Mesh(new T.SphereGeometry(1, 128, 84).rotateX(Math.PI / 2), su); s.scale.setScalar(r); s.userData.ombra = false; gr.add(s);
     var co = new T.ShaderMaterial({ uniforms: { uT: U.uT, uC: U.uC, uM: U.uM, uR: { value: r } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec2 v; uniform float uR; void main(){ v = position.xy*7.; vec4 c = modelViewMatrix*vec4(0., 0., 0., 1.); float s = length(modelViewMatrix[0].xyz); c.xy += position.xy*7.*uR*s; gl_Position = projectionMatrix*c; }',
       fragmentShader: 'varying vec2 v; uniform float uT, uM; uniform vec3 uC;\n' + RUM + '\n' + ['void main(){ float r = length(v); if (r > 3.48) discard; vec2 d = v/r; float h = r - 1.; ',
@@ -165,7 +170,15 @@
         '  cor *= smoothstep(-.03, .02, h); vec3 c = uC*mix(vec3(1.), vec3(1.4, 1.5, 1.9), smoothstep(0., 1.5, h)*.6)*cor + vec3(1., .22, .09)*pr; gl_FragColor = vec4(pell(c*1.05), 1.); }'].join('\n') }); co.toneMapped = false;
     var pl = new T.Mesh(new T.PlaneGeometry(1, 1), co); pl.renderOrder = 5; pl.frustumCulled = false; pl.userData.ombra = false; gr.add(pl); gr.userData.mat = { uniforms: { uT: { value: 0 } } }; gr.userData.corona = pl; gr.userData.sfera = s; return gr;
   }
-  g.BSIMondi = { DATI: DATI, ARIE: ARIE, VENTI: VENTI, ha: ha, materiale: materiale, atmosfera: atmosfera, anello: anello, stella: stella, neroK: neroK, tempo: tempo, RUM: RUM, ascolta: [] /* chi vuole sapere che è arrivata un'immagine */ };
+  /* ═══ VESTIRE UNA PALLINA ═══ la sfera di prima resta dov'è (con i suoi figli e i suoi moti) ma non si disegna più: al suo posto un mondo vero.
+     opz.sole: punto da cui arriva la luce, nelle coordinate del padre, oppure 'camera'; opz.poloY: la sfera ha il polo su y; opz.aria: false per toglierla */
+  function vesti(T, m, nome, r, opz) {
+    opz = opz || {}; if (!ha(nome)) return null; var fine = r > 0.3 || opz.fine, ma = materiale(T, nome, opz.colore), s = new T.Mesh(new T.SphereGeometry(r, fine ? 128 : 48, fine ? 84 : 32).rotateX(Math.PI / 2), ma), p = new T.Vector3(), so = opz.sole || [0, 0, 0]; m.material.visible = false; if (opz.poloY) s.rotation.x = -Math.PI / 2; s.userData.ombra = false; m.add(s);
+    ma.defines.SOLE_FISSO = 1; ma.uniforms.uSole = { value: p }; s.onBeforeRender = function (ren, sc, cam) { if (so === 'camera') { p.set(-600, 520, 700); return; } p.set(so[0], so[1], so[2]); if (m.parent) p.applyMatrix4(m.parent.matrixWorld); p.applyMatrix4(cam.matrixWorldInverse); };
+    if (nome === 'saturno') s.add(anello(T, r)); return s;
+  }
+  function vestiSole(T, m, r, opz) { m.material.visible = false; var s = stella(T, r, opz || {}); if (opz && opz.corona === false) s.userData.corona.visible = false;   /* dove la scena ha già il suo bagliore */ m.add(s); return s; }
+  g.BSIMondi = { PELLE: PELLE, tinta: tinta, vesti: vesti, vestiSole: vestiSole, DATI: DATI, ARIE: ARIE, VENTI: VENTI, ha: ha, materiale: materiale, atmosfera: atmosfera, anello: anello, stella: stella, neroK: neroK, tempo: tempo, RUM: RUM, ascolta: [] /* chi vuole sapere che è arrivata un'immagine */ };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ═══ IL CIELO VERO ═══ stelle del catalogo Hipparcos fino alla magnitudine 7,5 (posizione, luminosità e colore misurati)
@@ -178,7 +191,7 @@
   function daBV(b) { return 4600 * (1 / (0.92 * b + 1.7) + 1 / (0.92 * b + 0.62)); }
   M.daBV = daBV;
   M.cielo = function (T, R, o) {
-    o = o || {}; var G = new T.Group(), U = { uF: { value: o.forza == null ? 1 : o.forza }, uPx: { value: (g.BSIRisoluzione ? g.BSIRisoluzione.dpr() : 1) } }; if (o.eclittica) G.rotation.x = -23.4393 * Math.PI / 180;
+    o = o || {}; var G = new T.Group(), U = { uF: { value: o.forza == null ? 1 : o.forza }, uPx: { value: (g.BSIRisoluzione ? g.BSIRisoluzione.dpr() : 1) } }; G.userData.cieloVero = 1; if (o.eclittica) G.rotation.x = -23.4393 * Math.PI / 180;
     stelle().then(function (b) {
       var D = new DataView(b), n = Math.floor(b.byteLength / 6), P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n), i;
       for (i = 0; i < n; i++) { var a = D.getUint16(6 * i, true) / 65535 * 2 * Math.PI, d = D.getInt16(6 * i + 2, true) / 32767 * Math.PI / 2, m = D.getUint8(6 * i + 4) / 25 - 1.6, c = M.neroK(daBV(D.getInt8(6 * i + 5) / 50)), f = Math.pow(10, -0.4 * m), s = Math.max(c[0], c[1], c[2]);
@@ -192,4 +205,12 @@
         fragmentShader: 'varying vec3 o; varying vec2 v; uniform sampler2D map; uniform float uF;\n' + M.RUM + '\nvoid main(){ vec3 p = normalize(o); float b = texture2D(map, v).r; if (b < .004) discard; vec3 cg = vec3(-.0549, -.8734, -.4838), pg = vec3(-.8677, -.1981, .4560); float bl = abs(dot(p, pg)), ce = max(0., dot(p, cg)); float f1 = fb(p*9. + 3.), f2 = fb(p*23. + f1*2.), pol = smoothstep(.5, .68, fb(p*7.5 + 11. + f2*.7))*exp(-bl*bl*160.); float l = b*b*(.45 + 1.1*f2)*(.35 + .65*b); vec3 c = mix(vec3(.50, .58, .78), vec3(1., .78, .55), smoothstep(.2, 1., ce)*.8); c = c*l*(1. - .82*pol)*(.55 + .75*ce*ce); c += vec3(.5, .12, .16)*smoothstep(.72, .84, f2)*b*exp(-bl*bl*300.)*.35; gl_FragColor = vec4(c*uF*.62, 1.); }' })); s.renderOrder = -9; s.frustumCulled = false; s.userData.ombra = false; G.add(s); if (o.poi) o.poi(G);
     }; im.src = './textures/mondi/vialattea.webp'; return G;
   };
+  /* le scene di astronomia che avevano un fondo di tinta unita ricevono il cielo vero, la prima volta che si disegnano */
+  var DOVE = '#sastroelio,#sastrogw,#sastrobh,#sastrostelle,#sastrospaccato,#sastroorbite', L3 = g.BSILab3D, Pr = L3 && L3.Scena && L3.Scena.prototype;
+  if (Pr && !Pr._cieloVero) { Pr._cieloVero = 1; var prima = Pr.disegna; Pr.disegna = function () {
+    if (!this._cieloFatto && this.box.isConnected) { this._cieloFatto = 1; if (this.box.closest(DOVE) && !this._quadro) { var c = 0, S = this; this.sc.traverse(function (o) { if (o.userData.cieloVero) c = 1; }); if (!c) { var T = g.THREE, G = M.cielo(T, 1, { forza: 0.5, poi: function () { S.sporca = true; S.avvia(); } }); G.name = 'cielo-vero'; this.sc.add(G); this._cielo = G; this.ren.setClearColor(0x01030a, 1); } } }
+    /* un riquadro a tutto schermo che segue i raggi di luce si disegna da solo il suo cielo, già deviato: lì il nostro si spegne */
+    if (this._cielo) this._cielo.visible = !this.radice.children.some(function (o) { return o.visible && o.frustumCulled === false && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width === 2; });
+    if (this._cielo) { var k = this.cam; this.punta(); this._cielo.position.copy(k.position); this._cielo.scale.setScalar(k.far * 0.6); }   /* sempre all'infinito: segue chi guarda */
+    return prima.apply(this, arguments); }; }
 })(typeof window !== 'undefined' ? window : globalThis);
