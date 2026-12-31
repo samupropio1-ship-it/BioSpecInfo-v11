@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v366` |
-| Commit | `78c1c24aa13c49b222acbe60d5b037768c9e1fe4` |
-| Generated (UTC) | `2026-12-31T16:17:36.188Z` |
+| Commit | `70992d23a985de7544da5a0cae2a787b465d2860` |
+| Generated (UTC) | `2026-12-31T20:30:36.383Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -420,7 +420,7 @@ availability.
 | `bsi-fis-esame.js` | `25b15508d1b29a2a254c2444de21e128bfcba98bd1e6d76582cea156d1326338` |
 | `bsi-fis-esame-scan.js` | `625e7bf83ebd6b3d660fb1cb5a0b629cb8dea88be2cf36ee677ece2af083b8ee` |
 | `bsi-chi-esame-scan.js` | `1504dce6e5ad49bcd79b8660b2af96bba622f2f5d226d2bbc66b4b2da7384347` |
-| `bsi-percorsi.js` | `950c686202f2934009827bc300c787063b325528b7d5ab5385a8ab3b6706345c` |
+| `bsi-percorsi.js` | `43b0493bb60c7584a9c679d12317ca4f72eb9041485fead7ffe37d7b86e94b72` |
 | `bsi-mat-probabilita.js` | `4ede2fc0438a835710f05a243d9003b707112265a4cdf5a0f514bb24c5c85663` |
 | `bsi-mat-visiva.js` | `eee7418c1522e1cb6a8243b6f8521e15d02c7265d868845fd7d5c6f3ca6841fa` |
 | `bsi-fis-em.js` | `51ed42fa640f3a1256fbde26c149f8ad885911abf5d51b4d7472a7c7cfcee771` |
@@ -527,7 +527,7 @@ availability.
 | `bsi-dispense-campi.js` | `2c8b75c11f09c4f81e3c2350158ccd39a586459752a9defc45b2a053318ccff9` |
 | `bsi-corsi-dati.js` | `35c249f068b7b721de333bca107a1635c41180559e74e03a793b806008f95fe5` |
 | `bsi-corsi.js` | `59618b267d923a9485e6c4a265864f0155e630fb7352e5989cafa1aa0f76e460` |
-| `bsi-maestri-dati.js` | `b15a7637f0e8e0a91a3b9af77245278dc6db8534a49c4692ca3519a0d16c3fa7` |
+| `bsi-maestri-dati.js` | `c5fd0e6e1be869c6e1cce6d5c3170e9bacfddc1170fca523af03c81814b71fef` |
 | `bsi-maestri.js` | `86b1e6bd545c87b02d096d528413162e17fd0833dcc5c9b26a65cbeb63635295` |
 | `bsi-scoperte-a.js` | `f0d6ae92632c095d5d5bba8868c267ff07332ec28b4f57fd34d8c8b49bad5e82` |
 | `bsi-scoperte-b.js` | `a5b04e7a3dd2287bb37dce0c13a572aa10f3cd9610865a5b119b87076e843284` |
@@ -577,7 +577,7 @@ availability.
 | `bsi-corpo.js` | `6aa0990c8216c30fa802a2d0f8bda8d1d05c898967f2d0dab6993383b6dfb4ad` |
 | `bsi-corpo-atlante.js` | `c939ae79b997fb809d43db70763e7a811aefe8fc09950dae26bd19e37ca22069` |
 | `bsi-anatomia.js` | `aa074a2828ef2e9c3b868179818819a9050feaedb1bfe6491950a1cea997e43a` |
-| `bsi-palmo.js` | `273dde242ed24451ad878a71759a541562466f34403ade63366d7f9eae0fb7c8` |
+| `bsi-palmo.js` | `4e8270eedd62b10bf09e81d4655fe4815582717da9dd484d1e96446e2b03b33d` |
 | `bsi-vive-maestri3d-f.js` | `23f4b3b692951cdb2f601c34a049c9cd19bbe5ef6b0831f14137376f827f5f4a` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
 | `bsi-fonti-dati.js` | `9a40e334f641e81b2d2bf4984038c330f6d3b1d0a9a1641d1c9a6ed7101d7a6f` |
@@ -625,7 +625,7 @@ availability.
 | `bsi-mat-markov.js` | `e88e848389d3d21688e67205220e470cdf3210d93f8fb8b0ca97e443f7a00d90` |
 | `bsi-mat-svd.js` | `1cd9aa09a504086f36311fc27779a997f9ee6133fac2b0b751125457f8a7fe06` |
 | `bsi-mat-codici.js` | `b7569715d42cb6b91d0d459d09aae24de792add34d7f6439c140ce98cfad5917` |
-| `bsi-spectra-live.js` | `ed194721beaa0d65aedde6cf476b334ec053726e542bfffd700a10bb6cbd9aa1` |
+| `bsi-spectra-live.js` | `0765e5fe926a74a2f08002ddb79e87b68f78890034bcf05ba776e6fc7ad6aec4` |
 | `bsi-spectra-androide.js` | `0a75afc225738755a5fe25707fceec3aeaf32916b4689e242cdee351b91e6c6e` |
 | `bsi-spectra-mente.js` | `29a9666fb7278adcd8747060927f29403b53b47ab00e5d2b5dc6e9ccff311436` |
 | `bsi-spectra-agenda.js` | `cbe3490cc58c8612279f84b63bf1c8be9162404829f2ae866ef7ed831b39af7c` |
@@ -732,4 +732,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2026-12-31T16:17:36.188Z._
+_Generated on 2026-12-31T20:30:36.383Z._
