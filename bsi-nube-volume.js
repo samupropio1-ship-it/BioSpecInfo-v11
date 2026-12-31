@@ -34,7 +34,7 @@
     '  vec2 s = texture(uT, u).rg; float m = dot(s, s); c = uFase < -90. ? mix(uNeg, uPos, smoothstep(-.02, .02, s.x)) : tinta(atan(s.y, s.x)/6.28318 + uFase); return m*m*uRif;',
     '#endif',
     '}',
-    'bool via(vec3 p){ return uTaglio > .5 && p.x > 0. && p.y > 0.; }',
+    'bool via(vec3 p){ return uTaglio > .5 && p.x > 0. && (uTaglio > 1.5 ? p.y < 0. : p.y > 0.); }',
     'float opaco(float q){ return uForza*(pow(min(q, 90.), .62)*.62); }',
     'void main(){',
     '  vec3 d = normalize(vP - uO); vec3 a = (-uL - uO)/d, b = (uL - uO)/d, mi = min(a, b), ma = max(a, b); float t0 = max(max(mi.x, mi.y), max(mi.z, 0.)), t1 = min(ma.x, min(ma.y, ma.z));',
@@ -74,7 +74,7 @@
     return o;
   }
   function telefono() { return Math.min(g.innerWidth || 1000, g.screen ? g.screen.width : 1000) < 700; }
-  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: opz.taglio ? 1 : 0 }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: 48 }, uPos: { value: new T.Color(0.16, 0.56, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
+  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: 48 }, uPos: { value: new T.Color(0.16, 0.56, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
   function si(T) { try { var c = g.document.createElement('canvas').getContext('webgl2'); if (!c) return false; var e = c.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); return !!T.DataTexture3D; } catch (e2) { return false; } }
   var puo = null; function disponibile(T) { if (puo === null) puo = si(T); return puo; }
 

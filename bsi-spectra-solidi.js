@@ -88,7 +88,10 @@
   function valore(v) { return typeof v === 'number' ? v : v.re; }
   function orbitale(A, K, o, r) {
     var T = A.T, Q = C.orbitali, iso = Math.sqrt(soglia(o, 0.9)), R = 0, nodi = o.n - o.l - 1 > 0; Q.campiona(o, 3000, 9).forEach(function (p) { if (Math.abs(valore(Q.psi(o, p[0], p[1], p[2]))) >= iso) R = Math.max(R, Math.hypot(p[0], p[1], p[2])); }); R *= 1.12;
-    [1, -1].forEach(function (s) { var L = livello(function (x, y, z) { return s * valore(Q.psi(o, x, y, z)); }, o.n > 3 ? 64 : 48, R, iso, nodi ? function (x, y) { return x > 0 && y < 0; } : null); if (!L.ix.length) return; var e = 1.25 / R, P = new Float32Array(L.P.length); for (var i = 0; i < P.length; i += 3) { P[i] = L.P[i] * e; P[i + 1] = L.P[i + 2] * e; P[i + 2] = -L.P[i + 1] * e; } var G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setIndex(L.ix); G.computeVertexNormals(); var ma = A.mat(s > 0 ? 0x5fc8ff : 0xffb84d, { side: T.DoubleSide, roughness: 0.25, clearcoat: 0.9 }); ma.userData.materia = 'liscia'; A.metti(new T.Mesh(G, ma)); });
+    /* v365: la stessa funzione come volume di luce, col velo di vetro al 90 %; le superfici restano per i conti e per i dispositivi senza WebGL2 */
+    var NV = g.BSINubeVolume, nube = NV && NV.nube(T, { L: R * 1.45, soglia: iso * iso, psi: function (x, y, z) { return valore(Q.psi(o, x, y, z)); }, taglio: nodi ? 2 : 0 });
+    [1, -1].forEach(function (s) { var L = livello(function (x, y, z) { return s * valore(Q.psi(o, x, y, z)); }, o.n > 3 ? 64 : 48, R, iso, nodi ? function (x, y) { return x > 0 && y < 0; } : null); if (!L.ix.length) return; var e = 1.25 / R, P = new Float32Array(L.P.length); for (var i = 0; i < P.length; i += 3) { P[i] = L.P[i] * e; P[i + 1] = L.P[i + 2] * e; P[i + 2] = -L.P[i + 1] * e; } var G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(P, 3)); G.setIndex(L.ix); G.computeVertexNormals(); var ma = A.mat(s > 0 ? 0x5fc8ff : 0xffb84d, { side: T.DoubleSide, roughness: 0.25, clearcoat: 0.9 }); ma.userData.materia = 'liscia'; if (nube) ma.visible = false; A.metti(new T.Mesh(G, ma)); });
+    if (nube) { nube.scale.setScalar(1.25 / R); nube.rotation.x = -PI / 2; A.metti(nube); }
     void r; K.punto([0, 0, 0], 0.03, ROSA, { emissive: 0xff5577, emissiveIntensity: 0.7 }); return function () { };
   }
 
