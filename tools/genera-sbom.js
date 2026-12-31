@@ -566,7 +566,7 @@ const PROPRI = [
     ruoloEn: 'Analytic geometry and vectors: vectors, lines and planes in 3D, conics.' },
   { file: 'bsi-chi-equilibrio.js', ruolo: 'Equilibrio chimico e Le Chatelier: simulatore cinetico e K(T).',
     ruoloEn: 'Chemical equilibrium and Le Chatelier: kinetic simulator and K(T).' },
-  { file: 'bsi-lab3d.js', ruolo: 'Laboratorio 3D: superfici, orbitali |ψ|², moti nello spazio, strutture cristalline e piani di Miller, linee di campo (three.js).',
+  { file: 'bsi-lab3d.js', ruolo: 'Motore comune delle scene 3D (three.js): comandi, resa, pezzi condivisi; calcolo di superfici, orbitali |ψ|², cristalli e campi; schede «Linee di campo» ed «Elica di una carica».',
     ruoloEn: '3D Laboratory: surfaces, |ψ|² orbitals, motion in space, crystal structures and Miller planes, field lines (three.js).' },
   { file: 'bsi-vista-molecole.js', ruolo: 'Qualità e barra dei comandi per tutti i visori molecolari 3Dmol.',
     ruoloEn: 'Quality settings and control bar for every 3Dmol molecular viewer.' },

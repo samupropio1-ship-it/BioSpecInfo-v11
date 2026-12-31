@@ -228,9 +228,13 @@ Riemann, la pellicola di sapone fra due anelli. Si ruotano e si ingrandiscono
 come le altre scene 3D. Il testo e i comandi compaiono subito; la scena si
 costruisce un istante dopo, e su un telefono lento può metterci un momento.
 
-### 🧊 Laboratorio 3D, grafici e viste molecolari
+### 🫀 Anatomia
 
-Nella categoria **⚛️ Fisica** il **🧊 Laboratorio 3D** mostra in tre dimensioni superfici, orbitali atomici, moti nello spazio, strutture cristalline e linee di campo. Si ruota trascinando con un dito o con il mouse e si ingrandisce con due dita o con la rotellina. I pulsanti in alto a destra avviano la rotazione automatica (⟳), tornano alla vista iniziale (⌖), salvano un'immagine (📷) e passano a schermo intero (⛶). Passando con il dito o con il mouse su un grafico di qualunque sezione compare un mirino con il valore di ogni curva in quel punto. Le viste molecolari 3D hanno la stessa barra, più il pulsante ✦ che sceglie la qualità: automatica, alta (con occlusione ambientale), media o bassa per i telefoni lenti. Chi ha attivato «riduci movimento» nel sistema operativo non vede animazioni.
+La categoria **🫀 Anatomia** ha il corpo umano misurato da una risonanza: si cerca una parte, si toglie, si taglia. In **Apparati e percorsi** si segue passo per passo il sangue, l'aria o il cibo; in **Riconosci la parte** si sceglie il nome giusto fra quattro. È materiale di studio, non clinico.
+
+### 🧊 Scene 3D, grafici e viste molecolari
+
+Ogni scena 3D ha gli stessi comandi. Si ruota trascinando con un dito o con il mouse e si ingrandisce con due dita o con la rotellina. I pulsanti in alto a destra avviano la rotazione automatica (⟳), tornano alla vista iniziale (⌖), salvano un'immagine (📷) e passano a schermo intero (⛶). Passando con il dito o con il mouse su un grafico di qualunque sezione compare un mirino con il valore di ogni curva in quel punto. Le viste molecolari 3D hanno la stessa barra, più il pulsante ✦ che sceglie la qualità: automatica, alta (con occlusione ambientale), media o bassa per i telefoni lenti. Chi ha attivato «riduci movimento» nel sistema operativo non vede animazioni.
 
 ### ⚗️ ⚛️ 📐 Le tre macro-aree e l'assistente
 

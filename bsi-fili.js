@@ -113,7 +113,7 @@
       o.layers.disable(0);
     });
     LUCE.set(4, 6, 8).normalize().transformDirection(S.cam.matrixWorldInverse);
-    W.vivi = W.vivi.filter(function (f) { if (f.__giro === W.giro) return true; f.visible = false; var o = f.__o; for (var p = o; p && p !== R; p = p.parent); if (p) return true; W.g.remove(f); f.material.dispose(); if (o.__filo === f) o.__filo = null; return false; });
+    W.vivi = W.vivi.filter(function (f) { if (f.__giro === W.giro) return true; f.visible = false; var o = f.__o; for (var p = o; p && p !== R; p = p.parent) if (p.parent && p.parent.children.indexOf(p) < 0) { p = null; break; } if (p) return true; /* pulisci() toglie i figli senza azzerarne il padre */ W.g.remove(f); f.material.dispose(); if (o.__filo === f) o.__filo = null; return false; });
     return W.vivi.length;
   }
   /** la scena non è (più) in luce vera: tornano le linee semplici */
