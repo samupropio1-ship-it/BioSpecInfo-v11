@@ -50,7 +50,7 @@
     '    C += (1. - A)*al*e; A += (1. - A)*al;',
     /* il velo al 90 %: riflesso e bordo */
     '#ifndef ATOMO',
-    '    if (uVelo > 0. && !prima && (pq - 1.)*(q - 1.) < 0.) { float s = uL*.03; vec3 n = vec3(dens(p + vec3(s, 0., 0.), c2) - dens(p - vec3(s, 0., 0.), c2), dens(p + vec3(0., s, 0.), c2) - dens(p - vec3(0., s, 0.), c2), dens(p + vec3(0., 0., s), c2) - dens(p - vec3(0., 0., s), c2)); n = -normalize(n + 1e-6);',
+    '    if (uVelo > 0. && !prima && (pq - 1.)*(q - 1.) < 0.) { float s = uL*.03; vec3 pv = p - d*h*clamp((q - 1.)/(q - pq), 0., 1.); vec3 n = vec3(dens(pv + vec3(s, 0., 0.), c2) - dens(pv - vec3(s, 0., 0.), c2), dens(pv + vec3(0., s, 0.), c2) - dens(pv - vec3(0., s, 0.), c2), dens(pv + vec3(0., 0., s), c2) - dens(pv - vec3(0., 0., s), c2)); n = -normalize(n + 1e-6);',
     '      if (dot(n, d) > 0.) n = -n; float nv = abs(dot(n, d)), fr = .04 + .96*pow(1. - nv, 4.); vec3 r = reflect(d, n); float sp = pow(max(dot(r, uLu), 0.), 90.)*2.2 + .5*smoothstep(.86, .93, dot(r, normalize(uLu + vec3(.55, -.2, .1)))); float av = uVelo*(.05 + .55*fr);',
     '      C += (1. - A)*(av*mix(c, vec3(.82, .92, 1.), .45)*(.55 + .6*fr) + uVelo*vec3(1., .97, .92)*sp*.8); A += (1. - A)*av; }',
     '#endif',

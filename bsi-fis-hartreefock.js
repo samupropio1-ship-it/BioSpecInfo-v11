@@ -493,7 +493,7 @@
           var adatta = S.adatta; S.adatta = function () { if (this.box.offsetParent === null) return; adatta.call(this); };
           destra.insertBefore(S.box, destra.firstChild);
           S.box.setAttribute('role', 'group'); S.box.setAttribute('aria-label', F.tt(ctx.nome));
-          div._scena = S;
+          div._scena = S; S.ren.setClearColor(0x03050b, 1);
           setTimeout(function () { ctx.tre(S, globale.THREE, L3); }, 0);
         }, 0);
       }).catch(function (e) { attesa.textContent = t('Motore 3D non disponibile: ', '3D engine unavailable: ') + e.message; });
