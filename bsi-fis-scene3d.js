@@ -178,10 +178,14 @@
       leg = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 10), new T.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.5 })); leg.rotation.z = PI / 2; leg.name = 'legame'; S.aggiungi(leg);
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(new Float32Array(6000 * 3), 3));
       nuv = new T.Points(geo, new T.PointsMaterial({ color: 0x5aa8ff, size: 0.022, transparent: true, opacity: 0.4, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true })); nuv.name = 'nuvola-elettronica'; nuv.visible = st.nuvola; S.aggiungi(nuv);
+      /* v365: lo stesso orbitale σg di Coulson come volume di luce, ricalcolato mentre i nuclei si muovono */
+      function sigma(r) { var z = 1.197 / BOHR, h = r / 2; return function (x, y, w) { var q = y * y + w * w; return Math.exp(-z * Math.sqrt((x + h) * (x + h) + q)) + Math.exp(-z * Math.sqrt((x - h) * (x - h) + q)); }; }
+      var vol = globale.BSINubeVolume ? globale.BSINubeVolume.nube(T, { L: 2.4, N: 36, psi: sigma(M.re) }) : null, rVol = M.re; if (vol) { vol.name = 'nuvola-volume'; nuv.add(vol); nuv.material.opacity = 0.16; nA.scale.setScalar(0.5); nB.scale.setScalar(0.5); nA.renderOrder = nB.renderOrder = 5; mat.transparent = true; mat.emissive.set(0xffe2b0); leg.visible = false; }
       var cont = 0;
       function pose(r) {
         rOra = r; nA.position.set(-r / 2, 0, 0); nB.position.set(r / 2, 0, 0); leg.scale.set(1, r, 1);
         if (nuv.visible && (cont++ % 3 === 0 || calmo)) { var p = nuvolaH2(r, 6000); geo.attributes.position.array.set(p); geo.setDrawRange(0, p.length / 3); geo.attributes.position.needsUpdate = true; }
+        if (vol && nuv.visible && Math.abs(r - rVol) > 0.012) { rVol = r; vol.userData.aggiorna(sigma(r)); }
         S.didascalia.textContent = 'H₂ · v = ' + st.v + ' · r = ' + num(r, 3) + ' Å · ' + t('MISURATO (costanti) + MODELLO (Morse, LCAO)', 'MEASURED (constants) + MODEL (Morse, LCAO)');
       }
       pose(M.re); S.inquadra(4.2, -1.2, 1.2);
@@ -231,7 +235,7 @@
       /* la Terra con la sua tessitura, l'asse magnetico */
       var terra = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ color: 0x4f7fb0, roughness: 0.8 })); terra.name = 'Terra'; terra.rotation.x = PI / 2;
       try { new T.TextureLoader().load('./textures/earth_day.jpg', function (tx) { terra.material.map = tx; terra.material.color.set(0xffffff); terra.material.needsUpdate = true; S.avvia(); }); } catch (e) { }
-      S.aggiungi(terra);
+      S.aggiungi(terra); if (globale.BSIMondi) globale.BSIMondi.vesti(T, terra, 'terra', 1, { sole: [200, 0, 0], poloY: true });
       var asse = new T.Group(); asse.add(L3.linea(T, [[0, 0, -1.8], [0, 0, 1.8]], 0xffd24a, 0.8)); asse.rotation.y = TILT; S.aggiungi(asse);
       /* le linee di campo: piedi fra 45° e 85° di latitudine magnetica, otto meridiani, due emisferi */
       gr.linee = new T.Group(); gr.linee.name = 'linee-di-campo';

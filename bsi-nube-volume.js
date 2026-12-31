@@ -81,13 +81,22 @@
   /* numero in mezza precisione (16 bit) */
   var F1 = new Float32Array(1), U1 = new Uint32Array(F1.buffer);
   function mezzo(v) { F1[0] = v; var x = U1[0], sg = (x >>> 16) & 0x8000, e = ((x >>> 23) & 255) - 112, m = x & 0x7fffff; if (e <= 0) return e < -10 ? sg : sg | ((m | 0x800000) >> (14 - e)); return e > 30 ? sg | 0x7bff : sg | (e << 10) | (m >> 13); }
+  /* il valore di |ψ|² sopra il quale sta la quota q della probabilità, letto dalla griglia con un istogramma logaritmico (per le scene che cambiano a ogni fotogramma) */
+  function quota(Q, max, q) { var B = 400, H = new Float64Array(B), tot = 0, i, k = B / 14, s = 0; for (i = 0; i < Q.length; i++) { if (!(Q[i] > 0)) continue; H[Math.min(B - 1, Math.max(0, Math.floor(-Math.log(Q[i] / max) * k)))] += Q[i]; tot += Q[i]; } for (i = 0; i < B; i++) { s += H[i]; if (s >= q * tot) return max * Math.exp(-(i + 0.5) / k); } return max / 40; }
   function nube(T, opz) {
-    if (!disponibile(T)) return null; var N = opz.lati || opz.N || (telefono() ? 56 : 80), L = opz.L, D = new Uint16Array(N * N * N * 2), R = new Float32Array(N * N * N), I = new Float32Array(N * N * N), max = 0, i = 0, a, b, c, p;
-    for (a = 0; a < N; a++) for (b = 0; b < N; b++) for (c = 0; c < N; c++) { p = opz.griglia ? opz.griglia(c, b, a) : opz.psi(((c + 0.5) / N * 2 - 1) * L, ((b + 0.5) / N * 2 - 1) * L, ((a + 0.5) / N * 2 - 1) * L); if (typeof p === 'number') R[i] = p; else { R[i] = p.re; I[i] = p.im; } max = Math.max(max, R[i] * R[i] + I[i] * I[i]); i++; }
-    /* si salva ψ·|ψ|^(−½) in mezza precisione: il segno passa per zero sui nodi. Il tetto taglia solo il picco sul nucleo */
-    var tet = Math.sqrt(Math.min(max, (opz.soglia || max / 40) * 90)); for (i = 0; i < R.length; i++) { var m = Math.hypot(R[i], I[i]), s = m ? Math.sqrt(Math.min(1, m / tet)) / m : 0; D[i * 2] = mezzo(R[i] * s); D[i * 2 + 1] = mezzo(I[i] * s); }
-    var x = new T.DataTexture3D(D, N, N, N); x.format = T.RGFormat; x.type = T.HalfFloatType; x.internalFormat = 'RG16F'; x.minFilter = x.magFilter = T.LinearFilter; x.unpackAlignment = 1; x.needsUpdate = true;
-    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: tet * tet / (opz.soglia || max / 40) }; u.uFase.value = opz.reale === false ? 0 : -100; return maglia(T, L, u, false);
+    if (!disponibile(T)) return null; var N = opz.lati || opz.N || (telefono() ? 56 : 80), L = opz.L, V = N * N * N, D = new Uint16Array(V * 2), R = new Float32Array(V), I = new Float32Array(V), Q = new Float32Array(V);
+    var x = new T.DataTexture3D(D, N, N, N); x.format = T.RGFormat; x.type = T.HalfFloatType; x.internalFormat = 'RG16F'; x.minFilter = x.magFilter = T.LinearFilter; x.unpackAlignment = 1;
+    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: 1 }; u.uFase.value = opz.reale === false ? 0 : -100;
+    function riempi(psi, griglia, soglia) {
+      var max = 0, i = 0, a, b, c, p; for (a = 0; a < N; a++) for (b = 0; b < N; b++) for (c = 0; c < N; c++) { p = griglia ? griglia(c, b, a) : psi(((c + 0.5) / N * 2 - 1) * L, ((b + 0.5) / N * 2 - 1) * L, ((a + 0.5) / N * 2 - 1) * L); if (typeof p === 'number') { R[i] = p; I[i] = 0; } else { R[i] = p.re; I[i] = p.im; } Q[i] = R[i] * R[i] + I[i] * I[i]; if (Q[i] > max) max = Q[i]; i++; }
+      if (!(max > 0)) max = 1e-30; if (!(soglia > 0)) soglia = quota(Q, max, 0.9);
+      /* si salva ψ·|ψ|^(−½) in mezza precisione: il segno passa per zero sui nodi. Il tetto taglia solo il picco sul nucleo */
+      var tet = Math.sqrt(Math.min(max, soglia * 90)); for (i = 0; i < V; i++) { var m = Math.sqrt(Q[i]), s = m ? Math.sqrt(Math.min(1, m / tet)) / m : 0; D[i * 2] = mezzo(R[i] * s); D[i * 2 + 1] = mezzo(I[i] * s); }
+      u.uRif.value = tet * tet / soglia; x.needsUpdate = true;
+    }
+    riempi(opz.psi, opz.griglia, opz.soglia); var o = maglia(T, L, u, false);
+    /** cambia la funzione d'onda senza rifare la scena */
+    o.userData.aggiorna = function (psi, soglia) { riempi(psi, null, soglia); }; return o;
   }
   function atomo(T, opz) {
     if (!disponibile(T)) return null; var N = 1024, D = new Uint8Array(N * 4), V = [], max = 0, i; for (i = 0; i < N; i++) { var q = opz.profilo((i + 0.5) / N * opz.R); V.push(q); max = Math.max(max, q[0]); }

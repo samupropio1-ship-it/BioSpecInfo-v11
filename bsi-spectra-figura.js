@@ -262,6 +262,12 @@
       });
       g.rotation.x = 0.55;
       U.passo = function (t) { U.p.forEach(function (q) { var M = q.M0 + 2 * Math.PI * t / q.T, E = M; for (var k = 0; k < 7; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E)); q.pl.position.copy(q.dove(E)); }); g.rotation.y = t * 0.05; };
+    } else if (nome === 'molecola' && globale.BSIMolVere) {
+      /* v365: benzene con le distanze misurate, C–C 1,397 Å e C–H 1,084 Å, e la sua nube elettronica */
+      var xB = [], elB = [], legB = []; for (var kb = 0; kb < 6; kb++) { var aB = kb * Math.PI / 3; xB.push([1.397 * Math.cos(aB), 1.397 * Math.sin(aB), 0]); elB.push('C'); legB.push([kb, (kb + 1) % 6, 1.5]); }
+      for (kb = 0; kb < 6; kb++) { aB = kb * Math.PI / 3; xB.push([2.481 * Math.cos(aB), 2.481 * Math.sin(aB), 0]); elB.push('H'); legB.push([kb, kb + 6, 1]); }
+      var bz = globale.BSIMolVere.gruppo(T, { el: elB, x: xB, leg: legB }, { lettere: false, nube: true }); bz.scale.setScalar(0.135); g.add(bz);
+      U.passo = function (t) { g.rotation.set(0.9 + 0.25 * Math.sin(t * 0.4), t * 0.5, 0); };
     } else if (nome === 'molecola') {
       var C = [], R = 0.2;
       for (var k = 0; k < 6; k++) { var a2 = k * Math.PI / 3, c = new T.Vector3(R * Math.cos(a2), R * Math.sin(a2), 0); C.push(c); var at = new T.Mesh(new T.SphereGeometry(0.035, 16, 12), mat(0x9fb6dd, 0.6)); at.position.copy(c); g.add(at);
