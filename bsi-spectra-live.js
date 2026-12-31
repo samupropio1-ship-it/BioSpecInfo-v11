@@ -140,6 +140,7 @@
        (Orbitali MO) si apriva «smol» (Molecola), «scalc» → «scalcav», «squiz» → «squizspec», «scentro» →
        «scentrospettri», e cosi' «sdistr» e «sguida»: la ricerca per somiglianza del nome vinceva sull'identificativo.
        Dall'elenco dell'ologramma, da «🧠 Spiega» e dal navigatore quelle sei sezioni aprivano la sezione sbagliata. */
+    if (globale.BSIFisica && globale.BSIFisica.chiuse && globale.BSIFisica.chiuse[nome]) nome = globale.BSIFisica.dove(nome)[0];
     var L = sezioni(), esatta = L.filter(function (s) { return s.id === nome; })[0];
     var x = esatta || trovaPerNome(L, nome, function (s) { return s.nome + ' ' + s.id; });
     if (!x) return { ok: false, errore: t('sezione non trovata: ', 'section not found: ') + nome };

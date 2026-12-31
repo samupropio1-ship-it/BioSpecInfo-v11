@@ -231,9 +231,13 @@ chaos, the Riemann sphere, the soap film between two rings. They rotate and zoom
 like the other 3D scenes. Text and controls appear at once; the scene is built a
 moment later, and on a slow phone it may take a little while.
 
-### 🧊 3D Laboratory, charts and molecular views
+### 🫀 Anatomy
 
-In the **⚛️ Physics** category the **🧊 3D Laboratory** shows surfaces, atomic orbitals, motion in space, crystal structures and field lines in three dimensions. Rotate by dragging with a finger or the mouse and zoom with two fingers or the wheel. The buttons at the top right start auto-rotation (⟳), go back to the initial view (⌖), save an image (📷) and switch to full screen (⛶). Moving a finger or the mouse over a chart in any section shows a crosshair with the value of every curve at that point. Molecular 3D views have the same bar, plus the ✦ button choosing quality: automatic, high (with ambient occlusion), medium or low for slow phones. If «reduce motion» is on in the operating system there are no animations.
+The **🫀 Anatomy** category holds the human body measured by an MRI scan: search for a part, remove it, cut it. In **Systems and pathways** you follow blood, air or food step by step; in **Recognise the part** you pick the right name out of four. It is study material, not clinical.
+
+### 🧊 3D scenes, charts and molecular views
+
+Every 3D scene has the same controls. Rotate by dragging with a finger or the mouse and zoom with two fingers or the wheel. The buttons at the top right start auto-rotation (⟳), go back to the initial view (⌖), save an image (📷) and switch to full screen (⛶). Moving a finger or the mouse over a chart in any section shows a crosshair with the value of every curve at that point. Molecular 3D views have the same bar, plus the ✦ button choosing quality: automatic, high (with ambient occlusion), medium or low for slow phones. If «reduce motion» is on in the operating system there are no animations.
 
 ### ⚗️ ⚛️ 📐 The three macro-areas and the assistant
 
@@ -893,4 +897,4 @@ The data go through automatic checks, but no check finds everything.
 
 ---
 
-_Guide updated to version `bsi-v365`._
+_Guide updated to version `bsi-v366`._

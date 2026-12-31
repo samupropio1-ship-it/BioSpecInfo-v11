@@ -91,5 +91,14 @@
   }
   /* il cielo dietro: stelle vicine e galassie lontane, tonde o di taglio */
   function fondo(T, R) { var n = 1500, a = nuvola(T, n), r = g.BSICinema.seme(5), i; for (i = 0; i < n; i++) { var u = 2 * r() - 1, f = 2 * Math.PI * r(), w = Math.sqrt(1 - u * u), l = Math.pow(r(), 4) * 1.6 + 0.05, k = r(), lo = r() < 0.12; a.p.set([R * w * Math.cos(f), R * w * Math.sin(f), R * u], 3 * i); a.luce.set([l * (1.1 - 0.4 * k), l * 0.85, l * (0.6 + 0.6 * k)], 3 * i); a.come.set([R * (lo ? 0.012 + 0.02 * r() : 0.006), 0, lo ? 2 : 3, r()], 4 * i); } a.pronta(); a.renderOrder = -5; return a; }
-  g.BSIGalVere = { FR: FR, uniformi: uniformi, tipo: tipo, nuvola: nuvola, fondo: fondo };
+  /** oggetto(T, P, o): la stessa galassia in volume come oggetto della scena, 1 unità = 1 kpc, disco nel piano xy */
+  var cre = null;
+  function oggetto(T, P, o) {
+    var C = g.BSICinema, U = uniformi(T); tipo(U, P, o); U.uNo = { value: cre || (cre = C.tavola(T)) }; U.uC = { value: new T.Vector3() }; U.uEs = { value: (o && o.luce) || 1 };
+    var F = FR.filter ? FR.join('\n') : FR; F = F.split('\n').filter(function (r) { return r.indexOf('vec3 lontane') !== 0; }).join('\n').replace('vec3 d = raggio()*uOr, o = uPos*uOr;', 'vec3 d = normalize(vP - uC), o = uC;').replace('vec3 fondo = lontane(d)', 'vec3 fondo = vec3(0.)').replace('dado(vUv*913.7 + uSeme)', 'dado(gl_FragCoord.xy*.0137)').replace('gl_FragColor = vec4((col + fondo*exp(-0.*Ib))*uLm, 1.); return;', 'col = pow(1. - exp(-col*uLm*uEs), vec3(.4545)); gl_FragColor = vec4(col, max(col.r, max(col.g, col.b))); return;').replace('gl_FragColor = vec4((col*uLm + trc*fondo), 1.);', 'col = pow(1. - exp(-col*uLm*uEs), vec3(.4545)); gl_FragColor = vec4(col, clamp(max(1. - dot(trc, vec3(.333)), max(col.r, max(col.g, col.b))), 0., 1.));');
+    var m = new T.ShaderMaterial({ uniforms: U, defines: { PASSI: (o && o.passi) || 30 }, side: T.BackSide, transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+      fragmentShader: 'varying vec3 vP; uniform vec3 uC; uniform float uEs;\n' + C.RUMORE.split('\n').filter(function (r) { return /^float (no3|fbm3|dado)/.test(r); }).join('\n').replace(/^/, 'uniform sampler2D uNo;\n') + '\n' + F }); m.toneMapped = false;
+    var M = new T.Mesh(new T.SphereGeometry(19.6, 40, 24), m), inv = new T.Matrix4(); M.userData.ombra = false; M.onBeforeRender = function (r, s, cam) { inv.copy(M.matrixWorld).invert(); U.uC.value.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(inv); }; M.passo = function (dt) { U.uTe.value += dt; }; return M;
+  }
+  g.BSIGalVere = { oggetto: oggetto, FR: FR, uniformi: uniformi, tipo: tipo, nuvola: nuvola, fondo: fondo };
 })(typeof window !== 'undefined' ? window : globalThis);

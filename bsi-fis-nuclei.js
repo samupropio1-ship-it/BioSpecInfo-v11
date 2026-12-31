@@ -433,28 +433,37 @@
         /* vasca, griglia di barre di combustibile, barre di controllo, bagliore Čerenkov */
         var n = 11, passo = 0.42, comb = [], ctrl = [], i, j;
         for (i = 0; i < n; i++) for (j = 0; j < n; j++) { var x = (i - (n - 1) / 2) * passo, y = (j - (n - 1) / 2) * passo; if (Math.hypot(x, y) > 2.4) continue; if ((i % 3 === 1) && (j % 3 === 1)) ctrl.push([x, y]); else comb.push([x, y]); }
-        var mc = new T.InstancedMesh(new T.CylinderGeometry(0.11, 0.11, 4, 12), new T.MeshStandardMaterial({ color: 0x9aa6b4, metalness: 0.7, roughness: 0.35, emissive: 0x1a4fff, emissiveIntensity: 0.2 }), comb.length), M4 = new T.Matrix4(), Rx = new T.Matrix4().makeRotationX(PI / 2);
-        comb.forEach(function (p, k) { M4.makeTranslation(p[0], p[1], 0).multiply(Rx); mc.setMatrixAt(k, M4); });
-        S.aggiungi(mc);
+        /* ogni elemento è una cassetta d'alluminio con le sue piastre di combustibile; sopra l'impugnatura per estrarlo */
+        var M4 = new T.Matrix4(), Al = new T.MeshStandardMaterial({ color: 0x7f8b98, metalness: 0.85, roughness: 0.32 }), Pi = new T.MeshStandardMaterial({ color: 0x5b6570, metalness: 0.8, roughness: 0.4, emissive: 0x1450ff, emissiveIntensity: 0.2 });
+        function serie(geo, m, pezzi) { var q = new T.InstancedMesh(geo, m, comb.length * pezzi.length), k = 0; comb.forEach(function (p) { pezzi.forEach(function (d) { M4.makeTranslation(p[0] + d[0], p[1] + d[1], d[2]); q.setMatrixAt(k++, M4); }); }); S.aggiungi(q); return q; }
+        var piastre = []; for (i = 0; i < 7; i++) piastre.push([0, (i - 3) * 0.044, 0]); var mc = serie(new T.BoxGeometry(0.27, 0.014, 4), Pi, piastre);
+        serie(new T.BoxGeometry(0.02, 0.33, 4.1), Al, [[-0.155, 0, 0], [0.155, 0, 0]]); serie(new T.CylinderGeometry(0.016, 0.016, 0.31, 10).rotateZ(PI / 2), Al, [[0, 0, 2.16]]);
+        serie(new T.CylinderGeometry(0.09, 0.07, 0.5, 20).rotateX(PI / 2), Al, [[0, 0, -2.25]]);
         var gc = new T.Group(); S.aggiungi(gc);
-        ctrl.forEach(function (p) { var b = new T.Mesh(new T.CylinderGeometry(0.15, 0.15, 4.4, 14), new T.MeshStandardMaterial({ color: 0x2b2f36, metalness: 0.5, roughness: 0.6 })); b.rotation.x = PI / 2; b.position.set(p[0], p[1], 0); gc.add(b); });
-        var vasca = new T.Mesh(new T.CylinderGeometry(3.4, 3.4, 7, 48, 1, true), new T.MeshPhongMaterial({ color: 0x1a5fae, transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false })); vasca.rotation.x = PI / 2; vasca.position.z = 1.2; S.aggiungi(vasca);
-        var acqua = new T.Mesh(new T.CircleGeometry(3.4, 48), new T.MeshPhongMaterial({ color: 0x3a8fe0, transparent: true, opacity: 0.25, depthWrite: false })); acqua.position.z = 4.6; S.aggiungi(acqua);
-        var fondo = new T.Mesh(new T.CircleGeometry(3.4, 48), new T.MeshStandardMaterial({ color: 0x1c2a3a })); fondo.position.z = -2.3; S.aggiungi(fondo);
-        var glow = bagliore(T, 0x3b7bff, 4.5); S.aggiungi(glow);
-        var glow2 = bagliore(T, 0x7fb2ff, 2.6); S.aggiungi(glow2);
-        var luce = new T.PointLight(0x4d8dff, 1, 14); S.aggiungi(luce);
+        ctrl.forEach(function (p) { var b = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 4.2, 32), new T.MeshStandardMaterial({ color: 0x24282e, metalness: 0.6, roughness: 0.45 })); b.rotation.x = PI / 2; b.position.set(p[0], p[1], 0); gc.add(b); var g = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 5, 16), Al); g.rotation.x = PI / 2; g.position.set(p[0], p[1], 4.5); gc.add(g); });
+        /* la griglia che regge gli elementi, la vasca d'acciaio e il bordo di cemento, aperti verso chi guarda */
+        var gri = new T.Mesh(new T.CylinderGeometry(2.75, 2.75, 0.16, 96), new T.MeshStandardMaterial({ color: 0x4b545e, metalness: 0.9, roughness: 0.4 })); gri.rotation.x = PI / 2; gri.position.z = -2.12; S.aggiungi(gri);
+        var ap = 2.2, ini = PI * 0.5 - 0.9 + ap / 2, parete = new T.Mesh(new T.CylinderGeometry(3.4, 3.4, 7.4, 128, 1, true, ini, 2 * PI - ap), new T.MeshStandardMaterial({ color: 0x55616e, metalness: 0.75, roughness: 0.45, side: T.DoubleSide })); parete.rotation.x = PI / 2; parete.position.z = 0.9; S.aggiungi(parete);
+        var fondo = new T.Mesh(new T.CylinderGeometry(3.4, 3.4, 0.2, 96), new T.MeshStandardMaterial({ color: 0x3a4653, metalness: 0.6, roughness: 0.5 })); fondo.rotation.x = PI / 2; fondo.position.z = -2.9; S.aggiungi(fondo);
+        /* la luce di Čerenkov nell'acqua: si somma lungo lo sguardo. Nasce fra le piastre (elettroni β veloci) e si attenua allontanandosi; colore più intenso verso il blu */
+        var uC = { k: { value: 1 }, tempo: { value: 0 } }, alone = new T.Mesh(new T.CylinderGeometry(3.34, 3.34, 7.1, 48).rotateX(PI / 2), new T.ShaderMaterial({ uniforms: uC, transparent: true, depthWrite: false, depthTest: true, side: T.FrontSide, blending: T.AdditiveBlending,
+          vertexShader: 'varying vec3 p, o; void main(){ p = position; o = (inverse(modelMatrix)*vec4(cameraPosition, 1.)).xyz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+          fragmentShader: 'uniform float k, tempo; varying vec3 p, o; void main(){ vec3 d = normalize(p - o), c = vec3(0.); float L = 9., s = L/28.; float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23)))*43758.55); for (int i = 0; i < 28; i++) { vec3 q = p + d*s*(float(i) + j); float r = length(q.xy); if (r > 3.34 || abs(q.z) > 3.55) continue; float fuori = length(vec2(max(0., r - 2.3), max(0., abs(q.z + .75) - 2.))), v = exp(-fuori*1.9)*(.88 + .12*sin(q.x*5. + tempo)*sin(q.y*4. - tempo*.7)*sin(q.z*3. + tempo*1.3)); c += vec3(.03, .20, 1.)*v + vec3(.10, .22, .30)*v*v*v; } gl_FragColor = vec4(c*s*.17*k, 1.); }' })); alone.position.z = 0.75; alone.renderOrder = 3; alone.userData.ombra = false; S.aggiungi(alone);
+        /* il pelo dell'acqua, con le onde basse della convezione */
+        var uA = { tempo: uC.tempo, k: uC.k }, acqua = new T.Mesh(new T.CircleGeometry(3.38, 96), new T.ShaderMaterial({ uniforms: uA, transparent: true, depthWrite: false, side: T.DoubleSide, vertexShader: 'varying vec3 w; void main(){ w = (modelMatrix*vec4(position, 1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }',
+          fragmentShader: 'uniform float tempo, k; varying vec3 w; void main(){ vec2 g = vec2(0.); for (int i = 0; i < 5; i++) { float a = float(i)*2.4, f = 3. + float(i)*2.1; vec2 u = vec2(cos(a), sin(a)); g += u*cos(dot(w.xy, u)*f + tempo*(1. + .4*float(i)))*.035; } vec3 n = normalize(vec3(-g, 1.)), v = normalize(cameraPosition - w); float F = .02 + .98*pow(1. - abs(dot(n, v)), 5.); vec3 r = reflect(-v, n); float s = pow(max(0., dot(r, normalize(vec3(-.4, .5, .75)))), 90.); gl_FragColor = vec4(vec3(.20, .42, .75)*(.25 + .5*k) + vec3(1.)*s*1.4, .10 + .55*F + .8*s); }' })); acqua.position.z = 4.3; acqua.renderOrder = 4; S.aggiungi(acqua);
+        var luce = new T.PointLight(0x3f7dff, 1, 14); S.aggiungi(luce);
         /* particelle di luce Čerenkov che salgono */
         var NP = 600, pp = new Float32Array(NP * 3), rnd = mulberry32(3), pg = new T.BufferGeometry();
         for (i = 0; i < NP; i++) { var a = 2 * PI * rnd(), r = 2.4 * Math.sqrt(rnd()); pp[3 * i] = r * Math.cos(a); pp[3 * i + 1] = r * Math.sin(a); pp[3 * i + 2] = -2 + 6 * rnd(); }
         pg.setAttribute('position', new T.BufferAttribute(pp, 3));
-        var pm = new T.PointsMaterial({ color: 0x6aa8ff, size: 0.06, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false }); S.aggiungi(new T.Points(pg, pm));
+        var pm = new T.PointsMaterial({ color: 0x6aa8ff, size: 0.03, transparent: true, opacity: 0.6, blending: T.AdditiveBlending, depthWrite: false }); S.aggiungi(new T.Points(pg, pm));
         var tg = 0;
         S.ogniFotogramma(function (dt) {
           avanza(dt);
           var lp = Math.log10(Math.max(1e-4, st.x[0])), k = Math.max(0, Math.min(1.6, (lp + 3) / 3)); /* 1 a regime */
-          glow.material.opacity = Math.min(1, 0.15 + 0.6 * k); glow2.material.opacity = Math.min(1, 0.1 + 0.7 * k); glow.scale.setScalar(3.5 + 1.5 * k); luce.intensity = 0.2 + 1.2 * k;
-          pm.opacity = Math.min(0.9, 0.08 + 0.55 * k); mc.material.emissiveIntensity = 0.05 + 0.4 * k;
+          uC.k.value = 0.12 + 0.88 * k; uC.tempo.value += dt; luce.intensity = 0.2 + 1.2 * k;
+          pm.opacity = Math.min(0.5, 0.05 + 0.3 * k); mc.material.emissiveIntensity = 0.05 + 0.4 * k;
           for (var i = 0; i < NP; i++) { pp[3 * i + 2] += dt * (0.4 + 0.8 * k); if (pp[3 * i + 2] > 4.5) pp[3 * i + 2] = -2; }
           pg.attributes.position.needsUpdate = true;
           /* barre: piu' alte = piu' estratte; la posizione segue ρ */
@@ -463,7 +472,7 @@
           tg += dt; if (tg > 0.15) { tg = 0; grafico(); testo(); S.didascalia.textContent = t('Nocciolo in piscina: potenza ', 'Pool core: power ') + fmt(st.x[0]) + t(' × regime · barre di controllo ', ' × steady · control rods ') + (gc.position.z > 0.6 ? t('estratte', 'withdrawn') : t('inserite', 'inserted')); }
           return true;
         });
-        S.inquadra(17, -0.9, 1.15);
+        S.inquadra(14.5, -0.9, 0.86);
       }
     };
   }

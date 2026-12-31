@@ -348,58 +348,6 @@
     return { e: e, Z: Z, lo: lo, hi: hi, f: f };
   }
   F.calcolo.lab3d = { superficie: superficie, curveLivello: curveLivello };
-  function schedaSuperfici(pan, S) {
-    var T = S.T, stato = { testo: 'x^4 + y^4 - 4*x*y', R: 1.5, rete: true, livello: true, critici: true };
-    var info = F.el('div', { 'class': 'bsiFX-nota' });
-    var inp = campoTesto(pan, ['z = f(x, y)', 'z = f(x, y)'], stato.testo, function (v) { stato.testo = v; disegna(); });
-    F.scelta(pan, ['Esempi', 'Examples'], SUPERFICI.map(function (s) { return [s[0], F.tt(s[1]) + ': ' + s[0]]; }), stato.testo, function (v) { stato.testo = v; inp.value = v; disegna(); });
-    F.cursore(pan, ['Riquadro ±', 'Box ±'], 0.5, 6, 0.5, stato.R, function (v) { stato.R = v; disegna(); });
-    casella(pan, ['Reticolo', 'Wireframe'], stato.rete, function (v) { stato.rete = v; disegna(); });
-    casella(pan, ['Curve di livello sul piano', 'Contour lines on the floor'], stato.livello, function (v) { stato.livello = v; disegna(); });
-    casella(pan, ['Punti critici', 'Critical points'], stato.critici, function (v) { stato.critici = v; disegna(); });
-    pan.appendChild(info);
-    function disegna() {
-      S.pulisci();
-      var N = 72, R = stato.R, s;
-      try { s = superficie(stato.testo, R, N); } catch (e) { info.innerHTML = '⚠ ' + e.message; S.campiona(); return; }
-      var L = 3, k = 2 * L * 0.55 / (s.hi - s.lo), z0 = (s.hi + s.lo) / 2, sc = L / R;
-      var Zs = function (z) { return Math.max(-L * 0.62, Math.min(L * 0.62, (z - z0) * k)); };
-      var pos = [], col = [], idx = [];
-      for (var i = 0; i <= N; i++) for (var j = 0; j <= N; j++) {
-        var x = -L + 2 * L * i / N, y = -L + 2 * L * j / N, z = s.Z[i][j], zz = isFinite(z) ? Zs(z) : 0;
-        pos.push(x, y, zz); var c = scala(isFinite(z) ? (z - s.lo) / (s.hi - s.lo) : 0); col.push(c[0], c[1], c[2]);
-      }
-      for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
-        var a = i * (N + 1) + j, b = (i + 1) * (N + 1) + j;
-        if ([s.Z[i][j], s.Z[i + 1][j], s.Z[i + 1][j + 1], s.Z[i][j + 1]].every(isFinite)) idx.push(a, b, b + 1, a, b + 1, a + 1);
-      }
-      var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-      S.aggiungi(new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.55, metalness: 0.05 })));
-      if (stato.rete) S.aggiungi(new T.LineSegments(new T.WireframeGeometry(geo), new T.LineBasicMaterial({ color: 0x0b1a2a, transparent: true, opacity: 0.35 })));
-      var piano = -L * 0.75;
-      if (stato.livello) {
-        var livelli = []; for (var q = 1; q < 12; q++) livelli.push(s.lo + (s.hi - s.lo) * q / 12);
-        var sg = curveLivello(s.Z, N, -R, R, livelli), pts = [];
-        for (q = 0; q < sg.length; q++) pts.push(new T.Vector3(sg[q][0] * sc, sg[q][1] * sc, piano));
-        S.aggiungi(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.7 })));
-        var cornice = [[-L, -L], [L, -L], [L, L], [-L, L], [-L, -L]].map(function (p) { return [p[0], p[1], piano]; });
-        S.aggiungi(linea(T, cornice, 0x34465f));
-      }
-      var testoInfo = 'z ∈ [' + fmt(s.lo) + ', ' + fmt(s.hi) + ']' + t(' (1°–99° percentile; i valori fuori sono tagliati)', ' (1st–99th percentile; values outside are clipped)');
-      if (stato.critici && F.calcolo.multi) {
-        try {
-          var A = F.calcolo.multi.analizza(stato.testo, [-R, R, -R, R]), COL = { minimo: 0x6bcfff, massimo: 0xff8a80, sella: 0xffd24a, indeciso: 0xc9d3df };
-          A.critici.forEach(function (p) { if (!isFinite(p.z)) return; S.aggiungi(sfera(T, 0.09, COL[p.tipo], p.x * sc, p.y * sc, Zs(p.z), true)); S.aggiungi(linea(T, [[p.x * sc, p.y * sc, Zs(p.z)], [p.x * sc, p.y * sc, piano]], COL[p.tipo], 0.5)); });
-          testoInfo += '<br>' + (A.critici.length ? A.critici.map(function (p) { return '<span class="bsi3d-leg" style="background:#' + COL[p.tipo].toString(16) + '"></span>' + ({ minimo: t('minimo', 'minimum'), massimo: t('massimo', 'maximum'), sella: t('sella', 'saddle'), indeciso: t('indeciso', 'undecided') })[p.tipo] + ' (' + fmt(p.x) + ', ' + fmt(p.y) + ') z = ' + fmt(p.z); }).join('<br>') : t('nessun punto critico nel riquadro', 'no critical point in the box'));
-        } catch (e) { }
-      }
-      S.aggiungi(assi(T, L * 1.1, ['x', 'y', 'z'], 0.32));
-      info.innerHTML = testoInfo;
-      S.didascalia.textContent = 'z = ' + C.stampa(s.e);
-      if (!S.vistaIniziale) S.inquadra(11, -0.9, 1.05);
-    }
-    disegna();
-  }
 
   /* ═══ 2. Orbitali ════════════════════════════════════════════════════════ */
   function laguerre(k, a, x) { /* L_k^(a)(x), ricorrenza */ if (k === 0) return 1; var L0 = 1, L1 = 1 + a - x; for (var i = 1; i < k; i++) { var L2 = ((2 * i + 1 + a - x) * L1 - (i + a) * L0) / (i + 1); L0 = L1; L1 = L2; } return L1; }
@@ -441,48 +389,6 @@
     return { p: out, segno: segno, n: k, rmax: rmax };
   }
   F.calcolo.lab3d.psi = psi; F.calcolo.lab3d.campionaOrbitale = campiona; F.calcolo.lab3d.laguerre = laguerre; F.calcolo.lab3d.legendre = legendre;
-  function schedaOrbitali(pan, S) {
-    var T = S.T, st = { n: 3, l: 2, m: 0, Z: 1, N: 30000, taglio: false };
-    var info = F.el('div', { 'class': 'bsiFX-nota' });
-    var selN = F.scelta(pan, ['n (principale)', 'n (principal)'], [1, 2, 3, 4].map(function (v) { return [String(v), String(v)]; }), String(st.n), function (v) { st.n = +v; if (st.l > st.n - 1) st.l = st.n - 1; if (Math.abs(st.m) > st.l) st.m = 0; opzioni(); disegna(); });
-    var contL = F.el('div'), contM = F.el('div'); pan.appendChild(contL); pan.appendChild(contM);
-    F.cursore(pan, ['Z (carica nucleare)', 'Z (nuclear charge)'], 1, 6, 1, st.Z, function (v) { st.Z = v; disegna(); });
-    F.cursore(pan, ['Punti', 'Points'], 5000, 60000, 5000, st.N, function (v) { st.N = v; disegna(); });
-    casella(pan, ['Taglia a metà (mostra i nodi)', 'Cut in half (shows the nodes)'], st.taglio, function (v) { st.taglio = v; disegna(); });
-    pan.appendChild(info);
-    function opzioni() {
-      contL.innerHTML = ''; contM.innerHTML = '';
-      var ls = []; for (var l = 0; l < st.n; l++) ls.push([String(l), l + ' (' + 'spdf'[l] + ')']);
-      F.scelta(contL, ['l (angolare)', 'l (angular)'], ls, String(st.l), function (v) { st.l = +v; if (Math.abs(st.m) > st.l) st.m = 0; opzioni(); disegna(); });
-      var ms = []; for (var m = -st.l; m <= st.l; m++) ms.push([String(m), st.n + (NOMI_ORB[st.l + ',' + m] || 'spdf'[st.l] + m)]);
-      F.scelta(contM, ['orbitale', 'orbital'], ms, String(st.m), function (v) { st.m = +v; disegna(); });
-    }
-    opzioni();
-    function disegna() {
-      S.pulisci();
-      var c = campiona(st.n, st.l, st.m, st.Z, st.N), pos = [], col = [];
-      /* la scala: il 97 % dei punti sta dentro il riquadro di lato 7 */
-      var rr = []; for (var q = 0; q < c.n; q++) rr.push(Math.hypot(c.p[3 * q], c.p[3 * q + 1], c.p[3 * q + 2])); rr.sort(function (a, b) { return a - b; });
-      var r97 = rr[Math.floor(rr.length * 0.97)] || 1, sc = 3.5 / r97; c.rvis = r97;
-      for (var i = 0; i < c.n; i++) {
-        var x = c.p[3 * i], y = c.p[3 * i + 1], z = c.p[3 * i + 2];
-        if (st.taglio && y > 0) continue;
-        pos.push(x * sc, y * sc, z * sc);
-        if (c.segno[i] > 0) col.push(0.25, 0.62, 1); else col.push(1, 0.45, 0.2);
-      }
-      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-      S.aggiungi(new T.Points(g, new T.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false })));
-      S.aggiungi(sfera(T, 0.07, 0xffffff, 0, 0, 0, true));
-      S.aggiungi(assi(T, 4.4, ['x', 'y', 'z'], 0.3));
-      var nome = st.n + (NOMI_ORB[st.l + ',' + st.m] || ''), radiali = st.n - st.l - 1, E = -13.605693 * st.Z * st.Z / (st.n * st.n);
-      S.didascalia.innerHTML = '<b>' + nome + '</b> · Z = ' + st.Z + ' · <span class="bsi3d-leg" style="background:#5eb8ff"></span>ψ > 0<span class="bsi3d-leg" style="background:#ff8c52"></span>ψ < 0';
-      info.innerHTML = t('Energia: ', 'Energy: ') + '<b>' + fmt(E) + ' eV</b> (−13,6·Z²/n²)<br>' + t('Nodi radiali: ', 'Radial nodes: ') + radiali + ' (n − l − 1) · ' + t('nodi angolari: ', 'angular nodes: ') + st.l + ' (l) · ' + t('totali: ', 'total: ') + (st.n - 1) + '<br>' +
-        t('Ogni punto è una posizione possibile dell’elettrone estratta da |ψ|²: dove i punti sono fitti è più probabile trovarlo. Il colore è il segno di ψ, che conta per i legami (sovrapposizione in fase o in opposizione).', 'Each point is a possible electron position drawn from |ψ|²: where points are dense it is more likely to be found. Colour is the sign of ψ, which matters for bonding (in-phase or out-of-phase overlap).') +
-        '<br>' + t('Il 97 % della probabilità sta entro ', '97 % of the probability lies within ') + 'r = <b>' + fmt(c.rvis * 0.529177 / 1) + ' Å</b> (' + fmt(c.rvis) + ' a₀)';
-      if (!S.vistaIniziale) S.inquadra(12, 0.7, 1.15);
-    }
-    disegna();
-  }
 
   /* ═══ 3. Moti nello spazio ═══════════════════════════════════════════════ */
   function lorenz(s, r, b, x0, n, h) {
@@ -497,9 +403,8 @@
   function kepleroE(M, e) { var E = e < 0.8 ? M : Math.PI; for (var i = 0; i < 50; i++) { var d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-13) break; } return E; }
   F.calcolo.lab3d.lorenz = lorenz; F.calcolo.lab3d.kepleroE = kepleroE;
   function schedaMoti(pan, S) {
-    var T = S.T, st = { tipo: 'elica', vpar: 1, vperp: 2, B: 0.01, part: 'e', e: 0.5, inc: 30, sigma: 10, rho: 28, beta: 8 / 3, x: 'cos(3*t)*(2+cos(7*t))', y: 'sin(3*t)*(2+cos(7*t))', z: 'sin(7*t)' };
+    var T = S.T, st = { tipo: 'elica', vpar: 1, vperp: 2, B: 0.01, part: 'e' };
     var info = F.el('div', { 'class': 'bsiFX-nota' }), comandi = F.el('div');
-    F.scelta(pan, ['Moto', 'Motion'], [['elica', t('Carica in un campo magnetico (elica)', 'Charge in a magnetic field (helix)')], ['keplero', t('Orbita di Keplero', 'Kepler orbit')], ['lorenz', t('Attrattore di Lorenz (caos)', 'Lorenz attractor (chaos)')], ['param', t('Curva parametrica', 'Parametric curve')]], st.tipo, function (v) { st.tipo = v; pannello(); disegna(); });
     pan.appendChild(comandi); pan.appendChild(info);
     function pannello() {
       comandi.innerHTML = '';
@@ -508,16 +413,6 @@
         F.cursore(comandi, ['v∥ (10⁶ m/s, lungo B)', 'v∥ (10⁶ m/s, along B)'], 0, 4, 0.1, st.vpar, function (v) { st.vpar = v; disegna(); });
         F.cursore(comandi, ['v⊥ (10⁶ m/s)', 'v⊥ (10⁶ m/s)'], 0.1, 4, 0.1, st.vperp, function (v) { st.vperp = v; disegna(); });
         F.cursore(comandi, ['B (mT)', 'B (mT)'], 1, 50, 1, st.B * 1000, function (v) { st.B = v / 1000; disegna(); });
-      } else if (st.tipo === 'keplero') {
-        F.cursore(comandi, ['eccentricità e', 'eccentricity e'], 0, 0.9, 0.05, st.e, function (v) { st.e = v; disegna(); });
-        F.cursore(comandi, ['inclinazione (°)', 'inclination (°)'], 0, 90, 5, st.inc, function (v) { st.inc = v; disegna(); });
-      } else if (st.tipo === 'lorenz') {
-        F.cursore(comandi, ['σ', 'σ'], 1, 20, 0.5, st.sigma, function (v) { st.sigma = v; disegna(); });
-        F.cursore(comandi, ['ρ', 'ρ'], 0.5, 50, 0.5, st.rho, function (v) { st.rho = v; disegna(); });
-      } else {
-        campoTesto(comandi, ['x(t)', 'x(t)'], st.x, function (v) { st.x = v; disegna(); });
-        campoTesto(comandi, ['y(t)', 'y(t)'], st.y, function (v) { st.y = v; disegna(); });
-        campoTesto(comandi, ['z(t)', 'z(t)'], st.z, function (v) { st.z = v; disegna(); });
       }
     }
     function scia(pts, col, velocita, mobile) {
@@ -541,45 +436,6 @@
         S.didascalia.textContent = 'B ∥ z · ' + P[2];
         info.innerHTML = t('Raggio di Larmor ', 'Larmor radius ') + 'r = mv⊥/(|q|B) = <b>' + fmt(r) + ' m</b><br>' + t('Passo dell’elica ', 'Helix pitch ') + 'p = 2πm v∥/(|q|B) = <b>' + fmt(passo) + ' m</b><br>' + t('Periodo di ciclotrone ', 'Cyclotron period ') + 'T = 2πm/(|q|B) = <b>' + fmt(Tc) + ' s</b> (' + t('non dipende dalla velocità', 'independent of speed') + ')<br>' + t('La componente lungo B non risente della forza di Lorentz: il moto è un cerchio che trasla, un’elica. Elettrone e protone girano in versi opposti.', 'The component along B feels no Lorentz force: the motion is a translating circle, a helix. Electron and proton turn in opposite senses.');
         S.inquadra(Math.max(9, 2.4 * Math.max(3.2, giri * passo * sc)), 0.6, 1.3);
-      } else if (st.tipo === 'keplero') {
-        var e = st.e, A = 3, Bm = A * Math.sqrt(1 - e * e), inc = st.inc * Math.PI / 180, ruota = function (x, y) { return new T.Vector3(x, y * Math.cos(inc), y * Math.sin(inc)); };
-        var orb = []; for (i = 0; i <= 400; i++) { var E = 2 * Math.PI * i / 400; orb.push(ruota(A * (Math.cos(E) - e), Bm * Math.sin(E))); }
-        S.aggiungi(linea(T, orb, 0x5eead4));
-        S.aggiungi(sfera(T, 0.3, 0xffd24a, 0, 0, 0, true));
-        var piano = new T.Mesh(new T.CircleGeometry(4.5, 64), new T.MeshBasicMaterial({ color: 0x1a3050, transparent: true, opacity: 0.25, side: T.DoubleSide })); S.aggiungi(piano);
-        var nodi = linea(T, [[-4.5, 0, 0], [4.5, 0, 0]], 0x8494a8, 0.6); S.aggiungi(nodi);
-        var pianeta = sfera(T, 0.14, 0x6bcfff, 0, 0, 0, true); S.aggiungi(pianeta);
-        var raggio = linea(T, [[0, 0, 0], [1, 0, 0]], 0xffd24a, 0.6); S.aggiungi(raggio);
-        var area = []; var Mt = 0;
-        S.ogniFotogramma(function (dt) {
-          Mt += dt * 0.9; var E = kepleroE(Mt % (2 * Math.PI), e), p = ruota(A * (Math.cos(E) - e), Bm * Math.sin(E));
-          pianeta.position.copy(p); raggio.geometry.setFromPoints([new T.Vector3(0, 0, 0), p]);
-        });
-        S.didascalia.textContent = t('Il Sole è in un fuoco; il raggio vettore spazza aree uguali in tempi uguali', 'The Sun is at a focus; the radius vector sweeps equal areas in equal times');
-        info.innerHTML = t('Perielio ', 'Perihelion ') + 'a(1 − e) = <b>' + fmt(1 - e) + ' a</b> · ' + t('afelio ', 'aphelion ') + 'a(1 + e) = <b>' + fmt(1 + e) + ' a</b><br>' + t('Rapporto delle velocità perielio/afelio ', 'Perihelion/aphelion speed ratio ') + '(1 + e)/(1 − e) = <b>' + fmt((1 + e) / (1 - e)) + '</b><br>' + t('La posizione nel tempo viene dall’equazione di Keplero M = E − e sin E, risolta con Newton a ogni fotogramma: il pianeta accelera vicino al Sole.', 'The position in time comes from Kepler’s equation M = E − e sin E, solved by Newton every frame: the planet speeds up near the Sun.');
-        if (!S.vistaIniziale) S.inquadra(11, -0.6, 1.0);
-      } else if (st.tipo === 'lorenz') {
-        var h = 0.005, n = 7000, a1 = lorenz(st.sigma, st.rho, st.beta, [1, 1, 1], n, h), a2 = lorenz(st.sigma, st.rho, st.beta, [1.001, 1, 1], n, h);
-        var cz = st.rho - 1, sc2 = 0.11, map = function (p) { return new T.Vector3(p[0] * sc2, p[1] * sc2, (p[2] - cz) * sc2); };
-        var c1 = sfera(T, 0.08, 0x5eead4, 0, 0, 0, true), c2 = sfera(T, 0.08, 0xff8a80, 0, 0, 0, true); S.aggiungi(c1); S.aggiungi(c2);
-        scia(a1.map(map), 0x5eead4, 6, c1); scia(a2.map(map), 0xff8a80, 6, c2);
-        var sep = -1; for (i = 0; i < a1.length; i++) if (Math.hypot(a1[i][0] - a2[i][0], a1[i][1] - a2[i][1], a1[i][2] - a2[i][2]) > 1) { sep = i * h; break; }
-        S.didascalia.textContent = 'x′ = σ(y − x) · y′ = x(ρ − z) − y · z′ = xy − βz';
-        info.innerHTML = t('Due traiettorie partono a distanza 0,001 l’una dall’altra. ', 'Two trajectories start 0.001 apart. ') + (sep > 0 ? t('Si separano di più di 1 dopo t ≈ ', 'They separate by more than 1 after t ≈ ') + '<b>' + fmt(sep) + '</b>' : t('Restano vicine: con questi parametri il moto non è caotico.', 'They stay close: with these parameters the motion is not chaotic.')) + '<br>' + t('Con σ = 10, β = 8/3 il caos compare per ρ > 24,74: sotto, le traiettorie cadono in uno dei due punti fissi (±√(β(ρ−1)), ±√(β(ρ−1)), ρ − 1). Integrazione con Runge-Kutta 4, passo 0,005.', 'With σ = 10, β = 8/3 chaos appears for ρ > 24.74: below, trajectories fall into one of the two fixed points (±√(β(ρ−1)), ±√(β(ρ−1)), ρ − 1). Runge-Kutta 4 integration, step 0.005.');
-        if (!S.vistaIniziale) S.inquadra(11, 0.5, 1.2);
-      } else {
-        try {
-          var fx = C.compila(C.leggi(st.x)), fy = C.compila(C.leggi(st.y)), fz = C.compila(C.leggi(st.z)), raw = [], M = 0;
-          for (i = 0; i <= 2000; i++) { var tp = 2 * Math.PI * i / 2000, v = [fx({ t: tp }), fy({ t: tp }), fz({ t: tp })]; if (v.every(isFinite)) { raw.push(v); M = Math.max(M, Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2])); } }
-          if (!raw.length) throw new Error(t('la curva non è definita per t ∈ [0, 2π]', 'the curve is undefined for t ∈ [0, 2π]'));
-          var k = 3 / (M || 1), pts2 = raw.map(function (v) { return new T.Vector3(v[0] * k, v[1] * k, v[2] * k); });
-          var cc = sfera(T, 0.09, 0xffd24a, 0, 0, 0, true); S.aggiungi(cc); scia(pts2, 0x5eead4, 8, cc);
-          S.aggiungi(assi(T, 3.4, ['x', 'y', 'z'], 0.3));
-          var Lc = 0; for (i = 1; i < raw.length; i++) Lc += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1], raw[i][2] - raw[i - 1][2]);
-          S.didascalia.textContent = 'r(t) = (' + st.x + ', ' + st.y + ', ' + st.z + '), t ∈ [0, 2π]';
-          info.innerHTML = t('Lunghezza della curva ', 'Curve length ') + '∫|r′(t)| dt ≈ <b>' + fmt(Lc) + '</b>';
-        } catch (er) { info.textContent = '⚠ ' + er.message; }
-        if (!S.vistaIniziale) S.inquadra(10, 0.7, 1.1);
       }
     }
     pannello(); disegna();
@@ -631,66 +487,6 @@
     return conta;
   }
   F.calcolo.lab3d.STRUTTURE = STRUTTURE; F.calcolo.lab3d.pianoMiller = pianoMiller; F.calcolo.lab3d.contenuto = contenuto;
-  function schedaCristalli(pan, S) {
-    var T = S.T, st = { s: 'nacl', rep: 1, piano: false, h: 1, k: 1, l: 1, scala: 0.55 };
-    var info = F.el('div', { 'class': 'bsiFX-nota' }), miller = F.el('div');
-    F.scelta(pan, ['Struttura', 'Structure'], Object.keys(STRUTTURE).map(function (k) { return [k, F.tt(STRUTTURE[k].nome)]; }), st.s, function (v) { st.s = v; disegna(); });
-    F.scelta(pan, ['Celle', 'Cells'], [['1', '1 × 1 × 1'], ['2', '2 × 2 × 2']], '1', function (v) { st.rep = +v; disegna(); });
-    F.cursore(pan, ['Raggio degli atomi (× ionico)', 'Atom radius (× ionic)'], 0.2, 1, 0.05, st.scala, function (v) { st.scala = v; disegna(); }, function (v) { return v === 1 ? t('1 (a contatto)', '1 (touching)') : String(v); });
-    casella(pan, ['Piano di Miller (h k l)', 'Miller plane (h k l)'], st.piano, function (v) { st.piano = v; disegna(); });
-    pan.appendChild(miller);
-    ['h', 'k', 'l'].forEach(function (q) { F.cursore(miller, [q, q], -3, 3, 1, st[q], function (v) { st[q] = v; if (st.piano) disegna(); }); });
-    pan.appendChild(info);
-    function disegna() {
-      S.pulisci();
-      var D0 = STRUTTURE[st.s], a = D0.a, c = D0.c || a, L = 3 / Math.max(a, c) / Math.max(1, st.rep * 0.8);
-      var base = D0.esa ? [[a, 0, 0], [-a / 2, a * Math.sqrt(3) / 2, 0], [0, 0, c]] : [[a, 0, 0], [0, a, 0], [0, 0, a]];
-      var cart = function (f) { return [(f[0] * base[0][0] + f[1] * base[1][0] + f[2] * base[2][0]) * L, (f[0] * base[0][1] + f[1] * base[1][1] + f[2] * base[2][1]) * L, (f[0] * base[0][2] + f[1] * base[1][2] + f[2] * base[2][2]) * L]; };
-      var n = st.rep, centro = cart([n / 2, n / 2, n / 2]), sposta = function (p) { return [p[0] - centro[0], p[1] - centro[1], p[2] - centro[2]]; };
-      /* gli atomi: la base ripetuta, piu' le immagini sui bordi (x = n) */
-      var visti = {}, pos = [];
-      for (var i = -1; i <= n; i++) for (var j = -1; j <= n; j++) for (var k = -1; k <= n; k++) D0.atomi.forEach(function (A) {
-        var f = [A[1] + i, A[2] + j, A[3] + k];
-        if (f.some(function (v) { return v < -1e-9 || v > n + 1e-9; })) return;
-        var key = f.map(function (v) { return Math.round(v * 1000); }).join(','); if (visti[key]) return; visti[key] = 1;
-        pos.push({ el: A[0], p: sposta(cart(f)) });
-      });
-      var geoS = {};
-      pos.forEach(function (o) { var E = D0.el[o.el], r = E[1] * L * st.scala; var m = new T.Mesh(geoS[o.el] || (geoS[o.el] = new T.SphereGeometry(r, 32, 20)), new T.MeshStandardMaterial({ color: E[0], roughness: 0.3, metalness: 0.15 })); m.position.set(o.p[0], o.p[1], o.p[2]); S.aggiungi(m); });
-      /* i legami (diamante, blenda): coppie a distanza di legame */
-      if (D0.legami) {
-        var seg = [];
-        for (i = 0; i < pos.length; i++) for (j = i + 1; j < pos.length; j++) { var d = Math.hypot(pos[i].p[0] - pos[j].p[0], pos[i].p[1] - pos[j].p[1], pos[i].p[2] - pos[j].p[2]) / L; if (Math.abs(d - D0.legami) < 0.05) seg.push(new T.Vector3(pos[i].p[0], pos[i].p[1], pos[i].p[2]), new T.Vector3(pos[j].p[0], pos[j].p[1], pos[j].p[2])); }
-        S.aggiungi(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg), new T.LineBasicMaterial({ color: 0xdfe8f2 })));
-      }
-      /* gli spigoli delle celle */
-      var sp = [];
-      for (i = 0; i < n; i++) for (j = 0; j < n; j++) for (k = 0; k < n; k++) {
-        var V = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]].map(function (v) { return sposta(cart([v[0] + i, v[1] + j, v[2] + k])); });
-        [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) { sp.push(new T.Vector3().fromArray(V[e[0]]), new T.Vector3().fromArray(V[e[1]])); });
-      }
-      S.aggiungi(new T.LineSegments(new T.BufferGeometry().setFromPoints(sp), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.8 })));
-      /* il piano di Miller nella prima cella */
-      var testoPiano = '';
-      if (st.piano && !D0.esa) {
-        var poly = pianoMiller(st.h, st.k, st.l);
-        if (poly.length >= 3) {
-          var vv = []; for (i = 1; i < poly.length - 1; i++) [poly[0], poly[i], poly[i + 1]].forEach(function (p) { var q = sposta(cart(p)); vv.push(q[0], q[1], q[2]); });
-          var gp = new T.BufferGeometry(); gp.setAttribute('position', new T.Float32BufferAttribute(vv, 3)); gp.computeVertexNormals();
-          S.aggiungi(new T.Mesh(gp, new T.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.35, side: T.DoubleSide, depthWrite: false })));
-          S.aggiungi(linea(T, poly.concat([poly[0]]).map(function (p) { return sposta(cart(p)); }), 0xffd24a));
-          var dhkl = a / Math.sqrt(st.h * st.h + st.k * st.k + st.l * st.l);
-          testoPiano = '<br>' + t('Piano ', 'Plane ') + '(' + st.h + ' ' + st.k + ' ' + st.l + '): ' + t('distanza fra piani ', 'interplanar spacing ') + 'd = a/√(h² + k² + l²) = <b>' + fmt(dhkl) + ' Å</b> · Bragg (Cu Kα, 1,5406 Å): 2θ = <b>' + (1.5406 / (2 * dhkl) <= 1 ? fmt(2 * Math.asin(1.5406 / (2 * dhkl)) * 180 / Math.PI) + '°' : t('nessuna riflessione', 'no reflection')) + '</b>';
-        }
-      } else if (st.piano) testoPiano = '<br>' + t('Il piano di Miller è disegnato per le celle cubiche.', 'The Miller plane is drawn for cubic cells.');
-      var cont = contenuto(D0), voci = Object.keys(cont).map(function (e) { return '<span class="bsi3d-leg" style="background:#' + D0.el[e][0].toString(16).padStart(6, '0') + '"></span>' + e + ' ' + fmt(cont[e]); }).join(' ');
-      var vol = D0.esa ? a * a * Math.sqrt(3) / 2 * c : a * a * a;
-      info.innerHTML = t('Contenuto della cella: ', 'Cell content: ') + voci + (D0.formula ? ' → Z = ' + D0.Z + ' ' + D0.formula : '') + '<br>' + t('Coordinazione: ', 'Coordination: ') + '<b>' + D0.cn + '</b>' + (D0.pf ? ' · ' + t('frazione di impacchettamento ', 'packing fraction ') + '<b>' + fmt(D0.pf * 100) + ' %</b>' : '') + '<br>a = ' + a + ' Å' + (D0.esa ? ', c = ' + c + ' Å (c/a = ' + fmt(c / a) + ')' : '') + ' · V = ' + fmt(vol) + ' Å³' + testoPiano;
-      S.didascalia.textContent = F.tt(D0.nome);
-      if (!S.vistaIniziale) S.inquadra(10, 0.55, 1.15);
-    }
-    disegna();
-  }
 
   /* ═══ 5. Campi ═══════════════════════════════════════════════════════════ */
   var CARICHE = {
@@ -749,7 +545,7 @@
       var pts = [], cols = [];
       tutte.forEach(function (L) { for (var i = 1; i < L.length; i++) { pts.push(L[i - 1][0], L[i - 1][1], L[i - 1][2], L[i][0], L[i][1], L[i][2]); var u = i / L.length, c = scala(0.25 + 0.7 * (1 - u)); cols.push(c[0], c[1], c[2], c[0], c[1], c[2]); } });
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
-      S.aggiungi(new T.LineSegments(g, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 })));
+      var fili = new T.LineSegments(g, new T.LineBasicMaterial({ vertexColors: true })); fili.userData.filo = 3; S.aggiungi(fili);
       /* frecce lungo le linee, ogni tanto */
       tutte.forEach(function (L, k) { if (L.length < 40 || k % 2) return; var i = Math.floor(L.length * 0.35), a = L[i], b = L[i + 3]; S.aggiungi(freccia(T, a, b, 0xe6fffb, 0.18)); });
       if (!S.vistaIniziale) S.inquadra(11, -0.7, 1.1);
@@ -757,17 +553,8 @@
     disegna();
   }
 
-  F.sezione('slab3d', {
-    titolo: ['🧊 Laboratorio 3D', '🧊 3D Laboratory'],
-    sotto: ['Superfici, orbitali atomici, moti nello spazio, strutture cristalline e linee di campo in tre dimensioni: si ruota con il dito o il mouse, si ingrandisce con due dita o con la rotellina.', 'Surfaces, atomic orbitals, motion in space, crystal structures and field lines in three dimensions: rotate with a finger or the mouse, zoom with two fingers or the wheel.'],
-    schede: [
-      { nome: ['🗻 Superfici', '🗻 Surfaces'], costruisci: scheda(schedaSuperfici) },
-      { nome: ['⚛️ Orbitali', '⚛️ Orbitals'], costruisci: scheda(schedaOrbitali) },
-      { nome: ['🌀 Moti nello spazio', '🌀 Motion in space'], costruisci: scheda(schedaMoti) },
-      { nome: ['💎 Cristalli', '💎 Crystals'], costruisci: scheda(schedaCristalli) },
-      { nome: ['🧲 Linee di campo', '🧲 Field lines'], costruisci: scheda(schedaCampi) }
-    ]
-  });
+  /* (v366) il «Laboratorio 3D» non è più una sezione: ogni scheda vive con il suo argomento. Queste due stanno in 🧲 Elettromagnetismo (bsi-fis-em.js) */
+  var SCHEDE = [{ nome: ['➿ Linee di campo', '➿ Field lines'], costruisci: scheda(schedaCampi) }, { nome: ['🌀 L’elica di una carica', '🌀 A charge’s helix'], costruisci: scheda(schedaMoti) }];
   /* il motore e i pezzi comuni, per le altre sezioni che vogliono una vista 3D (geometria analitica) */
-  globale.BSILab3D = { scene: function () { return scene; }, caricaThree: caricaThree, Scena: Scena, stile: stile, assi: assi, linea: linea, sfera: sfera, freccia: freccia, testo3d: testo3d };
+  globale.BSILab3D = { SCHEDE: SCHEDE, scene: function () { return scene; }, caricaThree: caricaThree, Scena: Scena, stile: stile, assi: assi, linea: linea, sfera: sfera, freccia: freccia, testo3d: testo3d };
 })(typeof window !== 'undefined' ? window : globalThis);

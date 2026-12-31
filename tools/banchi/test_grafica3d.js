@@ -175,9 +175,9 @@ function carica() {
       const g = document.getElementById('bsi-guide'); if (g) g.remove();
       const pausa = ms => new Promise(r => setTimeout(r, ms));
       document.querySelector('.nav-group-tab[data-group="7"]').click();
-      const b = document.querySelector('#navGroup7 .nav-btn[data-s="slab3d"]'); if (!b) return { manca: true };
+      const b = document.querySelector('#navGroup7 .nav-btn[data-s="sfisem"]'); if (!b) return { manca: true };
       b.click(); await pausa(800);
-      const sec = document.getElementById('slab3d'), sch = sec.querySelectorAll('.bsiFX-schede button'), out = { schede: sch.length, tab: [] };
+      const sec = document.getElementById('sfisem'), sch = [...sec.querySelectorAll('.bsiFX-schede button')].slice(-2), out = { schede: sch.length, tab: [] };
       for (let i = 0; i < sch.length; i++) {
         sch[i].click(); await pausa(2600);
         const pan = [...sec.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), S = pan && pan._scena;
@@ -201,9 +201,9 @@ function carica() {
       return out;
     });
     console.log('── ' + nome + ' ──');
-    if (r.manca) { att('il pulsante del Laboratorio 3D esiste', true, false); await ctx.close(); continue; }
-    att('due schede (superfici, orbitali e cristalli stanno nelle loro sezioni, v351)', 2, r.schede);
-    const NOMI = ['moti', 'campi'];
+    if (r.manca) { att('il pulsante di Elettromagnetismo esiste', true, false); await ctx.close(); continue; }
+    att('le due scene del vecchio Laboratorio 3D vivono in Elettromagnetismo (v366)', 2, r.schede);
+    const NOMI = ['campi', 'elica'];
     r.tab.forEach(x => {
       if (x.nessunaScena) { att(NOMI[x.i] + ': la scena 3D si crea', true, false); console.log('      ' + x.testo); return; }
       vero(NOMI[x.i] + ': la scena disegna (' + x.px + ' pixel non di sfondo)', x.px > 300);
@@ -219,6 +219,26 @@ function carica() {
     att('nessun errore JavaScript', 0, err.length);
     err.slice(0, 3).forEach(e => console.log('      ! ' + e.slice(0, 160)));
     await ctx.close();
+  }
+
+  console.log('\n── (v366) Linee, frecce e punti solidi, dagli stessi numeri ──');
+  {
+    const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 700, height: 700 } })).newPage(), err = []; p.on('pageerror', e => err.push(e.message));
+    await p.addInitScript(() => { localStorage.setItem('bsi_guide_v3', '1'); window.BSI_SENZA_REGIA = 1; }); await p.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 }); await p.waitForFunction(() => window.BSIFili && window.BSILab3D);
+    const q = await p.evaluate(async () => {
+      await BSILab3D.caricaThree(); const T = THREE, d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:500px;z-index:99999'; document.body.appendChild(d); const S = new BSILab3D.Scena(d, 0.8), o = {}; S.visibile = true;
+      const P = new Float32Array([-2, 0, 0, 0, 0, 1, 2, 0, 0, 2, 0, 0]), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); const l = new T.Line(g, new T.LineBasicMaterial({ color: 0xff0000 })); S.aggiungi(l); S.aggiungi(BSILab3D.sfera(T, 0.3, 0x00ff00, 0, 0, -1)); S.inquadra(8, -Math.PI / 2, 1.3);
+      const gl = S.ren.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, rossi = () => { S.disegna(); const b = new Uint8Array(4 * W * H); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); let n = 0; for (let i = 0; i < b.length; i += 4) if (b[i] > 70 && b[i] > 2 * b[i + 1] && b[i] > 2 * b[i + 2]) n++; return n; };
+      o.con = rossi(); const G = l.__filo.geometry; o.stesso = G.attributes.ia.data.array === P && G.attributes.ib.data.array === P; o.tratti = G.instanceCount; o.figli = S.radice.children.length;
+      g.setDrawRange(0, 2); o.meta = rossi(); o.meta1 = G.instanceCount; g.setDrawRange(0, Infinity); P[2] = P[8] = 3; g.attributes.position.needsUpdate = true; const c = document.createElement('canvas'); void c; o.mosso = rossi();
+      l.visible = false; o.spento = rossi(); l.visible = true; const B = BSIFili.passo; BSIFili.passo = BSIFili.togli; o.linea = rossi(); BSIFili.passo = B; o.ancora = rossi();
+      const L2 = new T.LineLoop(new T.BufferGeometry().setFromPoints([[0, 0, 0], [1, 0, 0], [1, 0, 1]].map(v => new T.Vector3(...v))), new T.LineBasicMaterial()); S.aggiungi(L2); const fr = new T.ArrowHelper(new T.Vector3(0, 0, 1), new T.Vector3(), 2, 0xffffff, 0.4, 0.3); S.aggiungi(fr); const pt = new T.Points(new T.BufferGeometry().setFromPoints([new T.Vector3()]), new T.PointsMaterial({ size: 0.2 })); S.aggiungi(pt); S.disegna();
+      o.chiusa = L2.__filo.geometry.instanceCount; o.punta = fr.cone.material.isMeshStandardMaterial; fr.setColor(0x00ff00); o.tinta = fr.cone.material.emissive.getHex(); o.sfera = !!pt.material.__sfer; const n0 = S._fili.vivi.length; S.pulisci(); S.aggiungi(BSILab3D.sfera(T, 1, 0xffffff)); S.disegna(); o.resti = n0 + '>' + S._fili.vivi.length; S.ren.dispose(); d.remove(); return o;
+    });
+    att('il filo legge gli stessi numeri della linea, senza copiarli', true, q.stesso); att('quattro punti, tre tratti; con due punti accesi, uno', '3,1', q.tratti + ',' + q.meta1); att('l’albero della scena non cambia', 2, q.figli);
+    vero('il filo è più grosso di una linea da un pixel (' + q.linea + ' → ' + q.con + ' pixel)', q.con > 2 * q.linea && q.linea > 50); vero('se se ne accende metà, se ne vede circa metà (' + q.meta + ')', q.meta > 0.35 * q.con && q.meta < 0.65 * q.con); vero('se i punti si muovono, il filo li segue (' + q.mosso + ')', Math.abs(q.mosso - q.con) > 100); att('linea nascosta, filo nascosto', 0, q.spento); att('spento e riacceso torna uguale', q.mosso, q.ancora);
+    att('una linea chiusa ha tanti tratti quanti punti', 3, q.chiusa); att('la punta della freccia prende luce e segue il colore', 'true,65280', q.punta + ',' + q.tinta); att('i punti diventano sferette', true, q.sfera); att('pulita la scena non restano fili', '3>0', q.resti); att('nessun errore', '', err.join());
+    await p.close();
   }
 
   console.log('\n── Nel browser: i grafici delle sezioni ──');
@@ -322,8 +342,8 @@ function carica() {
     await pgE.addInitScript(() => { try { localStorage.setItem('bsi_lang', 'en'); localStorage.setItem('bsi-lingua', 'en'); } catch (e) {} });
     await pgE.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 90000 });
     await pgE.waitForTimeout(5000);
-    const tr = await pgE.evaluate(async () => { if (window.BSILingue && window.BSILingue.imposta) window.BSILingue.imposta('en'); await new Promise(r => setTimeout(r, 1500)); return document.querySelector('.nav-btn[data-s="slab3d"]').textContent.trim(); });
-    att('in inglese: «3D Laboratory»', '🧊 3D Laboratory', tr);
+    const tr = await pgE.evaluate(async () => { if (window.BSILingue && window.BSILingue.imposta) window.BSILingue.imposta('en'); await new Promise(r => setTimeout(r, 1500)); return document.querySelector('.nav-btn[data-s="sfisem"]').textContent.trim(); });
+    att('in inglese: «Electromagnetism in motion»', '⚡ Electromagnetism in motion', tr);
     await ctxE.close();
   }
   await browser.close();

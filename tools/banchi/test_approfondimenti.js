@@ -276,7 +276,7 @@ function carica() {
     }));
     await pg.evaluate(() => { const g = document.getElementById('bsi-guide'); if (g) g.remove(); try { localStorage.removeItem('bsi-materia'); } catch (e) {} });
     const s0 = await stato();
-    att('all’avvio: chimica, con i gruppi di chimica più Studio e Utility', '0,1,2,3,4,5,6', s0.tabs);
+    att('all’avvio: chimica, con i gruppi di chimica più Studio e Utility', '0,1,10,2,3,4,5,6', s0.tabs);
     att('  · e due pulsanti: fisica e matematica, con due icone diverse', 'fisica,matematica|2', s0.fab + '|' + s0.icone);
     vero('  · con un nome accessibile, e sopra Spectra', s0.nomi && s0.sopraSpectra);
     await pg.click('.bsi-mat-fab[data-materia="fisica"]'); await pg.waitForTimeout(1000);
@@ -292,7 +292,7 @@ function carica() {
     /* nessuna sezione diventa irraggiungibile: aprirne una di un'altra materia cambia materia */
     await pg.evaluate(() => { document.querySelector('.nav-group-tab[data-group="2"]').click(); document.querySelector('.nav-btn[data-s="sbiochimx"], #navGroup2 .nav-btn').click(); });
     await pg.waitForTimeout(600);
-    att('aprire una sezione di chimica da matematica riporta alla chimica', '0,1,2,3,4,5,6', (await stato()).tabs);
+    att('aprire una sezione di chimica da matematica riporta alla chimica', '0,1,10,2,3,4,5,6', (await stato()).tabs);
     att('pulsanti delle materie: nessun errore JavaScript', 0, errs.length);
     await pg.evaluate(() => { try { localStorage.removeItem('bsi-materia'); } catch (e) {} });
     await ctx.close();

@@ -455,7 +455,7 @@ function vero(d, c) { att(d, true, !!c); }
 
   const noHijack = await pg.evaluate(() => {
     window.__parlaCalls.length = 0;
-    const altro = document.querySelector('.nav-btn[data-s="slab3d"]');
+    const altro = document.querySelector('.nav-btn[data-s="sfisem"]');
     if (altro) altro.click();
     return window.__parlaCalls.length;
   });

@@ -68,10 +68,10 @@
     titolo: ['💊 Farmacologia', '💊 Pharmacology'],
     intro: [
       'Il farmaco dall\'atlante alla clinica: la banca dati, le interazioni, la farmacocinetica e le sue curve, la ' +
-      'farmacologia quantitativa, la fisiologia come sistema, le patologie e i casi clinici. Gli stessi pannelli di ' +
+      'farmacologia quantitativa e i casi clinici. Fisiologia e patologie stanno in 🫀 Anatomia. Gli stessi pannelli di ' +
       'prima, <b>spostati</b> in un\'unica schermata, non copiati.',
       'The drug from the atlas to the clinic: the database, interactions, pharmacokinetics and its curves, quantitative ' +
-      'pharmacology, physiology as a system, diseases and clinical cases. The same panels as before, <b>moved</b> into ' +
+      'pharmacology and clinical cases. Physiology and diseases live in 🫀 Anatomy. The same panels as before, <b>moved</b> into ' +
       'one screen, not copied.'],
     schede: [
       { id: 'sfarm', ic: '💊', nm: ['Atlante dei farmaci', 'Drug atlas'], nota: t('banca dati e malattie', 'database and diseases') },
@@ -79,8 +79,6 @@
       { id: 'spkcalc', fam: 'pk', vista: ['Calcolatore di dosi', 'Dose calculator'], ic: '📐', nm: ['Farmacocinetica', 'Pharmacokinetics'], nota: t('dosi e concentrazioni', 'doses and concentrations') },
       { id: 'spkcurve', fam: 'pk', vista: ['Le curve', 'The curves'], ic: '📉', nm: ['Curve PK', 'PK curves'], nota: t('assorbimento ed eliminazione', 'absorption and elimination') },
       { id: 'sfarmquant', fam: 'pk', vista: ['Modelli avanzati', 'Advanced models'], ic: '💉', nm: ['Farmacologia quantitativa', 'Quantitative pharmacology'], nota: t('dose-risposta, recettori', 'dose-response, receptors') },
-      { id: 'smedfisio', ic: '🫀', nm: ['Fisiologia come sistema', 'Physiology as a system'], nota: t('organi e regolazione', 'organs and regulation') },
-      { id: 'smorb', ic: '🏥', nm: ['Patologie', 'Diseases'], nota: t('meccanismi e bersagli', 'mechanisms and targets') },
       { id: 'sclinical', ic: '🏥', nm: ['Casi clinici', 'Clinical cases'], nota: t('dalla teoria al paziente', 'from theory to patient') }
     ]
   });

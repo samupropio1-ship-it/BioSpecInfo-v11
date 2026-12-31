@@ -7,6 +7,36 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v366] — 2026-12-31
+
+### 🤲 L'universo nel palmo
+- **Un solo zoom, tutto in scala** (`bsi-palmo.js`): dal protone (10⁻¹⁵ m) all'orizzonte cosmico (10²⁷ m) passando per nucleo, atomo, DNA (1BNA), nucleosomi (1AOI), cellula, pelle, mano, corpo, Terra, pianeti, stelle,
+  galassie e rete cosmica. Ogni oggetto ha posizione e grandezza in metri. 24 tappe raccontate, viaggio automatico, regolo, voli verso Sole, Luna, pianeti, Sagittarius A* e Andromeda.
+- **I pianeti stanno dove sono oggi** (elementi del JPL): ogni meta dice raggio, distanza di oggi e tempo della luce.
+- **Le galassie in volume diventano oggetti della scena** (`BSIGalVere.oggetto`): stelle, gas e polvere attraversati raggio per raggio; Andromeda e Triangolo con la loro inclinazione vera.
+- Modelli, non misure: cellula, disposizione della cromatina, nube di Oort, bracci della Via Lattea, rete cosmica, trama dell'orizzonte. Disegnati: colori, pieghe del palmo, paesaggio fra 10 m e 300 km.
+
+### 🫀 Corpo umano
+- **Più di 900 parti misurate** (`bsi-corpo.js`, `bsi-corpo-atlante.js`): ossa, muscoli, organi, vasi e cervello dalla risonanza di un uomo adulto (BodyParts3D, © DBCLS, CC BY-SA 2.1 JP). Dodici viste, strati,
+  dissezione, taglio con l'interno dei tessuti, ricerca in italiano e inglese, volumi, cuore che batte e respiro.
+- **Una categoria sua, 🫀 Anatomia** (`bsi-anatomia.js`), separata dall'astronomia: il corpo da sezionare, otto apparati con i percorsi (sangue, aria, cibo, urina, bile, luce, movimento, ormoni), la prova «Riconosci la parte»,
+  la fisiologia medica e i morbi. L'universo vivo passa in Astrofisica.
+- **Farmaci**: al posto della figura di sfere e cilindri c'è il corpo misurato, con l'organo bersaglio acceso. I modelli illustrati di prima restano nel menu.
+- **Corretta la pelle**: aveva più vertici di quanti un indice a 16 bit possa contare e mostrava lastre azzurre. Ora ha solo la faccia esterna, 1,1 MB.
+
+### 🧵 Animazioni: niente più linee da un pixel
+- **Linee, frecce e punti sono solidi** (`bsi-fili.js`) in tutte le scene del laboratorio: ogni linea è un filo che prende luce, disegnato dagli stessi numeri calcolati, senza copiarli. Lo spessore è una scelta di disegno.
+- **Rivelatore di particelle** in sezione: silicio, cristalli, ottone, solenoide e giogo di ferro alle distanze usate dal calcolo, con i fasci che si incrociano. Prima erano cerchi.
+- **Reattore a piscina**: elementi a piastre, barre di controllo, griglia, acqua e luce di Čerenkov sommata lungo lo sguardo, legata alla potenza calcolata. Colore e attenuazione sono di disegno.
+- **Michaelis e Menten** con una proteina misurata che si apre e si chiude (4AKE, 1AKE; sta per un enzima qualsiasi); **Keplero** con il Sole e Marte; H₂⁺ con la superficie liscia, normale dal gradiente.
+
+### 🧹 Senza doppioni
+- Il **Laboratorio 3D** non è più una sezione: linee di campo ed elica di una carica stanno in Elettromagnetismo; superfici, orbitali e cristalli stavano già nelle loro. Keplero, Lorenz e curva parametrica ripetuti sono tolti:
+  vivono in Equazione di Keplero, Attrattori e Curve nello spazio. I vecchi collegamenti portano al posto giusto.
+- **Coriolis** (caduta e corpo in moto) è unito a quello del clima; il **gas in due dimensioni** a Maxwell–Boltzmann.
+- Non misurati: colori, grana, grasso attorno alle coronarie, verso delle fibre, ampiezza di battito e respiro. Mancano nervi periferici, linfatici e piccoli vasi. Solo studio.
+
+---
 ## [bsi-v365] — 2026-12-31
 
 ### ⚛️ Atomi, orbite e molecole come sono davvero
