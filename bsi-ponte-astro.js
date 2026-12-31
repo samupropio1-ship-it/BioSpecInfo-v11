@@ -33,7 +33,7 @@
 
   function stile() {
     if (D.getElementById('bsiPT-stile')) return;
-    D.head.appendChild(el('style', { id: 'bsiPT-stile', testo: '.bsiPT{position:fixed;inset:0;z-index:1000010;background:#030812;color:#e9eef6;display:flex;flex-direction:column}.bsiPT-testa{display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #1d3550}.bsiPT-testa b{flex:1;min-width:0;font:700 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere}.bsiPT-testa button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid #00c9b7;background:#0c1f33;color:#5eead4;font:700 .9rem system-ui,sans-serif;cursor:pointer}.bsiPT-corpo{flex:1;overflow:auto;padding:12px;padding-bottom:max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}@media(max-width:760px){.bsiPT .bsiFX-griglia{display:flex;flex-direction:column}.bsiPT .bsiFX-griglia>*{width:100%;box-sizing:border-box}.bsiPT .bsiFX-griglia>.bsiFX-pannello:not(:only-child){order:2}}' }));
+    D.head.appendChild(el('style', { id: 'bsiPT-stile', testo: 'body:has(>.bsiPT) #bsi14-fab,body:has(>.bsiPT) #bsi-spectra-fab{visibility:hidden}.bsiPT{position:fixed;inset:0;z-index:1000010;background:#030812;color:#e9eef6;display:flex;flex-direction:column}.bsiPT-testa{display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #1d3550}.bsiPT-testa b{flex:1;min-width:0;font:700 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere}.bsiPT-testa button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid #00c9b7;background:#0c1f33;color:#5eead4;font:700 .9rem system-ui,sans-serif;cursor:pointer}.bsiPT-corpo{flex:1;overflow:auto;padding:12px;padding-bottom:max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}@media(max-width:760px){.bsiPT .bsiFX-griglia{display:flex;flex-direction:column}.bsiPT .bsiFX-griglia>*{width:100%;box-sizing:border-box}.bsiPT .bsiFX-griglia>.bsiFX-pannello:not(:only-child){order:2}}' }));
   }
   /* la scheda grafica regge poche scene insieme: chiudendo si liberano */
   function libera(box) { [].forEach.call(box.querySelectorAll('canvas'), function (c) { var e = c, S = null; for (; e && e !== box && !S; e = e.parentNode) S = e._scena || null; if (S && S.ren) try { S.ren.dispose(); S.ren.forceContextLoss(); } catch (x) { } }); }
@@ -54,12 +54,12 @@
   /* i riquadri dei moduli coprono le sezioni: si tolgono quando si va alla teoria */
   function viaModuli() { ['bsi-astro-ov', 'bsi-chimorga-ov', 'bsi-pro-ov', 'bsi-sim-ov'].forEach(function (i) { var o = D.getElementById(i); if (o) o.style.display = 'none'; }); var q = D.getElementById('bsiQ-ov'), c = D.getElementById('bsiQ-close'); if (q && c && q.style.display === 'flex') c.click(); }
   function scegliCorpo(id) { (function cerca(k) { var d = [].filter.call(D.querySelectorAll('*'), function (e) { return e._stato && e._stato.passa && CO.CORPI[e._stato.id]; })[0]; if (d) { if (d._stato.id !== id) d._stato.passa(id); } else if (k < 40) setTimeout(function () { cerca(k + 1); }, 150); })(0); }
-  function corpoVero(id, corpo) { var z = el('div'); corpo.appendChild(z); g.BSICinema.scheda(CO.costruttore([id]), 0.95)(z); }
-  function apri(n) {
+  function corpoVero(id, corpo, val) { var z = el('div'); corpo.appendChild(z); g.BSICinema.scheda(CO.costruttore([id]), 0.95)(z); if (val) (function aspetta(k) { var s = z._stato; if (s && s.v[id]) { val.forEach(function (x, i) { if (x != null) s.v[id][i] = x; }); s.passa(id); } else if (k < 60) setTimeout(function () { aspetta(k + 1); }, 60); })(0); }
+  function apri(n, val) {
     if (!ha(n)) return null; var v = SCENE[n], c = scheda(n);
     return mostra({ nome: nome(n), teoria: function () { F.vai(v[0], v[1]); if (v[4]) scegliCorpo(v[4]); }, costruisci: function (corpo) {
       if (v[2] && g.BSISpaccato) { var q = el('div'); corpo.appendChild(q); corpo._sp = g.BSISpaccato.crea(q, v[2]); }
-      else if (v[4]) corpoVero(v[4], corpo);
+      else if (v[4]) corpoVero(v[4], corpo, val);
       else { c.costruisci(corpo, function (f) { F.alRidimensiona(f); }); if (v[3]) mondo(corpo, v[3]); }
     } });
   }

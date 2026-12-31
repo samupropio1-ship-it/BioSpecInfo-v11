@@ -269,7 +269,7 @@ canvas{display:block}
         </div>
         <div class="acc-head" onclick="toggleAcc(this)">📖 Teoria <span>▾</span></div>
         <div class="acc-body">
-          <div class="formula">Eₙ = n²π²ℏ²/(2mL²) = n² · 0.376 eV / L[Å]²</div>
+          <div class="formula">Eₙ = n²π²ℏ²/(2mL²) = n² · 37,6 eV / L[Å]² (0,376 eV con L in nm)</div>
           <div class="formula">ψₙ(x) = √(2/L) · sin(nπx/L)</div>
           <p style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6">Il modello della buca di potenziale infinita descrive elettroni π in sistemi coniugati (polieni, porfirine). La spaziatura tra livelli decresce all'aumentare di L → spostamento bathocromico. Il grafico mostra ψ (viola) e |ψ|² (teal).</p>
         </div>
@@ -442,7 +442,7 @@ canvas{display:block}
         </div>
         <div class="formula" style="margin-top:8px">Z_tot = Z_trans · Z_rot · Z_vib · Z_el</div>
         <div class="formula">Z_trans = (2πmkT/h²)^(3/2) · V</div>
-        <div class="formula">Z_rot = kT/hcB̃ (molecola lineare)</div>
+        <div class="formula">Z_rot = kT/(σhcB̃) (molecola lineare; σ = 2 se le due metà sono uguali)</div>
         <div class="formula">Z_vib = 1/(1 − e^(−hν/kT))</div>
       </div>
 
@@ -715,13 +715,15 @@ function drawRadar(mw,logP,hbd,psa,logS){
   // Data
   ctx.beginPath();
   angles.forEach(function(a,i){var v=vals[i];var x=cx+R*v*Math.cos(a),y=cy+R*v*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-  ctx.closePath();ctx.fillStyle='rgba(0,201,183,.2)';ctx.fill();ctx.strokeStyle='var(--accent)';ctx.lineWidth=2;ctx.stroke();
+  ctx.closePath();ctx.fillStyle='rgba(0,201,183,.2)';ctx.fill();ctx.strokeStyle=tinta('--accent');ctx.lineWidth=2;ctx.stroke();
   // Labels
   ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';ctx.textAlign='center';
   angles.forEach(function(a,i){var x=cx+(R+14)*Math.cos(a),y=cy+(R+14)*Math.sin(a);ctx.fillText(labels[i],x,y+4);});
 }
 
 // ─── QM ──────────────────────────────────────────────────────────────────────
+/* una tela non capisce i colori scritti come var(--x): senza questa traduzione le curve restavano nere */
+function tinta(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#00c9b7';}
 function initQM(){drawPIB();drawHO();drawHydrogen();}
 
 function drawPIB(){
@@ -731,7 +733,7 @@ function drawPIB(){
   ctx.clearRect(0,0,W,H);
   var n=parseInt(document.getElementById('qm-n').value)||1;
   var L=parseFloat(document.getElementById('qm-L').value)||10;
-  var En=(n*n*3.76)/(L*L);
+  var En=(n*n*37.603)/(L*L);
   // Box walls
   ctx.strokeStyle='rgba(0,201,183,.5)';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(30,10);ctx.lineTo(30,H-20);ctx.lineTo(W-10,H-20);ctx.lineTo(W-10,10);ctx.stroke();
@@ -762,7 +764,7 @@ function drawPIB(){
   // Legend
   ctx.font='11px sans-serif';ctx.fillStyle='#c084fc';ctx.fillText('ψ',W-35,20);
   ctx.fillStyle='#00c9b7';ctx.fillText('|ψ|²',W-50,35);
-  document.getElementById('pib-En').innerHTML='<span class="rk">Energia E'+n+'</span><br><span class="rv">'+En.toFixed(3)+' eV</span> = n²·E₁ = '+n+'²·'+(3.76/L/L).toFixed(4)+' eV';
+  document.getElementById('pib-En').innerHTML='<span class="rk">Energia E'+n+'</span><br><span class="rv">'+En.toFixed(3)+' eV</span> = n²·E₁ = '+n+'²·'+(37.603/L/L).toFixed(4)+' eV';
 }
 
 function drawHO(){
@@ -773,7 +775,7 @@ function drawHO(){
   var v=parseInt(document.getElementById('qm-v').value)||0;
   // Parabola potential
   ctx.beginPath();ctx.strokeStyle='rgba(245,158,11,.5)';ctx.lineWidth=1.5;
-  for(var xi=0;xi<W;xi++){var x=(xi-W/2)/40;var py=H-20-x*x*6;if(xi===0)ctx.moveTo(xi,py);else ctx.lineTo(xi,py);}ctx.stroke();
+  for(var xi=0;xi<W;xi++){var x=(xi-W/2)/30;var py=H-20-x*x*12.5; /* stessa scala dei livelli: ħω = 25 punti, quindi V = x²/2 · 25 */if(xi===0)ctx.moveTo(xi,py);else ctx.lineTo(xi,py);}ctx.stroke();
   // Energy levels
   var colors=['#00c9b7','#7c6fff','#ff6b8a','#f59e0b'];
   for(var vv=0;vv<=3;vv++){
@@ -788,7 +790,7 @@ function drawHO(){
   function hermite(x,v){if(v===0)return 1;if(v===1)return 2*x;if(v===2)return 4*x*x-2;return 8*x*x*x-12*x;}
   var Ey=H-20-(v+0.5)*25;
   ctx.beginPath();ctx.strokeStyle=colors[v];ctx.lineWidth=2.5;
-  for(var xi=0;xi<W;xi++){var x=(xi-cx)/30;var H_val=hermite(x,v);var psi=H_val*Math.exp(-x*x/2)*scale;var py=Ey-psi;if(xi===0)ctx.moveTo(xi,py);else ctx.lineTo(xi,py);}
+  for(var xi=0;xi<W;xi++){var x=(xi-cx)/30;var H_val=hermite(x,v)/Math.sqrt([1,2,8,48][v]);var psi=H_val*Math.exp(-x*x/2)*scale;var py=Ey-psi;if(xi===0)ctx.moveTo(xi,py);else ctx.lineTo(xi,py);}
   ctx.stroke();
 }
 
@@ -806,21 +808,21 @@ function drawHydrogen(){
   function R_3p(r){return (6*r-r*r)*Math.exp(-r/3)/81/Math.sqrt(6);}
   var fn={'1s':R_1s,'2s':R_2s,'2p':R_2p,'3s':R_3s,'3p':R_3p}[orb]||R_1s;
   var max=0,vals=[];
-  for(var i=0;i<=W;i++){var r=i/W*20;var v=fn(r)*r;vals.push(v);if(Math.abs(v)>max)max=Math.abs(v);}
+  for(var i=0;i<=W;i++){var r=i/W*30;var v=fn(r)*r;vals.push(v);if(Math.abs(v)>max)max=Math.abs(v);}
   var scale=(H-30)/max*0.9;
-  ctx.strokeStyle='var(--accent2)';ctx.lineWidth=2;ctx.beginPath();
+  ctx.strokeStyle=tinta('--accent2');ctx.lineWidth=2;ctx.beginPath();
   for(var i=0;i<=W;i++){var v=vals[i]*scale;var py=H-15-v;if(i===0)ctx.moveTo(10+i,py);else ctx.lineTo(10+i,py);}ctx.stroke();
   // R²(r)·r² — radial distribution
   max=0;vals=[];
-  for(var i=0;i<=W;i++){var r=i/W*20;var v2=Math.pow(fn(r),2)*r*r;vals.push(v2);if(v2>max)max=v2;}
+  for(var i=0;i<=W;i++){var r=i/W*30;var v2=Math.pow(fn(r),2)*r*r;vals.push(v2);if(v2>max)max=v2;}
   scale=(H-30)/max*0.9;
-  ctx.strokeStyle='var(--accent)';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();
+  ctx.strokeStyle=tinta('--accent');ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();
   for(var i=0;i<=W;i++){var v2=vals[i]*scale;var py=H-15-v2;if(i===0)ctx.moveTo(10+i,py);else ctx.lineTo(10+i,py);}ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';
   ctx.fillText('r →',W-30,H-2);
-  ctx.fillStyle='var(--accent2)';ctx.fillText('R(r)',10,15);
-  ctx.fillStyle='var(--accent)';ctx.fillText('R²r²',50,15);
+  ctx.fillStyle=tinta('--accent2');ctx.fillText('r·R(r)',10,15);
+  ctx.fillStyle=tinta('--accent');ctx.fillText('R²r²',50,15);
   var infos={'1s':'E₁s = −13.6 eV  n=1, l=0  Raggio più probabile: a₀=0.529 Å','2s':'E₂s = −3.4 eV  n=2, l=0  Un nodo radiale. Più diffuso di 1s.','2p':'E₂p = −3.4 eV  n=2, l=1  Lobo direzionale. Massimo a ∼4a₀','3s':'E₃s = −1.5 eV  n=3, l=0  Due nodi radiali.','3p':'E₃p = −1.5 eV  n=3, l=1  Un nodo radiale, un nodo angolare.'};
   document.getElementById('h-info').innerHTML='<b style="color:var(--accent2)">Orbitale '+orb+'</b><br>'+infos[orb];
 }
@@ -833,7 +835,7 @@ function calcTD(){
   var dG=dH-T*dS/1000;
   var spont=dG<0?'✅ Spontanea (ΔG < 0)':'❌ Non spontanea (ΔG > 0)';
   var Keq=Math.exp(-dG*1000/(8.314*T));
-  document.getElementById('td-result').innerHTML=spont+'<br><b>ΔG = '+dG.toFixed(2)+' kJ/mol</b><br>Keq = '+Keq.toExponential(3)+'<br>T di inversione: '+(dH/dS*1000).toFixed(0)+' K';
+  document.getElementById('td-result').innerHTML=spont+'<br><b>ΔG = '+dG.toFixed(2)+' kJ/mol</b><br>Keq = '+Keq.toExponential(3)+(dH*dS>0?'<br>T di inversione: '+(dH/dS*1000).toFixed(0)+' K':'<br>Nessuna T di inversione: ΔH e ΔS hanno segno opposto');
   document.getElementById('td-result').style.display='';
 }
 function calcArr(){
@@ -848,11 +850,11 @@ function calcArr(){
   var cv=document.getElementById('arr-canvas');cv.style.display='block';
   var ctx=cv.getContext('2d'),W=cv.offsetWidth||280,H=140;cv.width=W;cv.height=H;
   ctx.clearRect(0,0,W,H);
-  var Ts=[T*0.5,T*0.7,T,T*1.5,T*2,T*3];
+  var Ts=[];for(var q=0;q<=60;q++)Ts.push(T*(0.5+2.5*q/60));
   var ks=Ts.map(function(t){return A*Math.exp(-Ea/(8.314*t));});
   var logMin=Math.log10(Math.min.apply(null,ks.filter(function(x){return x>0;})));
   var logMax=Math.log10(Math.max.apply(null,ks));
-  ctx.strokeStyle='var(--accent)';ctx.lineWidth=2;ctx.beginPath();
+  ctx.strokeStyle=tinta('--accent');ctx.lineWidth=2;ctx.beginPath();
   Ts.forEach(function(t,i){var x=10+i*(W-20)/(Ts.length-1);var lk=Math.log10(ks[i])||logMin;var y=H-10-(lk-logMin)/(logMax-logMin+0.01)*(H-20);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
   ctx.stroke();
   ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';ctx.fillText('T (K) →',W-40,H-2);ctx.fillText('log k',2,12);
@@ -918,7 +920,7 @@ function drawBoltzmann(){
   ctx.beginPath();ctx.moveTo(10,H-10);
   pts.forEach(function(p){ctx.lineTo(10+p.v*scaleX,H-10-p.f*scaleY);});
   ctx.lineTo(W-10,H-10);ctx.closePath();ctx.fillStyle=grd;ctx.fill();
-  ctx.beginPath();ctx.strokeStyle='var(--accent)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.strokeStyle=tinta('--accent');ctx.lineWidth=2;
   pts.forEach(function(p,i){var x=10+p.v*scaleX,y=H-10-p.f*scaleY;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
   ctx.stroke();
   // vmp line
@@ -926,7 +928,7 @@ function drawBoltzmann(){
   ctx.strokeStyle='rgba(245,158,11,.7)';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
   ctx.beginPath();ctx.moveTo(10+vmp*scaleX,H-10);ctx.lineTo(10+vmp*scaleX,10);ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle='var(--amber)';ctx.font='10px sans-serif';ctx.fillText('v_mp='+Math.round(vmp)+'m/s',10+vmp*scaleX+4,20);
+  ctx.fillStyle=tinta('--amber');ctx.font='10px sans-serif';ctx.fillText('v_mp='+Math.round(vmp)+'m/s',10+vmp*scaleX+4,20);
   ctx.fillStyle='#94a3b8';ctx.fillText('v (m/s) →',W-55,H-2);
 }
 
@@ -936,7 +938,7 @@ function drawFD(){
   ctx.clearRect(0,0,W,H);
   var T=parseInt(document.getElementById('fd-T').value)||300;
   var Ef=7;var kB=8.617e-5;var Emax=15;
-  ctx.strokeStyle='var(--accent2)';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.strokeStyle=tinta('--accent2');ctx.lineWidth=2.5;ctx.beginPath();
   for(var i=0;i<=W;i++){
     var E=i/W*Emax;
     var f=T<1?((E<Ef)?1:0):1/(1+Math.exp((E-Ef)/(kB*T)));
@@ -947,33 +949,37 @@ function drawFD(){
   ctx.strokeStyle='rgba(0,201,183,.4)';ctx.lineWidth=1;ctx.setLineDash([4,3]);
   var xEf=Ef/Emax*W;ctx.beginPath();ctx.moveTo(xEf,10);ctx.lineTo(xEf,H-10);ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle='var(--accent)';ctx.font='10px sans-serif';ctx.fillText('Eᶠ='+Ef+'eV',xEf+4,20);
+  ctx.fillStyle=tinta('--accent');ctx.font='10px sans-serif';ctx.fillText('Eᶠ='+Ef+'eV',xEf+4,20);
   ctx.fillStyle='#94a3b8';ctx.fillText('E (eV) →',W-55,H-2);ctx.fillText('f(E)',2,14);
 }
 
+/* costanti rotazionali e modi normali in cm⁻¹, σ = numero di simmetria, g = degenerazione elettronica dello stato fondamentale */
 var ZP_DATA={
-  N2:{M:0.028016,Be:1.998,nu:2359,De:9.756},
-  O2:{M:0.032,Be:1.438,nu:1580,De:5.116},
-  HCl:{M:0.03646,Be:10.593,nu:2991,De:4.618},
-  CO:{M:0.028,Be:1.923,nu:2170,De:11.108},
-  H2O:{M:0.018,Be:27.8,nu:3657,De:5.11}
+  N2:{M:28.014,B:[1.998],s:2,nu:[2330],g:1},
+  O2:{M:31.998,B:[1.438],s:2,nu:[1556],g:3},
+  HCl:{M:36.461,B:[10.44],s:1,nu:[2886],g:1},
+  CO:{M:28.010,B:[1.923],s:1,nu:[2143],g:1},
+  H2O:{M:18.015,B:[27.88,14.52,9.28],s:2,nu:[3657,1595,3756],g:1}
 };
+/* gas ideale a 1 bar: ogni pezzo della funzione di partizione, poi U ed S (l'energia di punto zero è esclusa da U) */
+function partizione(mol,T){
+  var d=ZP_DATA[mol]||ZP_DATA.N2,h=6.62607015e-34,kB=1.380649e-23,NA=6.02214076e23,R=8.314462618,c2=1.438776877;
+  var V=kB*T/1e5, Zt=Math.pow(2*Math.PI*d.M*1e-3/NA*kB*T/(h*h),1.5)*V; /* volume che spetta a una molecola: qui dentro c'è già il diviso N */
+  var lin=d.B.length===1, Zr=lin?T/(d.s*c2*d.B[0]):Math.sqrt(Math.PI)/d.s*Math.sqrt(T*T*T/(c2*c2*c2*d.B[0]*d.B[1]*d.B[2]));
+  var Zv=1,Uv=0,Sv=0;d.nu.forEach(function(n){var x=c2*n/T,e=Math.exp(-x);Zv*=1/(1-e);Uv+=R*T*x*e/(1-e);Sv+=R*(x*e/(1-e)-Math.log(1-e));});
+  var Ur=(lin?1:1.5)*R*T,U=1.5*R*T+Ur+Uv,S=R*(Math.log(Zt)+2.5)+R*Math.log(Zr)+Ur/T+Sv+R*Math.log(d.g);
+  return {Zt:Zt,Zr:Zr,Zv:Zv,g:d.g,U:U,S:S};
+}
 function calcPartition(){
-  var mol=document.getElementById('zp-mol').value;
-  var T=parseFloat(document.getElementById('zp-T').value)||298;
-  var d=ZP_DATA[mol]||ZP_DATA.N2;
-  var h=6.626e-34,kB=1.381e-23,NA=6.022e23,R=8.314;
-  var Zt=Math.pow(2*Math.PI*d.M/NA*kB*T/(h*h),1.5)*0.0224;
-  var Zr=kB*T/(2*6.626e-34*3e10*d.Be*kB/h);
-  var Zv=1/(1-Math.exp(-h*3e10*d.nu/(kB*T)));
-  var Ztot=Zt*Zr*Zv;
+  var z=partizione(document.getElementById('zp-mol').value,parseFloat(document.getElementById('zp-T').value)||298.15);
   document.getElementById('zp-result').innerHTML=
-    '<b style="color:var(--accent)">Z_tot = '+Ztot.toExponential(3)+'</b><br>'+
-    'Z_trans = '+Zt.toExponential(3)+'<br>'+
-    'Z_rot = '+Zr.toFixed(2)+'<br>'+
-    'Z_vib = '+Zv.toFixed(4)+'<br>'+
-    'U (stima) ≈ '+(3.5*R*T/1000).toFixed(2)+' kJ/mol<br>'+
-    'S (stima) ≈ '+(R*(Math.log(Ztot)+2.5)/1).toFixed(2)+' J/mol·K';
+    '<b style="color:var(--accent)">Z / N = '+(z.Zt*z.Zr*z.Zv*z.g).toExponential(3)+'</b> (a 1 bar)<br>'+
+    'Z_trans / N = '+z.Zt.toExponential(3)+'<br>'+
+    'Z_rot = '+z.Zr.toFixed(2)+'<br>'+
+    'Z_vib = '+z.Zv.toFixed(4)+'<br>'+
+    'Z_el = '+z.g+'<br>'+
+    'U − U₀ = '+(z.U/1000).toFixed(2)+' kJ/mol<br>'+
+    'S = '+z.S.toFixed(1)+' J/(mol·K)';
 }
 
 function drawEinstein(){
@@ -986,7 +992,7 @@ function drawEinstein(){
   ctx.beginPath();ctx.moveTo(10,H-10-3*R*(H-20)/(4*R));ctx.lineTo(W-10,H-10-3*R*(H-20)/(4*R));ctx.stroke();
   ctx.setLineDash([]);
   // Einstein Cv
-  ctx.strokeStyle='var(--accent)';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.strokeStyle=tinta('--accent');ctx.lineWidth=2.5;ctx.beginPath();
   for(var i=1;i<=W;i++){
     var T=i/W*1500+10;
     var x=thetaE/T;
@@ -995,7 +1001,7 @@ function drawEinstein(){
     if(i===1)ctx.moveTo(10+i,Math.max(10,y));else ctx.lineTo(10+i,Math.max(10,y));
   }
   ctx.stroke();
-  ctx.fillStyle='var(--accent)';ctx.font='10px sans-serif';ctx.fillText('Einstein',W-62,20);
+  ctx.fillStyle=tinta('--accent');ctx.font='10px sans-serif';ctx.fillText('Einstein',W-62,20);
   ctx.fillStyle='#64748b';ctx.fillText('Dulong-Petit (3R)',10,H-10-3*R*(H-20)/(4*R)-4);
   ctx.fillStyle='#94a3b8';ctx.fillText('T (K) →',W-50,H-2);ctx.fillText('Cᵥ',2,14);
 }
@@ -1123,5 +1129,6 @@ window.addEventListener('load',function(){
   zone.addEventListener('drop',function(e){e.preventDefault();zone.style.borderColor='';if(e.dataTransfer.files.length)parseBatch(e.dataTransfer.files[0]);});
 });
 </script>
+<script src="./bsi-ponte-dentro.js" defer></script>
 </body>
 </html>

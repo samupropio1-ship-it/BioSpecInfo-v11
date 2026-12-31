@@ -52,8 +52,9 @@
     return P.nome(v[1]);
   }
   function ha(id) { return !!nome(id); }
-  function apri(id) {
-    if (!ha(id)) return null; var v = VERE[id], s = v[0]; if (s === 'p') return P.apri(v[1]);
+  /** val: valori iniziali dei cursori, per i corpi del motore «dal vero» */
+  function apri(id, val) {
+    if (!ha(id)) return null; var v = VERE[id], s = v[0]; if (s === 'p') return P.apri(v[1], val);
     if (s === 'w') { var m = F.schede('sastrosole').filter(function (x) { return P.nudo(x.nome[0]).indexOf('mondi dal vero') >= 0; })[0]; return P.mostra({ nome: nome(id), teoria: function () { F.vai('sastrosole', 'Mondi dal vero'); }, costruisci: function (c) { m.costruisci(c, function (f) { F.alRidimensiona(f); }); P.mondo(c, v[1]); } }); }
     return P.mostra({ nome: nome(id), teoria: function () { if (s === 's') F.vai(v[1], v[2]); else if (s === 'm') M3.apri(v[1]); else if (s === 'f') F.vai('smecc3d', 'Conformazioni dal vero'); else if (s === 'q') F.vai('sschrod', 'L’onda dal vero'); else F.vai(v[2]); }, costruisci: function (c) {
       if (s === 's') { scheda(v).costruisci(c, function (f) { F.alRidimensiona(f); }); return null; }
@@ -63,5 +64,18 @@
       var d = el('div'); c.appendChild(d); d._m3 = M3.crea(d, v[1]); return null;
     } });
   }
-  g.BSIPonteMenu = { VERE: VERE, ha: ha, nome: nome, apri: apri, chiudi: P.chiudi, t: t };
+  /* un universo in tasca: le scene ordinate dal più piccolo al più grande */
+  var PREF = function (p, l) { return l.split(' ').map(function (x) { return p + x; }); };
+  var SCALA = [
+    [['⚛️ Dentro l’atomo', '⚛️ Inside the atom'], ['Dal nucleo alla nube degli elettroni: milionesimi di miliardesimo di metro, poi decimi di miliardesimo.', 'From the nucleus to the electron cloud: millionths of a billionth of a metre, then tenths of a billionth.'], ['atomo', 'orbitali', 'correnti', 'nuvola', 'bohr', 'h2p', 'molecolari']],
+    [['🌊 L’onda di un elettrone', '🌊 The wave of an electron'], ['Calcolata mentre la guardi, su pochi miliardesimi di metro.', 'Computed as you watch, over a few billionths of a metre.'], ['onda-tunnel', 'onda-fenditure', 'onda-scatola', 'onda-oscillatore', 'onda-recinto', 'fenditure', 'foto', 'planck']],
+    [['🧪 Molecole che cambiano', '🧪 Molecules that change'], ['Conformazioni, vibrazioni e reazioni, passo per passo.', 'Conformations, vibrations and reactions, step by step.'], ['conf-etano', 'conf-butano', 'conf-cicloesano', 'conf-metilcicloesano', 'valli', 'vibra', 'coppie'].concat(PREF('mecc-', 'sn2 sn1 e2 markovnikov dielsalder nitrazione acilica aldolica wittig crosscoupling'))],
+    [['⚗️ In laboratorio', '⚗️ In the laboratory'], ['Quello che si vede nel vetro: qualche centimetro.', 'What you see in the glass: a few centimetres.'], ['titola', 'tampone', 'taratura', 'boltzmann', 'arrhenius', 'urti', 'michaelis', 'pasteur', 'nernst']],
+    [['🪐 Mondi', '🪐 Worlds'], ['Da pochi chilometri a centoquarantamila.', 'From a few kilometres to a hundred and forty thousand.'], PREF('mondo-', 'fobos encelado cerere plutone luna europa io titano mercurio marte venere terra nettuno urano saturno giove').concat(PREF('astro-', 'comet3d oceanworld lavaplanet hotjupiter rogueplanet'))],
+    [['⭐ Stelle, vive e morte', '⭐ Stars, alive and dead'], ['Da venti chilometri a un miliardo.', 'From twenty kilometres to a billion.'], PREF('astro-', 'magnetar pulsar quarkstar whitedwarf browndwarf starlab wolfrayet rrlyrae cepheid hypergiant tzo xraybinary microquasar kilonova supernova frb')],
+    [['🕳️ Buchi neri', '🕳️ Black holes'], ['Dove lo spazio si piega fino a chiudersi.', 'Where space bends until it closes.'], PREF('astro-', 'blackhole wormhole tde quasar blazar imbh')],
+    [['☁️ Nubi e sistemi', '☁️ Clouds and systems'], ['Dalla luce di poche ore a quella di molti anni.', 'From a few light-hours to many light-years.'], PREF('astro-', 'solar systems exo protodisk debrisdisk herbigharo snr planetaria regionehii riflessione testadicavallo molecularcloud nebula globular')],
+    [['🌌 Galassie e oltre', '🌌 Galaxies and beyond'], ['Da centomila anni luce fino a tutto quello che si vede.', 'From a hundred thousand light-years to all that can be seen.'], PREF('astro-', 'galaxy galaxies3d collision fermibubbles einsteinring cosmicweb map journey')]
+  ];
+  g.BSIPonteMenu = { VERE: VERE, ha: ha, nome: nome, apri: apri, chiudi: P.chiudi, SCALA: SCALA, t: t };
 })(typeof window !== 'undefined' ? window : globalThis);

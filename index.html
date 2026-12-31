@@ -32333,6 +32333,7 @@ window.addEventListener('load', init);
 <script src="./bsi-corpi-motore.js" defer></script>
 <script src="./bsi-corpi-stelle.js" defer></script>
 <script src="./bsi-corpi-nubi.js" defer></script>
+<script src="./bsi-corpi-nebulose.js" defer></script>
 <script src="./bsi-corpi-mondi.js" defer></script>
 <script src="./bsi-ponte-astro.js" defer></script>
 <script src="./bsi-quanti-dal-vero.js" defer></script>
@@ -41109,7 +41110,7 @@ console.log('BioSpecInfo v17 — Questionario & Feedback ✔');
   <iframe id="bsiQ-frame" title="modulo"></iframe>
 </div>
 <script type="text/html" id="bsiQ-src-lab"><!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-modulo="lab">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42038,6 +42039,7 @@ window.addEventListener('resize',function(){var on=document.querySelector('.mod.
   if(id==='ho')drawHO();else if(id==='box')drawBox();else if(id==='mb')drawMB();}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){var on=document.querySelector('.mod.on');if(on)setModule(on.id.slice(2));}});
 </SCRIPTBSIQ>
+<script src="./bsi-ponte-dentro.js" defer></SCRIPTBSIQ>
 </script>
 <!-- IL TAG DI CHIUSURA QUI SOPRA MANCAVA, E COSTAVA UNA FUNZIONE INTERA.
      Sopra c'e' un modello `script type="text/html"` che porta dentro un
