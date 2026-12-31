@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v361` |
+| **Version described** | `bsi-v362` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**165 benches**, grouped by what they demonstrate.
+**168 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -341,6 +341,12 @@ existed before v238.
 **`test_spectra_morfosi` (v359).** Spectra's shapes against their law: pitch, diameter and right-handedness of DNA, benzene, the Schwarzschild surface, dipole lines, mean values of the 3d z² orbital; words call the right shape; the core returns; full screen on a simulated phone, keyboard, reduced motion; Kepler orbits inside the panel.
 
 **`test_regia` (v361).** Contact shadow against the exact result for a resting sphere, 1 − (R/d)³, with no banding on the open plane; the camera opens, settles, drifts and stops on touch, wheel, button, film and "reduce motion"; a slow device steps down one level at a time; in the new scenes atoms, levels, heights and pockets equal the model's values.
+
+**`test_spectra_scena` (v362).** The section's 3D scene replaces the sphere: all 244 have one; it is drawn in the round button, fills the large figure and the sphere is no longer drawn; naming a discovery calls its scene, then it returns; one scene at a time, graphics contexts released; still in Saver mode. The graphics card is simulated.
+
+**`test_spectra_solidi` (v362).** “Spectra 3D” is made of solids: over 200 shapes built and run for two seconds with no invalid numbers; the surface of five orbitals encloses 90% of |ψ|² (points drawn with another seed, tolerance 1.5 points); C₆₀, benzene and caffeine have the right atoms and bonds; full screen shows a single scene with the particles hidden; without a real graphics card the particles stay.
+
+**`test_spectra_abito` (v362).** The 244 sections one by one: each has a shape taken from its own stops, the flight arrives and the shape shows in the circle; neighbouring menu entries differ; round button and large figure agree; after talking about something else it returns to the section; still with "reduce motion", in Saver mode and when covered.
 
 **`test_resa` (v361).** All 132 "For real" scenes one by one with the full look forced on: mounted, neither black nor burnt out, no errors. The graphics card is simulated: smoothness on a real phone is not measured.
 
@@ -1119,7 +1125,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 948 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 954 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1139,4 +1145,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v361`._
+_Document updated to version `bsi-v362`._

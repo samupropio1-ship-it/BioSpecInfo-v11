@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v361` |
+| **Versione descritta** | `bsi-v362` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**165 banchi**, raggruppati per ciò che dimostrano.
+**168 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -355,6 +355,12 @@ controlli già presenti prima della v238.
 **`test_spectra_morfosi` (v359).** Le forme di Spectra contro la loro legge: passo, diametro e verso destrorso del DNA, benzene, superficie di Schwarzschild, linee del dipolo, valori medi dell'orbitale 3d z²; le parole chiamano la forma giusta; il nucleo ritorna; tutto schermo su telefono simulato, tastiera, «riduci movimento»; orbite di Keplero dentro il pannello.
 
 **`test_regia` (v361).** L'ombra di contatto contro il conto esatto di una sfera posata, 1 − (R/d)³, senza strisce sul piano aperto; la camera apre, si posa, ondeggia e si ferma a tocco, rotellina, tasto, film e «riduci movimento»; un dispositivo lento scende di un gradino alla volta; nelle scene nuove atomi, livelli, quote e tasche valgono quanto dice il modello.
+
+**`test_spectra_scena` (v362).** Al posto della sfera c'è la scena 3D della sezione: tutte le 244 ne hanno una; nel pallino è disegnata, nella figura grande occupa il riquadro e la sfera non si disegna più; una scoperta nominata chiama la sua scena e poi si torna; una scena sola per volta, contesti grafici restituiti; ferma in Risparmio. La scheda grafica è simulata.
+
+**`test_spectra_solidi` (v362).** «Spectra 3D» è fatto di solidi: oltre 200 forme costruite e mosse per due secondi senza numeri non validi; la superficie di cinque orbitali racchiude il 90 % di |ψ|² (punti estratti con un altro seme, tolleranza 1,5 punti); C₆₀, benzene e caffeina hanno atomi e legami giusti; a tutto schermo una scena sola e le particelle nascoste; senza scheda grafica vera restano le particelle.
+
+**`test_spectra_abito` (v362).** Le 244 sezioni una per una: ognuna ha una forma presa dalle sue tappe, il volo arriva e la forma si vede nel cerchio; voci vicine del menu diverse; pallino e figura grande coincidono; dopo aver parlato d'altro si torna alla sezione; ferma con «riduci movimento», in Risparmio e a pagina coperta.
 
 **`test_resa` (v361).** Le 132 scene «Dal vero» una per una con la resa piena forzata: montate, né nere né bruciate, nessun errore. La scheda grafica è simulata: la fluidità su un telefono vero non è misurata.
 
@@ -1145,7 +1151,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 948 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 954 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1165,4 +1171,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v361`._
+_Documento aggiornato alla versione `bsi-v362`._
