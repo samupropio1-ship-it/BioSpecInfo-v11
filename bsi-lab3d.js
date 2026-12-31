@@ -545,7 +545,7 @@
       var pts = [], cols = [];
       tutte.forEach(function (L) { for (var i = 1; i < L.length; i++) { pts.push(L[i - 1][0], L[i - 1][1], L[i - 1][2], L[i][0], L[i][1], L[i][2]); var u = i / L.length, c = scala(0.25 + 0.7 * (1 - u)); cols.push(c[0], c[1], c[2], c[0], c[1], c[2]); } });
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
-      S.aggiungi(new T.LineSegments(g, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 })));
+      var fili = new T.LineSegments(g, new T.LineBasicMaterial({ vertexColors: true })); fili.userData.filo = 3; S.aggiungi(fili);
       /* frecce lungo le linee, ogni tanto */
       tutte.forEach(function (L, k) { if (L.length < 40 || k % 2) return; var i = Math.floor(L.length * 0.35), a = L[i], b = L[i + 3]; S.aggiungi(freccia(T, a, b, 0xe6fffb, 0.18)); });
       if (!S.vistaIniziale) S.inquadra(11, -0.7, 1.1);

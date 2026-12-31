@@ -88,8 +88,9 @@
     this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now();
     /* si riguarda ogni secondo, e subito se è stato aggiunto o tolto qualcosa (una scena ferma non avrebbe un'altra occasione) */
     var q = quanti(this.S.radice); if (ok && (ora - this.eta > 900 || q !== this.quanti) && this.eta < 1e12) { this.eta = ora; this.quanti = q; ok = this.adatto() && this.esamina(); this.va = ok; } else ok = ok && this.va;
-    if (!ok) { this.spegni(); if (g.BSIMateria) g.BSIMateria.stato(this.S, false); return false; }
+    if (!ok) { if (g.BSIFili) g.BSIFili.togli(this.S); this.spegni(); if (g.BSIMateria) g.BSIMateria.stato(this.S, false); return false; }
     try { if (!this.stato) this.accendi(); } catch (e) { this.va = false; this.stato = null; if (g.console) console.warn('luce vera', e.message); return false; }
+    if (g.BSIFili) try { g.BSIFili.passo(this.S); } catch (e) { if (!this.filiRotti && g.console) console.error('fili', e); this.filiRotti = true; g.BSIFili.togli(this.S); }
     var lento = g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 0.6 || this.tri > 600000, /* scene fittissime: ombre solo nella fotografia */ l = this.S.luci; if (l.d1.castShadow === lento) l.d1.castShadow = !lento; l.d1.intensity = this.stato.d1; l.d2.intensity = this.stato.d2; l.em.intensity = this.stato.em * 0.5; this.cielo.intensity = 0; this.cielo.castShadow = false; this.studioLuci(); if (this.mat = !!g.BSIMateria && this.S.ren.capabilities.isWebGL2) { g.BSIMateria.stato(this.S, true, this.r); l.d1.intensity *= LUCE; l.d2.intensity *= 1.5; l.em.intensity = this.stato.em * 0.2; } return true;
   };
   /** dopo ogni disegno: se per un attimo nessuno ridisegna, comincia la fotografia */

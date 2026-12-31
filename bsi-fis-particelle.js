@@ -517,20 +517,32 @@
     return {
       etichetta: ['Evento in un rivelatore di particelle 3D con tracce curve nel campo magnetico e calorimetri', 'Event in a 3D particle detector with tracks curving in the magnetic field and calorimeters'],
       tre: function (S, T, L3) {
-        /* ogni strato: tre anelli (estremi e centro), tutti in un solo oggetto (pochi disegni per fotogramma);
-           un velo appena visibile solo per calorimetri e solenoide, per non coprire le tracce */
-        var anP = [], anC = [], cc = new T.Color();
-        function cil(r, l, col, op, velo) {
-          if (velo) { var m = new T.Mesh(new T.CylinderGeometry(r, r, l, 64, 1, true), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: op * 0.35, side: T.DoubleSide, depthWrite: false })); m.rotation.x = Math.PI / 2; S.aggiungi(m); }
-          cc.setHex(col).multiplyScalar(Math.min(1, 0.25 + op * 6));
-          [-l / 2, 0, l / 2].forEach(function (z) { for (var k = 0; k < 64; k++) { var a = 2 * Math.PI * k / 64, b = 2 * Math.PI * (k + 1) / 64; anP.push(r * Math.cos(a), r * Math.sin(a), z, r * Math.cos(b), r * Math.sin(b), z); anC.push(cc.r, cc.g, cc.b, cc.r, cc.g, cc.b); } });
+        /* il barile visto in sezione, tagliato a z = −1,1 m: cristalli, ottone, solenoide e giogo di ferro sono pezzi pieni alle distanze di RIV.
+           La metà verso chi guarda resta aperta, così le tracce si vedono per intero */
+        var ZT = -1.1, M4 = new T.Matrix4(), cor = new T.Color();
+        function mat(c, me, ru) { return new T.MeshStandardMaterial({ color: c, metalness: me, roughness: ru }); }
+        /* n spicchi uguali fra r0 e r1, separati da una fessura, profondi da z1 a z0, con gli spigoli smussati */
+        function corona(r0, r1, n, fess, z0, z1, m, sfasa, tinta) {
+          var a = Math.PI / n, h = fess / 2, s = new T.Shape(), passi = Math.max(1, Math.round(24 / n)), i, sm = Math.min(0.02, (r1 - r0) * 0.12), f0 = Math.asin(Math.min(0.9, h / r0)), f1 = Math.asin(Math.min(0.9, h / r1));
+          for (i = 0; i <= passi; i++) { var u = -a + f0 + (2 * a - 2 * f0) * i / passi; s[i ? 'lineTo' : 'moveTo'](r0 * Math.cos(u), r0 * Math.sin(u)); }
+          for (i = passi; i >= 0; i--) { u = -a + f1 + (2 * a - 2 * f1) * i / passi; s.lineTo(r1 * Math.cos(u), r1 * Math.sin(u)); } s.closePath();
+          var g = new T.ExtrudeGeometry(s, { depth: z1 - z0 - sm, bevelEnabled: n < 200, bevelThickness: sm, bevelSize: sm * 0.6, bevelOffset: -sm * 0.6, bevelSegments: 2 }), q = new T.InstancedMesh(g, m, n);
+          for (i = 0; i < n; i++) { M4.makeRotationZ(2 * a * i + (sfasa || 0)); M4.setPosition(0, 0, z0); q.setMatrixAt(i, M4); if (tinta) q.setColorAt(i, cor.setHSL(tinta[0] + 0.02 * Math.sin(i * 2.4), tinta[1], tinta[2] * (0.85 + 0.15 * Math.sin(i * 5.7)))); }
+          S.aggiungi(q); return q;
         }
-        RIV.strati.forEach(function (r) { cil(r, 5.4, 0x9fb1c6, 0.035); });
-        cil(RIV.rEcal, 6, 0x5eead4, 0.07, true); cil(1.75, 6.4, 0x5eead4, 0.05); cil(RIV.rHcal, 8, 0xffb36b, 0.06, true); cil(2.95, 9, 0xffb36b, 0.04); cil(RIV.rSol, 12, 0xc9d3df, 0.08, true);
-        RIV.rMu.forEach(function (r) { cil(r, 12, 0xff6b6b, 0.035); });
-        var gA = new T.BufferGeometry(); gA.setAttribute('position', new T.Float32BufferAttribute(anP, 3)); gA.setAttribute('color', new T.Float32BufferAttribute(anC, 3));
-        S.aggiungi(new T.LineSegments(gA, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.6 })));
-        S.aggiungi(L3.linea(T, [[0, 0, -6.5], [0, 0, 6.5]], 0x6bcfff, 0.5));
+        /* il tracciatore: moduli di silicio larghi 9,5 cm, uno accanto all'altro, appena inclinati come le tegole di un tetto */
+        var tegole = []; RIV.strati.forEach(function (r) { var n = Math.max(8, Math.round(2 * Math.PI * r / 0.1)); for (var i = 0; i < n; i++) tegole.push([r, 2 * Math.PI * i / n, 2 * Math.PI * r / n]); });
+        var si = new T.InstancedMesh(new T.BoxGeometry(0.006, 1, 1.7), mat(0x26324f, 0.85, 0.22), tegole.length), Qr = new T.Quaternion(), asse = new T.Vector3(0, 0, 1), pos = new T.Vector3(), sca = new T.Vector3(1, 1, 1);
+        tegole.forEach(function (g, i) { Qr.setFromAxisAngle(asse, g[1] + 0.12); pos.set(g[0] * Math.cos(g[1]), g[0] * Math.sin(g[1]), ZT - 0.85); sca.set(1, g[2] * 0.97, 1); M4.compose(pos, Qr, sca); si.setMatrixAt(i, M4); }); S.aggiungi(si);
+        corona(RIV.rEcal, RIV.rEcal + 0.23, 180, 0.004, -2.9, ZT, mat(0xffffff, 0.05, 0.08), 0, [0.52, 0.35, 0.5]);
+        for (var pi = 0; pi < 7; pi++) corona(RIV.rHcal + pi * 0.155, RIV.rHcal + 0.115 + pi * 0.155, 36, 0.02, -3.4, ZT - 0.02 * pi, mat(0x8a5a20, 0.9, 0.34), 0);
+        [[RIV.rSol, 0xb9c2cc, 0.3], [RIV.rSol + 0.36, 0x8d97a3, 0.4]].forEach(function (k) { var c = corona(k[0], k[0] + 0.3, 1, 0, -5.2, ZT + 0.12, mat(k[1], 0.95, k[2]), 0); c.userData.sol = true; });
+        /* il giogo: dodici facce di ferro verniciato di rosso; negli spazi le camere dei muoni, alle distanze di RIV.rMu */
+        [[4.16, 4.86], [5.16, 5.86], [6.16, 6.86]].forEach(function (k, i) { corona(k[0], k[1], 12, 0.07, -6, ZT - 0.08 * i, mat(0x7d1410, 0.25, 0.42), i * 0.03); });
+        RIV.rMu.forEach(function (r) { corona(r - 0.09, r + 0.09, 12, 0.5, -5.9, ZT + 0.05, mat(0xaeb6bf, 0.9, 0.36), 0); });
+        var tubo = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 13, 24), mat(0xcfd6dd, 0.95, 0.25)); tubo.rotation.x = Math.PI / 2; S.aggiungi(tubo);
+        /* i due fasci: pacchetti di protoni che si incrociano nel centro a ogni evento */
+        var fasci = [1, -1].map(function (v) { var m = new T.Mesh(new T.SphereGeometry(0.05, 20, 14), new T.MeshBasicMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0.9 })); m.scale.set(1, 1, 5); m.userData.v = v; S.aggiungi(m); return m; });
         var eB = L3.testo3d(T, 'B = 3,8 T', '#6bcfff', 0.4); eB.position.set(0.3, 0, 6.3); S.aggiungi(eB);
         var gr = new T.Group(); S.aggiungi(gr);
         var linee = [], tP = 0, COL = { mu: 0xff6b6b, e: 0x5eead4, gamma: 0xffd24a, pi: 0x8494a8 };
@@ -544,7 +556,8 @@
             if (j < 2) {
               /* le due particelle dell'evento: un tubo, che si rivela per tratti come la linea */
               var cu = new T.CatmullRomCurve3(pts.filter(function (q, k) { return k % 3 === 0 || k === pts.length - 1; }).map(function (q) { return new T.Vector3(q[0], q[1], q[2]); })), seg = Math.min(600, pts.length);
-              var tg = new T.TubeGeometry(cu, seg, P.tipo === 'gamma' ? 0.015 : 0.03, 6, false); l = new T.Mesh(tg, new T.MeshBasicMaterial({ color: COL[P.tipo] })); n = tg.index.count; tg.setDrawRange(0, 0);
+              var tg = new T.TubeGeometry(cu, seg, P.tipo === 'gamma' ? 0.015 : 0.03, 6, false); l = new T.Mesh(tg, new T.MeshStandardMaterial({ color: COL[P.tipo], emissive: COL[P.tipo], emissiveIntensity: 0.55, roughness: 0.3 }));
+              /* dove il ferro la copre, la traccia si intravede */ var om = new T.Mesh(tg, new T.MeshBasicMaterial({ color: COL[P.tipo], transparent: true, opacity: 0.3, depthTest: false, depthWrite: false })); om.renderOrder = 5; l.add(om); n = tg.index.count; tg.setDrawRange(0, 0);
             } else l = new T.Line(g, mat);
             if (l.isLine && P.tipo === 'gamma') l.computeLineDistances(); gr.add(l); linee.push([l, n, P]);
             if (j < 2 && P.q) { var cp = []; P.tr.colpi.forEach(function (c) { cp.push(c[0], c[1], c[2]); }); var gc = new T.BufferGeometry(); gc.setAttribute('position', new T.Float32BufferAttribute(cp, 3)); var pc = new T.Points(gc, new T.PointsMaterial({ color: 0xffd24a, size: 0.07 })); pc.visible = false; gr.add(pc); linee[linee.length - 1].push(pc); }
@@ -558,16 +571,16 @@
           mostra(S.fermo ? 1 : 0); S.sporca = true; S.avvia();
         };
         function mostra(f) {
-          linee.forEach(function (L) { var c = Math.round(L[1] * Math.min(1, f)); if (L[0].isMesh) c -= c % 3; L[0].geometry.setDrawRange(0, Math.max(0, c)); if (L[3]) L[3].visible = f >= 0.4; if (L[4]) L[4].visible = f >= 1; });
+          linee.forEach(function (L) { var c = Math.round(L[1] * Math.max(0, Math.min(1, f))); if (L[0].isMesh) c -= c % 3; L[0].geometry.setDrawRange(0, Math.max(0, c)); if (L[3]) L[3].visible = f >= 0.4; if (L[4]) L[4].visible = f >= 1; });
         }
         cb.nuovo();
         S.ogniFotogramma(function (dt) {
           if (S.fermo) return false;
-          tP += dt; mostra(tP / 1.8);
+          tP += dt; mostra((tP - 0.4) / 1.8); fasci.forEach(function (m) { var z = m.userData.v * (tP - 0.4) * 9; m.position.set(0, 0, z); m.visible = Math.abs(z) < 6.4; });
           if (tP > 6 && st.auto) nuovo();
           return true;
         });
-        S.inquadra(17, -0.8, 0.6);
+        S.inquadra(18, -0.75, 0.62);
       }
     };
   }
