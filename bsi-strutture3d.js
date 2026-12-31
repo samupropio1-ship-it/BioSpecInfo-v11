@@ -9,7 +9,7 @@
    · DNA, RNA, membrana, ribosoma e poro nucleare vengono da strutture misurate
      (v365): li disegna bsi-strutture-vere.js. K.NUC tiene i parametri delle
      fibre, da cui l'elica prende passo e coppie per giro;
-   · il mitocondrio è uno schema in proporzione, e lo si dice.
+   · il mitocondrio è un volume costruito al calcolatore, e lo si dice.
    · VSEPR: i domini attorno all'atomo centrale con le coppie solitarie al posto
      giusto (equatoriali nella bipiramide, opposte nell'ottaedro) e gli angoli
      misurati nella molecola d'esempio.
@@ -95,10 +95,8 @@
       fai: function (U, S, T, st) { return g.BSIStruttureVere.membrana(U, S, T, st); } },
     { id: 'ribosoma', nome: ['⚪ Ribosoma', '⚪ Ribosome'], cur: [['sep', ['Allontana le due subunità', 'Move the two subunits apart'], 0, 1, 0.02, 0]], vista: [12.5, -1.1, 1.25],
       fai: function (U, S, T, st) { return g.BSIStruttureVere.ribosoma(U, S, T, st); } },
-    { id: 'mito', nome: ['🔋 Mitocondrio', '🔋 Mitochondrion'], vista: [9.5, -1.25, 1.02],
-      fai: function (U, S, T, st) { var gr = new T.Group(); S.radice.add(gr); function guscio(k, c) { var q = new T.SphereGeometry(1, 72, 36, 0, 2 * PI, PI / 2, PI / 2); q.rotateX(PI / 2); q.scale(2.9 * k, 1.45 * k, 1.3 * k); return U.agg(q, U.mat(c, { side: T.DoubleSide, roughness: 0.38 }), gr); } guscio(1, 0xd9694f); guscio(0.9, 0xf0a45c); function orlo(a, b, c) { var h = new T.Shape(); h.absellipse(0, 0, 2.9 * a, 1.45 * a, 0, 2 * PI); var f = new T.Path(); f.absellipse(0, 0, 2.9 * b, 1.45 * b, 0, 2 * PI, true); h.holes.push(f); U.agg(new T.ShapeGeometry(h, 72), U.mat(c, { side: T.DoubleSide }), gr); } orlo(1, 0.965, 0xf08a6d); orlo(0.93, 0.89, 0xffc27d);
-        var syn = [], gam = []; for (var i = 0; i < 8; i++) { var x = -2.05 + i * 0.585, wy = 1.45 * 0.9 * Math.sqrt(1 - Math.pow(x / 2.61, 2)), dal = i % 2 ? 1 : -1, len = wy * 1.62, prof = 1.3 * 0.88 * Math.sqrt(1 - Math.pow(x / 2.61, 2)), sh = new T.Shape(), w = 0.105, y0 = dal * wy, y1 = dal * (wy - len); sh.moveTo(x - w, y0); sh.lineTo(x - w, y1 + dal * w); sh.absarc(x, y1 + dal * w, w, PI, dal > 0 ? 2 * PI : 0, dal < 0); sh.lineTo(x + w, y0); sh.closePath(); var ge = new T.ExtrudeGeometry(sh, { depth: prof * 0.42, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.05, bevelSegments: 4, curveSegments: 14 }), me = U.agg(ge, U.mat(0xf6b46a, { roughness: 0.4 }), gr); me.position.z = -prof * 0.42 - 0.05; for (var j = 1; j < 8; j++) { var yy = y0 + (y1 - y0) * j / 8.4; [-1, 1].forEach(function (s) { gam.push([[x + s * 0.13, yy, 0.0], [x + s * 0.2, yy, 0.0]]); syn.push([x + s * 0.235, yy, 0.0]); }); } } U.aste(gam, 0.014, 0xcfe0ff, gr); U.palle(syn, 0.045, 0x5eead4, gr); var dna = []; for (i = 0; i <= 40; i++) { var a = 2 * PI * i / 40; dna.push([2.28 + 0.13 * Math.cos(a), 0.16 * Math.sin(a) + 0.03 * Math.sin(5 * a), -0.12 + 0.03 * Math.cos(4 * a)]); } U.tubo(dna, 0.022, 0x6fb7ff, gr);
-        st.testo = t('Mitocondrio <b>tagliato a metà</b> (lungo circa 1–2 µm). Fuori la membrana esterna, permeabile alle piccole molecole; dentro quella interna, che si ripiega nelle <b>creste</b>: più superficie vuol dire più catene respiratorie. I funghetti verdi sono le <b>ATP sintasi</b>, ingrandite molto. Nella matrice sta anche il DNA mitocondriale circolare (azzurro), di 16 569 coppie di basi nell’uomo. Schema: le creste vere sono più numerose e irregolari.', 'A mitochondrion <b>cut in half</b> (about 1–2 µm long). Outside, the outer membrane, permeable to small molecules; inside, the inner one, folded into <b>cristae</b>: more surface means more respiratory chains. The green mushrooms are <b>ATP synthases</b>, greatly enlarged. The matrix also holds the circular mitochondrial DNA (blue), 16,569 base pairs in humans. A scheme: real cristae are more numerous and irregular.'); } },
+    { id: 'mito', nome: ['🔋 Mitocondrio', '🔋 Mitochondrion'], vista: [11, -1.45, 1.0],
+      fai: function (U, S, T, st) { return g.BSIStruttureVere.mito(U, S, T, st); } },
     { id: 'poro', nome: ['🔵 Poro nucleare', '🔵 Nuclear pore'], cur: [['mem', ['Membrana dell’involucro (0 = nascosta)', 'Envelope membrane (0 = hidden)'], 0, 1, 1, 1]], vista: [12.5, 0.6, 0.92],
       fai: function (U, S, T, st) { return g.BSIStruttureVere.poro(U, S, T, st); } }
   ];

@@ -9,9 +9,10 @@
      · ribosoma   70S di Escherichia coli con mRNA e due tRNA (7K00, criomicroscopia, 2,0 Å)
      · membrana   il canale del potassio KcsA (1BL8, raggi X, 3,2 Å) in un doppio strato di POPC calcolato: conformazioni
                   RDKit/MMFF94 disposte a 64 Å² per lipide; i lipidi quindi sono un modello, il canale no
+     · mitocondrio  un volume costruito al calcolatore: è un modello, e lo si dice
      · poro       l'impalcatura del poro nucleare umano (5A9Q, tomografia elettronica e modelli, circa 23 Å)
    I colori sono scelti per distinguere le parti. I file li fa tools/genera-forme-vere.py.
-   API: BSIStruttureVere.dna(U, S, T, st) · .rna · .membrana · .ribosoma · .poro → riempiono la scena e st.testo
+   API: BSIStruttureVere.dna(U, S, T, st) · .rna · .membrana · .ribosoma · .mito · .poro → riempiono la scena e st.testo
    ════════════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
@@ -100,6 +101,26 @@
     });
   };
 
+  /** metà di un disco di doppio strato (y > 0) attorno a una proteina già nella scena; r in Å */
+  API.strato = function (T, k, corpo, r) {
+    return V.carica('lipidi').then(function (Li) {
+      var occ = {}, v = new T.Vector3(), R = Li.raggio, c = Li.centro, m = pelle(T), LT = [0xd9c9a0, 0xa65a4c, 0xd9954f, 0x7f95c4], I = Li.parti.map(function () { return []; }), ps = Math.sqrt(128 / Math.sqrt(3)), G = new T.Group(), n = 0, M = new T.Matrix4(), QF = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), PI), QZ = new T.Quaternion(), asse = new T.Vector3(0, 0, 1), s, i, j;
+      corpo.traverse(function (o) { if (!o.isMesh) return; var P = o.geometry.attributes.position; for (var q = 0; q < P.count; q += 2) { v.fromBufferAttribute(P, q); if (Math.abs(v.z) < 20 * k) occ[Math.round(v.x / k / 4) + ',' + Math.round(v.y / k / 4)] = 1; } });
+      function libero(x, y) { if (Math.hypot(x, y) < 26) return false; for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (occ[(Math.round(x / 4) + a) + ',' + (Math.round(y / 4) + b)]) return false; return true; }
+      for (s = -1; s <= 1; s += 2) for (j = -12; j <= 12; j++) for (i = -12; i <= 12; i++) { var x = (i + (j & 1) / 2) * ps, y = j * ps * Math.sqrt(3) / 2; if (y < -2 || Math.hypot(x, y) > r || !libero(x, y)) continue; n++; I[(n * 5) % 7].push([x, y, s, n * 2.399]); }
+      Li.parti.forEach(function (q, w) { if (!I[w].length) return; var o = V.maglia({ T: T }, Li, q, function (a, b, d) { return [a * R + c[0], b * R + c[1], d * R + c[2]]; }, LT, m), im = new T.InstancedMesh(o.geometry, m, I[w].length); I[w].forEach(function (p, e) { QZ.setFromAxisAngle(asse, p[3]); var Q = p[2] < 0 ? QF.clone().multiply(QZ) : QZ; M.compose(new T.Vector3(p[0] * k, p[1] * k, 0), Q, new T.Vector3(k, k, k)); im.setMatrixAt(e, M); }); im.frustumCulled = false; G.add(im); }); G.userData.lipidi = n; return G;
+    });
+  };
+
+  /* ═══ il mitocondrio: un volume, non una barchetta ═══ */
+  API.mito = function (U, S, T, st) {
+    st.testo = t('Mitocondrio <b>tagliato a metà</b> (qui lungo 1,3 µm; di solito 1–2). Fuori la membrana esterna (mattone), permeabile alle piccole molecole; dentro quella interna (ocra), che si ripiega nelle <b>creste</b>: lamine irregolari, unite al bordo da giunzioni strette. Più superficie vuol dire più catene respiratorie. I puntini azzurri sono le <b>ATP sintasi</b>, sui bordi curvi delle creste e rivolte verso la matrice; i grani chiari sono i ribosomi. Nella matrice sta anche il DNA circolare, di 16 569 coppie di basi nell’uomo. Le chiare superfici piatte sono il taglio. È un <b>modello costruito al calcolatore</b>, non una misura: forma e distanze sono plausibili, le membrane ingrossate di circa metà.', 'A mitochondrion <b>cut in half</b> (1.3 µm long here; usually 1–2). Outside, the outer membrane (brick), permeable to small molecules; inside, the inner one (ochre), folded into <b>cristae</b>: irregular sheets joined to the rim by narrow junctions. More surface means more respiratory chains. The blue dots are <b>ATP synthases</b>, on the curved edges of the cristae and facing the matrix; the pale grains are ribosomes. The matrix also holds the circular DNA, 16,569 base pairs in humans. The pale flat surfaces are the cut. This is a <b>computer-built model</b>, not a measurement: shape and distances are plausible, membranes are about half as thick again.');
+    return quando(S, st, V.carica('mitocondrio'), function (H) {
+      var R = H.raggio, c = H.centro, k = 3.9 / R, m = pelle(T), P = function (p) { return [(p[0] - c[0]) * k, (p[1] - c[1]) * k, (p[2] - c[2]) * k]; }; H.parti.forEach(function (q) { S.radice.add(V.maglia({ T: T }, H, q, function (x, y, z) { return [x * R * k, y * R * k, z * R * k]; }, [0x9c4a3c, 0xe0a58c, 0xc98f4e, 0xf0d9ac], m)); });
+      var pal = function (L, r, col, x) { var im = new T.InstancedMesh(new T.IcosahedronGeometry(r * k, 2), new T.MeshPhysicalMaterial({ color: col, roughness: 0.45 }), L.length), M = new T.Matrix4(); im.userData.materia = 'proteina'; L.forEach(function (p, i) { p = P(p); im.setMatrixAt(i, M.makeTranslation(p[0], p[1], p[2])); }); S.radice.add(im); }; pal(H.sintasi, 5.5, 0x5f9fc0); pal(H.ribosomi, 10, 0xd8cdb8);
+    });
+  };
+
   /* ═══ il poro nucleare: uno spicchio misurato, otto volte ═══ */
   API.poro = function (U, S, T, st) {
     st.testo = t('L’<b>impalcatura del poro nucleare umano</b>, vista dentro cellule congelate: otto spicchi uguali attorno all’asse, 32 copie del complesso a Y in due anelli, uno verso il citoplasma e uno verso il nucleo. Qui l’anello misura circa <b>120 nm</b> di diametro. Il poro intero, circa 110–125 MDa nei vertebrati, conta quasi mille proteine di una trentina di tipi. Al centro mancano i filamenti ricchi di fenilalanina e glicina (<b>FG</b>): sono disordinati e non danno un’immagine; fanno da filtro, sotto i 40 kDa circa si diffonde, i carichi più grandi passano con le importine. ', 'The <b>scaffold of the human nuclear pore</b>, seen inside frozen cells: eight equal spokes around the axis, 32 copies of the Y complex in two rings, one towards the cytoplasm and one towards the nucleus. Here the ring is about <b>120 nm</b> across. The whole pore, some 110–125 MDa in vertebrates, has almost a thousand proteins of about thirty kinds. The filaments rich in phenylalanine and glycine (<b>FG</b>) are missing from the centre: they are disordered and give no image; they act as a filter, below about 40 kDa things diffuse, larger cargoes pass with importins. ') + t('La membrana dell’involucro (trasparente) è disegnata.', 'The envelope membrane (transparent) is drawn.') + citazione('A. von Appen et al., Nature 526, 140 (2015)', '10.1038/nature15381');
@@ -109,5 +130,29 @@
     });
   };
   API.poro.membrana = 440;   /* raggio interno della membrana, Å */
+
+  /* ═══ una vetrina per i riquadri a comparsa: la stessa scena passa da un riquadro all'altro, così i contesti grafici non si accumulano ═══ */
+  var VETRINE = {};
+  API.vetrina = function (cv, chiave, fa) {
+    var L3 = g.BSILab3D, casa = cv.parentNode; if (!L3 || !casa) return Promise.resolve(null); cv.style.display = 'none'; L3.stile();
+    return L3.caricaThree().then(function () {
+      if (!casa.isConnected) return null; var T = g.THREE, S = VETRINE[chiave]; if (!S) { S = VETRINE[chiave] = new L3.Scena(casa, 0.72); S.U = F.calcolo.strutture.attrezzi(S, T); } casa.insertBefore(S.box, cv.nextSibling); S.pulisci(); S.adatta(); casa._scena = S; fa(S.U, S, T); S.sporca = true; S.avvia(); return S;
+    }).catch(function (e) { cv.style.display = 'block'; if (g.console) console.warn('vetrina 3D:', e.message); return null; });
+  };
+  /** atomi di un file PDB: [{e, x, y, z, c: catena, h: eteroatomo}] senza acqua né idrogeni; solo il primo modello */
+  API.leggiPDB = function (testo) {
+    var A = [], R = testo.split('\n'), i, l; for (i = 0; i < R.length; i++) { l = R[i]; if (l.slice(0, 6) === 'ENDMDL') break; var at = l.slice(0, 4) === 'ATOM', he = l.slice(0, 6) === 'HETATM'; if (!at && !he) continue; var res = l.slice(17, 20).trim(), e = l.slice(76, 78).trim().toUpperCase() || l.slice(12, 14).replace(/[0-9]/g, '').trim().toUpperCase(); if (res === 'HOH' || res === 'DOD' || e === 'H' || e === 'D' || !/[ A1]/.test(l[16] || ' ')) continue; var x = +l.slice(30, 38), y = +l.slice(38, 46), z = +l.slice(46, 54); if (isFinite(x + y + z)) A.push({ e: e, x: x, y: y, z: z, c: l[21], h: he, r: l.slice(21, 27) }); } return A;
+  };
+  var CATENE = [0xc9645a, 0x6f97cf, 0x7dbb8e, 0xe0c069, 0xa98fc9, 0xd9905e, 0x6fb0b8, 0xb9c1cf], ELE = { N: 0x4a63b8, O: 0xc4554d, S: 0xd9b24a, P: 0xf0933a, FE: 0xd9853b, ZN: 0x8f93b8, MG: 0x7fae6a, CA: 0x9fc07a, CL: 0x7fb56a, NA: 0x9a6bd6 };
+  /** una proteina qualsiasi con tutti i suoi atomi, a pieno ingombro e con le ombre di contatto; oltre 14 000 atomi una pallina per residuo */
+  API.proteina = function (T, S, testo) {
+    var A = API.leggiPDB(testo), n = A.length, tutti = n; if (!n) return null; var cat = []; A.forEach(function (a) { if (cat.indexOf(a.c) < 0) cat.push(a.c); });
+    if (n > 14000) { var Q = {}, N = []; A.forEach(function (a) { var q = Q[a.r]; if (!q) { q = Q[a.r] = { e: 'C', x: 0, y: 0, z: 0, c: a.c, h: false, n: 0 }; N.push(q); } q.x += a.x; q.y += a.y; q.z += a.z; q.n++; }); N.forEach(function (q) { q.x /= q.n; q.y /= q.n; q.z /= q.n; }); A = N; n = A.length; }
+    var c = [0, 0, 0], R = 0, G = {}, i, L = 9; A.forEach(function (a) { c[0] += a.x / n; c[1] += a.y / n; c[2] += a.z / n; }); A.forEach(function (a, j) { R = Math.max(R, Math.hypot(a.x - c[0], a.y - c[1], a.z - c[2])); var k = Math.floor(a.x / L) + ',' + Math.floor(a.y / L) + ',' + Math.floor(a.z / L); (G[k] = G[k] || []).push(j); });
+    var viz = new Float32Array(n), mx; for (i = 0; i < n; i++) { var a = A[i], X = Math.floor(a.x / L), Y = Math.floor(a.y / L), Z = Math.floor(a.z / L), m = 0; for (var x = -1; x < 2; x++) for (var y = -1; y < 2; y++) for (var z = -1; z < 2; z++) { var g0 = G[(X + x) + ',' + (Y + y) + ',' + (Z + z)]; if (g0) for (var j = 0; j < g0.length; j++) { var b = A[g0[j]], d = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z); if (d < 81) m++; } } viz[i] = m; } mx = Array.from(viz).sort(function (p, q) { return p - q; })[Math.floor(n * 0.98)] || 1;
+    var k = 3 / R, me = new T.InstancedMesh(n < 3000 ? new T.SphereGeometry(1, 18, 12) : new T.IcosahedronGeometry(1, n < 7000 ? 2 : 1), new T.MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.45 }), n), M = new T.Matrix4(), col = new T.Color(); me.userData.materia = 'proteina'; if (me.geometry.type !== 'SphereGeometry') { var nm = me.geometry.attributes.position.clone(); me.geometry.setAttribute('normal', nm); }
+    A.forEach(function (a, i) { var r = (tutti > n ? 3.3 : RV[a.e] || 1.75) * k; M.makeScale(r, r, r); M.setPosition((a.x - c[0]) * k, (a.y - c[1]) * k, (a.z - c[2]) * k); me.setMatrixAt(i, M); var t0 = CATENE[cat.indexOf(a.c) % CATENE.length]; col.set(a.h ? ELE[a.e] || 0x6b7078 : a.e === 'C' ? t0 : ELE[a.e] ? mescola(t0, ELE[a.e], 0.3) : t0).multiplyScalar(Math.max(0.26, Math.min(1, 1.2 - 0.9 * viz[i] / mx))); me.setColorAt(i, col); }); S.radice.add(me); S.inquadra(9.4, 0.5, 1.3);
+    if (S.didascalia) S.didascalia.textContent = tutti.toLocaleString(t('it-IT', 'en-GB')) + ' ' + t('atomi', 'atoms') + ' · ' + cat.length + ' ' + (cat.length === 1 ? t('catena', 'chain') : t('catene', 'chains')) + (tutti > n ? ' · ' + t('una pallina per residuo', 'one ball per residue') : ''); return { atomi: tutti, palline: n, catene: cat };
+  };
   g.BSIStruttureVere = API;
 })(typeof window !== 'undefined' ? window : globalThis);

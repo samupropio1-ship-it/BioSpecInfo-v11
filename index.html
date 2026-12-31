@@ -30559,40 +30559,11 @@ var BC={A:'#ef4444',T:'#3b82f6',G:'#22c55e',C:'#f59e0b',U:'#a78bfa'};
 var BP={A:'T',T:'A',G:'C',C:'G',U:'A'};
 var SEQ=['A','T','G','C','A','A','T','G','C','T','G','A','T','C'];
 
+window.renderDNAHelix=renderDNAHelix;   /* prima restava chiusa qui dentro e il riquadro del DNA appariva vuoto */
 function renderDNAHelix(canvas,isRNA){
-  if(!canvas)return;
-  var W=canvas.width||canvas.offsetWidth||460,H=canvas.height||280;
-  canvas.width=W;canvas.height=H;
-  var ctx=bsiNitido(canvas);if(!ctx)return;
-  var seq=isRNA?SEQ.map(function(b){return b==='T'?'U':b;}):SEQ;
-  var rX=0.2,rY=0,drag=false,lx=0,ly=0,raf=null;
-  canvas.addEventListener('mousedown',function(e){drag=true;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mousemove',function(e){if(!drag)return;rY+=(e.clientX-lx)*.012;rX+=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mouseup',function(){drag=false;});canvas.addEventListener('mouseleave',function(){drag=false;});
-  canvas.addEventListener('touchstart',function(e){e.preventDefault();drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchmove',function(e){e.preventDefault();if(!drag)return;rY+=(e.touches[0].clientX-lx)*.012;rX+=(e.touches[0].clientY-ly)*.012;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchend',function(){drag=false;});
-  function proj(x,y,z){var x1=x*Math.cos(rY)-z*Math.sin(rY),z1=x*Math.sin(rY)+z*Math.cos(rY),y2=y*Math.cos(rX)-z1*Math.sin(rX),z2=y*Math.sin(rX)+z1*Math.cos(rX),f=300,dz=f+z2;return{sx:W/2+x1*(f/dz)*1.1,sy:H/2-y2*(f/dz)*1.1,z:z2};}
-  function atom(px,py,r,hex,lbl){var cr=parseInt(hex.slice(1,3),16),cg=parseInt(hex.slice(3,5),16),cb=parseInt(hex.slice(5,7),16);var g=ctx.createRadialGradient(px-r*.3,py-r*.3,1,px,py,r);g.addColorStop(0,'rgba('+(Math.min(255,cr+80))+','+(Math.min(255,cg+80))+','+(Math.min(255,cb+80))+',1)');g.addColorStop(1,'rgba('+Math.round(cr*.25)+','+Math.round(cg*.25)+','+Math.round(cb*.25)+',1)');ctx.beginPath();ctx.arc(px,py,r,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();if(lbl&&r>5){ctx.font='bold '+(Math.round(r*.9))+'px Arial';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,px,py);}}
-  function frame(){
-    if(!canvas.isConnected){cancelAnimationFrame(raf);return;}
-    if(!drag)rY+=.008;
-    ctx.clearRect(0,0,W,H);var bg=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,'#0d1b2e');bg.addColorStop(1,'#060d1a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-    var N=seq.length,R=65,pitch=22,tw=Math.PI*2/10.5,items=[];
-    for(var i=0;i<N;i++){var a=i*tw,y=i*pitch-N*pitch/2,b=seq[i],p=BP[b]||'A';var x1=Math.cos(a)*R,z1=Math.sin(a)*R,x2=Math.cos(a+Math.PI)*R,z2=Math.sin(a+Math.PI)*R;items.push({tp:'bp',x1:x1,y1:y,z1:z1,x2:x2,y2:y,z2:z2,c1:BC[b],c2:BC[p]});items.push({tp:'at',x:x1,y:y,z:z1,c:BC[b],l:b});items.push({tp:'at',x:x2,y:y,z:z2,c:BC[p],l:p});if(i<N-1){var a2=(i+1)*tw,yn=(i+1)*pitch-N*pitch/2,x1n=Math.cos(a2)*R,z1n=Math.sin(a2)*R,x2n=Math.cos(a2+Math.PI)*R,z2n=Math.sin(a2+Math.PI)*R;items.push({tp:'bb',x1:x1,y1:y,z1:z1,x2:x1n,y2:yn,z2:z1n,c:'#60a5fa'});items.push({tp:'bb',x1:x2,y1:y,z1:z2,x2:x2n,y2:yn,z2:z2n,c:isRNA?'#f59e0b':'#60a5fa'});}}
-    items.sort(function(a,b){var az=a.tp==='bp'?(a.z1+a.z2)/2:a.z||0,bz=b.tp==='bp'?(b.z1+b.z2)/2:b.z||0;return az-bz;});
-    items.forEach(function(it){
-      if(it.tp==='bb'){var p1=proj(it.x1,it.y1,it.z1),p2=proj(it.x2,it.y2,it.z2);ctx.beginPath();ctx.moveTo(p1.sx,p1.sy);ctx.lineTo(p2.sx,p2.sy);ctx.strokeStyle=it.c;ctx.lineWidth=3;ctx.stroke();}
-      else if(it.tp==='bp'){var pa=proj(it.x1,it.y1,it.z1),pb=proj(it.x2,it.y2,it.z2);var grd=ctx.createLinearGradient(pa.sx,pa.sy,pb.sx,pb.sy);grd.addColorStop(0,it.c1+'99');grd.addColorStop(.5,'#ffffff33');grd.addColorStop(1,it.c2+'99');ctx.beginPath();ctx.moveTo(pa.sx,pa.sy);ctx.lineTo(pb.sx,pb.sy);ctx.strokeStyle=grd;ctx.lineWidth=2;ctx.stroke();}
-      else{var pp=proj(it.x,it.y,it.z);atom(pp.sx,pp.sy,6,it.c,it.l);}
-    });
-    var bases=isRNA?['A','U','G','C']:['A','T','G','C'];
-    ctx.font='10px Arial';ctx.textAlign='left';
-    bases.forEach(function(b,i){ctx.fillStyle=BC[b];ctx.fillRect(8,8+i*16,10,10);ctx.fillStyle='rgba(200,220,255,.7)';ctx.fillText(b,22,16+i*16);});
-    ctx.font='9px Arial';ctx.fillStyle='rgba(150,180,255,.4)';ctx.textAlign='right';ctx.fillText((isRNA?'RNA':'DNA B-helix')+' · drag',W-6,H-6);
-    raf=requestAnimationFrame(frame);
-  }
-  frame();
+  /* v365: gli atomi misurati (PDB 1BNA e 1ZIH) al posto dell'elica disegnata */
+  var V=window.BSIStruttureVere; if(!V||!canvas)return;
+  V.vetrina(canvas,'comparsa',function(U,S,T){ S.inquadra(isRNA?8.6:12.6,.5,1.35); V[isRNA?'rna':'dna'](U,S,T,{ap:0,pi:1}); S.didascalia.textContent=isRNA?'5′-GGGCGCAAGCCU-3′ · PDB 1ZIH':(document.documentElement.lang==='en'?'B-DNA · atoms from PDB 1BNA':'DNA B · atomi da PDB 1BNA'); });
 }
 
 window.show3DPopup = function(name, formula, isPDB){
@@ -30607,7 +30578,7 @@ window.show3DPopup = function(name, formula, isPDB){
     var isRNA=mn==='rna';
     pop.innerHTML='<div style="background:#0d1b2e;border:1px solid '+(isRNA?'#f59e0b':'#4f8ef7')+';border-radius:16px;overflow:hidden;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.8)">'
       +'<div style="background:#0f2040;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">'
-      +'<span style="color:'+(isRNA?'#f59e0b':'#4f8ef7')+';font-weight:800;font-size:.95rem">\ud83e\uddec '+(isRNA?'RNA — Filamento singolo':'DNA — Doppia Elica B')+'</span>'
+      +'<span style="color:'+(isRNA?'#f59e0b':'#4f8ef7')+';font-weight:800;font-size:.95rem">\ud83e\uddec '+(isRNA?'RNA — Forcina':'DNA — Doppia elica B')+'</span>'
       +'<div style="display:flex;gap:8px"><button onclick="show3DPopup(\''+(isRNA?'4TXD':'1BNA')+'\',\'\',true)" style="background:#1a2840;border:1px solid #a78bfa;border-radius:6px;padding:3px 8px;color:#a78bfa;cursor:pointer;font-size:.72rem">\ud83e\uddec PDB Reale</button>'
       +'<button onclick="document.getElementById(\'mol3dPopup\').remove()" style="background:none;border:none;color:#8aadcc;cursor:pointer;font-size:1.2rem">\u2715</button></div></div>'
       +'<canvas id="mol3dDNACanvas" style="width:100%;display:block;touch-action:none;height:280px;background:#060d1a"></canvas>'
@@ -31460,10 +31431,10 @@ window.show3DPopup = function(name, formula, isPDB, cid){
     var isRNA=mn==='rna';
     pop.innerHTML='<div style="background:#1a2035;border:1.5px solid #2563eb;border-radius:16px;overflow:hidden;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.8)">'
       +'<div style="background:#0f1a2e;padding:10px 16px;display:flex;justify-content:space-between;align-items:center">'
-      +'<span style="color:#60a5fa;font-weight:700">🧬 '+(isRNA?'RNA — Filamento singolo':'DNA — Doppia Elica B')+'</span>'
+      +'<span style="color:#60a5fa;font-weight:700">🧬 '+(isRNA?'RNA — Forcina':'DNA — Doppia elica B')+'</span>'
       +'<button aria-label="Chiudi" onclick="document.getElementById(\'mol3dPopup\').remove()" style="background:none;border:none;color:#c9d3df;cursor:pointer;font-size:1.3rem">✕</button></div>'
       +'<canvas id="dnaHelixCanvas" style="width:100%;height:300px;display:block;touch-action:none;background:#0d1420"></canvas>'
-      +'<div style="color:#c9d3df;font-size:.7rem;text-align:center;padding:5px">Drag · A=rosso, T=blu, G=verde, C=arancio</div></div>';
+      +'<div style="color:#c9d3df;font-size:.7rem;text-align:center;padding:5px">Trascina per ruotare · A verde, T rosa, G giallo, C azzurro, U viola</div></div>';
     document.body.appendChild(pop);
     pop.addEventListener('click',function(e){if(e.target===pop)pop.remove();});
     setTimeout(function(){
@@ -31589,147 +31560,10 @@ function catmullRom(p0,p1,p2,p3,t){
 }
 
 // Renderizza proteina su Canvas
-window.renderProteinOnCanvas = function(canvas, chains){
-  if(!canvas || !chains) return null;
-  var W = canvas.width || canvas.offsetWidth || 460;
-  var H = canvas.height || canvas.offsetHeight || 320;
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext('2d');if(!ctx)return;
-
-  // Raccoglie tutti gli atomi per centrare
-  var allAtoms = [];
-  Object.keys(chains).forEach(function(ch){ allAtoms = allAtoms.concat(chains[ch]); });
-  if(!allAtoms.length) return null;
-
-  var cx=0,cy=0,cz=0,n=allAtoms.length;
-  allAtoms.forEach(function(a){cx+=a.x;cy+=a.y;cz+=a.z;});
-  cx/=n; cy/=n; cz/=n;
-  var maxD=0;
-  allAtoms.forEach(function(a){
-    var d=Math.sqrt((a.x-cx)*(a.x-cx)+(a.y-cy)*(a.y-cy)+(a.z-cz)*(a.z-cz));
-    if(d>maxD)maxD=d;
-  });
-  var S = maxD>0 ? Math.min(W,H)*0.38/maxD : 10;
-
-  var rotX=0.3, rotY=0, drag=false, lx=0, ly=0, scale=1.0, raf=null;
-  var chainKeys = Object.keys(chains);
-
-  // Event listeners
-  canvas.addEventListener('mousedown',function(e){drag=true;lx=e.clientX;ly=e.clientY;});
-  canvas.addEventListener('mousemove',function(e){
-    if(!drag)return;
-    rotY+=(e.clientX-lx)*0.012; rotX+=(e.clientY-ly)*0.012;
-    lx=e.clientX; ly=e.clientY;
-  });
-  canvas.addEventListener('mouseup',function(){drag=false;});
-  canvas.addEventListener('mouseleave',function(){drag=false;});
-  canvas.addEventListener('wheel',function(e){
-    e.preventDefault();
-    scale=Math.max(0.3,Math.min(5,scale*(e.deltaY<0?1.15:0.87)));
-  },{passive:false});
-  canvas.addEventListener('touchstart',function(e){e.preventDefault();drag=true;
-    lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchmove',function(e){e.preventDefault();if(!drag)return;
-    rotY+=(e.touches[0].clientX-lx)*0.012;rotX+=(e.touches[0].clientY-ly)*0.012;
-    lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:false});
-  canvas.addEventListener('touchend',function(){drag=false;});
-
-  function proj(x,y,z){
-    var x0=x-cx,y0=y-cy,z0=z-cz;
-    var x1=x0*Math.cos(rotY)-z0*Math.sin(rotY);
-    var z1=x0*Math.sin(rotY)+z0*Math.cos(rotY);
-    var y2=y0*Math.cos(rotX)-z1*Math.sin(rotX);
-    var z2=y0*Math.sin(rotX)+z1*Math.cos(rotX);
-    var f=420, dz=f+z2*S*scale;
-    return {sx:W/2+x1*S*scale*(f/dz), sy:H/2-y2*S*scale*(f/dz), z:z2};
-  }
-
-  function hexToRGB(h){
-    return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-  }
-
-  function drawChain(atoms, color){
-    if(atoms.length < 2) return;
-    var pts = atoms.map(function(a){ return proj(a.x,a.y,a.z); });
-    // Backbone tube usando catmull-rom con 6 punti intermedi
-    var steps = 6;
-    var rgb = hexToRGB(color);
-    for(var i=0; i<atoms.length-1; i++){
-      var p0=atoms[Math.max(0,i-1)], p1=atoms[i], p2=atoms[i+1], p3=atoms[Math.min(atoms.length-1,i+2)];
-      var prev3d = p1;
-      for(var t=0; t<=steps; t++){
-        var tt = t/steps;
-        var pt3d = catmullRom(p0,p1,p2,p3,tt);
-        var pp = proj(prev3d.x,prev3d.y,prev3d.z);
-        var cp = proj(pt3d.x,pt3d.y,pt3d.z);
-        // Width varies with depth
-        var depth = Math.max(0.3, Math.min(2, 380/(380+cp.z*S*scale*0.5)));
-        ctx.beginPath();
-        ctx.moveTo(pp.sx,pp.sy);
-        ctx.lineTo(cp.sx,cp.sy);
-        ctx.strokeStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+(0.6+depth*0.3)+')';
-        ctx.lineWidth = depth*4;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        prev3d = pt3d;
-      }
-    }
-    // Sfere CA agli estremi e ogni 5 residui
-    atoms.forEach(function(a, i){
-      if(i % 5 !== 0 && i !== 0 && i !== atoms.length-1) return;
-      var p = proj(a.x,a.y,a.z);
-      var r = Math.max(3, Math.min(8, 5*(380/(380+p.z*S*scale*0.5))));
-      var grd = ctx.createRadialGradient(p.sx-r*.3,p.sy-r*.3,1,p.sx,p.sy,r);
-      grd.addColorStop(0,'rgba('+Math.min(255,rgb[0]+70)+','+Math.min(255,rgb[1]+70)+','+Math.min(255,rgb[2]+70)+',1)');
-      grd.addColorStop(1,'rgba('+Math.round(rgb[0]*.4)+','+Math.round(rgb[1]*.4)+','+Math.round(rgb[2]*.4)+',1)');
-      ctx.beginPath();
-      ctx.arc(p.sx,p.sy,r,0,2*Math.PI);
-      ctx.fillStyle=grd;
-      ctx.fill();
-    });
-  }
-
-  function frame(){
-    if(!canvas.isConnected){cancelAnimationFrame(raf);return;}
-    if(!drag) rotY+=0.005;
-    ctx.clearRect(0,0,W,H);
-    var bg=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*0.8);
-    bg.addColorStop(0,'#1a2035'); bg.addColorStop(1,'#0d1420');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-    // Ordina catene per profondità media
-    var chainDepths = chainKeys.map(function(ch){
-      var atoms = chains[ch];
-      var avgZ = atoms.reduce(function(s,a){
-        var p=proj(a.x,a.y,a.z); return s+p.z;
-      },0)/atoms.length;
-      return {ch:ch, z:avgZ};
-    });
-    chainDepths.sort(function(a,b){return a.z-b.z;});
-
-    chainDepths.forEach(function(cd, i){
-      var color = CHAIN_COLORS[chainKeys.indexOf(cd.ch) % CHAIN_COLORS.length];
-      drawChain(chains[cd.ch], color);
-    });
-
-    // Legenda catene
-    ctx.font = '10px Arial';
-    chainKeys.forEach(function(ch, i){
-      var color = CHAIN_COLORS[i % CHAIN_COLORS.length];
-      ctx.fillStyle = color;
-      ctx.fillRect(8, 8+i*16, 10, 10);
-      ctx.fillStyle = 'rgba(200,220,255,.75)';
-      ctx.textAlign = 'left';
-      ctx.fillText('Chain '+ch+' ('+chains[ch].length+' res)', 22, 17+i*16);
-    });
-
-    ctx.font='9px Arial'; ctx.fillStyle='rgba(150,180,255,.4)';
-    ctx.textAlign='right';
-    ctx.fillText('drag · scroll zoom · '+allAtoms.length+' residui CA',W-6,H-6);
-    raf=requestAnimationFrame(frame);
-  }
-  frame();
-  return {stop:function(){if(raf){cancelAnimationFrame(raf);raf=null;}}};
+window.renderProteinOnCanvas = function(canvas, chains, testo, chiave){
+  /* v365: tutti gli atomi del file, non più un filo di carboni α */
+  var V=window.BSIStruttureVere; if(!V||!canvas||!testo)return null;
+  V.vetrina(canvas,chiave||'comparsa',function(U,S,T){ V.proteina(T,S,testo); }); return null;
 };
 
 // ── Override show3DPopup per proteine ────────────────────────────────────
@@ -31796,11 +31630,11 @@ window.show3DPopup = function(name, formula, isPDB, cid){
         var c = document.getElementById('prot3dCanvas');
         if(!c) return;
         c.width = c.offsetWidth||500; c.height=340;
-        window.renderProteinOnCanvas(c, chains);
+        window.renderProteinOnCanvas(c, chains, pdbText, 'comparsa');
         var chainInfo = Object.keys(chains).map(function(ch){
           return 'Chain '+ch+': '+chains[ch].length+' res';
         }).join(' · ');
-        if(status) status.textContent=chainInfo+' · drag/scroll';
+        if(status) status.textContent=chainInfo+' · trascina per ruotare';
       })
       .catch(function(){tryFetch();});
   }
@@ -31828,7 +31662,7 @@ window.build3D = function(d){
 
   var hdr = document.createElement('div');
   hdr.style.cssText='background:var(--g900,#0d1522);color:#fff;padding:8px 14px;font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;align-items:center';
-  hdr.innerHTML='<span>🧬 '+pdbId+' — Backbone 3D Interattivo</span>'
+  hdr.innerHTML='<span>🧬 '+pdbId+' — Struttura 3D, atomo per atomo</span>'
     +'<a href="https://www.rcsb.org/structure/'+pdbId+'" target="_blank" style="color:#e9eef6;font-size:.72rem;text-decoration:none">RCSB ↗</a>';
 
   var canvas = document.createElement('canvas');
@@ -31869,9 +31703,9 @@ window.build3D = function(d){
         var total=Object.values(chains).reduce(function(s,a){return s+a.length;},0);
         if(!total){tryFetch(i+1);return;}
         canvas.width=canvas.offsetWidth||460;canvas.height=300;
-        window.renderProteinOnCanvas(canvas,chains);
+        window.renderProteinOnCanvas(canvas,chains,pdbText,'scheda');
         var info=Object.keys(chains).map(function(ch){return 'Ch.'+ch+':'+chains[ch].length+'res';}).join(' ');
-        status.textContent=info+' · drag/scroll zoom';
+        status.textContent=info+' · trascina per ruotare';
       })
       .catch(function(){tryFetch(i+1);});
   }

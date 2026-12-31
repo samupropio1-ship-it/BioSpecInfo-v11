@@ -240,88 +240,59 @@
     CELLE: CELLE, vettoriCella: vettoriCella, volumeCella: volumeCella, atomiCella: atomiCella, contaAtomi: contaAtomi, vicini: vicini, raggi: raggi, impaccamento: impaccamento,
     strutturaZ: strutturaZ, reciproco: reciproco, tagliaPiano: tagliaPiano, areaPoligono: areaPoligono, atomiRegione: atomiRegione, pianiMiller: pianiMiller };
 
-  /* ── la proiezione 3D, con la rotazione ─────────────────────────────────── */
-  function proiettore(c, rot) {
-    var W = Math.max(260, c.clientWidth || 500), H = Math.round(W * c._rapporto);
-    return function (p) {
-      var ca = Math.cos(rot.y), sa = Math.sin(rot.y), cb = Math.cos(rot.x), sb = Math.sin(rot.x);
-      var x = p[0] * ca + p[1] * sa, y = -p[0] * sa + p[1] * ca, z = p[2];
-      var y2 = y * cb - z * sb, z2 = y * sb + z * cb;
-      var s = Math.min(W, H) * 0.26 * rot.zoom, pers = 1 / (1 + y2 * 0.12);
-      return [W / 2 + x * s * pers, H / 2 - z2 * s * pers, y2];
-    };
+  /* ── la cella in tre dimensioni: aste d'acciaio e sfere lucide, con le luci della sezione ── */
+  /** fa(T, S, mattoni) riempie la scena; torna { rifai } */
+  function scenaCella(destra, fa) {
+    var L3 = globale.BSILab3D, o = { S: null, rifai: function () { } }, att = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); destra.appendChild(att);
+    if (!L3) { att.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return o; } L3.stile();
+    L3.caricaThree().then(function () {
+      var T = globale.THREE, S = new L3.Scena(destra, 0.75), M = {}; att.remove(); o.S = S; destra._scena = S; S.inquadra(5.4, 0.75, 1.2);
+      M.sfere = function (P, r, c) { if (!P.length) return; var m = new T.InstancedMesh(new T.SphereGeometry(r, 40, 28), new T.MeshPhysicalMaterial({ color: c, roughness: 0.2, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 }), P.length), X = new T.Matrix4(); P.forEach(function (p, i) { m.setMatrixAt(i, X.makeTranslation(p[0], p[1], p[2])); }); S.radice.add(m); };
+      M.asta = function (a, b, r, c) { var A = new T.Vector3().fromArray(a), Z = new T.Vector3().fromArray(b), d = Z.clone().sub(A), m = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 20), new T.MeshStandardMaterial({ color: c, roughness: 0.28, metalness: 0.85 })); m.position.copy(A).add(Z).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); S.radice.add(m); };
+      M.lastra = function (P, c) { var q = new T.BufferGeometry(), v = []; for (var i = 1; i < P.length - 1; i++) [P[0], P[i], P[i + 1]].forEach(function (p) { v.push(p[0], p[1], p[2]); }); q.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3)); q.computeVertexNormals(); var m = new T.Mesh(q, new T.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.42, side: T.DoubleSide, roughness: 0.08, clearcoat: 1, depthWrite: false })); m.userData.ombra = false; S.radice.add(m); P.forEach(function (p, i) { M.asta(p, P[(i + 1) % P.length], 0.008, 0xc9b6ff); }); };
+      o.rifai = function () { S.pulisci(); fa(T, S, M); S.sporca = true; S.avvia(); }; o.rifai();
+    }).catch(function (e) { att.textContent = '⚠ ' + e.message; }); return o;
   }
-  function trascinabile(c, rot, ridisegna) {
-    var su = null;
-    c.addEventListener('pointerdown', function (e) { su = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', function (e) { if (!su) return; rot.y += (e.clientX - su[0]) * 0.01; rot.x += (e.clientY - su[1]) * 0.01; su = [e.clientX, e.clientY]; ridisegna(); });
-    c.addEventListener('pointerup', function () { su = null; });
-    c.style.touchAction = 'none';
-  }
-  function preparaTela(c) {
-    var dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)), W = Math.max(260, c.clientWidth || 500), H = Math.round(W * c._rapporto), q = c.getContext('2d');
-    if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c, W * dpr, H * dpr); else { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); } q.setTransform(dpr, 0, 0, dpr, 0, 0);
-    q.fillStyle = '#081522'; q.fillRect(0, 0, W, H);
-    return q;
-  }
+  /* gli otto vertici e i dodici spigoli della cella unitaria, in coordinate frazionarie */
+  var VERTICI = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [i & 1, (i >> 1) & 1, (i >> 2) & 1]; }), SPIGOLI = []; VERTICI.forEach(function (a, i) { VERTICI.forEach(function (b, j) { if (j > i && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1) SPIGOLI.push([i, j]); }); });
+  /** coordinate frazionarie → scena, con il centro della cella nell'origine e lo spigolo più lungo pari a 2 */
+  function postoCella(V) { var m = 2 / Math.max.apply(null, V.map(function (v) { return Math.hypot(v[0], v[1], v[2]); })); return function (f) { return [0, 1, 2].map(function (c) { return m * ((f[0] - 0.5) * V[0][c] + (f[1] - 0.5) * V[1][c] + (f[2] - 0.5) * V[2][c]); }); }; }
 
   function schedaBravais(div) {
     var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
     g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
-    var sel = 2, rot = { x: 0.35, y: 0.6, zoom: 1 };
+    var sel = 2;
     F.scelta(pan, ['Reticolo', 'Lattice'], BRAVAIS.map(function (L, i) { return [String(i), t(L.s[0], L.s[1]) + ' ' + L.c]; }), '2', function (v) { sel = +v; disegna(); });
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
-    var c = F.tela(destra, 0.75);
-    trascinabile(c, rot, disegna);
+    var sc = scenaCella(destra, function (T, S, M) {
+      var L = BRAVAIS[sel], pt = postoCella(vettori(L)), dentro = [];
+      SPIGOLI.forEach(function (e) { M.asta(pt(VERTICI[e[0]]), pt(VERTICI[e[1]]), 0.022, 0xb9c6d6); }); M.sfere(VERTICI.map(pt), 0.13, 0xd9a441);
+      CENTRI[L.c].forEach(function (cf) { var tutti = [cf]; if (L.c === 'F') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]]; if (L.c === 'C') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1]]; tutti.forEach(function (f) { if (!dentro.some(function (g) { return g.join() === f.join(); })) dentro.push(f); }); }); M.sfere(dentro.map(pt), 0.13, 0xc4574f); div._punti = [8, dentro.length];
+      S.didascalia.textContent = t(L.s[0], L.s[1]) + ' ' + L.c;
+    });
     function disegna() {
-      var L = BRAVAIS[sel], V = vettori(L), q = preparaTela(c), P = proiettore(c, rot);
-      var o = [-(V[0][0] + V[1][0] + V[2][0]) / 2, -(V[0][1] + V[1][1] + V[2][1]) / 2, -(V[0][2] + V[1][2] + V[2][2]) / 2];
-      var pt = function (f) { return [o[0] + f[0] * V[0][0] + f[1] * V[1][0] + f[2] * V[2][0], o[1] + f[0] * V[0][1] + f[1] * V[1][1] + f[2] * V[2][1], o[2] + f[0] * V[0][2] + f[1] * V[1][2] + f[2] * V[2][2]]; };
-      var vert = []; for (var i = 0; i < 8; i++) vert.push([i & 1, (i >> 1) & 1, (i >> 2) & 1]);
-      q.strokeStyle = '#5eead4'; q.lineWidth = 1.6;
-      for (i = 0; i < 8; i++) for (var j = i + 1; j < 8; j++) {
-        var d = Math.abs(vert[i][0] - vert[j][0]) + Math.abs(vert[i][1] - vert[j][1]) + Math.abs(vert[i][2] - vert[j][2]);
-        if (d !== 1) continue;
-        var a = P(pt(vert[i])), b = P(pt(vert[j])); q.beginPath(); q.moveTo(a[0], a[1]); q.lineTo(b[0], b[1]); q.stroke();
-      }
-      var punti = vert.map(function (v) { return { p: P(pt(v)), c: '#ffd24a' }; });
-      CENTRI[L.c].forEach(function (cf) {
-        var tutti = [cf];
-        if (L.c === 'F') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]];
-        if (L.c === 'C') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1]];
-        tutti.forEach(function (f) { punti.push({ p: P(pt(f)), c: '#ff8a80' }); });
-      });
-      punti.sort(function (x, y) { return y.p[2] - x.p[2]; }).forEach(function (u) { q.fillStyle = u.c; q.beginPath(); q.arc(u.p[0], u.p[1], 5 / (1 + u.p[2] * 0.12), 0, 6.3); q.fill(); });
-      c.setAttribute('aria-label', t('la cella del reticolo', 'the lattice cell'));
+      var L = BRAVAIS[sel]; sc.rifai();
       var nZ = { P: 1, I: 2, F: 4, C: 2, R: 1 }[L.c];
       info.innerHTML = '<b>' + t(L.s[0], L.s[1]) + ' ' + L.c + '</b><br>a : b : c = ' + L.a + ' : ' + L.b + ' : ' + L.c2 + '<br>α = ' + L.al + '°, β = ' + L.be + '°, γ = ' + L.ga + '°<br>' +
         t('Punti reticolari per cella', 'Lattice points per cell') + ': <b>' + nZ + '</b><br><br>' + t('Trascina per ruotare. In giallo i vertici, in rosa i punti di centratura (I corpo centrato, F facce centrate, C basi centrate).', 'Drag to rotate. Yellow: corners; pink: centring points (I body-centred, F face-centred, C base-centred).');
     }
     disegna();
-    F.alRidimensiona(disegna);
   }
 
   function schedaMiller(div) {
     var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
     g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
-    var h = 1, k = 1, l = 1, rot = { x: 0.35, y: 0.6, zoom: 1 }, sis = 'cubico', par = { a: 5.64, b: 5.64, c: 5.64 };
+    var h = 1, k = 1, l = 1, sis = 'cubico', par = { a: 5.64, b: 5.64, c: 5.64 };
     F.cursore(pan, 'h', -3, 3, 1, h, function (v) { h = v; disegna(); });
     F.cursore(pan, 'k', -3, 3, 1, k, function (v) { k = v; disegna(); });
     F.cursore(pan, 'l', -3, 3, 1, l, function (v) { l = v; disegna(); });
     F.scelta(pan, ['Sistema cristallino', 'Crystal system'], [['cubico', ['cubico', 'cubic']], ['tetragonale', ['tetragonale', 'tetragonal']], ['ortorombico', ['ortorombico', 'orthorhombic']], ['esagonale', ['esagonale', 'hexagonal']]], sis, function (v) { sis = v; disegna(); });
     ['a', 'b', 'c'].forEach(function (n) { F.cursore(pan, n + ' (Å)', 2, 12, 0.01, par[n], function (v) { par[n] = v; disegna(); }); });
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
-    var c = F.tela(destra, 0.75);
-    trascinabile(c, rot, disegna);
-    function disegna() {
-      var q = preparaTela(c), P = proiettore(c, rot), o = -0.5;
-      var pt = function (f) { return [f[0] + o, f[1] + o, f[2] + o]; };
-      q.strokeStyle = '#5eead4'; q.lineWidth = 1.4;
-      var vert = []; for (var i = 0; i < 8; i++) vert.push([i & 1, (i >> 1) & 1, (i >> 2) & 1]);
-      for (i = 0; i < 8; i++) for (var j = i + 1; j < 8; j++) {
-        if (Math.abs(vert[i][0] - vert[j][0]) + Math.abs(vert[i][1] - vert[j][1]) + Math.abs(vert[i][2] - vert[j][2]) !== 1) continue;
-        var a = P(pt(vert[i])), b = P(pt(vert[j])); q.beginPath(); q.moveTo(a[0], a[1]); q.lineTo(b[0], b[1]); q.stroke();
-      }
+    function lati() { return sis === 'cubico' ? [par.a, par.a, par.a] : sis === 'ortorombico' ? [par.a, par.b, par.c] : [par.a, par.a, par.c]; }
+    var sc = scenaCella(destra, function (T, S, M) {
+      var a = lati(), pt = postoCella([[a[0], 0, 0], sis === 'esagonale' ? [-a[1] / 2, a[1] * Math.sqrt(3) / 2, 0] : [0, a[1], 0], [0, 0, a[2]]]), vert = VERTICI, i, j, nP = 0;
+      SPIGOLI.forEach(function (e) { M.asta(pt(vert[e[0]]), pt(vert[e[1]]), 0.02, 0xb9c6d6); }); M.sfere(vert.map(pt), 0.11, 0xd9a441);
       if (h || k || l) {
         /* tutti i piani della famiglia che tagliano la cella: h x + k y + l z = n */
         var mn = Math.min(0, h) + Math.min(0, k) + Math.min(0, l), mxv = Math.max(0, h) + Math.max(0, k) + Math.max(0, l);
@@ -339,19 +310,19 @@
           var e1 = [nn[1] * u[2] - nn[2] * u[1], nn[2] * u[0] - nn[0] * u[2], nn[0] * u[1] - nn[1] * u[0]], e2 = [nn[1] * e1[2] - nn[2] * e1[1], nn[2] * e1[0] - nn[0] * e1[2], nn[0] * e1[1] - nn[1] * e1[0]];
           pts.sort(function (A, B) { var da = [A[0] - cx[0], A[1] - cx[1], A[2] - cx[2]], db = [B[0] - cx[0], B[1] - cx[1], B[2] - cx[2]];
             return Math.atan2(da[0] * e2[0] + da[1] * e2[1] + da[2] * e2[2], da[0] * e1[0] + da[1] * e1[1] + da[2] * e1[2]) - Math.atan2(db[0] * e2[0] + db[1] * e2[1] + db[2] * e2[2], db[0] * e1[0] + db[1] * e1[1] + db[2] * e1[2]); });
-          q.fillStyle = 'rgba(124,111,255,.35)'; q.strokeStyle = '#b388ff'; q.beginPath();
-          pts.forEach(function (p, m) { var pp = P(pt(p)); if (m) q.lineTo(pp[0], pp[1]); else q.moveTo(pp[0], pp[1]); });
-          q.closePath(); q.fill(); q.stroke();
+          M.lastra(pts.map(pt), 0x8f7ae0); nP++;
         }
       }
-      c.setAttribute('aria-label', t('il piano di Miller nella cella', 'the Miller plane in the cell'));
+      div._piani = nP; S.didascalia.textContent = '(' + h + ' ' + k + ' ' + l + ')';
+    });
+    function disegna() {
+      sc.rifai();
       var d = (h || k || l) ? dSpaziatura(sis, par, h, k, l) : NaN;
       info.innerHTML = '(' + h + ' ' + k + ' ' + l + ')<br>d = <b class="bsiFX-num">' + (isFinite(d) ? d.toFixed(4) + ' Å' : '—') + '</b><br>' +
         (isFinite(d) ? '2θ (Cu Kα) = <b class="bsiFX-num">' + (d > 1.5406 / 2 ? (2 * Math.asin(1.5406 / (2 * d)) / RAD).toFixed(2) + '°' : t('fuori portata', 'out of range')) + '</b><br>' : '') +
         '<br>' + t('I piani della stessa famiglia sono paralleli ed equidistanti: d è la loro distanza. Indici più alti, piani più fitti, d più piccola, angolo di Bragg più grande.', 'Planes of a family are parallel and equidistant: d is their spacing. Higher indices mean denser planes, smaller d, larger Bragg angle.');
     }
     disegna();
-    F.alRidimensiona(disegna);
   }
 
   function schedaXRD(div) {

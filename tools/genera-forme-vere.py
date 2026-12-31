@@ -3,7 +3,7 @@
 
 Uso:  python3 -I tools/genera-forme-vere.py cartella-dati models/vere nome…
       nome: dna, emoglobina, nucleosoma, anticorpo, atpsintasi, cas9,
-            coppie, forcina, ribosoma, canale, poro, lipidi (v365; lipidi vuole anche `rdkit`)
+            coppie, forcina, ribosoma, canale, poro, lipidi, mitocondrio (v365; il mitocondrio è un modello, non una misura; lipidi vuole anche `rdkit`)
       (serve `pip install numpy scipy scikit-image fast-simplification`)
 
 Dati da mettere nella cartella:
@@ -208,3 +208,43 @@ for w in sys.argv[3:]:
                         if best is None or co<best[0]: best=(co,k,an,x0+dx,y0+dy,dz-.4,Y)
                     occ.append(best[6]); messi.append([best[1],f]+[round(float(v),3) for v in best[2:6]])
         print(len(messi),'lipidi; fosfati a',np.mean([sc[m[0]][2][ip,2]+m[5] for m in messi])); scrivi(w,parti,dict(posti=messi,area=64))
+
+    if w=='mitocondrio':
+        # modello in nanometri: membrana esterna, membrana interna, creste a lamella unite al bordo da giunzioni strette; metà davanti tolta
+        rng=np.random.default_rng(365); h=5.; A_,B_=640.,290.; n=(int(2*A_/h)+20,int(2*B_/h)+20,int(2*B_/h)+20); ax=[(np.arange(m)-m/2)*h for m in n]; X,Y,Z=np.meshgrid(*ax,indexing='ij',sparse=False); X=X.astype('f4');Y=Y.astype('f4');Z=Z.astype('f4')
+        def rumore(l,seme): r=np.random.default_rng(seme).standard_normal(n).astype('f4'); g=nd.gaussian_filter(r,l/h,mode='wrap'); return g/g.std()
+        n1=rumore(110,1); n2=rumore(60,2); curva=60*(X/A_)**2; Zc=Z-curva+20
+        q=np.sqrt((np.abs(X)/A_)**2.6+((Y/B_)**2+(Zc/B_)**2)**1.3)**(1/1.3); corpo=q+.028*n1+.012*n2<1; dc=nd.gaussian_filter((nd.distance_transform_edt(corpo)-nd.distance_transform_edt(~corpo)).astype('f4'),1.8)*h; corpo=dc>0
+        oS,ims,iS=11.,24.,11.                                   # spessori: membrane ingrossate di circa metà per vederle
+        dentro=dc>oS+ims; lume=np.zeros(n,bool); bordi=[]
+        x=-A_*.80
+        while x<A_*.80:
+            incl=rng.uniform(-.28,.28); pieg=rumore(95,int(rng.integers(1e6)))*rng.uniform(9,20); f=X-x-incl*Z-pieg
+            r=np.sqrt(Y**2+Zc**2); lim=dc-(oS+ims+iS+26); ang=np.arctan2(Zc,Y); a0=rng.uniform(-np.pi,np.pi); apre=rng.uniform(.0,.55)
+            parz=(np.cos(ang-a0)*r>-B_*rng.uniform(.25,1.2)) if rng.random()<.6 else np.ones(n,bool)
+            me=11.+3.*n2*.4; lam=(np.abs(f)<me)&(lim>0)&parz; lume|=lam
+            for k in range(rng.integers(5,9)):                  # giunzioni: tubi di circa 28 nm dal bordo della lamella allo spazio fra le membrane
+                a=a0+rng.uniform(-1.2,1.2) if rng.random()<.7 else rng.uniform(-np.pi,np.pi); u=Y*np.cos(a)+Zc*np.sin(a); v_=-Y*np.sin(a)+Zc*np.cos(a); lume|=(f**2+v_**2<13.5**2)&(u>40)&(lim<=6)&(dc>oS+ims*.5)
+            x+=rng.uniform(68,104)
+        lume&=corpo&(dc>oS); guscio=(dc>oS)&(dc<=oS+ims); spazio=guscio|lume
+        dl=nd.gaussian_filter((nd.distance_transform_edt(~spazio)-nd.distance_transform_edt(spazio)).astype('f4'),.9)*h;
+        taglio=-Y+18*np.sin(X/170)-30                          # >0: si toglie
+        def sup(F,tri,nome,cat):
+            v,f_,_,_=measure.marching_cubes(np.pad(F,1,constant_values=-20),0); v=v-1; v=rim(v,f_,3); v,f_=fs.simplify(v.astype('f4'),f_.astype('i4'),target_count=tri); occ=np.pad(F>0,1).astype('f4')[1:-1,1:-1,1:-1]
+            o1=nd.map_coordinates(nd.gaussian_filter(occ,3.5),v.T,order=1); o2=nd.map_coordinates(nd.gaussian_filter(occ,8.),v.T,order=1); ao=np.clip(1.12-1.25*np.clip(o1-.3,0,1)-1.5*np.clip(o2-.28,0,1),.14,1); P=v*h+np.array([a[0] for a in ax]); 
+            tg=nd.map_coordinates(taglio,v.T,order=1); k=np.where(np.abs(tg)<h*.9,cat+1,cat); 
+            e=sp.coo_matrix((np.ones(len(f_)*2),(np.r_[f_[:,0],f_[:,1]],np.r_[f_[:,1],f_[:,2]])),shape=(len(v),)*2); _,cc=sp.csgraph.connected_components(e,directed=False); b=np.bincount(cc); us=b[cc]>60; m=np.cumsum(us)-1; f_=m[f_[us[f_].all(1)]]; v2=P[us]
+            return dict(nome=nome,v=v2,f=orienta(f_,v2),a=ao[us],k=k[us])
+        est=np.minimum(np.minimum(dc,oS-dc),-taglio)
+        inn=np.minimum(np.minimum(np.minimum(dl,iS-dl),dc-oS-ims*.5),-taglio)
+        P1=sup(est,46000,'esterna',0); P2=sup(inn,110000,'interna',2)
+        # ATP sintasi sui bordi delle creste (dove la membrana curva di più), testa verso la matrice
+        gr=np.array(np.gradient(nd.gaussian_filter(lume.astype('f4'),1.2))); lap=nd.gaussian_laplace(nd.gaussian_filter(lume.astype('f4'),1.),3.); fascia=(np.abs(dl-(iS+9))<h*.6)&(dc>oS+ims+iS+22)&(taglio<-4)&(nd.gaussian_filter(lume.astype('f4'),4.)<.17)
+        idx=np.argwhere(fascia); rng.shuffle(idx); presi=[]; T=None; G={}
+        for i in idx:
+            c_=tuple(i//3); 
+            if any((c_[0]+a,c_[1]+b_,c_[2]+d) in G for a in(-1,0,1) for b_ in(-1,0,1) for d in(-1,0,1)): continue
+            G[c_]=1; presi.append(i)
+            if len(presi)>=1500: break
+        pos=np.array(presi)*h+np.array([a[0] for a in ax]); mat=np.argwhere((dl>iS+22)&corpo&(taglio<-14)&(dc>60)); mat=mat[rng.choice(len(mat),min(260,len(mat)),replace=False)]*h+np.array([a[0] for a in ax]); print(len(pos),'ATP sintasi',len(mat),'ribosomi')
+        scrivi(w,[P1,P2],dict(sintasi=[[round(float(v),1) for v in p] for p in pos],ribosomi=[[round(float(v),1) for v in p] for p in mat],unita='nm'))
