@@ -37,7 +37,7 @@
     K.et(t('F₁ α₃β₃', 'F₁ α₃β₃'), '#ffe3e8', 0.34, [-1.9, -0.6, 4.3]); K.et(densa ? t('anello c', 'c ring') : t('anello c₈', 'c₈ ring'), '#9ff5ea', 0.3, [-1.6, -0.6, -0.8]); K.et(t('matrice', 'matrix'), '#c5f6fa', 0.3, [-3, 1, 2]); K.et(t('intermembrana', 'intermembrane'), '#ffc9de', 0.3, [-3, 1, -1.8]);
     /* v365 · «densità»: al posto delle nuvole di punti la proteina misurata (PDB 6N2Y) fra lipidi veri nella forma; il rotore gira davvero dentro lo statore */
     var VE = g.BSISpectraVere, SV = g.BSIStruttureVere, MO = null, finti = K.G.children.filter(function (o) { return !o.userData.etichetta && !o.isSprite; });
-    if (densa && VE && SV) { finti.forEach(function (o) { o.visible = false; }); VE.carica('atpsintasi').then(function (H) { if (!K.G.parent) return; MO = VE.motore(T, H, 0.032); K.G.add(MO.tutto); stato.beta = ''; return SV.strato(T, 0.032, MO.tutto, 78).then(function (m) { if (K.G.parent) K.G.add(m); }); }).catch(function () { if (!MO) finti.forEach(function (o) { o.visible = true; }); }); }
+    if (densa && VE && SV) { finti.forEach(function (o) { o.visible = false; }); VE.carica('atpsintasi').then(function (H) { if (!K.G.parent) return; MO = VE.motore(T, H, 0.032); K.G.add(MO.tutto); stato.beta = ''; return SV.strato(T, 0.032, MO.tutto, 88, true).then(function (m) { if (K.G.parent) K.G.add(m); }); }).catch(function () { if (!MO) finti.forEach(function (o) { o.visible = true; }); }); }
     var protoni = []; for (var h = 0; h < 30; h++) { var mh = K.sfera(0.09, '#ff4d8d', [0, 0, -2], { ei: 0.8 }); mh.userData = { f: rnd() * 10, r: 1.8 + rnd() * 2, a: rnd() * 2 * PI }; protoni.push(mh); }
     return { vista: [12, 1.15, 1.2, 1.0],
       passo: function (dt) {

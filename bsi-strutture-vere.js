@@ -101,14 +101,22 @@
     });
   };
 
-  /** metà di un disco di doppio strato (y > 0) attorno a una proteina già nella scena; r in Å */
-  API.strato = function (T, k, corpo, r) {
-    return V.carica('lipidi').then(function (Li) {
-      var occ = {}, v = new T.Vector3(), R = Li.raggio, c = Li.centro, m = pelle(T), LT = [0xd9c9a0, 0xa65a4c, 0xd9954f, 0x7f95c4], I = Li.parti.map(function () { return []; }), ps = Math.sqrt(128 / Math.sqrt(3)), G = new T.Group(), n = 0, M = new T.Matrix4(), QF = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), PI), QZ = new T.Quaternion(), asse = new T.Vector3(0, 0, 1), s, i, j;
+  /** un disco di doppio strato (con meta: solo y > 0) attorno a una proteina; r in Å; mat: il materiale, se serve tagliarlo */
+  API.strato = function (T, k, corpo, r, meta, mat) {
+    return V.carica('lipidi-lievi').then(function (Li) {
+      var occ = {}, v = new T.Vector3(), R = Li.raggio, c = Li.centro, m = mat || pelle(T), LT = [0xd9c9a0, 0xa65a4c, 0xd9954f, 0x7f95c4], I = Li.parti.map(function () { return []; }), ps = Math.sqrt(128 / Math.sqrt(3)), G = new T.Group(), n = 0, M = new T.Matrix4(), QF = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), PI), QZ = new T.Quaternion(), asse = new T.Vector3(0, 0, 1), s, i, j;
       corpo.traverse(function (o) { if (!o.isMesh) return; var P = o.geometry.attributes.position; for (var q = 0; q < P.count; q += 2) { v.fromBufferAttribute(P, q); if (Math.abs(v.z) < 20 * k) occ[Math.round(v.x / k / 4) + ',' + Math.round(v.y / k / 4)] = 1; } });
       function libero(x, y) { if (Math.hypot(x, y) < 26) return false; for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (occ[(Math.round(x / 4) + a) + ',' + (Math.round(y / 4) + b)]) return false; return true; }
-      for (s = -1; s <= 1; s += 2) for (j = -12; j <= 12; j++) for (i = -12; i <= 12; i++) { var x = (i + (j & 1) / 2) * ps, y = j * ps * Math.sqrt(3) / 2; if (y < -2 || Math.hypot(x, y) > r || !libero(x, y)) continue; n++; I[(n * 5) % 7].push([x, y, s, n * 2.399]); }
+      for (s = -1; s <= 1; s += 2) for (j = -12; j <= 12; j++) for (i = -12; i <= 12; i++) { var x = (i + (j & 1) / 2) * ps, y = j * ps * Math.sqrt(3) / 2; if (meta && y < -2 || Math.hypot(x, y) > r || !libero(x, y)) continue; n++; I[(n * 5) % 7].push([x, y, s, n * 2.399]); }
       Li.parti.forEach(function (q, w) { if (!I[w].length) return; var o = V.maglia({ T: T }, Li, q, function (a, b, d) { return [a * R + c[0], b * R + c[1], d * R + c[2]]; }, LT, m), im = new T.InstancedMesh(o.geometry, m, I[w].length); I[w].forEach(function (p, e) { QZ.setFromAxisAngle(asse, p[3]); var Q = p[2] < 0 ? QF.clone().multiply(QZ) : QZ; M.compose(new T.Vector3(p[0] * k, p[1] * k, 0), Q, new T.Vector3(k, k, k)); im.setMatrixAt(e, M); }); im.frustumCulled = false; G.add(im); }); G.userData.lipidi = n; return G;
+    });
+  };
+
+  /** l'enzima che si chiude: { geo (con la forma aperta come bersaglio), substrato, prodotto, centri }; k: unità per Å */
+  API.enzima = function (T, k) {
+    return V.carica('enzima').then(function (H) {
+      var R = H.raggio, c = H.centro, Q = {}, m0 = new T.MeshBasicMaterial(), fa = function (q, o) { return V.maglia({ T: T }, H, q, function (x, y, z) { return [(x * R + c[0] - o[0]) * k, (y * R + c[1] - o[1]) * k, (z * R + c[2] - o[2]) * k]; }, [0xffffff], m0).geometry; }; H.parti.forEach(function (q) { Q[q.nome] = q; });
+      var g0 = fa(Q.chiusa, [0, 0, 0]), g1 = fa(Q.aperta, [0, 0, 0]); g0.morphAttributes.position = [g1.attributes.position]; g0.morphAttributes.normal = [g1.attributes.normal]; g0.computeBoundingSphere(); g0.boundingSphere.radius *= 1.4; return { geo: g0, substrato: fa(Q.substrato, H.centri[0]), prodotto: fa(Q.prodotto, H.centri[1]), centri: H.centri.map(function (p) { return p.map(function (x) { return x * k; }); }) };
     });
   };
 

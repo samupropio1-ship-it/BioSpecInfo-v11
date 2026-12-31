@@ -3,11 +3,11 @@
 
 Uso:  python3 -I tools/genera-forme-vere.py cartella-dati models/vere nome…
       nome: dna, emoglobina, nucleosoma, anticorpo, atpsintasi, cas9,
-            coppie, forcina, ribosoma, canale, poro, lipidi, mitocondrio (v365; il mitocondrio è un modello, non una misura; lipidi vuole anche `rdkit`)
+            coppie, forcina, ribosoma, canale, poro, lipidi, mitocondrio, enzima, subunita-c (v365; il mitocondrio è un modello, non una misura; lipidi vuole anche `rdkit`)
       (serve `pip install numpy scipy scikit-image fast-simplification`)
 
 Dati da mettere nella cartella:
-  1bna.ent 4hhb.ent 1aoi.ent 1igt.ent 4oo8.ent 6n2y.cif 1zih.ent 1bl8.ent 7k00.cif 5a9q.cif     dal Protein Data Bank (www.ebi.ac.uk/pdbe/entry-files)
+  1bna.ent 4hhb.ent 1aoi.ent 1igt.ent 4oo8.ent 6n2y.cif 1zih.ent 1bl8.ent 7k00.cif 5a9q.cif 4ake.ent 1ake.ent     dal Protein Data Bank (www.ebi.ac.uk/pdbe/entry-files)
 
 Metodo. Proteine: superficie esclusa al solvente (Connolly), cioè il volume degli atomi con i raggi di Bondi gonfiato di 1,4 Å
 e ritirato della stessa misura, su una griglia di 0,5–0,8 Å; poi cubi in marcia, lisciatura di Taubin e semplificazione.
@@ -187,8 +187,9 @@ for w in sys.argv[3:]:
             if s=='O' or (s=='C' and 'O' in vic(j)): return 1
             return 0
         ty=[tipo(i) for i in range(len(el))]
+        lievi=[]
         for n,s in enumerate(sc):
-            at=[('ATOM','POP',str(ty[i]),1,'',el[i].upper(),*s[2][i]) for i in range(len(el))]; parti.append(parte(f'l{n}',at,{'0':0,'1':1,'2':2,'3':3},.4,1500,s1=1.5,s2=4.))
+            at=[('ATOM','POP',str(ty[i]),1,'',el[i].upper(),*s[2][i]) for i in range(len(el))]; parti.append(parte(f'l{n}',at,{'0':0,'1':1,'2':2,'3':3},.4,1500,s1=1.5,s2=4.)); lievi.append(parte(f'l{n}',at,{'0':0,'1':1,'2':2,'3':3},.5,440,s1=1.5,s2=4.))
         # disposizione: un reticolo esagonale con piccoli scarti; per ognuno il giro e la forma che urtano meno
        
         import subprocess; b=open(OUT+'canale.bin','rb').read(); l=struct.unpack('<I',b[4:8])[0]; h=json.loads(b[8:8+l]); V=[]; pp=8+l
@@ -207,7 +208,7 @@ for w in sys.argv[3:]:
                         k=int(rng.integers(len(sc))); an=rng.uniform(0,2*np.pi); dx,dy=rng.uniform(-1.1,1.1,2); dz=rng.uniform(-1.2,1.2); c_,s_=np.cos(an),np.sin(an); Y=heavy[k]@np.array([[c_,s_,0],[-s_,c_,0],[0,0,1]]); Y=Y+[x0+dx,y0+dy,dz-.4]; Y=Y*[1,f,f]; d,_=T.query(Y,distance_upper_bound=4.); co=np.clip(3.6-d,0,None).sum()
                         if best is None or co<best[0]: best=(co,k,an,x0+dx,y0+dy,dz-.4,Y)
                     occ.append(best[6]); messi.append([best[1],f]+[round(float(v),3) for v in best[2:6]])
-        print(len(messi),'lipidi; fosfati a',np.mean([sc[m[0]][2][ip,2]+m[5] for m in messi])); scrivi(w,parti,dict(posti=messi,area=64))
+        print(len(messi),'lipidi; fosfati a',np.mean([sc[m[0]][2][ip,2]+m[5] for m in messi])); scrivi(w,parti,dict(posti=messi,area=64)); scrivi('lipidi-lievi',lievi)
 
     if w=='mitocondrio':
         # modello in nanometri: membrana esterna, membrana interna, creste a lamella unite al bordo da giunzioni strette; metà davanti tolta
@@ -248,3 +249,21 @@ for w in sys.argv[3:]:
             if len(presi)>=1500: break
         pos=np.array(presi)*h+np.array([a[0] for a in ax]); mat=np.argwhere((dl>iS+22)&corpo&(taglio<-14)&(dc>60)); mat=mat[rng.choice(len(mat),min(260,len(mat)),replace=False)]*h+np.array([a[0] for a in ax]); print(len(pos),'ATP sintasi',len(mat),'ribosomi')
         scrivi(w,[P1,P2],dict(sintasi=[[round(float(v),1) for v in p] for p in pos],ribosomi=[[round(float(v),1) for v in p] for p in mat],unita='nm'))
+
+    if w=='subunita-c':
+        a=[q for q in cif('6n2y.cif') if q[0]=='ATOM']; al=cif('6n2y.cif'); R1=[q for q in a if q[2]=='c1']; L=open(S+'6n2y.cif',encoding='latin1').read().split('\n'); H=[l.split('.')[1].strip() for l in L if l.startswith('_atom_site.')]; g=[dict(zip(H,l.split())) for l in L if l[:4]=='ATOM']; g=[x for x in g if x['auth_asym_id']=='c1' and x['label_comp_id']=='GLU' and x['label_atom_id']=='CD']
+        c=np.array([q[6:9] for q in a if q[2][0]=='c' and q[2]!='c']); o=c.mean(0); z=[np.array([float(x['Cartn_'+k]) for k in 'xyz']) for x in g]; print([(x['auth_seq_id'],np.round(v-o,1)) for x,v in zip(g,z)]); m=min(z,key=lambda v:abs((v-o)@np.linalg.svd(np.array([c.reshape(10,-1,3)[i].mean(0) for i in range(10)])-o)[2][2])); scrivi(w,[parte('c',R1,{'c1':0},.6,3600)],dict(glu=[round(float(v),2) for v in m]))
+    if w=='enzima':
+        # adenilato chinasi di E. coli: la superficie della forma aperta (4AKE), dove i domini non si toccano, e gli stessi vertici portati nella forma chiusa (1AKE)
+        ch=[q for q in pdb('1ake.ent') if q[2]=='A']; li=[q for q in ch if q[1]=='AP5']; ch=[q for q in ch if q[0]=='ATOM']; ap=[q for q in pdb('4ake.ent') if q[2]=='A' and q[0]=='ATOM']; ia={(q[3],q[4]):np.array(q[6:9]) for q in ap}
+        core=[i for i in range(1,215) if i<30 or 67<i<118 or i>160]; ic={(q[3],q[4]):np.array(q[6:9]) for q in ch}; k=[(i,'CA') for i in core if (i,'CA') in ia and (i,'CA') in ic]; P=np.array([ia[x] for x in k]); Q=np.array([ic[x] for x in k]); p,q_=P.mean(0),Q.mean(0); u,_,vt=np.linalg.svd((P-p).T@(Q-q_)); D=np.diag([1,1,np.sign(np.linalg.det(vt.T@u.T))]); M=vt.T@D@u.T; ia={x:M@(v-p)+q_ for x,v in ia.items()}
+        print('nucleo, scarto quadratico medio %.2f A'%np.sqrt(((np.array([ia[x] for x in k])-Q)**2).sum(1).mean()))
+        X=np.array([q[6:9] for q in ch]); dl=np.array([ia.get((q[3],q[4]),np.array(q[6:9])*np.nan)-np.array(q[6:9]) for q in ch]); ok=~np.isnan(dl[:,0]); print('atomi ritrovati',ok.sum(),'su',len(ok),'spostamento massimo %.1f A'%np.linalg.norm(dl[ok],axis=1).max()); apr=[q[:6]+tuple(np.array(q[6:9])+d_) for q,d_,o_ in zip(ch,dl,ok) if o_]; dl=-dl; A=parte('aperta',apr,{'A':0},.55,11000); T=cKDTree(X[ok]-dl[ok]); d,i=T.query(A['v'],12); w_=np.exp(-(d/2.6)**2)+1e-9; mv=(dl[ok][i]*w_[...,None]).sum(1)/w_.sum(1)[:,None]
+        # assi: il sito nell'origine, l'apertura verso +z, i due domini mobili lungo x
+        nome=lambda q:q[4]; print('ligando',len(li),sorted(nome(q) for q in li)); L=np.array([q[6:9] for q in li]); c=L.mean(0)
+        lid=np.mean([ic[i,'CA'] for i in range(122,160)],0); nmp=np.mean([ic[i,'CA'] for i in range(30,60)],0); z=c-X.mean(0); z/=np.linalg.norm(z); x=lid-nmp; x-=x@z*z; x/=np.linalg.norm(x); G=np.array([x,np.cross(z,x),z]); f=lambda v:(v-c)@G.T
+        # due meta' del ligando: adenosina con tre fosfati (substrato) e con due (prodotto)
+        LA=np.array([q[6:9] for q in li]); nm=[nome(q) for q in li]; A1=[q for q in li if q[4][-1] in 'AF' and q[4][0] in 'NCO' and q[4]!='O3A' or q[4] in('PA','O1A','O2A','O3A','PB','O1B','O2B','O3B')]; A2=A1+[q for q in li if q[4] in('PG','O1G','O2G','O3G')]
+        out=[]; A['v']=f(A['v']); ap_=dict(A); ap_['nome']='chiusa'; ap_['v']=A['v']+mv@G.T; out=[A,ap_]
+        for n,g in(('substrato',A2),('prodotto',A1)): b=parte(n,g,{'A':0},.35,900,s1=1.2,s2=3.); m=np.array([q[6:9] for q in g]).mean(0); b['v']=f(b['v']); out.append(b); print(n,len(g),f(m))
+        scrivi(w,out,dict(centri=[[round(float(v),2) for v in f(np.array([q[6:9] for q in g]).mean(0))] for g in(A2,A1)]))

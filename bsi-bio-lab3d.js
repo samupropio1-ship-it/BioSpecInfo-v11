@@ -119,7 +119,7 @@
     var com = F.el('div', { 'class': 'bsiBL-com', role: 'toolbar', 'aria-label': t('Aggiunte nella camera dell\'ossigrafo', 'Additions to the oxygraph chamber') }), regola = F.el('div', { 'class': 'bsiBL-com' }), spiega = F.el('div', { 'class': 'bsiBL-box', 'aria-live': 'polite' });
     var leg = F.el('div', { 'class': 'bsiBL-leg', html: '<span><i style="background:#ffd43b"></i>β in L: lega ADP + Pᵢ</span><span><i style="background:#ff6b6b"></i>β in T: forma ATP</span><span><i style="background:#51cf66"></i>β in O: rilascia ATP</span><span><i style="background:#ff4d8d"></i>H⁺</span><span><i style="background:#3fd0c0"></i>' + t('anello c (rotore)', 'c ring (rotor)') + '</span><span><i style="background:#ff9f43"></i>' + t('subunità a e braccio (statore)', 'a subunit and stalk (stator)') + '</span>' });
     [palco, conti, vista, com, regola, spiega, leg].forEach(function (e) { cont.appendChild(e); });
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Struttura SCHEMATICA in scala approssimata (anello c₈ dei mammiferi, Watt 2010; ATP sintasi umana PDB 8H9T). La rotazione è RALLENTATA (quella vera arriva a ~100 giri/s) e continua (quella vera procede a scatti di 120°, divisi in 80° + 40°). L\'ossigrafo è un MODELLO qualitativo: i numeri sono INDICATIVI, il comportamento (stati 2, 3, 4, oligomicina, disaccoppiante, cianuro) è quello degli esperimenti. I contatori vengono dall\'angolo del rotore: 8 H⁺ e 3 ATP per giro.', 'SCHEMATIC structure at approximate scale (mammalian c₈ ring, Watt 2010; human ATP synthase PDB 8H9T). Rotation is SLOWED DOWN (the real one reaches ~100 turns/s) and continuous (the real one moves in 120° steps, split 80° + 40°). The oxygraph is a qualitative MODEL: numbers are INDICATIVE, the behaviour (states 2, 3, 4, oligomycin, uncoupler, cyanide) matches experiments. Counters come from the rotor angle: 8 H⁺ and 3 ATP per turn.') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('La proteina è quella misurata del batterio Bacillus PS3 (PDB 6N2Y, criomicroscopia, 3 Å), che ha un anello di dieci subunità c; per otto o quindici (mammiferi: c₈, Watt 2010) la stessa subunità è ripetuta su un cerchio in proporzione. L\'attacco del braccio e i dettagli umani (PDB 8H9T) sono diversi; i lipidi sono un modello. La rotazione è RALLENTATA (quella vera arriva a ~100 giri/s) e continua (quella vera procede a scatti di 120°, divisi in 80° + 40°). L\'ossigrafo è un MODELLO qualitativo: i numeri sono INDICATIVI, il comportamento (stati 2, 3, 4, oligomicina, disaccoppiante, cianuro) è quello degli esperimenti. I contatori vengono dall\'angolo del rotore: 8 H⁺ e 3 ATP per giro.', 'The protein is the measured one from the bacterium Bacillus PS3 (PDB 6N2Y, cryo-EM, 3 Å), whose ring has ten c subunits; for eight or fifteen (mammals: c₈, Watt 2010) the same subunit is repeated on a circle scaled in proportion. The stalk attachment and human details (PDB 8H9T) differ; the lipids are a model. Rotation is SLOWED DOWN (the real one reaches ~100 turns/s) and continuous (the real one moves in 120° steps, split 80° + 40°). The oxygraph is a qualitative MODEL: numbers are INDICATIVE, the behaviour (states 2, 3, 4, oligomycin, uncoupler, cyanide) matches experiments. Counters come from the rotor angle: 8 H⁺ and 3 ATP per turn.') }));
     var api = { pronto: false }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) { S.pulisci(); } if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -151,8 +151,9 @@
           var hp = new T.Mesh(new T.SphereGeometry(0.11, 12, 10), new T.MeshBasicMaterial({ color: '#ff4d8d' })); hp.position.copy(glu.position); hp.position.multiplyScalar(1.09); hp.visible = false; anello.add(hp);
           siti.push({ a: a, hp: hp, carico: false });
         }
-        api.R = R;
+        api.R = R; if (VERA) VERA.anello(c);
       }
+      var VERA = null, finti = [];
       costruisciAnello(s.c);
       var gamma = new T.Group(); rotore.add(gamma);
       [0, PI].forEach(function (f0) { var pts = []; for (var k = 0; k <= 60; k++) { var z = 0.72 + k / 60 * 2.95, a = f0 + k / 60 * PI * 2.2; pts.push(new T.Vector3(0.13 * Math.cos(a), 0.13 * Math.sin(a), z)); } gamma.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, 0.11, 10, false), mat('#c77dff', { r: 0.3, ei: 0.25 }))); });
@@ -194,8 +195,29 @@
       var segnoOligo = testi.sprite('⛔ ' + t('oligomicina', 'oligomycin'), '#ff8787', 0.36); segnoOligo.position.set(1.15, -0.9, 0.2); segnoOligo.visible = false; rig.add(segnoOligo);
       var segnoDNP = testi.sprite('DNP / UCP1 ↑', '#ffc078', 0.36); segnoDNP.position.set(-3.6, -2.2, 0.0); segnoDNP.visible = false; rig.add(segnoDNP);
       var segnoCN = testi.sprite('CN⁻: ' + t('catena ferma, nessun H⁺ pompato', 'chain stopped, no H⁺ pumped'), '#adb5bd', 0.32); segnoCN.position.set(-1, 3.4, -2.6); segnoCN.visible = false; rig.add(segnoCN);
+      /* v365 · la macchina misurata (Bacillus PS3, PDB 6N2Y) prende il posto dei solidi disegnati; se il file non arriva restano quelli */
+      var VE = g.BSISpectraVere, SV = g.BSIStruttureVere;
+      if (VE && SV) {
+        finti = [].concat(membrana.children, gamma.children, statore.children.filter(function (o) { return !(o.material && o.material.transparent); }), betas.map(function (b) { return b.m; }), testa.children.filter(function (o) { return o.isMesh && o.scale.x > 0.5 && o.geometry.type === 'SphereGeometry' && o !== betas[0].adp && !betas.some(function (b) { return b.adp === o || b.pi === o || b.atp === o; }); })); finti.forEach(function (o) { o.visible = false; }); anello.visible = false;
+        Promise.all([VE.carica('atpsintasi'), VE.carica('subunita-c')]).then(function (W) {
+          if (!vivo) return; var H = W[0], C = W[1], KA = 0.032, MO = VE.motore(T, H, KA), P = MO.parti, pos = P.statore.geometry.attributes.position, sx = 0, sy = 0, i;
+          for (i = 0; i < pos.count; i += 3) if (Math.abs(pos.getZ(i)) < 0.5) { sx += pos.getX(i); sy += pos.getY(i); } var rho = -Math.atan2(sy, sx);   /* la subunità a verso +x, dove stanno i semicanali */
+          function pezzo(o, gr, tag) { gr.add(o); o.rotation.z = rho; if (tag) { o.material = o.material.clone(); o.material.userData.materia = 'proteina'; o.material.side = T.DoubleSide; tagliabili.push(o.material); } }
+          pezzo(P.albero, gamma, false); pezzo(P.statore, statore, true); pezzo(P.teste, testa, true); P.anello.visible = false;
+          /* l'anello c: dieci subunità misurate; per gli altri organismi la stessa subunità ripetuta su un raggio in proporzione */
+          var Rc = C.raggio, cc = C.centro, uno = VE.maglia({ T: T }, C, C.parti[0], function (x, y, z) { return MO.porta(x * Rc + cc[0], y * Rc + cc[1], z * Rc + cc[2]); }, [0x7fb3a8], VE.materia({ T: T }, 'proteina')), glu = MO.porta(C.glu[0], C.glu[1], C.glu[2]), aG = Math.atan2(glu[1], glu[0]), rG = Math.hypot(glu[0], glu[1]), vero_ = new T.Group(), tin = [0x7fb3a8, 0x9cc4b4]; uno.geometry.rotateZ(-aG); anello.parent.add(vero_);
+          VERA = { MO: MO, vero: vero_, anello: function (c) {
+            while (vero_.children.length) vero_.children.pop(); var d = (Math.sin(PI / 10) / Math.sin(PI / c) - 1) * rG * 0.82;
+            for (var j = 0; j < c; j++) { var a = j * 2 * PI / c, m = new T.Mesh(uno.geometry, uno.material); m.rotation.z = a; m.position.set(d * Math.cos(a), d * Math.sin(a), 0); vero_.add(m); var x = siti[j]; x.hp.position.set((rG + d + 0.13) * Math.cos(a), (rG + d + 0.13) * Math.sin(a), glu[2]); } api.R = rG + d - 0.2; } };
+          anello.visible = true; anello.children.forEach(function (o) { if (!siti.some(function (x) { return x.hp === o; })) o.visible = false; }); VERA.anello(s.c);
+          /* ogni sito catalitico va sulla β vera più vicina, nello stesso ordine di rotazione */
+          var libere = [0, 1, 2]; betas.forEach(function (b) { var ang = (60 + 120 * b.i) * PI / 180, me = libere.slice().sort(function (p, q) { var f = function (k) { var d = Math.abs((PI / 2 + k * 2 * PI / 3 + rho - ang) % (2 * PI)); return Math.min(d, 2 * PI - d); }; return f(p) - f(q); })[0]; libere.splice(libere.indexOf(me), 1); b.posto = me; var a = PI / 2 + me * 2 * PI / 3 + rho; [b.adp, b.pi, b.atp].forEach(function (o) { o.position.x = 0.85 * Math.cos(a); o.position.y = 0.85 * Math.sin(a); }); b.et.position.set(1.75 * Math.cos(a), 1.75 * Math.sin(a), 4.1); });
+          VERA.tinge = function () { var bs = betas.map(function (b) { return b.st || 'L'; }).join(''); if (bs === VERA.stati) return; VERA.stati = bs; var tre = []; betas.forEach(function (b) { tre[b.posto] = { L: 0xd9b24a, T: 0xc4554d, O: 0x5fa36a }[b.st || 'L']; }); MO.colora(tre); }; VERA.tinge(); S.sporca = true; if (S._real) S._real.eta = -1e9; S.avvia();
+          var ml = VE.materia({ T: T }, 'proteina'); ml.side = T.DoubleSide; tagliabili.push(ml); return SV.strato(T, KA, MO.tutto.children.length ? MO.tutto : rig, 92, false, ml).then(function (m) { if (!vivo) return; membrana.add(m); VERA.lipidi = m.userData.lipidi; tagliato = null; S.sporca = true; S.avvia(); });
+        }).catch(function (e) { if (VERA) return; finti.forEach(function (o) { o.visible = true; }); anello.visible = true; if (g.console) console.warn('ATP sintasi misurata:', e.message); });
+      }
       /* inquadratura */
-      S.inquadra(distanza(S, 5.4), 1.15, 1.2); S.vista.bersaglio.set(0, 0, 0.5);
+      S.inquadra(distanza(S, 5.4), 1.15, 1.2); S.vista.bersaglio.set(0, 0, SV ? 1.15 : 0.5);
       var vel = 4, vistaV = { taglio: 0, esplosa: 0 }, obiettivo = { taglio: 0, esplosa: 0 }, etichetteOn = true, ultimoATP = 0, ultimoUI = -1, accTraccia = 0, accPerdita = 0;
       /* comandi della vista */
       function tasto(barra, tx, f, aria) { var b = F.el('button', { type: 'button', testo: tx, 'aria-label': aria || tx, onclick: function () { f(b); S.avvia(); } }); barra.appendChild(b); return b; }
@@ -261,6 +283,7 @@
         var th = s.angolo; rotore.rotation.z = th;
         /* le tre β: L → T → O, e un ATP che esce a ogni 120° */
         betas.forEach(function (b) { var st = B().statoBeta(th, b.i); if (st !== b.st) { b.st = st; b.m.material.color.set(COL_BETA[st]); b.m.material.emissive.set(COL_BETA[st]); testi.cambia(b.et, st, COL_BETA[st]); } b.adp.visible = st === 'L'; b.pi.visible = st === 'L'; b.atp.visible = st === 'T'; });
+        if (VERA) VERA.tinge();
         var R0 = B().rotore(th, s.c);
         if (R0.atp > ultimoATP) {
           for (var na = ultimoATP; na < R0.atp && na < ultimoATP + 3; na++) { var bo = betas.filter(function (b) { return b.st === 'O'; })[0] || betas[0], p0 = [bo.atp.position.x, bo.atp.position.y, bo.atp.position.z], dir = [p0[0] * 2.4, p0[1] * 2.4, 5.6];
@@ -297,7 +320,7 @@
         vistaV.taglio += (obiettivo.taglio - vistaV.taglio) * Math.min(1, dt * 5); vistaV.esplosa += (obiettivo.esplosa - vistaV.esplosa) * Math.min(1, dt * 4);
         var cx = Math.cos(S.vista.th), cy = Math.sin(S.vista.th); taglio.normal.set(-cx, -cy, 0); taglio.constant = 0.02 + (1 - vistaV.taglio) * 20;
         var conTaglio = vistaV.taglio > 0.01; if (conTaglio !== tagliato) { tagliato = conTaglio; tagliabili.forEach(function (m) { m.clippingPlanes = conTaglio ? piani : null; m.needsUpdate = true; }); }
-        var e = ss(vistaV.esplosa); testa.position.z = 2.1 * e; statore.position.set(1.7 * e, 0, 0.5 * e); membrana.position.z = -0.9 * e; matTeste.opacity = 1 - 0.55 * e; matTeste.transparent = e > 0.01; anello.position.z = -0.35 * e;
+        var e = ss(vistaV.esplosa); testa.position.z = 2.1 * e; statore.position.set(1.7 * e, 0, 0.5 * e); membrana.position.z = -0.9 * e; matTeste.opacity = 1 - 0.55 * e; matTeste.transparent = e > 0.01; anello.position.z = -0.35 * e; if (VERA) VERA.vero.position.z = -0.35 * e;
         etich.visible = etichetteOn;
         var kUI = Math.round(s.t * 8); if (kUI !== ultimoUI) {
           ultimoUI = kUI; ossigrafo();
@@ -333,7 +356,7 @@
     var palco = F.el('div', { 'class': 'bsiBL-palco' }), conti = F.el('div', { 'class': 'bsiBL-cont', 'aria-live': 'polite' }), c1 = F.el('div', { 'class': 'bsiBL-com' }), c2 = F.el('div', { 'class': 'bsiBL-com' }), c3 = F.el('div', { 'class': 'bsiBL-com', role: 'toolbar', 'aria-label': t('Grafico', 'Chart') }), spiega = F.el('div', { 'class': 'bsiBL-box', 'aria-live': 'polite' });
     var leg = F.el('div', { 'class': 'bsiBL-leg', html: '<span><i style="background:#ffd43b"></i>' + t('substrato S', 'substrate S') + '</span><span><i style="background:#51cf66"></i>' + t('prodotto P', 'product P') + '</span><span><i style="background:#ff6b6b"></i>' + t('inibitore I', 'inhibitor I') + '</span><span><i style="background:#748ffc"></i>' + t('enzima aperto', 'open enzyme') + '</span><span><i style="background:#22b8cf"></i>' + t('enzima chiuso sul substrato (adattamento indotto)', 'enzyme closed on substrate (induced fit)') + '</span>' });
     [palco, conti, c1, c2, c3, spiega, leg].forEach(function (e) { cont.appendChild(e); });
-    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('Enzimi SCHEMATICI (due lobi con una cerniera, come l\'esochinasi). La frazione di enzimi in E, ES, EI, ESI segue l\'equilibrio rapido (MODELLO), quindi la velocità misurata contando i prodotti torna con la formula: le due cifre sotto lo mostrano. Velocità di catalisi RALLENTATA per vederla.', 'SCHEMATIC enzymes (two hinged lobes, like hexokinase). The fraction of enzymes in E, ES, EI, ESI follows rapid equilibrium (MODEL), so the rate measured by counting products matches the formula: the two numbers below show it. Catalysis SLOWED DOWN to be visible.') }));
+    cont.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Onestà', 'Honesty') + '</b> · ' + t('La forma è quella misurata dell\'adenilato chinasi di E. coli, aperta (PDB 4AKE) e chiusa sul substrato (PDB 1AKE), uguale per tutti gli enzimi dell\'elenco; i passaggi intermedi sono interpolati, il sito allosterico è messo da noi (<a href="https://doi.org/10.1016/S0969-2126(96)00018-4" target="_blank" rel="noopener">Müller et al., Structure 4, 147, 1996</a>). La frazione di enzimi in E, ES, EI, ESI segue l\'equilibrio rapido (MODELLO), quindi la velocità misurata contando i prodotti torna con la formula: le due cifre sotto lo mostrano. Velocità di catalisi RALLENTATA per vederla.', 'The shape is the measured one of E. coli adenylate kinase, open (PDB 4AKE) and closed on the substrate (PDB 1AKE), the same for every enzyme in the list; the steps in between are interpolated and the allosteric site is our choice (<a href="https://doi.org/10.1016/S0969-2126(96)00018-4" target="_blank" rel="noopener">Müller et al., Structure 4, 147, 1996</a>). The fraction of enzymes in E, ES, EI, ESI follows rapid equilibrium (MODEL), so the rate measured by counting products matches the formula: the two numbers below show it. Catalysis SLOWED DOWN to be visible.') }));
     var api = { pronto: false }, vivo = true, S = null, testi = null; api.distruggi = function () { vivo = false; if (S) S.pulisci(); if (testi) testi.distruggi(); }; cont._bl = api;
     var L3 = g.BSILab3D; if (!L3 || !B()) { palco.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return api; }
     L3.stile();
@@ -356,8 +379,17 @@
         var cern = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.7, 12), new T.MeshStandardMaterial({ color: '#5c7cfa', roughness: 0.6 })); cern.rotation.x = PI / 2; cern.position.set(0, 0, -0.7); gE.add(cern);
         var allo = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), new T.MeshStandardMaterial({ color: '#364fc7', roughness: 0.5 })); allo.position.set(0, -0.62, -0.25); gE.add(allo);
         var sito = new T.Mesh(geoP, matS), sitoI = new T.Mesh(geoI, matI), alloI = new T.Mesh(geoI, matI); sito.position.set(0, 0, 0.55); sitoI.position.set(0, 0, 0.55); alloI.position.set(0, -0.86, -0.25); sito.visible = sitoI.visible = alloI.visible = false; gE.add(sito); gE.add(sitoI); gE.add(alloI);
-        enzimi.push({ g: gE, pA: pA, pB: pB, mA: mA, mB: mB, sito: sito, sitoI: sitoI, alloI: alloI, st: 'E', timer: Math.random() * 0.6, ap: 0.4 });
+        enzimi.push({ g: gE, pA: pA, pB: pB, mA: mA, mB: mB, allo: allo, disegno: [lA, lB, cern, allo], sito: sito, sitoI: sitoI, alloI: alloI, st: 'E', timer: Math.random() * 0.6, ap: 0.4 });
       }
+      /* v365 · due lobi disegnati → la superficie misurata di un enzima che si chiude davvero: adenilato chinasi, da 4AKE (aperta) a 1AKE (chiusa) */
+      var SV = g.BSIStruttureVere, MOL = null;
+      if (SV) { enzimi.forEach(function (z) { z.disegno.forEach(function (o) { o.visible = false; }); });
+        SV.enzima(T, 0.045).then(function (E) {
+          if (!vivo) return; MOL = E; var P = E.geo.attributes.position, basso = 0, i; for (i = 1; i < P.count; i++) if (-P.getY(i) - 0.5 * P.getZ(i) > -P.getY(basso) - 0.5 * P.getZ(basso)) basso = i;
+          matS.color.set('#d9b24a'); matP.color.set('#5fa36a'); matI.color.set('#c4554d'); [matS, matP, matI].forEach(function (m) { m.emissiveIntensity = 0.06; m.vertexColors = true; m.needsUpdate = true; });
+          enzimi.forEach(function (z) { var m = new T.MeshPhysicalMaterial({ vertexColors: true, morphTargets: true, morphNormals: true, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.45 }); m.userData.materia = 'proteina'; z.mesh = new T.Mesh(E.geo, m); z.mesh.updateMorphTargets(); z.g.add(z.mesh); z.sito.geometry = E.substrato; z.sitoI.geometry = E.substrato; z.alloI.geometry = E.prodotto; z.sito.position.fromArray(E.centri[0]); z.sitoI.position.fromArray(E.centri[0]); z.alloI.position.set(P.getX(basso), P.getY(basso) - 0.12, P.getZ(basso) - 0.05); });
+          liberiS.forEach(function (m) { m.geometry = E.substrato; m.rotation.set(m.userData.f, 2 * m.userData.f, 0); }); liberiI.forEach(function (m) { m.geometry = E.substrato; }); S.sporca = true; if (S._real) S._real.eta = -1e9; S.avvia();
+        }).catch(function (e) { enzimi.forEach(function (z) { z.disegno.forEach(function (o) { o.visible = true; }); }); if (g.console) console.warn('enzima misurato:', e.message); }); }
       /* particelle libere */
       function nube(n, geo, matx) { var a = []; for (var i = 0; i < n; i++) { var m = new T.Mesh(geo, matx), r = 4 + Math.random() * 2.2, an = Math.random() * 2 * PI; m.userData = { x: r * Math.cos(an), y: r * Math.sin(an), z: (Math.random() - 0.5) * 3, f: Math.random() * 10 }; m.visible = false; radice.add(m); a.push(m); } return a; }
       var liberiS = nube(40, geoP, matS), liberiI = nube(24, geoI, matI), volanti = [];
@@ -442,10 +474,11 @@
               z.st = nuovo;
             }
           }
-          if (z.st === 'ES' && Math.random() < KV * dt) { nProd++; finestra.push(orologio); var s0 = posMondo(z.sito); vola(new T.Mesh(geoP, matP), s0, [s0[0] * 2.3, s0[1] * 2.3, s0[2] + 2.2], 1.1, true); /* il prodotto esce e un nuovo substrato entra: la frazione di ES resta quella dell'equilibrio */ }
+          if (z.st === 'ES' && Math.random() < KV * dt) { nProd++; finestra.push(orologio); var s0 = posMondo(z.sito); vola(new T.Mesh(MOL ? MOL.prodotto : geoP, matP), s0, [s0[0] * 2.3, s0[1] * 2.3, s0[2] + 2.2], 1.1, true); /* il prodotto esce e un nuovo substrato entra: la frazione di ES resta quella dell'equilibrio */ }
           var chiuso = z.st === 'ES' || z.st === 'ESI', bersaglio = chiuso ? 0.03 : 0.38; z.ap += (bersaglio - z.ap) * Math.min(1, dt * 7);
+          if (z.mesh) z.mesh.morphTargetInfluences[0] = cl((z.ap - 0.03) / 0.35, 0, 1);
           z.pA.rotation.y = -z.ap; z.pB.rotation.y = z.ap;
-          var col = o.tipo === 'allosterico' ? (o.effettore < 1 ? '#40c057' : o.effettore > 1 ? '#4263eb' : chiuso ? '#22b8cf' : '#748ffc') : chiuso ? '#22b8cf' : '#748ffc'; z.mA.color.set(col); z.mB.color.set(col); z.mA.emissive.set(col); z.mB.emissive.set(col);
+          var col = o.tipo === 'allosterico' ? (o.effettore < 1 ? '#40c057' : o.effettore > 1 ? '#4263eb' : chiuso ? '#22b8cf' : '#748ffc') : chiuso ? '#22b8cf' : '#748ffc'; if (z.mesh) z.mesh.material.color.set({ '#40c057': '#7dbb8e', '#4263eb': '#6f86c9', '#22b8cf': '#6fb0b8', '#748ffc': '#a3aed6' }[col]); z.mA.color.set(col); z.mB.color.set(col); z.mA.emissive.set(col); z.mB.emissive.set(col);
           z.sito.visible = chiuso; z.sitoI.visible = z.st === 'EI'; z.alloI.visible = z.st === 'ESI' || (z.st === 'EI' && (o.tipo === 'noncompetitivo' || o.tipo === 'misto'));
           if (z.st === 'EI' && (o.tipo === 'noncompetitivo' || o.tipo === 'misto')) z.sitoI.visible = false;
         });
