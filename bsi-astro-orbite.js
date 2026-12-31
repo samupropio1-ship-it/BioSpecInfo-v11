@@ -264,7 +264,7 @@
     if (A) {
       sfera = new T.Mesh(A.geoSfera(T, 64), A.materiale(T, 'terra', 0x3a6ea8, { ruvido: 0.75 })); sfera.scale.setScalar(R); g.add(sfera);
       if (conNubi) { var nb = new T.Mesh(A.geoSfera(T, 48), A.materiale(T, 'nubi', 0xffffff, { trasparente: true })); nb.scale.setScalar(R * 1.012); sfera.add(nb); nb.scale.setScalar(1.012); }
-      g.add(A.atmosfera(T, R * 1.05, 0x5fa8ff, 0.9));
+      g.add(A.atmosfera(T, R * 1.05, 0x5fa8ff, 0.9, 'terra', R));
     } else { sfera = new T.Mesh(new T.SphereGeometry(R, 48, 32), new T.MeshStandardMaterial({ color: 0x3a6ea8, roughness: 0.7 })); g.add(sfera); }
     g.userData.sfera = sfera; return g;
   }

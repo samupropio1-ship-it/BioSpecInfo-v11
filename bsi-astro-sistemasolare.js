@@ -574,8 +574,12 @@
     q.fillStyle = 'rgba(' + Math.round(col.r * 255) + ',' + Math.round(col.g * 255) + ',' + Math.round(col.b * 255) + ',' + (alfa == null ? 1 : alfa) + ')'; q.fillRect(0, 0, 4, 4);
     return new T.CanvasTexture(c);
   }
+  /* v364: i mondi veri (bsi-mondi-veri.js); senza quel modulo si torna alle mappe dipinte */
+  function MV() { return globale.BSIMondi; }
   function materiale(T, nome, colore, opz) {
     opz = opz || {};
+    if (MV() && MV().ha(nome)) return MV().materiale(T, nome, colore, function (n, fn) { if (PITTORI[n]) tessitura(n, fn); });
+    if (MV() && nome === 'nubi') return new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, visible: false });   /* le nubi sono già nella luce della Terra */
     var m = new T.MeshStandardMaterial({ color: 0xffffff, roughness: opz.ruvido != null ? opz.ruvido : 0.85, metalness: 0, transparent: !!opz.trasparente, depthWrite: !opz.trasparente });
     m.map = segnaposto(T, colore, opz.trasparente ? 0 : 1);
     if (nome) tessitura(nome, function (c) { var tx = m.map; tx.image = c; tx.anisotropy = 4; tx.needsUpdate = true; });
@@ -597,6 +601,7 @@
   }
   /* il Sole: superficie granulare in uno shader (rumore 3D animato, oscuramento al bordo) */
   function sole3D(T, r) {
+    if (MV()) return MV().stella(T, r, {});
     var g = new T.Group();
     var mat = new T.ShaderMaterial({
       uniforms: { uT: { value: 0 } },
@@ -640,7 +645,8 @@
     return new T.Points(geo, new T.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
   }
   /* alone atmosferico (fresnel, additivo) */
-  function atmosfera(T, r, colore, forza) {
+  function atmosfera(T, r, colore, forza, nome, R) {
+    if (MV() && nome && MV().ARIE[nome]) return MV().atmosfera(T, nome, R || r / 1.06);
     var m = new T.ShaderMaterial({
       uniforms: { uC: { value: new T.Color(colore) }, uF: { value: forza || 1 } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
@@ -685,19 +691,20 @@
 
   /* un pianeta: gruppo «asse» orientato sul polo, con il corpo che ruota e gli eventuali anelli */
   function pianeta3D(T, nome, R, colore) {
-    var asse = new T.Group(), corpo = new T.Mesh(geoSfera(T, nome === 'giove' || nome === 'saturno' || nome === 'terra' ? 64 : 40), materiale(T, nome, colore));
+    var asse = new T.Group(), corpo = new T.Mesh(geoSfera(T, nome === 'giove' || nome === 'saturno' || nome === 'terra' ? 128 : 72), materiale(T, nome, colore));
     corpo.scale.setScalar(R); asse.add(corpo);
     if (nome === 'haumea') corpo.scale.set(R * 1.3, R * 1.0, R * 0.68);
     if (nome === 'giove' || nome === 'saturno') corpo.scale.z = R * (nome === 'giove' ? 0.935 : 0.902);
     if (nome === 'terra') {
       var nubi = new T.Mesh(geoSfera(T, 48), materiale(T, 'nubi', 0xffffff, { trasparente: true })); nubi.scale.setScalar(R * 1.012); asse.add(nubi); asse.userData.nubi = nubi;
-      asse.add(atmosfera(T, R * 1.06, 0x5fa8ff, 1.1));
+      asse.add(atmosfera(T, R * 1.06, 0x5fa8ff, 1.1, 'terra', R));
     }
-    if (nome === 'saturno') { var an = new T.Mesh(geoAnello(T, R * 74658 / 58232, R * 136775 / 58232), materialeAnello(T, 'anelliS')); asse.add(an); }
-    if (nome === 'urano') { var au = new T.Mesh(geoAnello(T, R * 1.64, R * 2.0), materialeAnello(T, 'anelliU', 0.7)); asse.add(au); asse.add(atmosfera(T, R * 1.05, 0x9ff0ff, 0.6)); }
-    if (nome === 'nettuno') asse.add(atmosfera(T, R * 1.05, 0x6b8cff, 0.7));
-    if (nome === 'venere') asse.add(atmosfera(T, R * 1.05, 0xffe0a0, 0.6));
-    if (nome === 'marte') asse.add(atmosfera(T, R * 1.03, 0xff9a70, 0.35));
+    if (nome === 'saturno' && MV()) asse.add(MV().anello(T, R));
+    else if (nome === 'saturno') { var an = new T.Mesh(geoAnello(T, R * 74658 / 58232, R * 136775 / 58232), materialeAnello(T, 'anelliS')); asse.add(an); }
+    if (nome === 'urano') { var au = new T.Mesh(geoAnello(T, R * 1.64, R * 2.0), materialeAnello(T, 'anelliU', 0.7)); asse.add(au); asse.add(atmosfera(T, R * 1.05, 0x9ff0ff, 0.6, 'urano', R)); }
+    if (nome === 'nettuno') asse.add(atmosfera(T, R * 1.05, 0x6b8cff, 0.7, 'nettuno', R));
+    if (nome === 'venere') asse.add(atmosfera(T, R * 1.05, 0xffe0a0, 0.6, 'venere', R));
+    if (nome === 'marte') asse.add(atmosfera(T, R * 1.03, 0xff9a70, 0.35, 'marte', R));
     var p = INDICE[nome] != null && CORPI[INDICE[nome]][7] !== 90 || nome === 'terra' ? polo(nome) : [0, 0, 1];
     asse.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(p[0], p[1], p[2]));
     asse.userData.corpo = corpo;
@@ -903,7 +910,7 @@
       terraG = new T.Group(); terraG.rotation.x = -EPS0; S.aggiungi(terraG);
       corpo = new T.Mesh(geoSfera(T, 72), materiale(T, 'terra', 0x3a6ea8, { ruvido: 0.75 })); corpo.scale.setScalar(R); terraG.add(corpo);
       nubi = new T.Mesh(geoSfera(T, 48), materiale(T, 'nubi', 0xffffff, { trasparente: true })); nubi.scale.setScalar(R * 1.012); terraG.add(nubi);
-      terraG.add(atmosfera(T, R * 1.06, 0x5fa8ff, 1.2));
+      terraG.add(atmosfera(T, R * 1.06, 0x5fa8ff, 1.2, 'terra', R));
       /* l'asse e l'equatore celeste */
       terraG.add(L3().linea(T, [[0, 0, -R * 1.6], [0, 0, R * 1.6]], 0x9fb1c6, 0.7));
       /* il piano dell'eclittica */
