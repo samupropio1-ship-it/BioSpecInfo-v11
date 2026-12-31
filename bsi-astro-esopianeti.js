@@ -214,6 +214,8 @@
   /* la stella: oscuramento al bordo e granulazione nello shader (μ = cos dell'angolo tra normale e vista) */
   function stella3D(T, raggio, Teff, u1, u2) {
     var c = coloreT(Teff), g = new T.Group();
+    /* v364: granuli, macchie e corona dal motore dei mondi; nel transito resta la legge di oscuramento al bordo scelta con i cursori */
+    if (u1 == null && globale.BSIMondi) { g = globale.BSIMondi.stella(T, raggio, { K: Teff }); var lu = new T.PointLight(new T.Color(c[0], c[1], c[2]), 1.6, 0, 1); g.add(lu); g.userData.luce = lu; g.userData.alone = g.userData.corona; return g; }
     var mat = new T.ShaderMaterial({
       uniforms: { uCol: { value: new T.Color(c[0], c[1], c[2]) }, uU1: { value: u1 == null ? 0.45 : u1 }, uU2: { value: u2 == null ? 0.2 : u2 }, uT: { value: 0 } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vP = position; vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
@@ -259,6 +261,8 @@
     return 'roccia';
   }
   function pianeta3D(T, r, tipo, seme) {
+    /* v364: rilievi, nubi e atmosfera calcolati in ogni punto (bsi-esomondi.js) */
+    if (globale.BSIEsoMondi) return globale.BSIEsoMondi.pianeta(T, r, tipo, seme);
     var tex = new T.CanvasTexture(tessituraPianeta(tipo, seme));
     var m = new T.Mesh(new T.SphereGeometry(r, 40, 28), new T.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0, emissive: tipo === 'lava' || tipo === 'caldo' ? 0x401000 : 0x000000 }));
     m.rotation.x = Math.PI / 2; return m;
@@ -291,7 +295,12 @@
     controlliTempo(pan, st);
     nota(pan, t('La <b>zona abitabile</b> è l’intervallo di distanze in cui un pianeta roccioso con atmosfera di CO₂-H₂O potrebbe avere acqua liquida in superficie. Qui il bordo interno è il flusso 1,1 S⊕ (oltre, l’effetto serra «galoppante» fa evaporare gli oceani) e quello esterno 0,36 S⊕ (massimo effetto serra: più lontano neanche tanta CO₂ basta), con S = L/d² in unità del flusso che riceve la Terra: d = √(L/S). Per il Sole: 0,95–1,67 UA. Kopparapu et al. (2013) fanno dipendere i flussi limite anche da T_eff, perché le stelle rosse emettono nel vicino infrarosso, assorbito meglio. La stella segue le relazioni di sequenza principale L ∝ M⁴ (M^2,3 sotto 0,43 M☉, M^3,5 sopra 2 M☉), R ∝ M^0,8 o M^0,57, T_eff = 5772 K·(L/R²)^¼. La temperatura di equilibrio T_eq = 278,6 K·L^¼(1 − A)^¼/√d è senza effetto serra: la Terra ha T_eq ≈ 255 K ma in superficie 288 K. Attorno alle nane M la zona abitabile è così vicina che il pianeta è probabilmente in rotazione sincrona (o in una risonanza spin–orbita) e spesso esposto ai brillamenti.', 'The <b>habitable zone</b> is the range of distances at which a rocky planet with a CO₂-H₂O atmosphere could have liquid surface water. Here the inner edge is the flux 1.1 S⊕ (beyond it a runaway greenhouse boils the oceans) and the outer edge 0.36 S⊕ (maximum greenhouse: farther away even lots of CO₂ is not enough), with S = L/d² in units of the flux received by Earth: d = √(L/S). For the Sun: 0.95–1.67 AU. Kopparapu et al. (2013) also make the limiting fluxes depend on T_eff, since red stars emit in the near infrared, which is absorbed better. The star follows the main-sequence relations L ∝ M⁴ (M^2.3 below 0.43 M☉, M^3.5 above 2 M☉), R ∝ M^0.8 or M^0.57, T_eff = 5772 K·(L/R²)^¼. The equilibrium temperature T_eq = 278.6 K·L^¼(1 − A)^¼/√d ignores the greenhouse effect: Earth has T_eq ≈ 255 K but 288 K at the surface. Around M dwarfs the habitable zone is so close that the planet is probably tidally locked (or in a spin–orbit resonance) and often exposed to flares.'));
     var cv = F.tela(destra, 0.42);
-    S.sc.add(fondoStelle(T, 2000, 900, 4));
+    S.sc.add(globale.BSIMondi && globale.BSIMondi.cielo ? globale.BSIMondi.cielo(T, 900, { forza: 0.35 }) : fondoStelle(T, 2000, 900, 4));
+    var bV = F.el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' }); pan.appendChild(bV);
+    F.bottone(bV, ['🔭 Avvicinati al pianeta', '🔭 Fly to the planet'], function () { st.vicino = 1; var a = Math.atan2(pl.position.y, pl.position.x); S.inquadra((pl.userData.R || 0.3) * 4.6, a + Math.PI - 0.75, 1.32); segui(); S.avvia(); });
+    F.bottone(bV, ['Tutto il sistema', 'Whole system'], function () { st.vicino = 0; segui(); S.vista.bersaglio.set(0, 0, 0); S.inquadra(17, -1.3, 0.85); S.avvia(); });
+    function segui() { S.radice.children.forEach(function (o) { if (o !== pl && o !== stl) o.visible = !st.vicino; }); if (st.vicino && pl) S.vista.bersaglio.copy(pl.position); }
+    nota(pan, '<i>' + t('L’aspetto del pianeta è un’ipotesi: raggio e temperatura scelgono il tipo di mondo, rilievi e nubi sono calcolati a caso. Nessun esopianeta è mai stato visto così da vicino.', 'The planet’s look is a hypothesis: radius and temperature choose the kind of world, relief and clouds are computed at random. No exoplanet has ever been seen this close.') + '</i>');
     var stl = null, pl = null, K = 1, sc = 1, s0 = null, zaGr = null;
     function costruisci() {
       S.pulisci();
@@ -307,7 +316,7 @@
       if (st.rif) [[0.723, 0.0068, t('Venere', 'Venus')], [1, 0.0167, t('Terra', 'Earth')], [1.524, 0.0934, t('Marte', 'Mars')]].forEach(function (o) { var d = o[0] * Math.sqrt(s0.L); if (d * sc > 11) return; var L = ellisse(T, d, o[1], 0x8494a8, 0.35); L.scale.set(sc, sc, sc); S.aggiungi(L); var e2 = L3().testo3d(T, o[2] + ' ×√L', '#8494a8', 0.3); e2.position.set(d * sc * 0.72, d * sc * 0.72, 0.2); S.aggiungi(e2); });
       var orb = ellisse(T, st.a * sc, st.e, 0xffd24a, 0.7); S.aggiungi(orb);
       var Teq = tEquilibrio(s0.L, st.a, st.A), tipo = tipoPianeta(st.Rp, Teq);
-      pl = pianeta3D(T, Math.max(0.12, Math.min(0.55, 0.11 * Math.sqrt(st.Rp))), tipo, 7); S.aggiungi(pl);
+      pl = pianeta3D(T, Math.max(0.12, Math.min(0.55, 0.11 * Math.sqrt(st.Rp))), tipo, 7); pl.userData.R = Math.max(0.12, Math.min(0.55, 0.11 * Math.sqrt(st.Rp))); S.aggiungi(pl);
       var Fp = flusso(s0.L, st.a), Fper = flusso(s0.L, st.a * (1 - st.e)), Fapo = flusso(s0.L, st.a * (1 + st.e)), dentro = st.a >= za.interno && st.a <= za.esterno;
       info.innerHTML = t('Stella ', 'Star ') + '<b>' + s0.classe + '</b>: L = ' + fmt(s0.L) + ' L☉, R = ' + fmt(s0.R) + ' R☉, T_eff = ' + Math.round(s0.T) + ' K<br>' + t('Zona abitabile: ', 'Habitable zone: ') + '<b>' + za.interno.toFixed(3) + '–' + za.esterno.toFixed(3) + ' UA</b><br>' + t('Pianeta: P = ', 'Planet: P = ') + (P < 0.1 ? (P * 365.25).toFixed(2) + t(' giorni', ' days') : P.toFixed(3) + t(' anni', ' yr')) + ', S = ' + fmt(Fp) + ' S⊕ (' + fmt(Fper) + '–' + fmt(Fapo) + '), T_eq = <b>' + Math.round(Teq) + ' K</b> → ' + ({ caldo: t('gioviano caldo', 'hot Jupiter'), gas: t('gigante gassoso', 'gas giant'), ghiaccio: t('sub-nettuniano', 'sub-Neptune'), lava: t('mondo di lava', 'lava world'), oceano: t('mondo temperato (acqua possibile)', 'temperate world (water possible)'), ghiacciato: t('mondo ghiacciato', 'frozen world'), roccia: t('roccioso caldo', 'hot rocky world') })[tipo] + (dentro ? t(' — nella zona abitabile', ' — inside the habitable zone') : '');
       S.didascalia.textContent = t('Sistema planetario attorno a una stella ', 'Planetary system around a ') + s0.classe + t(' con la zona abitabile', ' star with the habitable zone');
@@ -327,7 +336,7 @@
     S.ogniFotogramma(function (dt) {
       if (stl) stl.userData.mat.uniforms.uT.value += dt;
       if (st.pausa) return true;
-      st.fase = (st.fase + dt * 0.08 * st.vel) % 1; posa(); if (pl) pl.rotation.y += dt * 0.5;
+      st.fase = (st.fase + dt * (st.vicino ? 0.004 : 0.08) * st.vel) % 1; posa(); segui(); if (pl) pl.rotation[pl.userData.sfera ? 'z' : 'y'] += dt * 0.12;
       return true;
     });
     S.inquadra(17, -1.3, 0.85);
@@ -352,7 +361,7 @@
     controlliTempo(pan, st);
     nota(pan, t('Quando l’orbita è vista quasi di taglio il pianeta passa davanti alla stella e ne blocca una frazione di luce. Con l’<b>oscuramento al bordo</b> la stella è più brillante al centro: I(μ) = 1 − u₁(1 − μ) − u₂(1 − μ)², μ = cos θ (per il Sole nel visibile u₁ ≈ 0,45, u₂ ≈ 0,2), così il fondo della curva è arrotondato e la profondità al centro supera un po’ k² = (R_p/R_s)². La curva è calcolata esattamente: per ogni anello di raggio r del disco si somma la luce I(r) dell’arco 2α(r) nascosto dal pianeta, cos α = (r² + z² − k²)/(2rz). Parametro d’impatto b = (a/R_s) cos i; durata totale T₁₄ = (P/π) arcsin[(R_s/a)√((1+k)² − b²)/sin i] e piatta T₂₃ con (1 − k)²; se b > 1 − k il transito è radente («a V»). La probabilità geometrica di vedere un transito è ≈ R_s/a. Dalla curva si ricavano k, b, a/R_s e quindi la densità della stella (ρ_s ∝ (a/R_s)³/P²): è il metodo di Kepler e di TESS.', 'When the orbit is seen nearly edge-on the planet crosses the star and blocks a fraction of its light. With <b>limb darkening</b> the star is brighter at the centre: I(μ) = 1 − u₁(1 − μ) − u₂(1 − μ)², μ = cos θ (for the Sun in the visible u₁ ≈ 0.45, u₂ ≈ 0.2), so the bottom of the curve is rounded and the central depth slightly exceeds k² = (R_p/R_s)². The curve is computed exactly: for every ring of radius r on the disc we add up the light I(r) of the arc 2α(r) hidden by the planet, cos α = (r² + z² − k²)/(2rz). Impact parameter b = (a/R_s) cos i; total duration T₁₄ = (P/π) arcsin[(R_s/a)√((1+k)² − b²)/sin i] and flat T₂₃ with (1 − k)²; if b > 1 − k the transit is grazing («V-shaped»). The geometric probability of seeing a transit is ≈ R_s/a. From the curve one gets k, b, a/R_s and hence the stellar density (ρ_s ∝ (a/R_s)³/P²): this is the method of Kepler and TESS.'));
     var cv = F.tela(destra, 0.45);
-    S.sc.add(fondoStelle(T, 2000, 900, 6));
+    S.sc.add(globale.BSIMondi && globale.BSIMondi.cielo ? globale.BSIMondi.cielo(T, 900, { forza: 0.35 }) : fondoStelle(T, 2000, 900, 6));
     var stl = null, pl = null, cl = null, occhio = null;
     function costruisci() {
       S.pulisci();
@@ -408,7 +417,7 @@
     controlliTempo(pan, st);
     nota(pan, t('Stella e pianeta orbitano attorno al baricentro comune: la stella descrive un’ellisse più piccola di un fattore m_p/M_s (per il Sole e Giove ~742 000 km, poco più del raggio solare). La sua velocità lungo la linea di vista sposta le righe spettrali per effetto Doppler, Δλ/λ = v_r/c: v_r = K[cos(ν + ω) + e cos ω], con ν l’anomalia vera (dall’equazione di Keplero) e semiampiezza K = (2πG/P)^⅓ m_p sin i/(M_s + m_p)^⅔/√(1 − e²) ≈ 28,4 m/s·(m_p sin i/M_J)(P/1 anno)^(−⅓)(M_s/M☉)^(−⅔). Giove dà al Sole 12,5 m/s in 11,9 anni, la Terra 9 cm/s in un anno: gli spettrografi migliori (ESPRESSO) sono progettati per ~10 cm/s e ottengono in pratica qualche decina di cm/s, ma l’attività della stella disturba già a ~1 m/s. Il metodo misura solo m_p sin i. Una curva non sinusoidale rivela l’eccentricità. Nella vista 3D lo spostamento della stella è ingrandito; il colore della freccia segue il Doppler (blu se si avvicina).', 'Star and planet orbit the common barycentre: the star traces an ellipse smaller by m_p/M_s (for the Sun and Jupiter ~742,000 km, just over a solar radius). Its velocity along the line of sight shifts spectral lines by the Doppler effect, Δλ/λ = v_r/c: v_r = K[cos(ν + ω) + e cos ω], with ν the true anomaly (from Kepler’s equation) and semi-amplitude K = (2πG/P)^⅓ m_p sin i/(M_s + m_p)^⅔/√(1 − e²) ≈ 28.4 m/s·(m_p sin i/M_J)(P/1 yr)^(−⅓)(M_s/M☉)^(−⅔). Jupiter gives the Sun 12.5 m/s over 11.9 years, Earth 9 cm/s over a year: the best spectrographs (ESPRESSO) are designed for ~10 cm/s and in practice achieve a few tens of cm/s, but stellar activity already interferes at ~1 m/s. The method only measures m_p sin i. A non-sinusoidal curve reveals eccentricity. In the 3D view the star’s displacement is magnified; the arrow colour follows the Doppler shift (blue when approaching).'));
     var cv = F.tela(destra, 0.42);
-    S.sc.add(fondoStelle(T, 2000, 900, 8));
+    S.sc.add(globale.BSIMondi && globale.BSIMondi.cielo ? globale.BSIMondi.cielo(T, 900, { forza: 0.35 }) : fondoStelle(T, 2000, 900, 8));
     var stl = null, pl = null, frecc = null, K = 0, a = 1, aS = 1, sc = 1, orbS = null, rot = null;
     function costruisci() {
       S.pulisci(); frecc = null;
@@ -471,7 +480,7 @@
     controlliTempo(pan, st);
     nota(pan, t('<b>Immagine diretta</b>: in luce riflessa il pianeta è più debole della stella di un fattore C = A_g (R_p/a)²·Φ(α): ~10⁻⁹ per Giove, ~10⁻¹⁰ per la Terra; la separazione angolare è a/d (1″ a 1 UA da 1 pc). Si vedono quindi soprattutto giganti giovani e caldi (che brillano di luce propria nell’infrarosso) lontani dalla stella, come HR 8799 o β Pictoris b, con un coronografo che spegne la stella. <b>Astrometria</b>: la stella descrive attorno al baricentro un’ellisse di semiasse angolare α = (m_p/M_s)(a/d) — 0,5 mas per un Giove a 10 pc — che si somma al moto proprio (rettilineo) e alla parallasse annua (un’ellisse di semiasse 1/d″): è la traccia ondulata misurata da Gaia (osservazioni concluse a gennaio 2025, analisi dei dati in corso). <b>Popolazione</b>: il diagramma massa-periodo qui sotto mostra una popolazione illustrativa (non un catalogo) con i gruppi noti: gioviani caldi a pochi giorni (transiti), giganti freddi (velocità radiale), super-Terre e sub-nettuniani (Kepler), giganti larghi (immagine), pianeti attorno a nane M a qualche UA (microlente); le rette tratteggiate sono le soglie K = 1 e 10 m/s per una stella come il Sole. I pianeti del Sistema solare sono a posto vero.', '<b>Direct imaging</b>: in reflected light the planet is fainter than the star by C = A_g (R_p/a)²·Φ(α): ~10⁻⁹ for Jupiter, ~10⁻¹⁰ for Earth; the angular separation is a/d (1″ at 1 AU from 1 pc). So mostly young hot giants (glowing on their own in the infrared) far from their star are seen, like HR 8799 or β Pictoris b, with a coronagraph blocking the star. <b>Astrometry</b>: the star traces around the barycentre an ellipse of angular semi-axis α = (m_p/M_s)(a/d) — 0.5 mas for a Jupiter at 10 pc — added to the (straight) proper motion and the annual parallax (an ellipse of semi-axis 1/d″): this is the wavy track measured by Gaia (observations ended in January 2025, data analysis ongoing). <b>Population</b>: the mass-period diagram below shows an illustrative population (not a catalogue) with the known groups: hot Jupiters at a few days (transits), cold giants (radial velocity), super-Earths and sub-Neptunes (Kepler), wide giants (imaging), planets around M dwarfs at a few AU (microlensing); dashed lines are the K = 1 and 10 m/s thresholds for a Sun-like star. Solar System planets are at their true places.'));
     var cvT = F.tela(destra, 0.42), cvP = F.tela(destra, 0.55);
-    S.sc.add(fondoStelle(T, 2000, 900, 12));
+    S.sc.add(globale.BSIMondi && globale.BSIMondi.cielo ? globale.BSIMondi.cielo(T, 900, { forza: 0.35 }) : fondoStelle(T, 2000, 900, 12));
     var stl = null, pl = null, mask = null, sc = 1, popolo = popolazione(2024);
     function aggiorna() {
       S.pulisci();
