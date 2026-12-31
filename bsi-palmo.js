@@ -227,7 +227,7 @@
         L = Math.max(LMIN, Math.min(LMAX, L)); var W = Math.pow(10, L), k = 7 / W * (S.cam.aspect < 1 ? Math.max(0.62, S.cam.aspect) : 1), luce = 0;
         OG.forEach(function (o) {
           var d = piu(o.p, FU, -1), a = trap(o.w, L), di = Math.sqrt(dot(d, d)) * k, r = (o.u || W) * k; if (o.u && a > 0 && o.w[3] > 24.5 && o.nome) { /* mondi: si montano solo quando sono più grandi di un punto */ if (r < 0.006 || di - r > 900) a = 0; } else if (a > 0 && o.u && o.id !== 'stelle' && o.id !== 'rete' && di - r * 40 > 4000) a = 0;
-          if (a > 0) { if (!o.G) monta(o); o.G.visible = true; o.G.position.set(d[0] * k, d[1] * k, d[2] * k); o.G.scale.setScalar(o.u ? o.u * k : W * k); o.D.value = a; if (o.luce) luce = 1; } else if (o.G) o.G.visible = false; });
+          if (a > 0) { if (!o.G) monta(o); o.G.visible = true; o.G.position.set(d[0] * k, d[1] * k, d[2] * k); o.G.scale.setScalar(o.u ? o.u * k : W * k); o.D.value = a; if (o.luce) luce = 1; } else { if (o.id === 'terra' && !o.G && L > 0.2) monta(o); if (o.G) o.G.visible = false; } }); /* la Terra si prepara in anticipo: la sua immagine arriva prima che serva */
         var az = mor(0.45, 1.3, L) * (1 - mor(3.6, 5.3, L)); S.ren.setClearColor(CC.setRGB(0.012 + 0.42 * az, 0.02 + 0.60 * az, 0.032 + 0.80 * az), 1); ci.visible = L > 5.4 && L < 17.4; return W;
       }
       function etichette(W) {
