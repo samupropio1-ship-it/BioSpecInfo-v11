@@ -1,6 +1,6 @@
 /* bsi-fonti-dati.js — schede bibliografiche restituite da Crossref (metadati liberi) per ogni DOI citato nell'app.
    GENERATO da tools/riscontra-fonti.js --rete: non si scrive a mano. */
-(function (g) { g.BSIFontiDati = {"data":"2026-12-31","s":{
+(function (g) { g.BSIFontiDati = {"data":"2027-01-01","s":{
 "10.1002/(sici)1096-987x(199604)17:5/6<490::aid-jcc1>3.0.co;2-p":{"a":["Halgren"],"n":1,"y":1996,"t":"Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94","r":"Journal of Computational Chemistry","v":"17","p":"490-519"},
 "10.1002/(sici)1096-987x(199604)17:5/6<587::aid-jcc4>3.0.co;2-q":{"a":["Halgren","Nachbar"],"n":2,"y":1996,"t":"Merck molecular force field. IV. conformational energies and geometries for MMFF94","r":"Journal of Computational Chemistry","v":"17","p":"587-615"},
 "10.1002/(sici)1096-9888(199805)33:5<436::aid-jms649>3.0.co;2-k":{"a":["Schaaff","Qu","Farrell"],"n":4,"y":1998,"t":"Investigation of thetrans effect in the fragmentation of dinuclear platinum complexes by electrospray ionization surface-induced dissociation tandem mass spectrometry","r":"Journal of Mass Spectrometry","v":"33","p":"436-443"},
@@ -474,7 +474,9 @@
 "10.1103/physrevlett.19.1264":{"a":["Weinberg"],"n":1,"y":1967,"t":"A Model of Leptons","r":"Physical Review Letters","v":"19","p":"1264-1266"},
 "10.1103/physrevlett.49.1804":{"a":["Aspect","Dalibard","Roger"],"n":3,"y":1982,"t":"Experimental Test of Bell's Inequalities Using Time- Varying Analyzers","r":"Physical Review Letters","v":"49","p":"1804-1807"},
 "10.1103/physrevlett.61.1446":{"a":["Morris","Thorne","Yurtsever"],"n":3,"y":1988,"t":"Wormholes, Time Machines, and the Weak Energy Condition","r":"Physical Review Letters","v":"61","p":"1446-1449"},
+"10.1103/physrevlett.75.3969":{"a":["Davis","Mewes","Andrews"],"n":7,"y":1995,"t":"Bose-Einstein Condensation in a Gas of Sodium Atoms","r":"Physical Review Letters","v":"75","p":"3969-3973"},
 "10.1103/physrevlett.77.2154":{"a":["Englert"],"n":1,"y":1996,"t":"Fringe Visibility and Which-Way Information: An Inequality","r":"Physical Review Letters","v":"77","p":"2154-2157"},
+"10.1103/physrevlett.77.5315":{"a":["Castin","Dum"],"n":2,"y":1996,"t":"Bose-Einstein Condensates in Time Dependent Traps","r":"Physical Review Letters","v":"77","p":"5315-5319"},
 "10.1103/physrevlett.85.4104":{"a":["Newman","Ziff"],"n":2,"y":2000,"t":"Efficient Monte Carlo Algorithm and High-Precision Results for Percolation","r":"Physical Review Letters","v":"85","p":"4104-4107"},
 "10.1103/revmodphys.20.367":{"a":["Feynman"],"n":1,"y":1948,"t":"Space-Time Approach to Non-Relativistic Quantum Mechanics","r":"Reviews of Modern Physics","v":"20","p":"367-387"},
 "10.1103/revmodphys.29.547":{"a":["Burbidge","Burbidge","Fowler"],"n":4,"y":1957,"t":"Synthesis of the Elements in Stars","r":"Reviews of Modern Physics","v":"29","p":"547-650"},
@@ -527,6 +529,7 @@
 "10.1126/science.256.5055.325":{"a":["Abramovici","Althouse","Drever"],"n":14,"y":1992,"t":"LIGO: The Laser Interferometer Gravitational-Wave Observatory","r":"Science","v":"256","p":"325-333"},
 "10.1126/science.262.5131.218":{"a":["Crommie","Lutz","Eigler"],"n":3,"y":1993,"t":"Confinement of Electrons to Quantum Corrals on a Metal Surface","r":"Science","v":"262","p":"218-220"},
 "10.1126/science.2675315":{"a":["Fenn","Mann","Meng"],"n":5,"y":1989,"t":"Electrospray Ionization for Mass Spectrometry of Large Biomolecules","r":"Science","v":"246","p":"64-71"},
+"10.1126/science.269.5221.198":{"a":["Anderson","Ensher","Matthews"],"n":5,"y":1995,"t":"Observation of Bose-Einstein Condensation in a Dilute Atomic Vapor","r":"Science","v":"269","p":"198-201"},
 "10.1126/science.280.5360.69":{"a":["Doyle","Cabral","Pfuetzner"],"n":8,"y":1998,"t":"The Structure of the Potassium Channel: Molecular Basis of K + Conduction and Selectivity","r":"Science","v":"280","p":"69-77"},
 "10.1126/science.287.5460.2007":{"a":["Saxon","Bertozzi"],"n":2,"y":2000,"t":"Cell Surface Engineering by a Modified Staudinger Reaction","r":"Science","v":"287","p":"2007-2010"},
 "10.1126/science.3961484":{"a":["Merrifield"],"n":1,"y":1986,"t":"Solid Phase Synthesis","r":"Science","v":"232","p":"341-347"},

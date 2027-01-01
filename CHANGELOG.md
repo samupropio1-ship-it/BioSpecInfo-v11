@@ -14,6 +14,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Il bordo di un'ombra netta non lascia più una fascia grigia. **↩ Foto intera** annulla il ritaglio e tiene il testo già scritto.
 - Provato su tre pagine vere a quadretti e su scene con angoli noti (errore entro lo 0,6% del lato). Se il contrasto manca o il foglio è tagliato dalla foto, resta la foto intera.
 
+### ❄️ Fisica statistica
+- **Il condensato di Bose–Einstein, dal vero** (`bsi-corpi-condensato.js`): si spegne la trappola e la nuvola di rubidio si apre, con la sua ombra sullo schermo; la stessa foto si guarda anche come rilievo. Calcolati T_c, frazione condensata, nuvola di Bose, profilo di Thomas–Fermi ed espansione di Castin e Dum; disegnati colori e puntini. Gas ideale: T_c non è corretta per le interazioni.
+
 ---
 ## [bsi-v367] — 2027-01-01
 
