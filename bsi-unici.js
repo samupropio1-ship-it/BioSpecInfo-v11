@@ -31,7 +31,9 @@
     { via: ['smatchim', 'Cinetiche'], casa: ['schicinet', 'Reazioni composte'], modo: 'togli' },
     { via: ['smatchim', 'Hückel'], casa: ['sinorganica', 'Hückel'], modo: 'unisci', titolo: ['Altri dodici sistemi π, con i livelli', 'Twelve more π systems, with their levels'] },
     { via: ['sfoucault', 'La forza di Coriolis'], casa: ['sfisclima', 'Coriolis'], modo: 'unisci', titolo: ['Sulla Terra: quanto devia una caduta e un corpo che corre', 'On Earth: how much a falling and a moving body are deflected'] },
-    { via: ['sfistermo', 'Gas di particelle'], casa: ['sfisstat', 'Maxwell–Boltzmann'], modo: 'unisci', titolo: ['In due dimensioni: la pressione contata dagli urti sulle pareti', 'In two dimensions: pressure counted from wall collisions'] }
+    { via: ['sfistermo', 'Gas di particelle'], casa: ['sfisstat', 'Maxwell–Boltzmann'], modo: 'unisci', titolo: ['In due dimensioni: la pressione contata dagli urti sulle pareti', 'In two dimensions: pressure counted from wall collisions'] },
+    { via: ['stermostat', 'Popolazioni'], casa: ['sfisstat', 'Livelli e Schottky'], modo: 'unisci', titolo: ['Nelle molecole vere: rotazioni e vibrazioni', 'In real molecules: rotations and vibrations'] },
+    { via: ['sfisgrav', 'Punti di Lagrange'], casa: ['sfisgrav', 'Pozzo di potenziale 3D'], modo: 'unisci', nome: ['⚖️ Pozzo di potenziale e punti di Lagrange', '⚖️ Potential well and Lagrange points'], titolo: ['La mappa vista dall’alto, con le distanze vere', 'The map from above, with the true distances'] }
   ];
   var SOTTO = {
     smatvis: ['Gli epicicli di Fourier che ridisegnano qualunque figura e i frattali di Mandelbrot e Julia.', 'Fourier epicycles that redraw any figure, and the Mandelbrot and Julia fractals.'],
@@ -51,7 +53,7 @@
     var Sv = F.schede(u.via[0]), Sc = F.schede(u.casa[0]), vecchia = Sv[a], casa = Sc[b]; Sv.splice(a, 1);
     if (u.modo === 'sposta') { casa.costruisci = vecchia.costruisci; casa.nome = u.nome || casa.nome; }
     if (u.modo === 'unisci') { var prima = casa.costruisci; casa.costruisci = function (div, rid) { prima(div, rid); div.appendChild(el('h3', { 'class': 'bsiFX-unita', testo: tt(u.titolo) })); var q = el('div'); div.appendChild(q); vecchia.costruisci(q, rid); }; }
-    u.fatto = true; u.nomeCasa = casa.nome; var d = F.dati(u.via[0]); (d.rimandi = d.rimandi || []).push({ nome: vecchia.nome, sez: u.casa[0], scheda: casa.nome });
+    if (u.nome) casa.nome = u.nome; u.fatto = true; u.nomeCasa = casa.nome; if (u.via[0] === u.casa[0]) return; /* stessa sezione: niente rimando */ var d = F.dati(u.via[0]); (d.rimandi = d.rimandi || []).push({ nome: vecchia.nome, sez: u.casa[0], scheda: casa.nome });
   });
   Object.keys(SOTTO).forEach(function (s) { var d = F.dati(s); if (d) d.sotto = SOTTO[s]; });
   if (problemi.length && g.console) console.warn('schede uniche non trovate:', problemi.join('; '));
