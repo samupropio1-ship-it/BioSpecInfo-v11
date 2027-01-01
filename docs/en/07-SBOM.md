@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v369` |
-| Commit | `ceebe57dabee46f16e560a56655d17e43a57057d` |
-| Generated (UTC) | `2027-01-01T10:53:28.999Z` |
+| Application version | `bsi-v370` |
+| Commit | `100a3289ef6bde100a498ef460621f6b39d0b268` |
+| Generated (UTC) | `2027-01-01T12:47:31.381Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -143,7 +143,7 @@ availability.
 | `bsi-mat-logica.js` | 46 kB | Logic and computability: truth tables, circuits, Turing machine, sets. |
 | `bsi-mat-inferenza.js` | 39 kB | Statistical inference: intervals, tests and power, regression, bootstrap. |
 | `bsi-mat-noneuclidea.js` | 67 kB | Non-Euclidean geometries: sphere, Poincaré disk, curvature and parallel transport. |
-| `bsi-fis-gravita.js` | 35 kB | Gravitation: N bodies with Verlet, Lagrange points, gravity assist. |
+| `bsi-fis-gravita.js` | 33 kB | Gravitation: N bodies with Verlet, Lagrange points, gravity assist. |
 | `bsi-fis-calore.js` | 17 kB | Heat and diffusion: 1D and 2D heat equation, Newton cooling, walls. |
 | `bsi-fis-ising.js` | 26 kB | Ising model: Metropolis, phase transition, hysteresis. |
 | `bsi-fis-particelle.js` | 62 kB | Particle physics: Standard Model, conservation, invariant mass, lifetimes. |
@@ -292,6 +292,7 @@ availability.
 | `bsi-corpi-spin.js` | 16 kB | Stern–Gerlach experiment: apparatus, beam and computed deposit on the plate, quantum versus classical physics. |
 | `bsi-corpi-condensato.js` | 17 kB | Bose–Einstein condensate: thermal cloud, Thomas–Fermi condensate, Castin–Dum expansion, shadow and relief. |
 | `bsi-corpi-roche.js` | 20 kB | Close binary stars: Roche surfaces, Lagrange points, gravity darkening, gas stream from L1 (VFTS 352, Algol). |
+| `bsi-corpi-orbite.js` | 34 kB | Periodic three-star orbits, chaos and Jupiter gravity assist, integrated and drawn in 3D. |
 | `bsi-corpi-fermi.js` | 19 kB | Fermi surfaces of copper, silver, gold and sodium, with magnetic orbits and de Haas–van Alphen frequencies. |
 | `bsi-corpi-tamburo.js` | 16 kB | Rotating drum: the Maxwell–Boltzmann distribution measured from the stripe of atoms on the glass. |
 | `bsi-corpi-luce.js` | 16 kB | Fluorescence for real: cuvette, laser, absorption, yield and lifetime. |
@@ -407,7 +408,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `18993b0956f6abe15ea2d443a98ef6bc797e51f99c5560d3b73392c78b005697` |
+| `index.html` | `846ee8be946c33d832f1b10417e1059d454514651b729d1414716521d6b2c31a` |
 | `models/vere/lipidi-lievi.bin` | `2c5f5b64d4b1e2bfe73191fb69f3602dbea5b858b46f219c45ef04ae25d3dc5d` |
 | `models/vere/lipidi.bin` | `a3b4671601707c0b0f613c293390c51aef343395f81c1de85b61b0275593a43c` |
 | `models/vere/mitocondrio.bin` | `911948feaf14a4a2cbcacf09bb36367c1288171cafda91f674d866d09302a6bd` |
@@ -458,7 +459,7 @@ availability.
 | `bsi-mat-logica.js` | `26cfc591156a6c232dd40938252ce238374a6a678f08557d3bcfa899a5d0785e` |
 | `bsi-mat-inferenza.js` | `b9110735f97e203f672640b1529751b203b75844da81a49124205c7982dc7b91` |
 | `bsi-mat-noneuclidea.js` | `15c94dd9f176e9ebf1692bcbcbaf90a5aed8008509d91bc397d073c6a63cd0a0` |
-| `bsi-fis-gravita.js` | `74f1e139e850a0b50b1ef85630b3bca47e6ba57ff01f86eacde584564adb6046` |
+| `bsi-fis-gravita.js` | `f24f0f68df758f4afc8b5adb9977134b608e3f264a15f33d20cc5c8a199eabce` |
 | `bsi-fis-calore.js` | `0c2e954a2dc20607ee2c75f945932c58b429e7c34fdda61caad96a151feb9b2a` |
 | `bsi-fis-ising.js` | `1b86bde3a67ce910be00c7e2a4f58c9adc0ac86a86249f628fabd9b4f03cc47f` |
 | `bsi-fis-particelle.js` | `94f56f4405ad17bda8eb05ee1565efdc727c238b0c0fee60e6fef38a4b7ae61c` |
@@ -551,10 +552,10 @@ availability.
 | `bsi-maestri.js` | `86b1e6bd545c87b02d096d528413162e17fd0833dcc5c9b26a65cbeb63635295` |
 | `bsi-scoperte-a.js` | `f0d6ae92632c095d5d5bba8868c267ff07332ec28b4f57fd34d8c8b49bad5e82` |
 | `bsi-scoperte-b.js` | `a5b04e7a3dd2287bb37dce0c13a572aa10f3cd9610865a5b119b87076e843284` |
-| `bsi-scoperte-testi.js` | `5970e6f405a06d232c3bb1b5d8089d48cf6bcc19cb0cd6f9bc45d5c5609b53b6` |
+| `bsi-scoperte-testi.js` | `eb4f9510ad5bf89fd30fbc257caa1cd68ff0cfcbe177757cb79b225378ea5dc2` |
 | `bsi-oltre-scene.js` | `71b63773049f03fb51181dac8fe0d08a42c01d83f3953d6019e993b9df264b3b` |
 | `bsi-oltre-scene2.js` | `aa9619a4472f4e21c19aaf970f58993620ed545c88f0221a355c3acc2045c267` |
-| `bsi-oltre-testi2.js` | `0e7b98ea09ffdfc19f021f890fcd5c7d629324787788bc750b1b7b21d6c48281` |
+| `bsi-oltre-testi2.js` | `4000c7bcb6ab8e2dc58273953e8662b45817c732ca97a82640a94a9c4273b4d9` |
 | `bsi-oltre-gl.js` | `1c331766d1c44fe997afbc84086295c7545c734d22039fa3d1896512f47ddddb` |
 | `bsi-fili.js` | `5439c676202a27e04cd326ffdab9573ca53ee8917ad57d48bf22781995aa3e05` |
 | `bsi-realismo.js` | `b4ff175274ea7f782e4784e57bb811c5017105e353d87896aec870839a81f224` |
@@ -597,7 +598,7 @@ availability.
 | `bsi-corpo.js` | `6aa0990c8216c30fa802a2d0f8bda8d1d05c898967f2d0dab6993383b6dfb4ad` |
 | `bsi-corpo-atlante.js` | `c939ae79b997fb809d43db70763e7a811aefe8fc09950dae26bd19e37ca22069` |
 | `bsi-anatomia.js` | `aa074a2828ef2e9c3b868179818819a9050feaedb1bfe6491950a1cea997e43a` |
-| `bsi-corpi-motore.js` | `c0bef2ec0e756a62ce774153ebe771d5d99e320e5f32257d00fa7bbe70023220` |
+| `bsi-corpi-motore.js` | `8d71230be4f6d87a2bea4351e7916d95689e912f6fc5dfdbcaca6c6e97c0718a` |
 | `bsi-corpi-stelle.js` | `268623cb90060a25e5ad97576a8509c9a26054c8366e984a2dc4e4e1d1cc00f2` |
 | `bsi-corpi-nubi.js` | `d6de3f0fab7538d3c3133bb78515439172c7ac512edea02af1cc7ae5ef805058` |
 | `bsi-corpi-nebulose.js` | `4cdfb382aacbd34b8e062392d8552a1248ebef498656eb4683fe53d415a5620c` |
@@ -606,12 +607,13 @@ availability.
 | `bsi-corpi-cristallo.js` | `64e01f0ddb9743bde5b0ad03cb788f5fcb2c39c80b612bc4d986c5c27127fdb0` |
 | `bsi-corpi-spin.js` | `9152d3e00d9bd221283bd37189894b02365080cfc3ca80cacf3fd4a1e9c96f64` |
 | `bsi-corpi-condensato.js` | `45320fbbfccfb6027340b553f685e6888d43aac0d0bba9ce065a2ec01246c315` |
-| `bsi-corpi-roche.js` | `b5b709573847a72d09b03bff3f5122a4d452bc91ca1c9d7d80fcfae22721e24a` |
+| `bsi-corpi-roche.js` | `31e4f7caf3514c1adcc76b6da8e81fcc8fb6abefd69b1644329aee8a4e071212` |
+| `bsi-corpi-orbite.js` | `e99d4ecc49d86f02e871aed7dbdcffea9d7a174f6b5db43eca95579c9386a6ec` |
 | `bsi-corpi-fermi.js` | `2804abd34ae3e76f7d5985ce804f75441412060f2a81de755fdcf6d7470ab311` |
 | `bsi-corpi-tamburo.js` | `6b844ddbe21a8833904d30f6677d7585776e8e8f2b82bb8bc265716fbfdc4e3c` |
 | `bsi-corpi-luce.js` | `13a0603a811836433227ad42b46d0a9ed30c0bbca36d48e0c42900496f245f9a` |
 | `bsi-corpi-mondi.js` | `27e570b0d3cff82b4a72de01ea512291f5a664ec9961d61bed9baca74007bc4f` |
-| `bsi-ponte-astro.js` | `115e4da080f03556f5e01c5f7d784ad5067858ce301307bdf39ae8f27730eb0d` |
+| `bsi-ponte-astro.js` | `bf5aae85310823412fb007615a7cd893494d845bba69d7f189688adcb9d27329` |
 | `bsi-quanti-dal-vero.js` | `4509129bc4a1d381a026e4777dfa0af03a9844d06c749ff6b042ed49f0d5f4cc` |
 | `bsi-ponte-astri.js` | `dcb86a6d8ba14d98b8f7a25e906725d95652720e6b341072905fa8123e6775f2` |
 | `bsi-ponte-dentro.js` | `b249c8dc1b4f6cd97c2479138c1ffdfdaaf481291510850c93ef475af799a8dc` |
@@ -620,7 +622,7 @@ availability.
 | `bsi-palmo.js` | `4e8270eedd62b10bf09e81d4655fe4815582717da9dd484d1e96446e2b03b33d` |
 | `bsi-vive-maestri3d-f.js` | `ec52ecdf10c7ed1ae2ae3af45c44e666bfd3e3f9b3c3ff18bdfecfd26e7c3176` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
-| `bsi-fonti-dati.js` | `31cbe7d8e87178118552d3fd1bdcc4358418ce5910ff5ff574115d2d5643b28e` |
+| `bsi-fonti-dati.js` | `8efa2a37d5e61f9834903da27950d3c5a7638be6d7c265cc1ff54887a8fcddb8` |
 | `bsi-vive.js` | `e9ef10918622b071f6d28298524bead16536eca7331636d9cc0797bd073cf1d6` |
 | `bsi-scoperte-e.js` | `c65364b4224f4abcbee8d14999e787cbcfdcab30ad2e47a401d55651e435179f` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
@@ -712,7 +714,7 @@ availability.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `408e3eabfceb58e654b81e80ccc8af8b34053a08b16a05eedb346c6e19b3cc6c` |
+| `sw.js` | `d724d96f6a3069580cc1beb9aef47561d90cfea71f65d464fec8320a35a361e0` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -772,4 +774,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2027-01-01T10:53:28.999Z._
+_Generated on 2027-01-01T12:47:31.381Z._
