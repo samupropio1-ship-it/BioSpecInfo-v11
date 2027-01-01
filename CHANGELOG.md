@@ -16,6 +16,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Strumenti (`bsi-cinema-strumenti.js`): banco ottico in cui si guarda davvero attraverso la lente e nello specchio, macchina di Galton, corda su cassa di legno e canne di vetro con gli strati d'aria, perlina sull'anello che ruota, motore in spaccato con pistone, biella e volano. I conti non cambiano.
 - Poliedri di vetro con spigoli di ottone, nodi fatti di corda con gli archi colorati, distillazione semplice con la vetreria: i livelli nel pallone e nella raccolta seguono l'equazione di Rayleigh.
 - Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
+- Corretto prima della pubblicazione: una sostituzione di testo aveva tolto da `index.html` la stereochimica degli SMILES (444 «@@»). L'ha trovata `test_correzioni`, che ora le conta.
 
 ---
 ## [bsi-v371] — 2027-01-01
