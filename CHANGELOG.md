@@ -56,6 +56,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Decibel: una fila di altoparlanti e un fonometro che segna il livello calcolato; nuovo cursore della distanza.
 - Diodi e Zener: basetta, alimentatore e due tester con le letture calcolate; il LED si accende secondo la corrente.
 - Modi della cavità: laser a gas con la scarica accesa, che lasa solo sopra soglia, e l'impulso che va e viene a fasi bloccate.
+- Moto browniano: il campo di un microscopio, con sferette a fuoco e sfocate e i loro anelli.
 - Filtri: il circuito con l'oscilloscopio, e un cursore per la frequenza del generatore.
 
 ---

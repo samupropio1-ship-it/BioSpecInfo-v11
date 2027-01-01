@@ -217,13 +217,20 @@
   }
 
   /* ═══ 3. moto browniano ═════════════════════════════════════════════════ */
+  /* quattro immagini della stessa sferetta, da a fuoco a sfocata */
+  function sferette() {
+    return [0, 1, 2, 3].map(function (k) { var N = 64, c = globale.document.createElement('canvas'), x, y; c.width = c.height = N; var q = c.getContext('2d'), I = q.createImageData(N, N), D = I.data;
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) { var r = Math.hypot(x - 31.5, y - 31.5) / 32, w = 0.10 + 0.05 * k, b = 0.40, bordo = Math.exp(-Math.pow((r - b) / w, 2)), luce = (1 - 0.18 * k) * Math.exp(-Math.pow(r / 0.17, 2)), alone = 0.5 * Math.exp(-Math.pow((r - b - 0.26) / (w * 0.9), 2)), scuro = Math.min(1, (bordo * 0.85 + (r < b ? 0.34 : 0)) * (1 - 0.17 * k)), v = luce + alone > scuro * 0.8 ? 255 : 34, a = Math.max(scuro * (1 - luce), (luce + alone) * 0.75) * Math.max(0, Math.min(1, (1 - r) * 6)), o = (y * N + x) * 4; D[o] = v; D[o + 1] = v * 0.97; D[o + 2] = v * 0.9; D[o + 3] = 255 * Math.min(1, a); }
+      q.putImageData(I, 0, 0); return c; });
+  }
   function schedaBrowniano(div) {
     var G = griglia(div), st = { N: 200, passo: 1 }, info, cam, tt;
     F.cursore(G.pan, ['camminatori', 'walkers'], 20, 1000, 20, st.N, function (v) { st.N = v; nuovo(); });
     F.cursore(G.pan, ['lunghezza del passo', 'step length'], 0.5, 3, 0.1, st.passo, function (v) { st.passo = v; nuovo(); }, function (v) { return v.toFixed(1); });
     info = nota(G.pan);
     var cw = F.tela(G.dx, 0.55), cg = F.tela(G.dx, 0.38), storia;
-    var ultimo = -1;
+    var ultimo = -1, sfere = null;
+    nota(G.pan).innerHTML = '<i>' + t('Il campo è quello di un microscopio, ricostruito: sferette calcolate, non riprese. L’ingrandimento diminuisce mentre la nuvola si allarga; le tracce colorate e il cerchio tratteggiato (√⟨r²⟩) sono aggiunti.', 'The field is that of a microscope, reconstructed: the beads are computed, not filmed. The magnification decreases as the cloud spreads; the coloured tracks and the dashed circle (√⟨r²⟩) are added.') + '</i>';
     function nuovo() { cam = []; for (var i = 0; i < st.N; i++) cam.push({ x: 0, y: 0, tr: [[0, 0]] }); tt = 0; storia = [[0, 0]]; ultimo = -1; if (ctlB) ctlB.sveglia(); }
     var ctlB = null;
     nuovo();
@@ -233,9 +240,11 @@
       var np = Math.max(0, Math.round(dt * 60 * 2));
       for (var k = 0; k < np; k++) { tt++; cam.forEach(function (c, i) { var a = rnd() * 2 * Math.PI; c.x += st.passo * Math.cos(a); c.y += st.passo * Math.sin(a); if (i < 6) c.tr.push([c.x, c.y]); }); var r2 = 0; cam.forEach(function (c) { r2 += c.x * c.x + c.y * c.y; }); storia.push([tt, r2 / cam.length]); }
       var P = pennello(cw), q = P.q, W = P.W, H = P.H, sc = Math.min(W, H) / (8 * st.passo * Math.sqrt(Math.max(30, tt))), cx = W / 2, cy = H / 2;
-      q.fillStyle = 'rgba(94,234,212,.55)'; cam.forEach(function (c) { q.fillRect(cx + c.x * sc - 1, cy + c.y * sc - 1, 2.2, 2.2); });
-      ['#ffd24a', '#ff8a80', '#6bcfff', '#c49bff', '#a8e07a', '#ffffff'].forEach(function (col, i) { var c = cam[i]; if (!c) return; q.strokeStyle = col; q.lineWidth = 1; q.beginPath(); c.tr.forEach(function (p, j) { if (j) q.lineTo(cx + p[0] * sc, cy + p[1] * sc); else q.moveTo(cx + p[0] * sc, cy + p[1] * sc); }); q.stroke(); });
-      var rr = Math.sqrt(storia[storia.length - 1][1]); q.strokeStyle = 'rgba(255,210,74,.6)'; q.setLineDash([4, 4]); q.beginPath(); q.arc(cx, cy, rr * sc, 0, Math.PI * 2); q.stroke(); q.setLineDash([]);
+      /* come al microscopio in campo chiaro: luce calda non uniforme, sferette con il centro chiaro e l'anello di diffrazione, più sfocate quando sono fuori dal piano di messa a fuoco */
+      if (!sfere) sfere = sferette(); var lu = q.createRadialGradient(cx * 0.92, cy * 0.9, 0, cx, cy, Math.max(W, H) * 0.62); lu.addColorStop(0, '#e9e4d2'); lu.addColorStop(0.6, '#cfc8b0'); lu.addColorStop(1, '#6f6a5a'); q.fillStyle = lu; q.fillRect(0, 0, W, H);
+      var gs = Math.max(3.2, Math.min(9, 90 / Math.sqrt(st.N))) * Math.min(1, W / 420 + 0.3); cam.forEach(function (c, i) { var f = Math.abs(Math.sin(i * 2.399 + tt * 0.004 * (1 + (i % 5) * 0.2))), k = Math.min(3, Math.floor(f * 4)), d = gs * (1 + 0.35 * k) * 2.6; q.drawImage(sfere[k], cx + c.x * sc - d / 2, cy + c.y * sc - d / 2, d, d); });
+      ['#a3271c', '#1b4f9c', '#1c7a3e', '#7a2a96', '#a86400', '#222222'].forEach(function (col, i) { var c = cam[i]; if (!c) return; q.strokeStyle = col; q.lineWidth = 1; q.beginPath(); c.tr.forEach(function (p, j) { if (j) q.lineTo(cx + p[0] * sc, cy + p[1] * sc); else q.moveTo(cx + p[0] * sc, cy + p[1] * sc); }); q.stroke(); });
+      var rr = Math.sqrt(storia[storia.length - 1][1]); q.strokeStyle = 'rgba(150,40,20,.75)'; q.lineWidth = 1.5; q.setLineDash([5, 5]); q.beginPath(); q.arc(cx, cy, rr * sc, 0, Math.PI * 2); q.stroke(); q.setLineDash([]);
       cw.setAttribute('aria-label', t('cammini casuali', 'random walks'));
       if (Math.floor(tt / 10) === ultimo && tt < 600) return; ultimo = Math.floor(tt / 10);
       var D = st.passo * st.passo / 4;
