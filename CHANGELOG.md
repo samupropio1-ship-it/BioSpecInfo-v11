@@ -7,7 +7,15 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v371] — in lavorazione
+## [bsi-v372] — in lavorazione
+
+### 🧊 Realismo: fisica statistica e spin
+- Solidi di Einstein e Debye: la struttura cristallina è quella vera di ogni solido (prima era un cubo semplice per tutti), con i legami del diamante (`bsi-cinema-reticolo.js`).
+- Fermi e Bose: ogni stato di moto è una sfera accesa secondo la sua occupazione, con uno spicchio tolto per guardare dentro.
+- Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
+
+---
+## [bsi-v371] — 2027-01-01
 
 ### 🕳️ Il pozzo della gravità
 - Il potenziale è un telo teso in un cerchio (`bsi-cinema-pozzo.js`): quattro casi, cioè una stella con un pianeta lanciato da noi, due stelle, tre pianeti, due masse con i punti di Lagrange e gli asteroidi troiani. Dentro le stelle si usa il potenziale di una sfera piena. Velocità in km/s e anni per una stella come il Sole.

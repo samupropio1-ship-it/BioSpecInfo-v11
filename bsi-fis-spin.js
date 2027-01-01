@@ -412,6 +412,19 @@
 
   /* ─── 2. La sfera di Bloch ─────────────────────────────────────────────── */
   var NOMI_PORTE = { X: 'X', Y: 'Y', Z: 'Z', H: 'H', S: 'S', Sd: 'S†', T: 'T', Td: 'T†' };
+  /** la sfera di Bloch: vetro vero, con riflessi, rifrazione e la griglia incisa; il punto dello stato fa luce dentro */
+  function VETRO(comune) {
+    return [comune, 'uniform vec3 uSt; const vec3 KL = vec3(.398, .352, .847);',
+      'vec3 stanza(vec3 d){ vec3 c = mix(vec3(.006, .009, .018), vec3(.030, .050, .085), smoothstep(-.6, .9, d.z)); float a = dot(d, KL); c += vec3(4.4, 4.1, 3.7)*smoothstep(.965, .985, a); vec3 q = normalize(vec3(-.8, .45, .25)); float b = abs(dot(d, normalize(cross(q, vec3(0., 0., 1.))))); c += vec3(.7, 1.3, 2.3)*(1. - smoothstep(.06, .10, b))*smoothstep(.72, .80, dot(d, q)); return c; }',
+      /* meridiani e paralleli ogni 30°, equatore più forte: larghezza costante sulla sfera */
+      'float riga(vec3 n){ float la = asin(clamp(n.z, -1., 1.))*57.29578, lo = atan(n.y, n.x)*57.29578, c = sqrt(max(0., 1. - n.z*n.z)), a = abs(fract(la/30. + .5) - .5)*30., b = abs(fract(lo/30. + .5) - .5)*30.*c; float r = smoothstep(.55, .15, a)*step(abs(la), 80.) + smoothstep(.55, .15, b)*smoothstep(.12, .3, c); return min(1., r)*.45 + 1.6*smoothstep(1., .25, abs(la)); }',
+      'void main(){ vec3 d = raggio(), o = uPos; float v = vUv.y; vec3 fo = mix(vec3(.006, .009, .016), vec3(.020, .030, .046), smoothstep(-.5, .7, d.z)) + vec3(.030, .040, .060)*exp(-dot(vUv - .5, vUv - .5)*7.), c = fo; vec2 q = dentro(o, d, 2.);',
+      '  if (q.y > q.x && q.x > 0.) { vec3 p = o + d*q.x, n = p*.5, pd = o + d*q.y, m = pd*.5; float nv = max(0., -dot(n, d)), fr = .03 + .97*pow(1. - nv, 5.); vec3 tr = refract(d, n, 1./1.10); float e = 2.*max(0., -dot(tr, p)); vec3 us = normalize(p + tr*e);',
+      '    c = stanza(normalize(mix(d, refract(tr, -us, 1.10) + 1e-4, .9)))*.35 + fo*.9; c *= exp(-vec3(.20, .09, .04)*e*.35);',
+      '    vec3 l = vec3(1.9, 1.25, .25); c += l*pow(max(0., dot(m, uSt)), 60.)*.5 + l*pow(max(0., dot(n, uSt)), 90.)*.7; c += vec3(.20, .55, .95)*riga(m)*.20; c += vec3(.35, .80, 1.15)*riga(n)*.55*(.5 + .5*nv);',
+      '    c += vec3(.10, .28, .50)*pow(1. - nv, 2.5)*.9 + min(stanza(reflect(d, n)), 1.6)*(fr + .012); }',
+      '  c += vec3(1.7, 1.1, .2)*alone(o, d, uSt*2., .05)*.5; gl_FragColor = vec4(min(c, 40.), 1.); }'].join('\n');
+  }
   function schedaBloch(pan, destra) {
     var st = { psi: [U1, O], coda: [], storia: [], ang: 90, seme: 7, colpi: 1000 };
     var rnd = mulberry32(st.seme);
@@ -448,14 +461,9 @@
     return {
       tre: function (S, T, L3) {
         /* la sfera: vetro, meridiani e paralleli, equatore, assi con gli stati notevoli */
-        S.aggiungi(new T.Mesh(new T.SphereGeometry(2, 64, 48), new T.MeshPhongMaterial({ color: 0x2a6fb0, transparent: true, opacity: 0.13, shininess: 80, depthWrite: false, side: T.DoubleSide })));
-        var lp = [], i, j;
-        for (i = 1; i < 6; i++) { var z = 2 * Math.cos(i * PI / 6), r = 2 * Math.sin(i * PI / 6); for (j = 0; j < 96; j++) { var a = 2 * PI * j / 96, b = 2 * PI * (j + 1) / 96; lp.push(r * Math.cos(a), r * Math.sin(a), z, r * Math.cos(b), r * Math.sin(b), z); } }
-        for (i = 0; i < 12; i++) { var f = PI * i / 12; for (j = 0; j < 64; j++) { var u = PI * j / 64, v = PI * (j + 1) / 64; lp.push(2 * Math.sin(u) * Math.cos(f), 2 * Math.sin(u) * Math.sin(f), 2 * Math.cos(u), 2 * Math.sin(v) * Math.cos(f), 2 * Math.sin(v) * Math.sin(f), 2 * Math.cos(v)); } }
-        var gr = new T.BufferGeometry(); gr.setAttribute('position', new T.Float32BufferAttribute(lp, 3));
-        S.aggiungi(new T.LineSegments(gr, new T.LineBasicMaterial({ color: 0x5f87b0, transparent: true, opacity: 0.22 })));
-        S.aggiungi(new T.Mesh(new T.TorusGeometry(2, 0.012, 8, 160), new T.MeshBasicMaterial({ color: 0x9fd8ff })));
-        S.aggiungi(L3.assi(T, 2.5, ['x', 'y', 'z'], 0.26));
+        var i, j, Ce = globale.BSICinema, UV = { uSt: { value: new T.Vector3(0, 0, 1) } }; ['uT', 'uA', 'uB', 'uC', 'uD', 'uV'].forEach(function (k) { UV[k] = { value: 0 }; }); S.nelVuoto = true;
+        var Qv = new Ce.Quadro(S, T, { frag: VETRO(globale.BSICorpi.COMUNE), uni: UV, glow: 0.3, lim: [4, 16], passo: function () { return !!corrente; } });
+        var corrente = null; S.aggiungi(L3.assi(T, 2.5, ['x', 'y', 'z'], 0.26));
         [['|0⟩', 0, 0, 2.35, '#e6fffb'], ['|1⟩', 0, 0, -2.35, '#e6fffb'], ['|+⟩', 2.35, 0, 0.2, '#ffb3b3'], ['|−⟩', -2.35, 0, 0.2, '#ffb3b3'], ['|+i⟩', 0, 2.35, 0.2, '#9ff5e8'], ['|−i⟩', 0, -2.35, 0.2, '#9ff5e8']].forEach(function (e) { var s = L3.testo3d(T, e[0], e[4], 0.34); s.position.set(e[1], e[2], e[3]); S.aggiungi(s); });
         /* il vettore di stato */
         var freccia = new T.Group(), mat = new T.MeshStandardMaterial({ color: 0xffd24a, emissive: 0x7a5a00, metalness: 0.3, roughness: 0.3 });
@@ -475,12 +483,11 @@
         var Y = new T.Vector3(0, 1, 0), vv = new T.Vector3();
         function poni(b) {
           vv.set(b[0], b[1], b[2]); var L = vv.length() || 1; vv.divideScalar(L);
-          freccia.quaternion.setFromUnitVectors(Y, vv);
+          freccia.quaternion.setFromUnitVectors(Y, vv); UV.uSt.value.copy(vv); Qv.cambia(!!corrente);
           var P = proie.geometry.attributes.position.array, x = 2 * b[0], y = 2 * b[1], zz = 2 * b[2];
           P.set([x, y, zz, x, y, 0, x, y, zz, 0, 0, zz]); proie.geometry.attributes.position.needsUpdate = true; proie.computeLineDistances();
         }
         function scia(b) { if (nS >= NS) { sPos.copyWithin(0, 3, NS * 3); nS = NS - 1; } sPos[3 * nS] = 2 * b[0]; sPos[3 * nS + 1] = 2 * b[1]; sPos[3 * nS + 2] = 2 * b[2]; nS++; sG.attributes.position.needsUpdate = true; sG.setDrawRange(0, nS); }
-        var corrente = null;
         cb.reimposta = function () { corrente = null; asse.visible = false; etAsse.visible = false; nS = 0; sG.setDrawRange(0, 0); var b = bloch(st.psi); poni(b); scia(b); testo(); S.sporca = true; S.avvia(); aggDida(); };
         function aggDida() { var b = bloch(st.psi); S.didascalia.textContent = t('Sfera di Bloch: vettore (', 'Bloch sphere: vector (') + b.map(function (x) { return x.toFixed(2); }).join(', ') + ')' + (corrente ? t(' · porta ', ' · gate ') + corrente.nome : ''); }
         cb.sveglia = function () { S.avvia(); };

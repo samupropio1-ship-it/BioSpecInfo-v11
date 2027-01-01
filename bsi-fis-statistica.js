@@ -155,7 +155,8 @@
   }
   function debyeU(T, th) { if (T <= 0) return 0; var xD = th / T, xm = Math.min(xD, 60); return 9 * R * T * Math.pow(T / th, 3) * simpson(function (x) { return x < 1e-9 ? x * x : x * x * x / Math.expm1(x); }, 0, xm, 2000); }
   function debyeT3(T, th) { return 12 * Math.pow(PI, 4) / 5 * R * Math.pow(T / th, 3); }
-  var SOLIDI = { Cu: ['Cu', 343], Al: ['Al', 428], Ag: ['Ag', 225], Pb: ['Pb', 105], Fe: ['Fe', 470], C: [['diamante', 'diamond'], 2230] };
+  /* nome, Θ_D, struttura (bsi-cinema-reticolo.js), colore disegnato */
+  var SOLIDI = { Cu: ['Cu', 343, 'cfc', '#d98a5e'], Al: ['Al', 428, 'cfc', '#c9d0d8'], Ag: ['Ag', 225, 'cfc', '#e6e6ea'], Pb: ['Pb', 105, 'cfc', '#7c8494'], Fe: ['Fe', 470, 'ccc', '#a7a3a0'], C: [['diamante', 'diamond'], 2230, 'dia', '#5d7f96'] };
   /* l'occupazione di Bose di un modo: ⟨n⟩ + ½ (con il punto zero) */
   function occupazione(x) { return x > 700 ? 0.5 : 0.5 + 1 / Math.expm1(x); }
 
@@ -278,7 +279,10 @@
     return {
       tre: function (S, T, L3) {
         var L = 10, off = -L / 2, mesh = null, scia = null, sPos = null, nS = 0, NS = 600;
-        S.aggiungi(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(L, L, L)), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.5 })));
+        /* la scatola: lastre di vetro e spigoli d'acciaio */
+        var ve = new T.Mesh(new T.BoxGeometry(L + 0.12, L + 0.12, L + 0.12), new T.MeshStandardMaterial({ color: 0xa8d8ff, transparent: true, opacity: 0.09, roughness: 0.05, depthWrite: false })); ve.renderOrder = 9; ve.userData.ombra = false; ve.castShadow = false; S.aggiungi(ve);
+        var acc = new T.MeshStandardMaterial({ color: 0xaab6c4, metalness: 0.95, roughness: 0.25 }), asg = new T.CylinderGeometry(0.07, 0.07, L + 0.12, 16), hh = L / 2 + 0.06;
+        [0, 1, 2].forEach(function (k) { [-hh, hh].forEach(function (a) { [-hh, hh].forEach(function (b) { var m = new T.Mesh(asg, acc); if (k === 0) { m.position.set(a, 0, b); } else if (k === 1) { m.rotation.x = PI / 2; m.position.set(a, b, 0); } else { m.rotation.z = PI / 2; m.position.set(0, a, b); } S.aggiungi(m); }); }); });
         var pav = new T.Mesh(new T.PlaneGeometry(L, L), new T.MeshStandardMaterial({ color: 0x0d2238, transparent: true, opacity: 0.6, side: T.DoubleSide })); pav.position.z = -L / 2; S.aggiungi(pav);
         var luce = new T.PointLight(0xffffff, 0.6, 40); luce.position.set(6, -8, 10); S.aggiungi(luce);
         var M4 = new T.Matrix4(), col = new T.Color();
@@ -286,7 +290,7 @@
           if (mesh) { S.radice.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
           if (scia) { S.radice.remove(scia); scia.geometry.dispose(); scia.material.dispose(); }
           var G = st.sim;
-          mesh = new T.InstancedMesh(new T.SphereGeometry(G.r, 14, 10), new T.MeshStandardMaterial({ roughness: 0.35, metalness: 0.15 }), G.N);
+          mesh = new T.InstancedMesh(new T.SphereGeometry(G.r, 16, 11), new T.MeshStandardMaterial({ roughness: 0.16, metalness: 0.1 }), G.N);
           mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
           for (var i = 0; i < G.N; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1));
           S.aggiungi(mesh);
@@ -331,6 +335,7 @@
     var info = nota(pan);
     nota(pan, t('Fermioni: al più uno per stato (Pauli). A T = 0 riempiono la sfera di Fermi fino a k_F; scaldando, solo una buccia di spessore ~kT intorno a E_F si sfuma: per questo il contributo elettronico alla capacità termica dei metalli è piccolo, C = (π²/2) Nk (T/T_F). Bosoni: sotto T_c una frazione macroscopica cade nello stato fondamentale k = 0 (la sfera luminosa al centro): il condensato di Bose–Einstein, ottenuto con atomi di rubidio nel 1995.',
       'Fermions: at most one per state (Pauli). At T = 0 they fill the Fermi sphere up to k_F; when heated only a shell of thickness ~kT around E_F blurs: that is why the electronic contribution to metal heat capacity is small, C = (π²/2) Nk (T/T_F). Bosons: below T_c a macroscopic fraction falls into the ground state k = 0 (the bright sphere in the centre): the Bose–Einstein condensate, obtained with rubidium atoms in 1995.'));
+    nota(pan, '<i>' + t('Nella scena ogni sfera è uno stato di moto, non una particella nello spazio; la sua luce è l’occupazione calcolata. Manca uno spicchio per guardare dentro. Gli stati veri di un pezzo di metallo sono circa 10²³, qui poche migliaia. Il bagliore del condensato è disegnato.', 'In the scene each sphere is a state of motion, not a particle in space; its light is the calculated occupation. One wedge is missing so you can look inside. A real piece of metal has about 10²³ states, here a few thousand. The glow of the condensate is drawn.') + '</i>');
     var tela = F.tela(destra, 0.42), tela2 = F.tela(destra, 0.36), cb = {}, mu = 1, bz = null, curve = {};
     function comandi() {
       cont.innerHTML = '';
@@ -373,33 +378,19 @@
     F.alRidimensiona(disegna);
     return {
       tre: function (S, T, L3) {
-        /* lo spazio dei momenti: una griglia di stati k, luminosi se occupati */
-        var M = 15, pts = [], k2 = [], rj = mulberry32(5);
-        for (var i = -M; i <= M; i++) for (var j = -M; j <= M; j++) for (var l = -M; l <= M; l++) { var q = (i * i + j * j + l * l) / (M * M) * 2.4; if (q > 2.4) continue; var jx = (rj() - 0.5) * 0.3, jy = (rj() - 0.5) * 0.3, jz = (rj() - 0.5) * 0.3; pts.push((i + jx) / M * 3.2, (j + jy) / M * 3.2, (l + jz) / M * 3.2); k2.push(((i + jx) * (i + jx) + (j + jy) * (j + jy) + (l + jz) * (l + jz)) / (M * M) * 2.4); }
-        var n = k2.length, colori = new Float32Array(3 * n), g = new T.BufferGeometry();
-        g.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new T.BufferAttribute(colori, 3));
-        S.aggiungi(new T.Points(g, new T.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })));
-        var sfF = new T.Mesh(new T.SphereGeometry(3.2 / Math.sqrt(2.4), 48, 32), new T.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.12 })); S.aggiungi(sfF);
-        var cond = bagliore(T, 0xc49bff, 1); S.aggiungi(cond);
-        var nucleo = new T.Mesh(new T.SphereGeometry(1, 32, 24), new T.MeshStandardMaterial({ color: 0xd8c2ff, emissive: 0x7a4fd0, emissiveIntensity: 0.8 })); S.aggiungi(nucleo);
-        S.aggiungi(L3.assi(T, 4, ['kₓ', 'k_y', 'k_z'], 0.3));
+        /* lo spazio dei momenti: una sfera per ogni stato k, luminosa se occupata. Tolto uno spicchio per guardare dentro */
+        var n = 21, M = 10, P = globale.BSICinema.reticolo(S, T, { n: n, la: 0.36, r: 0.40, luce: 1.15, glow: 0.35, lim: [4, 30], passo: function () { return false; } }), E = [], KF = 7.2;
+        for (var i = -M; i <= M; i++) for (var j = -M; j <= M; j++) for (var l = -M; l <= M; l++) E.push([P.posto(i + M, j + M, l + M), (i * i + j * j + l * l) / (KF * KF)]);
+        S.aggiungi(L3.assi(T, 4.6, ['kₓ', 'k_y', 'k_z'], 0.3)); P.U.uTg.value = 1;
         cb.aggiorna = function () {
-          var fdm = st.tipo === 'fd';
-          for (var i = 0; i < n; i++) {
-            var E = k2[i], o, c;
-            if (fdm) { o = fd(E, mu, st.tau); c = E < 1 ? [0.37, 0.92, 0.83] : [1, 0.82, 0.29]; }
-            else { o = E === 0 ? 0 : Math.min(1, 0.35 * be(E * 1.2, bz.mu, st.tau)); c = [0.77, 0.6, 1]; }
-            colori[3 * i] = c[0] * o; colori[3 * i + 1] = c[1] * o; colori[3 * i + 2] = c[2] * o;
-          }
-          g.attributes.color.needsUpdate = true;
-          sfF.visible = fdm;
-          var f0 = fdm ? 0 : bz.n0, r = 0.12 + 0.9 * Math.cbrt(f0);
-          nucleo.visible = cond.visible = !fdm && f0 > 0; nucleo.scale.setScalar(r * 0.6); cond.scale.setScalar(r * 3);
-          S.didascalia.textContent = fdm ? t('Sfera di Fermi nello spazio dei k a kT = ', 'Fermi sphere in k-space at kT = ') + fmt(st.tau) + ' E_F' : t('Bosoni nello spazio dei k a T = ', 'Bosons in k-space at T = ') + fmt(st.tau) + ' T_c · N₀/N = ' + bz.n0.toFixed(2);
-          S.sporca = true; S.avvia();
+          var fdm = st.tipo === 'fd', f0 = fdm ? 0 : bz.n0; P.colori(fdm ? '#27415c' : '#3a2f5c', fdm ? '#35e0c4' : '#b487ff');
+          E.forEach(function (e) { var o = fdm ? fd(e[1], mu, st.tau) : e[1] === 0 ? 1 : Math.min(1, 0.35 * be(e[1] * 1.2, bz.mu, st.tau)); P.dati[e[0] + 3] = o > 0.02 ? Math.pow(o, 0.75) : -1; });
+          P.U.uTg.value = fdm || f0 > 0.01 ? 1 : 0; P.U.uNu.value = f0 > 0 ? 0.25 + 1.1 * f0 : 0; P.U.uRn.value = 0.25 + 0.75 * Math.cbrt(f0);
+          S.didascalia.textContent = fdm ? t('Ogni sfera è uno stato di moto: accesa se c’è un elettrone. kT = ', 'Each sphere is a state of motion: lit if an electron is there. kT = ') + fmt(st.tau) + ' E_F' : t('Bosoni, stati di moto a T = ', 'Bosons, states of motion at T = ') + fmt(st.tau) + ' T_c · N₀/N = ' + bz.n0.toFixed(2);
+          P.fatto();
         };
         cb.aggiorna();
-        S.inquadra(11, 0.6, 1.1);
+        S.inquadra(12.2, -0.62, 1.08);
       }
     };
   }
@@ -415,6 +406,7 @@
     var info = nota(pan);
     nota(pan, t('Dulong e Petit (1819): ogni solido ha C ≈ 3R = 24,9 J/(mol K). Ma a bassa temperatura C crolla: i modi di vibrazione sono quantizzati e quelli con ħω ≫ kT sono «congelati». Einstein (1907) usa una sola frequenza: C cala in modo esponenziale, troppo in fretta. Debye (1912) usa le onde sonore fino a una frequenza massima ω_D: a bassa T restano attive solo le onde lunghe, il loro numero cresce come T³ e così C. Θ_E = √(3/5) Θ_D dà ai due modelli la stessa frequenza quadratica media.',
       'Dulong and Petit (1819): every solid has C ≈ 3R = 24.9 J/(mol K). But at low temperature C collapses: vibration modes are quantised and those with ħω ≫ kT are «frozen». Einstein (1907) uses a single frequency: C drops exponentially, too fast. Debye (1912) uses sound waves up to a maximum frequency ω_D: at low T only long waves remain active, their number grows as T³ and so does C. Θ_E = √(3/5) Θ_D gives the two models the same mean-square frequency.'));
+    nota(pan, '<i>' + t('Le posizioni sono quelle vere: cubica a facce centrate per rame, alluminio, argento e piombo, a corpo centrato per il ferro, tetraedrica per il diamante, con i suoi legami. Le sfere sono più piccole del contatto; le vibrazioni sono ingrandite e rallentate, e più un atomo è lontano dal suo posto più diventa arancione. Colori disegnati.', 'Positions are the real ones: face-centred cubic for copper, aluminium, silver and lead, body-centred for iron, tetrahedral for diamond, with its bonds. Spheres are smaller than contact; vibrations are magnified and slowed, and the farther an atom is from its place the more orange it turns. Colours are drawn.') + '</i>');
     var tela = F.tela(destra, 0.5), cb = {};
     function disegna() {
       var th = st.th, thE = th * st.rapE, xs = [], yd = [], ye = [], y3 = [], i;
@@ -435,49 +427,41 @@
     disegna(); F.alRidimensiona(disegna);
     return {
       tre: function (S, T, L3) {
-        var n = 9, N = n * n * n, a = 0.9, base = new Float32Array(3 * N), k = 0, i, j, l;
-        for (i = 0; i < n; i++) for (j = 0; j < n; j++) for (l = 0; l < n; l++) { base[3 * k] = (i - (n - 1) / 2) * a; base[3 * k + 1] = (j - (n - 1) / 2) * a; base[3 * k + 2] = (l - (n - 1) / 2) * a; k++; }
-        var mesh = new T.InstancedMesh(new T.SphereGeometry(0.16, 16, 12), new T.MeshStandardMaterial({ color: 0xd9895b, metalness: 0.6, roughness: 0.3 }), N);
-        mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); S.aggiungi(mesh);
-        /* i legami fra primi vicini */
-        var coppie = []; for (i = 0; i < N; i++) { var I = Math.floor(i / (n * n)), J = Math.floor(i / n) % n, Lz = i % n; if (I < n - 1) coppie.push(i, i + n * n); if (J < n - 1) coppie.push(i, i + n); if (Lz < n - 1) coppie.push(i, i + 1); }
-        var lp = new Float32Array(coppie.length * 3), lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(lp, 3));
-        S.aggiungi(new T.LineSegments(lg, new T.LineBasicMaterial({ color: 0x6bcfff, transparent: true, opacity: 0.3 })));
-        var luce = new T.PointLight(0xffe0c0, 0.7, 50); luce.position.set(8, -6, 9); S.aggiungi(luce);
+        var n = 13, Ce = globale.BSICinema, P = Ce.reticolo(S, T, { n: n, la: 0.62, r: 0.5, metallo: true, lim: [5, 30], passo: passo }), sta = [], chiave = '';
         /* i modi: per Debye onde piane con |k| ≤ k_D, ω ∝ |k|; per Einstein ogni atomo con la sua fase */
-        var rnd = mulberry32(17), modi = [], fasi = new Float32Array(3 * N), dirs = [];
+        var rnd = mulberry32(17), modi = [], i, tempo = 0;
         for (i = 0; i < 48; i++) {
           var z = 2 * rnd() - 1, f = 2 * PI * rnd(), s = Math.sqrt(1 - z * z), kk = Math.cbrt(rnd()), dir = [s * Math.cos(f), s * Math.sin(f), z];
           var z2 = 2 * rnd() - 1, f2 = 2 * PI * rnd(), s2 = Math.sqrt(1 - z2 * z2), pol = [s2 * Math.cos(f2), s2 * Math.sin(f2), z2];
           if (i % 3 === 0) pol = dir.slice(); /* un modo su tre longitudinale */
           modi.push({ k: kk, dir: dir, pol: pol, fase: 2 * PI * rnd(), amp: 0 });
         }
-        for (i = 0; i < 3 * N; i++) fasi[i] = 2 * PI * rnd();
-        var M4 = new T.Matrix4(), tempo = 0, pos = new Float32Array(3 * N);
+        function costruisci() {
+          var X = SOLIDI[st.sol], B = Ce.STRUTTURE[X[2]], rf = mulberry32(5), i, j, l; if (chiave === st.sol) return; chiave = st.sol; sta = [];
+          for (i = 0; i < n; i++) for (j = 0; j < n; j++) for (l = 0; l < n; l++) { var q = P.posto(i, j, l), si = B.ce(i, j, l); P.dati[q] = P.dati[q + 1] = P.dati[q + 2] = 0; P.dati[q + 3] = si ? 0 : -1; if (si) sta.push({ q: q, x: [i - 6, j - 6, l - 6], f: [6.283 * rf(), 6.283 * rf(), 6.283 * rf()] }); }
+          /* k_D in caselle: un volume di (2π)³/V_atomo per modo, k_D³ = 6π²·(atomi per casella) */
+          st.kD = Math.cbrt(6 * PI * PI * B.atomi / Math.pow(B.passi, 3)); P.U.uRa.value = X[2] === 'dia' ? 0.36 : 0.45; P.U.uMe.value = X[2] === 'dia' ? 0 : 1; P.colori(X[3], X[2] === 'dia' ? '#ffb070' : '#ff5a1e'); P.legami(X[2] === 'dia');
+        }
         cb.aggiorna = function () {
-          var x = st.th / Math.max(1e-3, st.T);
+          var x = st.th / Math.max(1e-3, st.T); costruisci();
           /* ampiezza² ∝ (⟨n⟩ + ½)/ω; normalizzata a quella classica a T = Θ_D per il modo piu' alto */
-          modi.forEach(function (m) { var xm = x * m.k; m.amp = 0.025 * Math.sqrt(occupazione(xm) / m.k / occupazione(1)); });
-          cb.ampE = 0.11 * Math.sqrt(occupazione(x * st.rapE) / occupazione(1));
-          S.didascalia.textContent = (st.modello === 'debye' ? t('Reticolo di Debye: ', 'Debye lattice: ') : t('Reticolo di Einstein: ', 'Einstein lattice: ')) + F.tt(SOLIDI[st.sol][0]) + t(' a T = ', ' at T = ') + st.T + ' K (T/Θ_D = ' + fmt(st.T / st.th) + ')';
-          S.avvia();
+          modi.forEach(function (m) { var xm = x * m.k; m.amp = 0.018 * Math.sqrt(occupazione(xm) / m.k / occupazione(1)); });
+          cb.ampE = 0.08 * Math.sqrt(occupazione(x * st.rapE) / occupazione(1));
+          S.didascalia.textContent = (st.modello === 'debye' ? t('Debye, onde nel cristallo: ', 'Debye, waves in the crystal: ') : t('Einstein, ogni atomo per conto suo: ', 'Einstein, each atom on its own: ')) + F.tt(SOLIDI[st.sol][0]) + t(' a ', ' at ') + st.T + ' K';
+          muovi(0); P.fatto();
         };
-        cb.aggiorna();
-        S.ogniFotogramma(function (dt) {
-          tempo += dt; var deb = st.modello === 'debye', w0 = 7;
-          for (var i = 0; i < N; i++) {
-            var x = base[3 * i], y = base[3 * i + 1], z = base[3 * i + 2], ux = 0, uy = 0, uz = 0;
-            if (deb) for (var q = 0; q < modi.length; q++) { var m = modi[q], kx = m.k * PI / a, ar = kx * (m.dir[0] * x + m.dir[1] * y + m.dir[2] * z) - w0 * m.k * tempo + m.fase, c = m.amp * Math.cos(ar); ux += c * m.pol[0]; uy += c * m.pol[1]; uz += c * m.pol[2]; }
-            else { var A = cb.ampE, wE = w0 * st.rapE; ux = A * Math.cos(wE * tempo + fasi[3 * i]); uy = A * Math.cos(wE * tempo * 1.07 + fasi[3 * i + 1]); uz = A * Math.cos(wE * tempo * 0.94 + fasi[3 * i + 2]); }
-            pos[3 * i] = x + ux; pos[3 * i + 1] = y + uy; pos[3 * i + 2] = z + uz;
-            M4.makeTranslation(pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]); mesh.setMatrixAt(i, M4);
+        function muovi(dt) {
+          tempo += dt; var deb = st.modello === 'debye', w0 = 7, D = P.dati, wE = w0 * st.rapE, A = cb.ampE, u, q, a;
+          for (u = 0; u < sta.length; u++) {
+            var Y = sta[u], x = Y.x, ux = 0, uy = 0, uz = 0;
+            if (deb) for (q = 0; q < modi.length; q++) { var m = modi[q], c = m.amp * Math.cos(m.k * st.kD * (m.dir[0] * x[0] + m.dir[1] * x[1] + m.dir[2] * x[2]) - w0 * m.k * tempo + m.fase); ux += c * m.pol[0]; uy += c * m.pol[1]; uz += c * m.pol[2]; }
+            else { ux = A * Math.cos(wE * tempo + Y.f[0]); uy = A * Math.cos(wE * tempo + Y.f[1]); uz = A * Math.cos(wE * tempo + Y.f[2]); }
+            a = Math.sqrt(ux * ux + uy * uy + uz * uz); q = Y.q; var li = a > 0.3 ? 0.3 / a : 1; D[q] = ux * li; D[q + 1] = uy * li; D[q + 2] = uz * li; D[q + 3] = Math.min(0.85, a * 3.2);
           }
-          mesh.instanceMatrix.needsUpdate = true;
-          for (i = 0; i < coppie.length; i++) { var p = coppie[i]; lp[3 * i] = pos[3 * p]; lp[3 * i + 1] = pos[3 * p + 1]; lp[3 * i + 2] = pos[3 * p + 2]; }
-          lg.attributes.position.needsUpdate = true;
-          return true;
-        });
-        S.inquadra(15, 0.7, 1.1);
+        }
+        function passo(dt) { if (!sta.length) return false; muovi(Math.min(0.05, dt || 0)); P.fatto(true); return true; }
+        cb.aggiorna();
+        S.inquadra(17, 0.62, 1.12);
       }
     };
   }
