@@ -12,6 +12,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ### 🧊 Realismo: fisica statistica e spin
 - Solidi di Einstein e Debye: la struttura cristallina è quella vera di ogni solido (prima era un cubo semplice per tutti), con i legami del diamante (`bsi-cinema-reticolo.js`).
 - Fermi e Bose: ogni stato di moto è una sfera accesa secondo la sua occupazione, con uno spicchio tolto per guardare dentro.
+- Meccanica (`bsi-cinema-banco.js`): urti su una rotaia a cuscino d'aria, pendolo di ottone davanti a un goniometro, due masse con molle vere a elica, lancio su un prato con le righe delle distanze. I conti non cambiano. Il proiettile 2D è confluito nel lancio 3D, che ora dice anche l'angolo migliore.
 - Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
 
 ---

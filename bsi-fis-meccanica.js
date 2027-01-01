@@ -19,7 +19,7 @@
    · OSCILLATORI ACCOPPIATI: due masse e tre molle; i modi normali
      ω₁ = √(k/m) (in fase) e ω₂ = √((k + 2k_c)/m) (in opposizione) e il
      passaggio di energia da una massa all'altra (battimenti);
-   · LANCIO IN 3D CON IL VENTO (v238): la resistenza sulla velocita' relativa
+   · LANCIO CON L'ARIA E IL VENTO (v238, dalla v372 una scheda sola): la resistenza sulla velocita' relativa
      all'aria, la deriva laterale, i vettori v e a sul corpo in volo e il
      bilancio dell'energia contro il lavoro della resistenza.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -30,7 +30,6 @@
   var t = F.t, g = 9.80665;
 
   /* ── strumenti comuni per le animazioni ───────────────────────────────── */
-  function griglia(div) { var G = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), dx = F.el('div'); G.appendChild(pan); G.appendChild(dx); div.appendChild(G); return { pan: pan, dx: dx }; }
   /* il motore comune delle animazioni (pausa, velocita', ricomincia) e la tela pulita */
   var anima = F.anima, pennello = F.pennello;
   function nota(pan) { var n = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(n); return n; }
@@ -105,101 +104,65 @@
   F.calcolo.meccanica = { proiettile: proiettile, proiettile3D: proiettile3D, angoloOttimo: angoloOttimo, urto: urto, ellitticoK: ellitticoK, periodoPendolo: periodoPendolo, passoPendolo: passoPendolo, accoppiati: accoppiati };
 
   /* ═══ 1. proiettile ═════════════════════════════════════════════════════ */
-  function schedaProiettile(div) {
-    var G = griglia(div), st = { v0: 30, th: 45, k: 0.01, h: 0 }, info;
-    F.cursore(G.pan, ['v₀ (m/s)', 'v₀ (m/s)'], 5, 120, 1, st.v0, function (v) { st.v0 = v; calcola(); });
-    F.cursore(G.pan, ['angolo θ (°)', 'angle θ (°)'], 1, 89, 1, st.th, function (v) { st.th = v; calcola(); });
-    F.cursore(G.pan, ['resistenza k (1/m)', 'drag k (1/m)'], 0, 0.05, 0.001, st.k, function (v) { st.k = v; calcola(); }, function (v) { return v.toFixed(3); });
-    F.cursore(G.pan, ['quota di lancio (m)', 'launch height (m)'], 0, 50, 1, st.h, function (v) { st.h = v; calcola(); });
-    info = nota(G.pan);
-    var c = F.tela(G.dx, 0.6), A, V, k0 = 0, ctl = null, opt;
-    function calcola() {
-      A = proiettile(st.v0, st.th, st.k, st.h); V = proiettile(st.v0, st.th, 0, st.h); opt = st.k > 0 ? angoloOttimo(st.v0, st.k, st.h) : angoloOttimo(st.v0, 0, st.h);
-      info.innerHTML = t('Con l’aria: gittata ', 'With air: range ') + '<b class="bsiFX-num">' + fmt(A.R) + ' m</b>, ' + t('quota massima ', 'max height ') + fmt(A.H) + ' m, ' + t('volo ', 'flight ') + fmt(A.T) + ' s, ' + t('arriva a ', 'lands at ') + fmt(A.vfin) + ' m/s' +
-        '<br>' + t('Nel vuoto: gittata ', 'In vacuum: range ') + fmt(V.R) + ' m, ' + t('quota ', 'height ') + fmt(V.H) + ' m' + (st.h === 0 ? ' (v₀² sin 2θ / g = ' + fmt(st.v0 * st.v0 * Math.sin(2 * st.th * Math.PI / 180) / g) + ')' : '') +
-        '<br>' + t('Angolo di gittata massima: ', 'Angle of maximum range: ') + '<b>' + fmt(opt) + '°</b>' + (st.k > 0 ? t(' (nel vuoto e da terra sarebbe 45°: la resistenza lo abbassa)', ' (45° in vacuum from the ground: drag lowers it)') : '') +
-        '<br>' + t('Velocità limite in caduta √(g/k) = ', 'Terminal velocity √(g/k) = ') + (st.k > 0 ? fmt(Math.sqrt(g / st.k)) + ' m/s' : '∞');
-      k0 = 0; if (ctl) ctl.sveglia();
-    }
-    function disegna(f) {
-      var xs = V.pts.map(function (p) { return p[0]; }), ys = V.pts.map(function (p) { return p[1]; }), n = Math.max(2, Math.floor(A.pts.length * f));
-      var o = F.grafico(c, { serie: [{ x: xs, y: ys, col: '#7c6fff', tratt: true, etich: ['nel vuoto', 'vacuum'] }, { x: A.pts.slice(0, n).map(function (p) { return p[0]; }), y: A.pts.slice(0, n).map(function (p) { return p[1]; }), col: '#5eead4', larg: 2.5, etich: ['con l’aria', 'with air'] }], xmin: 0, xmax: Math.max(V.R, A.R) * 1.05, ymin: 0, ymax: Math.max(V.H, A.H) * 1.15 + 0.1, xl: ['x (m)', 'x (m)'], yl: ['y (m)', 'y (m)'], legenda: [{ col: '#7c6fff', etich: ['nel vuoto', 'vacuum'] }, { col: '#5eead4', etich: ['con l’aria', 'with air'] }] });
-      var p = A.pts[n - 1]; o.q.fillStyle = '#ffd24a'; o.q.beginPath(); o.q.arc(o.X(p[0]), o.Y(p[1]), 6, 0, Math.PI * 2); o.q.fill();
-    }
-    calcola();
-    /* il volo dura il suo tempo vero (al massimo 3 s alla velocita' ×1) */
-    ctl = anima(c, function (dt) { k0 = Math.min(1, k0 + dt / Math.max(1, Math.min(3, A.T))); disegna(k0); if (k0 >= 1) return false; }, { ricomincia: function () { k0 = 0; } }); F.alRidimensiona(function () { disegna(1); });
-  }
 
   /* ═══ 2. urti ═══════════════════════════════════════════════════════════ */
-  function schedaUrti(div) {
-    var G = griglia(div), st = { m1: 2, v1: 3, m2: 1, v2: -1, e: 1 }, info;
-    F.cursore(G.pan, ['m₁ (kg)', 'm₁ (kg)'], 0.5, 10, 0.5, st.m1, function (v) { st.m1 = v; ricomincia(); });
-    F.cursore(G.pan, ['v₁ (m/s)', 'v₁ (m/s)'], -5, 5, 0.5, st.v1, function (v) { st.v1 = v; ricomincia(); });
-    F.cursore(G.pan, ['m₂ (kg)', 'm₂ (kg)'], 0.5, 10, 0.5, st.m2, function (v) { st.m2 = v; ricomincia(); });
-    F.cursore(G.pan, ['v₂ (m/s)', 'v₂ (m/s)'], -5, 5, 0.5, st.v2, function (v) { st.v2 = v; ricomincia(); });
-    F.cursore(G.pan, ['restituzione e', 'restitution e'], 0, 1, 0.05, st.e, function (v) { st.e = v; ricomincia(); }, function (v) { return v === 1 ? t('1 (elastico)', '1 (elastic)') : v === 0 ? t('0 (anelastico)', '0 (inelastic)') : v.toFixed(2); });
-    info = nota(G.pan);
-    var c = F.tela(G.dx, 0.36), sim, ctl = null;
+  function schedaUrti(pan) {
+    var st = { m1: 2, v1: 3, m2: 1, v2: -1, e: 1 }, info, sim, cb = {};
+    F.cursore(pan, ['m₁ (kg)', 'm₁ (kg)'], 0.5, 10, 0.5, st.m1, function (v) { st.m1 = v; ricomincia(); });
+    F.cursore(pan, ['v₁ (m/s)', 'v₁ (m/s)'], -5, 5, 0.5, st.v1, function (v) { st.v1 = v; ricomincia(); });
+    F.cursore(pan, ['m₂ (kg)', 'm₂ (kg)'], 0.5, 10, 0.5, st.m2, function (v) { st.m2 = v; ricomincia(); });
+    F.cursore(pan, ['v₂ (m/s)', 'v₂ (m/s)'], -5, 5, 0.5, st.v2, function (v) { st.v2 = v; ricomincia(); });
+    F.cursore(pan, ['restituzione e', 'restitution e'], 0, 1, 0.05, st.e, function (v) { st.e = v; ricomincia(); }, function (v) { return v === 1 ? t('1 (elastico)', '1 (elastic)') : v === 0 ? t('0 (anelastico)', '0 (inelastic)') : v.toFixed(2); });
+    info = nota(pan);
     function ricomincia() {
       var r = urto(st.m1, st.v1, st.m2, st.v2, st.e);
-      sim = { x1: -2.2, x2: 2.2, v1: st.v1, v2: st.v2, urtato: false, tt: 0, r: r };
+      sim = { x1: -2.2, x2: 2.2, v1: st.v1, v2: st.v2, urtato: false, tt: 0, fine: 0, r: r };
       if (st.v1 - st.v2 <= 0) info.innerHTML = t('Con queste velocità i carrelli non si avvicinano: nessun urto.', 'With these velocities the carts do not approach: no collision.');
       else info.innerHTML = t('Dopo l’urto: ', 'After the collision: ') + 'v₁′ = <b class="bsiFX-num">' + fmt(r.u1) + '</b> m/s, v₂′ = <b class="bsiFX-num">' + fmt(r.u2) + '</b> m/s<br>' +
         t('Quantità di moto: ', 'Momentum: ') + fmt(r.P0) + ' → ' + fmt(r.P1) + ' kg·m/s (' + t('si conserva sempre', 'always conserved') + ')<br>' +
         t('Energia cinetica: ', 'Kinetic energy: ') + fmt(r.K0) + ' → ' + fmt(r.K1) + ' J; ' + t('persa ', 'lost ') + '<b>' + fmt(r.persa) + ' J</b> = ½μ(1 − e²)v_rel² ' + t('con μ = m₁m₂/(m₁+m₂)', 'with μ = m₁m₂/(m₁+m₂)') + '<br>' +
         t('Il centro di massa si muove sempre a ', 'The centre of mass always moves at ') + fmt(r.vcm) + ' m/s' + (st.e === 1 && st.m1 === st.m2 ? t('. Masse uguali, urto elastico: le velocità si scambiano.', '. Equal masses, elastic collision: velocities swap.') : '');
-      if (ctl) ctl.sveglia(); else ctl = anima(c, passo, { ricomincia: function () { var v = ctl; ctl = null; ricomincia(); ctl = v; } });
-    }
-    function passo(dt) {
-      var s = sim, w1 = 0.25 * Math.cbrt(st.m1), w2 = 0.25 * Math.cbrt(st.m2);
-      s.tt += dt;
-      if (!s.urtato && s.x2 - s.x1 <= (w1 + w2) && s.v1 > s.v2) { s.v1 = s.r.u1; s.v2 = s.r.u2; s.urtato = true; }
-      s.x1 += s.v1 * dt * 0.5; s.x2 += s.v2 * dt * 0.5;
-      var P = pennello(c), q = P.q, W = P.W, H = P.H, X = function (x) { return W / 2 + x * W / 7; }, y0 = H * 0.68;
-      q.strokeStyle = '#34465f'; q.lineWidth = 2; q.beginPath(); q.moveTo(10, y0); q.lineTo(W - 10, y0); q.stroke();
-      [[s.x1, w1, '#5eead4', 'm₁', s.v1], [s.x2, w2, '#ff8a80', 'm₂', s.v2]].forEach(function (b) {
-        var x = X(b[0]), w = b[1] * W / 7, h = 26 + 10 * b[1];
-        q.fillStyle = b[2]; q.fillRect(x - w, y0 - h, 2 * w, h);
-        q.fillStyle = '#081522'; q.font = 'bold 12px system-ui'; q.textAlign = 'center'; q.fillText(b[3], x, y0 - h / 2 + 4);
-        q.strokeStyle = b[2]; q.fillStyle = b[2]; q.lineWidth = 2; var L = b[4] * 18; q.beginPath(); q.moveTo(x, y0 - h - 10); q.lineTo(x + L, y0 - h - 10); q.stroke();
-        if (Math.abs(L) > 4) { q.beginPath(); q.moveTo(x + L, y0 - h - 10); q.lineTo(x + L - 6 * Math.sign(L), y0 - h - 14); q.lineTo(x + L - 6 * Math.sign(L), y0 - h - 6); q.fill(); }
-        q.font = '11px system-ui'; q.fillText(fmt(b[4]) + ' m/s', x, y0 + 16);
-      });
-      var xcm = (st.m1 * s.x1 + st.m2 * s.x2) / (st.m1 + st.m2); q.fillStyle = '#ffd24a'; q.beginPath(); q.moveTo(X(xcm), y0 + 22); q.lineTo(X(xcm) - 5, y0 + 30); q.lineTo(X(xcm) + 5, y0 + 30); q.fill(); q.font = '10px system-ui'; q.fillText(t('CM', 'CM'), X(xcm), y0 + 42);
-      c.setAttribute('aria-label', t('urto fra due carrelli', 'collision between two carts'));
-      if (Math.abs(s.x1) > 4 && Math.abs(s.x2) > 4 || s.tt > 14) return false;
+      if (cb.nuovo) cb.nuovo();
     }
     ricomincia();
+    nota(pan).innerHTML = '<i>' + t('Le posizioni vengono dai conti, a metà della velocità vera. La rotaia soffia aria, perciò l’attrito è trascurato. Carrelli, rotaia e colori sono disegnati; la punta gialla segue il centro di massa.', 'Positions come from the calculation, at half the real speed. The track blows air, so friction is neglected. Carts, track and colours are drawn; the yellow tip follows the centre of mass.') + '</i>';
+    return {
+      etichetta: ['Due carrelli su una rotaia a cuscino d’aria', 'Two carts on an air track'],
+      tre: function (S, T) {
+        var P = globale.BSICinema.banco(S, T, 'urti', passo), U = P.U, w1, w2;
+        function posa() { var s = sim; U.uA.value = s.x1; U.uB.value = s.x2; U.uC.value = w1; U.uD.value = w2; U.uVe.value.set(s.v1, s.v2, (st.m1 * s.x1 + st.m2 * s.x2) / (st.m1 + st.m2), 0); S.didascalia.textContent = (s.urtato ? t('Dopo: ', 'After: ') : t('Prima: ', 'Before: ')) + 'v₁ = ' + fmt(s.v1) + ' m/s · v₂ = ' + fmt(s.v2) + ' m/s'; }
+        cb.nuovo = function () { w1 = 0.25 * Math.cbrt(st.m1); w2 = 0.25 * Math.cbrt(st.m2); posa(); P.Q.cambia(); };
+        function passo(dt) {
+          if (S.fermo) return false; var s = sim; dt = Math.min(0.05, dt || 0); s.tt += dt;
+          /* fermi contro l'arresto in fondo alla rotaia: un attimo di pausa, poi si ricomincia */
+          if (s.fine) { s.fine += dt; if (s.fine > 1.6) ricomincia(); return true; }
+          if (!s.urtato && s.x2 - s.x1 <= w1 + w2 && s.v1 > s.v2) { s.v1 = s.r.u1; s.v2 = s.r.u2; s.urtato = true; }
+          s.x1 += s.v1 * dt * 0.5; s.x2 += s.v2 * dt * 0.5; if (s.x1 - w1 < -4.78 || s.x2 + w2 > 4.78 || s.tt > 14) s.fine = 0.001; posa(); return true;
+        }
+        cb.nuovo(); S.vista.bersaglio.set(0, 0, 1.05); S.inquadra(10.4, -1.5, 1.25);
+      }
+    };
   }
 
   /* ═══ 3. pendolo ════════════════════════════════════════════════════════ */
-  function schedaPendolo(div) {
-    var G = griglia(div), st = { L: 1, th: 60, gam: 0 }, info;
-    F.cursore(G.pan, ['lunghezza L (m)', 'length L (m)'], 0.2, 3, 0.1, st.L, function (v) { st.L = v; ricomincia(); }, function (v) { return v.toFixed(1); });
-    F.cursore(G.pan, ['ampiezza θ₀ (°)', 'amplitude θ₀ (°)'], 1, 179, 1, st.th, function (v) { st.th = v; ricomincia(); });
-    F.cursore(G.pan, ['smorzamento γ (1/s)', 'damping γ (1/s)'], 0, 1, 0.02, st.gam, function (v) { st.gam = v; ricomincia(); }, function (v) { return v.toFixed(2); });
-    info = nota(G.pan);
-    var c = F.tela(G.dx, 0.5), s, scia, ctl = null;
+  function schedaPendolo(pan, dx) {
+    var st = { L: 1, th: 60, gam: 0 }, info, cb = {};
+    F.cursore(pan, ['lunghezza L (m)', 'length L (m)'], 0.2, 3, 0.1, st.L, function (v) { st.L = v; ricomincia(); }, function (v) { return v.toFixed(1); });
+    F.cursore(pan, ['ampiezza θ₀ (°)', 'amplitude θ₀ (°)'], 1, 179, 1, st.th, function (v) { st.th = v; ricomincia(); });
+    F.cursore(pan, ['smorzamento γ (1/s)', 'damping γ (1/s)'], 0, 1, 0.02, st.gam, function (v) { st.gam = v; ricomincia(); }, function (v) { return v.toFixed(2); });
+    info = nota(pan);
+    var c = F.tela(dx, 0.5), s, scia;
     function ricomincia() {
       s = [st.th * Math.PI / 180, 0]; scia = [];
       var Te = periodoPendolo(st.L, st.th), T0 = 2 * Math.PI * Math.sqrt(st.L / g);
       info.innerHTML = t('Periodo esatto ', 'Exact period ') + 'T = 4√(L/g)·K(sin θ₀/2) = <b class="bsiFX-num">' + fmt(Te) + ' s</b><br>' + t('Piccole oscillazioni ', 'Small oscillations ') + 'T₀ = 2π√(L/g) = ' + fmt(T0) + ' s<br>' + t('Errore dell’approssimazione: ', 'Error of the approximation: ') + '<b>' + fmt((Te / T0 - 1) * 100) + ' %</b>' + (st.th <= 15 ? t(' (sotto l’1 % fino a circa 23°)', ' (below 1 % up to about 23°)') : '') +
-        '<br>' + t('A destra lo spazio delle fasi (θ, ω): le curve chiuse sono oscillazioni, la separatrice (tratteggiata) passa per θ = ±180°; con lo smorzamento la traiettoria spiraleggia verso l’origine.', 'Right: phase space (θ, ω): closed curves are oscillations, the separatrix (dashed) goes through θ = ±180°; with damping the trajectory spirals into the origin.');
-      if (!ctl) ctl = anima(c, passo, { ricomincia: function () { s = [st.th * Math.PI / 180, 0]; scia = []; } }); else ctl.sveglia();
+        '<br>' + t('Sotto, lo spazio delle fasi (θ, ω): le curve chiuse sono oscillazioni, la separatrice (tratteggiata) passa per θ = ±180°; con lo smorzamento la traiettoria spiraleggia verso l’origine.', 'Below: phase space (θ, ω): closed curves are oscillations, the separatrix (dashed) goes through θ = ±180°; with damping the trajectory spirals into the origin.');
+      if (cb.nuovo) cb.nuovo(); else fasi();
     }
-    function passo(dt) {
-      for (var i = 0; i < 8; i++) s = passoPendolo(s, st.L, st.gam, dt / 8);
-      scia.push([s[0], s[1]]); if (scia.length > 1500) scia.shift();
+    function fasi() {
       var P = pennello(c), q = P.q, W = P.W, H = P.H;
-      /* il pendolo a sinistra */
-      var ox = W * 0.25, oy = H * 0.12, Lp = Math.min(W * 0.2, H * 0.38), x = ox + Lp * Math.sin(s[0]), y = oy + Lp * Math.cos(s[0]);
-      q.strokeStyle = '#34465f'; q.setLineDash([3, 4]); q.beginPath(); q.moveTo(ox, oy); q.lineTo(ox, oy + Lp * 1.1); q.stroke(); q.setLineDash([]);
-      q.strokeStyle = '#c9d3df'; q.lineWidth = 2; q.beginPath(); q.moveTo(ox, oy); q.lineTo(x, y); q.stroke();
-      q.fillStyle = '#5eead4'; q.beginPath(); q.arc(x, y, 12, 0, Math.PI * 2); q.fill(); q.fillStyle = '#8494a8'; q.fillRect(ox - 20, oy - 4, 40, 4);
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.textAlign = 'left'; q.fillText('θ = ' + fmt(s[0] * 180 / Math.PI) + '°', 10, H - 12);
-      /* lo spazio delle fasi a destra */
-      var px0 = W * 0.52, pw = W * 0.45, py0 = H * 0.08, ph = H * 0.84, wmax = 2.2 * Math.sqrt(g / st.L), PX = function (a) { return px0 + (a / (2 * Math.PI) + 0.5) * pw; }, PY = function (w) { return py0 + ph / 2 - w / wmax * ph / 2; };
+      /* lo spazio delle fasi */
+      var px0 = 10, pw = W - 20, py0 = H * 0.08, ph = H * 0.84, wmax = 2.2 * Math.sqrt(g / st.L), PX = function (a) { return px0 + (a / (2 * Math.PI) + 0.5) * pw; }, PY = function (w) { return py0 + ph / 2 - w / wmax * ph / 2; };
       q.strokeStyle = '#1d2f49'; q.strokeRect(px0, py0, pw, ph); q.beginPath(); q.moveTo(px0, PY(0)); q.lineTo(px0 + pw, PY(0)); q.moveTo(PX(0), py0); q.lineTo(PX(0), py0 + ph); q.stroke();
       /* separatrice: ω = ±2√(g/L) cos(θ/2) */
       q.strokeStyle = '#ffd24a'; q.setLineDash([4, 4]);
@@ -211,19 +174,29 @@
       var a0 = Math.atan2(Math.sin(s[0]), Math.cos(s[0])); q.fillStyle = '#ff8a80'; q.beginPath(); q.arc(PX(a0), PY(s[1]), 4, 0, Math.PI * 2); q.fill();
       q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.textAlign = 'center'; q.fillText('θ', px0 + pw - 8, PY(0) - 4); q.fillText('ω', PX(0) + 10, py0 + 12);
       q.fillText('−180°', PX(-Math.PI) + 14, py0 + ph - 4); q.fillText('180°', PX(Math.PI) - 12, py0 + ph - 4);
-      c.setAttribute('aria-label', t('pendolo e spazio delle fasi', 'pendulum and phase space'));
+      c.setAttribute('aria-label', t('spazio delle fasi del pendolo', 'pendulum phase space'));
     }
-    ricomincia();
+    ricomincia(); F.alRidimensiona(fasi);
+    nota(pan).innerHTML = '<i>' + t('L’angolo è quello calcolato, in tempo vero. L’asta è rigida, così si può partire anche da sopra; il disegno la mostra sempre lunga uguale. I segni rossi sono l’ampiezza di partenza.', 'The angle is the calculated one, in real time. The rod is rigid, so you can start from above too; the drawing always shows it the same length. The red marks are the starting amplitude.') + '</i>';
+    return {
+      etichetta: ['Un pendolo di ottone davanti a un goniometro', 'A brass pendulum in front of a protractor'],
+      tre: function (S, T) {
+        var P = globale.BSICinema.banco(S, T, 'pendolo', passo), tg = 0;
+        function posa() { P.U.uA.value = s[0]; P.U.uB.value = st.th; S.didascalia.textContent = 'θ = ' + (s[0] * 180 / Math.PI).toFixed(0) + '° · ω = ' + s[1].toFixed(2) + ' rad/s'; }
+        function passo(dt) { if (S.fermo) return false; dt = Math.min(0.05, dt || 0); for (var i = 0; i < 8; i++) s = passoPendolo(s, st.L, st.gam, dt / 8); scia.push([s[0], s[1]]); if (scia.length > 1500) scia.shift(); tg += dt; if (tg > 0.06) { tg = 0; fasi(); } posa(); return true; }
+        cb.nuovo = function () { posa(); fasi(); P.Q.cambia(); }; cb.nuovo(); S.vista.bersaglio.set(0, 0, 2.95); S.inquadra(9.4, -1.28, 1.36);
+      }
+    };
   }
 
   /* ═══ 4. oscillatori accoppiati ═════════════════════════════════════════ */
-  function schedaAccoppiati(div) {
-    var G = griglia(div), st = { k: 10, kc: 1, m: 1, modo: 'uno' }, info, tt = 0, sol;
-    F.cursore(G.pan, ['k molle esterne (N/m)', 'k outer springs (N/m)'], 1, 30, 1, st.k, function (v) { st.k = v; ricomincia(); });
-    F.cursore(G.pan, ['k_c molla centrale (N/m)', 'k_c middle spring (N/m)'], 0.1, 10, 0.1, st.kc, function (v) { st.kc = v; ricomincia(); }, function (v) { return v.toFixed(1); });
-    F.scelta(G.pan, ['Condizione iniziale', 'Initial condition'], [['uno', t('sposto solo la prima massa', 'displace only the first mass')], ['fase', t('modo in fase (x₁ = x₂)', 'in-phase mode (x₁ = x₂)')], ['opp', t('modo in opposizione (x₁ = −x₂)', 'out-of-phase mode (x₁ = −x₂)')]], st.modo, function (v) { st.modo = v; ricomincia(); });
-    info = nota(G.pan);
-    var c = F.tela(G.dx, 0.3), c2 = F.tela(G.dx, 0.42), ctl = null;
+  function schedaAccoppiati(pan, dx) {
+    var st = { k: 10, kc: 1, m: 1, modo: 'uno' }, info, tt = 0, sol, cb = {};
+    F.cursore(pan, ['k molle esterne (N/m)', 'k outer springs (N/m)'], 1, 30, 1, st.k, function (v) { st.k = v; ricomincia(); });
+    F.cursore(pan, ['k_c molla centrale (N/m)', 'k_c middle spring (N/m)'], 0.1, 10, 0.1, st.kc, function (v) { st.kc = v; ricomincia(); }, function (v) { return v.toFixed(1); });
+    F.scelta(pan, ['Condizione iniziale', 'Initial condition'], [['uno', t('sposto solo la prima massa', 'displace only the first mass')], ['fase', t('modo in fase (x₁ = x₂)', 'in-phase mode (x₁ = x₂)')], ['opp', t('modo in opposizione (x₁ = −x₂)', 'out-of-phase mode (x₁ = −x₂)')]], st.modo, function (v) { st.modo = v; ricomincia(); });
+    info = nota(pan);
+    var c2 = F.tela(dx, 0.42);
     function ricomincia() {
       var A = 1, x10 = A, x20 = st.modo === 'uno' ? 0 : st.modo === 'fase' ? A : -A;
       sol = accoppiati(st.k, st.kc, st.m, x10, x20); tt = 0;
@@ -231,21 +204,23 @@
         (st.modo === 'uno' ? t('Spostando una sola massa si eccitano entrambi i modi: l’energia passa da una massa all’altra con periodo ', 'Displacing one mass excites both modes: energy flows from one mass to the other with period ') + '2π/(ω₂ − ω₁) = <b>' + fmt(sol.Tbatt) + ' s</b>. ' + t('Più debole è l’accoppiamento, più lento lo scambio.', 'The weaker the coupling, the slower the exchange.') : t('Partendo da un modo normale le masse oscillano per sempre con una sola frequenza: è questo che rende i modi «normali».', 'Starting from a normal mode the masses oscillate for ever at a single frequency: that is what makes modes «normal».')) +
         '<br>' + t('È lo stesso fenomeno delle vibrazioni simmetrica e antisimmetrica di CO₂ e H₂O.', 'It is the same phenomenon as the symmetric and antisymmetric vibrations of CO₂ and H₂O.');
       grafico();
-      if (!ctl) ctl = anima(c, passo, { ricomincia: function () { tt = 0; } }); else ctl.sveglia();
+      if (cb.nuovo) cb.nuovo();
     }
     function grafico() {
       var xs = [], a = [], b = [], Tm = Math.min(60, Math.max(4 * 2 * Math.PI / sol.w1, 1.3 * sol.Tbatt)); for (var i = 0; i <= 900; i++) { var u = Tm * i / 900; xs.push(u); a.push(sol.x1(u)); b.push(sol.x2(u)); }
       F.grafico(c2, { serie: [{ x: xs, y: a, col: '#5eead4', etich: 'x₁' }, { x: xs, y: b, col: '#ff8a80', etich: 'x₂' }], ymin: -1.1, ymax: 1.1, xl: ['t (s)', 't (s)'], yl: ['spostamento', 'displacement'], legenda: [{ col: '#5eead4', etich: 'x₁' }, { col: '#ff8a80', etich: 'x₂' }] });
     }
-    function passo(dt) {
-      tt += dt; var P = pennello(c), q = P.q, W = P.W, H = P.H, y0 = H / 2, A = W * 0.07, x1 = W / 3 + sol.x1(tt) * A, x2 = 2 * W / 3 + sol.x2(tt) * A;
-      function molla(xa, xb, col, n) { q.strokeStyle = col; q.lineWidth = 1.6; q.beginPath(); q.moveTo(xa, y0); for (var i = 1; i < n * 2; i++) q.lineTo(xa + (xb - xa) * i / (n * 2), y0 + (i % 2 ? -8 : 8)); q.lineTo(xb, y0); q.stroke(); }
-      q.fillStyle = '#34465f'; q.fillRect(6, y0 - 22, 6, 44); q.fillRect(W - 12, y0 - 22, 6, 44);
-      molla(12, x1 - 16, '#9fb1c6', 7); molla(x1 + 16, x2 - 16, '#ffd24a', 7); molla(x2 + 16, W - 12, '#9fb1c6', 7);
-      q.fillStyle = '#5eead4'; q.fillRect(x1 - 16, y0 - 16, 32, 32); q.fillStyle = '#ff8a80'; q.fillRect(x2 - 16, y0 - 16, 32, 32);
-      c.setAttribute('aria-label', t('due masse accoppiate da molle', 'two masses coupled by springs'));
-    }
     ricomincia(); F.alRidimensiona(grafico);
+    nota(pan).innerHTML = '<i>' + t('Masse da 1 kg. Lo spostamento segue la soluzione esatta, in tempo vero; l’ampiezza è scelta per vedere bene. Il filo della molla centrale si ingrossa con k_c: è un segno, non una misura.', 'Masses of 1 kg. The displacement follows the exact solution, in real time; the amplitude is chosen for visibility. The middle spring wire thickens with k_c: a sign, not a measurement.') + '</i>';
+    return {
+      etichetta: ['Due masse e tre molle su una guida', 'Two masses and three springs on a rail'],
+      tre: function (S, T) {
+        var P = globale.BSICinema.banco(S, T, 'molle', passo);
+        function posa() { P.U.uA.value = -1.5 + 0.75 * sol.x1(tt); P.U.uB.value = 1.5 + 0.75 * sol.x2(tt); P.U.uC.value = Math.sqrt(st.kc); S.didascalia.textContent = 't = ' + tt.toFixed(1) + ' s · x₁ = ' + sol.x1(tt).toFixed(2) + ' · x₂ = ' + sol.x2(tt).toFixed(2); }
+        function passo(dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); posa(); return true; }
+        cb.nuovo = function () { posa(); P.Q.cambia(); }; cb.nuovo(); S.vista.bersaglio.set(0, 0, 0.75); S.inquadra(9.8, -1.42, 1.18);
+      }
+    };
   }
 
   /* ═══ la scheda 3D (v238) ═══════════════════════════════════════════════
@@ -260,7 +235,7 @@
       destra.appendChild(attesa);
       var ctx = costruisci(pan, destra);
       if (!L3) { attesa.textContent = t('Il motore 3D non è disponibile in questa pagina.', 'The 3D engine is not available on this page.'); return; }
-      L3.stile();
+      L3.stile(); if (globale.BSICinema) { destra.className = 'bsiCI-dx'; globale.BSICinema.stileDx(); }
       L3.caricaThree().then(function () {
         attesa.remove();
         var S = new L3.Scena(destra, 0.66);
@@ -310,6 +285,7 @@
       A = proiettile3D(st.v0, st.th, st.k, st.W, st.phi, st.h); V = proiettile3D(st.v0, st.th, 0, 0, 0, st.h); N = proiettile3D(st.v0, st.th, st.k, 0, 0, st.h);
       info.innerHTML = t('Con aria e vento: gittata ', 'With air and wind: range ') + '<b class="bsiFX-num">' + fmt(A.R) + ' m</b>, ' + t('deriva laterale ', 'lateral drift ') + '<b class="bsiFX-num">' + fmt(A.Y) + ' m</b>, ' + t('quota massima ', 'max height ') + fmt(A.H) + ' m, ' + t('volo ', 'flight ') + fmt(A.T) + ' s, ' + t('arrivo a ', 'lands at ') + fmt(A.vfin) + ' m/s' +
         '<br>' + t('Stessa aria senza vento: ', 'Same air, no wind: ') + fmt(N.R) + ' m · ' + t('nel vuoto: ', 'in vacuum: ') + fmt(V.R) + ' m' +
+        '<br>' + t('Senza vento si arriva più lontano con un angolo di ', 'With no wind the longest throw needs an angle of ') + '<b>' + fmt(angoloOttimo(st.v0, st.k, st.h)) + '°</b>' + (st.k > 0 && !st.h ? t(' (nel vuoto 45°)', ' (45° in vacuum)') : '') + ' · ' + t('velocità limite in caduta ', 'terminal velocity ') + (st.k > 0 ? '√(g/k) = ' + fmt(Math.sqrt(g / st.k)) + ' m/s' : '∞') +
         '<br>' + t('Bilancio dell’energia (per kg): ', 'Energy balance (per kg): ') + 'Δ(½v² + gz) = ' + fmt(A.E1 - A.E0) + ' J/kg, ' + t('lavoro della resistenza ', 'work of drag ') + fmt(A.lavoro) + ' J/kg';
       if (cb.nuovo) cb.nuovo();
     }
@@ -317,7 +293,7 @@
     return {
       etichetta: ['Lancio di un proiettile in 3D con resistenza dell’aria e vento', '3D projectile launch with air drag and wind'],
       tre: function (S, T, L3) {
-        var gr = new T.Group(); S.aggiungi(gr);
+        var gr = new T.Group(), Pc = globale.BSICinema.banco(S, T, 'campo', function (dt) { if (S.fermo) return false; Pc.U.uT.value += dt || 0; return true; }); S.aggiungi(gr);
         var palla = L3.sfera(T, 0.15, 0xffd24a, 0, 0, 0, true); S.aggiungi(palla);
         var ombra = new T.Mesh(new T.CircleGeometry(0.13, 24), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5 })); S.aggiungi(ombra);
         var fv = L3.freccia(T, [0, 0, 0], [1, 0, 0], 0xffd24a, 0.25), fa = L3.freccia(T, [0, 0, 0], [0, 0, -1], 0xff6b6b, 0.25); S.aggiungi(fv); S.aggiungi(fa);
@@ -332,27 +308,28 @@
           var p = P(m(a.p, b.p)), v = m(a.v, b.v), ac = m(a.a, b.a), sv = 1.8 / st.v0, sa = 1.1 / g;
           palla.position.set(p[0], p[1], p[2]); ombra.position.set(p[0], p[1], 0.01);
           puntaFreccia(T, fv, p, [v[0] * sv, v[1] * sv, v[2] * sv]); puntaFreccia(T, fa, p, [ac[0] * sa, ac[1] * sa, ac[2] * sa]);
-          S.didascalia.textContent = 't = ' + tc.toFixed(2) + ' s · |v| = ' + Math.hypot(v[0], v[1], v[2]).toFixed(1) + ' m/s · |a| = ' + Math.hypot(ac[0], ac[1], ac[2]).toFixed(1) + ' m/s²';
+          S.didascalia.textContent = t('Una riga ogni ', 'One line every ') + st.righe + ' m · t = ' + tc.toFixed(2) + ' s · |v| = ' + Math.hypot(v[0], v[1], v[2]).toFixed(1) + ' m/s · |a| = ' + Math.hypot(ac[0], ac[1], ac[2]).toFixed(1) + ' m/s²';
         }
         cb.nuovo = function () {
           svuota(gr);
+          /* le traiettorie sono tubi: una linea da un pixel sul prato non si vede */
+          function tubo(pt, col, r) { var v = pt.filter(function (_, i) { return i % Math.max(1, Math.floor(pt.length / 90)) === 0 || i === pt.length - 1; }).map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }); if (v.length < 2) return new T.Group(); return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(v), Math.max(8, v.length * 2), r, 8), new T.MeshBasicMaterial({ color: col })); }
           /* la scala segue il tiro vero: la parabola del vuoto, che con molta resistenza e' lunga
              anche dieci volte, si taglia dove esce dal riquadro */
           var Lm = Math.max(A.R, N.R, 1.6 * A.H, 2.2 * Math.abs(A.Y), 0.45 * V.R, 1); sc = 9 / Lm; cx = Math.max(A.R, N.R) * sc / 2;
           var dentro = function (q) { var r = P(q.p); return r[0] < cx + 3.2 && r[2] < 7; };
-          var gh = new T.GridHelper(12, 24, 0x2a4a6e, 0x16263d); gh.rotation.x = Math.PI / 2; gr.add(gh);
-          gr.add(L3.linea(T, V.pts.filter(dentro).map(function (q) { return P(q.p); }), 0x9b8cff, 0.85));
-          if (st.W > 0 && st.k > 0) gr.add(L3.linea(T, N.pts.map(function (q) { return P(q.p); }), 0x8494a8, 0.8));
-          gr.add(L3.linea(T, A.pts.map(function (q) { return P(q.p); }), 0x5eead4));
-          gr.add(L3.linea(T, A.pts.map(function (q) { var r = P(q.p); return [r[0], r[1], 0.005]; }), 0x5eead4, 0.3));
+          var giu = Math.pow(10, Math.floor(Math.log10(Lm / 3))), pa = Lm / 3 / giu >= 5 ? 5 * giu : Lm / 3 / giu >= 2 ? 2 * giu : giu; Pc.U.uA.value = sc; Pc.U.uB.value = pa; Pc.U.uC.value = -cx; st.righe = pa; Pc.Q.cambia();
+          gr.add(tubo(V.pts.filter(dentro).map(function (q) { return P(q.p); }), 0xb9a8ff, 0.022));
+          if (st.W > 0 && st.k > 0) gr.add(tubo(N.pts.map(function (q) { return P(q.p); }), 0xd8dee6, 0.016));
+          gr.add(tubo(A.pts.map(function (q) { return P(q.p); }), 0x2ff5d6, 0.036));
+          var ot = tubo(A.pts.map(function (q) { var r = P(q.p); return [r[0], r[1], 0.005]; }), 0x0a2410, 0.03); if (ot.material) { ot.material.transparent = true; ot.material.opacity = 0.55; } ot.scale.z = 0.1; gr.add(ot);
           var fin = P(A.pts[A.pts.length - 1].p); gr.add(L3.sfera(T, 0.1, 0xff8a80, fin[0], fin[1], 0.02, true));
           var et = L3.testo3d(T, 'R = ' + fmt(A.R) + ' m', '#e6fffb', 0.34); et.position.set(fin[0] + 0.3, fin[1], 0.95); gr.add(et);
           if (Math.abs(A.Y) * sc > 0.05) { gr.add(L3.linea(T, [[fin[0], 0, 0.01], [fin[0], fin[1], 0.01]], 0xff8a80, 0.8)); var ed = L3.testo3d(T, 'y = ' + fmt(A.Y) + ' m', '#ff8a80', 0.3); ed.position.set(fin[0] + 0.9, fin[1] / 2, 0.12); gr.add(ed); }
-          gr.add(L3.linea(T, [[-cx - 0.5, 0, 0.005], [cx + 1.5, 0, 0.005]], 0x34465f));
-          var ex = L3.testo3d(T, 'x', '#ff6b6b', 0.3); ex.position.set(cx + 1.8, 0, 0.1); gr.add(ex);
+          
           var base = new T.Mesh(new T.CylinderGeometry(0.08, 0.16, Math.max(0.1, st.h * sc), 16), new T.MeshStandardMaterial({ color: 0x8494a8 })); base.rotation.x = Math.PI / 2; base.position.set(-cx, 0, Math.max(0.1, st.h * sc) / 2); gr.add(base);
           if (st.W > 0) {
-            var fw = st.phi * Math.PI / 180, Lw = 0.5 + 1.6 * st.W / 30, o = [-cx - 1.2, -3.2, 0.6];
+            var fw = st.phi * Math.PI / 180, Lw = 0.5 + 1.6 * st.W / 30, o = [-cx + 0.4, -2.6, 0.5];
             gr.add(L3.freccia(T, o, [o[0] + Lw * Math.cos(fw), o[1] + Lw * Math.sin(fw), o[2]], 0x9fdcff, 0.3));
             var ew = L3.testo3d(T, t('vento ', 'wind ') + fmt(st.W) + ' m/s', '#9fdcff', 0.28); ew.position.set(o[0], o[1] - 0.45, o[2]); gr.add(ew);
           }
@@ -372,7 +349,7 @@
           }
           return true;
         });
-        S.inquadra(15, -1.25, 1.12);
+        S.vista.bersaglio.set(0.6, 0, 1.5); S.inquadra(14, -1.25, 1.40);
       }
     };
   }
@@ -381,11 +358,10 @@
     titolo: ['🎯 Meccanica in movimento', '🎯 Mechanics in motion'],
     sotto: ['Il proiettile con la resistenza dell’aria, gli urti dall’elastico all’anelastico, il pendolo vero con lo spazio delle fasi, gli oscillatori accoppiati e i modi normali: animati, con i numeri che li descrivono.', 'Projectile with air drag, collisions from elastic to inelastic, the real pendulum with its phase space, coupled oscillators and normal modes: animated, with the numbers that describe them.'],
     schede: [
-      { nome: ['🏹 Proiettile con l’aria', '🏹 Projectile with air'], costruisci: schedaProiettile },
-      { nome: ['💥 Urti', '💥 Collisions'], costruisci: schedaUrti },
-      { nome: ['🕰️ Pendolo vero', '🕰️ Real pendulum'], costruisci: schedaPendolo },
-      { nome: ['🔗 Oscillatori accoppiati', '🔗 Coupled oscillators'], costruisci: schedaAccoppiati },
-      { nome: ['🌬️ Lancio 3D con vento', '🌬️ 3D launch with wind'], costruisci: scheda3D(schedaLancio3D) }
+      { nome: ['🏹 Lancio con l’aria e il vento', '🏹 Launch with air and wind'], costruisci: scheda3D(schedaLancio3D) },
+      { nome: ['💥 Urti', '💥 Collisions'], costruisci: scheda3D(schedaUrti) },
+      { nome: ['🕰️ Pendolo vero', '🕰️ Real pendulum'], costruisci: scheda3D(schedaPendolo) },
+      { nome: ['🔗 Oscillatori accoppiati', '🔗 Coupled oscillators'], costruisci: scheda3D(schedaAccoppiati) }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

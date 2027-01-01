@@ -265,7 +265,7 @@ value the script prints:
 | 🧮 Live Hartree-Fock · 🧊 Orbitals in 3D | `verifica-shf-3d` | 9 | H₂ at 1.4 bohr: E = −1.116714 Eh (Szabo-Ostlund); ∫\|ψ\|² over the grid = 1.0000 for σg and σu |
 | 🎻 Rovibrational spectroscopy · 🧊 3D rotation and vibration | `verifica-srotovib-3d` | 10 | T + V = G(v) along the classical motion within 9.5·10⁻⁹; CO₂: ν₁ IR-inactive, ν₂ and ν₃ active |
 | 🎱 Molecular dynamics · 🧊 3D box | `verifica-sdinmol-3d` | 7 | NVE: \|ΔE\| per particle 9.6·10⁻⁴ over 2000 steps; thermostat: ⟨T⟩ = 1.400 like the bath |
-| 🎯 Mechanics in motion · 🌬️ 3D launch with wind | `verifica-sfismecc-3d` | 7 | in vacuum R = v₀² sin 2θ/g = 91.774 m even with 15 m/s of wind; terminal speed √(g/k) = 22.145 m/s (measured 22.1435) |
+| 🎯 Mechanics in motion · 🏹 Launch with air and wind | `verifica-sfismecc-3d` | 7 | in vacuum R = v₀² sin 2θ/g = 91.774 m even with 15 m/s of wind; terminal speed √(g/k) = 22.145 m/s (measured 22.1435) |
 | ⚡ Electromagnetism in motion · 🌀 3D fields and Lorentz | `verifica-sfisem-3d` | 8 | Larmor radius mv⊥/qB = 0.61538 (measured 0.61539); E×B drift = (0, −0.5) the same for q = +1 and q = −1 |
 | 〰️ Waves and optics · 🌊 3D ripple tank | `verifica-sfisonde-3d` | 6 | d = 3λ gives 6 nodal lines, d = 0.4λ none; far minima at arcsin((m + ½)λ/d) within 2.1·10⁻⁵ rad |
 | 🪐 Gravitation · 🕳️ The gravity well | `verifica-sfisgrav-3d` | 8 | \|∇U\| at the five Lagrange points 1.1·10⁻¹⁵; measured period 7.2779 = 2π a^(3/2) |

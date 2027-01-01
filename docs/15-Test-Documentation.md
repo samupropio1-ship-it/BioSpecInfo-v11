@@ -278,7 +278,7 @@ con il valore che lo script stampa:
 | 🧮 Hartree-Fock in diretta · 🧊 Orbitali in 3D | `verifica-shf-3d` | 9 | H₂ a 1,4 bohr: E = −1,116714 Eh (Szabo-Ostlund); ∫\|ψ\|² sulla griglia = 1,0000 per σg e σu |
 | 🎻 Spettroscopia rotovibrazionale · 🧊 Rotazione e vibrazione 3D | `verifica-srotovib-3d` | 10 | T + V = G(v) lungo il moto classico entro 9,5·10⁻⁹; CO₂: ν₁ inattivo in IR, ν₂ e ν₃ attivi |
 | 🎱 Dinamica molecolare · 🧊 Scatola 3D | `verifica-sdinmol-3d` | 7 | NVE: \|ΔE\| per particella 9,6·10⁻⁴ su 2000 passi; termostato: ⟨T⟩ = 1,400 come il bagno |
-| 🎯 Meccanica in movimento · 🌬️ Lancio 3D con vento | `verifica-sfismecc-3d` | 7 | nel vuoto R = v₀² sin 2θ/g = 91,774 m anche con 15 m/s di vento; velocità limite √(g/k) = 22,145 m/s (misurata 22,1435) |
+| 🎯 Meccanica in movimento · 🏹 Lancio con l’aria e il vento | `verifica-sfismecc-3d` | 7 | nel vuoto R = v₀² sin 2θ/g = 91,774 m anche con 15 m/s di vento; velocità limite √(g/k) = 22,145 m/s (misurata 22,1435) |
 | ⚡ Elettromagnetismo in movimento · 🌀 Campi 3D e Lorentz | `verifica-sfisem-3d` | 8 | raggio di Larmor mv⊥/qB = 0,61538 (misurato 0,61539); deriva E×B = (0; −0,5) uguale per q = +1 e q = −1 |
 | 〰️ Onde e ottica · 🌊 Ondoscopio 3D | `verifica-sfisonde-3d` | 6 | d = 3λ dà 6 linee nodali, d = 0,4λ nessuna; minimi lontani in arcsin((m + ½)λ/d) entro 2,1·10⁻⁵ rad |
 | 🪐 Gravitazione · 🕳️ Il pozzo della gravità | `verifica-sfisgrav-3d` | 8 | \|∇U\| nei cinque punti di Lagrange 1,1·10⁻¹⁵; periodo misurato 7,2779 = 2π a^(3/2) |
