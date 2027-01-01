@@ -240,91 +240,6 @@
     CELLE: CELLE, vettoriCella: vettoriCella, volumeCella: volumeCella, atomiCella: atomiCella, contaAtomi: contaAtomi, vicini: vicini, raggi: raggi, impaccamento: impaccamento,
     strutturaZ: strutturaZ, reciproco: reciproco, tagliaPiano: tagliaPiano, areaPoligono: areaPoligono, atomiRegione: atomiRegione, pianiMiller: pianiMiller };
 
-  /* ── la cella in tre dimensioni: aste d'acciaio e sfere lucide, con le luci della sezione ── */
-  /** fa(T, S, mattoni) riempie la scena; torna { rifai } */
-  function scenaCella(destra, fa) {
-    var L3 = globale.BSILab3D, o = { S: null, rifai: function () { } }, att = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); destra.appendChild(att);
-    if (!L3) { att.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return o; } L3.stile();
-    L3.caricaThree().then(function () {
-      var T = globale.THREE, S = new L3.Scena(destra, 0.9), M = {}; att.remove(); o.S = S; destra._scena = S; S.inquadra(5.4, 0.75, 1.2);
-      M.sfere = function (P, r, c) { if (!P.length) return; var m = new T.InstancedMesh(new T.SphereGeometry(r, 40, 28), new T.MeshPhysicalMaterial({ color: c, roughness: 0.2, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 }), P.length), X = new T.Matrix4(); P.forEach(function (p, i) { m.setMatrixAt(i, X.makeTranslation(p[0], p[1], p[2])); }); S.radice.add(m); };
-      M.asta = function (a, b, r, c) { var A = new T.Vector3().fromArray(a), Z = new T.Vector3().fromArray(b), d = Z.clone().sub(A), m = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 20), new T.MeshStandardMaterial({ color: c, roughness: 0.28, metalness: 0.85 })); m.position.copy(A).add(Z).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); S.radice.add(m); };
-      M.lastra = function (P, c) { var q = new T.BufferGeometry(), v = []; for (var i = 1; i < P.length - 1; i++) [P[0], P[i], P[i + 1]].forEach(function (p) { v.push(p[0], p[1], p[2]); }); q.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3)); q.computeVertexNormals(); var m = new T.Mesh(q, new T.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.42, side: T.DoubleSide, roughness: 0.08, clearcoat: 1, depthWrite: false })); m.userData.ombra = false; S.radice.add(m); P.forEach(function (p, i) { M.asta(p, P[(i + 1) % P.length], 0.008, 0xc9b6ff); }); };
-      o.rifai = function () { S.pulisci(); fa(T, S, M); S.sporca = true; S.avvia(); }; o.rifai();
-    }).catch(function (e) { att.textContent = '⚠ ' + e.message; }); return o;
-  }
-  /* gli otto vertici e i dodici spigoli della cella unitaria, in coordinate frazionarie */
-  var VERTICI = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [i & 1, (i >> 1) & 1, (i >> 2) & 1]; }), SPIGOLI = []; VERTICI.forEach(function (a, i) { VERTICI.forEach(function (b, j) { if (j > i && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1) SPIGOLI.push([i, j]); }); });
-  /** coordinate frazionarie → scena, con il centro della cella nell'origine e lo spigolo più lungo pari a 2 */
-  function postoCella(V) { var m = 2 / Math.max.apply(null, V.map(function (v) { return Math.hypot(v[0], v[1], v[2]); })); return function (f) { return [0, 1, 2].map(function (c) { return m * ((f[0] - 0.5) * V[0][c] + (f[1] - 0.5) * V[1][c] + (f[2] - 0.5) * V[2][c]); }); }; }
-
-  function schedaBravais(div) {
-    var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
-    g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
-    var sel = 2;
-    F.scelta(pan, ['Reticolo', 'Lattice'], BRAVAIS.map(function (L, i) { return [String(i), t(L.s[0], L.s[1]) + ' ' + L.c]; }), '2', function (v) { sel = +v; disegna(); });
-    var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
-    var sc = scenaCella(destra, function (T, S, M) {
-      var L = BRAVAIS[sel], pt = postoCella(vettori(L)), dentro = [];
-      SPIGOLI.forEach(function (e) { M.asta(pt(VERTICI[e[0]]), pt(VERTICI[e[1]]), 0.022, 0xb9c6d6); }); M.sfere(VERTICI.map(pt), 0.13, 0xd9a441);
-      CENTRI[L.c].forEach(function (cf) { var tutti = [cf]; if (L.c === 'F') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]]; if (L.c === 'C') tutti = [[0.5, 0.5, 0], [0.5, 0.5, 1]]; tutti.forEach(function (f) { if (!dentro.some(function (g) { return g.join() === f.join(); })) dentro.push(f); }); }); M.sfere(dentro.map(pt), 0.13, 0xc4574f); div._punti = [8, dentro.length];
-      S.didascalia.textContent = t(L.s[0], L.s[1]) + ' ' + L.c;
-    });
-    function disegna() {
-      var L = BRAVAIS[sel]; sc.rifai();
-      var nZ = { P: 1, I: 2, F: 4, C: 2, R: 1 }[L.c];
-      info.innerHTML = '<b>' + t(L.s[0], L.s[1]) + ' ' + L.c + '</b><br>a : b : c = ' + L.a + ' : ' + L.b + ' : ' + L.c2 + '<br>α = ' + L.al + '°, β = ' + L.be + '°, γ = ' + L.ga + '°<br>' +
-        t('Punti reticolari per cella', 'Lattice points per cell') + ': <b>' + nZ + '</b><br><br>' + t('Trascina per ruotare. In giallo i vertici, in rosa i punti di centratura (I corpo centrato, F facce centrate, C basi centrate).', 'Drag to rotate. Yellow: corners; pink: centring points (I body-centred, F face-centred, C base-centred).');
-    }
-    disegna();
-  }
-
-  function schedaMiller(div) {
-    var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
-    g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
-    var h = 1, k = 1, l = 1, sis = 'cubico', par = { a: 5.64, b: 5.64, c: 5.64 };
-    F.cursore(pan, 'h', -3, 3, 1, h, function (v) { h = v; disegna(); });
-    F.cursore(pan, 'k', -3, 3, 1, k, function (v) { k = v; disegna(); });
-    F.cursore(pan, 'l', -3, 3, 1, l, function (v) { l = v; disegna(); });
-    F.scelta(pan, ['Sistema cristallino', 'Crystal system'], [['cubico', ['cubico', 'cubic']], ['tetragonale', ['tetragonale', 'tetragonal']], ['ortorombico', ['ortorombico', 'orthorhombic']], ['esagonale', ['esagonale', 'hexagonal']]], sis, function (v) { sis = v; disegna(); });
-    ['a', 'b', 'c'].forEach(function (n) { F.cursore(pan, n + ' (Å)', 2, 12, 0.01, par[n], function (v) { par[n] = v; disegna(); }); });
-    var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
-    function lati() { return sis === 'cubico' ? [par.a, par.a, par.a] : sis === 'ortorombico' ? [par.a, par.b, par.c] : [par.a, par.a, par.c]; }
-    var sc = scenaCella(destra, function (T, S, M) {
-      var a = lati(), pt = postoCella([[a[0], 0, 0], sis === 'esagonale' ? [-a[1] / 2, a[1] * Math.sqrt(3) / 2, 0] : [0, a[1], 0], [0, 0, a[2]]]), vert = VERTICI, i, j, nP = 0;
-      SPIGOLI.forEach(function (e) { M.asta(pt(vert[e[0]]), pt(vert[e[1]]), 0.02, 0xb9c6d6); }); M.sfere(vert.map(pt), 0.11, 0xd9a441);
-      if (h || k || l) {
-        /* tutti i piani della famiglia che tagliano la cella: h x + k y + l z = n */
-        var mn = Math.min(0, h) + Math.min(0, k) + Math.min(0, l), mxv = Math.max(0, h) + Math.max(0, k) + Math.max(0, l);
-        for (var n = Math.ceil(mn); n <= Math.floor(mxv); n++) {
-          if ((n === mn || n === mxv) && (h * h + k * k + l * l) > 1 && n === mn) continue;
-          var pts = [];
-          for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) {
-            if (Math.abs(vert[i][0] - vert[j][0]) + Math.abs(vert[i][1] - vert[j][1]) + Math.abs(vert[i][2] - vert[j][2]) !== 1) continue;
-            var fi = h * vert[i][0] + k * vert[i][1] + l * vert[i][2] - n, fj = h * vert[j][0] + k * vert[j][1] + l * vert[j][2] - n;
-            if (fi * fj < 0 || (fi === 0) !== (fj === 0)) { var s = fi / (fi - fj); pts.push([vert[i][0] + s * (vert[j][0] - vert[i][0]), vert[i][1] + s * (vert[j][1] - vert[i][1]), vert[i][2] + s * (vert[j][2] - vert[i][2])]); }
-          }
-          if (pts.length < 3) continue;
-          var cx = pts.reduce(function (s2, p) { return [s2[0] + p[0] / pts.length, s2[1] + p[1] / pts.length, s2[2] + p[2] / pts.length]; }, [0, 0, 0]);
-          var nn = [h, k, l], u = Math.abs(h) < 0.9 ? [1, 0, 0] : [0, 1, 0];
-          var e1 = [nn[1] * u[2] - nn[2] * u[1], nn[2] * u[0] - nn[0] * u[2], nn[0] * u[1] - nn[1] * u[0]], e2 = [nn[1] * e1[2] - nn[2] * e1[1], nn[2] * e1[0] - nn[0] * e1[2], nn[0] * e1[1] - nn[1] * e1[0]];
-          pts.sort(function (A, B) { var da = [A[0] - cx[0], A[1] - cx[1], A[2] - cx[2]], db = [B[0] - cx[0], B[1] - cx[1], B[2] - cx[2]];
-            return Math.atan2(da[0] * e2[0] + da[1] * e2[1] + da[2] * e2[2], da[0] * e1[0] + da[1] * e1[1] + da[2] * e1[2]) - Math.atan2(db[0] * e2[0] + db[1] * e2[1] + db[2] * e2[2], db[0] * e1[0] + db[1] * e1[1] + db[2] * e1[2]); });
-          M.lastra(pts.map(pt), 0x8f7ae0); nP++;
-        }
-      }
-      div._piani = nP; S.didascalia.textContent = '(' + h + ' ' + k + ' ' + l + ')';
-    });
-    function disegna() {
-      sc.rifai();
-      var d = (h || k || l) ? dSpaziatura(sis, par, h, k, l) : NaN;
-      info.innerHTML = '(' + h + ' ' + k + ' ' + l + ')<br>d = <b class="bsiFX-num">' + (isFinite(d) ? d.toFixed(4) + ' Å' : '—') + '</b><br>' +
-        (isFinite(d) ? '2θ (Cu Kα) = <b class="bsiFX-num">' + (d > 1.5406 / 2 ? (2 * Math.asin(1.5406 / (2 * d)) / RAD).toFixed(2) + '°' : t('fuori portata', 'out of range')) + '</b><br>' : '') +
-        '<br>' + t('I piani della stessa famiglia sono paralleli ed equidistanti: d è la loro distanza. Indici più alti, piani più fitti, d più piccola, angolo di Bragg più grande.', 'Planes of a family are parallel and equidistant: d is their spacing. Higher indices mean denser planes, smaller d, larger Bragg angle.');
-    }
-    disegna();
-  }
-
   function schedaXRD(div) {
     var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div');
     g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
@@ -377,6 +292,48 @@
     };
   }
   function fmt2(v, n) { return v.toFixed(n == null ? 3 : n).replace('.', t(',', '.')); }
+  /* ── i quattordici reticoli e i loro piani (v371): un solo posto per Bravais e Miller ── */
+  var LIBERI = { Cubico: '', Tetragonale: 'c', Ortorombico: 'bc', Esagonale: 'c', Romboedrico: '', Monoclino: 'bc', Triclino: 'bc' };
+  /** vettore reciproco e distanza fra i piani per una cella qualunque, anche obliqua */
+  function pianiObliqui(V, h, k, l) {
+    function cr(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; } var c = cr(V[1], V[2]), vol = V[0][0] * c[0] + V[0][1] * c[1] + V[0][2] * c[2], R = [c, cr(V[2], V[0]), cr(V[0], V[1])].map(function (v) { return v.map(function (x) { return x / vol; }); }), G = [0, 1, 2].map(function (i) { return h * R[0][i] + k * R[1][i] + l * R[2][i]; }), H = [], P = [];
+    R.forEach(function (b) { var n = Math.hypot(b[0], b[1], b[2]), u = b.map(function (x) { return x / n; }); H.push([u, 1 / n], [u.map(function (x) { return -x; }), 0]); });
+    if (h || k || l) for (var n = Math.min(0, h) + Math.min(0, k) + Math.min(0, l); n <= Math.max(0, h) + Math.max(0, k) + Math.max(0, l); n++) { var poly = tagliaPiano(G, n, H); if (poly.length >= 3 && areaPoligono(poly) > 1e-6) P.push(n); }
+    return { G: G, d: 1 / Math.hypot(G[0], G[1], G[2]), facce: H, piani: P, vol: vol };
+  }
+  F.calcolo.cristalli.pianiObliqui = pianiObliqui;
+  function schedaReticoli(pan) {
+    var st = { i: 2, a: 5.64, b: 1, c: 1, h: 1, k: 1, l: 1, piani: true }, cb = {}, cur = {};
+    F.scelta(pan, ['Reticolo', 'Lattice'], BRAVAIS.map(function (L, i) { return [String(i), t(L.s[0], L.s[1]) + ' ' + L.c]; }), '2', function (v) { st.i = +v; var L = BRAVAIS[st.i]; st.b = L.b; st.c = L.c2; ['b', 'c'].forEach(function (q) { cur[q].value = st[q]; cur[q].dispatchEvent(new Event('input')); }); ridisegna(); });
+    cur.a = F.cursore(pan, ['lato a', 'edge a'], 2, 12, 0.01, st.a, function (v) { st.a = v; ridisegna(); }, function (v) { return fmt2(v, 2) + ' Å'; });
+    ['b', 'c'].forEach(function (q) { cur[q] = F.cursore(pan, ['lato ' + q + ' / a', 'edge ' + q + ' / a'], 0.5, 2, 0.01, st[q], function (v) { st[q] = v; ridisegna(); }, function (v) { return fmt2(v, 2); }); });
+    var c = F.el('input', { type: 'checkbox' }); c.checked = true; c.addEventListener('change', function () { st.piani = c.checked; ridisegna(); });
+    pan.appendChild(F.el('label', { style: 'display:flex;gap:6px;align-items:center;min-height:32px;font-size:.88rem;color:#cfe3f7;margin:6px 0' }, [c, F.el('span', { testo: t('piani di Miller (h k l)', 'Miller planes (h k l)') })]));
+    ['h', 'k', 'l'].forEach(function (q) { F.cursore(pan, q, -3, 3, 1, st[q], function (v) { st[q] = v; ridisegna(); }); });
+    var info = F.el('div', { 'class': 'bsiFX-nota' }), spiega = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info); pan.appendChild(spiega);
+    spiega.innerHTML = t('Ogni sfera è un punto del reticolo, non un atomo: dorati i vertici, rossi i punti in più (I al centro, F su tutte le facce, C su due basi). Con h, k, l scegli una famiglia di piani: dividono gli spigoli a, b, c in h, k, l parti. Sono tutti alla stessa distanza d. Indici più alti danno piani più fitti e un angolo di Bragg più grande.', 'Each sphere is a lattice point, not an atom: golden corners, red extra points (I at the centre, F on every face, C on two bases). With h, k, l you choose a family of planes: they divide the edges a, b, c into h, k, l parts. They are all the same distance d apart. Higher indices give denser planes and a larger Bragg angle.');
+    function dati() { var L = BRAVAIS[st.i], li = LIBERI[L.s[0]]; return { L: L, V: vettori({ a: st.a, b: st.a * (li.indexOf('b') >= 0 ? st.b : L.b), c2: st.a * (li.indexOf('c') >= 0 ? st.c : L.c2), al: L.al, be: L.be, ga: L.ga }), li: li }; }
+    function testo(D, Q) {
+      ['b', 'c'].forEach(function (q) { cur[q].parentNode.style.display = D.li.indexOf(q) >= 0 ? '' : 'none'; }); var L = D.L, nZ = { P: 1, I: 2, F: 4, C: 2, R: 1 }[L.c];
+      info.innerHTML = '<b>' + t(L.s[0], L.s[1]) + ' ' + L.c + '</b><br>α = ' + L.al + '°, β = ' + L.be + '°, γ = ' + L.ga + '°<br>' + t('Volume: ', 'Volume: ') + fmt2(Q.vol, 1) + ' Å³ · ' + t('punti per cella: ', 'points per cell: ') + '<b>' + nZ + '</b>' +
+        (Q.piani.length ? '<br><br>(' + st.h + ' ' + st.k + ' ' + st.l + '): d = <b class="bsiFX-num">' + fmt2(Q.d, 4) + ' Å</b><br>2θ (Cu Kα) = <b class="bsiFX-num">' + (Q.d > 1.5406 / 2 ? fmt2(2 * Math.asin(1.5406 / (2 * Q.d)) / RAD, 2) + '°' : t('fuori portata', 'out of range')) + '</b>' : '');
+    }
+    function ridisegna() { var D = dati(), Q = pianiObliqui(D.V, st.h, st.k, st.l); testo(D, Q); if (cb.disegna) cb.disegna(D, Q); }
+    ridisegna();
+    return { nome: ['I quattordici reticoli di Bravais in 3D con i piani di Miller', 'The fourteen Bravais lattices in 3D with Miller planes'], tre: function (S, T) {
+      var P = globale.BSICinema.cella(S, T, function () { return !!S.gira; }); S._cella = P;
+      cb.disegna = function (D, Q) {
+        var V = D.V, c = [0, 1, 2].map(function (i) { return (V[0][i] + V[1][i] + V[2][i]) / 2; }), L = 3 / Math.max.apply(null, V.map(function (v) { return Math.hypot(v[0], v[1], v[2]); })), pt = function (f) { var p = cart(V, f); return [0, 1, 2].map(function (i) { return (p[i] - c[i]) * L; }); };
+        var ver = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [i & 1, (i >> 1) & 1, (i >> 2) & 1]; }), aste = [], centri = { P: [], R: [], I: [[0.5, 0.5, 0.5]], C: [[0.5, 0.5, 0], [0.5, 0.5, 1]], F: [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]] }[D.L.c];
+        ver.forEach(function (a) { [0, 1, 2].forEach(function (i) { if (!a[i]) { var b = a.slice(); b[i] = 1; aste.push([pt(a), pt(b), 0.022, 1]); } }); });
+        function su(f) { var n = st.h * f[0] + st.k * f[1] + st.l * f[2]; return st.piani && Q.piani.some(function (m) { return Math.abs(m - n) < 1e-6; }); }
+        P.metti({ atomi: ver.map(function (f) { var q = pt(f); return [q[0], q[1], q[2], 0.17, 0xe0aa48, 1, su(f)]; }).concat(centri.map(function (f) { var q = pt(f); return [q[0], q[1], q[2], 0.17, 0xc9463c, 0, su(f)]; })), aste: aste, facce: Q.facce.map(function (h) { var n = h[0]; return [n, (h[1] - n[0] * c[0] - n[1] * c[1] - n[2] * c[2]) * L]; }), piano: st.piani && Q.piani.length ? { G: Q.G.map(function (x) { return x / L; }), da: Q.piani[0], a: Q.piani[Q.piani.length - 1], fase: Q.G[0] * c[0] + Q.G[1] * c[1] + Q.G[2] * c[2] } : null });
+        S.didascalia.textContent = t(D.L.s[0], D.L.s[1]) + ' ' + D.L.c + (st.piani && Q.piani.length ? ' · (' + st.h + ' ' + st.k + ' ' + st.l + ')' : '');
+      };
+      S.inquadra(8.6 * (S.cam.aspect < 1.05 ? 1.12 : 1), 0.62, 1.15); if (!MENO_MOTO && !P.Q.lento) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); } ridisegna();
+    } };
+  }
+
   /** i pezzi d'atomo dentro la regione: ogni faccia toccata dimezza, lo spigolo verticale del prisma (120°) lascia un terzo */
   function pezziAtomi(C, rep) { var H = regione(C, rep), n = {}; atomiRegione(C, rep).forEach(function (o) { var lati = 0, basi = 0; H.forEach(function (s, i) { if (Math.abs(s[0][0] * o.p[0] + s[0][1] * o.p[1] + s[0][2] * o.p[2] - s[1]) < 1e-6) { if (C.esa && i < 6) lati++; else basi++; } }); var d = (lati === 2 ? 3 : lati === 1 ? 2 : 1) * Math.pow(2, basi), k = o.el; n[k] = n[k] || {}; n[k][d] = (n[k][d] || 0) + 1; }); return n; }
   function pezzi(C, rep) { var n = pezziAtomi(C, rep); return Object.keys(n).map(function (e) { var ds = Object.keys(n[e]).map(Number).sort(function (a, b) { return b - a; }), s = ds.reduce(function (x, d) { return x + n[e][d] / d; }, 0); return '<b>' + e + '</b>: ' + ds.map(function (d) { return n[e][d] + (d === 1 ? t(' interi', ' whole') : ' × 1/' + d); }).join(' + ') + ' = <b class="bsiFX-num">' + fmt2(s, 0) + '</b>'; }).join('<br>') + (C.esa ? '<br>' + t('Il prisma vale tre celle primitive.', 'The prism holds three primitive cells.') : ''); }
@@ -464,8 +421,7 @@
     sotto: ['I 14 reticoli di Bravais, gli indici di Miller e le distanze interplanari, il diffrattogramma di polvere dalla legge di Bragg e dal fattore di struttura, con le estinzioni sistematiche.',
             'The 14 Bravais lattices, Miller indices and interplanar spacings, the powder pattern from Bragg’s law and the structure factor, with systematic absences.'],
     schede: [
-      { nome: ['Reticoli di Bravais', 'Bravais lattices'], costruisci: schedaBravais },
-      { nome: ['Indici di Miller', 'Miller indices'], costruisci: schedaMiller },
+      { nome: ['🧱 Reticoli di Bravais e indici di Miller', '🧱 Bravais lattices and Miller indices'], costruisci: scheda3D(schedaReticoli) },
       { nome: ['Diffrattogramma XRD', 'XRD pattern'], costruisci: schedaXRD },
       { nome: ['🧊 Celle in 3D', '🧊 Cells in 3D'], costruisci: scheda3D(schedaCelle3D) }
     ]
