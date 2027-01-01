@@ -117,13 +117,13 @@
      · il fattore di struttura del piano (hkl) con F = Σ Z e^(2πi(hx+ky+lz)):
        se e' nullo il riflesso e' estinto. */
   var CELLE = {
-    sc: { nome: ['Cubica semplice (α-Po)', 'Simple cubic (α-Po)'], sis: 'cubico', a: 3.359, base: [['Po', 84, [0, 0, 0]]], el: { Po: 0xc9a0ff } },
-    bcc: { nome: ['Cubica a corpo centrato (α-Fe)', 'Body-centred cubic (α-Fe)'], sis: 'cubico', a: 2.8665, base: [['Fe', 26, [0, 0, 0]], ['Fe', 26, [0.5, 0.5, 0.5]]], el: { Fe: 0xe0a070 } },
+    sc: { nome: ['Cubica semplice (α-Po)', 'Simple cubic (α-Po)'], sis: 'cubico', a: 3.359, base: [['Po', 84, [0, 0, 0]]], el: { Po: 0xb4aea6 } },
+    bcc: { nome: ['Cubica a corpo centrato (α-Fe)', 'Body-centred cubic (α-Fe)'], sis: 'cubico', a: 2.8665, base: [['Fe', 26, [0, 0, 0]], ['Fe', 26, [0.5, 0.5, 0.5]]], el: { Fe: 0xb9babd } },
     fcc: { nome: ['Cubica a facce centrate (Cu)', 'Face-centred cubic (Cu)'], sis: 'cubico', a: 3.6149, base: [['Cu', 29, [0, 0, 0]], ['Cu', 29, [0.5, 0.5, 0]], ['Cu', 29, [0.5, 0, 0.5]], ['Cu', 29, [0, 0.5, 0.5]]], el: { Cu: 0xd9895b } },
-    hcp: { nome: ['Esagonale compatta (Mg)', 'Hexagonal close-packed (Mg)'], sis: 'esagonale', esa: true, a: 3.2094, c: 5.2108, base: [['Mg', 12, [0, 0, 0]], ['Mg', 12, [2 / 3, 1 / 3, 0.5]]], el: { Mg: 0xa8e07a } },
+    hcp: { nome: ['Esagonale compatta (Mg)', 'Hexagonal close-packed (Mg)'], sis: 'esagonale', esa: true, a: 3.2094, c: 5.2108, base: [['Mg', 12, [0, 0, 0]], ['Mg', 12, [2 / 3, 1 / 3, 0.5]]], el: { Mg: 0xd6d8dc } },
     nacl: { nome: ['Salgemma NaCl', 'Rock salt NaCl'], sis: 'cubico', a: 5.6402, base: [['Na', 11, [0, 0, 0]], ['Na', 11, [0.5, 0.5, 0]], ['Na', 11, [0.5, 0, 0.5]], ['Na', 11, [0, 0.5, 0.5]], ['Cl', 17, [0.5, 0, 0]], ['Cl', 17, [0, 0.5, 0]], ['Cl', 17, [0, 0, 0.5]], ['Cl', 17, [0.5, 0.5, 0.5]]], el: { Na: 0xb47cff, Cl: 0x5fe36b }, ioni: { Na: 1.02, Cl: 1.81 } },
     cscl: { nome: ['Cloruro di cesio CsCl', 'Caesium chloride CsCl'], sis: 'cubico', a: 4.123, base: [['Cs', 55, [0.5, 0.5, 0.5]], ['Cl', 17, [0, 0, 0]]], el: { Cs: 0x8a6dff, Cl: 0x5fe36b }, ioni: { Cs: 1.74, Cl: 1.81 } },
-    diamante: { nome: ['Diamante (C)', 'Diamond (C)'], sis: 'cubico', a: 3.5668, base: [['C', 6, [0, 0, 0]], ['C', 6, [0.5, 0.5, 0]], ['C', 6, [0.5, 0, 0.5]], ['C', 6, [0, 0.5, 0.5]], ['C', 6, [0.25, 0.25, 0.25]], ['C', 6, [0.75, 0.75, 0.25]], ['C', 6, [0.75, 0.25, 0.75]], ['C', 6, [0.25, 0.75, 0.75]]], el: { C: 0x9aa6b2 } },
+    diamante: { nome: ['Diamante (C)', 'Diamond (C)'], sis: 'cubico', a: 3.5668, base: [['C', 6, [0, 0, 0]], ['C', 6, [0.5, 0.5, 0]], ['C', 6, [0.5, 0, 0.5]], ['C', 6, [0, 0.5, 0.5]], ['C', 6, [0.25, 0.25, 0.25]], ['C', 6, [0.75, 0.75, 0.25]], ['C', 6, [0.75, 0.25, 0.75]], ['C', 6, [0.25, 0.75, 0.75]]], el: { C: 0x59606a } },
     /* dal Laboratorio 3D (v351): raggi di Shannon per la coordinazione vera di ogni ione */
     blenda: { nome: ['Blenda ZnS', 'Zinc blende ZnS'], sis: 'cubico', a: 5.4093, base: [['Zn', 30, [0.25, 0.25, 0.25]], ['Zn', 30, [0.75, 0.75, 0.25]], ['Zn', 30, [0.75, 0.25, 0.75]], ['Zn', 30, [0.25, 0.75, 0.75]], ['S', 16, [0, 0, 0]], ['S', 16, [0.5, 0.5, 0]], ['S', 16, [0.5, 0, 0.5]], ['S', 16, [0, 0.5, 0.5]]], el: { Zn: 0x8f9bd6, S: 0xffd24a }, ioni: { Zn: 0.6, S: 1.84 } },
     fluorite: { nome: ['Fluorite CaF₂', 'Fluorite CaF₂'], sis: 'cubico', a: 5.4626, base: [['Ca', 20, [0, 0, 0]], ['Ca', 20, [0.5, 0.5, 0]], ['Ca', 20, [0.5, 0, 0.5]], ['Ca', 20, [0, 0.5, 0.5]]].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return ['F', 9, [i & 1 ? 0.75 : 0.25, i & 2 ? 0.75 : 0.25, i & 4 ? 0.75 : 0.25]]; })), el: { Ca: 0x5eead4, F: 0xa0e8ff }, ioni: { Ca: 1.12, F: 1.31 } },
@@ -246,7 +246,7 @@
     var L3 = globale.BSILab3D, o = { S: null, rifai: function () { } }, att = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') }); destra.appendChild(att);
     if (!L3) { att.textContent = t('Il motore 3D non è disponibile.', 'The 3D engine is not available.'); return o; } L3.stile();
     L3.caricaThree().then(function () {
-      var T = globale.THREE, S = new L3.Scena(destra, 0.75), M = {}; att.remove(); o.S = S; destra._scena = S; S.inquadra(5.4, 0.75, 1.2);
+      var T = globale.THREE, S = new L3.Scena(destra, 0.9), M = {}; att.remove(); o.S = S; destra._scena = S; S.inquadra(5.4, 0.75, 1.2);
       M.sfere = function (P, r, c) { if (!P.length) return; var m = new T.InstancedMesh(new T.SphereGeometry(r, 40, 28), new T.MeshPhysicalMaterial({ color: c, roughness: 0.2, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 }), P.length), X = new T.Matrix4(); P.forEach(function (p, i) { m.setMatrixAt(i, X.makeTranslation(p[0], p[1], p[2])); }); S.radice.add(m); };
       M.asta = function (a, b, r, c) { var A = new T.Vector3().fromArray(a), Z = new T.Vector3().fromArray(b), d = Z.clone().sub(A), m = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 20), new T.MeshStandardMaterial({ color: c, roughness: 0.28, metalness: 0.85 })); m.position.copy(A).add(Z).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); S.radice.add(m); };
       M.lastra = function (P, c) { var q = new T.BufferGeometry(), v = []; for (var i = 1; i < P.length - 1; i++) [P[0], P[i], P[i + 1]].forEach(function (p) { v.push(p[0], p[1], p[2]); }); q.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3)); q.computeVertexNormals(); var m = new T.Mesh(q, new T.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.42, side: T.DoubleSide, roughness: 0.08, clearcoat: 1, depthWrite: false })); m.userData.ombra = false; S.radice.add(m); P.forEach(function (p, i) { M.asta(p, P[(i + 1) % P.length], 0.008, 0xc9b6ff); }); };
@@ -356,7 +356,7 @@
   /* la scheda 3D: il pannello subito, la scena dopo (three.js al primo uso, il contesto WebGL e il contenuto in compiti separati) */
   function scheda3D(costruisci) {
     return function (div) {
-      var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div', { style: 'min-width:0' });
+      var g = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), destra = F.el('div', { 'class': 'bsiCI-dx', style: 'min-width:0' });
       g.appendChild(pan); g.appendChild(destra); div.appendChild(g);
       var L3 = globale.BSILab3D, attesa = F.el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') });
       destra.appendChild(attesa);
@@ -366,7 +366,7 @@
       L3.caricaThree().then(function () {
         setTimeout(function () {
           attesa.remove();
-          var S = new L3.Scena(destra, 0.75);
+          var S = new L3.Scena(destra, 0.9);
           var adatta = S.adatta; S.adatta = function () { if (this.box.offsetParent === null) return; adatta.call(this); };
           destra.insertBefore(S.box, destra.firstChild);
           S.box.setAttribute('role', 'group'); S.box.setAttribute('aria-label', F.tt(ctx.nome));
@@ -377,8 +377,11 @@
     };
   }
   function fmt2(v, n) { return v.toFixed(n == null ? 3 : n).replace('.', t(',', '.')); }
+  /** i pezzi d'atomo dentro la regione: ogni faccia toccata dimezza, lo spigolo verticale del prisma (120°) lascia un terzo */
+  function pezziAtomi(C, rep) { var H = regione(C, rep), n = {}; atomiRegione(C, rep).forEach(function (o) { var lati = 0, basi = 0; H.forEach(function (s, i) { if (Math.abs(s[0][0] * o.p[0] + s[0][1] * o.p[1] + s[0][2] * o.p[2] - s[1]) < 1e-6) { if (C.esa && i < 6) lati++; else basi++; } }); var d = (lati === 2 ? 3 : lati === 1 ? 2 : 1) * Math.pow(2, basi), k = o.el; n[k] = n[k] || {}; n[k][d] = (n[k][d] || 0) + 1; }); return n; }
+  function pezzi(C, rep) { var n = pezziAtomi(C, rep); return Object.keys(n).map(function (e) { var ds = Object.keys(n[e]).map(Number).sort(function (a, b) { return b - a; }), s = ds.reduce(function (x, d) { return x + n[e][d] / d; }, 0); return '<b>' + e + '</b>: ' + ds.map(function (d) { return n[e][d] + (d === 1 ? t(' interi', ' whole') : ' × 1/' + d); }).join(' + ') + ' = <b class="bsiFX-num">' + fmt2(s, 0) + '</b>'; }).join('<br>') + (C.esa ? '<br>' + t('Il prisma vale tre celle primitive.', 'The prism holds three primitive cells.') : ''); }
   function schedaCelle3D(pan) {
-    var st = { s: 'fcc', rep: 1, scala: 0.4, piano: true, h: 1, k: 1, l: 1, legami: false, gonfia: 0 }, cb = {};
+    var st = { s: 'fcc', rep: 1, scala: 0.4, piano: true, h: 1, k: 1, l: 1, legami: false, taglio: false, gonfia: 0 }, cb = {};
     F.scelta(pan, ['Struttura', 'Structure'], Object.keys(CELLE).map(function (k) { return [k, CELLE[k].nome]; }), st.s, function (v) { st.s = v; st.legami = v === 'diamante'; caselle.legami.checked = st.legami; ridisegna(); });
     F.scelta(pan, ['Celle', 'Cells'], [['1', t('una cella (esagonale: il prisma)', 'one cell (hexagonal: the prism)')], ['2', t('2 × 2 × 2 (esagonale: prisma alto due celle)', '2 × 2 × 2 (hexagonal: prism two cells high)')]], '1', function (v) { st.rep = +v; ridisegna(); });
     F.cursore(pan, ['raggio delle sfere (× contatto)', 'sphere radius (× contact)'], 0.2, 1, 0.05, st.scala, function (v) { st.scala = v; st.gonfia = 0; ridisegna(); }, function (v) { return v === 1 ? t('1 (a contatto)', '1 (touching)') : v.toFixed(2); });
@@ -392,11 +395,13 @@
     casella(['piani di Miller (h k l)', 'Miller planes (h k l)'], 'piano');
     ['h', 'k', 'l'].forEach(function (q) { F.cursore(pan, [q, q], -3, 3, 1, st[q], function (v) { st[q] = v; ridisegna(); }); });
     casella(['legami ai primi vicini', 'bonds to nearest neighbours'], 'legami');
+    casella(['taglia gli atomi ai bordi della cella', 'cut the atoms at the cell edges'], 'taglio');
+    F.bottone(pan, ['✂️ Quanti atomi ci sono davvero?', '✂️ How many atoms are really there?'], function () { st.taglio = caselle.taglio.checked = true; st.piano = caselle.piano.checked = false; st.legami = caselle.legami.checked = false; st.scala = 1; st.gonfia = 0; ridisegna(); });
     F.bottone(pan, ['▶ Gonfia le sfere fino al contatto', '▶ Inflate the spheres until they touch'], function () { st.gonfia = 0.001; st.scala = 1; ridisegna(); });
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
     var spiega = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(spiega);
-    spiega.innerHTML = t('Ogni sfera è un atomo nella posizione vera della cella; i piani gialli sono tutti i piani della famiglia (h k l) che la attraversano, gli atomi che ci stanno sopra si accendono. I numeri a sinistra non sono tabulati: atomi per cella, coordinazione e frazione di impaccamento sono contati sulle sfere disegnate, d viene dal vettore reciproco e il fattore di struttura dice se il riflesso di Bragg c’è o è estinto.',
-      'Each sphere is an atom at its true position in the cell; the yellow planes are all the planes of the (h k l) family crossing it, and the atoms lying on them light up. The numbers on the left are not tabulated: atoms per cell, coordination and packing fraction are counted on the drawn spheres, d comes from the reciprocal vector and the structure factor tells whether the Bragg reflection is there or extinct.');
+    spiega.innerHTML = t('Ogni sfera è un atomo nella posizione vera della cella; le lastre di vetro giallo sono tutti i piani della famiglia (h k l) che la attraversano, e dove tagliano un atomo lasciano una riga di luce. I numeri a sinistra non sono tabulati: atomi per cella, coordinazione e frazione di impaccamento sono contati sulle sfere disegnate, d viene dal vettore reciproco e il fattore di struttura dice se il riflesso di Bragg c’è o è estinto. Un atomo al vertice è diviso fra otto celle: taglia e conta i pezzi. Posizioni e raggi sono veri; colori e lucentezza sono disegnati, un atomo non ha una superficie.',
+      'Each sphere is an atom at its true position in the cell; the yellow glass sheets are all the planes of the (h k l) family crossing it, and where they cut an atom they leave a line of light. The numbers on the left are not tabulated: atoms per cell, coordination and packing fraction are counted on the drawn spheres, d comes from the reciprocal vector and the structure factor tells whether the Bragg reflection is there or extinct. An atom at a corner is shared by eight cells: cut and count the pieces. Positions and radii are real; colours and gloss are drawn, an atom has no surface.');
     function testo() {
       var C = CELLE[st.s], n = contaAtomi(C), v = vicini(C), im = impaccamento(C), cont = Object.keys(n).map(function (e) { return '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#' + C.el[e].toString(16).padStart(6, '0') + ';margin-right:3px"></span>' + e + ' ' + fmt2(n[e], 0); }).join(' + ');
       var h = '<b>' + F.tt(C.nome) + '</b><br>a = ' + fmt2(C.a, 4) + ' Å' + (C.c ? ', c = ' + fmt2(C.c, 4) + ' Å (c/a = ' + fmt2(C.c / C.a) + t('; ideale √(8/3) = 1,633', '; ideal √(8/3) = 1.633') + ')' : '') + ' · V = ' + fmt2(im.vCella, 2) + ' Å³<br>' +
@@ -410,6 +415,7 @@
           t('Bragg con Cu Kα (1,5406 Å): ', 'Bragg with Cu Kα (1.5406 Å): ') + (sn < 1 ? '2θ = <b class="bsiFX-num">' + fmt2(2 * Math.asin(sn) / RAD, 2) + '°</b>' : t('oltre la sfera di Ewald', 'beyond the Ewald sphere')) + '<br>' +
           '|F|² = ' + fmt2(F2, 0) + ' → ' + (F2 < 1e-6 ? '<b class="bsiFX-ko">' + t('riflesso estinto', 'reflection extinct') + '</b>' + t(': gli atomi a metà strada fra questi piani diffondono in opposizione di fase', ': the atoms halfway between these planes scatter in antiphase') : '<b class="bsiFX-ok">' + t('riflesso presente', 'reflection present') + '</b>');
       }
+      if (st.taglio) h += '<br><br>✂️ ' + pezzi(C, st.rep);
       info.innerHTML = h;
     }
     function ridisegna() { if (cb.disegna) cb.disegna(); else testo(); }
@@ -417,72 +423,37 @@
     return {
       nome: ['Celle elementari in 3D con i piani di Miller', 'Unit cells in 3D with Miller planes'],
       tre: function (S, T, L3) {
-        var geoSf = new T.SphereGeometry(1, 28, 18);
+        var P = globale.BSICinema.cella(S, T, passo), eti = [], prima = true;
         cb.disegna = function () {
-          S.pulisci();
-          var C = CELLE[st.s], rep = st.rep, at = atomiRegione(C, rep), R = raggi(C), V = vettoriCella(C);
-          var cz = C.esa ? [0, 0, rep * C.c / 2] : [rep * C.a / 2, rep * C.a / 2, rep * C.a / 2], L = 3.4 / (rep * Math.max(C.a, C.c || 0) * (C.esa ? 1 : 1));
-          var P3 = function (p) { return new T.Vector3((p[0] - cz[0]) * L, (p[1] - cz[1]) * L, (p[2] - cz[2]) * L); };
-          cb.piani = st.piano ? pianiMiller(C, rep, st.h, st.k, st.l) : null;
+          eti.forEach(function (e) { S.radice.remove(e); if (e.material) { if (e.material.map) e.material.map.dispose(); e.material.dispose(); } }); eti = [];
+          var C = CELLE[st.s], rep = st.rep, at = atomiRegione(C, rep), R = raggi(C), V = vettoriCella(C), aste = [];
+          var cz = C.esa ? [0, 0, rep * C.c / 2] : [rep * C.a / 2, rep * C.a / 2, rep * C.a / 2], L = 3.4 / (rep * Math.max(C.a, C.c || 0));
+          var P3 = function (p) { return [(p[0] - cz[0]) * L, (p[1] - cz[1]) * L, (p[2] - cz[2]) * L]; };
+          function asta(a, b, r, tipo) { aste.push([P3(a), P3(b), r, tipo]); }
+          cb.piani = st.piano ? pianiMiller(C, rep, st.h, st.k, st.l) : null; if (cb.piani && !cb.piani.piani.length) cb.piani = null;
           var acceso = {}; if (cb.piani) cb.piani.su.forEach(function (i) { acceso[i] = 1; });
-          var sfere = [];
-          at.forEach(function (o, i) {
-            var m = new T.Mesh(geoSf, new T.MeshStandardMaterial({ color: C.el[o.el], roughness: 0.32, metalness: 0.12, emissive: acceso[i] ? 0xffd24a : 0x000000, emissiveIntensity: acceso[i] ? 0.45 : 0 }));
-            m.position.copy(P3(o.p)); var r = R[o.el] * L * st.scala; m.scale.set(r, r, r); m.userData.r = R[o.el] * L; S.aggiungi(m); sfere.push(m);
-          });
-          /* gli spigoli: celle cubiche o prisma esagonale */
-          var sp = [];
+          /* gli spigoli: rette del reticolo cubico o prisma esagonale con la cella primitiva dentro */
+          var i, j, k, a = C.a;
           if (C.esa) {
-            var es = []; for (var k = 0; k < 6; k++) es.push([C.a * Math.cos(k * Math.PI / 3), C.a * Math.sin(k * Math.PI / 3)]);
-            for (var z = 0; z <= rep; z++) for (k = 0; k < 6; k++) sp.push(P3([es[k][0], es[k][1], z * C.c]), P3([es[(k + 1) % 6][0], es[(k + 1) % 6][1], z * C.c]));
-            for (k = 0; k < 6; k++) sp.push(P3([es[k][0], es[k][1], 0]), P3([es[k][0], es[k][1], rep * C.c]));
-            /* la cella primitiva (rombo a 120°) tratteggiata dentro il prisma */
+            var es = []; for (k = 0; k < 6; k++) es.push([a * Math.cos(k * Math.PI / 3), a * Math.sin(k * Math.PI / 3)]);
+            for (var z = 0; z <= rep; z++) for (k = 0; k < 6; k++) asta([es[k][0], es[k][1], z * C.c], [es[(k + 1) % 6][0], es[(k + 1) % 6][1], z * C.c], 0.012, 1);
+            for (k = 0; k < 6; k++) asta([es[k][0], es[k][1], 0], [es[k][0], es[k][1], rep * C.c], 0.012, 1);
             var pr = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (f) { return cart(V, [f[0], f[1], 0]); });
-            var pp = []; for (k = 0; k < 4; k++) { pp.push(P3([pr[k][0], pr[k][1], 0]), P3([pr[(k + 1) % 4][0], pr[(k + 1) % 4][1], 0])); pp.push(P3([pr[k][0], pr[k][1], C.c]), P3([pr[(k + 1) % 4][0], pr[(k + 1) % 4][1], C.c])); pp.push(P3([pr[k][0], pr[k][1], 0]), P3([pr[k][0], pr[k][1], C.c])); }
-            var lp = new T.LineSegments(new T.BufferGeometry().setFromPoints(pp), new T.LineDashedMaterial({ color: 0xffffff, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0.55 })); lp.computeLineDistances(); S.aggiungi(lp);
-          } else {
-            for (var i = 0; i < rep; i++) for (var j = 0; j < rep; j++) for (var q = 0; q < rep; q++) {
-              var vv = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]].map(function (f) { return P3(cart(V, [f[0] + i, f[1] + j, f[2] + q])); });
-              [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) { sp.push(vv[e[0]], vv[e[1]]); });
-            }
-          }
-          S.aggiungi(new T.LineSegments(new T.BufferGeometry().setFromPoints(sp), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.85 })));
-          /* i legami ai primi vicini */
-          if (st.legami) {
-            var dn = vicini(C).d, sg = [];
-            for (i = 0; i < at.length; i++) for (j = i + 1; j < at.length; j++) { var dd = Math.hypot(at[i].p[0] - at[j].p[0], at[i].p[1] - at[j].p[1], at[i].p[2] - at[j].p[2]); if (dd < dn * 1.03) sg.push(P3(at[i].p), P3(at[j].p)); }
-            S.aggiungi(new T.LineSegments(new T.BufferGeometry().setFromPoints(sg), new T.LineBasicMaterial({ color: 0xdfe8f2 })));
-          }
-          /* i piani della famiglia */
-          var mat = null;
-          if (cb.piani) {
-            mat = new T.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false });
-            cb.piani.piani.forEach(function (Pn) {
-              var vtx = []; for (var a = 1; a < Pn.poly.length - 1; a++) [Pn.poly[0], Pn.poly[a], Pn.poly[a + 1]].forEach(function (p) { var w = P3(p); vtx.push(w.x, w.y, w.z); });
-              var gp = new T.BufferGeometry(); gp.setAttribute('position', new T.Float32BufferAttribute(vtx, 3)); S.aggiungi(new T.Mesh(gp, mat));
-              S.aggiungi(L3.linea(T, Pn.poly.concat([Pn.poly[0]]).map(P3), 0xffd24a, 0.9));
-            });
-          }
-          /* gli assi della cella */
-          var o = P3(C.esa ? [0, 0, 0] : [0, 0, 0]), nomi = ['a', 'b', 'c'], cols = [0xff6b6b, 0x5eead4, 0x6bcfff];
-          [0, 1, 2].forEach(function (i2) { var e = P3(cart(V, [i2 === 0 ? 0.35 : 0, i2 === 1 ? 0.35 : 0, i2 === 2 ? 0.35 : 0])); var et = L3.testo3d(T, C.esa && i2 === 1 ? 'a₂' : C.esa && i2 === 0 ? 'a₁' : nomi[i2], '#' + cols[i2].toString(16), 0.26); et.position.set(e.x + (e.x - o.x) * 0.4, e.y + (e.y - o.y) * 0.4, e.z + (e.z - o.z) * 0.4); S.aggiungi(et); S.aggiungi(L3.freccia(T, [o.x, o.y, o.z], [e.x, e.y, e.z], cols[i2], 0.14)); });
-          testo();
-          S.didascalia.textContent = F.tt(C.nome) + (cb.piani && cb.piani.piani.length ? ' · (' + st.h + ' ' + st.k + ' ' + st.l + ')' : '');
-          var tempo = 0;
-          S.ogniFotogramma(function (dt) {
-            tempo += dt; var vivo = false;
-            if (st.gonfia > 0) {
-              st.gonfia = Math.min(1, st.gonfia + dt / 2.5); var f = 0.12 + 0.88 * (1 - Math.pow(1 - st.gonfia, 3));
-              sfere.forEach(function (m) { var r = m.userData.r * f; m.scale.set(r, r, r); });
-              S.didascalia.textContent = t('Le sfere crescono fino a toccarsi: raggio × ', 'The spheres grow until they touch: radius × ') + fmt2(f, 2);
-              if (st.gonfia >= 1) { st.gonfia = 0; S.didascalia.textContent = F.tt(C.nome) + t(' · a contatto', ' · touching'); } else vivo = true;
-            }
-            if (mat && !MENO_MOTO) { mat.opacity = 0.24 + 0.12 * Math.sin(tempo * 2.2); vivo = true; }
-            return vivo;
-          });
-          if (!S.vistaIniziale) S.inquadra(10.5, 0.55, 1.12);
+            for (k = 0; k < 4; k++) { var u = pr[k], w = pr[(k + 1) % 4]; asta([u[0], u[1], 0], [w[0], w[1], 0], 0.008, 2); asta([u[0], u[1], C.c], [w[0], w[1], C.c], 0.008, 2); asta([u[0], u[1], 0], [u[0], u[1], C.c], 0.008, 2); }
+          } else for (i = 0; i <= rep; i++) for (j = 0; j <= rep; j++) { asta([i * a, j * a, 0], [i * a, j * a, rep * a], 0.012, 1); asta([i * a, 0, j * a], [i * a, rep * a, j * a], 0.012, 1); asta([0, i * a, j * a], [rep * a, i * a, j * a], 0.012, 1); }
+          if (st.legami) { var dn = vicini(C).d; for (i = 0; i < at.length; i++) for (j = i + 1; j < at.length; j++) if (Math.hypot(at[i].p[0] - at[j].p[0], at[i].p[1] - at[j].p[1], at[i].p[2] - at[j].p[2]) < dn * 1.03) asta(at[i].p, at[j].p, 0.030, 0); }
+          [0, 1, 2].forEach(function (q) { var e = cart(V, [q === 0 ? 0.35 : 0, q === 1 ? 0.35 : 0, q === 2 ? 0.35 : 0]), o = P3([0, 0, 0]), f = P3(e), et; asta([0, 0, 0], e, 0.024, 3 + q); et = L3.testo3d(T, C.esa && q === 1 ? 'a₂' : C.esa && q === 0 ? 'a₁' : ['a', 'b', 'c'][q], ['#ff8a80', '#5eead4', '#8fd0ff'][q], 0.36); et.position.set(f[0] + (f[0] - o[0]) * 0.3, f[1] + (f[1] - o[1]) * 0.3, f[2] + (f[2] - o[2]) * 0.3); S.radice.add(et); eti.push(et); });
+          var pia = null; if (cb.piani) { var G = reciproco(C, st.h, st.k, st.l), ns = cb.piani.piani.map(function (q) { return q.n; }); pia = { G: G.map(function (x) { return x / L; }), da: Math.min.apply(null, ns), a: Math.max.apply(null, ns), fase: G[0] * cz[0] + G[1] * cz[1] + G[2] * cz[2] }; }
+          P.metti({ atomi: at.map(function (o, n) { var q = P3(o.p); return [q[0], q[1], q[2], R[o.el] * L, C.el[o.el], !C.ioni && st.s !== 'diamante', acceso[n]]; }), aste: aste, facce: regione(C, rep).map(function (h) { var n = h[0]; return [n, (h[1] - n[0] * cz[0] - n[1] * cz[1] - n[2] * cz[2]) * L]; }), piano: pia });
+          P.taglio(st.taglio); P.raggio(st.scala); testo(); S.didascalia.textContent = F.tt(C.nome) + (cb.piani ? ' · (' + st.h + ' ' + st.k + ' ' + st.l + ')' : '');
+          if (prima) { prima = false; S.inquadra(10.5 * (S.cam.aspect < 1.05 ? 1.12 : 1), 0.55, 1.12); }
         };
-        if (!MENO_MOTO) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); }
+        function passo(dt) {
+          var vivo = !!S.gira;
+          if (st.gonfia > 0) { st.gonfia = Math.min(1, st.gonfia + Math.min(0.05, dt || 0) / 2.5); var f = 0.12 + 0.88 * (1 - Math.pow(1 - st.gonfia, 3)); P.raggio(f); S.didascalia.textContent = st.gonfia < 1 ? t('Le sfere crescono fino a toccarsi: raggio × ', 'The spheres grow until they touch: radius × ') + fmt2(f, 2) : F.tt(CELLE[st.s].nome) + t(' · a contatto', ' · touching'); if (st.gonfia >= 1) st.gonfia = 0; vivo = true; }
+          return vivo;
+        }
+        S._cella = P; if (!MENO_MOTO && !P.Q.lento) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); }
         cb.disegna();
       }
     };
