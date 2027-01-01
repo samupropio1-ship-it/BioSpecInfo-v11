@@ -69,7 +69,7 @@
       function passa(k) { s.id = k; testi(); if (S) monta(); }
       s.passa = passa;
       return { s: s, tre: function (S0, T0) {
-        S = S0; T = T0; s.scena = S0; U = { uT: { value: 0 }, uA: { value: 0 }, uB: { value: 0 }, uC: { value: 0 }, uD: { value: 0 }, uV: { value: 1 }, uPu: { value: [] }, uPk: { value: [] }, uFa: { value: 0 }, uFi: { value: 0 }, uMq: { value: 0.1 } }; for (var i = 0; i < 12; i++) U.uPu.value.push(new T.Vector4()); for (i = 0; i < 12; i++) U.uPk.value.push(new T.Vector4()); S.nelVuoto = true;
+        S = S0; T = T0; s.scena = S0; U = { uT: { value: 0 }, uA: { value: 0 }, uB: { value: 0 }, uC: { value: 0 }, uD: { value: 0 }, uV: { value: 1 }, uPu: { value: [] }, uPk: { value: [] }, uFa: { value: 0 }, uFi: { value: 0 }, uMq: { value: 0.1 }, uTx: { value: null } }; for (var i = 0; i < 12; i++) U.uPu.value.push(new T.Vector4()); for (i = 0; i < 12; i++) U.uPk.value.push(new T.Vector4()); S.nelVuoto = true;
         Q = new C.Quadro(S, T, { frag: shader(CORPI[s.id].frag ? CORPI[s.id] : CORPI[ORD[0]]), uni: U, defines: { PASSI: 60, RAG: '4.0', SCALA: '1.6' }, glow: 0.45, lim: [1.3, 14], passo: function (dt) {
           var o = CORPI[s.id]; dt = Math.min(0.05, Math.max(0, dt || 0)); if (o.angolo) { var a = S.vista.th.toFixed(2) + S.vista.ph.toFixed(2); if (a !== s.an) { s.an = a; conti(); } } if (!s.va || o.fermo) return false; eta += dt * s.vel; U.uT.value = (o.t0 || 0) + eta * (o.ritmo || 1); if (o.moto) o.moto(eta, val(), U, s, dt * s.vel); if (s.pun) s.pun.passo(dt * s.vel, val()); if (o.orbita !== 0) S.vista.th += dt * (o.orbita || 0.03) * s.vel; return true; } });
         div._q = Q; if (Q.lento && !g.BSI_CORPI_VIVI) s.va = false; monta();

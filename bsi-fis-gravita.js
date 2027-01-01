@@ -89,8 +89,8 @@
 
   /* ═══ 1. N corpi ════════════════════════════════════════════════════════ */
   function schedaNCorpi(div) {
-    var G = griglia(div), st = { s: 'otto' }, info = nota(G.pan), C, scie, E0, L0, tt;
-    F.scelta(G.pan, ['Sistema', 'System'], Object.keys(SISTEMI).map(function (k) { return [k, F.tt(SISTEMI[k].nome)]; }), st.s, function (v) { st.s = v; azzera(); ctl.sveglia(); });
+    var G = griglia(div), st = { s: 'pianeti' }, info = nota(G.pan), C, scie, E0, L0, tt;
+    F.scelta(G.pan, ['Sistema', 'System'], ['doppia', 'pianeti'].map(function (k) { return [k, F.tt(SISTEMI[k].nome)]; }), st.s, function (v) { st.s = v; azzera(); ctl.sveglia(); });
     G.pan.appendChild(info);
     var cv = F.tela(G.dx, 0.75), ctl, COL = ['#5eead4', '#ffd24a', '#ff8a80', '#6bcfff', '#c49bff'];
     function azzera() { var S = SISTEMI[st.s]; C = S.crea(); scie = C.map(function () { return []; }); E0 = energia(C, S.eps); L0 = momentoAngolare(C); tt = 0; }

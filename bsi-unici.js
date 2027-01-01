@@ -33,6 +33,7 @@
     { via: ['sfoucault', 'La forza di Coriolis'], casa: ['sfisclima', 'Coriolis'], modo: 'unisci', titolo: ['Sulla Terra: quanto devia una caduta e un corpo che corre', 'On Earth: how much a falling and a moving body are deflected'] },
     { via: ['sfistermo', 'Gas di particelle'], casa: ['sfisstat', 'Maxwell–Boltzmann'], modo: 'unisci', titolo: ['In due dimensioni: la pressione contata dagli urti sulle pareti', 'In two dimensions: pressure counted from wall collisions'] },
     { via: ['stermostat', 'Popolazioni'], casa: ['sfisstat', 'Livelli e Schottky'], modo: 'unisci', titolo: ['Nelle molecole vere: rotazioni e vibrazioni', 'In real molecules: rotations and vibrations'] },
+    { via: ['sfisgrav', 'Fionda gravitazionale'], casa: ['sfisgrav', 'Dal vero: tre soli'], modo: 'togli' },
     { via: ['sfisgrav', 'Punti di Lagrange'], casa: ['sfisgrav', 'Pozzo di potenziale 3D'], modo: 'unisci', nome: ['⚖️ Pozzo di potenziale e punti di Lagrange', '⚖️ Potential well and Lagrange points'], titolo: ['La mappa vista dall’alto, con le distanze vere', 'The map from above, with the true distances'] }
   ];
   var SOTTO = {

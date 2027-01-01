@@ -195,6 +195,7 @@ var PRECACHE = [
   './bsi-corpi-spin.js',
   './bsi-corpi-condensato.js',
   './bsi-corpi-roche.js',
+  './bsi-corpi-orbite.js',
   './bsi-corpi-fermi.js',
   './bsi-corpi-tamburo.js',
   './bsi-corpi-mondi.js',
