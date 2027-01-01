@@ -380,6 +380,20 @@
       var k = 1; (function lotto() { if (mio !== lavoro) return; if (cc.offsetParent === null) { setTimeout(lotto, 400); return; } var fine = Math.min(N - 1, k + 3); for (; k <= fine; k++) simPunti.push([k, simulaRovina(st.p, k, N, 1500, 100 + k).pVittoria]); grafico(); if (k < N) setTimeout(lotto, 0); })();
       percorsi = [];
     }
+    nota(pan).innerHTML = '<i>' + t('Sul tavolo si gioca una partita vera mano per mano, con la stessa p: gettoni blu del giocatore, rossi del banco. Il grafico sotto ne mostra dodici tutte insieme.', 'On the table one real game is played hand by hand, with the same p: blue chips are the gambler’s, red ones the house’s. The plot below shows twelve games at once.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.6, function (S, T) {
+      var x = 0, u = 0, su = true, fine = 0, chiave = '', r3 = mulberry32(77), P = globale.BSICinema.banco(S, T, 'gettoni', function (dt) {
+        if (S.fermo) return false; dt = Math.min(0.05, dt || 0); if (chiave !== st.i + '/' + st.N) via(); if (fine > 0) { fine -= dt; if (fine <= 0) via(); } else { u += dt * 2.2; if (u >= 1) { u = 0; x += su ? 1 : -1; su = r3() < st.p; if (x <= 0 || x >= st.N) fine = 3; } } posa(); return true;
+      }, { uVe: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      function via() { chiave = st.i + '/' + st.N; x = Math.min(st.i, st.N - 1); u = 0; fine = 0; su = r3() < st.p; }
+      function cima(n, s) { return [s * 1.9, n < 20 ? 0.75 : -0.75, ((n < 20 ? n : n - 20) + 0.5) * 0.11]; }
+      function posa() {
+        var vola = fine <= 0 && !S.fermo, b = st.N - x, da = su ? cima(b - 1, 1) : cima(x - 1, -1), a = su ? cima(x, -1) : cima(b, 1), w = u * u * (3 - 2 * u);
+        P.U.uA.value = x - (vola && !su ? 1 : 0); P.U.uB.value = b - (vola && su ? 1 : 0); P.U.uVe.value.set(da[0] + (a[0] - da[0]) * w, da[1] + (a[1] - da[1]) * w, da[2] + (a[2] - da[2]) * w + 1.3 * 4 * u * (1 - u), vola ? 1 : 0);
+        S.didascalia.textContent = t('giocatore ', 'gambler ') + x + ' · ' + t('banco ', 'house ') + b + (fine > 0 ? (x <= 0 ? t(' · rovina', ' · ruin') : t(' · obiettivo raggiunto', ' · target reached')) : '');
+      }
+      via(); posa(); S.vista.bersaglio.set(0, 0, 0.7); S.inquadra(8.4, -1.45, 1.05);
+    });
     calcola();
     F.anima(ca, function (dt) {
       var N = st.N, i0 = Math.min(st.i, N - 1);

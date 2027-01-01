@@ -74,7 +74,7 @@
     ren.debug.checkShaderErrors = !!g.BSI_PROVA_SHADER; S.disegna = function () { self.disegna(); }; this.vistaPrec = '';
     /* il primo giro parte subito, quando chi ci chiama non ha ancora ricevuto il Quadro: si comincia dal prossimo */
     var pronto = false; setTimeout(function () { pronto = true; S.sporca = true; S.avvia(); }, 0);
-    S.ogniFotogramma(function (dt) { if (!pronto) return true; var viva = o.passo ? o.passo(dt) : false; if (viva) self.cambia(true); self.viva = viva; if (viva && !lento) { self.media += (dt * 1000 - self.media) * 0.06; if (self.media > 34 && self.k > 0.3) { self.k *= 0.86; self.media = 22; } else if (self.media < 19 && self.k < self.kMax && (self.cr = (self.cr || 0) + 1) > 90) { self.k = Math.min(self.kMax, self.k * 1.1); self.cr = 0; } } return viva || !o.punti && self.pose < self.max; });
+    S.ogniFotogramma(function (dt) { if (!pronto) return true; var viva = o.passo ? o.passo(dt) : false; if (viva) self.cambia(true); else if (self.viva) self.pose = 0; /* il moto si è fermato: si ricomincia a sommare da un fotogramma pulito */ self.viva = viva; if (viva && !lento) { self.media += (dt * 1000 - self.media) * 0.06; if (self.media > 34 && self.k > 0.3) { self.k *= 0.86; self.media = 22; } else if (self.media < 19 && self.k < self.kMax && (self.cr = (self.cr || 0) + 1) > 90) { self.k = Math.min(self.kMax, self.k * 1.1); self.cr = 0; } } return viva || !o.punti && self.pose < self.max; });
   }
   Quadro.prototype.cambia = function (mosso) { this.pose = 0; if (!mosso) { this.S.sporca = true; this.S.avvia(); } };
   Quadro.prototype.nuovoFrag = function (fr) { this.mat.fragmentShader = RUMORE + '\n' + fr; this.mat.needsUpdate = true; this.cambia(); };

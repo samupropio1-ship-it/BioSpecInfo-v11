@@ -14,6 +14,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Laser: la barretta che si accende con l'inversione e il fascio che segue i fotoni; il Mach–Zehnder su un tavolo ottico.
 - Calore: barra vista da una termocamera, sfera di ferro rovente, parete in sezione con mattoni, isolante e neve.
 - Clima: la Terra che si copre di ghiaccio, le due piattaforme di Coriolis.
+- Oscillazioni di Rabi sulla sfera di Bloch di vetro.
+
+### 🧵 Matematica sul tavolo
+- Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
 
 ## [bsi-v372] — 2027-01-01
 

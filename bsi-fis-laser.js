@@ -199,15 +199,13 @@
   }
 
   /* ═══ 3. atomo a due livelli ════════════════════════════════════════════ */
-  function proietta(R, az, el) { var ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), x = R[0] * ca - R[1] * sa, y = R[0] * sa + R[1] * ca; return [x, R[2] * ce - y * se, R[2] * se + y * ce]; }
   function schedaRabi(div) {
-    var G = griglia(div), st = { Om: 1, De: 0, T1: 0, az: 0.6 }, info = nota(G.pan), R, tt, scia, punti;
+    var G = griglia(div), st = { Om: 1, De: 0, T1: 0, vivo: null }, info = nota(G.pan), R, tt, scia, punti;
     F.cursore(G.pan, ['frequenza di Rabi Ω (unità arbitrarie)', 'Rabi frequency Ω (arbitrary units)'], 0.1, 3, 0.05, st.Om, function (v) { st.Om = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['disaccordo Δ = ω − ω₀', 'detuning Δ = ω − ω₀'], -3, 3, 0.05, st.De, function (v) { st.De = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['smorzamento Γ = 1/T₁ (T₂ = 2T₁)', 'damping Γ = 1/T₁ (T₂ = 2T₁)'], 0, 1, 0.01, st.T1, function (v) { st.T1 = v; azzera(); }, function (v) { return v.toFixed(2); });
     G.pan.appendChild(info);
-    var cs = F.tela(G.dx, 0.75), cp = F.tela(G.dx, 0.4);
-    cs.addEventListener('pointermove', function (e) { if (e.buttons) { st.az += e.movementX * 0.01; } });
+    var cp = F.tela(G.dx, 0.4);
     function azzera() { R = [0, 0, -1]; tt = 0; scia = []; punti = [[0, 0]]; testo(); if (ctl) ctl.sveglia(); }
     function testo() {
       var OR = Math.sqrt(st.Om * st.Om + st.De * st.De);
@@ -216,23 +214,22 @@
         t('Un atomo a due livelli in un campo quasi risonante oscilla coerentemente fra fondamentale ed eccitato: a risonanza l’inversione è completa, con disaccordo l’oscillazione è più rapida ma parziale. Sulla sfera di Bloch lo stato (u, v, w) precede attorno al vettore (Ω, 0, Δ), come uno spin in un campo magnetico (NMR: è la stessa matematica). Con l’emissione spontanea (T₁) e la perdita di coerenza (T₂) il vettore si accorcia e spiraleggia verso uno stato stazionario dentro la sfera: anche con campo fortissimo ρ_ee non supera ½, per questo un sistema a due livelli non può fare da laser. Linea gialla: formula; punti: equazioni di Bloch integrate con RK4 (senza smorzamento equivalgono all’equazione di Schrödinger). Trascina la sfera per ruotarla.',
           'A two-level atom in a near-resonant field oscillates coherently between ground and excited states: at resonance the inversion is complete, with detuning the oscillation is faster but partial. On the Bloch sphere the state (u, v, w) precesses around the vector (Ω, 0, Δ), like a spin in a magnetic field (NMR: the same mathematics). With spontaneous emission (T₁) and dephasing (T₂) the vector shrinks and spirals towards a steady state inside the sphere: even with a very strong field ρ_ee never exceeds ½, which is why a two-level system cannot lase. Yellow line: formula; points: Bloch equations integrated with RK4 (without damping they are equivalent to the Schrödinger equation). Drag the sphere to rotate it.');
     }
+    nota(G.pan).innerHTML = '<i>' + t('La sfera di Bloch: in alto lo stato eccitato, in basso il fondamentale. Freccia d’oro lo stato, freccia rossa l’asse (Ω, 0, Δ) attorno a cui gira.', 'The Bloch sphere: excited state at the top, ground state at the bottom. Golden arrow: the state; red arrow: the axis (Ω, 0, Δ) it turns around.') + '</i>';
+    if (globale.BSICinema && F.vetroBloch) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, T) {
+      var L3 = globale.BSILab3D, U = { uSt: { value: new T.Vector3(0, 0, -1) } }, mosso = true, Y = new T.Vector3(0, 1, 0); ['uT', 'uA', 'uB', 'uC', 'uD', 'uV'].forEach(function (k) { U[k] = { value: 0 }; }); S.nelVuoto = true;
+      var Q = new globale.BSICinema.Quadro(S, T, { frag: F.vetroBloch(globale.BSICorpi.COMUNE), uni: U, glow: 0.3, lim: [4, 16], passo: function () { var m = mosso; mosso = false; return m; } });
+      function freccia(col, buio, r) { var g = new T.Group(), m = new T.MeshStandardMaterial({ color: col, emissive: buio, metalness: 0.3, roughness: 0.3 }), a = new T.Mesh(new T.CylinderGeometry(r, r, 1, 16), m), c = new T.Mesh(new T.ConeGeometry(r * 2.7, 0.28, 24), m); g.add(a); g.add(c); S.aggiungi(g); return function (v) { var l = v.length(); g.visible = l > 0.02; if (!g.visible) return; var t2 = Math.min(0.28, l * 0.5); a.scale.y = l - t2 * 0.5; a.position.y = (l - t2 * 0.5) / 2; c.scale.setScalar(t2 / 0.28); c.position.y = l - t2 / 2; g.quaternion.setFromUnitVectors(Y, v.clone().normalize()); }; }
+      var stato = freccia(0xffd24a, 0x7a5a00, 0.04), asse = freccia(0xff6a5a, 0x5a1006, 0.022), NS = 500, pos = new Float32Array(NS * 3), sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(pos, 3)); S.aggiungi(new T.Line(sg, new T.LineBasicMaterial({ color: 0xff9f43, transparent: true, opacity: 0.9 })));
+      [['|e⟩', 0, 0, 2.35], ['|g⟩', 0, 0, -2.35], ['u', 2.35, 0, 0], ['v', 0, 2.35, 0]].forEach(function (e) { var s = L3.testo3d(T, e[0], '#e6fffb', 0.34); s.position.set(e[1], e[2], e[3]); S.aggiungi(s); });
+      st.vivo = function () { var v = new T.Vector3(R[0], R[1], R[2]), o = Math.hypot(st.Om, st.De); U.uSt.value.copy(v); stato(v.clone().multiplyScalar(2)); asse(new T.Vector3(st.Om / o, 0, st.De / o).multiplyScalar(2.2)); scia.forEach(function (p, i) { pos[3 * i] = 2 * p[0]; pos[3 * i + 1] = 2 * p[1]; pos[3 * i + 2] = 2 * p[2]; }); sg.setDrawRange(0, scia.length); sg.attributes.position.needsUpdate = true; S.didascalia.textContent = 't = ' + tt.toFixed(1) + ' · P_e = ' + ((R[2] + 1) / 2).toFixed(2) + ' · |R| = ' + v.length().toFixed(3); mosso = true; Q.cambia(); };
+      st.vivo(); S.inquadra(7.6, 0.75, 1.15);
+    });
     var ctl = null; azzera();
-    ctl = F.anima(cs, function (dt) {
+    ctl = F.anima(cp, function (dt) {
       var T1 = st.T1 > 0 ? 1 / st.T1 : 0, f = bloch(st.Om, st.De, T1, 2 * T1), n = Math.max(1, Math.ceil(dt * 2 / 0.005));
       for (var k = 0; k < n && tt < 40; k++) { R = rk4(f, R, dt * 2 / n); tt += dt * 2 / n; }
       scia.push(R.slice()); if (scia.length > 500) scia.shift(); punti.push([tt, (R[2] + 1) / 2]);
-      var P = F.pennello(cs), q = P.q, W = P.W, H = P.H, cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.4, el = 0.35;
-      var pr = function (v) { var p = proietta(v, st.az, el); return [cx + r * p[0], cy - r * p[1], p[2]]; };
-      q.strokeStyle = '#34465f'; q.beginPath(); q.arc(cx, cy, r, 0, 2 * Math.PI); q.stroke();
-      [[function (a) { return [Math.cos(a), Math.sin(a), 0]; }, '#2a4a6e'], [function (a) { return [Math.cos(a), 0, Math.sin(a)]; }, '#1f3550'], [function (a) { return [0, Math.cos(a), Math.sin(a)]; }, '#1f3550']].forEach(function (c) { q.strokeStyle = c[1]; q.beginPath(); for (var i = 0; i <= 120; i++) { var p = pr(c[0](2 * Math.PI * i / 120)); if (i) q.lineTo(p[0], p[1]); else q.moveTo(p[0], p[1]); } q.stroke(); });
-      [[[1.2, 0, 0], 'u'], [[0, 1.2, 0], 'v'], [[0, 0, 1.2], '|e⟩'], [[0, 0, -1.25], '|g⟩']].forEach(function (a) { var p = pr(a[0]), o = pr([0, 0, 0]); q.strokeStyle = '#4a5f7a'; q.beginPath(); q.moveTo(o[0], o[1]); q.lineTo(p[0], p[1]); q.stroke(); q.fillStyle = '#9fb1c6'; q.font = '12px system-ui'; q.textAlign = 'center'; q.fillText(a[1], p[0], p[1] - 4); });
-      var OR = Math.sqrt(st.Om * st.Om + st.De * st.De), ax = pr([st.Om / OR, 0, st.De / OR]), o0 = pr([0, 0, 0]);
-      q.strokeStyle = '#ff8a80'; q.setLineDash([4, 3]); q.beginPath(); q.moveTo(o0[0], o0[1]); q.lineTo(ax[0], ax[1]); q.stroke(); q.setLineDash([]);
-      q.strokeStyle = 'rgba(255,196,90,.6)'; q.beginPath(); scia.forEach(function (v, i) { var p = pr(v); if (i) q.lineTo(p[0], p[1]); else q.moveTo(p[0], p[1]); }); q.stroke();
-      var pv = pr(R); q.strokeStyle = '#ffd24a'; q.lineWidth = 3; q.beginPath(); q.moveTo(o0[0], o0[1]); q.lineTo(pv[0], pv[1]); q.stroke(); q.lineWidth = 1;
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(pv[0], pv[1], 5, 0, 2 * Math.PI); q.fill();
-      q.fillStyle = '#c9d3df'; q.textAlign = 'left'; q.font = '11px system-ui'; q.fillText('|R| = ' + Math.sqrt(R[0] * R[0] + R[1] * R[1] + R[2] * R[2]).toFixed(3), 8, 16);
-      cs.setAttribute('aria-label', t('sfera di Bloch con il vettore di stato che precede', 'Bloch sphere with the precessing state vector'));
+      if (st.vivo) st.vivo();
       var xs = [], ys = []; for (var s = 0; s <= 40; s += 0.05) { xs.push(s); ys.push(rabi(st.Om, st.De, s)); }
       var pts = punti.filter(function (p, i) { return i % 6 === 0; }).map(function (p) { return { x: p[0], y: p[1], col: '#5eead4', r: 2.5 }; });
       F.grafico(cp, { serie: st.T1 > 0 ? [] : [{ x: xs, y: ys, col: '#ffd24a', larg: 1.5, etich: 'Rabi' }], punti: pts, xmin: 0, xmax: 40, ymin: 0, ymax: 1.05, xl: ['t', 't'], yl: ['P_e', 'P_e'], descr: ['probabilità di eccitazione nel tempo', 'excitation probability over time'], linee: st.T1 > 0 ? [{ y: rhoStaz(st.Om, st.De, st.T1), col: '#ff8a80', etich: t('stazionario', 'steady state') }] : [] });

@@ -425,6 +425,7 @@
       '    c += vec3(.10, .28, .50)*pow(1. - nv, 2.5)*.9 + min(stanza(reflect(d, n)), 1.6)*(fr + .012); }',
       '  c += vec3(1.7, 1.1, .2)*alone(o, d, uSt*2., .05)*.5; gl_FragColor = vec4(min(c, 40.), 1.); }'].join('\n');
   }
+  F.vetroBloch = VETRO;
   function schedaBloch(pan, destra) {
     var st = { psi: [U1, O], coda: [], storia: [], ang: 90, seme: 7, colpi: 1000 };
     var rnd = mulberry32(st.seme);
