@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v370` |
+| **Versione descritta** | `bsi-v372` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -278,10 +278,10 @@ con il valore che lo script stampa:
 | 🧮 Hartree-Fock in diretta · 🧊 Orbitali in 3D | `verifica-shf-3d` | 9 | H₂ a 1,4 bohr: E = −1,116714 Eh (Szabo-Ostlund); ∫\|ψ\|² sulla griglia = 1,0000 per σg e σu |
 | 🎻 Spettroscopia rotovibrazionale · 🧊 Rotazione e vibrazione 3D | `verifica-srotovib-3d` | 10 | T + V = G(v) lungo il moto classico entro 9,5·10⁻⁹; CO₂: ν₁ inattivo in IR, ν₂ e ν₃ attivi |
 | 🎱 Dinamica molecolare · 🧊 Scatola 3D | `verifica-sdinmol-3d` | 7 | NVE: \|ΔE\| per particella 9,6·10⁻⁴ su 2000 passi; termostato: ⟨T⟩ = 1,400 come il bagno |
-| 🎯 Meccanica in movimento · 🌬️ Lancio 3D con vento | `verifica-sfismecc-3d` | 7 | nel vuoto R = v₀² sin 2θ/g = 91,774 m anche con 15 m/s di vento; velocità limite √(g/k) = 22,145 m/s (misurata 22,1435) |
+| 🎯 Meccanica in movimento · 🏹 Lancio con l’aria e il vento | `verifica-sfismecc-3d` | 7 | nel vuoto R = v₀² sin 2θ/g = 91,774 m anche con 15 m/s di vento; velocità limite √(g/k) = 22,145 m/s (misurata 22,1435) |
 | ⚡ Elettromagnetismo in movimento · 🌀 Campi 3D e Lorentz | `verifica-sfisem-3d` | 8 | raggio di Larmor mv⊥/qB = 0,61538 (misurato 0,61539); deriva E×B = (0; −0,5) uguale per q = +1 e q = −1 |
 | 〰️ Onde e ottica · 🌊 Ondoscopio 3D | `verifica-sfisonde-3d` | 6 | d = 3λ dà 6 linee nodali, d = 0,4λ nessuna; minimi lontani in arcsin((m + ½)λ/d) entro 2,1·10⁻⁵ rad |
-| 🪐 Gravitazione · 🕳️ Pozzo di potenziale 3D | `verifica-sfisgrav-3d` | 8 | \|∇U\| nei cinque punti di Lagrange 1,1·10⁻¹⁵; periodo misurato 7,2779 = 2π a^(3/2) |
+| 🪐 Gravitazione · 🕳️ Il pozzo della gravità | `verifica-sfisgrav-3d` | 8 | \|∇U\| nei cinque punti di Lagrange 1,1·10⁻¹⁵; periodo misurato 7,2779 = 2π a^(3/2) |
 | ⏱️ Relatività ristretta · 🔦 Cono di luce 3D | `verifica-sfisrel-3d` | 6 | intervallo invariante in (x, y, ct) entro 2,7·10⁻¹³; composizione delle spinte Λ(β₂)Λ(β₁) = Λ((β₁ + β₂)/(1 + β₁β₂)) entro 5,3·10⁻¹⁵ |
 | 🌊 Fluidi · 🌀 Flusso attorno a un ostacolo 3D | `verifica-sfisfluidi-3d` | 7 | sfera: v = 1,5U e C_p = −1,25; cilindro: v = 2U e C_p = −3; portanza −ρUΓ = −5988 N/m |
 | 🔥 Termodinamica in movimento · 🗻 Superficie p-V-T 3D | `verifica-sfistermo-3d` | 8 | punto critico di van der Waals: p = 1, ∂p/∂V e ∂²p/∂V² nulli; a T = 0,9 p_sat 0,6470, V_l 0,6034, V_g 2,3488 |
@@ -1159,7 +1159,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1223 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1229 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1179,4 +1179,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v370`._
+_Documento aggiornato alla versione `bsi-v372`._

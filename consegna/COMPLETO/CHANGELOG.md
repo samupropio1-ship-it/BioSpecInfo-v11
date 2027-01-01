@@ -7,7 +7,37 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v370] — in lavorazione
+## [bsi-v372] — 2027-01-01
+
+### 🧊 Realismo: fisica statistica e spin
+- Solidi di Einstein e Debye: la struttura cristallina è quella vera di ogni solido (prima era un cubo semplice per tutti), con i legami del diamante (`bsi-cinema-reticolo.js`).
+- Fermi e Bose: ogni stato di moto è una sfera accesa secondo la sua occupazione, con uno spicchio tolto per guardare dentro.
+- Meccanica (`bsi-cinema-banco.js`): urti su una rotaia a cuscino d'aria, pendolo di ottone davanti a un goniometro, due masse con molle vere a elica, lancio su un prato con le righe delle distanze. I conti non cambiano. Il proiettile 2D è confluito nel lancio 3D, che ora dice anche l'angolo migliore.
+- Strumenti (`bsi-cinema-strumenti.js`): banco ottico in cui si guarda davvero attraverso la lente e nello specchio, macchina di Galton, corda su cassa di legno e canne di vetro con gli strati d'aria, perlina sull'anello che ruota, motore in spaccato con pistone, biella e volano. I conti non cambiano.
+- Poliedri di vetro con spigoli di ottone, nodi fatti di corda con gli archi colorati, distillazione semplice con la vetreria: i livelli nel pallone e nella raccolta seguono l'equazione di Rayleigh.
+- Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
+- Corretto prima della pubblicazione: una sostituzione di testo aveva tolto da `index.html` la stereochimica degli SMILES (444 «@@»). L'ha trovata `test_correzioni`, che ora le conta.
+
+---
+## [bsi-v371] — 2027-01-01
+
+### 🕳️ Il pozzo della gravità
+- Il potenziale è un telo teso in un cerchio (`bsi-cinema-pozzo.js`): quattro casi, cioè una stella con un pianeta lanciato da noi, due stelle, tre pianeti, due masse con i punti di Lagrange e gli asteroidi troiani. Dentro le stelle si usa il potenziale di una sfera piena. Velocità in km/s e anni per una stella come il Sole.
+- Le stelle sono ingrandite, quindi i pozzi sono meno profondi del vero: la scheda lo dice.
+
+### 🧊 Cristalli
+- Le celle (`bsi-cinema-cella.js`) si possono tagliare ai bordi: restano ottavi, mezzi e interi, e la scheda li somma. I piani di Miller sono lastre di vetro che lasciano una riga sugli atomi.
+- Bravais e Miller in una scheda sola: i piani e la distanza d valgono ora per tutti e quattordici i reticoli, anche obliqui.
+
+### 🧠 Maestri
+- Bohr con la nebbia dell'orbitale più rotondo attorno all'orbita, Leavitt con l'eco di luce nella polvere, Mayor e Feynman ridisegnati, Pauli con gli orbitali di vetro al posto delle caselle, Krebs con le molecole degli otto intermedi (forme RDKit, MMFF94), Eulero con le ombre che fanno seno e coseno, Hubble con le galassie su più piani (`bsi-vive-maestri3d-g.js`).
+- Corretto: nel primo giro di Krebs i carboni marcati restavano da un lato anche dopo il succinato, che invece è simmetrico; ora la marcatura si divide a metà, come già faceva il conto.
+
+### 🧹 Doppioni
+- «N corpi» e la mappa dei punti di Lagrange sono confluiti nel pozzo; «Indici di Miller» nei reticoli.
+
+---
+## [bsi-v370] — 2027-01-01
 
 ### 🔬 Gravitazione dal vero
 - **Tre soli che danzano** (`bsi-corpi-orbite.js`): cinque orbite periodiche pubblicate, affinate finché si chiudono, e il problema 3‑4‑5 che finisce nel caos. Si può spostare una stella e vedere quando la danza si rompe.

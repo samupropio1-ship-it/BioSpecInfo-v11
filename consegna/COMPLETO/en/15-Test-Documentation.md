@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v370` |
+| **Version described** | `bsi-v372` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -265,10 +265,10 @@ value the script prints:
 | 🧮 Live Hartree-Fock · 🧊 Orbitals in 3D | `verifica-shf-3d` | 9 | H₂ at 1.4 bohr: E = −1.116714 Eh (Szabo-Ostlund); ∫\|ψ\|² over the grid = 1.0000 for σg and σu |
 | 🎻 Rovibrational spectroscopy · 🧊 3D rotation and vibration | `verifica-srotovib-3d` | 10 | T + V = G(v) along the classical motion within 9.5·10⁻⁹; CO₂: ν₁ IR-inactive, ν₂ and ν₃ active |
 | 🎱 Molecular dynamics · 🧊 3D box | `verifica-sdinmol-3d` | 7 | NVE: \|ΔE\| per particle 9.6·10⁻⁴ over 2000 steps; thermostat: ⟨T⟩ = 1.400 like the bath |
-| 🎯 Mechanics in motion · 🌬️ 3D launch with wind | `verifica-sfismecc-3d` | 7 | in vacuum R = v₀² sin 2θ/g = 91.774 m even with 15 m/s of wind; terminal speed √(g/k) = 22.145 m/s (measured 22.1435) |
+| 🎯 Mechanics in motion · 🏹 Launch with air and wind | `verifica-sfismecc-3d` | 7 | in vacuum R = v₀² sin 2θ/g = 91.774 m even with 15 m/s of wind; terminal speed √(g/k) = 22.145 m/s (measured 22.1435) |
 | ⚡ Electromagnetism in motion · 🌀 3D fields and Lorentz | `verifica-sfisem-3d` | 8 | Larmor radius mv⊥/qB = 0.61538 (measured 0.61539); E×B drift = (0, −0.5) the same for q = +1 and q = −1 |
 | 〰️ Waves and optics · 🌊 3D ripple tank | `verifica-sfisonde-3d` | 6 | d = 3λ gives 6 nodal lines, d = 0.4λ none; far minima at arcsin((m + ½)λ/d) within 2.1·10⁻⁵ rad |
-| 🪐 Gravitation · 🕳️ 3D potential well | `verifica-sfisgrav-3d` | 8 | \|∇U\| at the five Lagrange points 1.1·10⁻¹⁵; measured period 7.2779 = 2π a^(3/2) |
+| 🪐 Gravitation · 🕳️ The gravity well | `verifica-sfisgrav-3d` | 8 | \|∇U\| at the five Lagrange points 1.1·10⁻¹⁵; measured period 7.2779 = 2π a^(3/2) |
 | ⏱️ Special relativity · 🔦 3D light cone | `verifica-sfisrel-3d` | 6 | invariant interval in (x, y, ct) within 2.7·10⁻¹³; boost composition Λ(β₂)Λ(β₁) = Λ((β₁ + β₂)/(1 + β₁β₂)) within 5.3·10⁻¹⁵ |
 | 🌊 Fluids · 🌀 3D flow past an obstacle | `verifica-sfisfluidi-3d` | 7 | sphere: v = 1.5U and C_p = −1.25; cylinder: v = 2U and C_p = −3; lift −ρUΓ = −5988 N/m |
 | 🔥 Thermodynamics in motion · 🗻 3D p-V-T surface | `verifica-sfistermo-3d` | 8 | van der Waals critical point: p = 1, ∂p/∂V and ∂²p/∂V² zero; at T = 0.9 p_sat 0.6470, V_l 0.6034, V_g 2.3488 |
@@ -1133,7 +1133,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 1223 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 1229 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1153,4 +1153,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v370`._
+_Document updated to version `bsi-v372`._
