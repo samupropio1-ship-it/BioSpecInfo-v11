@@ -7,7 +7,7 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v373] — in lavorazione
+## [bsi-v373] — 2027-01-01
 
 ### 📏 Tutto a grandezza vera
 - Nuovo `bsi-scala.js`, prima scheda di «L'universo vivo»: trenta corpi in una sola fila, da Deimos all'universo osservabile, ciascuno col suo raggio misurato e la sua fonte. Si scorre col dito, si lancia, si ferma da sola sul corpo più vicino; rotellina o due dita cambiano scala; c'è anche un viaggio automatico.
@@ -40,6 +40,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ### 🧵 Matematica sul tavolo
 - Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
+
+### 🎻 La caffeina vibra
+- Nello spettro infrarosso vivo entra la caffeina: 66 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), con i due stiramenti dei carbonili a 1689 e 1725 cm⁻¹. Le molecole sono ora 13.
 
 ## [bsi-v372] — 2027-01-01
 

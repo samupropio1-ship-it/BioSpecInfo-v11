@@ -2,7 +2,7 @@
    bsi-ftir-vivo.js — 🎻 lo spettro infrarosso vivo: ogni valle è un moto della molecola (v364)
    BioSpecInfo · © Samuele Pio Provenzano
 
-   Lo spettro NON è disegnato: viene da models/vibrazioni.json, cioè dai modi normali di 15
+   Lo spettro NON è disegnato: viene da models/vibrazioni.json, cioè dai modi normali di 13
    molecole calcolati con B3LYP/6-31G(d) (tools/genera-vibrazioni.py), frequenze × 0,9614.
    Il cursore percorre i numeri d'onda; quando incontra una banda la molecola si muove
    secondo quel modo, il legame che lavora si accende e l'onda ne esce più debole.

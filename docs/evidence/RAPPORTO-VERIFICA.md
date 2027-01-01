@@ -30,7 +30,7 @@
 | Ripresa | 76 banchi superati riusati da una corsa precedente (interrotta, o con altri banchi da ripetere), sullo stesso commit e con l'albero pulito; gli altri eseguiti in questa corsa |
 | Ramo | `claude/app-layout-synthesis-features-97UCN` |
 | Albero di lavoro pulito | sì (nessuna modifica non registrata) |
-| Versione applicazione | `bsi-v372` |
+| Versione applicazione | `bsi-v373` |
 | Node.js | `v22.24.0` |
 | Piattaforma | `linux x64` |
 | Chromium | `Google Chrome for Testing 159.0.8154.112` |

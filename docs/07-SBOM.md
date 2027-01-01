@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v372` |
-| Commit | `360340526d0a8aca30a156ac132d77168ffa8aea` |
-| Generato (UTC) | `2027-01-01T21:12:23.801Z` |
+| Versione applicazione | `bsi-v373` |
+| Commit | `6c5ec14d7482e4437cf8deb334dc848d7eb7629c` |
+| Generato (UTC) | `2027-01-01T23:24:49.342Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -35,6 +35,9 @@ la dipendenza dalla disponibilità di terzi.
 | **PDF.js — worker**<br><sub>Mozilla Foundation</sub> | `vendor/pdfjs/pdf.worker.min.mjs` | Apache-2.0 | 1290 kB | Il lavoro di decodifica di un PDF, fuori dal filo principale: una pagina complessa non blocca l'interfaccia. |
 | **sql.js (JS glue)**<br><sub>sql.js / SQLite</sub> | `lib/sql-wasm.js` | MIT | 45 kB | Database SQLite in-browser per le esercitazioni sui dati. |
 | **SQLite (WebAssembly)**<br><sub>SQLite Consortium</sub> | `lib/sql-wasm.wasm` | Public Domain | 644 kB | Motore SQLite compilato in WebAssembly. |
+| **Luce ambientale fotografata di un laboratorio**<br><sub>Poly Haven, dal pacchetto npm @pmndrs/assets 1.7.0</sub> | `textures/luce-laboratorio.jpg` | CC0-1.0 | 62 kB | Illumina le scene del banco e si riflette in metalli e vetri. Ridotta e sfocata con tools/genera-luce.py. |
+| **Wood027, colore**<br><sub>ambientCG</sub> | `textures/legno.jpg` | CC0-1.0 | 150 kB | Il legno del tavolo. |
+| **Wood027, rilievo e ruvidità**<br><sub>ambientCG</sub> | `textures/legno-rilievo.jpg` | CC0-1.0 | 187 kB | Rilievo e ruvidità del legno del tavolo. |
 | **Dataset dimuoni (CERN Open Data)**<br><sub>CERN Open Data Portal</sub> | `lib/dimuon.js` | CC0-1.0 | 48 kB | Dati sperimentali per l'esercitazione di fisica delle particelle. |
 | **Modello 3D «Noir» (Skyfox13, Sketchfab)**<br><sub>Skyfox13 — https://sketchfab.com/podderkuntal25</sub> | `models/spectra-noir.glb` | CC-BY-4.0 | 8154 kB | Volto di Spectra nella console Spectra Live. Modificato: texture ricompresse, tangenti tolte, viso in metallo grigio scuro, bocca e testa animate. Attribuzione nella console. |
 | **Cervello, dal soggetto S1 di pycortex**<br><sub>Regents of the University of California (pycortex)</sub> | `models/vere/cervello.bin` | BSD-2-Clause | 5422 kB | Corteccia, cervelletto e tronco dal soggetto S1 di pycortex, vasi calcolati. Superficie calcolata da tools/genera-cervello-vero.py; crediti in models/CREDITS.md. |
@@ -68,6 +71,9 @@ la dipendenza dalla disponibilità di terzi.
 | `vendor/pdfjs/pdf.worker.min.mjs` | `145d2dd3ab0c86151011dba95acfa2d5336e2accd59388ea43dbee0efddaaec6` |
 | `lib/sql-wasm.js` | `77d6435bac506af0e3c59636dce9d22b1b14156348bc327f41a1577f3212360f` |
 | `lib/sql-wasm.wasm` | `438c88f666dc054ce4e9395f80fe9db4218b1a3c379960454880f048a7898aed` |
+| `textures/luce-laboratorio.jpg` | `371504e4062b18b65125c048ef34c0cb4083e074e2e873b67fb3ee74fdf8ba3f` |
+| `textures/legno.jpg` | `7e1318f1f28b52a42d1fc1a64fd43c0ca0f9ab328b7c45d71621a6e607b50437` |
+| `textures/legno-rilievo.jpg` | `8c69dbf9ac6952a3e158421766704b49e6cbeb111a37c6b608b06596cf678373` |
 | `lib/dimuon.js` | `61190d7bbec3ce4ea3add2503b9513ac27b227a3878dd229560a6cd29aabc36d` |
 | `models/spectra-noir.glb` | `b781b54819d1d2aabf751788a813d8da830dabaddb913085352b572140903479` |
 | `models/vere/cervello.bin` | `1b10f840063db06f6b9651a23c13a94e56ec26c3c5af809eadd2173fb6424cc3` |
@@ -128,15 +134,15 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-percorsi.js` | 9 kB | Percorsi di studio dalle superiori al dottorato per chimica, fisica e matematica. |
 | `bsi-mat-probabilita.js` | 36 kB | Probabilità in movimento: Galton, limite centrale, Monte Carlo, Bayes. |
 | `bsi-mat-visiva.js` | 24 kB | Matematica visiva: trasformazioni lineari, epicicli di Fourier, frattali, mappa logistica. |
-| `bsi-fis-em.js` | 44 kB | Elettromagnetismo in movimento: cariche, induzione, generatore, onde EM. |
-| `bsi-fis-suono.js` | 18 kB | Suono e acustica con Web Audio: armoniche, timbro, Doppler, decibel. |
-| `bsi-fis-solido.js` | 33 kB | Semiconduttori: Fermi-Dirac, drogaggio, giunzione p-n, LED. |
+| `bsi-fis-em.js` | 46 kB | Elettromagnetismo in movimento: cariche, induzione, generatore, onde EM. |
+| `bsi-fis-suono.js` | 20 kB | Suono e acustica con Web Audio: armoniche, timbro, Doppler, decibel. |
+| `bsi-fis-solido.js` | 40 kB | Semiconduttori: Fermi-Dirac, drogaggio, giunzione p-n, LED. |
 | `bsi-chi-distillazione.js` | 19 kB | Distillazione: Antoine, van Laar, McCabe-Thiele, Rayleigh. |
-| `bsi-chi-voltammetria.js` | 13 kB | Voltammetria ciclica simulata: diffusione e Butler-Volmer. |
+| `bsi-chi-voltammetria.js` | 14 kB | Voltammetria ciclica simulata: diffusione e Butler-Volmer. |
 | `bsi-mat-numeri.js` | 17 kB | Numeri e crittografia: crivello, Euclide, aritmetica modulare, RSA, distribuzione dei primi. |
-| `bsi-mat-grafi.js` | 22 kB | Grafi e ottimizzazione: Dijkstra, Kruskal, discesa del gradiente, programmazione lineare. |
+| `bsi-mat-grafi.js` | 24 kB | Grafi e ottimizzazione: Dijkstra, Kruskal, discesa del gradiente, programmazione lineare. |
 | `bsi-mat-serie.js` | 33 kB | Successioni e serie: limite ε–N, criteri, riordino, raggio di convergenza. |
-| `bsi-mat-variazioni.js` | 51 kB | Calcolo delle variazioni: brachistocrona, catenaria, catenoide, Fermat. |
+| `bsi-mat-variazioni.js` | 53 kB | Calcolo delle variazioni: brachistocrona, catenaria, catenoide, Fermat. |
 | `bsi-mat-topologia.js` | 59 kB | Topologia: caratteristica di Eulero, superfici, poligoni fondamentali, nodi. |
 | `bsi-mat-algebra.js` | 46 kB | Strutture algebriche: gruppi diedrali, permutazioni, campi finiti, Lagrange. |
 | `bsi-mat-giochi.js` | 37 kB | Teoria dei giochi: Nash, dilemma ripetuto, minimax, Nim. |
@@ -144,19 +150,19 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-inferenza.js` | 39 kB | Statistica inferenziale: intervalli, test e potenza, regressione, bootstrap. |
 | `bsi-mat-noneuclidea.js` | 67 kB | Geometrie non euclidee: sfera, disco di Poincaré, curvatura e trasporto parallelo. |
 | `bsi-fis-gravita.js` | 28 kB | Gravitazione: N corpi con Verlet, punti di Lagrange, fionda gravitazionale. |
-| `bsi-fis-calore.js` | 17 kB | Calore e diffusione: equazione del calore 1D e 2D, Newton, pareti. |
+| `bsi-fis-calore.js` | 22 kB | Calore e diffusione: equazione del calore 1D e 2D, Newton, pareti. |
 | `bsi-fis-ising.js` | 26 kB | Modello di Ising: Metropolis, transizione di fase, isteresi. |
 | `bsi-fis-particelle.js` | 62 kB | Fisica delle particelle: Modello Standard, conservazione, massa invariante, vite medie. |
 | `bsi-fis-analitica.js` | 39 kB | Meccanica analitica: spazio delle fasi, doppio pendolo, Noether, Liouville. |
-| `bsi-fis-laser.js` | 35 kB | Laser e ottica quantistica: soglia, modi della cavità, Rabi, Mach–Zehnder. |
-| `bsi-fis-clima.js` | 33 kB | Fisica del clima: bilancio radiativo, forzante della CO2, ghiaccio-albedo, Coriolis. |
+| `bsi-fis-laser.js` | 37 kB | Laser e ottica quantistica: soglia, modi della cavità, Rabi, Mach–Zehnder. |
+| `bsi-fis-clima.js` | 38 kB | Fisica del clima: bilancio radiativo, forzante della CO2, ghiaccio-albedo, Coriolis. |
 | `bsi-chi-fasi.js` | 38 kB | Diagrammi di fase: acqua e CO2 (IAPWS, Span-Wagner), eutettico, Clapeyron. |
 | `bsi-chi-pes.js` | 33 kB | Superficie di energia potenziale LEPS di H + H2 e traiettorie. |
 | `bsi-articoli-nobel-fisica.js` | 118 kB | Spiegazioni per argomento dei Nobel per la fisica (nessun dato). |
 | `bsi-articoli-premi-matematica.js` | 123 kB | Spiegazioni per argomento dei premi Abel e Fields (nessun dato). |
 | `bsi-materie.js` | 15 kB | Pulsanti per cambiare materia: chimica, fisica, matematica. |
 | `bsi-fis-astro.js` | 42 kB | Astrofisica: diagramma H-R, corpo nero, sistema solare, esopianeti, cosmologia. |
-| `bsi-fis-relativita.js` | 30 kB | Relatività ristretta: Minkowski, gemelli, dinamica. |
+| `bsi-fis-relativita.js` | 35 kB | Relatività ristretta: Minkowski, gemelli, dinamica. |
 | `bsi-materie-app.js` | 15 kB | Tre app in una: la materia scelta adatta menu ✨, Spectra, Studio e Utility. |
 | `bsi-attrezzi.js` | 23 kB | Strumenti rapidi del menu ✨ per fisica e matematica: calcolatrice, derivata, grafico, costante, unità, formula, glossario, quiz. |
 | `bsi-studio.js` | 66 kB | Motore dei kit di studio: riassunti, quiz, flashcard di Leitner, formulario, glossario. |
@@ -242,7 +248,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-oltre-testi2.js` | 35 kB | Oltre il visibile: testi degli esperimenti 9–16 e previsioni per gli strumenti incorporati. |
 | `bsi-oltre-gl.js` | 16 kB | Oltre il visibile sulla scheda grafica: Calabi–Yau, anelli di Hopf e wormhole con tabella dei raggi, in un solo contesto WebGL. |
 | `bsi-fili.js` | 12 kB | Linee, frecce e punti delle scene 3D disegnati come fili, punte e sferette solide illuminate, dagli stessi vertici calcolati. |
-| `bsi-realismo.js` | 19 kB | Luce vera nelle scene 3D del laboratorio: studio che si riflette nei materiali, ombre portate, e da ferma la media di 96 pose come una fotografia. |
+| `bsi-realismo.js` | 20 kB | Luce vera nelle scene 3D del laboratorio: studio che si riflette nei materiali, ombre portate, e da ferma la media di 96 pose come una fotografia. |
 | `bsi-strutture3d.js` | 24 kB | Strutture biologiche in 3D (DNA, RNA, α-elica, foglietto β, membrana, ribosoma, mitocondrio, poro nucleare) costruite da parametri geometrici, e VSEPR in 3D. |
 | `bsi-ultra3d-vero.js` | 54 kB | Ultra-3D con 48 scene tridimensionali vere: chimica, fisica e matematica calcolate e in luce da studio; il disegno precedente resta come riserva. |
 | `bsi-unici.js` | 8 kB | Registro delle schede uniche: ogni argomento ha una casa sola, con i rimandi dalle altre sezioni. |
@@ -251,15 +257,20 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-film.js` | 50 kB | Film MP4 di ogni animazione, girato fotogramma per fotogramma sul dispositivo, e bagliore delle scene 2D. Offline. |
 | `bsi-film-audio.js` | 12 kB | Suono dei film: musica composta sul dispositivo, commento letto dalla voce dell’app con sottotitoli, file dell’utente; codifica AAC, Opus o ALAC. Offline (salvo la voce ElevenLabs, se configurata). |
 | `bsi-film-lente.js` | 13 kB | Animazioni vecchie ridisegnate alla misura del film e scritte HTML portate nel video. Offline. |
-| `bsi-cinema-base.js` | 18 kB | Cinema cosmico: rendering ad alta gamma, impalcatura delle schede, lettore sicuro di formule. Offline. |
+| `bsi-cinema-base.js` | 19 kB | Cinema cosmico: rendering ad alta gamma, impalcatura delle schede, lettore sicuro di formule. Offline. |
 | `bsi-cinema-pilastri.js` | 16 kB | Pilastri della Creazione: nube in un cubo, luce ultravioletta, erosione. Offline. |
 | `bsi-cinema-buconero.js` | 25 kB | Buco nero costruito a passi, con formule modificabili. Offline. |
 | `bsi-cinema-kerr.js` | 22 kB | Buco nero rotante: raggi di luce seguiti nella soluzione di Kerr, ombra, ergosfera, ultima orbita stabile. Offline. |
 | `bsi-cinema-pozzo.js` | 13 kB | Il telo del potenziale gravitazionale: stelle, orbite e punti di Lagrange disegnati raggio per raggio. Offline. |
 | `bsi-cinema-cella.js` | 10 kB | Celle dei cristalli con atomi che si tagliano ai bordi e piani di Miller di vetro. Offline. |
 | `bsi-cinema-reticolo.js` | 9 kB | Migliaia di sfere su una griglia: atomi che vibrano nella struttura vera del solido e stati di moto occupati. Offline. |
-| `bsi-cinema-banco.js` | 16 kB | Il banco di meccanica: rotaia, carrelli, molle, pendolo e campo di lancio disegnati raggio per raggio. Offline. |
+| `bsi-cinema-banco.js` | 20 kB | Il banco di meccanica: rotaia, carrelli, molle, pendolo e campo di lancio disegnati raggio per raggio. Offline. |
 | `bsi-cinema-strumenti.js` | 20 kB | Gli strumenti del laboratorio: banco ottico, macchina di Galton, corda e canne, perlina sull’anello, motore in spaccato. Offline. |
+| `bsi-cinema-elettro.js` | 26 kB | Circuito con oscilloscopio, interferometro, laser, barra termica, ferro rovente, parete in sezione, piattaforma di Coriolis e Terra che gela. Offline. |
+| `bsi-cinema-matematica.js` | 11 kB | Bacheca con fili e spilli per i grafi, rilievo per la discesa del gradiente, gettoni per la rovina del giocatore. Offline. |
+| `bsi-cinema-fluidi.js` | 21 kB | Tubo di Venturi, capillari, bobina e calamita, generatore, piste della brachistocrona, piastra sul fornello, pendolo di Foucault sulla sabbia. Offline. |
+| `bsi-cinema-prove.js` | 22 kB | Capillare, fonometro, tester e laser a gas dal vero. Offline dopo il primo uso. |
+| `bsi-cinema-laboratorio.js` | 9 kB | Vasca d’onde per l’effetto Doppler, cilindro con lo stantuffo per i cicli termodinamici, cella a tre elettrodi per la voltammetria. Offline. |
 | `bsi-cinema-quasar.js` | 21 kB | Nascita di un quasar in dieci tappe, dalla galassia all’orizzonte. Offline. |
 | `bsi-cinema-galassie.js` | 25 kB | Scontro di quattro galassie con gas e nuove stelle. Offline. |
 | `bsi-scoperte-c.js` | 73 kB | Scoperte simulate: quattordici di fisica. Offline. |
@@ -275,13 +286,14 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-e.js` | 60 kB | Scoperte dei maestri in 3D: chimica fisica, vita e matematica. Offline. |
 | `bsi-regia.js` | 4 kB | La regia delle scene «Dal vero»: apertura di camera, resa da film, ombra di contatto. Offline. |
 | `bsi-vive-schemi3d.js` | 50 kB | Resa di sintesi, Hammett, ciclo dell’urea, glicolisi, interazioni, media dei segnali, k-means e memoria in 3D. Offline. |
-| `bsi-mondi-veri.js` | 34 kB | Pianeti, lune, Sole e cielo dalle mappe delle sonde e dal catalogo Hipparcos, con atmosfere calcolate. Offline dopo il primo uso. |
+| `bsi-mondi-veri.js` | 35 kB | Pianeti, lune, Sole e cielo dalle mappe delle sonde e dal catalogo Hipparcos, con atmosfere calcolate. Offline dopo il primo uso. |
 | `bsi-mondi-scheda.js` | 28 kB | Scheda «Mondi dal vero»: 34 corpi con densità, gravità e velocità di fuga. Offline dopo il primo uso. |
 | `bsi-nube-volume.js` | 12 kB | Nube di probabilità come volume di luce: orbitali e densità atomiche. Offline. |
 | `bsi-molecole-vere.js` | 36 kB | Resa delle molecole: sfere e legami esatti per pixel con le lettere. Offline. |
 | `bsi-ftir-vivo.js` | 24 kB | Spettro infrarosso vivo: ogni banda fa vibrare la molecola secondo il calcolo. Offline. |
 | `bsi-galassie-vere.js` | 17 kB | Galassie volumetriche con polvere, e particelle vestite negli scontri. Offline. |
 | `bsi-esomondi.js` | 11 kB | Esopianeti ipotetici: oceano, roccia, lava, ghiaccio, gas. Offline. |
+| `bsi-scala.js` | 31 kB | Trenta corpi a grandezza vera in una fila da scorrere, e confronto fra due. Offline dopo il primo uso. |
 | `bsi-universo-volo.js` | 25 kB | Universo in cui volare: undici oggetti, porte di undici sezioni. Offline dopo il primo uso. |
 | `bsi-corpo-nomi.js` | 19 kB | Nomi italiani delle 921 parti del corpo. |
 | `bsi-corpo.js` | 30 kB | Corpo umano: lettore delle superfici BodyParts3D, tessuti, battito, respiro, taglio. |
@@ -312,7 +324,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-f.js` | 17 kB | Einstein, Thorne, Hawking e Fermi in 3D. Offline. |
 | `bsi-vive-maestri3d-g.js` | 23 kB | Bohr, Leavitt, Mayor e Feynman raggio per raggio; Pauli con gli orbitali e Krebs con le molecole. Offline. |
 | `bsi-fonti.js` | 8 kB | Fonti: accanto a ogni DOI la scheda bibliografica dell’archivio, e il registro cercabile. Offline. |
-| `bsi-fonti-dati.js` | 144 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
+| `bsi-fonti-dati.js` | 147 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
 | `bsi-vive.js` | 14 kB | Tasto «Animazione» nelle sezioni e catalogo di tutte le scene. Offline. |
 | `bsi-scoperte-e.js` | 92 kB | Scoperte simulate: biochimica e matematica. Offline. |
 | `bsi-ricerca-fonti.js` | 54 kB | Ricerca con fonti: rassegne di frasi citate alla lettera da Europe PMC e Crossref. |
@@ -351,10 +363,10 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fis-statistica.js` | 48 kB | Meccanica statistica: Schottky, Maxwell-Boltzmann, Fermi e Bose, Einstein e Debye. |
 | `bsi-fis-nuclei.js` | 54 kB | Nuclei e reazioni: valle di stabilità, valori Q, tunnel, nucleo 3D, reattore. |
 | `bsi-fis-materiali.js` | 48 kB | Elasticità e materiali: trazione, travi, Eulero, suono nei solidi. |
-| `bsi-fis-elettronica.js` | 48 kB | Elettronica: raddrizzatori, diodi e Zener, emettitore comune, operazionali, ADC e DAC. |
+| `bsi-fis-elettronica.js` | 56 kB | Elettronica: raddrizzatori, diodi e Zener, emettitore comune, operazionali, ADC e DAC. |
 | `bsi-mat-edp.js` | 75 kB | Equazioni alle derivate parziali: corda, membrana, calore, Laplace, Burgers. |
 | `bsi-mat-analisicomplessa.js` | 71 kB | Analisi complessa: colorazione del dominio, mappe conformi, Joukowski, residui. |
-| `bsi-mat-markov.js` | 65 kB | Catene di Markov e processi stocastici: PageRank, rovina del giocatore, passeggiate, code. |
+| `bsi-mat-markov.js` | 66 kB | Catene di Markov e processi stocastici: PageRank, rovina del giocatore, passeggiate, code. |
 | `bsi-mat-svd.js` | 58 kB | SVD e algebra lineare applicata: SVD 2×2 e 3×3, compressione, PCA, minimi quadrati. |
 | `bsi-mat-codici.js` | 60 kB | Codici e curve ellittiche: Hamming, CRC, curve su ℝ e F_p, ECDH. |
 | `bsi-spectra-live.js` | 135 kB | Spectra Live: console vocale, comandi locali, lettura dello schermo, nove strumenti dell'agente. |
@@ -378,17 +390,17 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-studio-lezioni.js` | 35 kB | Lezioni dello studio di Spectra (predici → testa → dimostra → rivela): caduta, forma dell'acqua, problema di Basilea, con calcoli verificati. |
 | `bsi-spectra-creatore.js` | 11 kB | Spectra riconosce il suo creatore: prova con la frase segreta confrontata come impronta SHA-256 (deterrente, non controllo d'accesso). |
 | `bsi-aggiorna.js` | 5 kB | «Controlla aggiornamenti»: versione in uso dal service worker, versione pubblicata da sw.js. |
-| `bsi-fis-fluidi.js` | 31 kB | Fluidi: Venturi e Bernoulli, viscosità e Stokes, capillarità. |
+| `bsi-fis-fluidi.js` | 33 kB | Fluidi: Venturi e Bernoulli, viscosità e Stokes, capillarità. |
 | `bsi-mat-vettoriale.js` | 45 kB | Calcolo vettoriale: campi, Green, gradiente. |
 | `bsi-chi-cinetica.js` | 34 kB | Cinetica complessa: reazioni composte, oscillanti, strutture di Turing. |
 | `bsi-fis-meccanica.js` | 35 kB | Meccanica in movimento: proiettile con l’aria, urti, pendolo vero, oscillatori accoppiati. |
-| `bsi-fis-onde.js` | 32 kB | Onde e ottica: sovrapposizione, lenti e specchi, diffrazione. |
-| `bsi-fis-circuiti.js` | 17 kB | Circuiti: transitori RLC, corrente alternata, filtri e Bode. |
-| `bsi-fis-termo.js` | 44 kB | Termodinamica in movimento: cicli, gas di particelle, moto browniano. |
+| `bsi-fis-onde.js` | 33 kB | Onde e ottica: sovrapposizione, lenti e specchi, diffrazione. |
+| `bsi-fis-circuiti.js` | 23 kB | Circuiti: transitori RLC, corrente alternata, filtri e Bode. |
+| `bsi-fis-termo.js` | 49 kB | Termodinamica in movimento: cicli, gas di particelle, moto browniano. |
 | `bsi-mat-numerici.js` | 25 kB | Metodi numerici: zeri, integrazione, EDO, interpolazione con gli ordini misurati. |
 | `bsi-mat-geometria.js` | 27 kB | Geometria analitica e vettori: vettori, rette e piani in 3D, coniche. |
 | `bsi-chi-equilibrio.js` | 28 kB | Equilibrio chimico e Le Chatelier: simulatore cinetico e K(T). |
-| `bsi-lab3d.js` | 56 kB | Motore comune delle scene 3D (three.js): comandi, resa, pezzi condivisi; calcolo di superfici, orbitali |ψ|², cristalli e campi; schede «Linee di campo» ed «Elica di una carica». |
+| `bsi-lab3d.js` | 57 kB | Motore comune delle scene 3D (three.js): comandi, resa, pezzi condivisi; calcolo di superfici, orbitali |ψ|², cristalli e campi; schede «Linee di campo» ed «Elica di una carica». |
 | `bsi-vista-molecole.js` | 8 kB | Qualità e barra dei comandi per tutti i visori molecolari 3Dmol. |
 | `bsi-assistente.js` | 77 kB | Le tre macro-aree Chimica, Fisica e Matematica: assistente in linguaggio naturale con svolgimento e problema inverso, catalogo degli strumenti, livelli. |
 | `bsi-chi-esame.js` | 101 kB | Esame di chimica dalla base all’avanzatissimo: 40 modelli di problema, prove svolte. |
@@ -414,7 +426,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `923376a4b98db96911898b4065e45ba6dec7bdd5a33ae4d4d2d50789f520ae25` |
+| `index.html` | `21a1028a0ac066f7f27fbb86c434a79baa133a95a6ad15bd02dca1beb22677d6` |
 | `models/vere/lipidi-lievi.bin` | `2c5f5b64d4b1e2bfe73191fb69f3602dbea5b858b46f219c45ef04ae25d3dc5d` |
 | `models/vere/lipidi.bin` | `a3b4671601707c0b0f613c293390c51aef343395f81c1de85b61b0275593a43c` |
 | `models/vere/mitocondrio.bin` | `911948feaf14a4a2cbcacf09bb36367c1288171cafda91f674d866d09302a6bd` |
@@ -450,15 +462,15 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-percorsi.js` | `43b0493bb60c7584a9c679d12317ca4f72eb9041485fead7ffe37d7b86e94b72` |
 | `bsi-mat-probabilita.js` | `cb42f6b9d8b2b6f0dcdc5c07e7dbdf59b06d184dffe3732cd01eec578684314d` |
 | `bsi-mat-visiva.js` | `eee7418c1522e1cb6a8243b6f8521e15d02c7265d868845fd7d5c6f3ca6841fa` |
-| `bsi-fis-em.js` | `51ed42fa640f3a1256fbde26c149f8ad885911abf5d51b4d7472a7c7cfcee771` |
-| `bsi-fis-suono.js` | `be683af3641972a622dcff2e0216062d74c49696c128e012c70901d1a128369b` |
-| `bsi-fis-solido.js` | `7605c7cd5bef88005493d72a072cc14e32b48b64df7c68281765252e83b100dd` |
+| `bsi-fis-em.js` | `e656d19d20984fc60c43411d8746869c282ab538814bce3c8b7de200f87bc2ce` |
+| `bsi-fis-suono.js` | `f2cd31d49d8401d857433c75e1ee81d6e058b982731abfb9ebd41b7e66716bf9` |
+| `bsi-fis-solido.js` | `3c8fc6dda5aa4bb3726d4f9919a80e434b1896577779975853fda9d13dc1c040` |
 | `bsi-chi-distillazione.js` | `26d58e9392b22add12e2a63fd5c644ce16e16561dd89d1147c0585e540e35658` |
-| `bsi-chi-voltammetria.js` | `deebf2677d9e4b903b697082bdd836380acc46f04fd396768dd8cc837da515e9` |
+| `bsi-chi-voltammetria.js` | `550bb84289a15f223a8fbde26590032246f1c43789fb1c69bc2c8fc3909ab2b1` |
 | `bsi-mat-numeri.js` | `31d0c1466b77ea368a51e10bcdc05cb9ff6ba7e20c6952fc9858b4fa84fc07ac` |
-| `bsi-mat-grafi.js` | `2c3119e1f49472656325b79692af6e09bdf0fa26c5a1a4b842df2e271d10a0bb` |
+| `bsi-mat-grafi.js` | `fc4271ca87f1badac728633a812864ad750c48fa383f43ac83188554bdff2c2b` |
 | `bsi-mat-serie.js` | `216927b3aaf233e6ed89dde5df6af33832910e7efae3805d5cc1dfc75bf9744c` |
-| `bsi-mat-variazioni.js` | `e162c02876645404cfc578f2f8ae9d99028fc7811ace6c4e0e6842e8ba98e8e5` |
+| `bsi-mat-variazioni.js` | `f5627d6a9b1a32debd61c511e07ee05ea32e761909e708baa76c08f4b049ce5d` |
 | `bsi-mat-topologia.js` | `3f2a72efbc4f284cb30501c7f0921a3c87466ba42430e71eb099fd1e106efd2b` |
 | `bsi-mat-algebra.js` | `24327a1a82bb4c7fd0e6b3b370f96adbda9e4a4582d68e44f8e361b884a4ab1a` |
 | `bsi-mat-giochi.js` | `b44b30e3de75091906521ff33d09794177ad816f5cb2f3d946a86a33b2eeb05b` |
@@ -466,19 +478,19 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-mat-inferenza.js` | `b9110735f97e203f672640b1529751b203b75844da81a49124205c7982dc7b91` |
 | `bsi-mat-noneuclidea.js` | `15c94dd9f176e9ebf1692bcbcbaf90a5aed8008509d91bc397d073c6a63cd0a0` |
 | `bsi-fis-gravita.js` | `5c366b0766f18667ecdd9224e2747a26c1ee3ad3d26b000fe71d6f6d600601dc` |
-| `bsi-fis-calore.js` | `0c2e954a2dc20607ee2c75f945932c58b429e7c34fdda61caad96a151feb9b2a` |
+| `bsi-fis-calore.js` | `1cafc4778cded993d8916c913995d4bbee996bb191c11bfa8b2b68f957f55b73` |
 | `bsi-fis-ising.js` | `1b86bde3a67ce910be00c7e2a4f58c9adc0ac86a86249f628fabd9b4f03cc47f` |
 | `bsi-fis-particelle.js` | `94f56f4405ad17bda8eb05ee1565efdc727c238b0c0fee60e6fef38a4b7ae61c` |
 | `bsi-fis-analitica.js` | `22da8f17c59823e33cdc68acaa6054dc741d09d12db8aa86a4e9f2e7274a61ca` |
-| `bsi-fis-laser.js` | `8a4a4c6c0e9e79e2fefe0b1386cbfb34948e663a3027f99f9b052823ddf1e800` |
-| `bsi-fis-clima.js` | `0db821d408a52705759dee174f934b99a205d9ccd3bb37a1046a3f0e75a3b76c` |
+| `bsi-fis-laser.js` | `b1d64a4857f188da229d436d905bbec549c1751715876e63af9b4829be4b4644` |
+| `bsi-fis-clima.js` | `77a55d8b69e8e6d52f27b7181728c81fb17fdf371cd6e3b3970e4e7f374d9bbe` |
 | `bsi-chi-fasi.js` | `8321e4259bbaf5bd8bd5afb9f9298acf1d18c23edea208e8454ee292234d6e1d` |
 | `bsi-chi-pes.js` | `275a06fd9f4752730b1a96863d5f502801c80fc0a9842faa8abb87c2b5146910` |
 | `bsi-articoli-nobel-fisica.js` | `afc22b073e64168605b3d792cd83bcdf7d838e0c80548a0a58caae98456d7d30` |
 | `bsi-articoli-premi-matematica.js` | `d62f01d66783d7fb558684959abd1cda2f81ee6885c8cdc0879559f2b64cbf43` |
 | `bsi-materie.js` | `d2c88e5b423fb3331b5e38e74f08bdaa8ee0538e8ff2a28a1dcfa9ea0e521307` |
 | `bsi-fis-astro.js` | `98f6d07f7b2532812742619ea3ef5d77bdd9ca79511046e246c56b9857aa9d03` |
-| `bsi-fis-relativita.js` | `3dda32bcc6096ff63c5d9a4683c87d57f6e4924ecdea4046d8749569886fb3c7` |
+| `bsi-fis-relativita.js` | `3c44f9bdd96925f50a5753bfd6d232c289e372b26b38001dd8da9dfe10a2594c` |
 | `bsi-materie-app.js` | `a9d57912a69bf7c599a6c4d16be815be4e654ab424daeca0e12f02c00904911f` |
 | `bsi-attrezzi.js` | `dedf9939e96c9544239f5769b68f0547604aff78e3ee3f47906afddcf1e20a38` |
 | `bsi-studio.js` | `aa1c97df67465affd4f7d0c96240b0d0ae6dd9d8c8dd6bf3c93abe9cef49e377` |
@@ -564,7 +576,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-oltre-testi2.js` | `4000c7bcb6ab8e2dc58273953e8662b45817c732ca97a82640a94a9c4273b4d9` |
 | `bsi-oltre-gl.js` | `1c331766d1c44fe997afbc84086295c7545c734d22039fa3d1896512f47ddddb` |
 | `bsi-fili.js` | `5439c676202a27e04cd326ffdab9573ca53ee8917ad57d48bf22781995aa3e05` |
-| `bsi-realismo.js` | `b4ff175274ea7f782e4784e57bb811c5017105e353d87896aec870839a81f224` |
+| `bsi-realismo.js` | `7f706b2cc0577d2451fe8fb2575f35c5ea0cb6c2f7eae468cdcb3e6dfed53c5e` |
 | `bsi-strutture3d.js` | `a0b8adb60f2953e3826ce50188d3239903273d1885dcbe6b0c8f08e8bb587801` |
 | `bsi-ultra3d-vero.js` | `0ccdca026d6d72709cd8598b5f7f27184db6b55936066b62af6f38fc832b98e5` |
 | `bsi-unici.js` | `0ae776c319106ad0d294e17272e615657a6092a184980bda54a25765b3805fd1` |
@@ -573,15 +585,20 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-film.js` | `7dd6ae64d70e8974de60580285ab6bdba6fce2e93ebd020ea26bcb1cd3b2ff04` |
 | `bsi-film-audio.js` | `7ebf64a033c36a18bf64f4556538b49468a0ba63cdef4ab60b9b1910f784cecb` |
 | `bsi-film-lente.js` | `5eb12db7b57a899900ad272c17eb995e1be1be5f30271637258c24ceaf5b89de` |
-| `bsi-cinema-base.js` | `79ecbd795348c0034b4acaa5df041c1a3d00a6f4416a6d965934ddeda37cf9f5` |
+| `bsi-cinema-base.js` | `5878afb98a449e1d1b1730e8cd51a5c591c4cca9bd649e3745e7341daa588d5c` |
 | `bsi-cinema-pilastri.js` | `15ca50d56508ab6102914d78c11651cbe2e96b6767beddc83371328cfae15b34` |
 | `bsi-cinema-buconero.js` | `60577d88ee7656516e134d534245fa542f29eac7949f5721984c6c43a9d3dc8e` |
 | `bsi-cinema-kerr.js` | `4a60a316e98e464b7943906e645a927b6741050a814ab6ca32d4ff1ebaf15842` |
 | `bsi-cinema-pozzo.js` | `5f68ee22b9964ade15fee4751abad91a86d4a6bae62dea736b041c4a37b704e6` |
 | `bsi-cinema-cella.js` | `6964ad636ffb99cf31a989c18b6ca745a5cabe38fce87acf181b84f519c5a0e7` |
 | `bsi-cinema-reticolo.js` | `98c206cfbb26376edf9b4f3db5f1202a17da274aaf1fcf07c84a15727ffc4304` |
-| `bsi-cinema-banco.js` | `552e4f3869935ac82060419631eb1e98c3f21e9026f074e14ff8fe0b0a32514d` |
+| `bsi-cinema-banco.js` | `b2ab4c15c2dc579c42939dad71596652619c459336311d25aecfea002e4934b4` |
 | `bsi-cinema-strumenti.js` | `35efdc6b99549d4e9af0f0998d07eec73495b48f2cda4538387977138c1fdb8f` |
+| `bsi-cinema-elettro.js` | `41c27d4caa73ca6d4a928276cea6dad141b8dce2f09a3000048079bbf9408fb8` |
+| `bsi-cinema-matematica.js` | `5eeb8c1efb93459c74003bb3f30cf01f6be423572f1e61b7f0d544d1f9ff63b1` |
+| `bsi-cinema-fluidi.js` | `e03881461680c33c4302166b80a1bff5d7b20fe55b3a770e6b0c20401600db28` |
+| `bsi-cinema-prove.js` | `786792e77002510a8db0aaca12acda71f36f144da3ae7cd0d6f9bf8ba0e06da3` |
+| `bsi-cinema-laboratorio.js` | `0e4d7bc8283f7d850000ad8517827dca3a68cc7418bca1706890125f0c37aac2` |
 | `bsi-cinema-quasar.js` | `f43f5c79905d1b005df79a41df25946c9de341dcba104c395988c5ccbb0bb85b` |
 | `bsi-cinema-galassie.js` | `091f8fff659ee23c7dfa8316a0628adec7ae419a574eba0c5f24911495722a40` |
 | `bsi-scoperte-c.js` | `b5c3d1b1c4f4ff8d62d4881372c3d79d6066e447d1720f9c28a35f6c8a41e4d9` |
@@ -597,13 +614,14 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-e.js` | `fbfe8e8ff09fecfc6b27301b02cf417da20b86d9dfb23eadc662d9ac4d7af128` |
 | `bsi-regia.js` | `1ece93eff64d981987e17b13355c06059d260f7cac18789bbdb69a4febe85363` |
 | `bsi-vive-schemi3d.js` | `e4761600478d31147b0ec23e3506513e12dc03b26373c6552498285eb08dfbdd` |
-| `bsi-mondi-veri.js` | `c63284dad1bcaa3da39c7904f44b0165add826061ee07fef631a31ef98280a07` |
+| `bsi-mondi-veri.js` | `a923f751161926ba3ba6d521b8908d12703a34725fc46de1276660b353f9df7c` |
 | `bsi-mondi-scheda.js` | `261d0da5a7f37d01787f1dfe716b1ca76c07b448565c69cbd6043c9df2290566` |
 | `bsi-nube-volume.js` | `57d1c44632c5c1b7829093098f5cd4f816123932983cc24edcdd2a9f5d7ce325` |
 | `bsi-molecole-vere.js` | `f4944cc78c6254ecf0abedaf6c8a145eaec18be606778062226161f3100bb155` |
-| `bsi-ftir-vivo.js` | `338e0c0eaa560cd6b853c6ab537462b1052f8cef9bdd6f47733ea113cdc54072` |
+| `bsi-ftir-vivo.js` | `d2decbd594d026dd144dc0fd7738dc6e543ab5cbf89e84e4d233557389d4c3c1` |
 | `bsi-galassie-vere.js` | `00223ed9a5237bb3b19a5b415ed83b24729dc0fd5a56770efc58823ea75e71f9` |
 | `bsi-esomondi.js` | `aaaf407565c4ddde9d3463eee1476a4020b2a94da34f3a268aebfe0debb1f6ea` |
+| `bsi-scala.js` | `991e614a2900ac522959b624b3ce67c5cc93712d170f159becde19be8dd85251` |
 | `bsi-universo-volo.js` | `9eb9d2cf39074b2d0c4fd66c007f0ca95e6b16a835d72298753422938f97987d` |
 | `bsi-corpo-nomi.js` | `6becdb044af4e73ecba62c56b654532293f5adf0c44415ccc8f83a6014a8c456` |
 | `bsi-corpo.js` | `6aa0990c8216c30fa802a2d0f8bda8d1d05c898967f2d0dab6993383b6dfb4ad` |
@@ -634,7 +652,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-f.js` | `dee38d22f67420b231321b2282d72f6a5d5c47b156da61dcd91aef6fe98cc9a7` |
 | `bsi-vive-maestri3d-g.js` | `8cc653d36f0e449bc10a3ccb89cc7917a6a975fad4f5a11d19f11b6b2546bafd` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
-| `bsi-fonti-dati.js` | `8efa2a37d5e61f9834903da27950d3c5a7638be6d7c265cc1ff54887a8fcddb8` |
+| `bsi-fonti-dati.js` | `0cbccda96df4779746dcb9f2d1df19d38005ef4021098472c9c0bd34afff2964` |
 | `bsi-vive.js` | `e9ef10918622b071f6d28298524bead16536eca7331636d9cc0797bd073cf1d6` |
 | `bsi-scoperte-e.js` | `2fe6e35803867376799c403aa7085d2ff2f23ca3bb67823b69f44fc4bede4397` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
@@ -665,18 +683,18 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-teoria-h.js` | `0df665272ae060bb06634d9fb502762db8009ffe3ef0b293309395c4e3ea4c5a` |
 | `bsi-teoria.js` | `38218ec4d68649d8d4750826b5b3372c613d46f7bd0c4e210125038d9a2e5160` |
 | `bsi-chim-hammett.js` | `e738f1fe11556acffaf2d20424bffc2d0574be64152186933dd924e3fc67727c` |
-| `bsi-fis-foucault.js` | `0b55bcbdb1ffc85e0ce2770f6965f7769a562c50f17beaccbf29b4855984ec01` |
+| `bsi-fis-foucault.js` | `4be10fe291ed70af45678effbebe2988aabd255dd735100cf76b93fd1af9b371` |
 | `bsi-mat-frenet.js` | `b4ae11d41ab8707c824faf8f3a126ece9f20ed57330dafdec4b23b59948e76c4` |
 | `bsi-astro-chimica.js` | `94cd7f3a5eccc50da6c7cef9a70908cbaab2abbfa4f2a2e13cc2e37f4cd17a57` |
 | `bsi-chem-mappe.js` | `0e71ba74ab7f9f176d5ae9bc6d35bb9ec39454228a1b12e5ac139fcf41a712cd` |
-| `bsi-fis-spin.js` | `b6145e4509745ba7707447e963cb7ffa6ed31933e7b3911314919590b5288be8` |
+| `bsi-fis-spin.js` | `ef1ed2007cc8da33bfb5b1e954d10cf8a11af4401f543c430363826e665b46f7` |
 | `bsi-fis-statistica.js` | `5dd3223d228cdeea930a7ef0c4ee8f9831869e1a5ef0e2db5bd49280f9af92de` |
 | `bsi-fis-nuclei.js` | `62336dbf9867367d3170450901ef22fefe42a3884ca636c8534bf9ae55c5eaaa` |
 | `bsi-fis-materiali.js` | `97c419ea95bb0fa865a64e1a0dae9a096592b505908174e921c4bff043624eff` |
-| `bsi-fis-elettronica.js` | `d62365c1175c81e41360c37ba3b70011a56fa602d7f1e34747d7c69291b923ec` |
+| `bsi-fis-elettronica.js` | `30b8c6125d55ea4fb2a791f27bfdb17654a5e6afb88e64b8e4ea76197a1529d7` |
 | `bsi-mat-edp.js` | `8e401e0509409efe6a8b904798c0c858b4e16aabb64f63994bf079871ad18c04` |
 | `bsi-mat-analisicomplessa.js` | `be1816cca522c61c3c7640d95330ac612e822a29165da5fd3ddb49836998b98d` |
-| `bsi-mat-markov.js` | `e88e848389d3d21688e67205220e470cdf3210d93f8fb8b0ca97e443f7a00d90` |
+| `bsi-mat-markov.js` | `d97993987616f2fcbf3bcaa31a1d665185275bc845eb1262d14804232e22f39d` |
 | `bsi-mat-svd.js` | `1cd9aa09a504086f36311fc27779a997f9ee6133fac2b0b751125457f8a7fe06` |
 | `bsi-mat-codici.js` | `b7569715d42cb6b91d0d459d09aae24de792add34d7f6439c140ce98cfad5917` |
 | `bsi-spectra-live.js` | `0765e5fe926a74a2f08002ddb79e87b68f78890034bcf05ba776e6fc7ad6aec4` |
@@ -700,17 +718,17 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-studio-lezioni.js` | `0de9008a1bbeca634d20f47a700fb51c393145bcbe65cde835a59f02b4d4d20c` |
 | `bsi-spectra-creatore.js` | `73954030d3fac2a5b12fd26c92f61a1c8bb986813941d33fb6b154e8cf89bee2` |
 | `bsi-aggiorna.js` | `5950d90103a7d603175e4b577e2394bb9a6d006a4ff22e48d4a1cc70661f1b8e` |
-| `bsi-fis-fluidi.js` | `ab95131baeb85548024c7c739cf4d15f74f75fac48725e07f759b8a31ce59308` |
+| `bsi-fis-fluidi.js` | `030bcd8b7ba18f751d41189cfdcd6aa0ffc2eb3f0f801b093b2847f3b0ef9482` |
 | `bsi-mat-vettoriale.js` | `dcadcb90ea7d795d04c50e9d19780d0c9635f3a4aaec5ffa52e4010dc412f87b` |
 | `bsi-chi-cinetica.js` | `4d2cbb61e4949ccf54787cbbbf888e1d4ae496d56f9c4cd0649e7a8d52b7fb81` |
 | `bsi-fis-meccanica.js` | `d2aefdb68f4b32333acad879ccfcffbbcbfe6fd3c60e1a51d987d8ce5f9e3dba` |
-| `bsi-fis-onde.js` | `014d0becfab9e8ebb3721f5f438b4126c453158f561ee0f30e8c4ee28d9bec8a` |
-| `bsi-fis-circuiti.js` | `7ea3d4b7e8c9a43abc29c1261d560bf70f86ad5ae92de313b2903b37bc623dd6` |
-| `bsi-fis-termo.js` | `afc1f253cf76258a23f7d6902418f2728719c572d0166cf2d0890fb29b276558` |
+| `bsi-fis-onde.js` | `5abbec2a79b421d89b425f79ab13acfdf7714dabb3b8f3c17882d925a419f87c` |
+| `bsi-fis-circuiti.js` | `d64fdb9e8a60ff9cd3537dfa9dadc5acfca51bf27efc32b4ac08c4bb705dd663` |
+| `bsi-fis-termo.js` | `fa5c11987ccc2e371e8a7bda4625499c16553e23744ef1885a342c1dd0d8e1cd` |
 | `bsi-mat-numerici.js` | `f23ae51418c23231f78bd7915a4ca2c5ffe4e5cf8e09c107bd4e3ee08d40dcdd` |
 | `bsi-mat-geometria.js` | `2f775d6d74b3573d89eecf4e57bee00604654d72fd979491f2715e12496bfaef` |
 | `bsi-chi-equilibrio.js` | `8d47182d2734f142bd43d54757c4252ddb4f8003f027a20535f4b0b4a94ba263` |
-| `bsi-lab3d.js` | `419930e65d8add8d0388324fa329cbda3a9e83f6ee0ab9d272c74deac1113b21` |
+| `bsi-lab3d.js` | `e3fe3fb27fee9ee3f5f0216aac5ac43b21f0afaa38def068118b2e63f3dd014d` |
 | `bsi-vista-molecole.js` | `4a7eb7cd7d8a0033ad0381d936d8e36b2b2e6b75af04988ecc5e9f4e8022cbc4` |
 | `bsi-assistente.js` | `a203b756b99f81ccf2dfb0bf58189a4b34e6457e2fbd014e6e20a0d597eb3efc` |
 | `bsi-chi-esame.js` | `0a7dd677cb5546c83f56fc9adf5c2aa1b57b27aecf02fdf5b5d97af1f1e01340` |
@@ -726,7 +744,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `9b680d3787167bd564e9ad6df8505706279dd0072fa18ab43233c7e2735fb20e` |
+| `sw.js` | `2f37e12962eb4edb538e64822f8507b09cd5f7bcc8cd238bf27cc16c9ce1f5cb` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -786,4 +804,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2027-01-01T21:12:23.801Z._
+_Generato il 2027-01-01T23:24:49.342Z._
