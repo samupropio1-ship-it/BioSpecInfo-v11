@@ -92,7 +92,7 @@
       destra.appendChild(attesa);
       var ctx = costruisci(pan, destra);
       if (!L3) { attesa.textContent = t('Il motore 3D non è disponibile in questa pagina.', 'The 3D engine is not available on this page.'); return; }
-      L3.stile();
+      L3.stile(); if (globale.BSICinema) globale.BSICinema.stileDx();
       L3.caricaThree().then(function () {
         attesa.remove();
         var S = new L3.Scena(destra, 0.85);
@@ -129,6 +129,8 @@
     F.scelta(gL, ['Coppia', 'Pair'], Object.keys(COPPIE).map(function (k) { return [k, F.tt(COPPIE[k][0])]; }), st.c, function (v) { st.c = v; nuovo(); });
     F.cursore(gL, ['spostamento della particella da L4', 'test particle offset from L4'], 0, 0.2, 0.005, st.sp, function (v) { st.sp = v; nuovo(); }, function (v) { return v.toFixed(3); });
     F.bottone(pan, ['🗺️ Guarda dall’alto', '🗺️ View from above'], function () { if (cb.alto) cb.alto(); });
+    function km(x) { return x >= 1e6 ? (x / 1e6).toFixed(x >= 1e7 ? 1 : 2) + t(' milioni di km', ' million km') : String(Math.round(x / 100) * 100).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' km'; }
+    function virgole(h) { return h.replace(/(\d)\.(\d)/g, t('$1,$2', '$1.$2')); }
     var info = nota(pan), vivo = nota(pan), spiega = nota(pan), onesta = nota(pan);
     onesta.innerHTML = '<i>' + t('Calcolati: la forma del telo, le orbite, le curve di uguale potenziale, i punti di Lagrange. Il telo è un grafico: la sua quota è il potenziale, non una buca nello spazio, e una biglia su un telo di gomma vero non farebbe queste orbite. Le stelle e i pianeti sono molto più grandi del vero, quindi anche i pozzi sono meno profondi: con il Sole a grandezza vera il fondo starebbe circa 73 volte più giù. Colori e superfici sono disegnati.', 'Computed: the shape of the sheet, the orbits, the equal-potential curves, the Lagrange points. The sheet is a graph: its height is the potential, not a dent in space, and a marble on a real rubber sheet would not follow these orbits. Stars and planets are much larger than in reality, so the wells are shallower too: with the Sun at its true size the bottom would be about 73 times deeper. Colours and surfaces are drawn.') + '</i>';
     function testoSpiega() {
@@ -147,9 +149,9 @@
           (chiusa ? t('Ellisse: ', 'Ellipse: ') + 'a = <b>' + fmt(K.a) + t(' UA', ' au') + '</b>, e = <b>' + fmt(K.e) + '</b>, ' + t('un giro in ', 'one turn in ') + '<b>' + fmt(K.T / (2 * Math.PI)) + t(' anni', ' years') + '</b>' + (Math.abs(st.f - 1) < 0.005 ? t(' (circolare)', ' (circular)') : st.f < 1 ? t(' — parte dall’afelio', ' — starts at aphelion') : t(' — parte dal perielio', ' — starts at perihelion')) : t('Energia ≥ 0: l’orbita è ', 'Energy ≥ 0: the orbit is ') + (K.e > 1.0001 ? t('un’iperbole', 'a hyperbola') : t('una parabola', 'a parabola')) + ' (e = ' + fmt(K.e) + t('), il pianeta se ne va.', '), the planet leaves.'));
       } else if (st.modo === 'lagrange') {
         var mu = COPPIE[st.c][1], sep = SEP[st.c]; Lg = lagrange(mu);
-        info.innerHTML = 'μ = m₂/(m₁ + m₂) = ' + mu + '<br>L1 = ' + fmt(Lg.L1[0]) + ' · L2 = ' + fmt(Lg.L2[0]) + ' · L3 = ' + fmt(Lg.L3[0]) + t(' (separazione = 1, dal baricentro)', ' (separation = 1, from the barycentre)') + (sep ? '<br>' + t('Dal corpo minore: L1 a ', 'From the smaller body: L1 at ') + '<b>' + fmt((1 - mu - Lg.L1[0]) * sep) + ' km</b>, L2 ' + t('a ', 'at ') + '<b>' + fmt((Lg.L2[0] - 1 + mu) * sep) + ' km</b>' + (st.c === 'st' ? t(' (qui stanno i telescopi JWST ed Euclid)', ' (where the JWST and Euclid telescopes sit)') : '') : '') + '<br>' + (Lg.stabiliL45 ? t('μ < 0,0385: L4 e L5 sono stabili (verdi).', 'μ < 0.0385: L4 and L5 are stable (green).') : t('μ > 0,0385: anche L4 e L5 sono instabili, la particella scappa.', 'μ > 0.0385: L4 and L5 are unstable too, the particle escapes.'));
+        info.innerHTML = 'μ = m₂/(m₁ + m₂) = ' + mu + '<br>L1 = ' + fmt(Lg.L1[0]) + ' · L2 = ' + fmt(Lg.L2[0]) + ' · L3 = ' + fmt(Lg.L3[0]) + t(' (separazione = 1, dal baricentro)', ' (separation = 1, from the barycentre)') + (sep ? '<br>' + t('Dal corpo minore: L1 a ', 'From the smaller body: L1 at ') + '<b>' + km((1 - mu - Lg.L1[0]) * sep) + '</b>, L2 ' + t('a ', 'at ') + '<b>' + km((Lg.L2[0] - 1 + mu) * sep) + '</b>' + (st.c === 'st' ? t(' (qui stanno i telescopi JWST ed Euclid)', ' (where the JWST and Euclid telescopes sit)') : '') : '') + '<br>' + (Lg.stabiliL45 ? t('μ < 0,0385: L4 e L5 sono stabili (verdi).', 'μ < 0.0385: L4 and L5 are stable (green).') : t('μ > 0,0385: anche L4 e L5 sono instabili, la particella scappa.', 'μ > 0.0385: L4 and L5 are unstable too, the particle escapes.'));
       } else info.innerHTML = st.modo === 'doppia' ? t('Masse 1 e 0,6 (G = 1). Il pozzo più profondo è quello della stella più pesante.', 'Masses 1 and 0.6 (G = 1). The deeper well belongs to the heavier star.') : t('Masse dei pianeti: 1, 3 e 2 millesimi della stella. Distanze 0,4 · 0,7 · 1,1.', 'Planet masses: 1, 3 and 2 thousandths of the star. Distances 0.4 · 0.7 · 1.1.');
-      if (cb.nuovo) cb.nuovo();
+      info.innerHTML = virgole(info.innerHTML); if (cb.nuovo) cb.nuovo();
     }
     nuovo();
     return {
@@ -196,7 +198,7 @@
             testo = 'E = <b class="bsiFX-num">' + (E / m).toFixed(6) + '</b> (' + t('scarto ', 'drift ') + Math.abs((E - E0) / E0).toExponential(1) + ') · L = <b class="bsiFX-num">' + (L / m).toFixed(6) + '</b> (' + t('scarto ', 'drift ') + Math.abs((L - L0) / L0).toExponential(1) + ')' + (st.modo === 'stella' ? '<br>r = ' + fmt(r) + t(' UA', ' au') + ', v = ' + fmt(Math.hypot(C[1].vx - C[0].vx, C[1].vy - C[0].vy) * VT) + ' km/s' : '<br>' + t('Verlet è simplettico: l’energia oscilla di pochissimo ma non deriva.', 'Verlet is symplectic: the energy wobbles very slightly but does not drift.'));
             S.didascalia.textContent = st.modo === 'stella' ? t('anni: ', 'years: ') + fmt(tt / 2 / Math.PI) + ' · r = ' + fmt(r) + t(' UA', ' au') : 't = ' + tt.toFixed(1);
           }
-          posa(); tV += dt; if (tV > 0.3) { tV = 0; vivo.innerHTML = testo; } return true;
+          posa(); tV += dt; if (tV > 0.3) { tV = 0; vivo.innerHTML = virgole(testo); } return true;
         }
       }
     };

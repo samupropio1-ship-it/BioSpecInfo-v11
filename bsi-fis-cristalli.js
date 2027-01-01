@@ -277,7 +277,7 @@
       destra.appendChild(attesa);
       var ctx = costruisci(pan, destra);
       if (!L3) { attesa.textContent = t('Il motore 3D non è disponibile in questa pagina.', 'The 3D engine is not available on this page.'); return; }
-      L3.stile();
+      L3.stile(); if (globale.BSICinema) globale.BSICinema.stileDx();
       L3.caricaThree().then(function () {
         setTimeout(function () {
           attesa.remove();
@@ -341,7 +341,7 @@
     var st = { s: 'fcc', rep: 1, scala: 0.4, piano: true, h: 1, k: 1, l: 1, legami: false, taglio: false, gonfia: 0 }, cb = {};
     F.scelta(pan, ['Struttura', 'Structure'], Object.keys(CELLE).map(function (k) { return [k, CELLE[k].nome]; }), st.s, function (v) { st.s = v; st.legami = v === 'diamante'; caselle.legami.checked = st.legami; ridisegna(); });
     F.scelta(pan, ['Celle', 'Cells'], [['1', t('una cella (esagonale: il prisma)', 'one cell (hexagonal: the prism)')], ['2', t('2 × 2 × 2 (esagonale: prisma alto due celle)', '2 × 2 × 2 (hexagonal: prism two cells high)')]], '1', function (v) { st.rep = +v; ridisegna(); });
-    F.cursore(pan, ['raggio delle sfere (× contatto)', 'sphere radius (× contact)'], 0.2, 1, 0.05, st.scala, function (v) { st.scala = v; st.gonfia = 0; ridisegna(); }, function (v) { return v === 1 ? t('1 (a contatto)', '1 (touching)') : v.toFixed(2); });
+    var cr = F.cursore(pan, ['raggio delle sfere (× contatto)', 'sphere radius (× contact)'], 0.2, 1, 0.05, st.scala, function (v) { st.scala = v; st.gonfia = 0; ridisegna(); }, function (v) { return v === 1 ? t('1 (a contatto)', '1 (touching)') : v.toFixed(2); });
     var caselle = {};
     function casella(nome, chiave) {
       var c = F.el('input', { type: 'checkbox' }); c.checked = !!st[chiave];
@@ -353,12 +353,12 @@
     ['h', 'k', 'l'].forEach(function (q) { F.cursore(pan, [q, q], -3, 3, 1, st[q], function (v) { st[q] = v; ridisegna(); }); });
     casella(['legami ai primi vicini', 'bonds to nearest neighbours'], 'legami');
     casella(['taglia gli atomi ai bordi della cella', 'cut the atoms at the cell edges'], 'taglio');
-    F.bottone(pan, ['✂️ Quanti atomi ci sono davvero?', '✂️ How many atoms are really there?'], function () { st.taglio = caselle.taglio.checked = true; st.piano = caselle.piano.checked = false; st.legami = caselle.legami.checked = false; st.scala = 1; st.gonfia = 0; ridisegna(); });
-    F.bottone(pan, ['▶ Gonfia le sfere fino al contatto', '▶ Inflate the spheres until they touch'], function () { st.gonfia = 0.001; st.scala = 1; ridisegna(); });
+    F.bottone(pan, ['✂️ Quanti atomi ci sono davvero?', '✂️ How many atoms are really there?'], function () { st.taglio = caselle.taglio.checked = true; st.piano = caselle.piano.checked = false; st.legami = caselle.legami.checked = false; st.scala = 1; st.gonfia = 0; cr.value = 1; cr.dispatchEvent(new Event('input')); });
+    F.bottone(pan, ['▶ Gonfia le sfere fino al contatto', '▶ Inflate the spheres until they touch'], function () { cr.value = 1; cr.dispatchEvent(new Event('input')); st.gonfia = 0.001; if (cb.sveglia) cb.sveglia(); });
     var info = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(info);
     var spiega = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(spiega);
-    spiega.innerHTML = t('Ogni sfera è un atomo nella posizione vera della cella; le lastre di vetro giallo sono tutti i piani della famiglia (h k l) che la attraversano, e dove tagliano un atomo lasciano una riga di luce. I numeri a sinistra non sono tabulati: atomi per cella, coordinazione e frazione di impaccamento sono contati sulle sfere disegnate, d viene dal vettore reciproco e il fattore di struttura dice se il riflesso di Bragg c’è o è estinto. Un atomo al vertice è diviso fra otto celle: taglia e conta i pezzi. Posizioni e raggi sono veri; colori e lucentezza sono disegnati, un atomo non ha una superficie.',
-      'Each sphere is an atom at its true position in the cell; the yellow glass sheets are all the planes of the (h k l) family crossing it, and where they cut an atom they leave a line of light. The numbers on the left are not tabulated: atoms per cell, coordination and packing fraction are counted on the drawn spheres, d comes from the reciprocal vector and the structure factor tells whether the Bragg reflection is there or extinct. An atom at a corner is shared by eight cells: cut and count the pieces. Positions and radii are real; colours and gloss are drawn, an atom has no surface.');
+    spiega.innerHTML = t('Ogni sfera è un atomo nella posizione vera della cella; le lastre di vetro giallo sono tutti i piani della famiglia (h k l) che la attraversano, e dove tagliano un atomo lasciano una riga di luce. I numeri della scheda non sono tabulati: atomi per cella, coordinazione e frazione di impaccamento sono contati sulle sfere disegnate, d viene dal vettore reciproco e il fattore di struttura dice se il riflesso di Bragg c’è o è estinto. Un atomo al vertice è diviso fra otto celle: taglia e conta i pezzi. Posizioni e raggi sono veri; colori e lucentezza sono disegnati, un atomo non ha una superficie.',
+      'Each sphere is an atom at its true position in the cell; the yellow glass sheets are all the planes of the (h k l) family crossing it, and where they cut an atom they leave a line of light. The numbers on this card are not tabulated: atoms per cell, coordination and packing fraction are counted on the drawn spheres, d comes from the reciprocal vector and the structure factor tells whether the Bragg reflection is there or extinct. An atom at a corner is shared by eight cells: cut and count the pieces. Positions and radii are real; colours and gloss are drawn, an atom has no surface.');
     function testo() {
       var C = CELLE[st.s], n = contaAtomi(C), v = vicini(C), im = impaccamento(C), cont = Object.keys(n).map(function (e) { return '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#' + C.el[e].toString(16).padStart(6, '0') + ';margin-right:3px"></span>' + e + ' ' + fmt2(n[e], 0); }).join(' + ');
       var h = '<b>' + F.tt(C.nome) + '</b><br>a = ' + fmt2(C.a, 4) + ' Å' + (C.c ? ', c = ' + fmt2(C.c, 4) + ' Å (c/a = ' + fmt2(C.c / C.a) + t('; ideale √(8/3) = 1,633', '; ideal √(8/3) = 1.633') + ')' : '') + ' · V = ' + fmt2(im.vCella, 2) + ' Å³<br>' +
@@ -410,7 +410,7 @@
           if (st.gonfia > 0) { st.gonfia = Math.min(1, st.gonfia + Math.min(0.05, dt || 0) / 2.5); var f = 0.12 + 0.88 * (1 - Math.pow(1 - st.gonfia, 3)); P.raggio(f); S.didascalia.textContent = st.gonfia < 1 ? t('Le sfere crescono fino a toccarsi: raggio × ', 'The spheres grow until they touch: radius × ') + fmt2(f, 2) : F.tt(CELLE[st.s].nome) + t(' · a contatto', ' · touching'); if (st.gonfia >= 1) st.gonfia = 0; vivo = true; }
           return vivo;
         }
-        S._cella = P; if (!MENO_MOTO && !P.Q.lento) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); }
+        S._cella = P; cb.sveglia = function () { P.Q.cambia(); }; if (!MENO_MOTO && !P.Q.lento) { S.gira = true; var bg = S.box.querySelector('.bsi3d-barra button'); if (bg) bg.setAttribute('aria-pressed', 'true'); }
         cb.disegna();
       }
     };

@@ -100,11 +100,12 @@
   };
 
   /* ── l'impalcatura di una scheda ── */
+  function stileDx() { if (!g.document.getElementById('bsiCI-stile')) g.document.head.appendChild(el('style', { id: 'bsiCI-stile', testo: '.bsiCI-dx{min-width:0}@media(max-width:760px){.bsiCI-dx{order:-1}}' })); }
   function scheda(costruisci, rapporto) {
     return function (div) {
       var gr = el('div', { 'class': 'bsiFX-griglia' }), pan = el('div', { 'class': 'bsiFX-pannello' }), dx = el('div', { 'class': 'bsiCI-dx' }), L3 = g.BSILab3D, at = el('div', { 'class': 'bsiFX-nota', testo: t('Caricamento del motore 3D…', 'Loading the 3D engine…') });
       /* sul telefono la scena sta sopra i comandi, così si vede subito che cosa cambiano */
-      if (!g.document.getElementById('bsiCI-stile')) g.document.head.appendChild(el('style', { id: 'bsiCI-stile', testo: '.bsiCI-dx{min-width:0}@media(max-width:760px){.bsiCI-dx{order:-1}}' }));
+      stileDx();
       gr.appendChild(pan); gr.appendChild(dx); div.appendChild(gr); dx.appendChild(at); var c = costruisci(pan, dx, div); if (!L3) { at.textContent = t('Il motore 3D non è disponibile in questa pagina.', 'The 3D engine is not available on this page.'); return; } L3.stile();
       L3.caricaThree().then(function () { at.remove(); var S = new L3.Scena(dx, rapporto || 0.75); dx.insertBefore(S.box, dx.firstChild); div._scena = S; setTimeout(function () { c.tre(S, g.THREE); }, 0); }).catch(function (e) { at.textContent = '⚠ ' + e.message; });
     };
@@ -121,5 +122,5 @@
     if (o.fonti) nota(d, '<b>' + t('Fonti', 'Sources') + '</b><br>' + o.fonti.map(function (f) { return f[0] + ' <a href="https://doi.org/' + f[1] + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">doi:' + f[1] + '</a>'; }).join('<br>')); if (g.BSIFonti) g.BSIFonti.segna(d);
     return d;
   }
-  g.BSICinema = { RUMORE: RUMORE, Quadro: Quadro, scheda: scheda, studio: studio, nota: nota, casella: casella, formula: formula, tavola: tavola, seme: seme, nu: nu, sc: sc, TAN: TAN, K: {} };
+  g.BSICinema = { RUMORE: RUMORE, Quadro: Quadro, scheda: scheda, stileDx: stileDx, studio: studio, nota: nota, casella: casella, formula: formula, tavola: tavola, seme: seme, nu: nu, sc: sc, TAN: TAN, K: {} };
 })(typeof window !== 'undefined' ? window : globalThis);
