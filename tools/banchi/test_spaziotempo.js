@@ -76,6 +76,7 @@ function vicino(d, atteso, avuto, tol) { const e = Math.abs(avuto - atteso) / Ma
       const pausa = ms => new Promise(r => setTimeout(r, ms)), o = { tele: [], sb: 0, strano: null, stati: new Set() };
       const x = BSISpectraLive.calcolo.apriSezione('sastrowh'); await pausa(700); o.aperta = x && x.id; o.nav = !!document.querySelector('.nav-btn[data-s="sastrowh"]');
       const el = document.getElementById('sastrowh'), schede = [...el.querySelectorAll('.bsiFX-schede button')]; o.schede = schede.length;
+      const scheda = re => schede.find(b => re.test(b.textContent)); /* per nome: l'ordine può cambiare quando se ne aggiunge una */
       for (const bt of schede) {
         bt.click(); await pausa(700);
         o.tele.push([...el.querySelectorAll('canvas')].filter(c => c.offsetParent !== null && c.width > 100 && c.height > 60).length);
@@ -84,17 +85,17 @@ function vicino(d, atteso, avuto, tol) { const e = Math.abs(avuto - atteso) / Ma
         ['MISURATO', 'TEORIA', 'IPOTESI', 'SPECULAZIONE'].forEach(s => { if (el.innerText.indexOf(s) >= 0) o.stati.add(s); });
       }
       o.stati = [...o.stati].sort().join(',');
-      schede[1].click(); await pausa(500);
+      scheda(/^(Il wormhole|The wormhole)$/).click(); await pausa(500);
       o.nec = /condizione di energia nulla violata/.test(el.innerText);
       const cv = [...el.querySelectorAll('canvas')].filter(c => c.offsetParent !== null)[0], prima = cv.toDataURL(), rc = cv.getBoundingClientRect();
       cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: rc.left + 60, clientY: rc.top + 60, pointerId: 1, bubbles: true })); cv.dispatchEvent(new PointerEvent('pointermove', { clientX: rc.left + 160, clientY: rc.top + 90, pointerId: 1, bubbles: true })); cv.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, bubbles: true })); await pausa(150);
       o.ruota = cv.toDataURL() !== prima;
       const vis = () => [...el.querySelectorAll('select')].filter(x => x.offsetParent !== null);
       const sel = vis()[0]; sel.value = 'f'; sel.dispatchEvent(new Event('change')); await pausa(200); o.flamm = cv.toDataURL() !== prima;
-      schede[0].click(); await pausa(300); const s0 = vis()[0]; s0.value = 'sgra'; s0.dispatchEvent(new Event('change')); await pausa(300); o.sgra = /impercettibil|minima|dolc/.test(el.innerText) || /orizzonti più dolci|più dolce/.test(el.innerText);
+      scheda(/^(Curvatura e maree|Curvature and tides)$/).click(); await pausa(300); const s0 = vis()[0]; s0.value = 'sgra'; s0.dispatchEvent(new Event('change')); await pausa(300); o.sgra = /impercettibil|minima|dolc/.test(el.innerText) || /orizzonti più dolci|più dolce/.test(el.innerText);
       return o;
     });
-    vero(nome + ' · nella barra, si apre, 4 schede, i grafici ci sono (' + r.tele.join(',') + ')', r.nav && r.aperta === 'sastrowh' && r.schede === 4 && r.tele.join(',') === '1,1,1,1');
+    vero(nome + ' · nella barra, si apre, 5 schede, i grafici ci sono (' + r.tele.join(',') + ')', r.nav && r.aperta === 'sastrowh' && r.schede === 5 && r.tele.join(',') === '1,1,1,1,1');
     att(nome + ' · non sborda e non mostra valori mancanti', '0 null', r.sb + ' ' + r.strano);
     att(nome + ' · ogni affermazione dice il suo stato: le quattro etichette ci sono', 'IPOTESI,MISURATO,SPECULAZIONE,TEORIA', r.stati);
     vero(nome + ' · la violazione della condizione di energia nulla è scritta', r.nec);
