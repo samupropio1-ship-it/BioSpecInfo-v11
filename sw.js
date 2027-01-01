@@ -220,6 +220,7 @@ var PRECACHE = [
   './bsi-cinema-matematica.js',
   './bsi-cinema-fluidi.js',
   './bsi-cinema-laboratorio.js',
+  './bsi-cinema-prove.js',
   './bsi-cinema-galassie.js',
   './bsi-oltre-scene.js',
   './bsi-oltre-scene2.js',

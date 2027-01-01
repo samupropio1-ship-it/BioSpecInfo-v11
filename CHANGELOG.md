@@ -51,6 +51,13 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Poliedri di vetro con spigoli di ottone, nodi fatti di corda con gli archi colorati, distillazione semplice con la vetreria: i livelli nel pallone e nella raccolta seguono l'equazione di Rayleigh.
 - Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
 
+### 🔬 Capillare, fonometro, tester, laser a gas, filtri
+- Nuovo `bsi-cinema-prove.js`. Viscosità: un tubo di vetro in cui una fettina di colorante si piega a paraboloide, e una provetta che sedimenta alla velocità di Stokes; il vetro pieno d'acqua rifrange davvero ciò che ha dietro.
+- Decibel: una fila di altoparlanti e un fonometro che segna il livello calcolato; nuovo cursore della distanza.
+- Diodi e Zener: basetta, alimentatore e due tester con le letture calcolate; il LED si accende secondo la corrente.
+- Modi della cavità: laser a gas con la scarica accesa, che lasa solo sopra soglia, e l'impulso che va e viene a fasi bloccate.
+- Filtri: il circuito con l'oscilloscopio, e un cursore per la frequenza del generatore.
+
 ---
 ## [bsi-v371] — 2027-01-01
 

@@ -174,7 +174,7 @@
 
   /* ═══ 2. modi della cavita' ═════════════════════════════════════════════ */
   function schedaModi(div) {
-    var G = griglia(div), st = { L: 30, larg: 1.5, g0: 2, fasi: 'bloccate', seme: 7 }, info = nota(G.pan), NU0 = 473.612e12;
+    var G = griglia(div), st = { L: 30, larg: 1.5, g0: 2, fasi: 'bloccate', seme: 7 }, info = nota(G.pan), NU0 = 473.612e12, vivo = {}, stato = {};
     F.cursore(G.pan, ['lunghezza della cavità L (cm)', 'cavity length L (cm)'], 5, 200, 1, st.L, function (v) { st.L = v; disegna(); });
     F.cursore(G.pan, ['larghezza Doppler (GHz, FWHM)', 'Doppler width (GHz, FWHM)'], 0.3, 10, 0.1, st.larg, function (v) { st.larg = v; disegna(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['guadagno di picco / perdite', 'peak gain / losses'], 0.5, 5, 0.05, st.g0, function (v) { st.g0 = v; disegna(); }, function (v) { return v.toFixed(2); });
@@ -185,7 +185,7 @@
     function disegna() {
       var L = st.L / 100, M = modi(L, NU0, st.larg * 1e9, st.g0, 1), xs = [], ys = [], i;
       for (i = -400; i <= 400; i++) { var d = i / 400 * 1.6 * st.larg; xs.push(d); ys.push(st.g0 * Math.exp(-4 * Math.LN2 * d * d / (st.larg * st.larg))); }
-      var lim = 1.6 * st.larg, vis = M.modi.filter(function (m) { return Math.abs(m.d / 1e9) <= lim; }), lasano = M.modi.filter(function (m) { return m.lasa; }), N = lasano.length;
+      var lim = 1.6 * st.larg, vis = M.modi.filter(function (m) { return Math.abs(m.d / 1e9) <= lim; }), lasano = M.modi.filter(function (m) { return m.lasa; }), N = lasano.length; stato = { N: N, dnu: M.dnu }; if (vivo.nuovo) vivo.nuovo();
       F.grafico(cg, { serie: [{ x: xs, y: ys, col: '#ffc45a', larg: 2, etich: [t('guadagno', 'gain'), 'gain'] }], barre: vis.length <= 400 ? vis.map(function (m) { return { x: m.d / 1e9, y: m.g, col: m.lasa ? '#5eead4' : '#34465f', larg: m.lasa ? 2.5 : 1.5 }; }) : [], linee: [{ y: 1, col: '#ff8a80', etich: t('perdite', 'losses') }], xmin: -lim, xmax: lim, ymin: 0, ymax: Math.max(1.2, st.g0 * 1.1), xl: ['ν − ν₀ (GHz)', 'ν − ν₀ (GHz)'], yl: ['guadagno / perdite', 'gain / losses'], descr: ['modi longitudinali sotto la curva di guadagno', 'longitudinal modes under the gain curve'] });
       var Nu = Math.min(N, 400), I = null, Mm = 900, per = 2;
       if (Nu > 0) { var f = st.fasi === 'bloccate' ? fasiNulle(Nu) : fasiCasuali(Nu, st.seme); I = intensita(Nu, f, Mm, per); }
@@ -195,6 +195,14 @@
       info.innerHTML = 'Δν = c/2L = <b class="bsiFX-num">' + fmt(M.dnu / 1e6) + ' MHz</b> · ' + t('modi che superano le perdite ', 'modes above losses ') + 'N = <b class="bsiFX-num">' + N + '</b>' + (N > 400 ? t(' (sommati i primi 400)', ' (first 400 summed)') : '') + '<br>' + t('periodo di andata e ritorno ', 'round-trip time ') + '2L/c = ' + fmt(Trt * 1e9) + ' ns · ' + t('picco ', 'peak ') + 'I/⟨I⟩ = ' + fmt(picco / Math.max(1, Nu)) + (w ? ' · ' + t('impulso ', 'pulse ') + 'FWHM ≈ ' + fmt(w * 1e12) + ' ps (≈ 0,886·2L/(cN) = ' + fmt(0.886 * Trt / Nu * 1e12) + ' ps)' : '') + '<br>' +
         t('Le onde stazionarie della cavità hanno frequenze ν_q = q c/2L. Il mezzo attivo (qui un laser a gas He–Ne a 632,8 nm, ν₀ = 473,6 THz) amplifica solo in una banda allargata per effetto Doppler, una gaussiana; lasano i modi il cui guadagno supera le perdite. Con fasi casuali l’intensità fluttua come un rumore attorno al valore medio N; con le fasi bloccate i modi interferiscono costruttivamente una volta per giro: impulsi di altezza N² volte quella di un modo e durata ≈ 2L/(cN). Più larga la banda, più corti gli impulsi: Ti:zaffiro con 100 THz di banda arriva a pochi femtosecondi.', 'The cavity standing waves have frequencies ν_q = q c/2L. The active medium (here a He–Ne gas laser at 632.8 nm, ν₀ = 473.6 THz) amplifies only within a Doppler-broadened band, a Gaussian; the modes whose gain exceeds losses lase. With random phases the intensity fluctuates like noise around the mean N; with locked phases the modes interfere constructively once per round trip: pulses N² times as high as a single mode and ≈ 2L/(cN) long. The wider the band, the shorter the pulses: Ti:sapphire with 100 THz of bandwidth reaches a few femtoseconds.');
     }
+    nota(G.pan).innerHTML = '<i>' + t('Il tubo è lungo sempre uguale in scena, qualunque sia L. Con le fasi bloccate e molti modi la luce corre avanti e indietro raccolta in un impulso: qui è rallentata centinaia di milioni di volte. Il fascio dal lato si vede solo grazie alla polvere nell’aria. Un vero He–Ne ha pochi modi: gli impulsi brevi si fanno con altri laser.', 'The tube always has the same length in the scene, whatever L is. With locked phases and many modes the light runs back and forth gathered into a pulse: here it is slowed hundreds of millions of times. Seen from the side, the beam shows up only thanks to dust in the air. A real He–Ne has few modes: short pulses are made with other lasers.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.52, function (S, T) {
+      var u = 0.2, tp = 0, P = globale.BSICinema.banco(S, T, 'gas', function (dt) { if (S.fermo) return false; dt = Math.min(0.05, dt || 0); tp += dt; u += dt / 3.2; posa(); return true; }); globale.BSICinema.pausa(S);
+      /* l'impulso va e torna; a ogni arrivo a destra una parte esce */
+      function posa() { var f = u % 1, x = f < 0.5 ? -3.98 + 15.92 * f : 11.94 - 15.92 * f; P.U.uT.value = tp; P.U.uA.value = x; P.U.uVe.value.x = f < 0.5 ? -99 : 3.98 + (f - 0.5) * 15.92; }
+      vivo.nuovo = function () { var N = stato.N; P.U.uD.value = st.g0 > 0 ? 0.35 + 0.13 * st.g0 : 0; P.U.uC.value = N ? Math.min(1, 0.35 + 0.16 * (st.g0 - 1)) : 0; P.U.uB.value = st.fasi === 'bloccate' && N > 2 ? Math.min(1, (N - 2) / 6) : 0; posa(); S.didascalia.textContent = N ? N + (N === 1 ? t(' modo acceso', ' mode lasing') : t(' modi accesi', ' modes lasing')) + ' · c/2L = ' + fmt(stato.dnu / 1e6) + ' MHz' : t('sotto soglia: la scarica brilla, ma il fascio non parte', 'below threshold: the discharge glows, but no beam starts'); P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(0.5, 0, 1.15); S.inquadra(10.6, -1.68, 1.24);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

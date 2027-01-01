@@ -137,17 +137,24 @@
 
   /* ═══ 4. decibel ════════════════════════════════════════════════════════ */
   function schedaDecibel(div) {
-    var G = griglia(div), st = { L1: 80, n: 2, r: 1 }, info = nota(G.pan);
+    var G = griglia(div), st = { L1: 80, n: 2, r: 1 }, vivo = {}, info;
     F.cursore(G.pan, ['livello di una sorgente a 1 m (dB)', 'level of one source at 1 m (dB)'], 20, 120, 1, st.L1, function (v) { st.L1 = v; disegna(); });
     F.cursore(G.pan, ['sorgenti uguali', 'equal sources'], 1, 10, 1, st.n, function (v) { st.n = v; disegna(); });
-    G.pan.appendChild(info);
+    F.cursore(G.pan, ['distanza del fonometro (m)', 'sound-meter distance (m)'], 0.5, 32, 0.5, st.r, function (v) { st.r = v; disegna(); }, function (v) { return v.toFixed(1); });
+    info = nota(G.pan); nota(G.pan).innerHTML = '<i>' + t('Ogni tacca del righello raddoppia la distanza (0,5 · 1 · 2 · 4 · 8 · 16 · 32 m): a ogni tacca il fonometro perde 6 dB. La stanza in scena è solo un ambiente: il conto vale in campo libero, senza riflessioni, con sorgenti indipendenti messe alla stessa distanza. Il moto delle membrane è ingrandito.', 'Each mark on the ruler doubles the distance (0.5 · 1 · 2 · 4 · 8 · 16 · 32 m): at each mark the meter loses 6 dB. The room is only a setting: the calculation holds in a free field, with no reflections and independent sources at the same distance. The motion of the cones is exaggerated.') + '</i>';
     var cv = F.tela(G.dx, 0.5);
     function disegna() {
+      if (vivo.nuovo) vivo.nuovo();
       var xs = [], ys = [], ys1 = [];
       for (var i = 0; i <= 200; i++) { var r = 0.5 + 31.5 * i / 200, L = st.L1 - 20 * Math.log10(r); xs.push(r); ys1.push(L); ys.push(sommaDB(new Array(st.n).fill(L))); }
       F.grafico(cv, { serie: [{ x: xs, y: ys1, col: '#8494a8', tratt: true, etich: ['una sorgente', 'one source'] }, { x: xs, y: ys, col: '#5eead4', larg: 2, etich: ['tutte insieme', 'all together'] }], linee: [{ y: 85, col: '#ff8a80', etich: t('85 dB: rischio per l’udito su 8 h', '85 dB: hearing risk over 8 h') }], xl: ['distanza (m)', 'distance (m)'], yl: ['L (dB)', 'L (dB)'] });
       info.innerHTML = 'L = 10 log₁₀(I/I₀), I₀ = 10⁻¹² W/m²<br>' + st.n + t(' sorgenti uguali: ', ' equal sources: ') + '<b class="bsiFX-num">+' + fmt(10 * Math.log10(st.n)) + ' dB</b> (' + t('non ', 'not ') + st.n + t(' volte i dB', ' times the dB') + ')<br>' + t('A distanza doppia ', 'At double distance ') + '−20 log 2 = <b>−6,02 dB</b> (' + t('inverso del quadrato: l’intensità diventa 1/4', 'inverse square: intensity becomes 1/4') + ')<br>' + t('La scala logaritmica segue l’orecchio: +10 dB sembra «il doppio del volume», ma è dieci volte l’intensità.', 'The logarithmic scale follows the ear: +10 dB sounds «twice as loud», but it is ten times the intensity.');
     }
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.60, function (S, T) {
+      var tp = 0, P = globale.BSICinema.banco(S, T, 'fonometro', function (dt) { if (S.fermo) return false; tp += Math.min(0.05, dt || 0); P.U.uC.value = Math.sin(tp * 19) * Math.min(1, Math.pow(10, (st.L1 - 100) / 40)); return true; }, { uCi: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      vivo.nuovo = function () { var L = st.L1 - 20 * Math.log10(st.r) + 10 * Math.log10(st.n), c = globale.BSICinema.cifre(L, 1); P.U.uCi.value.set(c[0], c[1], c[2], c[3]); P.U.uA.value = -2.65 + Math.log2(st.r / 0.5); P.U.uB.value = st.n; P.U.uVe.value.x = (st.n - 1) / 2; S.didascalia.textContent = t('a ', 'at ') + fmt(st.r) + ' m: L = ' + L.toFixed(1).replace('.', t(',', '.')) + ' dB'; P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(-.3, -.2, 1.0); S.inquadra(8.0, -1.28, 1.10);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

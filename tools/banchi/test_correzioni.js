@@ -49,6 +49,7 @@ function vero(d, c) { att(d, true, !!c); }
   }
 
   console.log('\n── Nel codice ──');
+  vero('SMILES: le «@@» della stereochimica ci sono tutte (v372: una sostituzione di testo le aveva tolte)', (H.match(/@@/g) || []).length >= 444);
   vero('Nernst: log K = E°/(2,303RT/nF), n contato una volta', /Keq=Math\.pow\(10,E0\/slope\)/.test(H) && !/Keq=Math\.pow\(10,n\*E0\/slope/.test(H));
   att('simmetria: numero di atomi (CHCl₃, trans-C₂H₂Cl₂, XeF₄, NH₂Cl, CHFClBr)', '5 6 5 4 5', ["f:'CHCl₃'", "f:'trans-C₂H₂Cl₂'", "f:'XeF₄'", "f:'NH₂Cl'", "f:'CHFClBr'"].map(k => (new RegExp(k.replace(/[()]/g, '\\$&') + "[^}]*?n:(\\d+)").exec(H) || [])[1]).join(' '));
   vero('Oₕ: carattere di T₂g sotto 6C₂ = +1', H.indexOf("{ s:'T₂g', c:[3,0,1,-1,-1,3,-1,0,-1,1]") >= 0);

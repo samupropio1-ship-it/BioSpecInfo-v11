@@ -267,7 +267,7 @@
   /* ─── 2. Diodi e Zener ─────────────────────────────────────────────────── */
   var DIODI = { si: ['1N4148 (Si)', 2.52e-9, 1.752], led: [t('LED rosso', 'red LED'), 1e-18, 2.0], sch: ['Schottky', 1e-6, 1.05] };
   function schedaDiodi(div) {
-    var G = griglia(div), pan = G.pan, st = { modo: 'diodo', d: 'si', Vin: 5, R: 1000, Vz: 5.1, Rs: 220, RL: 1000, Vinz: 12 };
+    var G = griglia(div), pan = G.pan, st = { modo: 'diodo', d: 'si', Vin: 5, R: 1000, Vz: 5.1, Rs: 220, RL: 1000, Vinz: 12 }, vivo = {};
     eq(pan, 'I = I_S (e^(V/nV_T) − 1),  (V_in − V)/R = I');
     var cont = F.el('div');
     F.scelta(pan, ['Circuito', 'Circuit'], [['diodo', t('diodo + resistenza (retta di carico)', 'diode + resistor (load line)')], ['zener', t('stabilizzatore Zener', 'Zener regulator')]], st.modo, function (v) { st.modo = v; comandi(); calcola(); });
@@ -290,6 +290,7 @@
     }
     comandi();
     function calcola() {
+      if (vivo.nuovo) vivo.nuovo();
       var xs = [], ys = [], yl = [], i;
       if (st.modo === 'diodo') {
         var d = DIODI[st.d], r = diodoNewton(st.Vin, st.R, d[1], d[2]), L = diodoLambert(st.Vin, st.R, d[1], d[2]), Vmax = Math.min(st.Vin, d[2] * 0.6 + 0.4) + 0.3;
@@ -310,6 +311,17 @@
           'r<sub>z</sub> = ' + fmt(z.rz) + ' Ω · ' + t('regolazione di linea ΔV_out/ΔV_in = ', 'line regulation ΔV_out/ΔV_in = ') + fmt(dV) + ' (≈ r_z/(R_s + r_z) = ' + fmt(z.rz / (st.Rs + z.rz)) + ')<br>' + t('Potenza nello Zener: ', 'Zener power: ') + fmt(z.V * z.Iz * 1000) + ' mW · ' + t('residuo KCL ', 'KCL residual ') + z.residuo.toExponential(1) + ' A' + (z.Iz < 1e-4 ? '<br>' + t('Zener spento: la corrente non basta, V_out segue il partitore.', 'Zener off: not enough current, V_out follows the divider.') : '');
       }
     }
+    nota(pan).innerHTML = '<i>' + t('L’alimentatore mostra V_in; il primo tester la tensione ai capi del componente, il secondo la corrente in milliampere. Le letture sono quelle calcolate, arrotondate al display. Le fasce della resistenza sono arrotondate a due cifre. I cavi dei tester non sono disegnati.', 'The power supply shows V_in; the first meter the voltage across the component, the second the current in milliamperes. The readings are the computed ones, rounded to the display. The resistor bands are rounded to two figures. The meter leads are not drawn.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.60, function (S, T) {
+      var V4 = function () { return { value: new T.Vector4(0, 0, 0, 0) }; }, P = globale.BSICinema.banco(S, T, 'tester', null, { uM: V4(), uC1: V4(), uC2: V4(), uC3: V4(), uBa: { value: new T.Vector3() } });
+      vivo.nuovo = function () {
+        var zt = st.modo === 'zener', d = DIODI[st.d], r = zt ? zener(st.Vinz, st.Rs, st.RL, st.Vz, 5e-3, 1.5) : diodoNewton(st.Vin, st.R, d[1], d[2]), I = (zt ? r.Iz : r.I) * 1000, c = F.calcolo.cifreResistenza ? F.calcolo.cifreResistenza(zt ? st.Rs : st.R) : [1, 0, 2];
+        function metti(k, v, n) { P.U[k].value.fromArray(globale.BSICinema.cifre(v, n)); } metti('uC1', zt ? st.Vinz : st.Vin, 1); metti('uC2', r.V, 3); metti('uC3', I, I < 10 ? 3 : 2);
+        P.U.uM.value.x = zt ? 3 : st.d === 'led' ? 1 : st.d === 'sch' ? 2 : 0; P.U.uA.value = !zt && st.d === 'led' ? Math.min(1, Math.pow(Math.max(0, I) / 20, 0.45)) : 0; P.U.uBa.value.set(c[0], c[1], c[2]);
+        S.didascalia.textContent = (zt ? 'Zener' : d[0]) + ': V = ' + r.V.toFixed(3) + ' V · I = ' + fmt(I) + ' mA' + (!zt && I > 100 && st.d !== 'sch' ? t(' · oltre il limite di un componente vero: brucerebbe', ' · beyond a real component’s limit: it would burn out') : ''); P.Q.cambia();
+      };
+      vivo.nuovo(); S.vista.bersaglio.set(-.25, 0.2, 0.75); S.inquadra(7.9, -1.62, 0.95);
+    });
     calcola(); F.alRidimensiona(calcola);
   }
 
