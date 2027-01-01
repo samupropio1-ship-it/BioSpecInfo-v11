@@ -7,7 +7,7 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v372] — in lavorazione
+## [bsi-v372] — 2027-01-01
 
 ### 🧊 Realismo: fisica statistica e spin
 - Solidi di Einstein e Debye: la struttura cristallina è quella vera di ogni solido (prima era un cubo semplice per tutti), con i legami del diamante (`bsi-cinema-reticolo.js`).
