@@ -60,9 +60,9 @@
       var tr = globale.BSICinema.tracce(T), tt = 0, q = 0, P = globale.BSICinema.banco(S, T, 'circuito', function (dt) {
         if (S.fermo) return false; dt = Math.min(0.05, dt || 0); var d = cb.dati; tt += dt; if (!d.fisso && tt > 5.2) { tt = 0; q = 0; }
         var u = d.fisso ? (tt * 0.25) % 1 : Math.min(1, tt / 4); q += d.i(u) * dt * 1.6; P.U.uA.value = d.fisso ? 1 : u; P.U.uB.value = q; if (d.fisso) tr.metti(function (x) { return d.a(x + u); }, function (x) { return d.b(x + u); }); S.didascalia.textContent = d.testo(u); return true;
-      }, { uM: { value: new T.Vector4(0, 0, 0, 0) }, uBa: { value: new T.Vector3() }, uTr: { value: tr.tex } });
+      }, { uM: { value: new T.Vector4(0, 0, 0, 0) }, uBa: { value: new T.Vector3() }, uBb: { value: new T.Vector3() }, uTr: { value: tr.tex } });
       globale.BSICinema.pausa(S);
-      cb.nuovo = function () { var d = cb.dati, c = cifre(d.R); P.U.uM.value.set(d.M[0], d.M[1], d.M[2], d.M[3]); P.U.uBa.value.set(c[0], c[1], c[2]); if (!d.fisso) { tt = S.fermo ? 4 : 0; q = 0; } tr.metti(d.a, d.b); P.U.uA.value = d.fisso || S.fermo ? 1 : 0; S.didascalia.textContent = d.testo(d.fisso ? 0 : 1); P.Q.cambia(); };
+      cb.nuovo = function () { var d = cb.dati, c = cifre(d.R); P.U.uM.value.set(d.M[0], d.M[1], d.M[2], d.M[3]); P.U.uBa.value.set(c[0], c[1], c[2]); if (d.R2) { c = cifre(d.R2); P.U.uBb.value.set(c[0], c[1], c[2]); } if (!d.fisso) { tt = S.fermo ? 4 : 0; q = 0; } tr.metti(d.a, d.b); P.U.uA.value = d.fisso || S.fermo ? 1 : 0; S.didascalia.textContent = d.testo(d.fisso ? 0 : 1); P.Q.cambia(); };
       cb.nuovo(); S.vista.bersaglio.set(0.2, 0.2, 1.0); S.inquadra(8.5, -1.68, 1.12);
     });
   };

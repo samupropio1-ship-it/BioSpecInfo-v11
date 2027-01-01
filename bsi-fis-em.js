@@ -195,30 +195,26 @@
 
   /* ═══ 4. onde elettromagnetiche ═════════════════════════════════════════ */
   function schedaOnde(div) {
-    var G = griglia(div), st = { pol: 'lin', fase: 90, rapp: 1 }, info = nota(G.pan), tt = 0;
+    var G = griglia(div), st = { pol: 'lin', fase: 90, rapp: 1 }, info = nota(G.pan), tt = 0, vivo = {};
     F.scelta(G.pan, ['Polarizzazione', 'Polarisation'], [['lin', t('lineare', 'linear')], ['circ', t('circolare', 'circular')], ['ell', t('ellittica', 'elliptical')]], st.pol, function (v) { st.pol = v; st.fase = v === 'lin' ? 0 : 90; st.rapp = v === 'ell' ? 0.5 : 1; testo(); });
     G.pan.appendChild(info);
-    function testo() { info.innerHTML = (st.pol === 'lin' ? t('Lineare: E oscilla sempre nello stesso piano. ', 'Linear: E always oscillates in the same plane. ') : st.pol === 'circ' ? t('Circolare: due componenti uguali sfasate di 90°; la punta di E descrive un’elica, vista di fronte un cerchio. ', 'Circular: two equal components 90° out of phase; the tip of E traces a helix, a circle seen head-on. ') : t('Ellittica: componenti sfasate (non di 0° o 180°), con ampiezze diverse o sfasamento diverso da 90°. ', 'Elliptical: components out of phase (not by 0° or 180°), with unequal amplitudes or a phase difference other than 90°. ')) + t('E (giallo) e B (azzurro) sono perpendicolari fra loro e alla direzione di propagazione, in fase, con |B| = |E|/c. Un polarizzatore lascia passare solo la componente lungo il suo asse: è il principio del polarimetro che misura il potere rotatorio delle sostanze chirali.', 'E (yellow) and B (blue) are perpendicular to each other and to the propagation direction, in phase, with |B| = |E|/c. A polariser passes only the component along its axis: the principle of the polarimeter measuring the optical rotation of chiral substances.'); }
+    function testo() { if (vivo.nuovo) vivo.nuovo(); info.innerHTML = (st.pol === 'lin' ? t('Lineare: E oscilla sempre nello stesso piano. ', 'Linear: E always oscillates in the same plane. ') : st.pol === 'circ' ? t('Circolare: due componenti uguali sfasate di 90°; la punta di E descrive un’elica, vista di fronte un cerchio. ', 'Circular: two equal components 90° out of phase; the tip of E traces a helix, a circle seen head-on. ') : t('Ellittica: componenti sfasate (non di 0° o 180°), con ampiezze diverse o sfasamento diverso da 90°. ', 'Elliptical: components out of phase (not by 0° or 180°), with unequal amplitudes or a phase difference other than 90°. ')) + t('E (giallo) e B (azzurro) sono perpendicolari fra loro e alla direzione di propagazione, in fase, con |B| = |E|/c. Un polarizzatore lascia passare solo la componente lungo il suo asse: è il principio del polarimetro che misura il potere rotatorio delle sostanze chirali.', 'E (yellow) and B (blue) are perpendicular to each other and to the propagation direction, in phase, with |B| = |E|/c. A polariser passes only the component along its axis: the principle of the polarimeter measuring the optical rotation of chiral substances.'); }
     testo();
-    var cv = F.tela(G.dx, 0.55);
-    F.anima(cv, function (dt) {
-      tt += dt; var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, cy = H / 2, x0 = 30, L = W - 60, A = H * 0.3;
-      /* proiezione obliqua: x lungo la propagazione, y verticale, z verso l'osservatore inclinato */
-      function proj(x, y, z) { return [x0 + x * L + z * 0.45, cy - y + z * 0.3]; }
-      q.strokeStyle = '#34465f'; q.beginPath(); var a = proj(0, 0, 0), b = proj(1, 0, 0); q.moveTo(a[0], a[1]); q.lineTo(b[0], b[1]); q.stroke();
-      var fase = st.fase * Math.PI / 180;
-      function Ey(x) { return A * Math.cos(2 * Math.PI * (3 * x - 0.5 * tt)); }
-      function Ez(x) { return st.pol === 'lin' ? 0 : st.rapp * A * Math.cos(2 * Math.PI * (3 * x - 0.5 * tt) - fase); }
-      /* E = (E_y, E_z); B = x̂ × E / c = (−E_z, E_y), disegnato un po' piu' corto */
-      var CAMPI = [['#ffd24a', 'rgba(255,210,74,.35)', function (x) { return [Ey(x), Ez(x)]; }], ['#6bcfff', 'rgba(107,207,255,.35)', function (x) { return [-Ez(x) * 0.7, Ey(x) * 0.7]; }]];
-      CAMPI.forEach(function (C) {
-        q.strokeStyle = C[0]; q.lineWidth = 2; q.beginPath();
-        for (var i = 0; i <= 300; i++) { var x = i / 300, v = C[2](x), p = proj(x, v[0], v[1]); if (i) q.lineTo(p[0], p[1]); else q.moveTo(p[0], p[1]); }
-        q.stroke(); q.lineWidth = 1; q.strokeStyle = C[1];
-        for (i = 0; i <= 30; i++) { var x2 = i / 30, v2 = C[2](x2), base = proj(x2, 0, 0), tip = proj(x2, v2[0], v2[1]); q.beginPath(); q.moveTo(base[0], base[1]); q.lineTo(tip[0], tip[1]); q.stroke(); }
+    nota(G.pan).innerHTML = '<i>' + t('Un campo elettrico non si vede: le frecce ne mostrano valore e direzione in ogni punto della retta. Alla fine della corsa l’anello traccia il percorso della punta di E, cioè la polarizzazione. Moto rallentato miliardi di volte; B è disegnato con una sua scala.', 'An electric field cannot be seen: the arrows show its value and direction at each point of the line. At the end of the run the ring traces the path of the tip of E, that is, the polarisation. Motion slowed billions of times; B is drawn on its own scale.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.60, function (S, T) {
+      var n = 73, L = 8.4, A = 1.25, as = new T.Vector3(0, 0, 1), q4 = new T.Quaternion(), m4 = new T.Matrix4(), po = new T.Vector3(), di = new T.Vector3(), sc = new T.Vector3(), C = [0xffb422, 0x2f9dff].map(function (c) {
+        var ma = new T.MeshStandardMaterial({ color: c, metalness: 0.55, roughness: 0.28 }), g1 = new T.CylinderGeometry(0.022, 0.022, 1, 12).rotateX(Math.PI / 2).translate(0, 0, 0.5), g2 = new T.ConeGeometry(0.062, 0.17, 18).rotateX(Math.PI / 2).translate(0, 0, -0.085), x = [new T.InstancedMesh(g1, ma, n), new T.InstancedMesh(g2, ma, n)], pt = new Float32Array(301 * 3), ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(pt, 3)); var li = new T.Line(ge, new T.LineBasicMaterial({ color: c, transparent: true, opacity: 0.9 })); li.frustumCulled = x[0].frustumCulled = x[1].frustumCulled = false; S.aggiungi(x[0]); S.aggiungi(x[1]); S.aggiungi(li); return { a: x[0], p: x[1], l: ge, v: pt };
       });
-      q.fillStyle = '#ffd24a'; q.font = '12px system-ui'; q.fillText('E', 10, 18); q.fillStyle = '#6bcfff'; q.fillText('B', 26, 18); q.fillStyle = '#9fb1c6'; q.fillText(t('propagazione →', 'propagation →'), W - 120, H - 8);
-      cv.setAttribute('aria-label', t('onda elettromagnetica con i campi E e B', 'electromagnetic wave with E and B fields'));
+      var asse = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, L + 1, 12).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x9fb1c6, metalness: 0.8, roughness: 0.3 })), pu = new T.Mesh(new T.ConeGeometry(0.07, 0.24, 20).rotateZ(-Math.PI / 2), asse.material); pu.position.x = L / 2 + 0.6; S.aggiungi(asse); S.aggiungi(pu);
+      var gt = new Float32Array(121 * 3), gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(gt, 3)); var giro = new T.Line(gg, new T.LineBasicMaterial({ color: 0xffe9a8 })); giro.frustumCulled = false; S.aggiungi(giro); var ps = new T.Mesh(new T.SphereGeometry(0.075, 24, 16), new T.MeshStandardMaterial({ color: 0xffe08a, metalness: 0.6, roughness: 0.2, emissive: 0x664400 })); S.aggiungi(ps); globale.BSICinema.pausa(S);
+      function E(x, k) { var f = st.fase * Math.PI / 180, a = 2 * Math.PI * (2.5 * x - 0.35 * tt) + (k || 0); return [st.pol === 'lin' ? 0 : st.rapp * A * Math.cos(a - f), A * Math.cos(a)]; }
+      function posa() {
+        C.forEach(function (c, h) { var i, e, l; for (i = 0; i < n; i++) { e = E(i / (n - 1)); if (h) e = [-e[1] * 0.7, e[0] * 0.7]; l = Math.hypot(e[0], e[1]) || 1e-6; po.set((i / (n - 1) - 0.5) * L, 0, 0); di.set(0, e[0] / l, e[1] / l); q4.setFromUnitVectors(as, di); var te = Math.min(1, l / 0.2); m4.compose(po, q4, sc.set(1, 1, Math.max(0.001, l - 0.15 * te))); c.a.setMatrixAt(i, m4); po.y = e[0]; po.z = e[1]; m4.compose(po, q4, sc.set(te, te, te)); c.p.setMatrixAt(i, m4); }
+          c.a.instanceMatrix.needsUpdate = c.p.instanceMatrix.needsUpdate = true; for (i = 0; i <= 300; i++) { e = E(i / 300); if (h) e = [-e[1] * 0.7, e[0] * 0.7]; c.v[3 * i] = (i / 300 - 0.5) * L; c.v[3 * i + 1] = e[0]; c.v[3 * i + 2] = e[1]; } c.l.attributes.position.needsUpdate = true; });
+        for (var i = 0; i <= 120; i++) { var e = E(1, i * Math.PI / 60); gt[3 * i] = L / 2; gt[3 * i + 1] = e[0]; gt[3 * i + 2] = e[1]; } gg.attributes.position.needsUpdate = true; var z = E(1); ps.position.set(L / 2, z[0], z[1]); S.sporca = true;
+      }
+      vivo.nuovo = function () { posa(); S.didascalia.textContent = t('oro: campo elettrico E · azzurro: campo magnetico B', 'gold: electric field E · blue: magnetic field B'); S.avvia(); };
+      S.ogniFotogramma(function (dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); posa(); return true; }); vivo.nuovo(); S.vista.bersaglio.set(0.3, 0, 0); S.inquadra(9.2, -1.05, 1.22);
     });
   }
 

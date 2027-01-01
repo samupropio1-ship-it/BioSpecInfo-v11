@@ -42,8 +42,8 @@
         se.forEach(function (s, i) { da[4 * (128 + i)] = s; }); sn.forEach(function (s, i) { da[4 * (256 + i) + 2] = s; }); td.needsUpdate = true;
         var c = G.V.length > 24 ? 0.8 : 1, W = cv.width, H = cv.height; q.clearRect(0, 0, W, H);
         function pu(x) { return [(x[0] / 7.4 + 0.5) * W, (0.5 - x[1] / 5.3) * H]; }
-        G.E.forEach(function (e) { var a = pu(X(G.V[e[0]])), b = pu(X(G.V[e[1]])), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, z = dx > 0 ? 1 : -1; foglio((a[0] + b[0]) / 2 - dy / l * 26 * z, (a[1] + b[1]) / 2 + dx / l * 26 * z, String(e[2]), 36 * c, '#f6f1e2'); });
-        (cifre || []).forEach(function (d, i) { if (!(d < Infinity)) return; var a = pu(X(G.V[i])); foglio(a[0], a[1] + 56, String(d), 50 * c, '#ffe27a'); });
+        G.E.forEach(function (e) { var a = pu(X(G.V[e[0]])), b = pu(X(G.V[e[1]])), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, z = dx > 0 ? 1 : -1; if (Array.isArray(e[2])) { [[e[2][0], 0.30], [e[2][1], 0.70]].forEach(function (x) { if (x[0]) foglio(a[0] + dx * x[1], a[1] + dy * x[1], x[0], 40 * c, '#f6f1e2'); }); return; } foglio((a[0] + b[0]) / 2 - dy / l * 26 * z, (a[1] + b[1]) / 2 + dx / l * 26 * z, String(e[2]), 36 * c, '#f6f1e2'); });
+        (cifre || []).forEach(function (d, i) { if (typeof d !== 'string' && !(d < Infinity)) return; var a = pu(X(G.V[i])); foglio(a[0], a[1] + (typeof d === 'string' && G.V[i][1] < 0.45 ? -62 : 56), String(d), 50 * c, '#ffe27a'); });
         tf.needsUpdate = true; P.Q.cambia();
       }
     };

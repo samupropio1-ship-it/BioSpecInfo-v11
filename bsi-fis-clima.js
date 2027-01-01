@@ -118,30 +118,17 @@
 
   /* ═══ 1. bilancio radiativo ═════════════════════════════════════════════ */
   function schedaBilancio(div) {
-    var G = griglia(div), st = { pl: 'terra', alfa: 0.30, mod: 'grigio', eps: 0.78, n: 1 }, info = nota(G.pan), inA;
+    var G = griglia(div), st = { pl: 'terra', alfa: 0.30, mod: 'grigio', eps: 0.78, n: 1 }, info = nota(G.pan), inA, vivo = {}, stato = {};
     F.scelta(G.pan, ['Pianeta', 'Planet'], Object.keys(PIANETI).map(function (k) { return [k, PIANETI[k].n]; }), st.pl, function (v) { st.pl = v; st.alfa = PIANETI[v].alfa; inA.value = st.alfa; inA.dispatchEvent(new Event('input')); });
     inA = F.cursore(G.pan, ['albedo α', 'albedo α'], 0, 0.95, 0.01, st.alfa, function (v) { st.alfa = v; disegna(); }, function (v) { return v.toFixed(2); });
     F.scelta(G.pan, ['Modello dell’atmosfera', 'Atmosphere model'], [['grigio', ['uno strato con emissività ε', 'one layer with emissivity ε']], ['strati', ['n strati opachi all’IR', 'n IR-opaque layers']]], st.mod, function (v) { st.mod = v; disegna(); });
     F.cursore(G.pan, ['emissività ε dello strato', 'layer emissivity ε'], 0, 1, 0.01, st.eps, function (v) { st.eps = v; disegna(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['numero di strati n', 'number of layers n'], 0, 6, 1, st.n, function (v) { st.n = v; disegna(); });
     G.pan.appendChild(info);
-    var cd = F.tela(G.dx, 0.5), cg = F.tela(G.dx, 0.42);
+    var cg = F.tela(G.dx, 0.42);
     function disegna() {
       var P0 = PIANETI[st.pl], S = S0 / (P0.d * P0.d), Te = Teff(S, st.alfa), Ts = st.mod === 'grigio' ? Tgrigio(Te, st.eps) : Tstrati(Te, st.n);
-      /* lo schema: Sole, superficie, strati, frecce dei flussi in W/m² */
-      var P = F.pennello(cd), q = P.q, W = P.W, H = P.H, yS = H - 34, nS = st.mod === 'grigio' ? 1 : st.n, Q = S * (1 - st.alfa) / 4;
-      q.fillStyle = '#3a6b4a'; q.fillRect(0, yS, W, 34); q.fillStyle = '#e6fffb'; q.font = '12px system-ui'; q.textAlign = 'left'; q.fillText(t('superficie ', 'surface ') + fmt(Ts) + ' K (' + fmt(Ts - 273.15) + ' °C)', 10, yS + 21);
-      var Tl = st.mod === 'grigio' ? [Ts * Math.pow(0.5, 0.25)] : stratiLineare(S, st.alfa, st.n).slice(1);
-      for (var i = 0; i < nS; i++) {
-        var y = yS - (i + 1) * (yS - 40) / (nS + 1);
-        q.fillStyle = 'rgba(201,185,255,' + (st.mod === 'grigio' ? 0.15 + 0.4 * st.eps : 0.35) + ')'; q.fillRect(W * 0.08, y - 7, W * 0.84, 14);
-        q.fillStyle = '#c9b9ff'; q.font = '11px system-ui'; q.textAlign = 'right'; q.fillText(fmt(Tl[i]) + ' K', W * 0.92 - 4, y + 4);
-      }
-      var freccia = function (x, ya, yb, col, testo) { q.strokeStyle = col; q.fillStyle = col; q.lineWidth = 3; q.beginPath(); q.moveTo(x, ya); q.lineTo(x, yb); q.stroke(); var s = yb > ya ? 1 : -1; q.beginPath(); q.moveTo(x, yb + s * 2); q.lineTo(x - 6, yb - s * 8); q.lineTo(x + 6, yb - s * 8); q.fill(); q.lineWidth = 1; q.font = '11px system-ui'; q.textAlign = 'left'; q.fillText(testo, x + 8, (ya + yb) / 2); };
-      freccia(W * 0.2, 8, yS - 4, '#ffd24a', t('Sole ', 'Sun ') + fmt(Q) + ' W/m²');
-      freccia(W * 0.5, yS - 4, 26, '#ff8a80', 'σT_s⁴ = ' + fmt(SIGMA * Math.pow(Ts, 4)));
-      freccia(W * 0.75, 40, 6, '#6bcfff', 'OLR ' + fmt(Q));
-      cd.setAttribute('aria-label', t('schema del bilancio radiativo con gli strati di atmosfera', 'radiative balance diagram with atmospheric layers'));
+      stato = { nS: st.mod === 'grigio' ? 1 : st.n, e: st.mod === 'grigio' ? st.eps : 1, f: Math.pow(Ts / Te, 4), Ts: Ts }; if (vivo.nuovo) vivo.nuovo();
       var xs = [], ys = []; for (var e = 0; e <= 1.0001; e += 0.01) { xs.push(e); ys.push(Tgrigio(Te, e)); }
       F.grafico(cg, { serie: [{ x: xs, y: ys, col: '#5eead4', larg: 2.5, etich: 'T_s(ε)' }], punti: st.mod === 'grigio' ? [{ x: st.eps, y: Ts, col: '#ffd24a', r: 5 }] : [], linee: [{ y: P0.Tvera, col: '#ff8a80', etich: t('osservata ', 'observed ') + P0.Tvera + ' K' }, { y: Te, col: '#8494a8', etich: 'T_e' }], xmin: 0, xmax: 1, xl: ['emissività ε', 'emissivity ε'], yl: ['T_s (K)', 'T_s (K)'], descr: ['temperatura superficiale contro emissività', 'surface temperature versus emissivity'] });
       info.innerHTML = 'S = 1361/d² = <b class="bsiFX-num">' + fmt(S) + ' W/m²</b> (d = ' + P0.d + ' UA)<br>T_e = [S(1−α)/(4σ)]^(1/4) = <b class="bsiFX-num">' + fmt(Te) + ' K</b><br>' +
@@ -149,6 +136,39 @@
         t('Il pianeta assorbe S(1−α)/4 (il fattore 4 è il rapporto fra superficie della sfera e disco che intercetta la luce) e all’equilibrio irraggia la stessa potenza nell’infrarosso: senza atmosfera la Terra sarebbe a 255 K, −18 °C. Uno strato che assorbe una frazione ε dell’IR e la riemette metà in su e metà in giù scalda la superficie: con ε ≈ 0,78 si ottengono i 288 K osservati. Con n strati completamente opachi all’infrarosso T_s⁴ = (n+1)T_e⁴: ogni strato aggiunge un T_e⁴. Venere (α = 0,76) ha T_e più bassa della Terra ma 737 K al suolo: un’atmosfera di CO₂ a 92 bar equivale a un centinaio di strati opachi. Il modello trascura convezione, nubi e profilo verticale: è un’illustrazione dell’effetto serra, non una previsione.',
           'The planet absorbs S(1−α)/4 (the factor 4 is the ratio between the sphere’s area and the disc intercepting sunlight) and at equilibrium radiates the same power in the infrared: without an atmosphere the Earth would be at 255 K, −18 °C. A layer absorbing a fraction ε of the IR and re-emitting half up and half down warms the surface: with ε ≈ 0.78 one gets the observed 288 K. With n fully opaque layers T_s⁴ = (n+1)T_e⁴. Venus (α = 0.76) has a lower T_e than Earth but 737 K at the ground: a 92-bar CO₂ atmosphere is equivalent to about a hundred opaque layers. The model ignores convection, clouds and the vertical profile: it illustrates the greenhouse effect, it is not a forecast.');
     }
+    nota(G.pan).innerHTML = '<i>' + t('In scena ogni granello giallo è un pacchetto di luce del Sole, ogni granello rosso uno di infrarosso. Le regole sono quelle del modello: la superficie riemette ciò che assorbe, ogni strato ferma una frazione ε e la rimanda metà in su e metà in giù. Il rapporto scritto sotto è contato sui granelli e tende a quello della formula. I pianeti hanno le mappe vere; strati e granelli sono disegnati, molto più alti e grandi del vero.', 'In the scene each yellow grain is a packet of sunlight, each red one a packet of infrared. The rules are those of the model: the surface re-emits what it absorbs, each layer stops a fraction ε and sends half up and half down. The ratio written below is counted on the grains and tends to that of the formula. The planets have real maps; layers and grains are drawn, much taller and larger than in reality.') + '</i>';
+    if (globale.BSICinema && globale.BSIMondi) globale.BSICinema.sopra(G.dx, div, 0.66, function (S3, T) {
+      var M = globale.BSIMondi, RP = 1.25, N = 520, pa = [], gr = null, nome = '', gusci = new T.Group(), m4 = new T.Matrix4(), ze = new T.Matrix4().makeScale(0, 0, 0), nas = 0, su = 0, giu = 0, via = 0, tt = 0, sf = [0xffd04a, 0xff3418].map(function (c) { return new T.InstancedMesh(new T.SphereGeometry(0.030, 10, 8), new T.MeshBasicMaterial({ color: c }), N); }), i;
+      S3.nelVuoto = true; S3.sc.children.forEach(function (o) { if (o.isLight) o.intensity = 0; }); S3.ren.setClearColor(0, 1); var lu = new T.DirectionalLight(0xffffff, 1.9); lu.position.set(-9, 0, 0); S3.sc.add(lu, new T.HemisphereLight(0x9fc4ff, 0x141018, 0.20), M.cielo(T, 700, { forza: 0.5 })); S3.radice.add(gusci); sf.forEach(function (x) { x.frustumCulled = false; S3.aggiungi(x); });
+      for (i = 0; i < N; i++) { pa.push({ k: 0 }); } globale.BSICinema.pausa(S3);
+      function rag(k) { return RP + 0.42 * k; }
+      function caso(p) { var z = 2 * Math.random() - 1, a = 2 * Math.PI * Math.random(), q = Math.sqrt(1 - z * z); p.x = q * Math.cos(a); p.y = q * Math.sin(a); p.z = z; }
+      function emetti(p) { caso(p); p.k = 3; p.r = RP; p.v = 1; p.q = 0; su++; }
+      function passo(dt) {
+        tt += dt; nas += dt * 34; var nS = stato.nS;
+        pa.forEach(function (p) {
+          if (!p.k) { if (nas < 1) return; nas--; var a = 2 * Math.PI * Math.random(), q = RP * 0.985 * Math.sqrt(Math.random()); p.k = 1; p.X = -5.6; p.Y = q * Math.cos(a); p.Z = q * Math.sin(a); return; }
+          if (p.k === 1) { p.X += 2.6 * dt; if (p.X >= -Math.sqrt(RP * RP - p.Y * p.Y - p.Z * p.Z)) { if (Math.random() < st.alfa) { p.k = 2; p.x = p.X / RP; p.y = p.Y / RP; p.z = p.Z / RP; p.r = RP; } else { giu++; emetti(p); } } return; }
+          if (p.k === 2) { p.r += 2.6 * dt; if (p.r > 5.4) p.k = 0; return; }
+          p.r += p.v * 1.9 * dt;
+          if (p.v > 0) { if (p.q < nS && p.r >= rag(p.q + 1)) { p.q++; if (Math.random() < stato.e) { p.r = rag(p.q); p.v = Math.random() < 0.5 ? 1 : -1; if (p.v < 0) p.q--; } } if (p.r > 5.4) { p.k = 0; via++; } }
+          else if (p.q > 0 && p.r <= rag(p.q)) { if (Math.random() < stato.e) { p.r = rag(p.q); p.v = Math.random() < 0.5 ? 1 : -1; } if (p.v < 0) p.q--; }
+          else if (p.r <= RP) emetti(p);
+        });
+      }
+      function posa() {
+        pa.forEach(function (p, i) { if (!p.k) m4.makeScale(0, 0, 0); else if (p.k === 1) m4.makeTranslation(p.X, p.Y, p.Z); else m4.makeTranslation(p.x * p.r, p.y * p.r, p.z * p.r); sf[p.k === 3 ? 1 : 0].setMatrixAt(i, m4); sf[p.k === 3 ? 0 : 1].setMatrixAt(i, ze); }); sf.forEach(function (x) { x.instanceMatrix.needsUpdate = true; });
+        if (gr) gr.rotation.z = tt * 0.05; var r = giu > 60 ? su / giu : 0; S3.didascalia.textContent = t('emissione del suolo / luce assorbita: contata ', 'ground emission / absorbed light: counted ') + (r ? fmt(r) : '…') + ' · ' + t('formula ', 'formula ') + fmt(stato.f) + ' → ' + fmt(stato.Ts) + ' K'; S3.sporca = true;
+      }
+      vivo.nuovo = function () {
+        if (nome !== st.pl) { nome = st.pl; if (gr) S3.radice.remove(gr.parent); var g = new T.Group(); gr = new T.Mesh(new T.SphereGeometry(RP, 128, 84).rotateX(Math.PI / 2), M.materiale(T, nome, 0x999999)); gr.userData.ombra = false; g.add(gr); var at = M.atmosfera(T, nome, RP); if (at) g.add(at); g.rotation.x = nome === 'venere' ? 0 : 0.41; S3.radice.add(g); }
+        while (gusci.children.length) { var v = gusci.children[0]; gusci.remove(v); v.geometry.dispose(); v.material.dispose(); }
+        for (var k = 1; k <= stato.nS; k++) gusci.add(new T.Mesh(new T.SphereGeometry(rag(k), 64, 40), new T.ShaderMaterial({ uniforms: { f: { value: stato.e } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec3 n, w; void main(){ n = normalMatrix*normal; vec4 m = modelViewMatrix*vec4(position, 1.); w = -m.xyz; gl_Position = projectionMatrix*m; }', fragmentShader: 'varying vec3 n, w; uniform float f; void main(){ float m = abs(dot(normalize(n), normalize(w))); gl_FragColor = vec4(vec3(.62, .22, .34)*f*(.05 + .95*pow(1. - m, 3.5)), 1.); }' })));
+        pa.forEach(function (p) { p.k = 0; }); su = giu = via = 0; nas = 0; for (i = 0; i < 300; i++) passo(0.03); su = giu = via = 0; /* si conta solo a regime */ for (i = 0; i < 500; i++) passo(0.03); posa(); S3.avvia();
+      };
+      S3.ogniFotogramma(function (dt) { if (S3.fermo) return false; passo(Math.min(0.05, dt || 0)); posa(); return true; });
+      vivo.nuovo(); S3.vista.bersaglio.set(0, 0, 0); S3.inquadra(stato.nS > 3 ? 11 : 8.4, -Math.PI / 2, 1.35); S3.misura = function () { return { su: su, giu: giu, via: via, f: stato.f }; }; S3.passo = passo;
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

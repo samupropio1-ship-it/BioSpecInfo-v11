@@ -401,7 +401,7 @@
 
   /* ─── 4. Operazionali ──────────────────────────────────────────────────── */
   function schedaOpamp(div) {
-    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 100 };
+    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 100 }, cb = {};
     eq(pan, 'invertente −R_f/R_in · non invertente 1 + R_f/R₁ · integratore −1/(RC)∫v dt');
     F.scelta(pan, ['Configurazione', 'Configuration'], [['inv', t('invertente', 'inverting')], ['noninv', t('non invertente', 'non-inverting')], ['integ', t('integratore (onda quadra in ingresso)', 'integrator (square-wave input)')], ['schmitt', t('trigger di Schmitt (onda triangolare)', 'Schmitt trigger (triangle input)')]], st.tipo, function (v) { st.tipo = v; calcola(); });
     F.cursore(pan, ['R_f (kΩ) · nel trigger R₂', 'R_f (kΩ) · in the trigger R₂'], 1, 200, 1, st.Rf, function (v) { st.Rf = v; st.R2 = v; calcola(); });
@@ -419,6 +419,10 @@
       else if (st.tipo === 'schmitt') vin = function (tt) { var u = (tt / T + 0.25) % 1; return st.amp * 2 * (u < 0.5 ? 4 * u - 1 : 3 - 4 * u) / 2; };
       else vin = function (tt) { return st.amp * Math.sin(2 * PI * tt / T); };
       var R = opamp(st.tipo, p, vin, durata, dt), xs = R.t.map(function (x) { return x * 1000; });
+      /* sullo schermo: due periodi presi dall'ultimo terzo della simulazione, quando il regime è raggiunto */
+      var nn = R.t.length, mv = Math.max.apply(null, R.vin.map(Math.abs)) || 1;
+      var onda = function (v, sc) { return function (x) { var k = Math.floor((2 + (2 * x) % 1) / 3 * (nn - 1)); return 0.5 + 0.40 * v[k] / sc; }; };
+      cb.dati = { fisso: true, M: [0, st.tipo === 'integ' ? 2 : 0, 3, 1], R: p.Rin, R2: p.Rf, a: onda(R.vin, mv), b: onda(R.vo, 14), i: function (u) { return 0.5 * Math.cos(4 * Math.PI * u); }, testo: function () { return t('verde: ingresso, fondo scala ±', 'green: input, full scale ±') + fmt(mv * 1.25) + ' V · ' + t('rosso: uscita, fondo scala ±17,5 V', 'red: output, full scale ±17.5 V'); } }; if (cb.nuovo) cb.nuovo();
       F.grafico(tela, { serie: [{ x: xs, y: R.vin, col: '#6bcfff', etich: 'v_in' }, { x: xs, y: R.vo, col: '#5eead4', larg: 2.5, etich: 'v_out' }], ymin: -14, ymax: 14, linee: [{ y: 13, col: '#ff8a80', etich: '+V_sat' }, { y: -13, col: '#ff8a80', etich: '−V_sat' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#6bcfff', etich: ['ingresso', 'input'] }, { col: '#5eead4', etich: ['uscita', 'output'] }], descr: ['Ingresso e uscita dell’operazionale', 'Op-amp input and output'] });
       var testo;
       if (st.tipo === 'schmitt') {
@@ -438,7 +442,8 @@
       }
       info.innerHTML = testo;
     }
-    simula(); F.alRidimensiona(simula);
+    simula(); F.alRidimensiona(simula); if (F.oscilloscopio) F.oscilloscopio(G.dx, div, cb);
+    nota(pan).innerHTML = '<i>' + t('Sulla scheda: l’integrato a otto piedini, la resistenza d’ingresso in alto e quella di retroazione a destra (un condensatore da 10 nF nell’integratore). I due canali dell’oscilloscopio hanno scale diverse, scritte sotto. Le piste sono semplificate e l’alimentazione a ±15 V non è disegnata.', 'On the board: the eight-pin chip, the input resistor at the top and the feedback one on the right (a 10 nF capacitor in the integrator). The two oscilloscope channels have different scales, written below. The tracks are simplified and the ±15 V supply is not drawn.') + '</i>';
   }
 
   /* ─── 5. ADC, DAC, contatore ───────────────────────────────────────────── */
