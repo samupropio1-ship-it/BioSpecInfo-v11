@@ -431,7 +431,13 @@
         testo = t('Soglie: ', 'Thresholds: ') + '<b>±' + fmt(s[1]) + ' V</b> = ±V<sub>sat</sub> R₁/(R₁ + R₂) · ' + t('isteresi ', 'hysteresis ') + fmt(2 * s[1]) + ' V' + (st.amp < s[1] ? '<br>' + t('L’ingresso non raggiunge le soglie: l’uscita non commuta.', 'The input does not reach the thresholds: the output never switches.') : '');
       } else if (st.tipo === 'integ') {
         var slope = st.amp / (p.R * p.C);
-        F.grafico(tela2, { serie: [{ x: [0, 1], y: [0, 0], col: '#34465f' }], xmin: 0, xmax: 1, ymin: -1, ymax: 1, xl: ['—', '—'], yl: ['—', '—'], descr: ['Nessun grafico secondario per l’integratore', 'No secondary chart for the integrator'] });
+        /* V₋ = (V_in + jωRC·V_o)/(1 + jωRC), V_o = −A·V₋  ⇒  G = −A/(1 + jωRC(1 + A)), A = A₀/(1 + jf/f_p) */
+        var lfi = [], reale = [], ideale = [], fp = p.GBW / p.A0;
+        for (var q = 0; q <= 220; q++) {
+          var lq = -4 + 11 * q / 220, fq = Math.pow(10, lq), wrc = 2 * PI * fq * p.R * p.C, dq = 1 + (fq / fp) * (fq / fp), ar = p.A0 / dq, ai = -p.A0 * (fq / fp) / dq;
+          lfi.push(lq); reale.push(20 * Math.log10(Math.hypot(ar, ai) / Math.hypot(1 - wrc * ai, wrc * (1 + ar)))); ideale.push(-20 * Math.log10(wrc));
+        }
+        F.grafico(tela2, { serie: [{ x: lfi, y: ideale, col: '#6bcfff' }, { x: lfi, y: reale, col: '#ffd24a', larg: 2.5 }], ymin: -120, ymax: 160, linee: [{ y: 0, col: '#34465f', etich: '0 dB' }], xl: ['log₁₀ f (Hz)', 'log₁₀ f (Hz)'], yl: ['|G| (dB)', '|G| (dB)'], legenda: [{ col: '#6bcfff', etich: ['ideale 1/(2πfRC)', 'ideal 1/(2πfRC)'] }, { col: '#ffd24a', etich: ['con A₀ = 10⁵ e un polo', 'with A₀ = 10⁵ and one pole'] }], descr: ['Risposta in frequenza dell’integratore, ideale e reale', 'Integrator frequency response, ideal and real'] });
         testo = 'RC = ' + fmt(p.R * p.C * 1e6) + ' μs · ' + t('pendenza della rampa ', 'ramp slope ') + '<b>∓' + fmt(slope / 1000) + ' V/ms</b> (V<sub>in</sub>/RC)<br>' + t('Escursione per semiperiodo: ', 'Swing per half period: ') + fmt(slope * T / 2) + ' V' + (slope * T / 2 > 26 ? t(' (oltre la saturazione)', ' (beyond saturation)') : '') + '<br>' + t('Senza una resistenza in parallelo a C un integratore reale deriva fino alla saturazione per ogni piccolo offset.', 'Without a resistor across C a real integrator drifts into saturation from any small offset.');
       } else {
         var Gi = guadagnoIdeale(st.tipo, p), Gr = guadagnoReale(st.tipo, p), fT = 1e6 / Math.abs(st.tipo === 'inv' ? 1 - Gi : Gi), freq = [], mod = [];

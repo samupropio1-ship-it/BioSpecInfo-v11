@@ -22,7 +22,6 @@
   var t = F.t, fmt = F.fmt, sigma = 5.670374419e-8;
   function griglia(div) { var G = F.el('div', { 'class': 'bsiFX-griglia' }), pan = F.el('div', { 'class': 'bsiFX-pannello' }), dx = F.el('div'); G.appendChild(pan); G.appendChild(dx); div.appendChild(G); return { pan: pan, dx: dx }; }
   function nota(pan) { var n = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(n); return n; }
-  function colore(u) { u = Math.max(0, Math.min(1, u)); var r = Math.round(255 * Math.min(1, 2 * u)), g = Math.round(255 * Math.max(0, Math.min(1, 2 * u - 0.6))), b = Math.round(255 * Math.max(0, 1 - 2.2 * u) * 0.9 + 40 * (1 - u)); return [r, g, b]; }
 
   /* ═══ calcoli ═══════════════════════════════════════════════════════════ */
   /* un passo esplicito; bordi: 'fisso' (Dirichlet) o 'isolato' (Neumann, derivata nulla) */
