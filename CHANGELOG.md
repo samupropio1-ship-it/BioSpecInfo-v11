@@ -18,7 +18,8 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Bravais e Miller in una scheda sola: i piani e la distanza d valgono ora per tutti e quattordici i reticoli, anche obliqui.
 
 ### 🧠 Maestri
-- Bohr con la nebbia dell'orbitale più rotondo attorno all'orbita, Leavitt con l'eco di luce nella polvere, Mayor e Feynman ridisegnati (`bsi-vive-maestri3d-g.js`).
+- Bohr con la nebbia dell'orbitale più rotondo attorno all'orbita, Leavitt con l'eco di luce nella polvere, Mayor e Feynman ridisegnati, Pauli con gli orbitali di vetro al posto delle caselle, Krebs con le molecole degli otto intermedi (forme RDKit, MMFF94), Eulero con le ombre che fanno seno e coseno, Hubble con le galassie su più piani (`bsi-vive-maestri3d-g.js`).
+- Corretto: nel primo giro di Krebs i carboni marcati restavano da un lato anche dopo il succinato, che invece è simmetrico; ora la marcatura si divide a metà, come già faceva il conto.
 
 ### 🧹 Doppioni
 - «N corpi» e la mappa dei punti di Lagrange sono confluiti nel pozzo; «Indici di Miller» nei reticoli.
