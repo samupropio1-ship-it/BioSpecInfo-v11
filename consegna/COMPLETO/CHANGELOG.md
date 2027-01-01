@@ -7,7 +7,17 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v369] — in lavorazione
+## [bsi-v370] — in lavorazione
+
+### 🔬 Gravitazione dal vero
+- **Tre soli che danzano** (`bsi-corpi-orbite.js`): cinque orbite periodiche pubblicate, affinate finché si chiudono, e il problema 3‑4‑5 che finisce nel caos. Si può spostare una stella e vedere quando la danza si rompe.
+- **La fionda di Giove**: l'iperbole attorno a Giove vista da lontano o a bordo, con velocità prima e dopo rispetto al Sole. Alla distanza vera della Voyager 1 il conto dà da 12,1 a 23,4 km/s. La velocità d'arrivo è scelta da noi; la sonda è disegnata.
+
+### 🧹 Doppioni
+- Tolta la vecchia fionda in due dimensioni. «N corpi» tiene la stella doppia e i pianeti: le danze a tre stanno nella scena nuova.
+
+---
+## [bsi-v369] — 2027-01-01
 
 ### 🔬 Tre scene dal vero
 - **Due stelle che si toccano** (`bsi-corpi-roche.js`, Gravitazione): VFTS 352, Algol e una coppia da regolare. Forma dalle superfici di Roche, temperatura dalla gravità locale, filo di gas integrato da L1. I raggi di VFTS 352 escono 7,24 e 7,27 Soli contro 7,22 e 7,25 pubblicati.
