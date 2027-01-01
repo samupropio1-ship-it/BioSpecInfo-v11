@@ -250,34 +250,40 @@
   }
 
   /* ═══ 1. Eulero ═════════════════════════════════════════════════════════ */
-  function schedaEulero(div) {
-    var G = griglia(div), st = { s: 'dode' }, info = nota(G.pan), P, E;
-    F.scelta(G.pan, ['Poliedro', 'Polyhedron'], Object.keys(SOLIDI).map(function (k) { return [k, F.tt(SOLIDI[k][0])]; }), st.s, function (v) { st.s = v; calcola(); });
-    G.pan.appendChild(info);
-    var tab = F.el('table', { 'class': 'bsiFX-tab' }); G.pan.appendChild(tab);
+  function schedaEulero(pan) {
+    var st = { s: 'dode' }, info, P, E, cb = {};
+    F.scelta(pan, ['Poliedro', 'Polyhedron'], Object.keys(SOLIDI).map(function (k) { return [k, F.tt(SOLIDI[k][0])]; }), st.s, function (v) { st.s = v; calcola(); });
+    info = nota(pan);
+    var tab = F.el('table', { 'class': 'bsiFX-tab' }); pan.appendChild(tab);
     var righe = '<tr><th></th><th>V</th><th>S</th><th>F</th><th>χ</th><th>g</th></tr>';
     Object.keys(SOLIDI).forEach(function (k) { var e = eulero(SOLIDI[k][1]()); righe += '<tr><td>' + F.tt(SOLIDI[k][0]) + '</td><td>' + e.V + '</td><td>' + e.S + '</td><td>' + e.F + '</td><td>' + e.chi + '</td><td>' + e.g + '</td></tr>'; });
     tab.innerHTML = righe;
-    var cv = F.tela(G.dx, 0.85), V3 = vista3D(cv), ctl;
     function calcola() {
       P = SOLIDI[st.s][1](); E = eulero(P);
       info.innerHTML = 'V = <b class="bsiFX-num">' + E.V + '</b> · S = <b class="bsiFX-num">' + E.S + '</b> · F = <b class="bsiFX-num">' + E.F + '</b> → χ = V − S + F = <b class="bsiFX-num">' + E.chi + '</b>, ' + t('genere', 'genus') + ' g = ' + E.g + '<br>' +
         t('Facce: ', 'Faces: ') + Object.keys(E.lati).map(function (l) { return E.lati[l] + ' × ' + l + t(' lati', ' sides'); }).join(', ') + ' · ' + (E.chiusa ? t('ogni spigolo sta in due facce (superficie chiusa)', 'every edge lies in two faces (closed surface)') : t('superficie con bordo', 'surface with boundary')) + '<br>' +
         t('I conteggi vengono dalle liste di vertici e facce, non da una tabella: le facce dei solidi convessi sono i piani d’appoggio trovati fra tutte le terne di vertici, gli spigoli le coppie consecutive distinte. χ è un invariante topologico: per ogni poliedro deformabile in una sfera vale 2 (Eulero, 1758); la cornice ha un buco e χ = 0 = 2 − 2g con g = 1, come il toro. Trascina per ruotare.', 'The counts come from the vertex and face lists, not from a table: the faces of convex solids are the supporting planes found among all vertex triples, the edges are the distinct consecutive pairs. χ is a topological invariant: for every polyhedron deformable into a sphere it equals 2 (Euler, 1758); the frame has a hole and χ = 0 = 2 − 2g with g = 1, like the torus. Drag to rotate.');
+      if (cb.nuovo) cb.nuovo();
     }
     calcola();
-    ctl = F.anima(cv, function (dt) {
-      V3.avanza(dt);
-      var D = F.pennello(cv), q = D.q, W = D.W, H = D.H, sc = Math.min(W, H) / 5, pr = P.V.map(function (p) { return V3.proietta(p, W, H, sc); });
-      var zs = pr.map(function (p) { return p[2]; }), zmin = Math.min.apply(null, zs), zmax = Math.max.apply(null, zs);
-      E.spigoli.slice().sort(function (a, b) { return (pr[b[0]][2] + pr[b[1]][2]) - (pr[a[0]][2] + pr[a[1]][2]); }).forEach(function (e) {
-        var z = ((pr[e[0]][2] + pr[e[1]][2]) / 2 - zmin) / (zmax - zmin || 1); q.strokeStyle = 'rgba(94,234,212,' + (1 - 0.75 * z).toFixed(2) + ')'; q.lineWidth = 2.6 - 1.6 * z;
-        q.beginPath(); q.moveTo(pr[e[0]][0], pr[e[0]][1]); q.lineTo(pr[e[1]][0], pr[e[1]][1]); q.stroke();
-      });
-      pr.forEach(function (p) { var z = (p[2] - zmin) / (zmax - zmin || 1); q.fillStyle = 'rgba(255,196,90,' + (1 - 0.7 * z).toFixed(2) + ')'; q.beginPath(); q.arc(p[0], p[1], 4 - 2 * z, 0, 2 * Math.PI); q.fill(); });
-      q.lineWidth = 1; q.fillStyle = '#e6fffb'; q.font = '12px system-ui'; q.fillText('χ = ' + E.V + ' − ' + E.S + ' + ' + E.F + ' = ' + E.chi, 10, 18);
-      cv.setAttribute('aria-label', t('poliedro in fil di ferro: ', 'wireframe polyhedron: ') + F.tt(SOLIDI[st.s][0]));
-    });
+    return {
+      etichetta: ['Poliedro di vetro con gli spigoli di ottone', 'Glass polyhedron with brass edges'],
+      tre: function (S, T) {
+        var gr = new T.Group(), TINTE = { 3: 0x2fd6c0, 4: 0x4f9dff, 5: 0xffb03a, 6: 0xff6f61 }; S.aggiungi(gr);
+        cb.nuovo = function () {
+          while (gr.children.length) { var o = gr.children.pop(); o.geometry.dispose(); o.material.dispose(); }
+          var rm = 0, V; P.V.forEach(function (v) { rm = Math.max(rm, Math.hypot(v[0], v[1], v[2])); }); V = P.V.map(function (v) { return new T.Vector3(v[0], v[1], v[2]).multiplyScalar(2.4 / rm); });
+          P.F.forEach(function (f) {
+            var g = new T.BufferGeometry(), a = []; for (var i = 1; i + 1 < f.length; i++) [0, i, i + 1].forEach(function (k) { var v = V[f[k]]; a.push(v.x, v.y, v.z); }); g.setAttribute('position', new T.Float32BufferAttribute(a, 3)); g.computeVertexNormals();
+            gr.add(new T.Mesh(g, new T.MeshPhysicalMaterial({ color: TINTE[f.length] || 0xb48cff, metalness: 0, roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.34, side: T.DoubleSide, depthWrite: false })));
+          });
+          E.spigoli.forEach(function (e) { var a = V[e[0]], b = V[e[1]], d = b.clone().sub(a), m = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, d.length(), 14), new T.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.22 })); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); gr.add(m); });
+          V.forEach(function (v) { var m = new T.Mesh(new T.SphereGeometry(0.105, 22, 16), new T.MeshStandardMaterial({ color: 0xe8edf3, metalness: 1, roughness: 0.14 })); m.position.copy(v); gr.add(m); });
+          S.didascalia.textContent = 'χ = ' + E.V + ' − ' + E.S + ' + ' + E.F + ' = ' + E.chi; S.sporca = true; S.avvia();
+        };
+        cb.nuovo(); S.inquadra(8.2, -1.1, 1.15); S.gira = true;
+      }
+    };
   }
 
   /* ═══ 2. superfici ══════════════════════════════════════════════════════ */
@@ -368,12 +374,11 @@
 
   /* ═══ 4. nodi ═══════════════════════════════════════════════════════════ */
   var COLFOX = ['#ff8a80', '#5eead4', '#6bcfff', '#ffd24a', '#c9b9ff', '#ffc45a', '#a8e07a'];
-  function schedaNodi(div) {
-    var G = griglia(div), st = { k: 'trifoglio', p: 3 }, info = nota(G.pan), D, L, k = 0;
-    F.scelta(G.pan, ['Nodo', 'Knot'], Object.keys(NODI).map(function (c) { return [c, F.tt(NODI[c][0])]; }), st.k, function (v) { st.k = v; calcola(); });
-    F.scelta(G.pan, ['Colorazioni modulo p', 'Colourings modulo p'], [['3', 'p = 3'], ['5', 'p = 5'], ['7', 'p = 7']], '3', function (v) { st.p = +v; calcola(); });
-    G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.85), ctl;
+  function schedaNodi(pan) {
+    var st = { k: 'trifoglio', p: 3 }, info, D, L, k = 0, cb = {};
+    F.scelta(pan, ['Nodo', 'Knot'], Object.keys(NODI).map(function (c) { return [c, F.tt(NODI[c][0])]; }), st.k, function (v) { st.k = v; calcola(); });
+    F.scelta(pan, ['Colorazioni modulo p', 'Colourings modulo p'], [['3', 'p = 3'], ['5', 'p = 5'], ['7', 'p = 7']], '3', function (v) { st.p = +v; calcola(); });
+    info = nota(pan);
     function calcola() {
       D = diagramma(st.k); L = elencoColorazioni(D, st.p) || []; k = 0;
       var N = colorazioni(D, st.p), det = determinante(D), nb = L.filter(function (c) { return c.some(function (x) { return x !== c[0]; }); }).length;
@@ -381,23 +386,29 @@
         t('Colorazioni di Fox mod ', 'Fox colourings mod ') + st.p + ': <b class="bsiFX-num">' + N + '</b> (' + t('di cui costanti ', 'of which constant ') + st.p + ', ' + t('non banali ', 'non-trivial ') + nb + ') → ' + (N > st.p ? '<span class="bsiFX-ok">' + t('il nodo non è banale', 'the knot is not trivial') + '</span>' : t('il test non distingue questo nodo dal banale', 'the test does not tell this knot from the unknot')) + '<br>' +
         (st.k === 'riccio' ? t('Un incrocio, ma il nodo è banale: il ricciolo si scioglie con la mossa di Reidemeister I. Il numero di incroci di un nodo è il minimo su tutti i diagrammi: qui 0. ', 'One crossing, but the knot is trivial: the kink undoes by a Reidemeister I move. The crossing number of a knot is the minimum over all diagrams: here 0. ') : st.k === 'trifoglio' ? t('Il trifoglio ha numero di incroci 3, il minimo per un nodo non banale. ', 'The trefoil has crossing number 3, the least for a non-trivial knot. ') : st.k === 'otto' ? t('Il nodo a otto ha 4 incroci e determinante 5: non è tricolorabile ma è 5-colorabile, quindi non è banale. ', 'The figure-eight has 4 crossings and determinant 5: not 3-colourable but 5-colourable, hence non-trivial. ') : st.k === 'cinque' ? t('Il nodo torico (2,5) gira 5 volte attorno al toro mentre fa 2 giri: 5 incroci, determinante 5. ', 'The (2,5) torus knot winds 5 times around the torus while going round twice: 5 crossings, determinant 5. ') : '') +
         t('Regola di Fox: si colora ogni arco con un elemento di Z_p, e a ogni incrocio 2·(sopra) ≡ (sotto₁) + (sotto₂). Il numero di colorazioni non cambia con le mosse di Reidemeister, quindi è un invariante del nodo; è p^(dimensione del nucleo) e supera p esattamente quando p divide il determinante. Per p = 3 la regola dice che a ogni incrocio i tre colori sono tutti uguali o tutti diversi; il nodo è tricolorabile se si riesce a usarne più di uno.', 'Fox’s rule: colour every arc with an element of Z_p, and at every crossing 2·(over) ≡ (under₁) + (under₂). The number of colourings does not change under Reidemeister moves, so it is a knot invariant; it is p^(kernel dimension) and exceeds p exactly when p divides the determinant. For p = 3 the rule says that at each crossing the three colours are all equal or all different; the knot is 3-colourable if more than one colour can be used.');
-      if (ctl) ctl.sveglia();
+      if (cb.nuovo) cb.nuovo();
     }
     calcola();
-    ctl = F.anima(cv, function (dt) {
-      k += dt;
-      var Dp = F.pennello(cv), q = Dp.q, W = Dp.W, H = Dp.H, P = D.P, M = D.M, xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
-      P.forEach(function (p) { xmin = Math.min(xmin, p[0]); xmax = Math.max(xmax, p[0]); ymin = Math.min(ymin, p[1]); ymax = Math.max(ymax, p[1]); });
-      var sc = Math.min((W - 40) / (xmax - xmin), (H - 50) / (ymax - ymin)), X = function (x) { return W / 2 + (x - (xmin + xmax) / 2) * sc; }, Y = function (y) { return H / 2 + 8 - (y - (ymin + ymax) / 2) * sc; };
-      var nb = L.filter(function (c) { return c.some(function (x) { return x !== c[0]; }); }), col = nb.length ? nb[Math.floor(k / 1.5) % nb.length] : (L[Math.floor(k / 1.5) % Math.max(1, L.length)] || [0]);
-      function tratto(i0, i1, larg, colore) { q.strokeStyle = colore; q.lineWidth = larg; q.lineCap = 'round'; q.beginPath(); for (var i = i0; i <= i1; i++) { var p = P[((i % M) + M) % M]; if (i === i0) q.moveTo(X(p[0]), Y(p[1])); else q.lineTo(X(p[0]), Y(p[1])); } q.stroke(); }
-      for (var i = 0; i < M; i++) tratto(i, i + 1, 4, COLFOX[col[D.arco(i + 0.5)] % COLFOX.length]);
-      /* sopra gli incroci: il filo che passa sopra si ridisegna su una fascia del colore di fondo */
-      D.incroci.forEach(function (x) { var c0 = Math.floor(x.sopra); tratto(c0 - 6, c0 + 7, 11, '#081522'); for (var j = c0 - 6; j < c0 + 7; j++) tratto(j, j + 1, 4, COLFOX[col[D.arco(((j + 0.5) % M + M) % M)] % COLFOX.length]); });
-      q.lineWidth = 1; q.lineCap = 'butt'; q.fillStyle = '#e6fffb'; q.font = '12px system-ui';
-      q.fillText((nb.length ? t('colorazione non banale ', 'non-trivial colouring ') + (Math.floor(k / 1.5) % nb.length + 1) + '/' + nb.length : t('solo colorazioni costanti', 'constant colourings only')) + ' (mod ' + st.p + ')', 10, 18);
-      cv.setAttribute('aria-label', t('diagramma del nodo con colorazione di Fox: ', 'knot diagram with Fox colouring: ') + F.tt(NODI[st.k][0]));
-    });
+    nota(pan).innerHTML = '<i>' + t('Visto dall’alto è il diagramma: i colori cambiano dove la corda passa sotto. Lo spessore della corda è scelto per vedere bene gli incroci.', 'Seen from above it is the diagram: colours change where the rope passes under. The rope thickness is chosen to show the crossings clearly.') + '</i>';
+    return {
+      etichetta: ['Un nodo di corda con gli archi colorati', 'A rope knot with coloured arcs'],
+      tre: function (S, T) {
+        /* la trama della corda: tre trefoli avvolti, come rilievo che si ripete */
+        var cn = globale.document.createElement('canvas'); cn.width = 96; cn.height = 96; var q = cn.getContext('2d'), im = q.createImageData(96, 96); for (var y = 0; y < 96; y++) for (var x = 0; x < 96; x++) { var f = ((x / 96 + y / 96 * 3) % 1 + 1) % 1, h = Math.sqrt(Math.max(0, 1 - Math.pow(2 * f - 1, 2))), fi = 0.5 + 0.5 * Math.sin((x / 96 * 2 - y / 96 * 3) * 2 * Math.PI * 4), v = Math.round(255 * Math.min(1, 0.12 + 0.72 * h + 0.16 * fi * h)), o = 4 * (y * 96 + x); im.data[o] = im.data[o + 1] = im.data[o + 2] = v; im.data[o + 3] = 255; } q.putImageData(im, 0, 0);
+        var gr = new T.Group(), tx = new T.CanvasTexture(cn), pezzi = [], ultimo = -1; tx.wrapS = tx.wrapT = T.RepeatWrapping; if (S.ren.capabilities.getMaxAnisotropy) tx.anisotropy = Math.min(8, S.ren.capabilities.getMaxAnisotropy()); S.aggiungi(gr); globale.BSICinema.pausa(S);
+        function colora() { var nb = L.filter(function (c) { return c.some(function (x) { return x !== c[0]; }); }), i = Math.floor(k / 2.2), c = nb.length ? nb[i % nb.length] : (L[i % Math.max(1, L.length)] || [0]); ultimo = i; pezzi.forEach(function (m) { m.material.color.set(COLFOX[c[m._arco] % COLFOX.length]); }); S.sporca = true; }
+        cb.nuovo = function () {
+          while (gr.children.length) { var o = gr.children.pop(); o.geometry.dispose(); o.material.dispose(); } pezzi = [];
+          var M = D.M, f = NODI[st.k][1], rm = 0, i, V = [], R = 0.27; for (i = 0; i < M; i++) { var p = f(2 * Math.PI * i / M); rm = Math.max(rm, Math.hypot(p[0], p[1])); V.push(p); } var sc = 3 / rm, zz = st.k === 'banale' ? 0 : 0.62; V = V.map(function (p) { return new T.Vector3(p[0] * sc, p[1] * sc, p[2] * zz); });
+          /* un tubo per ogni tratto dello stesso arco: la trama continua da uno all'altro */
+          var ini = 0, a0; for (i = 1; i <= M; i++) if (D.arco(i - 0.5) !== D.arco(i % M + 0.5)) { ini = i % M; break; }
+          for (var fatto = 0, i0 = ini; fatto < M;) { a0 = D.arco(i0 % M + 0.5); var n = 1; while (fatto + n < M && D.arco((i0 + n) % M + 0.5) === a0) n++; var pt = []; for (i = 0; i <= n; i++) pt.push(V[(i0 + i) % M]); var passo = Math.max(1, Math.floor(n / 90)), r = pt.filter(function (_, j) { return j % passo === 0 || j === n; }), cu = new T.CatmullRomCurve3(r), lu = cu.getLength(), g = new T.TubeGeometry(cu, Math.max(12, Math.round(lu * 16)), R, 20), uv = g.attributes.uv; for (i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * lu / (2 * Math.PI * R) * 0.9); var m = new T.Mesh(g, new T.MeshStandardMaterial({ map: tx, bumpMap: tx, bumpScale: 0.06, roughness: 0.82, metalness: 0 })); m._arco = a0; gr.add(m); pezzi.push(m); fatto += n; i0 += n; }
+          colora(); S.avvia();
+        };
+        cb.nuovo(); S.inquadra(9.2, -1.45, 0.62);
+        S.ogniFotogramma(function (dt) { if (S.fermo) return false; k += Math.min(0.05, dt || 0); if (Math.floor(k / 2.2) !== ultimo) colora(); gr.rotation.x = 0.10 * Math.sin(k * 0.5); gr.rotation.y = 0.14 * Math.sin(k * 0.37); return true; });
+      }
+    };
   }
 
   /* ═══ 5. superfici in 3D: triangolazione e normale trasportata (v238) ════
@@ -525,10 +536,10 @@
     titolo: ['🍩 Topologia e superfici', '🍩 Topology and surfaces'],
     sotto: ['Ciò che non cambia deformando: la caratteristica di Eulero dei poliedri, l’orientabilità di sfera, toro, nastro di Möbius e bottiglia di Klein, i poligoni fondamentali e la classificazione delle superfici, i nodi e le colorazioni di Fox.', 'What does not change under deformation: the Euler characteristic of polyhedra, the orientability of sphere, torus, Möbius strip and Klein bottle, fundamental polygons and the classification of surfaces, knots and Fox colourings.'],
     schede: [
-      { nome: ['🧊 V − S + F', '🧊 V − E + F'], costruisci: schedaEulero },
+      { nome: ['🧊 V − S + F', '🧊 V − E + F'], costruisci: function (div) { globale.BSICinema.scheda(schedaEulero, 0.85)(div); } },
       { nome: ['🎀 Superfici', '🎀 Surfaces'], costruisci: schedaSuperfici },
       { nome: ['🔲 Poligoni fondamentali', '🔲 Fundamental polygons'], costruisci: schedaPoligoni },
-      { nome: ['🪢 Nodi', '🪢 Knots'], costruisci: schedaNodi },
+      { nome: ['🪢 Nodi', '🪢 Knots'], costruisci: function (div) { globale.BSICinema.scheda(schedaNodi, 0.85)(div); } },
       { nome: ['🧊 Superfici in 3D: χ e orientabilità', '🧊 Surfaces in 3D: χ and orientability'], costruisci: scheda3d(schedaSuperfici3D, ['Superficie in 3D con triangolazione, caratteristica di Eulero e normale trasportata', '3D surface with triangulation, Euler characteristic and transported normal']) }
     ]
   });

@@ -122,13 +122,14 @@
 
   /* ═══ 3. distillazione semplice (Rayleigh) ══════════════════════════════ */
   function schedaRayleigh(div) {
-    var G = griglia(div), st = { s: 'bt', xF: 0.5 }, info = nota(G.pan);
+    var G = griglia(div), st = { s: 'bt', xF: 0.5 }, info = nota(G.pan), cv, xw = [], xd = [], u = 0, cb = {};
     F.scelta(G.pan, ['Miscela', 'Mixture'], Object.keys(SISTEMI).map(function (k) { return [k, F.tt(SISTEMI[k].nome)]; }), st.s, function (v) { st.s = v; disegna(); });
     F.cursore(G.pan, ['composizione iniziale x_F', 'initial composition x_F'], 0.1, 0.9, 0.01, st.xF, function (v) { st.xF = v; disegna(); }, function (v) { return v.toFixed(2); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.6);
+    nota(G.pan).innerHTML = '<i>' + t('Il livello nel pallone e quello raccolto seguono la frazione distillata. Il colore segue la composizione ed è convenzionale: corallo il meno volatile, verde acqua il più volatile (i liquidi veri sono incolori). Il vapore e l’acqua di raffreddamento non sono disegnati.', 'The levels in the flask and in the receiver follow the distilled fraction. Colour follows composition and is conventional: coral for the less volatile, teal for the more volatile (the real liquids are colourless). Vapour and cooling water are not drawn.') + '</i>';
+    cv = F.tela(G.dx, 0.6);
     function disegna() {
-      var S = SISTEMI[st.s], fr = [], xw = [], xd = [];
+      var S = SISTEMI[st.s], fr = []; xw = []; xd = [];
       /* dx/d(ln W) = y − x, integrata a passi uguali di frazione distillata (Runge-Kutta): vale anche vicino e oltre l'azeotropo */
       var x = st.xF, der = function (u) { return yEq(S, u) - u; };
       for (var i = 0; i <= 97; i++) {
@@ -138,7 +139,15 @@
       F.grafico(cv, { serie: [{ x: fr, y: xw, col: '#ff8a80', larg: 2.2, etich: ['residuo nel pallone', 'residue in the flask'] }, { x: fr, y: xd, col: '#5eead4', larg: 2.2, etich: ['distillato raccolto (media)', 'collected distillate (average)'] }], xl: ['frazione distillata (%)', 'fraction distilled (%)'], yl: ['frazione molare del più volatile', 'mole fraction of the more volatile'], ymin: 0, ymax: 1, legenda: [{ col: '#ff8a80', etich: ['residuo', 'residue'] }, { col: '#5eead4', etich: ['distillato', 'distillate'] }] });
       var k = fr.findIndex(function (v) { return v >= 50; });
       info.innerHTML = 'ln(W/F) = −∫ dx/(y − x) ' + t('(equazione di Rayleigh)', '(Rayleigh equation)') + '<br>' + t('Distillando metà della miscela il distillato contiene ', 'Distilling half of the mixture the distillate contains ') + '<b class="bsiFX-num">' + fmt((k >= 0 ? xd[k] : xd[xd.length - 1]) * 100) + ' %</b> ' + t('del più volatile, il residuo ', 'of the more volatile, the residue ') + fmt((k >= 0 ? xw[k] : xw[xw.length - 1]) * 100) + ' %.<br>' + t('Una sola distillazione separa poco: una colonna equivale a molte distillazioni in serie (i piatti di McCabe-Thiele).', 'A single distillation separates little: a column is equivalent to many distillations in series (the McCabe-Thiele stages).');
+      if (cb.nuovo) cb.nuovo();
     }
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      /* quota del liquido in una sfera di raggio R dal volume (frazione della sfera): bisezione su (3h² − h³)/4 */
+      function quota(f) { var a = 0, b = 2; for (var i = 0; i < 24; i++) { var h = (a + b) / 2; if ((3 * h * h - h * h * h) / 4 < f) a = h; else b = h; } return a; }
+      var P = globale.BSICinema.banco(S, T, 'distilla', function (dt) { if (S.fermo) return false; dt = Math.min(0.05, dt || 0); P.U.uT.value += dt; u += dt * 5; if (u > 103) u = 0; posa(); return true; }); globale.BSICinema.pausa(S);
+      function posa() { var v = Math.min(97, u), i = Math.floor(v), f = v / 100; P.U.uA.value = quota(0.55 * (1 - f)); P.U.uB.value = f > 0.002 ? quota(0.55 * f * 2.25) : 0; P.U.uC.value = xw[i]; P.U.uD.value = xd[i]; S.didascalia.textContent = t('distillato ', 'distilled ') + v.toFixed(0) + ' % · ' + t('pallone x = ', 'flask x = ') + xw[i].toFixed(2) + ' · ' + t('raccolto x = ', 'receiver x = ') + xd[i].toFixed(2); }
+      cb.nuovo = function () { posa(); P.Q.cambia(); }; cb.nuovo(); S.vista.bersaglio.set(-0.1, 0, 2.6); S.inquadra(10.2, -1.50, 1.36);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 
