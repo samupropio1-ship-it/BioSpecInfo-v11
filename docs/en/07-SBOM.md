@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v372` |
-| Commit | `e6b2bc4ba2204ce9af97334c084019bd9e6bee49` |
-| Generated (UTC) | `2027-01-01T18:57:15.480Z` |
+| Commit | `360340526d0a8aca30a156ac132d77168ffa8aea` |
+| Generated (UTC) | `2027-01-01T21:12:23.801Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -92,7 +92,7 @@ availability.
 
 | File | Size | Role |
 |---|---:|---|
-| `index.html` | 4795 kB | Main application: interface, teaching sections, chemical data. |
+| `index.html` | 4796 kB | Main application: interface, teaching sections, chemical data. |
 | `models/vere/lipidi-lievi.bin` | 31 kB | Membrane lipids, light version. |
 | `models/vere/lipidi.bin` | 109 kB | Computer-built membrane lipids. |
 | `models/vere/mitocondrio.bin` | 1550 kB | Computer-built mitochondrion (a model, not a measurement). |
@@ -414,7 +414,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `9409c2691474192dc70ec0f31f9275d0c763b46db055df22b54d995fdfae105f` |
+| `index.html` | `923376a4b98db96911898b4065e45ba6dec7bdd5a33ae4d4d2d50789f520ae25` |
 | `models/vere/lipidi-lievi.bin` | `2c5f5b64d4b1e2bfe73191fb69f3602dbea5b858b46f219c45ef04ae25d3dc5d` |
 | `models/vere/lipidi.bin` | `a3b4671601707c0b0f613c293390c51aef343395f81c1de85b61b0275593a43c` |
 | `models/vere/mitocondrio.bin` | `911948feaf14a4a2cbcacf09bb36367c1288171cafda91f674d866d09302a6bd` |
@@ -786,4 +786,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2027-01-01T18:57:15.480Z._
+_Generated on 2027-01-01T21:12:23.801Z._
