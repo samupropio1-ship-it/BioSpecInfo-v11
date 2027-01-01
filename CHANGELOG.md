@@ -7,7 +7,24 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v370] — in lavorazione
+## [bsi-v371] — in lavorazione
+
+### 🕳️ Il pozzo della gravità
+- Il potenziale è un telo teso in un cerchio (`bsi-cinema-pozzo.js`): quattro casi, cioè una stella con un pianeta lanciato da noi, due stelle, tre pianeti, due masse con i punti di Lagrange e gli asteroidi troiani. Dentro le stelle si usa il potenziale di una sfera piena. Velocità in km/s e anni per una stella come il Sole.
+- Le stelle sono ingrandite, quindi i pozzi sono meno profondi del vero: la scheda lo dice.
+
+### 🧊 Cristalli
+- Le celle (`bsi-cinema-cella.js`) si possono tagliare ai bordi: restano ottavi, mezzi e interi, e la scheda li somma. I piani di Miller sono lastre di vetro che lasciano una riga sugli atomi.
+- Bravais e Miller in una scheda sola: i piani e la distanza d valgono ora per tutti e quattordici i reticoli, anche obliqui.
+
+### 🧠 Maestri
+- Bohr con la nebbia dell'orbitale più rotondo attorno all'orbita, Leavitt con l'eco di luce nella polvere, Mayor e Feynman ridisegnati (`bsi-vive-maestri3d-g.js`).
+
+### 🧹 Doppioni
+- «N corpi» e la mappa dei punti di Lagrange sono confluiti nel pozzo; «Indici di Miller» nei reticoli.
+
+---
+## [bsi-v370] — 2027-01-01
 
 ### 🔬 Gravitazione dal vero
 - **Tre soli che danzano** (`bsi-corpi-orbite.js`): cinque orbite periodiche pubblicate, affinate finché si chiudono, e il problema 3‑4‑5 che finisce nel caos. Si può spostare una stella e vedere quando la danza si rompe.

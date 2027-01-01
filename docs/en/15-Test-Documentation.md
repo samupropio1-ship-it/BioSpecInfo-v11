@@ -268,7 +268,7 @@ value the script prints:
 | 🎯 Mechanics in motion · 🌬️ 3D launch with wind | `verifica-sfismecc-3d` | 7 | in vacuum R = v₀² sin 2θ/g = 91.774 m even with 15 m/s of wind; terminal speed √(g/k) = 22.145 m/s (measured 22.1435) |
 | ⚡ Electromagnetism in motion · 🌀 3D fields and Lorentz | `verifica-sfisem-3d` | 8 | Larmor radius mv⊥/qB = 0.61538 (measured 0.61539); E×B drift = (0, −0.5) the same for q = +1 and q = −1 |
 | 〰️ Waves and optics · 🌊 3D ripple tank | `verifica-sfisonde-3d` | 6 | d = 3λ gives 6 nodal lines, d = 0.4λ none; far minima at arcsin((m + ½)λ/d) within 2.1·10⁻⁵ rad |
-| 🪐 Gravitation · 🕳️ 3D potential well | `verifica-sfisgrav-3d` | 8 | \|∇U\| at the five Lagrange points 1.1·10⁻¹⁵; measured period 7.2779 = 2π a^(3/2) |
+| 🪐 Gravitation · 🕳️ The gravity well | `verifica-sfisgrav-3d` | 8 | \|∇U\| at the five Lagrange points 1.1·10⁻¹⁵; measured period 7.2779 = 2π a^(3/2) |
 | ⏱️ Special relativity · 🔦 3D light cone | `verifica-sfisrel-3d` | 6 | invariant interval in (x, y, ct) within 2.7·10⁻¹³; boost composition Λ(β₂)Λ(β₁) = Λ((β₁ + β₂)/(1 + β₁β₂)) within 5.3·10⁻¹⁵ |
 | 🌊 Fluids · 🌀 3D flow past an obstacle | `verifica-sfisfluidi-3d` | 7 | sphere: v = 1.5U and C_p = −1.25; cylinder: v = 2U and C_p = −3; lift −ρUΓ = −5988 N/m |
 | 🔥 Thermodynamics in motion · 🗻 3D p-V-T surface | `verifica-sfistermo-3d` | 8 | van der Waals critical point: p = 1, ∂p/∂V and ∂²p/∂V² zero; at T = 0.9 p_sat 0.6470, V_l 0.6034, V_g 2.3488 |

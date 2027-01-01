@@ -162,6 +162,7 @@ var PRECACHE = [
   './bsi-vive-maestri3d-d.js',
   './bsi-vive-maestri3d-e.js',
   './bsi-vive-maestri3d-f.js',
+  './bsi-vive-maestri3d-g.js',
   './bsi-regia.js',
   './bsi-vive-schemi3d.js',
   './bsi-fonti.js',

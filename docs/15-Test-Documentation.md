@@ -281,7 +281,7 @@ con il valore che lo script stampa:
 | 🎯 Meccanica in movimento · 🌬️ Lancio 3D con vento | `verifica-sfismecc-3d` | 7 | nel vuoto R = v₀² sin 2θ/g = 91,774 m anche con 15 m/s di vento; velocità limite √(g/k) = 22,145 m/s (misurata 22,1435) |
 | ⚡ Elettromagnetismo in movimento · 🌀 Campi 3D e Lorentz | `verifica-sfisem-3d` | 8 | raggio di Larmor mv⊥/qB = 0,61538 (misurato 0,61539); deriva E×B = (0; −0,5) uguale per q = +1 e q = −1 |
 | 〰️ Onde e ottica · 🌊 Ondoscopio 3D | `verifica-sfisonde-3d` | 6 | d = 3λ dà 6 linee nodali, d = 0,4λ nessuna; minimi lontani in arcsin((m + ½)λ/d) entro 2,1·10⁻⁵ rad |
-| 🪐 Gravitazione · 🕳️ Pozzo di potenziale 3D | `verifica-sfisgrav-3d` | 8 | \|∇U\| nei cinque punti di Lagrange 1,1·10⁻¹⁵; periodo misurato 7,2779 = 2π a^(3/2) |
+| 🪐 Gravitazione · 🕳️ Il pozzo della gravità | `verifica-sfisgrav-3d` | 8 | \|∇U\| nei cinque punti di Lagrange 1,1·10⁻¹⁵; periodo misurato 7,2779 = 2π a^(3/2) |
 | ⏱️ Relatività ristretta · 🔦 Cono di luce 3D | `verifica-sfisrel-3d` | 6 | intervallo invariante in (x, y, ct) entro 2,7·10⁻¹³; composizione delle spinte Λ(β₂)Λ(β₁) = Λ((β₁ + β₂)/(1 + β₁β₂)) entro 5,3·10⁻¹⁵ |
 | 🌊 Fluidi · 🌀 Flusso attorno a un ostacolo 3D | `verifica-sfisfluidi-3d` | 7 | sfera: v = 1,5U e C_p = −1,25; cilindro: v = 2U e C_p = −3; portanza −ρUΓ = −5988 N/m |
 | 🔥 Termodinamica in movimento · 🗻 Superficie p-V-T 3D | `verifica-sfistermo-3d` | 8 | punto critico di van der Waals: p = 1, ∂p/∂V e ∂²p/∂V² nulli; a T = 0,9 p_sat 0,6470, V_l 0,6034, V_g 2,3488 |

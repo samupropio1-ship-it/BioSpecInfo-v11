@@ -301,7 +301,7 @@
     if (h || k || l) for (var n = Math.min(0, h) + Math.min(0, k) + Math.min(0, l); n <= Math.max(0, h) + Math.max(0, k) + Math.max(0, l); n++) { var poly = tagliaPiano(G, n, H); if (poly.length >= 3 && areaPoligono(poly) > 1e-6) P.push(n); }
     return { G: G, d: 1 / Math.hypot(G[0], G[1], G[2]), facce: H, piani: P, vol: vol };
   }
-  F.calcolo.cristalli.pianiObliqui = pianiObliqui;
+  F.calcolo.cristalli.pianiObliqui = pianiObliqui; F.calcolo.cristalli.pezziAtomi = pezziAtomi; F.calcolo.cristalli.vettori = vettori;
   function schedaReticoli(pan) {
     var st = { i: 2, a: 5.64, b: 1, c: 1, h: 1, k: 1, l: 1, piani: true }, cb = {}, cur = {};
     F.scelta(pan, ['Reticolo', 'Lattice'], BRAVAIS.map(function (L, i) { return [String(i), t(L.s[0], L.s[1]) + ' ' + L.c]; }), '2', function (v) { st.i = +v; var L = BRAVAIS[st.i]; st.b = L.b; st.c = L.c2; ['b', 'c'].forEach(function (q) { cur[q].value = st[q]; cur[q].dispatchEvent(new Event('input')); }); ridisegna(); });
