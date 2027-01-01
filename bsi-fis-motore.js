@@ -82,8 +82,10 @@
     var bil = F.el('div', { 'class': 'bsiFX-nota' }); pan.appendChild(bil);
     var tela = F.el('canvas', { role: 'img', 'aria-label': t('Spaccato del motore: cilindro, pistone, biella e manovella, con i flussi di calore e lavoro', 'Engine cutaway: cylinder, piston, connecting rod and crank, with heat and work flows'), style: 'width:100%;display:block;border-radius:12px;background:#06111d' });
     dx.appendChild(tela);
+    var cb = {};
     var M = motore(p);
     function disegna() {
+      if (cb.posa) cb.posa();
       var W = Math.max(300, dx.clientWidth || 600), H = Math.round(Math.min(560, Math.max(380, W * 0.78))), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1));
       tela.style.height = H + 'px'; if (tela.width !== W * dpr || tela.height !== H * dpr) { tela.width = W * dpr; tela.height = H * dpr; }
       var q = tela.getContext('2d'); q.setTransform(dpr, 0, 0, dpr, 0, 0); q.clearRect(0, 0, W, H);
@@ -166,6 +168,12 @@
       if (ora && prec) theta += Math.min(0.05, Math.max(0, ora - prec) / 1000) * 2 * PI * 0.6;   /* 0,6 giri al secondo: rallentato di circa 80 volte a 3000 giri/min */
       prec = ora || 0; disegna(); globale.requestAnimationFrame(giro);
     }
+    pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: t('Alesaggio, corsa, biella e spazio in testa sono in proporzione; il colore del gas indica la temperatura, non è quello vero. Valvole e raffreddamento non sono disegnati. Sotto, lo schema con i nomi e i flussi di energia.', 'Bore, stroke, rod and clearance are to scale; the gas colour shows temperature, it is not the real colour. Valves and cooling are not drawn. Below, the diagram with names and energy flows.') }));
+    if (globale.BSICinema && globale.BSICinema.sopra) globale.BSICinema.sopra(dx, div, 0.95, function (S, T) {
+      var P = globale.BSICinema.banco(S, T, 'motore', function (dt) { P.U.uT.value += dt || 0; return corre; });
+      cb.posa = function () { var s = statoAngolo(theta, p, M), a = ((theta + PI) % (2 * PI) + 2 * PI) % (2 * PI), d = Math.min(a, 2 * PI - a); P.U.uA.value = a; P.U.uB.value = M.Vc / s.Ac / (p.alesaggio / 2); P.U.uC.value = Math.max(0, Math.min(1, (s.T - 280) / 2400)); P.U.uD.value = Math.max(0, 1 - d / 0.2); S.didascalia.textContent = (s.fase === 'compressione' ? t('compressione', 'compression') : t('espansione', 'expansion')) + ' · ' + num(s.p / 1e5, 1) + ' bar · ' + num(s.T, 0) + ' K'; if (!corre) P.Q.cambia(); };
+      cb.posa(); P.Q.cambia(); S.vista.bersaglio.set(0, 0, 4.1); S.inquadra(13.4, -1.30, 1.36);
+    });
     disegna(); F.alRidimensiona(disegna); if (corre) globale.requestAnimationFrame(giro);
   }
   F.schedeExtra = F.schedeExtra || {};

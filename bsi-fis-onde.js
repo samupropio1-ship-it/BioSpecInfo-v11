@@ -112,60 +112,46 @@
   }
 
   /* ═══ 2. ottica geometrica ══════════════════════════════════════════════ */
-  function schedaOttica(div) {
-    var G = griglia(div), st = { tipo: 'conv', f: 10, p: 25, h: 4 }, info;
-    var c = F.tela(G.dx, 0.55);
-    F.scelta(G.pan, ['Elemento', 'Element'], [['conv', t('Lente convergente', 'Converging lens')], ['div', t('Lente divergente', 'Diverging lens')], ['conc', t('Specchio concavo', 'Concave mirror')], ['cvx', t('Specchio convesso', 'Convex mirror')]], st.tipo, function (v) { st.tipo = v; disegna(); });
-    F.cursore(G.pan, ['|f| focale (cm)', '|f| focal length (cm)'], 3, 30, 0.5, st.f, function (v) { st.f = v; disegna(); });
-    F.cursore(G.pan, ['p distanza dell’oggetto (cm)', 'p object distance (cm)'], 1, 60, 0.5, st.p, function (v) { st.p = v; disegna(); });
-    F.cursore(G.pan, ['altezza dell’oggetto (cm)', 'object height (cm)'], 1, 8, 0.5, st.h, function (v) { st.h = v; disegna(); });
-    info = nota(G.pan);
+  function schedaOttica(pan) {
+    var st = { tipo: 'conv', f: 10, p: 25, h: 4 }, info, cb = {};
+    F.scelta(pan, ['Elemento', 'Element'], [['conv', t('Lente convergente', 'Converging lens')], ['div', t('Lente divergente', 'Diverging lens')], ['conc', t('Specchio concavo', 'Concave mirror')], ['cvx', t('Specchio convesso', 'Convex mirror')]], st.tipo, function (v) { st.tipo = v; disegna(); });
+    F.cursore(pan, ['|f| focale (cm)', '|f| focal length (cm)'], 3, 30, 0.5, st.f, function (v) { st.f = v; disegna(); });
+    F.cursore(pan, ['p distanza dell’oggetto (cm)', 'p object distance (cm)'], 1, 60, 0.5, st.p, function (v) { st.p = v; disegna(); });
+    F.cursore(pan, ['altezza dell’oggetto (cm)', 'object height (cm)'], 1, 8, 0.5, st.h, function (v) { st.h = v; disegna(); });
+    info = nota(pan);
+    nota(pan).innerHTML = '<i>' + t('Attraverso la lente e nello specchio si vede davvero: ogni raggio dell’occhio è deviato con la stessa legge, −r/f. Le altezze sono circa il doppio delle distanze, per vedere bene; i raggi colorati sono i tre principali, smorzati dove sono solo prolungamenti.', 'You really see through the lens and into the mirror: every eye ray is bent by the same law, −r/f. Heights are about twice the scale of distances, for clarity; the coloured beams are the three principal rays, dimmed where they are only extensions.') + '</i>';
     function disegna() {
       var specchio = st.tipo === 'conc' || st.tipo === 'cvx', f = (st.tipo === 'conv' || st.tipo === 'conc') ? st.f : -st.f, I = immagine(f, st.p);
-      var P = pennello(c), q = P.q, W = P.W, H = P.H, xs = 70, ox = specchio ? W * 0.72 : W * 0.5, sc = (specchio ? ox - 20 : W / 2 - 20) / xs, y0 = H / 2, ysc = H * 0.4 / 10;
-      /* in uno specchio l'oggetto e l'immagine reale stanno dallo stesso lato: si disegna la x «ripiegata» */
-      var Xo = function (d) { return ox - d * sc; }, Xi = function (d) { return specchio ? ox - d * sc : ox + d * sc; }, Y = function (y) { return y0 - y * ysc; };
-      q.strokeStyle = '#34465f'; q.lineWidth = 1; q.beginPath(); q.moveTo(0, y0); q.lineTo(W, y0); q.stroke();
-      /* fuochi */
-      q.fillStyle = '#ffd24a'; q.font = '11px system-ui'; q.textAlign = 'center';
-      [f, -f].forEach(function (ff, i) { var x = specchio ? (i ? null : ox - ff * sc) : ox + ff * sc; if (x === null) return; q.beginPath(); q.arc(x, y0, 3.5, 0, Math.PI * 2); q.fill(); q.fillText('F', x, y0 + 15); });
-      /* l'elemento */
-      q.strokeStyle = '#6bcfff'; q.lineWidth = 3; q.beginPath();
-      if (specchio) { var curv = st.tipo === 'conc' ? -1 : 1; for (var i = -40; i <= 40; i++) { var yy = i / 40 * H * 0.42, xx = ox + curv * yy * yy / (4 * 2 * st.f * sc) * 0.6; if (i === -40) q.moveTo(xx, y0 + yy); else q.lineTo(xx, y0 + yy); } q.stroke(); }
-      else { q.moveTo(ox, y0 - H * 0.42); q.lineTo(ox, y0 + H * 0.42); q.stroke(); var pun = st.tipo === 'conv' ? 1 : -1; [[-1, 1], [1, -1]].forEach(function (s) { var yy = y0 + s[0] * H * 0.42; q.beginPath(); q.moveTo(ox - 8, yy + s[1] * 8 * pun); q.lineTo(ox, yy); q.lineTo(ox + 8, yy + s[1] * 8 * pun); q.stroke(); }); }
-      /* l'oggetto */
-      function freccia(x, y, col, tratt) { q.strokeStyle = col; q.fillStyle = col; q.lineWidth = 3; q.setLineDash(tratt ? [5, 4] : []); q.beginPath(); q.moveTo(x, y0); q.lineTo(x, y); q.stroke(); q.setLineDash([]); var s = y < y0 ? 1 : -1; q.beginPath(); q.moveTo(x, y); q.lineTo(x - 6, y + 9 * s); q.lineTo(x + 6, y + 9 * s); q.fill(); }
-      freccia(Xo(st.p), Y(st.h), '#5eead4');
-      /* i tre raggi principali dalla punta dell'oggetto */
-      var px = Xo(st.p), py = Y(st.h), hi = I.infinito ? null : -I.M * -st.h, imgX = I.infinito ? null : Xi(I.q), imgY = I.infinito ? null : Y(I.M * st.h);
-      q.lineWidth = 1.6;
-      function raggio(col, punti, virtuale) { q.strokeStyle = col; q.beginPath(); q.moveTo(punti[0][0], punti[0][1]); for (var i = 1; i < punti.length; i++) q.lineTo(punti[i][0], punti[i][1]); q.stroke(); if (virtuale) { q.setLineDash([4, 4]); q.strokeStyle = col.replace(')', ',.55)').replace('rgb', 'rgba'); q.beginPath(); q.moveTo(virtuale[0][0], virtuale[0][1]); q.lineTo(virtuale[1][0], virtuale[1][1]); q.stroke(); q.setLineDash([]); } }
-      function prolunga(x1, y1, x2, y2, xFine) { var m = (y2 - y1) / (x2 - x1); return [xFine, y2 + m * (xFine - x2)]; }
-      var bordo = specchio ? 0 : W, colori = ['rgb(255,138,128)', 'rgb(124,111,255)', 'rgb(255,210,74)'];
-      if (!specchio) {
-        /* 1. parallelo all'asse, poi per il fuoco (o come se venisse dal fuoco) */
-        var F2 = [ox + f * sc, y0], r1b = prolunga(ox, py, F2[0], F2[1], bordo);
-        if (f > 0) raggio(colori[0], [[px, py], [ox, py], r1b]); else raggio(colori[0], [[px, py], [ox, py], prolunga(ox + f * sc, y0, ox, py, bordo)], [[ox, py], [ox + f * sc, y0]]);
-        /* 2. per il centro: dritto */
-        raggio(colori[1], [[px, py], prolunga(px, py, ox, y0, bordo)]);
-        /* 3. per il primo fuoco (o diretto verso il secondo), poi parallelo */
-        var F1 = [ox - f * sc, y0], yL = py + (y0 - py) * (ox - px) / (F1[0] - px);
-        if (isFinite(yL) && Math.abs(yL - y0) < H) raggio(colori[2], [[px, py], [ox, yL], [bordo, yL]], f < 0 ? [[ox, yL], [0, yL]] : null);
-        if (I.reale === false && !I.infinito) { q.setLineDash([4, 4]); q.strokeStyle = 'rgba(255,138,128,.55)'; q.beginPath(); q.moveTo(ox, py); q.lineTo(imgX, imgY); q.stroke(); q.strokeStyle = 'rgba(124,111,255,.55)'; q.beginPath(); q.moveTo(px, py); q.lineTo(imgX, imgY); q.stroke(); q.setLineDash([]); }
-      } else {
-        /* specchio: raggio parallelo che si riflette per il fuoco; raggio per il centro di curvatura che torna indietro */
-        var Fx = ox - f * sc, Cx = ox - 2 * f * sc;
-        raggio(colori[0], [[px, py], [ox, py], prolunga(ox, py, Fx, y0, 0)], f < 0 ? [[ox, py], [Fx, y0]] : null);
-        raggio(colori[1], [[px, py], [ox, prolunga(px, py, Cx, y0, ox)[1]], [px, py]], f < 0 ? [[ox, prolunga(px, py, Cx, y0, ox)[1]], [Cx, y0]] : null);
-        q.fillStyle = '#c9d3df'; q.beginPath(); q.arc(Cx, y0, 3, 0, Math.PI * 2); q.fill(); q.fillText('C', Cx, y0 + 15);
-      }
-      if (!I.infinito && Math.abs(I.q) < 1e4) freccia(imgX, imgY, '#ff8a80', !I.reale);
-      c.setAttribute('aria-label', t('costruzione dell’immagine con i raggi principali', 'image construction with principal rays'));
       info.innerHTML = I.infinito ? t('L’oggetto è nel fuoco: i raggi escono paralleli, l’immagine è all’infinito.', 'The object is at the focus: rays leave parallel, the image is at infinity.') :
         '1/p + 1/q = 1/f → q = <b class="bsiFX-num">' + fmt(I.q) + ' cm</b>' + (specchio ? '' : '') + '<br>' + t('Ingrandimento ', 'Magnification ') + 'M = −q/p = <b class="bsiFX-num">' + fmt(I.M) + '</b><br>' + t('Immagine ', 'Image ') + '<b>' + (I.reale ? t('reale', 'real') : t('virtuale', 'virtual')) + ', ' + (I.dritta ? t('dritta', 'upright') : t('capovolta', 'inverted')) + ', ' + (Math.abs(Math.abs(I.M) - 1) < 1e-9 ? t('della stessa grandezza', 'same size') : Math.abs(I.M) > 1 ? t('ingrandita', 'enlarged') : t('rimpicciolita', 'reduced')) + '</b>' +
         '<br>' + t('Convenzione: f > 0 per lenti convergenti e specchi concavi; q > 0 immagine reale (oltre la lente, davanti allo specchio).', 'Convention: f > 0 for converging lenses and concave mirrors; q > 0 real image (beyond the lens, in front of the mirror).');
+      if (cb.nuovo) cb.nuovo(specchio, f, I);
     }
-    disegna(); F.alRidimensiona(disegna);
+    disegna();
+    return {
+      etichetta: ['Banco ottico: oggetto, lente o specchio, raggi principali e immagine', 'Optical bench: object, lens or mirror, principal rays and image'],
+      tre: function (S, T) {
+        var X = 0.065, Z = 0.14, uS = [], uCo = [], i, segni = new T.Group(); for (i = 0; i < 16; i++) { uS.push(new T.Vector4(0, 0, 0, 0)); uCo.push(new T.Vector4(0, 0, 0, 0)); }
+        var P = globale.BSICinema.banco(S, T, 'ottica', null, { uS: { value: uS }, uCo: { value: uCo } }), prima = null; S.aggiungi(segni);
+        cb.nuovo = function (specchio, f, I) {
+          var n = 0, lato = specchio ? -1 : 1;
+          function seg(x0, y0, x1, y1, col, w) { /* in cm, ritagliato al banco */ if (n > 15) return; var M = 69, ta = 0, tb = 1, dx = x1 - x0; if (Math.abs(x1) > M) tb = ((x1 > 0 ? M : -M) - x0) / dx; if (tb <= 0) return; x1 = x0 + dx * tb; y1 = y0 + (y1 - y0) * tb; uS[n].set(x0 * X, 2 + y0 * Z, x1 * X, 2 + y1 * Z); uCo[n++].set(col[0], col[1], col[2], w); }
+          function freccia(x, y, col, w) { var s = y > 0 ? 1 : -1, a = Math.min(1.1, Math.abs(y) * 0.4) * s; seg(x, 0, x, y, col, w); seg(x, y, x - 1.1, y - a, col, w); seg(x, y, x + 1.1, y - a, col, w); }
+          function smorza(c) { return c.map(function (v) { return v * 0.16; }); }
+          for (i = 0; i < 16; i++) uCo[i].set(0, 0, 0, 0);
+          var R = [[st.h, [1.5, 0.28, 0.2]], [0, [0.42, 0.4, 1.9]]], yL = -st.h * f / (st.p - f); if (isFinite(yL) && Math.abs(yL) < 9.4) R.push([yL, [1.4, 0.85, 0.15]]);
+          R.forEach(function (r) { var y = r[0], m = (y - st.h) / st.p - y / f; seg(-st.p, st.h, 0, y, r[1], 0.016); var fine = m ? Math.min(70, Math.abs((13 * Math.sign(m) - y) / m)) : 70; seg(0, y, lato * fine, y + m * fine, r[1], 0.016); if (!I.infinito && !I.reale) seg(0, y, lato * I.q, I.M * st.h, smorza(r[1]), 0.016); });
+          freccia(-st.p, st.h, [0.15, 1.5, 1.2], 0.034); if (!I.infinito && Math.abs(I.q) < 68 && Math.abs(I.M * st.h) < 13) freccia(lato * I.q, I.M * st.h, I.reale ? [1.7, 0.5, 0.35] : [0.5, 0.16, 0.12], 0.034);
+          P.U.uA.value = f * X; P.U.uB.value = -st.p * X; P.U.uD.value = specchio ? 1 : 0;
+          while (segni.children.length) { var o = segni.children.pop(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); }
+          (specchio ? [['F', -f], ['C', -2 * f]] : [['F', -st.f], ['F′', st.f]]).forEach(function (e) { if (Math.abs(e[1]) > 66) return; var x = globale.BSILab3D.testo3d(T, e[0], '#ffd98a', 0.34); x.position.set(e[1] * X, -0.35, 0.62); segni.add(x); });
+          S.didascalia.textContent = 'p = ' + fmt(st.p) + ' cm · ' + (I.infinito ? t('immagine all’infinito', 'image at infinity') : 'q = ' + fmt(I.q) + ' cm · M = ' + fmt(I.M));
+          if (prima !== specchio) { prima = specchio; S.vista.bersaglio.set(specchio ? -1.1 : 0, 0, 1.75); S.inquadra(specchio ? 8.6 : 9.4, specchio ? -2.02 : -1.95, 1.27); }
+          P.Q.cambia();
+        };
+        disegna();
+      }
+    };
   }
 
   /* ═══ 3. diffrazione ════════════════════════════════════════════════════ */
@@ -307,7 +293,7 @@
     sotto: ['Onde che si sommano (battimenti, onde stazionarie, velocità di gruppo), lenti e specchi con i raggi principali, la diffrazione da una o più fenditure con i colori della luce.', 'Waves adding up (beats, standing waves, group velocity), lenses and mirrors with the principal rays, diffraction from one or more slits in the colours of light.'],
     schede: [
       { nome: ['〰️ Sovrapposizione', '〰️ Superposition'], costruisci: schedaSovrapposizione },
-      { nome: ['🔍 Lenti e specchi', '🔍 Lenses and mirrors'], costruisci: schedaOttica },
+      { nome: ['🔍 Lenti e specchi', '🔍 Lenses and mirrors'], costruisci: function (div) { globale.BSICinema.scheda(schedaOttica, 0.66)(div); } },
       { nome: ['🌈 Diffrazione', '🌈 Diffraction'], costruisci: schedaDiffrazione },
       { nome: ['🌊 Ondoscopio 3D', '🌊 3D ripple tank'], costruisci: scheda3D(schedaOndoscopio) }
     ]

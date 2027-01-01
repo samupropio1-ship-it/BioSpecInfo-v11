@@ -263,9 +263,9 @@
     F.cursore(G.pan, ['velocità angolare dell’anello ω (rad/s)', 'hoop angular velocity ω (rad/s)'], 0, 20, 0.1, st.w, function (v) { st.w = v; disegna(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['raggio R (m)', 'radius R (m)'], 0.05, 1, 0.01, st.R, function (v) { st.R = v; disegna(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['attrito γ (1/s)', 'friction γ (1/s)'], 0, 3, 0.05, st.gam, function (v) { st.gam = v; }, function (v) { return v.toFixed(2); });
-    F.bottone(G.pan, ['Spingi la perlina', 'Kick the bead'], function () { y = [y[0], y[1] + 6]; ctl.sveglia(); });
+    F.bottone(G.pan, ['Spingi la perlina', 'Kick the bead'], function () { y = [y[0], y[1] + 6]; });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.5), cu = F.tela(G.dx, 0.42), fase = 0;
+    var cu = F.tela(G.dx, 0.42), fase = 0, cb = {};
     function disegna() {
       var wc = Math.sqrt(g0 / st.R), eq = anelloEquilibri(st.R, st.w), xs = [], ys = [], i;
       for (i = 0; i <= 360; i++) { var th = -Math.PI + 2 * Math.PI * i / 360; xs.push(th * 180 / Math.PI); ys.push(anelloUeff(th, st.R, st.w)); }
@@ -275,25 +275,20 @@
         (st.w < wc ? t('ω < ω_c: l’unico equilibrio stabile è il fondo, θ = 0, con piccole oscillazioni Ω = √(g/R − ω²) = ', 'ω < ω_c: the only stable equilibrium is the bottom, θ = 0, with small oscillations Ω = √(g/R − ω²) = ') + '<b class="bsiFX-num">' + fmt(Math.sqrt(st2[0].Om2)) + ' rad/s</b>' :
           t('ω > ω_c: il fondo diventa instabile e nascono due equilibri stabili a ', 'ω > ω_c: the bottom becomes unstable and two stable equilibria appear at ') + 'cos θ* = g/(Rω²) → θ* = ±<b class="bsiFX-num">' + fmt(st2[0].th * 180 / Math.PI) + '°</b>, Ω = ω sin θ* = ' + fmt(Math.sqrt(st2[0].Om2)) + ' rad/s') + '<br>' +
         t('È una biforcazione a forcone (pitchfork): la simmetria θ → −θ del sistema si rompe spontaneamente, la perlina «sceglie» un lato. L’equazione di Lagrange dà θ̈ = sin θ (ω² cos θ − g/R); il potenziale efficace U_eff = −mgR cos θ − ½mR²ω² sin²θ include la forza centrifuga del riferimento rotante. I punti gialli sono equilibri stabili, quelli rossi instabili.', 'It is a pitchfork bifurcation: the θ → −θ symmetry of the system breaks spontaneously, the bead “chooses” a side. Lagrange’s equation gives θ̈ = sin θ (ω² cos θ − g/R); the effective potential U_eff = −mgR cos θ − ½mR²ω² sin²θ includes the centrifugal force of the rotating frame. Yellow points are stable equilibria, red ones unstable.');
+      if (cb.nuovo) cb.nuovo();
     }
     disegna(); F.alRidimensiona(disegna);
-    var ctl = F.anima(cv, function (dt) {
+    function avanza(dt) {
       var f = anelloCampo(st.R, st.w, st.gam), n = Math.max(1, Math.ceil(dt / 0.001));
       for (var k = 0; k < n; k++) y = rk4(f, y, dt / n);
-      fase += st.w * dt;
-      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, cx = W * 0.3, cy = H / 2, R = Math.min(W * 0.25, H * 0.42), c = Math.cos(fase);
-      /* l'anello visto di lato: un'ellisse che si stringe con la rotazione */
-      q.strokeStyle = '#6bcfff'; q.lineWidth = 2; q.beginPath(); q.ellipse(cx, cy, Math.max(1, R * Math.abs(c)), R, 0, 0, 2 * Math.PI); q.stroke(); q.lineWidth = 1;
-      q.strokeStyle = '#34465f'; q.setLineDash([4, 4]); q.beginPath(); q.moveTo(cx, cy - R - 12); q.lineTo(cx, cy + R + 12); q.stroke(); q.setLineDash([]);
-      var bx = cx + R * Math.sin(y[0]) * c, by = cy + R * Math.cos(y[0]);
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(bx, by, 7, 0, 2 * Math.PI); q.fill();
-      /* a destra: l'anello nel riferimento rotante, con gli equilibri */
-      var cx2 = W * 0.75; q.strokeStyle = '#6bcfff'; q.beginPath(); q.arc(cx2, cy, R, 0, 2 * Math.PI); q.stroke();
-      anelloEquilibri(st.R, st.w).forEach(function (e) { q.fillStyle = e.stabile ? 'rgba(255,210,74,.35)' : 'rgba(255,138,128,.5)'; q.beginPath(); q.arc(cx2 + R * Math.sin(e.th), cy + R * Math.cos(e.th), 5, 0, 2 * Math.PI); q.fill(); });
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(cx2 + R * Math.sin(y[0]), cy + R * Math.cos(y[0]), 7, 0, 2 * Math.PI); q.fill();
-      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.textAlign = 'center'; q.fillText(t('dal laboratorio', 'lab view'), cx, H - 6); q.fillText(t('nel riferimento rotante', 'rotating frame'), cx2, H - 6);
-      q.textAlign = 'left'; q.fillStyle = '#c9d3df'; q.fillText('θ = ' + (y[0] * 180 / Math.PI).toFixed(1) + '°', 8, 16);
-      cv.setAttribute('aria-label', t('perlina su un anello che ruota', 'bead on a rotating hoop'));
+      fase += st.w * dt; if (cb.posa) cb.posa();
+      return true;
+    }
+    nota(G.pan).innerHTML = '<i>' + t('L’anello gira alla velocità vera e la perlina segue il moto calcolato. Le tacche verdi sono gli equilibri stabili, quella rossa il fondo quando diventa instabile. L’anello è disegnato sempre della stessa grandezza.', 'The hoop turns at its real speed and the bead follows the computed motion. Green marks are the stable equilibria, the red one is the bottom when it becomes unstable. The hoop is always drawn the same size.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var P = globale.BSICinema.banco(S, T, 'anello', function (dt) { return S.fermo ? false : avanza(Math.min(0.05, dt || 0)); }); globale.BSICinema.pausa(S);
+      cb.posa = function () { var wc = Math.sqrt(g0 / st.R), su = st.w > wc; P.U.uA.value = fase % (2 * Math.PI); P.U.uB.value = y[0]; P.U.uC.value = su ? Math.acos(g0 / (st.R * st.w * st.w)) : 0; P.U.uD.value = su ? 1 : 0; S.didascalia.textContent = 'θ = ' + (Math.atan2(Math.sin(y[0]), Math.cos(y[0])) * 180 / Math.PI).toFixed(1) + '° · ω/ω_c = ' + fmt(st.w / wc); };
+      cb.nuovo = function () { cb.posa(); P.Q.cambia(); }; cb.nuovo(); S.vista.bersaglio.set(0, 0, 2.5); S.inquadra(8.2, -1.25, 1.32);
     });
 
     /* Noether */

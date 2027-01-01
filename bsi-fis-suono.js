@@ -56,31 +56,33 @@
   function bottoneAscolta(pan, azione) { var b = F.bottone(pan, ['🔊 Ascolta', '🔊 Listen'], function () { if (!azione()) b.textContent = t('🔇 audio non disponibile', '🔇 audio unavailable'); }); return b; }
 
   /* ═══ 1. armoniche ══════════════════════════════════════════════════════ */
-  function schedaArmoniche(div) {
-    var G = griglia(div), st = { tipo: 'corda', L: 0.65, T: 70, mu: 0.0006, n: 1, Tc: 20 }, info = nota(G.pan), tt = 0;
-    F.scelta(G.pan, ['Strumento', 'Instrument'], [['corda', t('corda fissa ai due estremi', 'string fixed at both ends')], ['aperta', t('canna aperta (flauto)', 'open pipe (flute)')], ['chiusa', t('canna chiusa a un estremo (clarinetto)', 'pipe closed at one end (clarinet)')]], st.tipo, function (v) { st.tipo = v; testo(); });
-    F.cursore(G.pan, ['lunghezza L (m)', 'length L (m)'], 0.1, 2, 0.01, st.L, function (v) { st.L = v; testo(); }, function (v) { return v.toFixed(2); });
-    F.cursore(G.pan, ['tensione della corda (N)', 'string tension (N)'], 10, 200, 1, st.T, function (v) { st.T = v; testo(); });
-    F.cursore(G.pan, ['armonica n', 'harmonic n'], 1, 8, 1, st.n, function (v) { st.n = v; testo(); });
-    bottoneAscolta(G.pan, function () { return suona([[freq(), 1]], 1.2); });
-    G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.5);
+  function schedaArmoniche(pan) {
+    var st = { tipo: 'corda', L: 0.65, T: 70, mu: 0.0006, n: 1, Tc: 20 }, info, cb = {};
+    F.scelta(pan, ['Strumento', 'Instrument'], [['corda', t('corda fissa ai due estremi', 'string fixed at both ends')], ['aperta', t('canna aperta (flauto)', 'open pipe (flute)')], ['chiusa', t('canna chiusa a un estremo (clarinetto)', 'pipe closed at one end (clarinet)')]], st.tipo, function (v) { st.tipo = v; testo(); });
+    F.cursore(pan, ['lunghezza L (m)', 'length L (m)'], 0.1, 2, 0.01, st.L, function (v) { st.L = v; testo(); }, function (v) { return v.toFixed(2); });
+    F.cursore(pan, ['tensione della corda (N)', 'string tension (N)'], 10, 200, 1, st.T, function (v) { st.T = v; testo(); });
+    F.cursore(pan, ['armonica n', 'harmonic n'], 1, 8, 1, st.n, function (v) { st.n = v; testo(); });
+    bottoneAscolta(pan, function () { return suona([[freq(), 1]], 1.2); });
+    info = nota(pan);
     function v() { return st.tipo === 'corda' ? velocitaCorda(st.T, st.mu) : velocitaAria(st.Tc); }
     function freq() { return armoniche(st.tipo, st.L, v(), st.n)[st.n - 1]; }
     function testo() {
       var A = armoniche(st.tipo, st.L, v(), 6);
       info.innerHTML = 'v = ' + (st.tipo === 'corda' ? '√(T/μ)' : t('331,3 √(1 + T/273,15) (aria a 20 °C)', '331.3 √(1 + T/273.15) (air at 20 °C)')) + ' = ' + fmt(v()) + ' m/s<br>' + t('Armonica scelta: ', 'Chosen harmonic: ') + '<b class="bsiFX-num">' + fmt(freq()) + ' Hz</b><br>' + t('Serie: ', 'Series: ') + A.map(function (f) { return fmt(f); }).join(', ') + ' Hz' + '<br>' + (st.tipo === 'chiusa' ? t('Canna chiusa: un nodo all’estremo chiuso e un ventre a quello aperto, quindi solo armoniche dispari e fondamentale un’ottava più bassa della canna aperta.', 'Closed pipe: a node at the closed end and an antinode at the open one, so only odd harmonics and a fundamental an octave below the open pipe.') : t('Tutte le armoniche intere: ', 'All integer harmonics: ') + 'f_n = n v/(2L).');
+      if (cb.nuovo) cb.nuovo();
     }
     testo();
-    F.anima(cv, function (dt) {
-      tt += dt; var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, x0 = 30, L = W - 60, cy = H / 2, A = H * 0.32, n = st.n, k = st.tipo === 'chiusa' ? (2 * n - 1) * Math.PI / 2 : n * Math.PI, om = 2 * Math.PI * 1.2;
-      if (st.tipo !== 'corda') { q.strokeStyle = '#6bcfff'; q.lineWidth = 3; q.strokeRect(x0, cy - A - 10, L, 2 * A + 20); if (st.tipo === 'chiusa') { q.fillStyle = '#6bcfff'; q.fillRect(x0 - 4, cy - A - 10, 8, 2 * A + 20); } q.lineWidth = 1; }
-      q.strokeStyle = '#5eead4'; q.lineWidth = 2.5; q.beginPath();
-      for (var i = 0; i <= 300; i++) { var u = i / 300, amp = st.tipo === 'corda' ? Math.sin(k * u) : st.tipo === 'aperta' ? Math.cos(k * u) : Math.sin(k * u), y = cy - A * amp * Math.cos(om * tt); if (i) q.lineTo(x0 + u * L, y); else q.moveTo(x0, y); }
-      q.stroke(); q.strokeStyle = 'rgba(94,234,212,.25)'; q.beginPath(); for (i = 0; i <= 300; i++) { u = i / 300; amp = st.tipo === 'corda' ? Math.sin(k * u) : st.tipo === 'aperta' ? Math.cos(k * u) : Math.sin(k * u); y = cy + A * amp; if (i) q.lineTo(x0 + u * L, y); else q.moveTo(x0, y); } q.stroke(); q.lineWidth = 1;
-      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.fillText(st.tipo === 'corda' ? t('spostamento della corda', 'string displacement') : t('spostamento dell’aria (nodi agli estremi chiusi)', 'air displacement (nodes at closed ends)'), x0, 14);
-      cv.setAttribute('aria-label', t('modo di vibrazione', 'vibration mode'));
-    });
+    nota(pan).innerHTML = '<i>' + t('La forma è il modo di vibrare calcolato, la velocità no: una corda vera oscilla centinaia di volte al secondo e si sposta molto meno. Nelle canne i dischi azzurri sono strati d’aria: dove stanno fermi c’è un nodo dello spostamento. La correzione all’estremo aperto è trascurata.', 'The shape is the calculated vibration mode, the speed is not: a real string swings hundreds of times per second and moves far less. In the pipes the blue discs are layers of air: where they stand still there is a displacement node. The open-end correction is neglected.') + '</i>';
+    return {
+      etichetta: ['Modo di vibrare di una corda o dell’aria in una canna', 'Vibration mode of a string or of the air in a pipe'],
+      tre: function (S, T) {
+        var P = globale.BSICinema.banco(S, T, 'corda', passo), tt = 0; globale.BSICinema.pausa(S);
+        function posa() { P.U.uB.value = (st.tipo === 'corda' ? 0.62 : 0.30 / Math.sqrt(st.n)) * Math.cos(2 * Math.PI * 0.9 * tt); }
+        function passo(dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); posa(); return true; }
+        cb.nuovo = function () { var ch = st.tipo === 'chiusa'; P.U.uC.value = st.tipo === 'corda' ? 0 : ch ? 2 : 1; P.U.uA.value = ch ? (2 * st.n - 1) * Math.PI / 2 : st.n * Math.PI; posa(); S.didascalia.textContent = t('armonica ', 'harmonic ') + st.n + ' · ' + fmt(freq()) + ' Hz'; P.Q.cambia(); };
+        cb.nuovo(); S.vista.bersaglio.set(0, 0, 1.25); S.inquadra(9.8, -1.36, 1.24);
+      }
+    };
   }
 
   /* ═══ 2. timbro ═════════════════════════════════════════════════════════ */
@@ -155,7 +157,7 @@
     titolo: ['🔊 Suono e acustica', '🔊 Sound and acoustics'],
     sotto: ['Armoniche di corde e canne, il timbro come somma di armoniche, battimenti, effetto Doppler e cono di Mach, la scala dei decibel: da vedere e da ascoltare.', 'Harmonics of strings and pipes, timbre as a sum of harmonics, beats, the Doppler effect and the Mach cone, the decibel scale: to see and to hear.'],
     schede: [
-      { nome: ['🎻 Armoniche', '🎻 Harmonics'], costruisci: schedaArmoniche },
+      { nome: ['🎻 Armoniche', '🎻 Harmonics'], costruisci: function (div) { globale.BSICinema.scheda(schedaArmoniche, 0.6)(div); } },
       { nome: ['🎷 Timbro', '🎷 Timbre'], costruisci: schedaTimbro },
       { nome: ['🚑 Battimenti e Doppler', '🚑 Beats and Doppler'], costruisci: schedaDoppler },
       { nome: ['📢 Decibel', '📢 Decibels'], costruisci: schedaDecibel }

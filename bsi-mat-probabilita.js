@@ -44,38 +44,41 @@
   F.calcolo.probabilita = { generatore: generatore, binomiale: binomiale, normale: normale, DISTR: DISTR, bayes: bayes, montecarloPi: montecarloPi };
 
   /* ═══ 1. Galton ═════════════════════════════════════════════════════════ */
-  function schedaGalton(div) {
-    var G = griglia(div), st = { n: 12, p: 0.5 }, info = nota(G.pan), cont, palline, rnd, totale;
-    F.cursore(G.pan, ['file di chiodi n', 'rows of pins n'], 2, 24, 1, st.n, function (v) { st.n = v; azzera(); });
-    F.cursore(G.pan, ['probabilità di andare a destra p', 'probability of going right p'], 0.1, 0.9, 0.05, st.p, function (v) { st.p = v; azzera(); }, function (v) { return v.toFixed(2); });
-    G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.85);
-    function azzera() { cont = new Array(st.n + 1).fill(0); palline = []; rnd = generatore(2024); totale = 0; }
-    azzera();
-    F.anima(cv, function (dt) {
-      /* nuove palline e caduta: ogni pallina scende di una fila ogni 0,06 s */
-      for (var k = 0; k < Math.round(dt * 60 * 2); k++) if (palline.length < 60) palline.push({ fila: 0, dx: 0, f: 0, cammino: [] });
-      palline.forEach(function (b) { b.f += dt / 0.06; while (b.f >= 1 && b.fila < st.n) { b.f -= 1; var d = rnd() < st.p ? 1 : 0; b.dx += d; b.cammino.push(d); b.fila++; } });
-      palline = palline.filter(function (b) { if (b.fila >= st.n && b.f >= 1) { cont[b.dx]++; totale++; return false; } return true; });
-      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, n = st.n, top = 16, alto = H * 0.5, passoX = (W - 40) / (n + 1), passoY = alto / n;
-      /* chiodi */
-      q.fillStyle = '#34465f';
-      for (var r = 0; r < n; r++) for (var j = 0; j <= r; j++) { var x = W / 2 + (j - r / 2) * passoX, y = top + r * passoY; q.beginPath(); q.arc(x, y, 2.5, 0, Math.PI * 2); q.fill(); }
-      /* palline in volo */
-      q.fillStyle = '#ffd24a';
-      palline.forEach(function (b) { var fila = Math.min(n, b.fila), x = W / 2 + (b.dx - fila / 2) * passoX, y = top + (fila + Math.min(1, b.f)) * passoY - passoY / 2; q.beginPath(); q.arc(x, y, 3.2, 0, Math.PI * 2); q.fill(); });
-      /* istogramma e curve teoriche */
-      var base = H - 14, hmax = H - top - alto - 30, mx = Math.max(1, Math.max.apply(null, cont)), bmax = 0;
-      for (var k2 = 0; k2 <= n; k2++) bmax = Math.max(bmax, binomiale(n, k2, st.p));
-      var scala = hmax / Math.max(mx / Math.max(1, totale), bmax);
-      for (k2 = 0; k2 <= n; k2++) { var xx = W / 2 + (k2 - n / 2) * passoX, h = totale ? cont[k2] / totale * scala : 0; q.fillStyle = 'rgba(94,234,212,.75)'; q.fillRect(xx - passoX * 0.4, base - h, passoX * 0.8, h); }
-      q.strokeStyle = '#ff8a80'; q.lineWidth = 2; q.beginPath(); for (k2 = 0; k2 <= n; k2++) { var xb = W / 2 + (k2 - n / 2) * passoX, yb = base - binomiale(n, k2, st.p) * scala; if (k2) q.lineTo(xb, yb); else q.moveTo(xb, yb); } q.stroke();
-      var mu = n * st.p, sg = Math.sqrt(n * st.p * (1 - st.p)); q.strokeStyle = '#ffd24a'; q.setLineDash([4, 4]); q.beginPath(); for (var i = 0; i <= 200; i++) { var kk = -0.5 + (n + 1) * i / 200, xn = W / 2 + (kk - n / 2) * passoX, yn = base - normale(kk, mu, sg) * scala; if (i) q.lineTo(xn, yn); else q.moveTo(xn, yn); } q.stroke(); q.setLineDash([]); q.lineWidth = 1;
-      var media = 0, m2 = 0; cont.forEach(function (c, k3) { media += c * k3; m2 += c * k3 * k3; }); media /= Math.max(1, totale); var varz = m2 / Math.max(1, totale) - media * media;
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.fillText(t('palline: ', 'balls: ') + totale, 10, H - 2);
-      cv.setAttribute('aria-label', t('macchina di Galton', 'Galton board'));
-      if (totale % 25 === 0 || totale < 5) info.innerHTML = t('Media misurata ', 'Measured mean ') + '<b class="bsiFX-num">' + fmt(media) + '</b> · np = ' + fmt(mu) + '<br>' + t('Varianza misurata ', 'Measured variance ') + '<b class="bsiFX-num">' + fmt(varz) + '</b> · np(1 − p) = ' + fmt(sg * sg) + '<br>' + t('In rosso la binomiale B(n, p), tratteggiata la gaussiana con la stessa media e varianza: per n grande coincidono (de Moivre-Laplace). Ogni pallina somma n scelte indipendenti: è il teorema del limite centrale in legno e chiodi.', 'In red the binomial B(n, p), dashed the Gaussian with the same mean and variance: for large n they coincide (de Moivre-Laplace). Each ball adds up n independent choices: the central limit theorem in wood and pins.');
-    }, { ricomincia: azzera });
+  function schedaGalton(pan) {
+    var st = { n: 12, p: 0.5 }, info, cont, palline, rnd, totale, cb = {};
+    F.cursore(pan, ['file di chiodi n', 'rows of pins n'], 2, 24, 1, st.n, function (v) { st.n = v; azzera(); });
+    F.cursore(pan, ['probabilità di andare a destra p', 'probability of going right p'], 0.1, 0.9, 0.05, st.p, function (v) { st.p = v; azzera(); }, function (v) { return v.toFixed(2); });
+    F.bottone(pan, ['↺ Ricomincia', '↺ Restart'], function () { azzera(); });
+    info = nota(pan); nota(pan).innerHTML = '<i>' + t('Ogni urto è una scelta a caso con probabilità p, non un rimbalzo calcolato. Le pile mostrano la frazione di palline in ogni casella: l’altezza si adatta, non conta le sfere una per una. Le palline cadono qualche decina alla volta.', 'Each hit is a random choice with probability p, not a computed bounce. The piles show the fraction of balls in each bin: the height rescales, it does not count spheres one by one. A few dozen balls fall at a time.') + '</i>';
+    function azzera() { cont = new Array(st.n + 1).fill(0); palline = []; rnd = generatore(2024); totale = 0; if (cb.nuovo) cb.nuovo(); }
+    function misura() {
+      var n = st.n, mu = n * st.p, sg = Math.sqrt(n * st.p * (1 - st.p)), media = 0, m2 = 0; cont.forEach(function (c, k3) { media += c * k3; m2 += c * k3 * k3; }); media /= Math.max(1, totale); var varz = m2 / Math.max(1, totale) - media * media;
+      info.innerHTML = t('Media misurata ', 'Measured mean ') + '<b class="bsiFX-num">' + fmt(media) + '</b> · np = ' + fmt(mu) + '<br>' + t('Varianza misurata ', 'Measured variance ') + '<b class="bsiFX-num">' + fmt(varz) + '</b> · np(1 − p) = ' + fmt(sg * sg) + '<br>' + t('In rosso la binomiale B(n, p), tratteggiata la gaussiana con la stessa media e varianza: per n grande coincidono (de Moivre-Laplace). Ogni pallina somma n scelte indipendenti: è il teorema del limite centrale in legno e chiodi.', 'In red the binomial B(n, p), dashed the Gaussian with the same mean and variance: for large n they coincide (de Moivre-Laplace). Each ball adds up n independent choices: the central limit theorem in wood and pins.');
+    }
+    azzera(); misura();
+    return {
+      etichetta: ['Macchina di Galton', 'Galton board'],
+      tre: function (S, T) {
+        var dati = new Uint8Array(128), tH = new T.DataTexture(dati, 32, 1, T.RGBAFormat); tH.minFilter = tH.magFilter = T.NearestFilter;
+        var P = globale.BSICinema.banco(S, T, 'galton', passo, { uH: { value: tH } }), MAX = 60, curve = new T.Group(), M4 = new T.Matrix4(), prima = -1, attesa = 0; globale.BSICinema.pausa(S); S.aggiungi(curve);
+        var sfere = new T.InstancedMesh(new T.SphereGeometry(1, 18, 14), new T.MeshStandardMaterial({ color: 0xffb52e, metalness: 0.55, roughness: 0.22, emissive: 0x6a3a00 }), MAX), ombre = new T.InstancedMesh(new T.CircleGeometry(1, 18), new T.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.45, depthWrite: false }), MAX); sfere.frustumCulled = ombre.frustumCulled = false; S.aggiungi(ombre); S.aggiungi(sfere);
+        function posa() {
+          var n = st.n, pX = P.U.uA.value, pZ = P.U.uB.value, R = Math.min(0.085, pX * 0.42), i, bmax = 0, mx = Math.max(1, Math.max.apply(null, cont)) / Math.max(1, totale);
+          for (i = 0; i <= n; i++) bmax = Math.max(bmax, binomiale(n, i, st.p)); var sc = 3.5 / Math.max(mx, bmax);
+          for (i = 0; i < 32; i++) dati[4 * i] = i <= n && totale ? Math.round(255 * cont[i] / totale * sc / 4) : 0; tH.needsUpdate = true;
+          for (i = 0; i < MAX; i++) { var b = palline[i], r = b ? R : 0, x = 0, z = 0; if (b) { var f = Math.min(1, b.f), d = b.verso === undefined ? 0 : b.verso; /* la pallina salta a lato del chiodo e poi cade in verticale */ x = (b.dx - b.fila / 2 + (b.fila < n ? (d - 0.5) * Math.min(1, f * 1.6) : 0)) * pX; z = 8.35 - b.fila * pZ + R + 0.05 - f * f * pZ + (b.fila < n ? 0.10 * pZ * Math.sin(Math.PI * f) : 0); } M4.makeScale(r, r, r).setPosition(x, -0.10, z); sfere.setMatrixAt(i, M4); M4.makeRotationX(Math.PI / 2); M4.scale(new T.Vector3(r, r, r)); M4.setPosition(x + 0.07, 0.05, z - 0.12); ombre.setMatrixAt(i, M4); } sfere.instanceMatrix.needsUpdate = ombre.instanceMatrix.needsUpdate = true;
+          if (Math.abs(sc - prima) / sc > 0.01) { prima = sc; while (curve.children.length) { var o = curve.children.pop(); o.geometry.dispose(); o.material.dispose(); } var A = [], B = [], mu = n * st.p, sg = Math.sqrt(mu * (1 - st.p)); for (i = 0; i <= n; i++) A.push(new T.Vector3((i - n / 2) * pX, -0.3, 0.35 + binomiale(n, i, st.p) * sc)); for (i = 0; i <= 80; i++) { var k = -0.5 + (n + 1) * i / 80; B.push(new T.Vector3((k - n / 2) * pX, -0.3, 0.35 + normale(k, mu, sg) * sc)); }
+            A.forEach(function (v) { var m = new T.Mesh(new T.SphereGeometry(0.075, 12, 10), new T.MeshBasicMaterial({ color: 0xff5a48 })); m.position.copy(v); curve.add(m); }); curve.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(B), 120, 0.022, 6), new T.MeshBasicMaterial({ color: 0xffe08a }))); }
+          S.didascalia.textContent = t('palline: ', 'balls: ') + totale;
+        }
+        function passo(dt) {
+          if (S.fermo) return false; dt = Math.min(0.05, dt || 0); attesa += dt * 40; while (attesa >= 1) { attesa--; if (palline.length < MAX) palline.push({ fila: 0, dx: 0, f: 0, verso: rnd() < st.p ? 1 : 0 }); }
+          var v = Math.max(0.06, 1.1 / st.n); palline.forEach(function (b) { b.f += dt / v; while (b.f >= 1 && b.fila < st.n) { b.f -= 1; b.dx += b.verso; b.fila++; b.verso = rnd() < st.p ? 1 : 0; } });
+          palline = palline.filter(function (b) { if (b.fila >= st.n && b.f >= 1) { cont[b.dx]++; totale++; if (totale % 25 === 0 || totale < 5) misura(); return false; } return true; }); posa(); return true;
+        }
+        cb.nuovo = function () { P.U.uA.value = 7.2 / (st.n + 1); P.U.uB.value = 3.75 / st.n; P.U.uC.value = st.n; prima = -1; posa(); misura(); P.Q.cambia(); }; cb.nuovo(); S.vista.bersaglio.set(0, 0, 4.65); S.inquadra(15.2, -1.42, 1.45);
+      }
+    };
   }
 
   /* ═══ 2. grandi numeri e limite centrale ════════════════════════════════ */
@@ -277,7 +280,7 @@
     titolo: ['🎲 Probabilità in movimento', '🎲 Probability in motion'],
     sotto: ['La macchina di Galton e la binomiale, la legge dei grandi numeri e il teorema del limite centrale, il metodo Monte Carlo, il teorema di Bayes con i test diagnostici.', 'The Galton board and the binomial, the law of large numbers and the central limit theorem, the Monte Carlo method, Bayes’ theorem with diagnostic tests.'],
     schede: [
-      { nome: ['🔻 Galton', '🔻 Galton'], costruisci: schedaGalton },
+      { nome: ['🔻 Galton', '🔻 Galton'], costruisci: function (div) { globale.BSICinema.scheda(schedaGalton, 0.8)(div); } },
       { nome: ['📊 Limite centrale', '📊 Central limit'], costruisci: schedaLimiteCentrale },
       { nome: ['🎯 Monte Carlo', '🎯 Monte Carlo'], costruisci: schedaMonteCarlo },
       { nome: ['🩺 Bayes', '🩺 Bayes'], costruisci: schedaBayes },
