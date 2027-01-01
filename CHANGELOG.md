@@ -63,6 +63,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Onde elettromagnetiche: i campi E e B in tre dimensioni, con l'anello che disegna la polarizzazione.
 - Bilancio radiativo: pianeta con la mappa vera e pacchetti di luce e infrarosso che seguono il modello; il rapporto contato tende a quello della formula.
 - Catene di Markov e PageRank: la bacheca di sughero con la pallina che si muove secondo le probabilità.
+- Convertitore ad approssimazioni successive: una bilancia a bracci uguali che pesa la tensione con pesi ogni volta dimezzati.
+- Drogaggio: un pezzetto di cristallo con gli atomi ai loro posti veri, l'elettrone libero o il legame vuoto che si sposta.
+- I gemelli: Terra, nana rossa e nave, con i lampi annuali che viaggiano alla velocità della luce e vengono contati all'arrivo.
 
 ---
 ## [bsi-v371] — 2027-01-01

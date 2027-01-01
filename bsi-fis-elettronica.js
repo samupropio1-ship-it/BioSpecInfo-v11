@@ -448,7 +448,7 @@
 
   /* ─── 5. ADC, DAC, contatore ───────────────────────────────────────────── */
   function schedaDigitale(div) {
-    var G = griglia(div), pan = G.pan, st = { Vin: 3.3, N: 8, Vref: 5, sincrono: false, tp: 0.08 };
+    var G = griglia(div), pan = G.pan, st = { Vin: 3.3, N: 8, Vref: 5, sincrono: false, tp: 0.08 }, vivo = {};
     eq(pan, 'codice = ⌊V_in 2ᴺ/V_ref⌋,  V_DAC = V_ref·codice/2ᴺ');
     F.cursore(pan, ['V_in (V)', 'V_in (V)'], 0, 5, 0.01, st.Vin, function (v) { st.Vin = v; disegna(); });
     F.cursore(pan, ['Bit N', 'Bits N'], 3, 12, 1, st.N, function (v) { st.N = v; disegna(); });
@@ -459,7 +459,7 @@
       'The SAR tries bits from the most significant: it sets the bit, compares the DAC voltage with the input, keeps it if V_DAC ≤ V_in. N comparisons suffice for N bits (binary search). The R-2R ladder DAC uses only two resistor values: each node sees 2R to its right, so each bit weighs half the previous one. The asynchronous counter propagates the change from one flip-flop to the next: during propagation it passes through wrong states (in red, e.g. 7 → 6 → 4 → 0 → 8), which downstream logic might read; the synchronous one switches all bits together.'));
     var tela = F.tela(G.dx, 0.45), tela2 = F.tela(G.dx, 0.5);
     function disegna() {
-      var r = sar(st.Vin, st.Vref, st.N), xs = [], ys = [], i, lsb = st.Vref / Math.pow(2, st.N);
+      var r = sar(st.Vin, st.Vref, st.N), xs = [], ys = [], i, lsb = st.Vref / Math.pow(2, st.N); if (vivo.nuovo) vivo.nuovo(r);
       r.passi.forEach(function (p, k) { xs.push(k, k + 1); ys.push(p.Vdac, p.Vdac); });
       var punti = r.passi.map(function (p, k) { return { x: k + 0.5, y: p.Vdac, col: p.tiene ? '#5eead4' : '#ff8a80', r: 5 }; });
       F.grafico(tela, { serie: [{ x: xs, y: ys, col: '#ffd24a', etich: 'V_DAC' }, { x: [0, st.N], y: [st.Vin, st.Vin], col: '#6bcfff', tratt: true, etich: 'V_in' }], punti: punti, xmin: 0, xmax: st.N, ymin: 0, ymax: st.Vref, xl: ['passo della conversione (dal MSB)', 'conversion step (from MSB)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#ffd24a', etich: ['tentativo del DAC', 'DAC trial'] }, { col: '#6bcfff', etich: ['ingresso', 'input'] }], descr: ['Approssimazioni successive bit per bit', 'Successive approximation bit by bit'] });
@@ -486,6 +486,20 @@
       q.fillStyle = '#9fb1c6'; q.textAlign = 'left'; q.fillText(t('valore', 'value'), 4, yv + 14);
       tela2.setAttribute('aria-label', t('Diagramma temporale del contatore a 4 bit', '4-bit counter timing diagram'));
     }
+    nota(pan).innerHTML = '<i>' + t('La conversione come si fa una pesata: la pepita è V_in, i pesi valgono V_ref/2, V_ref/4, V_ref/8… Si prova dal più grande; se il piatto scende troppo il peso torna sul tavolo (bit 0), altrimenti resta (bit 1). Le grandezze dei pesi sono nelle proporzioni vere; l’inclinazione è esagerata e non misura la differenza.', 'The conversion as a weighing: the nugget is V_in, the weights are worth V_ref/2, V_ref/4, V_ref/8… Try from the largest; if the pan drops too far the weight goes back to the table (bit 0), otherwise it stays (bit 1). Weight sizes have true proportions; the tilt is exaggerated and does not measure the difference.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var R = sar(st.Vin, st.Vref, st.N), tt = 0, W = [], POS = [[-0.42, 0.18], [0.38, 0.42], [0.32, -0.30], [-0.18, -0.52], [0.74, 0.02], [-0.62, -0.52], [0.62, -0.62], [0.16, -0.80], [0, 0.80], [-0.86, -0.20], [0.90, -0.25], [0.08, 0.12]], i; for (i = 0; i < 12; i++) W.push(new T.Vector4(0, 0, 0, 0));
+      var P = globale.BSICinema.banco(S, T, 'bilancia', function (dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); if (tt > st.N * 2.2 + 5) tt = 0; posa(Math.min(0.05, dt || 0)); return true; }, { uPe: { value: W } }); globale.BSICinema.pausa(S);
+      function gra(k) { return 0.42 * Math.cbrt(Math.pow(2, -k)); }
+      function posa(dt) {
+        var n = st.N, k = Math.min(n, Math.floor(tt / 2.2)), f = tt / 2.2 - k, V = 0, x = -2.7, bits = '', i, r, pos, su, u, al = P.U.uA.value, tot = 0; for (i = 0; i < n; i++) tot += 2 * gra(i); var gap = Math.min(0.24, (5.6 - tot) / n);
+        for (i = 0; i < n; i++) { su = i < k ? (R.passi[i].tiene ? 1 : 0) : i > k ? 0 : f < 0.25 ? f / 0.25 : f < 0.8 || R.passi[i].tiene ? 1 : 1 - (f - 0.8) / 0.2; if (su > 0.97) V += st.Vref * Math.pow(2, -i - 1); R.passi[i].su = su; if (i < k) bits += R.passi[i].tiene ? '1' : '0'; else bits += i === k && k < n ? '?' : '·'; }
+        var d = V - st.Vin, me = Math.abs(d) < 1e-9 ? 0 : 0.16 * d / (Math.abs(d) + 0.01 * st.Vref); al += (me - al) * (dt ? 1 - Math.exp(-5 * dt) : 1); P.U.uA.value = al; P.U.uB.value = 0.42 * Math.cbrt(st.Vin / st.Vref * 2);
+        for (i = 0; i < 12; i++) { if (i >= n) { W[i].set(0, 0, 0, 0); continue; } r = gra(i); x += r; su = R.passi[i].su; u = su * su * (3 - 2 * su); var px = 1.9 * Math.cos(al) + POS[i][0], py = 0.35 + POS[i][1], pz = 1.03 - 1.9 * Math.sin(al); W[i].set(x + (px - x) * u, -1.75 + (py + 1.75) * u, pz * u + 1.1 * Math.sin(Math.PI * u) * (1 - u * 0.5), r); x += r + gap; }
+        S.didascalia.textContent = bits + '₂ · ' + t('sul piatto ', 'on the pan ') + V.toFixed(3).replace('.', t(',', '.')) + ' V ' + (k < n ? (d > 0 ? t('> V_in: troppo', '> V_in: too much') : '≤ V_in') : t('→ codice ', '→ code ') + R.codice); P.Q.cambia();
+      }
+      vivo.nuovo = function (r2) { R = r2; tt = S.fermo ? 1e9 : 0; posa(0); }; vivo.nuovo(R); S.passo = function (q) { tt = q; posa(0); }; S.vista.bersaglio.set(0, -0.2, 1.55); S.inquadra(8.8, -1.45, 1.20);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

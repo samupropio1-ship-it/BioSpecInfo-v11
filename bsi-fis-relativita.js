@@ -82,13 +82,37 @@
 
   /* ═══ 2. gemelli ════════════════════════════════════════════════════════ */
   function schedaGemelli(div) {
-    var G = griglia(div), st = { d: 4.24, b: 0.8 }, info = nota(G.pan), tA = 0, R;
+    var G = griglia(div), st = { d: 4.24, b: 0.8 }, info = nota(G.pan), tA = 0, R, vivo = {};
     F.cursore(G.pan, ['distanza della stella (anni luce)', 'distance to the star (light years)'], 1, 20, 0.01, st.d, function (v) { st.d = v; calcola(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['velocità β', 'speed β'], 0.1, 0.995, 0.005, st.b, function (v) { st.b = v; calcola(); }, function (v) { return v.toFixed(3); });
     G.pan.appendChild(info);
+    nota(G.pan).innerHTML = '<i>' + t('Ogni lampo azzurro parte dalla Terra una volta all’anno, ogni lampo dorato parte dalla nave una volta all’anno di bordo: tutti viaggiano alla velocità della luce sulla scala della scena. All’andata la nave ne incontra pochi, al ritorno molti. Corpi e nave sono migliaia di miliardi di volte più grandi del vero rispetto alla distanza; la stella è una nana rossa come Proxima; la nave è inventata.', 'Each blue flash leaves the Earth once a year, each golden flash leaves the ship once per on-board year: all travel at the speed of light on the scale of the scene. Going out the ship meets few of them, coming back many. Bodies and ship are trillions of times larger than life compared with the distance; the star is a red dwarf like Proxima; the ship is invented.') + '</i>';
+    if (globale.BSICinema && globale.BSIMondi) globale.BSICinema.sopra(G.dx, div, 0.50, function (S, T) {
+      var M = globale.BSIMondi, X0 = -3.9, X1 = 3.7, tS = 0, NL = 46, i;
+      S.nelVuoto = true; S.sc.children.forEach(function (o) { if (o.isLight) o.intensity = 0; }); S.ren.setClearColor(0, 1); var lu = new T.DirectionalLight(0xfff4e6, 1.7); lu.position.set(-3, -9, 5); S.sc.add(lu, new T.HemisphereLight(0x8fb4ff, 0x20140c, 0.28), M.cielo(T, 700, { forza: 1.3 }));
+      var te = new T.Group(), tg = new T.Mesh(new T.SphereGeometry(0.95, 128, 84).rotateX(Math.PI / 2), M.materiale(T, 'terra', 0x999999)), at = M.atmosfera(T, 'terra', 0.95); te.add(tg); if (at) te.add(at); te.rotation.x = 0.41; te.position.set(X0 - 1.15, 0, 0); S.radice.add(te);
+      var ss = M.stella(T, 0.62, { K: 3040, macchie: 1 }); ss.position.set(X1 + 0.95, 0, 0); S.radice.add(ss);
+      var nave = new T.Group(), met = new T.MeshPhysicalMaterial({ color: 0xd9dee4, metalness: 0.85, roughness: 0.28, clearcoat: 0.5 }), scu = new T.MeshPhysicalMaterial({ color: 0x1b2430, metalness: 0.4, roughness: 0.35 }), pr = [[0, 0.62], [0.045, 0.58], [0.10, 0.48], [0.135, 0.32], [0.145, 0.10], [0.145, -0.28], [0.11, -0.40], [0.07, -0.42]].map(function (p) { return new T.Vector2(p[0], p[1]); });
+      nave.add(new T.Mesh(new T.LatheGeometry(pr, 64), met)); [0.22, -0.06, -0.26].forEach(function (y) { var a = new T.Mesh(new T.TorusGeometry(0.147, 0.008, 10, 64).rotateX(Math.PI / 2), scu); a.position.y = y; nave.add(a); }); var ugo = new T.Mesh(new T.CylinderGeometry(0.05, 0.11, 0.16, 40, 1, true), scu); ugo.material.side = T.DoubleSide; ugo.position.y = -0.49; nave.add(ugo);
+      for (i = 0; i < 3; i++) { var pa = new T.Mesh(new T.BoxGeometry(0.30, 0.20, 0.008), new T.MeshPhysicalMaterial({ color: 0x12306e, metalness: 0.5, roughness: 0.18, clearcoat: 1 })), g = new T.Group(); pa.position.set(0.31, -0.10, 0); g.add(pa); g.rotation.y = i * 2.0944 + 0.4; nave.add(g); }
+      function alone(c, d) { var cv2 = document.createElement('canvas'); cv2.width = cv2.height = 64; var q = cv2.getContext('2d'), g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#ffffff'); g.addColorStop(0.18, c); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, 64, 64); var s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv2), blending: T.AdditiveBlending, transparent: true, depthWrite: false })); s.scale.setScalar(d); return s; }
+      var mot = alone('#7fb6ff', 0.5); mot.position.y = -0.62; nave.add(mot); nave.scale.setScalar(1.15); S.radice.add(nave);
+      var LT = [], LN = []; for (i = 0; i < NL; i++) { LT.push(alone('#58b4ff', 0.34)); LN.push(alone('#ffb52e', 0.34)); S.radice.add(LT[i]); S.radice.add(LN[i]); }
+      function XX(x) { return X0 + (X1 - X0) * x / st.d; }
+      function posa() {
+        var tt = Math.min(tS, R.T), meta = R.T / 2, and = tt < meta, x = and ? st.b * tt : 2 * st.d - st.b * tt, gm = R.T / R.tau, tau = tt / gm, n, tc, xe, te0, xp, nr = 0, rt = 0; nave.position.set(XX(x), 0, 0.18); nave.rotation.z = and ? -Math.PI / 2 : Math.PI / 2; mot.visible = tt < R.T;
+        for (n = 1; n <= NL; n++) { tc = n / (1 - st.b); if (tc > meta) tc = (2 * st.d + n) / (1 + st.b); var v = n < R.T && tt >= n && tt < tc; LT[n - 1].visible = v; if (v) LT[n - 1].position.set(XX(tt - n), 0, 0.28); }
+        for (n = 1; n < R.T; n++) { tc = n / (1 - st.b); if (tc > meta) tc = (2 * st.d + n) / (1 + st.b); if (tt >= tc) nr++; }
+        for (n = 1; n <= NL || n < R.tau; n++) { te0 = n * gm; xe = te0 < meta ? st.b * te0 : 2 * st.d - st.b * te0; xp = xe - (tt - te0); var w = n < R.tau && tt >= te0 && xp > 0; if (n < R.tau && tt >= te0 + xe) rt++; if (n <= NL) { LN[n - 1].visible = w; if (w) LN[n - 1].position.set(XX(xp), 0, 0.08); } }
+        S.didascalia.textContent = t('Terra ', 'Earth ') + fmt(tt) + t(' anni · a bordo ', ' yr · on board ') + fmt(tau) + t(' anni · lampi ricevuti: nave ', ' yr · flashes received: ship ') + nr + t(', Terra ', ', Earth ') + rt; S.sporca = true;
+      }
+      vivo.nuovo = function () { tS = S.fermo ? R.T * 0.7 : 0; posa(); S.avvia(); }; S.passo = function (q) { tS = q * R.T; posa(); };
+      S.ogniFotogramma(function (dt) { if (S.fermo) return false; dt = Math.min(0.05, dt || 0); tS += dt * R.T / 16; if (tS > R.T * 1.2) tS = 0; tg.rotation.z += dt * 0.1; posa(); return true; });
+      vivo.nuovo(); globale.BSICinema.pausa(S); S.vista.bersaglio.set(0, 0, 0); S.inquadra(10.6, -Math.PI / 2, 1.30);
+    });
     var cv = F.tela(G.dx, 0.62);
     function calcola() {
-      R = gemelli(st.d, st.b); tA = 0;
+      R = gemelli(st.d, st.b); tA = 0; if (vivo.nuovo) vivo.nuovo();
       info.innerHTML = t('Per chi resta sulla Terra il viaggio dura ', 'For the one staying on Earth the trip lasts ') + '2d/v = <b class="bsiFX-num">' + fmt(R.T) + t(' anni', ' years') + '</b>; ' + t('per chi viaggia ', 'for the traveller ') + 'T/γ = <b class="bsiFX-num">' + fmt(R.tau) + t(' anni', ' years') + '</b>: ' + t('torna più giovane di ', 'comes back younger by ') + '<b>' + fmt(R.differenza) + t(' anni', ' years') + '</b>.<br>' + t('Ognuno manda un segnale luminoso ogni anno. In allontanamento i segnali arrivano ogni ', 'Each sends a light signal every year. While receding the signals arrive every ') + '√((1+β)/(1−β)) = ' + fmt(R.k) + t(' anni, in avvicinamento ogni ', ' years, while approaching every ') + fmt(1 / R.k) + '.<br>' + t('Il viaggiatore vede il cambio di frequenza a metà del SUO viaggio (quando inverte); la Terra lo vede solo quando le arriva la luce dell’inversione, a ', 'The traveller sees the frequency change halfway through HIS trip (when he turns); the Earth sees it only when the light of the turnaround arrives, at ') + fmt(R.tInv) + t(' anni: per questo le due storie non sono simmetriche.', ' years: that is why the two stories are not symmetric.');
     }
     calcola();
