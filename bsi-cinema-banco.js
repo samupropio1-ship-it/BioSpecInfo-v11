@@ -49,7 +49,7 @@
     'vec3 norma(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy*mappa(p + e.xyy).x + e.yyx*mappa(p + e.yyx).x + e.yxy*mappa(p + e.yxy).x + e.xxx*mappa(p + e.xxx).x); }',
     'float ombra(vec3 p){ float s = .03, k = 1.; for (int i = 0; i < 26; i++) { float h = mappa(p + KL*s).x; k = min(k, 14.*h/s); s += clamp(h, .03, .35); if (k < .01 || s > 7.) break; } k = clamp(k, 0., 1.); return k*k*(3. - 2.*k); }',
     'float chiuso(vec3 p, vec3 n){ float a = 0., w = 1.; for (int i = 1; i <= 4; i++) { float h = .07*float(i); a += w*max(0., h - mappa(p + n*h).x); w *= .7; } return clamp(1. - 2.0*a, 0., 1.); }',
-    'vec3 accendi(vec3 p, vec3 d, vec3 n, float id, vec3 ri){ float me, ru, em; vec3 a = mat(p, n, id, me, ru, em); if (em > .5) return a*(.55 + .6*max(0., -dot(n, d))); float di = max(0., dot(n, KL)), om = di > 0. ? ombra(p + n*.01) : 0., ao = chiuso(p, n), nv = max(0., -dot(n, d)); vec3 f0 = mix(vec3(.04), a, me), F = f0 + (1. - f0)*pow(1. - nv, 5.)*(1. - ru*.7); vec3 h = normalize(KL - d); float sp = pow(max(0., dot(n, h)), mix(400., 24., ru))*mix(3.5, .5, ru)*om; return a*(1. - .85*me)*(vec3(2.1, 1.95, 1.75)*di*om + vec3(.26, .32, .42)*ao*(.6 + .4*n.z)) + F*(ri*mix(.25, 1., ao) + sp*vec3(2., 1.9, 1.7)); }',
+    'vec3 accendi(vec3 p, vec3 d, vec3 n, float id, vec3 ri){ float me, ru, em; vec3 a = mat(p, n, id, me, ru, em); if (em > .5) return a*(.55 + .6*max(0., -dot(n, d))); float di = max(0., dot(n, KL)), om = di > 0. ? ombra(p + n*.01) : 0., ao = chiuso(p, n), nv = max(0., -dot(n, d)); vec3 f0 = mix(vec3(.04), a, me), F = f0 + (1. - f0)*pow(1. - nv, 5.)*(1. - ru*.7); vec3 h = normalize(KL - d); float sp = pow(max(0., dot(n, h)), mix(400., 24., ru))*mix(3.5, .5, ru)*om; return a*(1. - .85*me)*(vec3(2.1, 1.95, 1.75)*di*om + vec3(.26, .32, .42)*ao*(.6 + .4*n.z)) + F*(ri*mix(.25, 1., ao) + sp*vec3(2., 1.9, 1.7)) + a*em*8.; }',
     'float cerca(vec3 o, vec3 d, float s, int mx, out float id){ id = -1.; for (int i = 0; i < PASSI; i++) { if (i >= mx) break; vec2 h = mappa(o + d*s); if (h.x < .0009*(1. + s*.5)) { id = h.y; return s; } s += h.x; if (s > 34.) break; } return LONT; }',
     'vec3 vedi(vec3 o, vec3 d, int mx, out float s){ vec3 fo = mix(vec3(.030, .032, .038), vec3(.010, .013, .020), smoothstep(-.05, .5, d.z)); float id; s = cerca(o, d, .02, mx, id); if (id < 0.) return fo; vec3 p = o + d*s, n = norma(p), r = reflect(d, n), ri = studio(r, .15); if (id < .5) ri = studio(r, .5)*.6;',
     '    #ifdef SPEC\n    float j, e = cerca(p + n*.015, r, .02, 40, j); if (j >= 0. && e < 9.) { float me, ru, em; vec3 q = p + r*e, m = norma(q), a = mat(q, m, j, me, ru, em); ri = em > .5 ? a : a*(.25 + 1.3*max(0., dot(m, KL))) + a*me*studio(reflect(r, m), .4); if (id < .5) ri *= .55; }\n    #endif',
@@ -74,6 +74,11 @@
   C.sopra = function (dx, div, rapporto, tre) {
     var L3 = g.BSILab3D; if (!L3) return; C.stileDx(); dx.classList.add('bsiCI-dx'); L3.stile();
     L3.caricaThree().then(function () { var S = new L3.Scena(dx, rapporto); dx.insertBefore(S.box, dx.firstChild); div._scena = S; setTimeout(function () { tre(S, g.THREE); }, 0); }).catch(function (e) { if (g.console) console.error(e); });
+  };
+  /** due tracce (valori 0…1) in una tessitura da 512 punti: per gli schermi e per i profili di temperatura */
+  C.tracce = function (T) {
+    var N = 512, d = new Uint8Array(N * 4), x = new T.DataTexture(d, N, 1, T.RGBAFormat); x.minFilter = x.magFilter = T.LinearFilter;
+    return { tex: x, metti: function (f, h) { for (var i = 0; i < N; i++) { var u = i / (N - 1); d[4 * i] = Math.round(255 * Math.max(0, Math.min(1, f(u)))); d[4 * i + 1] = h ? Math.round(255 * Math.max(0, Math.min(1, h(u)))) : 0; } x.needsUpdate = true; } };
   };
   /** ❚❚ / ▶ nella barra della vista: chi preferisce meno movimento parte fermo (WCAG 2.2.2) */
   C.pausa = function (S) {

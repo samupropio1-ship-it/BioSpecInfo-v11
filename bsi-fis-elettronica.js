@@ -237,7 +237,7 @@
 
   /* ─── 1. Raddrizzatori ─────────────────────────────────────────────────── */
   function schedaRaddrizzatore(div) {
-    var G = griglia(div), pan = G.pan, st = { ponte: true, Vp: 17, f: 50, C: 1000, R: 100, Vd: 0.7 };
+    var G = griglia(div), pan = G.pan, st = { ponte: true, Vp: 17, f: 50, C: 1000, R: 100, Vd: 0.7 }, cb = {};
     eq(pan, 'ΔV ≈ I/(f C)  (semionda),  I/(2 f C)  (ponte)');
     F.scelta(pan, ['Circuito', 'Circuit'], [['ponte', t('ponte di Graetz (doppia semionda)', 'bridge (full wave)')], ['semi', t('una semionda', 'half wave')]], 'ponte', function (v) { st.ponte = v === 'ponte'; calcola(); });
     F.cursore(pan, ['Tensione di picco V_p (V)', 'Peak voltage V_p (V)'], 3, 40, 0.5, st.Vp, function (v) { st.Vp = v; calcola(); });
@@ -256,8 +256,12 @@
       var k0 = Math.floor(R.t.length * 5 / 8), xs = R.t.slice(k0).map(function (x) { return x * 1000; });
       F.grafico(tela, { serie: [{ x: xs, y: R.vs.slice(k0), col: '#34465f', etich: 'v_s' }, { x: xs, y: R.vs.slice(k0).map(function (v) { return st.ponte ? Math.abs(v) : v; }), col: '#6bcfff', tratt: true, etich: st.ponte ? '|v_s|' : 'v_s' }, { x: xs, y: R.vc.slice(k0), col: '#5eead4', larg: 2.5, etich: 'v_C' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#6bcfff', etich: ['sorgente', 'source'] }, { col: '#5eead4', etich: ['uscita sul condensatore', 'capacitor output'] }], descr: ['Tensione raddrizzata e livellata', 'Rectified and smoothed voltage'] });
       F.grafico(tela2, { serie: [{ x: xs, y: R.id.slice(k0), col: '#ff8a80', etich: 'i_D' }], linee: [{ y: I, col: '#ffd24a', etich: t('corrente del carico', 'load current') }], ymin: 0, xl: ['tempo (ms)', 'time (ms)'], yl: ['corrente nei diodi (A)', 'diode current (A)'], descr: ['Corrente impulsiva nei diodi', 'Pulsed diode current'] });
+      var A = R.vs.slice(k0).map(function (v) { return st.ponte ? Math.abs(v) : v; }), B = R.vc.slice(k0), lo = Math.min(0, Math.min.apply(null, A)), hi = Math.max.apply(null, A);
+      function in01(v) { return function (u) { var k = Math.min(v.length - 1, Math.round(u * (v.length - 1))); return 0.08 + 0.84 * (v[k] - lo) / (hi - lo); }; }
+      cb.dati = { M: [0, 1, st.ponte ? 2 : 1, 1], R: st.R, a: in01(B), b: in01(A), i: function () { return 0.5; }, testo: function () { return t('verde: sul carico · rosso: prima del condensatore', 'green: on the load · red: before the capacitor') + ' · ΔV = ' + fmt(R.ripple) + ' V'; } };
+      if (cb.nuovo) cb.nuovo();
     }
-    calcola(); F.alRidimensiona(calcola);
+    calcola(); F.alRidimensiona(calcola); if (F.oscilloscopio) F.oscilloscopio(G.dx, div, cb);
   }
 
   /* ─── 2. Diodi e Zener ─────────────────────────────────────────────────── */

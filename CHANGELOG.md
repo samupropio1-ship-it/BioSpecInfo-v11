@@ -7,6 +7,14 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v373] — in lavorazione
+
+### ⚡ Circuiti, laser, calore e clima dal vero
+- Nuovo `bsi-cinema-elettro.js`. Transitori, corrente alternata e raddrizzatori: un circuito stampato con i componenti veri (la resistenza ha le fasce giuste) e un oscilloscopio che mostra le tracce calcolate.
+- Laser: la barretta che si accende con l'inversione e il fascio che segue i fotoni; il Mach–Zehnder su un tavolo ottico.
+- Calore: barra vista da una termocamera, sfera di ferro rovente, parete in sezione con mattoni, isolante e neve.
+- Clima: la Terra che si copre di ghiaccio, le due piattaforme di Coriolis.
+
 ## [bsi-v372] — 2027-01-01
 
 ### 🧊 Realismo: fisica statistica e spin

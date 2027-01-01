@@ -177,7 +177,7 @@
 
   /* ═══ 3. ghiaccio–albedo e isteresi ═════════════════════════════════════ */
   function schedaIsteresi(div) {
-    var G = griglia(div), st = { Smin: 0.8, Smax: 1.5, vel: 1 }, info = nota(G.pan), T, S, fase, pts, bif = biforcazioni(), ramo;
+    var G = griglia(div), st = { Smin: 0.8, Smax: 1.5, vel: 1 }, info = nota(G.pan), T, S, fase, pts, bif = biforcazioni(), cb = {};
     F.cursore(G.pan, ['S minima (× 1361 W/m²)', 'minimum S (× 1361 W/m²)'], 0.7, 1.0, 0.01, st.Smin, function (v) { st.Smin = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['S massima (× 1361 W/m²)', 'maximum S (× 1361 W/m²)'], 1.0, 1.7, 0.01, st.Smax, function (v) { st.Smax = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['velocità del ciclo', 'cycle speed'], 0.25, 4, 0.25, st.vel, function (v) { st.vel = v; }, function (v) { return '×' + v; });
@@ -195,11 +195,17 @@
       }
     })();
     function azzera() { S = st.Smax; var eq = equilibri(S * S0); T = eq.length ? eq[eq.length - 1].T : 300; fase = 0; pts = []; if (ctl) ctl.sveglia(); }
+    nota(G.pan).innerHTML = '<i>' + t('Il ghiaccio sul pianeta segue l’albedo del modello, che ha una sola temperatura per tutta la Terra: dove passa il bordo dei ghiacci è disegnato. I continenti sono inventati.', 'The ice on the planet follows the albedo of the model, which has a single temperature for the whole Earth: where the ice edge runs is drawn. The continents are invented.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.62, function (S3, TH) {
+      var P = globale.BSICinema.banco(S3, TH, 'neve', function (dt) { if (S3.fermo) return false; P.U.uT.value += Math.min(0.05, dt || 0); return true; }); globale.BSICinema.pausa(S3);
+      cb.posa = function () { P.U.uA.value = Math.max(0, Math.min(1, (albedo(T) - 0.3) / 0.4)); S3.didascalia.textContent = 'S = ' + S.toFixed(2) + ' S₀ · T = ' + T.toFixed(0) + ' K · ' + t('albedo ', 'albedo ') + albedo(T).toFixed(2); }; cb.posa(); S3.vista.bersaglio.set(0, 0, 0); S3.inquadra(6.4, -1.5, 1.35);
+    });
     var ctl = null; azzera();
     ctl = F.anima(cv, function (dt) {
       /* un ciclo completo in 40 s (×1): ogni secondo dello schermo sono 25 anni di modello */
       var anni = dt * 25 * st.vel, n = Math.max(1, Math.ceil(anni / 0.5));
       for (var k = 0; k < n; k++) { fase += dt * st.vel / 40 / n; var fr = fase % 1; S = fr < 0.5 ? st.Smax - (st.Smax - st.Smin) * 2 * fr : st.Smin + (st.Smax - st.Smin) * (2 * fr - 1); T = passoEBM(T, S * S0, anni / n); }
+      if (cb.posa) cb.posa();
       pts.push([S, T]); if (pts.length > 1500) pts.shift();
       F.grafico(cv, { serie: [{ x: curva.st[0], y: curva.st[1], col: '#5eead4', larg: 2.5, etich: [t('stabile', 'stable'), 'stable'] }, { x: curva.in[0], y: curva.in[1], col: '#ff8a80', larg: 2, tratt: true, etich: [t('instabile', 'unstable'), 'unstable'] }, { x: pts.map(function (p) { return p[0]; }), y: pts.map(function (p) { return p[1]; }), col: 'rgba(255,210,74,.55)', larg: 1.5, etich: [t('traiettoria', 'trajectory'), 'trajectory'] }],
         punti: bif.map(function (b) { return { x: b.S / S0, y: b.T, col: '#c9b9ff', r: 5 }; }).concat([{ x: S, y: T, col: '#ffd24a', r: 6 }]), xmin: 0.7, xmax: 1.7, ymin: 180, ymax: 330, xl: ['S / 1361 W/m²', 'S / 1361 W/m²'], yl: ['T (K)', 'T (K)'], descr: ['diagramma di biforcazione del modello ghiaccio–albedo con isteresi', 'bifurcation diagram of the ice–albedo model with hysteresis'], legenda: [{ col: '#5eead4', etich: ['equilibri stabili', 'stable equilibria'] }, { col: '#ff8a80', etich: ['equilibri instabili', 'unstable equilibria'] }, { col: '#ffd24a', etich: ['clima che evolve', 'evolving climate'] }] });
@@ -215,15 +221,15 @@
 
   /* ═══ 4. Coriolis ═══════════════════════════════════════════════════════ */
   function schedaCoriolis(div) {
-    var G = griglia(div), st = { Om: 1, v: 0.6, ang: 0, lat: 45 }, info = nota(G.pan), tt = 0, r0 = [-0.9, 0];
+    var G = griglia(div), st = { Om: 1, v: 0.6, ang: 0, lat: 45 }, info = nota(G.pan), tt = 0, r0 = [-0.9, 0], cb = {};
     F.cursore(G.pan, ['rotazione della piattaforma Ω (rad/s, + antioraria)', 'turntable rotation Ω (rad/s, + anticlockwise)'], -2, 2, 0.05, st.Om, function (v) { st.Om = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['velocità di lancio (raggi/s)', 'launch speed (radii/s)'], 0.2, 2, 0.05, st.v, function (v) { st.v = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['direzione di lancio (°)', 'launch direction (°)'], -60, 60, 1, st.ang, function (v) { st.ang = v; azzera(); });
     F.cursore(G.pan, ['latitudine per le oscillazioni inerziali (°)', 'latitude for inertial oscillations (°)'], -90, 90, 1, st.lat, function (v) { st.lat = v; disegnaIn(); }, function (v) { return (v >= 0 ? v + '° N' : -v + '° S'); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.55), ci = F.tela(G.dx, 0.55);
+    var ci = F.tela(G.dx, 0.55);
     function vrel() { var a = st.ang * Math.PI / 180; return [st.v * Math.cos(a), st.v * Math.sin(a)]; }
-    function azzera() { tt = 0; testo(); if (ctl) ctl.sveglia(); }
+    function azzera() { tt = 0; testo(); if (cb.nuovo) cb.nuovo(); }
     function testo() {
       info.innerHTML = t('Nel riferimento inerziale (a sinistra) nessuna forza agisce sul disco: va dritto, con la velocità di lancio più quella di trascinamento Ω × r₀ del punto di partenza. Sulla piattaforma (a destra) la stessa retta, ruotata di −Ωt, diventa una curva: chi sta sopra la spiega con la forza di Coriolis −2m Ω × v e la centrifuga mΩ²r. Con rotazione antioraria (come l’emisfero nord visto dall’alto del polo) la deviazione è verso destra, con rotazione oraria (emisfero sud) verso sinistra.', 'In the inertial frame (left) no force acts on the puck: it goes straight, with the launch velocity plus the drag velocity Ω × r₀ of the starting point. On the turntable (right) the same line, rotated by −Ωt, becomes a curve: an observer on it explains it with the Coriolis force −2m Ω × v and the centrifugal force mΩ²r. With anticlockwise rotation (like the northern hemisphere seen from above the pole) the deflection is to the right, with clockwise rotation (southern hemisphere) to the left.') + '<br>' +
         t('Sulla Terra conta la componente verticale della rotazione, f = 2Ω sin φ: una massa d’aria o d’acqua lanciata e poi lasciata libera descrive cerchi inerziali di raggio v/f e periodo 2π/f, mezzo giorno pendolare (17 h a 45°); all’equatore f = 0 e la deviazione orizzontale sparisce.', 'On the Earth what counts is the vertical component of the rotation, f = 2Ω sin φ: a mass of air or water set moving and then left free draws inertial circles of radius v/f and period 2π/f, half a pendulum day (17 h at 45°); at the equator f = 0 and the horizontal deflection vanishes.');
@@ -243,29 +249,15 @@
       q.fillStyle = '#8494a8'; q.fillText(t('10 m/s verso est, 36 h, scala ', '10 m/s eastwards, 36 h, scale ') + fmt(2 * mx / 1000) + ' km', 8, H - 8);
       ci.setAttribute('aria-label', t('oscillazione inerziale sul piano f', 'inertial oscillation on the f-plane'));
     }
-    var ctl = null; azzera(); disegnaIn(); F.alRidimensiona(disegnaIn);
-    ctl = F.anima(cv, function (dt) {
-      tt += dt;
-      var v = vrel(), Tfine = 0, p, P = F.pennello(cv), q = P.q, W = P.W, H = P.H, R = Math.min(W / 4, H / 2) * 0.86, cs = [W * 0.25, H / 2], cr = [W * 0.75, H / 2];
-      /* il disco esce dalla piattaforma: tempo di fine dal raggio 1 */
-      while (Tfine < 30) { p = inerziale(r0, v, st.Om, Tfine); if (Tfine > 0.05 && p[0] * p[0] + p[1] * p[1] > 1) break; Tfine += 0.01; }
-      var tc = Math.min(tt, Tfine);
-      [[cs, 0, t('da fuori (inerziale)', 'from outside (inertial)')], [cr, 1, t('da dentro (rotante)', 'from inside (rotating)')]].forEach(function (c) {
-        var o = c[0], rot = c[1] ? 0 : st.Om * tc;
-        q.fillStyle = '#0d2238'; q.beginPath(); q.arc(o[0], o[1], R, 0, 2 * Math.PI); q.fill(); q.strokeStyle = '#2a4a6e'; q.stroke();
-        for (var k = 0; k < 4; k++) { var a = rot + k * Math.PI / 4; q.strokeStyle = 'rgba(107,207,255,.25)'; q.beginPath(); q.moveTo(o[0] - R * Math.cos(a), o[1] + R * Math.sin(a)); q.lineTo(o[0] + R * Math.cos(a), o[1] - R * Math.sin(a)); q.stroke(); }
-        q.strokeStyle = '#ffd24a'; q.lineWidth = 2; q.beginPath();
-        for (var s = 0; s <= tc + 1e-9; s += Math.max(0.01, tc / 200)) { var pp = c[1] ? rotante(r0, v, st.Om, s) : inerziale(r0, v, st.Om, s); if (s === 0) q.moveTo(o[0] + pp[0] * R, o[1] - pp[1] * R); else q.lineTo(o[0] + pp[0] * R, o[1] - pp[1] * R); }
-        q.stroke(); q.lineWidth = 1;
-        var pe = c[1] ? rotante(r0, v, st.Om, tc) : inerziale(r0, v, st.Om, tc);
-        q.fillStyle = '#ff8a80'; q.beginPath(); q.arc(o[0] + pe[0] * R, o[1] - pe[1] * R, 6, 0, 2 * Math.PI); q.fill();
-        var lo = c[1] ? r0 : ruota(r0, st.Om * tc); q.fillStyle = '#5eead4'; q.beginPath(); q.arc(o[0] + lo[0] * R, o[1] - lo[1] * R, 4, 0, 2 * Math.PI); q.fill();
-        q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.textAlign = 'center'; q.fillText(c[2], o[0], H - 4);
-      });
-      q.fillStyle = '#c9d3df'; q.textAlign = 'left'; q.fillText((st.Om >= 0 ? '↺ ' : '↻ ') + 'Ω = ' + st.Om.toFixed(2) + ' rad/s', 6, 14);
-      cv.setAttribute('aria-label', t('disco su una piattaforma rotante visto da fuori e da dentro', 'puck on a turntable seen from outside and inside'));
-      if (tt > Tfine + 1.5) return false;
-    }, { ricomincia: azzera });
+    azzera(); disegnaIn(); F.alRidimensiona(disegnaIn);
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.56, function (S, T) {
+      var Tfine = 0, via = new T.Group(), prec = -1, P = globale.BSICinema.banco(S, T, 'giostra', function (dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); if (tt > Tfine + 1.5) tt = 0; posa(); return true; }, { uVe: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S); S.aggiungi(via);
+      function pulisci() { while (via.children.length) { var o = via.children.pop(); o.geometry.dispose(); o.material.dispose(); } }
+      function scia(f, x, tc) { var p = []; for (var i = 0; i <= 40; i++) { var q = f(r0, vrel(), st.Om, tc * i / 40); p.push(new T.Vector3(x + q[0] * 2.08, q[1] * 2.08, 0.645)); } via.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 60, 0.026, 6), new T.MeshBasicMaterial({ color: 0xffc62e }))); }
+      function posa() { var tc = Math.min(tt, Tfine), a = inerziale(r0, vrel(), st.Om, tc), b = rotante(r0, vrel(), st.Om, tc); P.U.uA.value = st.Om * tc; P.U.uVe.value.set(a[0], a[1], b[0], b[1]); if (tc > 0.03 && Math.abs(tc - prec) > 0.03) { prec = tc; pulisci(); scia(inerziale, -2.35, tc); scia(rotante, 2.35, tc); } else if (tc <= 0.03) { prec = -1; pulisci(); } S.didascalia.textContent = t('a sinistra da fuori, a destra da sopra la piattaforma', 'left: from outside, right: riding the turntable') + ' · Ω = ' + st.Om.toFixed(2) + ' rad/s'; }
+      cb.nuovo = function () { var v = vrel(), p; Tfine = 0; /* il disco esce dalla piattaforma: tempo di fine dal raggio 1 */ while (Tfine < 30) { p = inerziale(r0, v, st.Om, Tfine); if (Tfine > 0.05 && p[0] * p[0] + p[1] * p[1] > 1) break; Tfine += 0.01; } if (S.fermo) tt = Tfine; posa(); P.Q.cambia(); };
+      cb.nuovo(); S.vista.bersaglio.set(0, 0, 0.3); S.inquadra(10.4, -1.5708, 0.72);
+    });
   }
 
   F.sezione('sfisclima', {

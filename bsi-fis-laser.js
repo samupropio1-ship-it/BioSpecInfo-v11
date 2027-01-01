@@ -128,7 +128,7 @@
 
   /* ═══ 1. equazioni di bilancio ══════════════════════════════════════════ */
   function schedaBilancio(div) {
-    var G = griglia(div), st = { x: 2, r: 1000, N: 20 }, info = nota(G.pan), y, tt, storia, EPS = 1e-6;
+    var G = griglia(div), st = { x: 2, r: 1000, N: 20 }, info = nota(G.pan), y, tt, storia, EPS = 1e-6, cb = {};
     F.cursore(G.pan, ['pompa x = R/R_soglia', 'pump x = R/R_threshold'], 0, 5, 0.05, st.x, function (v) { st.x = v; azzera(); disegnaP(); }, function (v) { return v.toFixed(2); });
     F.scelta(G.pan, ['τ/τ_c (vita del livello / vita del fotone)', 'τ/τ_c (level lifetime / photon lifetime)'], [['100', '100'], ['1000', '1000'], ['10000', '10⁴']], '1000', function (v) { st.r = +v; azzera(); });
     F.cursore(G.pan, ['atomi attivi N_tot/N_soglia (3 vs 4 livelli)', 'active atoms N_tot/N_thr (3 vs 4 levels)'], 2, 200, 1, st.N, function (v) { st.N = v; disegna34(); });
@@ -150,6 +150,7 @@
       var xs = storia.map(function (p) { return p[0]; });
       F.grafico(cv, { serie: [{ x: xs, y: storia.map(function (p) { return p[1]; }), col: '#ffc45a', larg: 2, etich: 'n' }], linee: [{ y: 1, col: '#8494a8', etich: t('soglia n = 1', 'threshold n = 1') }], xmin: 0, xmax: 12, ymin: 0, ymax: Math.max(1.6, st.x * 1.05), xl: ['t / τ', 't / τ'], yl: ['inversione n', 'inversion n'], descr: ['inversione di popolazione nel tempo', 'population inversion over time'] });
       F.grafico(cf, { serie: [{ x: xs, y: storia.map(function (p) { return p[2]; }), col: '#ff8a80', larg: 1.5, etich: 's' }], linee: st.x > 1 ? [{ y: st.x - 1, col: '#8494a8', etich: 's = x − 1' }] : [], xmin: 0, xmax: 12, ymin: 0, xl: ['t / τ', 't / τ'], yl: ['fotoni s', 'photons s'], descr: ['numero di fotoni nel tempo: spike e oscillazioni di rilassamento', 'photon number over time: spikes and relaxation oscillations'] });
+      if (cb.posa) cb.posa();
       if (tt >= 12) return false;
     }, { ricomincia: azzera });
     function disegnaP() {
@@ -162,6 +163,12 @@
       var ymax = uscita4(Math.pow(10, 1.5), N) * 0.15;
       F.grafico(c34, { serie: [{ x: xs, y: y4, col: '#5eead4', larg: 2.5, etich: [t('4 livelli', '4 levels'), '4 levels'] }, { x: xs, y: y3, col: '#c9b9ff', larg: 2.5, etich: [t('3 livelli', '3 levels'), '3 levels'] }], punti: [{ x: Math.log10(W4), y: 0, col: '#5eead4', r: 5 }, { x: Math.log10(W3), y: 0, col: '#c9b9ff', r: 5 }], xmin: -3, xmax: 1.5, ymin: 0, ymax: ymax, xl: ['log₁₀ (W_p τ)', 'log₁₀ (W_p τ)'], yl: ['uscita (u. arb.)', 'output (arb. u.)'], descr: ['tre contro quattro livelli: soglie', 'three versus four levels: thresholds'], legenda: [{ col: '#5eead4', etich: ['4 livelli: W τ = 1/(N−1) = ' + fmt(W4), '4 levels: W τ = 1/(N−1) = ' + fmt(W4)] }, { col: '#c9b9ff', etich: ['3 livelli: W τ = (N+1)/(N−1) = ' + fmt(W3), '3 levels: W τ = (N+1)/(N−1) = ' + fmt(W3)] }] });
     }
+    nota(G.pan).innerHTML = '<i>' + t('La barretta si accende con l’inversione n, il fascio con i fotoni s: la luminosità è compressa, altrimenti i picchi brucerebbero tutto. Il laser a stato solido vero emette nell’infrarosso, qui mostrato rosso.', 'The rod lights up with the inversion n, the beam with the photons s: brightness is compressed, otherwise the spikes would burn everything out. The real solid-state laser emits in the infrared, shown red here.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.56, function (S, T) {
+      var mosso = true, P = globale.BSICinema.banco(S, T, 'laser', function () { var m = mosso; mosso = false; return m; });
+      cb.posa = function () { var l = Math.sqrt(Math.max(0, y[1])) * 0.8; P.U.uA.value = l; P.U.uB.value = l * 0.8; P.U.uC.value = Math.min(1, y[0] / 1.6); P.U.uD.value = st.x / 5; S.didascalia.textContent = 't = ' + tt.toFixed(2) + ' τ · n = ' + y[0].toFixed(2) + ' · s = ' + (y[1] < 1e-3 ? '≈ 0' : y[1].toFixed(2)); mosso = true; if (P.Q) P.Q.cambia(); };
+      cb.posa(); S.vista.bersaglio.set(0.4, 0, 1.1); S.inquadra(9.2, -1.28, 1.20);
+    });
     disegnaP(); disegna34(); F.alRidimensiona(function () { disegnaP(); disegna34(); });
   }
 
@@ -235,33 +242,26 @@
 
   /* ═══ 4. Mach–Zehnder a fotoni singoli ══════════════════════════════════ */
   function schedaMZ(div) {
-    var G = griglia(div), st = { D: 0, vel: 20, seme: 11 }, info = nota(G.pan), NB = 48, PER = 120, gen, c1, c2, bin, nel, ultimo, ph = [];
+    var G = griglia(div), st = { D: 0, vel: 20, seme: 11 }, info = nota(G.pan), NB = 48, PER = 120, gen, c1, c2, bin, nel, ph = [], cb = {}, n1 = 0, n2 = 0;
     for (var i = 0; i < NB; i++) ph.push(4 * Math.PI * (i + 0.5) / NB);
     F.cursore(G.pan, ['informazione sul cammino D', 'which-path information D'], 0, 1, 0.01, st.D, function (v) { st.D = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['fotoni per fotogramma', 'photons per frame'], 1, 200, 1, st.vel, function (v) { st.vel = v; });
     F.bottone(G.pan, ['Cammino noto (D = 1)', 'Path known (D = 1)'], function () { st.D = 1; azzera(); });
     F.bottone(G.pan, ['Nuovo seme', 'New seed'], function () { st.seme = (Math.random() * 1e9) | 0; azzera(); });
     G.pan.appendChild(info);
-    var cs = F.tela(G.dx, 0.45), ch = F.tela(G.dx, 0.42);
-    function azzera() { gen = fotoni(st.seme); c1 = new Float64Array(NB); c2 = new Float64Array(NB); bin = 0; nel = 0; ultimo = null; if (ctl) ctl.sveglia(); }
+    var ch = F.tela(G.dx, 0.42);
+    function azzera() { gen = fotoni(st.seme); c1 = new Float64Array(NB); c2 = new Float64Array(NB); bin = 0; nel = 0; if (ctl) ctl.sveglia(); }
+    nota(G.pan).innerHTML = '<i>' + t('I fotoni passano uno alla volta: i fasci rossi indicano i cammini possibili e, dopo il secondo divisore, la probabilità di ogni uscita. I rivelatori si accendono con i conteggi.', 'Photons pass one at a time: the red beams mark the possible paths and, after the second splitter, the probability of each output. The detectors light up with the counts.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.6, function (S, T) {
+      var mosso = true, P = globale.BSICinema.banco(S, T, 'mz', function () { var m = mosso; mosso = false; return m; }, { uVe: { value: new T.Vector4(0, 0, 0, 0) } });
+      cb.posa = function (phi) { var p = pMZ(phi, st.D), n = Math.max(1, n1 + n2); P.U.uA.value = p; P.U.uB.value = 1 - p; P.U.uC.value = n1 / n; P.U.uD.value = n2 / n; P.U.uVe.value.set(phi, st.D, 0, 0); S.didascalia.textContent = 'φ = ' + (phi / Math.PI).toFixed(2) + 'π · P(D1) = ' + p.toFixed(2) + ' · P(D2) = ' + (1 - p).toFixed(2); mosso = true; P.Q.cambia(); };
+      cb.posa(ph[Math.min(bin, NB - 1)]); S.vista.bersaglio.set(-0.2, 0.4, 0.6); S.inquadra(9.4, -1.75, 0.98);
+    });
     var ctl = null; azzera();
-    ctl = F.anima(cs, function (dt) {
-      if (dt > 0) for (var k = 0; k < st.vel && bin < NB; k++) { var d = gen(ph[bin], st.D); if (d === 1) c1[bin]++; else c2[bin]++; ultimo = d; nel++; if (nel >= PER) { nel = 0; bin++; } }
+    ctl = F.anima(ch, function (dt) {
+      n1 = n2 = 0; if (dt > 0) for (var k = 0; k < st.vel && bin < NB; k++) { var d = gen(ph[bin], st.D); if (d === 1) { c1[bin]++; n1++; } else { c2[bin]++; n2++; } nel++; if (nel >= PER) { nel = 0; bin++; } }
       var phi = ph[Math.min(bin, NB - 1)];
-      /* lo schema: sorgente, divisore, specchi, sfasatore, divisore, due rivelatori */
-      var P = F.pennello(cs), q = P.q, W = P.W, H = P.H, x0 = W * 0.12, x1 = W * 0.7, y0 = H * 0.72, y1 = H * 0.22;
-      q.strokeStyle = 'rgba(255,138,128,.55)'; q.lineWidth = 2; q.beginPath(); q.moveTo(16, y0); q.lineTo(x0, y0); q.lineTo(x1, y0); q.lineTo(x1, y1 - 30); q.moveTo(x0, y0); q.lineTo(x0, y1); q.lineTo(W - 30, y1); q.stroke(); q.lineWidth = 1;
-      var bs = function (x, y) { q.strokeStyle = '#6bcfff'; q.lineWidth = 3; q.beginPath(); q.moveTo(x - 12, y + 12); q.lineTo(x + 12, y - 12); q.stroke(); q.lineWidth = 1; };
-      bs(x0, y0); bs(x1, y1);
-      q.strokeStyle = '#c9d3df'; q.lineWidth = 4; q.beginPath(); q.moveTo(x0 - 12, y1 + 12); q.lineTo(x0 + 12, y1 - 12); q.moveTo(x1 - 12, y0 + 12); q.lineTo(x1 + 12, y0 - 12); q.stroke(); q.lineWidth = 1;
-      q.fillStyle = 'rgba(201,185,255,.5)'; q.fillRect((x0 + x1) / 2 - 10, y1 - 12, 20, 24);
-      q.fillStyle = '#c9b9ff'; q.font = '11px system-ui'; q.textAlign = 'center'; q.fillText('φ = ' + (phi / Math.PI).toFixed(2) + 'π', (x0 + x1) / 2, y1 - 18);
-      var det = function (x, y, n, on) { q.fillStyle = on ? '#ffd24a' : '#34465f'; q.beginPath(); q.arc(x, y, 11, 0, 2 * Math.PI); q.fill(); q.fillStyle = '#c9d3df'; q.fillText('D' + n, x, y + 26); };
-      det(W - 22, y1, 1, ultimo === 1); det(x1, y1 - 40, 2, ultimo === 2);
-      if (st.D > 0) { q.fillStyle = 'rgba(255,138,128,' + (0.25 + 0.6 * st.D) + ')'; q.beginPath(); q.arc(x0, (y0 + y1) / 2, 7, 0, 2 * Math.PI); q.fill(); q.fillStyle = '#ff8a80'; q.textAlign = 'left'; q.fillText(t('marcatore di cammino', 'path marker'), x0 + 10, (y0 + y1) / 2 + 4); }
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(20, y0, 5, 0, 2 * Math.PI); q.fill();
-      q.fillStyle = '#9fb1c6'; q.textAlign = 'left'; q.fillText(t('sorgente a fotone singolo', 'single-photon source'), 8, H - 8);
-      cs.setAttribute('aria-label', t('interferometro di Mach–Zehnder con fotoni singoli', 'Mach–Zehnder interferometer with single photons'));
+      if (cb.posa) cb.posa(phi);
       var xs = [], v1 = [], v2 = [], xt = [], yt = [], used = Math.min(bin, NB);
       for (i = 0; i < used; i++) { xs.push(ph[i] / Math.PI); v1.push(c1[i]); v2.push(c2[i]); }
       for (var p = 0; p <= 4 * Math.PI + 1e-9; p += Math.PI / 50) { xt.push(p / Math.PI); yt.push(PER * pMZ(p, st.D)); }
