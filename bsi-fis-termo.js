@@ -137,7 +137,7 @@
 
   /* ═══ 1. cicli ══════════════════════════════════════════════════════════ */
   function schedaCicli(div) {
-    var G = griglia(div), st = { tipo: 'carnot', Tc: 1500, Tf: 300, r: 8, rc: 2, gamma: 1.4 }, info, tab, fr = 0, C;
+    var G = griglia(div), st = { tipo: 'carnot', Tc: 1500, Tf: 300, r: 8, rc: 2, gamma: 1.4 }, info, tab, fr = 0, C, vivo = {};
     F.scelta(G.pan, ['Ciclo', 'Cycle'], [['carnot', 'Carnot'], ['otto', t('Otto (benzina)', 'Otto (petrol)')], ['diesel', 'Diesel'], ['stirling', 'Stirling']], st.tipo, function (v) { st.tipo = v; calcola(); });
     F.scelta(G.pan, ['Gas', 'Gas'], [['1.4', t('biatomico (γ = 1,4)', 'diatomic (γ = 1.4)')], ['1.667', t('monoatomico (γ = 5/3)', 'monatomic (γ = 5/3)')]], '1.4', function (v) { st.gamma = +v; calcola(); });
     F.cursore(G.pan, ['T calda (K)', 'T hot (K)'], 400, 2500, 50, st.Tc, function (v) { st.Tc = v; calcola(); });
@@ -156,10 +156,23 @@
       fr = 0;
     }
     calcola();
+    nota(G.pan).innerHTML = '<i>' + t('L’altezza del gas è proporzionale al volume, il colore alla temperatura del ciclo. Sotto il cilindro: brace quando il gas riceve calore, ghiaccio quando lo cede, sughero quando è isolato.', 'The gas height is proportional to the volume, its colour to the temperature in the cycle. Under the cylinder: embers when the gas takes in heat, ice when it gives it away, cork when it is insulated.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, T) {
+      var Nm = 70, mosso = true, m4 = new T.Matrix4(), mol = [], i, P = globale.BSICinema.banco(S, T, 'pistone', function () { var m = mosso; mosso = false; return m; }), sf = new T.InstancedMesh(new T.SphereGeometry(0.032, 10, 8), new T.MeshBasicMaterial({ color: 0xfff1d8 }), Nm); S.aggiungi(sf);
+      for (i = 0; i < Nm; i++) { var a = 2 * Math.PI * ((i * 0.618034) % 1), r = 0.82 * Math.sqrt((i * 0.754878) % 1), b = 2 * Math.PI * ((i * 0.381966) % 1), w = 2 * ((i * 0.56984) % 1) - 1, s = Math.sqrt(1 - w * w); mol.push([r * Math.cos(a), r * Math.sin(a), (i * 0.41421) % 1, s * Math.cos(b), s * Math.sin(b), w]); }
+      vivo.posa = function (p, k) {
+        var n = 0, x = C[0], tutti = [].concat.apply([], C.map(function (y) { return y.punti; })), Vm = 0, Ta = 1e9, Tb = 0; tutti.forEach(function (q) { Vm = Math.max(Vm, q[0]); Ta = Math.min(Ta, q[2]); Tb = Math.max(Tb, q[2]); }); for (var j = 0; j < C.length; j++) { if (k < n + C[j].punti.length) { x = C[j]; break; } n += C[j].punti.length; }
+        var h = Math.max(0.07, 2.0 * p[0] / Vm), v = 0.016 * Math.sqrt(p[2] / 300); P.U.uA.value = h; P.U.uB.value = (p[2] - Ta) / Math.max(1, Tb - Ta); P.U.uC.value = Math.abs(x.Q) < 1e-6 ? 0 : x.Q > 0 ? 1 : -1;
+        mol.forEach(function (q, i) { q[0] += q[3] * v; q[1] += q[4] * v; q[2] += q[5] * v / h; var l = Math.hypot(q[0], q[1]); if (l > 0.84) { var nx = q[0] / l, ny = q[1] / l, d = q[3] * nx + q[4] * ny; if (d > 0) { q[3] -= 2 * d * nx; q[4] -= 2 * d * ny; } q[0] = nx * 0.84; q[1] = ny * 0.84; } if (q[2] < 0.02) { q[2] = 0.02; q[5] = Math.abs(q[5]); } if (q[2] > 0.98) { q[2] = 0.98; q[5] = -Math.abs(q[5]); } m4.makeTranslation(q[0], q[1], 0.95 + q[2] * h); sf.setMatrixAt(i, m4); }); sf.instanceMatrix.needsUpdate = true;
+        S.didascalia.textContent = x.nome + ' · T = ' + p[2].toFixed(0) + ' K · V = ' + fmt(p[0] * 1000) + ' L · p = ' + fmt(p[1] / 1e5) + ' bar'; mosso = true; P.Q.cambia();
+      };
+      vivo.posa(C[0].punti[0], 0); S.vista.bersaglio.set(0, 0, 2.2); S.inquadra(9.2, -1.2, 1.28);
+    });
     anima(cpv, function (dt) {
       if (!dt) dt = 0;
       fr = (fr + dt * 0.25) % 1;
       var tutti = [].concat.apply([], C.map(function (x) { return x.punti; })), k = Math.floor(fr * tutti.length), p = tutti[k];
+      if (vivo.posa) vivo.posa(p, k);
       var o = F.grafico(cpv, { serie: C.map(function (x, i) { return { x: x.punti.map(function (p) { return p[0] * 1000; }), y: x.punti.map(function (p) { return p[1] / 1e5; }), col: ['#ff8a80', '#ffd24a', '#6bcfff', '#5eead4'][i], larg: 2.2, nascondiMirino: true }; }), xl: ['V (L)', 'V (L)'], yl: ['p (bar)', 'p (bar)'], ymin: 0 });
       o.q.fillStyle = '#fff'; o.q.beginPath(); o.q.arc(o.X(p[0] * 1000), o.Y(p[1] / 1e5), 5, 0, Math.PI * 2); o.q.fill();
       var o2 = F.grafico(cts, { serie: C.map(function (x, i) { return { x: x.punti.map(function (p) { return p[3]; }), y: x.punti.map(function (p) { return p[2]; }), col: ['#ff8a80', '#ffd24a', '#6bcfff', '#5eead4'][i], larg: 2.2, nascondiMirino: true }; }), xl: ['S − S₀ (J/K)', 'S − S₀ (J/K)'], yl: ['T (K)', 'T (K)'] });

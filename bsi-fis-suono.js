@@ -105,35 +105,33 @@
 
   /* ═══ 3. battimenti e Doppler ═══════════════════════════════════════════ */
   function schedaDoppler(div) {
-    var G = griglia(div), st = { f1: 440, f2: 444, vs: 0.6 }, info = nota(G.pan), info2 = F.el('div', { 'class': 'bsiFX-nota' }), fronti = [], xs = 0, tt = 0, tEm = 0;
+    var G = griglia(div), st = { f1: 440, f2: 444, vs: 0.6 }, info = nota(G.pan), info2 = F.el('div', { 'class': 'bsiFX-nota' }), fronti = [], xs = 0, tt = 0, tEm = 0, vivo = {};
     G.pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Battimenti', 'Beats') + '</b>' }));
     F.cursore(G.pan, ['f₁ (Hz)', 'f₁ (Hz)'], 400, 480, 0.5, st.f1, function (v) { st.f1 = v; testo(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['f₂ (Hz)', 'f₂ (Hz)'], 400, 480, 0.5, st.f2, function (v) { st.f2 = v; testo(); }, function (v) { return v.toFixed(1); });
     bottoneAscolta(G.pan, function () { return suona([[st.f1, 1], [st.f2, 1]], 3); });
     G.pan.appendChild(info);
     G.pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>Doppler</b>' }));
-    F.cursore(G.pan, ['velocità della sorgente / velocità del suono', 'source speed / speed of sound'], 0, 1.8, 0.05, st.vs, function (v) { st.vs = v; fronti = []; xs = 0; testo(); }, function (v) { return v.toFixed(2); });
+    F.cursore(G.pan, ['velocità della sorgente / velocità del suono', 'source speed / speed of sound'], 0, 1.8, 0.05, st.vs, function (v) { st.vs = v; fronti = []; xs = 0; if (vivo.nuovo) vivo.nuovo(); testo(); }, function (v) { return v.toFixed(2); });
     G.pan.appendChild(info2);
-    var cv = F.tela(G.dx, 0.6);
     function testo() {
       info.innerHTML = t('Si sentono ', 'You hear ') + '<b>' + fmt(Math.abs(st.f1 - st.f2)) + t(' battimenti al secondo', ' beats per second') + '</b> ' + t('su una nota di ', 'on a note of ') + fmt((st.f1 + st.f2) / 2) + ' Hz.';
       var v = 343, M = st.vs;
       info2.innerHTML = M < 1 ? t('Davanti alla sorgente: ', 'In front of the source: ') + '<b>' + fmt(doppler(440, v, M * v)) + ' Hz</b>, ' + t('dietro: ', 'behind: ') + '<b>' + fmt(doppler(440, v, -M * v)) + ' Hz</b> ' + t('(emessa 440 Hz). I fronti si addensano davanti e si diradano dietro.', '(emitted 440 Hz). Fronts crowd in front and spread behind.') : M === 1 ? t('Alla velocità del suono i fronti si accumulano in un muro: il «muro del suono».', 'At the speed of sound the fronts pile up into a wall: the «sound barrier».') : t('Supersonico (Mach ', 'Supersonic (Mach ') + fmt(M) + t('): i fronti formano un cono di semiapertura θ con sin θ = 1/M = ', '): the fronts form a cone of half-angle θ with sin θ = 1/M = ') + fmt(1 / M) + ' → θ = <b>' + fmt(Math.asin(1 / M) * 180 / Math.PI) + '°</b>' + t('; il cono è il bang sonico.', '; the cone is the sonic boom.');
     }
     testo();
-    F.anima(cv, function (dt) {
-      tt += dt; var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, c = W * 0.18; /* velocita' del suono in px/s */
-      xs += st.vs * c * dt; if (xs > W * 0.75) { xs = 0; fronti = []; }
-      if (tt - tEm > 0.25) { tEm = tt; fronti.push({ x: W * 0.15 + xs, t0: tt }); }
-      q.lineWidth = 1.5;
-      fronti.forEach(function (f) { var r = (tt - f.t0) * c; if (r > W * 1.2) return; q.strokeStyle = 'rgba(94,234,212,' + Math.max(0.15, 1 - r / (W * 0.9)) + ')'; q.beginPath(); q.arc(f.x, H / 2, r, 0, Math.PI * 2); q.stroke(); });
-      q.lineWidth = 1;
-      var sx = W * 0.15 + xs; q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(sx, H / 2, 7, 0, Math.PI * 2); q.fill();
-      /* la direzione del moto e l'osservatore, visibili anche nel primo fotogramma */
-      q.strokeStyle = '#34465f'; q.beginPath(); q.moveTo(10, H / 2); q.lineTo(W - 10, H / 2); q.stroke();
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.fillText(t('sorgente →', 'source →'), sx - 30, H / 2 - 14); q.fillText('👂 ' + t('davanti', 'in front'), W - 90, H / 2 - 8); q.fillText('👂 ' + t('dietro', 'behind'), 12, H / 2 - 8);
-      if (st.vs > 1) { var th = Math.asin(1 / st.vs), L = W; q.strokeStyle = '#ff8a80'; q.lineWidth = 2; q.beginPath(); q.moveTo(sx - L * Math.cos(th), H / 2 - L * Math.sin(th)); q.lineTo(sx, H / 2); q.lineTo(sx - L * Math.cos(th), H / 2 + L * Math.sin(th)); q.stroke(); q.lineWidth = 1; }
-      cv.setAttribute('aria-label', t('fronti d’onda di una sorgente in moto', 'wavefronts of a moving source'));
+    nota(G.pan).innerHTML = '<i>' + t('Le onde d’acqua fanno da modello al suono: stessi fronti circolari, ma in una vasca e molto più lente. La pallina rossa è la sorgente, i due microfoni neri gli ascoltatori davanti e dietro. Oltre la velocità dell’onda compare il cono di Mach.', 'Water waves stand in for sound: the same circular fronts, but in a tank and much slower. The red ball is the source, the two black microphones the listeners ahead and behind. Beyond the wave speed the Mach cone appears.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.62, function (S, T) {
+      var An = [], i, c = 1.5; for (i = 0; i < 28; i++) An.push(new T.Vector3()); var P = globale.BSICinema.banco(S, T, 'vasca', function (dt) { if (S.fermo) return false; passo(Math.min(0.05, dt || 0)); return true; }, { uAn: { value: An } }); globale.BSICinema.pausa(S);
+      function passo(dt) {
+        tt += dt; xs += st.vs * c * dt; if (xs > 5.6) { xs = 0; fronti = []; }
+        if (tt - tEm > 0.24) { tEm = tt; fronti.push({ x: -2.8 + xs, t0: tt }); } while (fronti.length > 28) fronti.shift();
+        for (i = 0; i < 28; i++) { var f = fronti[i]; if (!f) { An[i].set(0, 0, 0); continue; } var r = (tt - f.t0) * c; An[i].set(f.x, r, Math.min(1, r * 3) * 0.85 / Math.sqrt(1 + 0.9 * r)); }
+        P.U.uT.value = tt; P.U.uA.value = -2.8 + xs; P.U.uB.value = Math.sin(2 * Math.PI * tt / 0.24);
+        S.didascalia.textContent = t('sorgente a ', 'source at ') + st.vs.toFixed(2) + t(' volte la velocità dell’onda', ' times the wave speed') + (st.vs > 1 ? ' · ' + t('angolo di Mach ', 'Mach angle ') + (Math.asin(1 / st.vs) * 180 / Math.PI).toFixed(0) + '°' : '');
+      }
+      vivo.nuovo = function () { tEm = tt; if (S.fermo) { for (var k = 0; k < 140; k++) passo(0.015); } else passo(0); P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 0.4); S.inquadra(9.4, -1.5708, 0.85);
     });
   }
 

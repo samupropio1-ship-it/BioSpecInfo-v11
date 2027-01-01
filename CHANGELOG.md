@@ -21,6 +21,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Diffrazione sul banco ottico, con la figura calcolata sullo schermo; la catena di maglie d'acciaio che si posa sulla catenaria.
 - Quando un moto si ferma l'immagine non lascia più la scia dell'ultima posizione.
 
+### 🧪 Vasca d'onde, pistone, cella elettrochimica
+- Nuovo `bsi-cinema-laboratorio.js`. L'effetto Doppler in una vasca d'acqua, fino al cono di Mach; i cicli termodinamici con il cilindro, lo stantuffo e la sorgente calda o fredda; la voltammetria con la cella a tre elettrodi.
+
 ### 🧵 Matematica sul tavolo
 - Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
 
