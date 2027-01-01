@@ -195,11 +195,10 @@
   var NOMI = { retta: ['segmento', 'straight line'], cerchio: ['arco di cerchio', 'circular arc'], parabola: ['parabola', 'parabola'], cicloide: ['cicloide', 'cycloid'] };
   var COLORI = { retta: '#ff8a80', cerchio: '#6bcfff', parabola: '#c9b9ff', cicloide: '#ffd24a' };
   function schedaBrachi(div) {
-    var G = griglia(div), st = { xB: 3, yB: 1.2 }, info = nota(G.pan), K, tav, T, tau = 0, fine;
+    var G = griglia(div), st = { xB: 3, yB: 1.2 }, info = nota(G.pan), K, tav, T, tau = 0, fine, vivo = {};
     F.cursore(G.pan, ['distanza orizzontale xB (m)', 'horizontal distance xB (m)'], 0.5, 5, 0.05, st.xB, function (v) { st.xB = v; calcola(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['dislivello yB (m)', 'drop yB (m)'], 0.3, 3, 0.05, st.yB, function (v) { st.yB = v; calcola(); }, function (v) { return v.toFixed(2); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.62), ctl;
     function calcola() {
       K = curve(st.xB, st.yB); tav = {}; T = {}; fine = 0;
       Object.keys(NOMI).forEach(function (k) { var r = tempo(K[k], 1500, true); tav[k] = r.tab; T[k] = r.T; fine = Math.max(fine, r.T); });
@@ -208,7 +207,7 @@
       info.innerHTML = ord.map(function (k, i) { return '<span style="color:' + COLORI[k] + '">●</span> ' + F.tt(NOMI[k]) + ': <b class="bsiFX-num">' + T[k].toFixed(4) + ' s</b>' + (i === 0 ? ' 🏁' : ''); }).join('<br>') +
         '<br>' + t('Cicloide: θ_fine = ', 'Cycloid: θ_end = ') + K.dati.theta.toFixed(4) + ' rad, R = ' + K.dati.R.toFixed(4) + ' m, √(R/g)·θ = <b class="bsiFX-num">' + K.dati.T.toFixed(4) + ' s</b>' + (K.dati.theta > Math.PI ? t(' (scende sotto B e risale)', ' (dips below B and climbs back)') : '') +
         '<br>' + t('Il tempo T = ∫ ds/√(2gy) è un funzionale della curva; la sua equazione di Eulero–Lagrange (con l’identità di Beltrami, perché l’integrando non dipende da x) dà y(1 + y′²) = 2R: la cicloide, la curva di un punto su una ruota che rotola. Il segmento è il più corto ma il più lento: conviene cadere ripidi all’inizio e guadagnare velocità.', 'The time T = ∫ ds/√(2gy) is a functional of the curve; its Euler–Lagrange equation (with the Beltrami identity, since the integrand does not depend on x) gives y(1 + y′²) = 2R: the cycloid, traced by a point on a rolling wheel. The straight line is the shortest but slowest: it pays to fall steeply at first and gain speed.');
-      if (ctl) ctl.sveglia();
+      if (vivo.nuovo) vivo.nuovo();
     }
     function posizione(tab, tt) {
       if (tt >= tab[tab.length - 1][0]) return tab[tab.length - 1];
@@ -216,22 +215,24 @@
       var a = tab[lo], b = tab[hi], f = (tt - a[0]) / (b[0] - a[0] || 1); return [tt, a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])];
     }
     calcola();
-    ctl = F.anima(cv, function (dt) {
-      tau += dt * 0.5;
-      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, ymax = st.yB;
-      tav.cicloide.forEach(function (p) { ymax = Math.max(ymax, p[2]); }); tav.cerchio.forEach(function (p) { ymax = Math.max(ymax, p[2]); });
-      var sc = Math.min((W - 40) / st.xB, (H - 40) / ymax), ox = 20 + (W - 40 - sc * st.xB) / 2, oy = 20, X = function (x) { return ox + x * sc; }, Y = function (y) { return oy + y * sc; };
-      Object.keys(NOMI).forEach(function (k) {
-        q.strokeStyle = COLORI[k]; q.globalAlpha = 0.75; q.lineWidth = 2; q.beginPath();
-        tav[k].forEach(function (p, i) { if (i % 5 && i !== tav[k].length - 1) return; if (i) q.lineTo(X(p[1]), Y(p[2])); else q.moveTo(X(p[1]), Y(p[2])); }); q.stroke(); q.globalAlpha = 1;
-        var b = posizione(tav[k], tau); q.fillStyle = COLORI[k]; q.beginPath(); q.arc(X(b[1]), Y(b[2]), 6, 0, 2 * Math.PI); q.fill();
-        if (tau >= T[k]) { q.font = '11px system-ui'; q.textAlign = 'right'; q.fillText(F.tt(NOMI[k]) + ' ' + T[k].toFixed(3) + ' s', W - 8, 16 + 14 * Object.keys(NOMI).indexOf(k)); q.textAlign = 'left'; }
-      });
-      q.lineWidth = 1; q.fillStyle = '#e6fffb'; q.font = '12px system-ui'; q.fillText('A', X(0) - 4, Y(0) - 6); q.fillText('B', X(st.xB) + 6, Y(st.yB) + 4);
-      q.fillStyle = '#8494a8'; q.fillText('t = ' + Math.min(tau, fine).toFixed(3) + ' s', 8, H - 8);
-      cv.setAttribute('aria-label', t('gara delle perline: segmento, cerchio, parabola, cicloide', 'bead race: line, circle, parabola, cycloid'));
-      if (tau > fine + 0.6) return false;
-    }, { ricomincia: function () { tau = 0; } });
+    nota(G.pan).innerHTML = '<i>' + t('Quattro piste affiancate con gli stessi estremi, in scala: una biglia per curva, senza attrito e senza rotolamento. La gara è rallentata quattro volte.', 'Four tracks side by side with the same end points, to scale: one ball per curve, no friction and no rolling. The race is slowed down four times.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.62, function (S, T) {
+      var KK = Object.keys(NOMI), da = new Float32Array(2048), tx = new T.DataTexture(da, 512, 1, T.RGBAFormat, T.FloatType), sc, ymax; tx.minFilter = tx.magFilter = T.NearestFilter;
+      var P = globale.BSICinema.banco(S, T, 'piste', function (dt) { if (S.fermo) return false; tau += Math.min(0.05, dt || 0) * 0.25; if (tau > fine + 0.6) tau = 0; posa(); return true; }, { uTr: { value: tx }, uVe: { value: new T.Vector4(0, 0, 0, 0) }, uBz: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      function Z(y) { return 0.35 + (ymax - y) * sc; }
+      function posa() {
+        var X = [], Y = []; KK.forEach(function (k) { var b = posizione(tav[k], tau), a = posizione(tav[k], Math.max(0, tau - 0.01)), c = posizione(tav[k], tau + 0.01), dx = c[1] - a[1], dy = c[2] - a[2], l = Math.hypot(dx, dy) || 1, x = b[1] * sc - P.U.uA.value, z = Z(b[2]); X.push(x + 0.09 * dy / l); Y.push(z + 0.09 * dx / l); }); P.U.uVe.value.set(X[0], X[1], X[2], X[3]); P.U.uBz.value.set(Y[0], Y[1], Y[2], Y[3]);
+        var arr = KK.filter(function (k) { return tau >= T2[k]; }).sort(function (a, b) { return T2[a] - T2[b]; }); S.didascalia.textContent = 't = ' + Math.min(tau, fine).toFixed(3) + ' s' + (arr.length ? ' · 🏁 ' + arr.map(function (k) { return F.tt(NOMI[k]); }).join(', ') : '');
+      }
+      var T2 = {};
+      vivo.nuovo = function () {
+        T2 = tempi(); ymax = st.yB; KK.forEach(function (k) { tav[k].forEach(function (p) { ymax = Math.max(ymax, p[2]); }); }); sc = Math.min(7 / st.xB, 2.9 / ymax); P.U.uA.value = st.xB * sc / 2;
+        KK.forEach(function (k, c) { var tb = tav[k], j = 0; for (var i = 0; i < 512; i++) { var x = st.xB * i / 511; while (j < tb.length - 2 && tb[j + 1][1] < x) j++; var a = tb[j], b = tb[j + 1], f = b[1] > a[1] ? Math.max(0, Math.min(1, (x - a[1]) / (b[1] - a[1]))) : 1; da[4 * i + c] = Z(a[2] + f * (b[2] - a[2])) / 3.4; } }); tx.needsUpdate = true;
+        tau = S.fermo ? fine * 0.6 : 0; posa(); P.Q.cambia();
+      };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 1.1); S.inquadra(9.2, -1.25, 1.05);
+    });
+    function tempi() { return T; }
   }
 
   /* ═══ 2. catenaria ══════════════════════════════════════════════════════ */

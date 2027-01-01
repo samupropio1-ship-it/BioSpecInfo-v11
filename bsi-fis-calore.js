@@ -78,23 +78,25 @@
 
   /* ═══ 2. piastra ════════════════════════════════════════════════════════ */
   function schedaPiastra(div) {
-    var G = griglia(div), st = { P: 1, x: 0.5, y: 0.5 }, info = nota(G.pan), n = 80, T = new Float64Array(n * n), img = null, off = null;
+    var G = griglia(div), st = { P: 1, x: 0.5, y: 0.5 }, info = nota(G.pan), n = 80, T = new Float64Array(n * n), vivo = {};
     F.cursore(G.pan, ['potenza della sorgente', 'source power'], 0, 3, 0.1, st.P, function (v) { st.P = v; }, function (v) { return v.toFixed(1); });
     F.bottone(G.pan, ['Raffredda tutto', 'Cool everything'], function () { T = new Float64Array(n * n); });
     G.pan.appendChild(info);
-    info.innerHTML = t('Tocca la piastra per spostare la sorgente di calore. I bordi sono tenuti a 0. Il calore si allarga a cerchi e raggiunge uno stato stazionario in cui quanto entra dalla sorgente esce dai bordi: la soluzione dell’equazione di Poisson.', 'Tap the plate to move the heat source. The edges are held at 0. Heat spreads in circles and reaches a steady state where what enters from the source leaves through the edges: the solution of Poisson’s equation.');
-    var cv = F.tela(G.dx, 1); cv.style.maxWidth = '520px'; cv.style.margin = '0 auto';
-    cv.addEventListener('pointerdown', function (e) { var r = cv.getBoundingClientRect(); st.x = (e.clientX - r.left) / r.width; st.y = (e.clientY - r.top) / r.height; });
-    F.anima(cv, function (dt) {
-      var si = Math.round(st.x * (n - 1)), sj = Math.round(st.y * (n - 1)), sorg = function (i, j) { return Math.hypot(i - si, j - sj) < 3 ? 0.02 * st.P : 0; };
-      for (var k = 0; k < Math.max(1, Math.round(dt * 60 * 6)); k++) T = passo2D(T, n, 0.24, sorg);
-      if (!off) { off = document.createElement('canvas'); off.width = n; off.height = n; img = off.getContext('2d').createImageData(n, n); }
-      var d = img.data, mx = 0; for (var i = 0; i < n * n; i++) mx = Math.max(mx, T[i]); mx = Math.max(mx, 0.5);
-      for (i = 0; i < n * n; i++) { var c = colore(T[i] / mx); d[4 * i] = c[0]; d[4 * i + 1] = c[1]; d[4 * i + 2] = c[2]; d[4 * i + 3] = 255; }
-      off.getContext('2d').putImageData(img, 0, 0);
-      var P = F.pennello(cv), q = P.q; q.imageSmoothingEnabled = true; q.drawImage(off, 0, 0, P.W, P.H);
-      q.strokeStyle = '#e6fffb'; q.lineWidth = 1.5; q.beginPath(); q.arc(st.x * P.W, st.y * P.H, 8, 0, 2 * Math.PI); q.stroke(); q.lineWidth = 1;
-      cv.setAttribute('aria-label', t('piastra riscaldata', 'heated plate'));
+    info.innerHTML = t('Tocca la piastra, o usa i cursori, per spostare la fiamma. I bordi sono tenuti a 0. Il calore si allarga a cerchi e raggiunge uno stato stazionario in cui quanto entra dalla sorgente esce dai bordi: la soluzione dell’equazione di Poisson.', 'Tap the plate to move the heat source. The edges are held at 0. Heat spreads in circles and reaches a steady state where what enters from the source leaves through the edges: the solution of Poisson’s equation.');
+    F.cursore(G.pan, ['fiamma: destra–sinistra', 'flame: left–right'], 0.05, 0.95, 0.01, st.x, function (v) { st.x = v; if (vivo.fiamma) vivo.fiamma(); }, function (v) { return v.toFixed(2); });
+    F.cursore(G.pan, ['fiamma: avanti–dietro', 'flame: front–back'], 0.05, 0.95, 0.01, st.y, function (v) { st.y = v; if (vivo.fiamma) vivo.fiamma(); }, function (v) { return v.toFixed(2); });
+    nota(G.pan).innerHTML = '<i>' + t('Colori da termocamera, riferiti ogni volta al punto più caldo. Il telaio tiene i bordi a temperatura fissa.', 'Thermal-camera colours, always relative to the hottest point. The frame keeps the edges at a fixed temperature.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, TH) {
+      var d = new Uint8Array(4 * n * n), tx = new TH.DataTexture(d, n, n, TH.RGBAFormat), giu = null; tx.minFilter = tx.magFilter = TH.LinearFilter;
+      function calda(passi) {
+        var si = Math.round(st.x * (n - 1)), sj = Math.round(st.y * (n - 1)), sorg = function (i, j) { return Math.hypot(i - si, j - sj) < 3 ? 0.02 * st.P : 0; }, mx = 0.5, k;
+        for (k = 0; k < passi; k++) T = passo2D(T, n, 0.24, sorg); for (k = 0; k < n * n; k++) mx = Math.max(mx, T[k]); for (k = 0; k < n * n; k++) { d[4 * k] = Math.round(255 * T[k] / mx); d[4 * k + 3] = 255; } tx.needsUpdate = true;
+      }
+      var P = globale.BSICinema.banco(S, TH, 'piastra', function (dt) { if (S.fermo) return false; dt = Math.min(0.05, dt || 0); P.U.uT.value += dt; P.U.uA.value = st.P; calda(Math.max(1, Math.round(dt * 360))); return true; }, { uMa: { value: tx }, uVe: { value: new TH.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      vivo.fiamma = function () { P.U.uVe.value.set((st.x - 0.5) * 4.9, (st.y - 0.5) * 4.9, 0, 0); S.didascalia.textContent = t('tocca la piastra per spostare la fiamma', 'tap the plate to move the flame'); P.Q.cambia(); };
+      var el = S.ren.domElement; el.addEventListener('pointerdown', function (e) { giu = [e.clientX, e.clientY, Date.now()]; });
+      el.addEventListener('pointerup', function (e) { if (!giu || Math.hypot(e.clientX - giu[0], e.clientY - giu[1]) > 8 || Date.now() - giu[2] > 500) return; var r = el.getBoundingClientRect(), rc = new TH.Raycaster(), v = new TH.Vector3(); rc.setFromCamera(new TH.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), S.cam); if (!rc.ray.intersectPlane(new TH.Plane(new TH.Vector3(0, 0, 1), -1.6), v)) return; if (Math.abs(v.x) > 2.45 || Math.abs(v.y) > 2.45) return; st.x = Math.max(0.05, Math.min(0.95, v.x / 4.9 + 0.5)); st.y = Math.max(0.05, Math.min(0.95, v.y / 4.9 + 0.5)); vivo.fiamma(); });
+      calda(1500); P.U.uA.value = st.P; vivo.fiamma(); S.vista.bersaglio.set(0, 0, 1.0); S.inquadra(9.0, -1.25, 1.31);
     });
   }
 

@@ -148,28 +148,25 @@
 
   /* ═══ 2. induzione ══════════════════════════════════════════════════════ */
   function schedaInduzione(div) {
-    var G = griglia(div), st = { A: 3, f: 0.5, m: 1, a: 1, N: 1 }, info = nota(G.pan), tt = 0, storia = { t: [], phi: [], e: [] };
+    var G = griglia(div), st = { A: 3, f: 0.5, m: 1, a: 1, N: 1 }, info = nota(G.pan), tt = 0, storia = { t: [], phi: [], e: [] }, vivo = {};
     F.cursore(G.pan, ['ampiezza del moto della calamita', 'magnet motion amplitude'], 0.5, 5, 0.1, st.A, function (v) { st.A = v; azzera(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['frequenza (Hz)', 'frequency (Hz)'], 0.1, 2, 0.05, st.f, function (v) { st.f = v; azzera(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['spire N', 'turns N'], 1, 50, 1, st.N, function (v) { st.N = v; azzera(); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.45), cg = F.tela(G.dx, 0.42);
+    var cg = F.tela(G.dx, 0.42);
     function azzera() { tt = 0; storia = { t: [], phi: [], e: [] }; }
-    F.anima(cv, function (dt) {
+    nota(G.pan).innerHTML = '<i>' + t('I due LED sono collegati in versi opposti: si accende quello verde o quello rosso secondo il verso della corrente, tanto più quanto più grande è la f.e.m. Oltre 16 spire la bobina disegnata non cresce più.', 'The two LEDs are connected in opposite directions: the green or the red one lights up depending on the direction of the current, brighter for a larger emf. Beyond 16 turns the drawn coil stops growing.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.56, function (S, T) {
+      var mosso = true, P = globale.BSICinema.banco(S, T, 'bobina', function () { var m = mosso; mosso = false; return m; });
+      vivo.posa = function (z, eps) { var l = Math.min(1, Math.abs(eps) / (st.N * 1.5 * 2 * Math.PI * st.f * st.A * 0.25 + 1e-9)); P.U.uC.value = z * 0.7; P.U.uA.value = eps > 0 ? l : 0; P.U.uB.value = eps < 0 ? l : 0; P.U.uD.value = Math.min(16, st.N); S.didascalia.textContent = 'ε = ' + eps.toFixed(3) + (Math.abs(eps) > 0.001 ? ' · ' + (eps > 0 ? t('corrente ↻', 'current ↻') : t('corrente ↺', 'current ↺')) : ''); mosso = true; P.Q.cambia(); };
+      vivo.posa(st.A, 0); S.vista.bersaglio.set(0, -0.3, 0.8); S.inquadra(9.4, -1.35, 1.12);
+    });
+    F.anima(cg, function (dt) {
       tt += dt; var z = st.A * Math.cos(2 * Math.PI * st.f * tt), vz = -2 * Math.PI * st.f * st.A * Math.sin(2 * Math.PI * st.f * tt);
       /* ε = −N dΦ/dt = −N dΦ/dz · dz/dt, con dΦ/dz analitica */
       var phi = st.N * flussoDipolo(st.m, st.a, z), dphidz = st.N * st.m * st.a * st.a / 2 * (-1.5) * Math.pow(st.a * st.a + z * z, -2.5) * 2 * z, eps = -dphidz * vz;
       storia.t.push(tt); storia.phi.push(phi); storia.e.push(eps); if (storia.t.length > 600) { storia.t.shift(); storia.phi.shift(); storia.e.shift(); }
-      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, cx = W / 2, cy = H / 2, sc = W / 14;
-      /* la spira vista di taglio (ellisse) e la calamita che passa */
-      var luce = Math.min(1, Math.abs(eps) / (st.N * 1.5 * 2 * Math.PI * st.f * st.A * 0.25 + 1e-9));
-      q.strokeStyle = 'rgba(217,137,91,' + (0.6 + 0.4 * luce) + ')'; q.lineWidth = 4; q.beginPath(); q.ellipse(cx, cy, 10, st.a * sc * 1.4, 0, 0, Math.PI * 2); q.stroke(); q.lineWidth = 1;
-      var xm = cx + z * sc; q.fillStyle = '#ff6b6b'; q.fillRect(xm, cy - 14, 34, 28); q.fillStyle = '#6bcfff'; q.fillRect(xm - 34, cy - 14, 34, 28);
-      q.fillStyle = '#081522'; q.font = 'bold 13px system-ui'; q.textAlign = 'center'; q.fillText('N', xm + 17, cy + 5); q.fillText('S', xm - 17, cy + 5); q.textAlign = 'left';
-      /* lampadina e verso della corrente */
-      q.fillStyle = 'rgba(255,210,74,' + luce + ')'; q.beginPath(); q.arc(W - 40, 40, 16, 0, Math.PI * 2); q.fill(); q.strokeStyle = '#c9d3df'; q.stroke();
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.fillText('ε = ' + eps.toFixed(3), 10, 18); q.fillText(eps > 0.001 ? t('corrente ↻', 'current ↻') : eps < -0.001 ? t('corrente ↺', 'current ↺') : '', 10, 34);
-      cv.setAttribute('aria-label', t('calamita che oscilla attraverso una spira', 'magnet oscillating through a loop'));
+      if (vivo.posa) vivo.posa(z, eps);
       F.grafico(cg, { serie: [{ x: storia.t, y: storia.phi, col: '#5eead4', larg: 2, etich: 'Φ' }, { x: storia.t, y: storia.e, col: '#ffd24a', larg: 2, etich: 'ε' }], xl: ['t (s)', 't (s)'], yl: ['flusso e f.e.m.', 'flux and emf'], legenda: [{ col: '#5eead4', etich: 'Φ (N·B·A)' }, { col: '#ffd24a', etich: 'ε = −dΦ/dt' }] });
       info.innerHTML = t('Flusso del dipolo attraverso la spira ', 'Dipole flux through the loop ') + 'Φ(z) = N μ₀ m a² / (2(a² + z²)^(3/2)) · ' + t('massimo al centro ', 'maximum at the centre ') + fmt(st.N * flussoDipolo(st.m, st.a, 0)) + '<br>' + t('La f.e.m. è nulla quando la calamita è ferma (agli estremi) e anche quando passa al centro, dove il flusso è massimo ma non cambia: conta la VARIAZIONE del flusso. Raddoppiando la frequenza raddoppia ε (legge di Faraday); il verso della corrente si oppone alla variazione (Lenz).', 'The emf is zero when the magnet is at rest (at the ends) and also when it passes the centre, where the flux is maximum but not changing: what counts is the CHANGE of flux. Doubling the frequency doubles ε (Faraday’s law); the current’s direction opposes the change (Lenz).');
     }, { ricomincia: azzera });
@@ -177,7 +174,7 @@
 
   /* ═══ 3. generatore ═════════════════════════════════════════════════════ */
   function schedaGeneratore(div) {
-    var G = griglia(div), st = { N: 100, B: 0.2, A: 0.01, f: 50, R: 100 }, info = nota(G.pan), tt = 0, Gn;
+    var G = griglia(div), st = { N: 100, B: 0.2, A: 0.01, f: 50, R: 100 }, info = nota(G.pan), tt = 0, Gn, vivo = {};
     F.cursore(G.pan, ['spire N', 'turns N'], 1, 500, 1, st.N, function (v) { st.N = v; calcola(); });
     F.cursore(G.pan, ['B (T)', 'B (T)'], 0.01, 1, 0.01, st.B, function (v) { st.B = v; calcola(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['area della bobina (cm²)', 'coil area (cm²)'], 1, 400, 1, st.A * 1e4, function (v) { st.A = v / 1e4; calcola(); });
@@ -185,17 +182,14 @@
     G.pan.appendChild(info);
     var cv = F.tela(G.dx, 0.5);
     function calcola() { Gn = generatore(st.N, st.B, st.A, st.f, st.R); info.innerHTML = 'ε(t) = NBAω sin ωt · ε₀ = <b class="bsiFX-num">' + fmt(Gn.e0) + ' V</b> · ' + t('efficace ', 'RMS ') + 'ε₀/√2 = <b class="bsiFX-num">' + fmt(Gn.eff) + ' V</b><br>' + t('Su ', 'On ') + st.R + ' Ω: ' + t('potenza media ', 'average power ') + 'ε₀²/(2R) = ' + fmt(Gn.Pmedia) + ' W<br>' + t('La rete elettrica: 50 Hz e 230 V efficaci, cioè 325 V di picco. Il disegno ruota lentamente (1 giro ogni 2 s) per poterlo seguire; i numeri sono quelli della frequenza scelta.', 'The mains: 50 Hz and 230 V RMS, i.e. 325 V peak. The drawing turns slowly (one turn every 2 s) to be followed; the numbers are those of the chosen frequency.'); }
+    function traccia() { var xs = [], ys = [], Tp = 1000 / st.f; for (var i = 0; i <= 200; i++) { xs.push(2 * Tp * i / 200); ys.push(Gn.e0 * Math.sin(2 * Math.PI * 2 * i / 200)); } var u = (tt * 0.5) % 2; F.grafico(cv, { serie: [{ x: xs, y: ys, col: '#ffd24a', larg: 2, etich: 'ε(t)' }], punti: [{ x: u * Tp, y: Gn.e0 * Math.sin(2 * Math.PI * u), col: '#ff8a80', r: 5 }], linee: [{ y: Gn.eff, col: '#5eead4', etich: [t('valore efficace', 'RMS value'), 'RMS'] }], xmin: 0, xmax: 2 * Tp, xl: ['t (ms)', 't (ms)'], yl: ['ε (V)', 'ε (V)'], descr: ['tensione del generatore in due giri', 'generator voltage over two turns'] }); }
     calcola();
-    F.anima(cv, function (dt) {
-      tt += dt; var th = Math.PI * tt, P = F.pennello(cv), q = P.q, W = P.W, H = P.H, cx = W * 0.25, cy = H / 2, R = H * 0.32;
-      q.strokeStyle = 'rgba(132,148,168,.4)'; for (var k = -3; k <= 3; k++) { q.beginPath(); q.moveTo(cx - R * 1.4, cy + k * R * 0.3); q.lineTo(cx + R * 1.4, cy + k * R * 0.3); q.stroke(); }
-      q.fillStyle = '#9fb1c6'; q.font = '11px system-ui'; q.fillText('B →', cx + R * 1.1, cy - R - 6);
-      var w = Math.abs(Math.sin(th)) * R; q.strokeStyle = '#d9895b'; q.lineWidth = 3; q.strokeRect(cx - w, cy - R, 2 * w, 2 * R); q.lineWidth = 1;
-      var x0 = W * 0.5, Wd = W * 0.47; q.strokeStyle = '#1d2f49'; q.beginPath(); q.moveTo(x0, cy); q.lineTo(x0 + Wd, cy); q.stroke();
-      q.strokeStyle = '#ffd24a'; q.lineWidth = 2; q.beginPath(); for (var i = 0; i <= 200; i++) { var a = th - 4 * Math.PI * (1 - i / 200), y = cy - Math.sin(a) * R; if (i) q.lineTo(x0 + Wd * i / 200, y); else q.moveTo(x0, y); } q.stroke(); q.lineWidth = 1;
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(x0 + Wd, cy - Math.sin(th) * R, 4, 0, Math.PI * 2); q.fill();
-      q.fillStyle = '#c9d3df'; q.fillText('ε(t)', x0 + 4, cy - R - 4);
-      cv.setAttribute('aria-label', t('bobina che ruota in un campo magnetico', 'coil rotating in a magnetic field'));
+    nota(G.pan).innerHTML = '<i>' + t('La spira gira fra i poli di una calamita; gli anelli e le spazzole portano la corrente alla lampada, che si accende due volte per giro.', 'The coil turns between the poles of a magnet; rings and brushes carry the current to the lamp, which lights up twice per turn.') + '</i>';
+    F.anima(cv, function (dt) { tt += dt; if (vivo.posa) vivo.posa(); traccia(); });
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var mosso = true, P = globale.BSICinema.banco(S, T, 'generatore', function () { var m = mosso; mosso = false; return m; });
+      vivo.posa = function () { var th = Math.PI * tt; P.U.uA.value = th; P.U.uB.value = Math.sin(th); P.U.uD.value = st.N; S.didascalia.textContent = 'ωt = ' + Math.round((th * 180 / Math.PI) % 360) + '° · ε = ' + fmt(Gn.e0 * Math.sin(th)) + ' V'; mosso = true; P.Q.cambia(); };
+      vivo.posa(); S.vista.bersaglio.set(0.2, -0.4, 1.2); S.inquadra(9.6, -1.1, 1.08);
     });
   }
 

@@ -16,6 +16,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Clima: la Terra che si copre di ghiaccio, le due piattaforme di Coriolis.
 - Oscillazioni di Rabi sulla sfera di Bloch di vetro.
 
+### 💧 Acqua, calamite e pendoli
+- Nuovo `bsi-cinema-fluidi.js`. Il tubo di Venturi con i manometri e l'acqua che accelera; quattro capillari fianco a fianco; la calamita nella bobina con due LED; il generatore con anelli, spazzole e lampada; la gara delle biglie della brachistocrona; la piastra sul fornello, con la fiamma che si sposta toccando; il pendolo di Foucault che traccia il solco nella sabbia.
+- Quando un moto si ferma l'immagine non lascia più la scia dell'ultima posizione.
+
 ### 🧵 Matematica sul tavolo
 - Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
 
