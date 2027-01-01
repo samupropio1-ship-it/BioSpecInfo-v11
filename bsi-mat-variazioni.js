@@ -237,35 +237,41 @@
 
   /* ═══ 2. catenaria ══════════════════════════════════════════════════════ */
   function schedaCatena(div) {
-    var G = griglia(div), st = { N: 24, d: 2, h: 0.4, L: 3 }, info = nota(G.pan), C, K;
+    var G = griglia(div), st = { N: 24, d: 2, h: 0.4, L: 3 }, info = nota(G.pan), C, K, vivo = {};
     F.cursore(G.pan, ['numero di maglie N', 'number of links N'], 4, 80, 1, st.N, function (v) { st.N = v; nuova(); });
     F.cursore(G.pan, ['distanza fra gli appigli d (m)', 'distance between supports d (m)'], 0.4, 2.8, 0.05, st.d, function (v) { st.d = v; nuova(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['dislivello h (m)', 'height difference h (m)'], -1, 1, 0.05, st.h, function (v) { st.h = v; nuova(); }, function (v) { return v.toFixed(2); });
     F.bottone(G.pan, ['Lascia cadere di nuovo', 'Drop again'], nuova);
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.7), ctl;
     function nuova() {
       var h = st.h, lim = 0.97 * st.L; if (Math.hypot(st.d, h) > lim) h = (h < 0 ? -1 : 1) * Math.sqrt(Math.max(0, lim * lim - st.d * st.d));
-      C = catenaCrea(st.N, st.d, h, st.L); K = catenaria(st.d, h, st.L); if (ctl) ctl.sveglia();
+      C = catenaCrea(st.N, st.d, h, st.L); K = catenaria(st.d, h, st.L); if (vivo.nuovo) vivo.nuovo(); else posa(0);
     }
-    nuova();
-    ctl = F.anima(cv, function () {
-      for (var i = 0; i < 4 && C.residuo > 1e-12; i++) catenaPasso(C, 1, 0.9);
-      var pts = catenaPunti(C), P = F.pennello(cv), q = P.q, W = P.W, H = P.H, ymin = 0, ymax = Math.max(0, C.h);
-      pts.forEach(function (p) { ymin = Math.min(ymin, p[1]); });
-      var dmax = 0; for (var k = 1; k < pts.length - 1; k++) { var sk = k * C.l - K.a * Math.sinh(K.x0 / K.a), xk = K.x0 + K.a * Math.asinh(sk / K.a); dmax = Math.max(dmax, Math.hypot(pts[k][0] - xk, pts[k][1] - K.y(xk))); }  /* contro il punto della catenaria alla stessa lunghezza d'arco */
-      var sc = Math.min((W - 40) / st.d, (H - 40) / (ymax - ymin + 0.6)), ox = (W - sc * st.d) / 2, oy = 20 + sc * (ymax + 0.3 - ymax) + sc * ymax, X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
-      q.strokeStyle = '#ffd24a'; q.setLineDash([5, 4]); q.lineWidth = 2; q.beginPath(); for (k = 0; k <= 200; k++) { var x = st.d * k / 200; if (k) q.lineTo(X(x), Y(K.y(x))); else q.moveTo(X(x), Y(K.y(x))); } q.stroke(); q.setLineDash([]);
-      q.strokeStyle = '#6bcfff'; q.lineWidth = 3; q.beginPath(); pts.forEach(function (p, i) { if (i) q.lineTo(X(p[0]), Y(p[1])); else q.moveTo(X(p[0]), Y(p[1])); }); q.stroke();
-      q.fillStyle = '#e6fffb'; pts.forEach(function (p) { q.beginPath(); q.arc(X(p[0]), Y(p[1]), st.N > 40 ? 1.5 : 2.6, 0, 2 * Math.PI); q.fill(); });
-      q.fillStyle = '#ff8a80'; [[0, 0], [C.d, C.h]].forEach(function (p) { q.fillRect(X(p[0]) - 5, Y(p[1]) - 5, 10, 10); });
-      q.lineWidth = 1; q.font = '11px system-ui'; q.fillStyle = '#8494a8'; q.fillText(t('blu: catena (', 'blue: chain (') + C.passi + t(' passi) · giallo: a·cosh', ' steps) · yellow: a·cosh'), 8, H - 8);
-      cv.setAttribute('aria-label', t('catena che scende al minimo dell’energia e catenaria', 'chain settling to minimum energy and catenary'));
+    function posa(passi) {
+      for (var i = 0; i < passi && C.residuo > 1e-12; i++) catenaPasso(C, 1, 0.9);
+      var pts = catenaPunti(C), k;
+      var dmax = 0; for (k = 1; k < pts.length - 1; k++) { var sk = k * C.l - K.a * Math.sinh(K.x0 / K.a), xk = K.x0 + K.a * Math.asinh(sk / K.a); dmax = Math.max(dmax, Math.hypot(pts[k][0] - xk, pts[k][1] - K.y(xk))); }  /* contro il punto della catenaria alla stessa lunghezza d'arco */
+      if (vivo.posa) vivo.posa(pts);
       info.innerHTML = t('Energia (quota media del baricentro) ', 'Energy (mean height of the centre of mass) ') + '<b class="bsiFX-num">' + catenaEnergia(C).toFixed(6) + ' m</b> · ' + t('gradiente proiettato ', 'projected gradient ') + fmt(C.residuo) + '<br>' +
         'a = <b class="bsiFX-num">' + K.a.toFixed(4) + ' m</b>, x₀ = ' + K.x0.toFixed(4) + ' m · ' + t('scarto massimo dei nodi dalla catenaria ', 'max node deviation from the catenary ') + '<b>' + fmt(dmax) + ' m</b><br>' +
         t('Si minimizza U = ∫ ρg y ds col vincolo ∫ ds = L (moltiplicatore di Lagrange λ): Eulero–Lagrange per (y − λ)√(1 + y′²) dà y = a cosh((x − x₀)/a) + c, con a = H/(ρg) (tensione orizzontale costante). La lunghezza fissa determina a da √(L² − h²) = 2a sinh(d/2a). Con N maglie la catena discreta differisce dalla curva per O(1/N²): raddoppiando N lo scarto si divide circa per 4.', 'One minimises U = ∫ ρg y ds with the constraint ∫ ds = L (Lagrange multiplier λ): Euler–Lagrange for (y − λ)√(1 + y′²) gives y = a cosh((x − x₀)/a) + c, with a = H/(ρg) (constant horizontal tension). The fixed length sets a from √(L² − h²) = 2a sinh(d/2a). With N links the discrete chain differs from the curve by O(1/N²): doubling N divides the deviation by about 4.');
-      if (C.residuo < 1e-12) return false;
-    }, { ricomincia: nuova });
+    }
+    nuova();
+    nota(G.pan).innerHTML = '<i>' + t('Una catena di maglie d’acciaio che scende fino alla quota minima del baricentro; la linea d’oro è la catenaria a·cosh. Le maglie sono disegnate lunghe quanto i tratti del calcolo; la discesa segue l’algoritmo, non l’oscillazione vera.', 'A chain of steel links settling to the lowest height of its centre of mass; the golden line is the catenary a·cosh. Links are drawn as long as the segments of the computation; the descent follows the algorithm, not the real swinging.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, T) {
+      var M = 128, mp = new Uint8Array(4 * M * M), da = new Float32Array(512), tm = new T.DataTexture(mp, M, M, T.RGBAFormat), td = new T.DataTexture(da, 128, 1, T.RGBAFormat, T.FloatType), oro = null, sc = 1, ox = 0, oz = 0; tm.minFilter = tm.magFilter = td.minFilter = td.magFilter = T.NearestFilter;
+      var P = globale.BSICinema.banco(S, T, 'catena', function () { if (S.fermo || C.residuo <= 1e-12) return false; posa(4); return true; }, { uMp: { value: tm }, uDa: { value: td }, uVe: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      vivo.posa = function (pts) {
+        var n = pts.length - 1, A = pts.map(function (p) { return [p[0] * sc - ox, p[1] * sc + oz]; }), i, j, k; A.forEach(function (a, q) { da[4 * q] = a[0]; da[4 * q + 1] = a[1]; }); td.needsUpdate = true; P.U.uD.value = n; P.U.uVe.value.set(A[0][0], A[0][1] + 0.10, A[n][0], A[n][1] + 0.10);
+        for (j = 0; j < M; j++) for (i = 0; i < M; i++) { var x = ((i + 0.5) / M - 0.5) * 7, z = (j + 0.5) / M * 4.7, m = 1e9, im = 0; for (k = 0; k < n; k++) { var dx = x - (A[k][0] + A[k + 1][0]) / 2, dz = z - (A[k][1] + A[k + 1][1]) / 2, d = dx * dx + dz * dz; if (d < m) { m = d; im = k; } } mp[4 * (j * M + i)] = im; } tm.needsUpdate = true;
+        S.didascalia.textContent = t('passi ', 'steps ') + C.passi + ' · ' + t('quota del baricentro ', 'centre-of-mass height ') + catenaEnergia(C).toFixed(4) + ' m'; P.Q.cambia();
+      };
+      vivo.nuovo = function () {
+        var lo = 0, hi = Math.max(0, C.h), p = [], k; for (k = 0; k <= 100; k++) lo = Math.min(lo, K.y(st.d * k / 100)); catenaPunti(C).forEach(function (q) { lo = Math.min(lo, q[1]); }); sc = Math.min(5.8 / st.d, 3.5 / (hi - lo)); ox = st.d * sc / 2; oz = 4.25 - hi * sc;
+        if (oro) { S.radice.remove(oro); oro.geometry.dispose(); oro.material.dispose(); } for (k = 0; k <= 120; k++) { var x = st.d * k / 120; p.push(new T.Vector3(x * sc - ox, 0, K.y(x) * sc + oz)); } oro = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 200, 0.012, 6), new T.MeshBasicMaterial({ color: 0xffc62e, transparent: true, opacity: 0.85 })); S.aggiungi(oro); posa(S.fermo ? 4000 : 0);
+      };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 2.3); S.inquadra(9.6, -1.35, 1.36);
+    });
   }
 
   /* ═══ 3. catenoide ══════════════════════════════════════════════════════ */

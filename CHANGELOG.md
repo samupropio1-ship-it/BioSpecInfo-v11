@@ -18,6 +18,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ### 💧 Acqua, calamite e pendoli
 - Nuovo `bsi-cinema-fluidi.js`. Il tubo di Venturi con i manometri e l'acqua che accelera; quattro capillari fianco a fianco; la calamita nella bobina con due LED; il generatore con anelli, spazzole e lampada; la gara delle biglie della brachistocrona; la piastra sul fornello, con la fiamma che si sposta toccando; il pendolo di Foucault che traccia il solco nella sabbia.
+- Diffrazione sul banco ottico, con la figura calcolata sullo schermo; la catena di maglie d'acciaio che si posa sulla catenaria.
 - Quando un moto si ferma l'immagine non lascia più la scia dell'ultima posizione.
 
 ### 🧵 Matematica sul tavolo

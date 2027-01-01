@@ -156,27 +156,30 @@
 
   /* ═══ 3. diffrazione ════════════════════════════════════════════════════ */
   function schedaDiffrazione(div) {
-    var G = griglia(div), st = { lam: 550, a: 2, d: 8, N: 2 }, info;
+    var G = griglia(div), st = { lam: 550, a: 2, d: 8, N: 2 }, info, vivo = {};
     F.cursore(G.pan, ['λ (nm)', 'λ (nm)'], 380, 750, 5, st.lam, function (v) { st.lam = v; disegna(); });
     F.cursore(G.pan, ['N fenditure', 'N slits'], 1, 20, 1, st.N, function (v) { st.N = v; disegna(); });
     F.cursore(G.pan, ['larghezza a (μm)', 'width a (μm)'], 0.5, 10, 0.5, st.a, function (v) { st.a = v; if (st.d < st.a) st.d = st.a; disegna(); });
     F.cursore(G.pan, ['passo d (μm)', 'spacing d (μm)'], 1, 30, 0.5, st.d, function (v) { st.d = Math.max(v, st.a); disegna(); });
     info = nota(G.pan);
-    var schermo = F.tela(G.dx, 0.12), c = F.tela(G.dx, 0.5);
+    var c = F.tela(G.dx, 0.5);
     function disegna() {
       var lam = st.lam * 1e-3, tmax = Math.asin(Math.min(1, 3.2 * lam / st.a)), xs = [], ys = [], inv = [];
       for (var i = -800; i <= 800; i++) { var th = tmax * i / 800; xs.push(th * 180 / Math.PI); ys.push(reticolo(th, lam, st.a, st.d, st.N)); inv.push(Math.pow(Math.abs(th) < 1e-12 ? 1 : Math.sin(Math.PI * st.a * Math.sin(th) / lam) / (Math.PI * st.a * Math.sin(th) / lam), 2)); }
       var col = coloreLambda(st.lam), cs = 'rgb(' + col.map(function (v) { return Math.round(v * 255); }).join(',') + ')';
       F.grafico(c, { serie: [{ x: xs, y: inv, col: '#8494a8', tratt: true, etich: ['diffrazione di una fenditura', 'single-slit envelope'] }, { x: xs, y: ys, col: cs, larg: 2, etich: ['intensità', 'intensity'] }], ymin: 0, ymax: 1.05, xl: ['θ (°)', 'θ (°)'], yl: ['I / I₀', 'I / I₀'], legenda: [{ col: cs, etich: ['intensità', 'intensity'] }, { col: '#8494a8', etich: ['inviluppo (1 fenditura)', 'envelope (1 slit)'] }] });
-      /* lo schermo: la luce come la si vedrebbe */
-      var P = pennello(schermo), q = P.q, W = P.W, H = P.H;
-      for (var x = 0; x < W; x++) { var th2 = tmax * (2 * x / W - 1), I = Math.pow(reticolo(th2, lam, st.a, st.d, st.N), 0.6); q.fillStyle = 'rgb(' + col.map(function (v) { return Math.round(v * 255 * I); }).join(',') + ')'; q.fillRect(x, 0, 1, H); }
-      schermo.setAttribute('aria-label', t('figura sullo schermo', 'pattern on the screen'));
+      vivo.col = col; vivo.I = function (u) { return Math.pow(reticolo(tmax * (2 * u - 1), lam, st.a, st.d, st.N), 0.6); }; vivo.t = tmax; if (vivo.nuovo) vivo.nuovo();
       var ordini = []; for (var m = 1; m * lam / st.d <= 1 && m <= 6; m++) ordini.push(m + ': ' + fmt(Math.asin(m * lam / st.d) * 180 / Math.PI) + '°');
       var mancanti = []; for (m = 1; m <= 6; m++) { var r = m * st.d / st.a; if (Math.abs(r - Math.round(r)) < 1e-9 && Math.round(r) <= 6) mancanti.push(Math.round(r)); }
       info.innerHTML = (st.N === 1 ? t('Una fenditura: minimi a a sin θ = mλ; il primo a ', 'One slit: minima at a sin θ = mλ; the first at ') + '<b>' + fmt(Math.asin(Math.min(1, lam / st.a)) * 180 / Math.PI) + '°</b>' :
         t('Massimi principali a d sin θ = mλ: ', 'Principal maxima at d sin θ = mλ: ') + '<b>' + (ordini.join(' · ') || '—') + '</b><br>' + t('Fra due massimi principali ci sono N − 2 = ', 'Between two principal maxima there are N − 2 = ') + (st.N - 2) + t(' massimi secondari; più fenditure, picchi più stretti (larghezza ∝ 1/N).', ' secondary maxima; more slits, narrower peaks (width ∝ 1/N).') + '<br>' + t('Potere risolutivo al primo ordine ', 'Resolving power at first order ') + 'R = λ/Δλ = mN = <b>' + st.N + '</b>' + (mancanti.length ? '<br>' + t('Ordini mancanti (cadono su un minimo di diffrazione, d/a intero): ', 'Missing orders (falling on a diffraction minimum, d/a integer): ') + mancanti.slice(0, 3).join(', ') : ''));
     }
+    nota(G.pan).innerHTML = '<i>' + t('Sullo schermo l’intensità calcolata, un po’ schiarita per vedere le righe deboli. Le fenditure sono disegnate migliaia di volte più grandi e al massimo sette; gli angoli riempiono sempre tutto lo schermo.', 'The screen shows the computed intensity, slightly lifted so that weak lines are visible. Slits are drawn thousands of times larger and at most seven; the angles always fill the whole screen.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.58, function (S, T) {
+      var tr = globale.BSICinema.tracce(T), P = globale.BSICinema.banco(S, T, 'fenditure', null, { uTr: { value: tr.tex }, uCo: { value: new T.Vector3() } });
+      vivo.nuovo = function () { var k = vivo.col; tr.metti(vivo.I); P.U.uCo.value.set(Math.pow(k[0], 2.2) * 1.8, Math.pow(k[1], 2.2) * 1.8, Math.pow(k[2], 2.2) * 1.8); P.U.uD.value = Math.min(7, st.N); P.U.uA.value = Math.max(0.07, Math.min(0.16, 0.03 * st.d / st.a + 0.04)); S.didascalia.textContent = 'λ = ' + st.lam + ' nm · N = ' + st.N + ' · ' + t('schermo da −', 'screen from −') + (vivo.t * 180 / Math.PI).toFixed(0) + t('° a +', '° to +') + (vivo.t * 180 / Math.PI).toFixed(0) + '°'; P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(0.2, 0, 1.0); S.inquadra(9.4, -2.35, 1.12);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 
