@@ -7,6 +7,68 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v367] — in lavorazione
+
+### 💎 Dentro la materia
+- **Dentro un cristallo** (`bsi-corpi-cristallo.js`): volo senza fine fra gli atomi di rame, ferro, sale e diamante. Celle misurate; densità, spazio occupato e vibrazione termica (Debye, punto zero compreso) calcolati.
+- **Stern e Gerlach, dal vero** (`bsi-corpi-spin.js`): forno, fenditure, magnete a coltello e lastra. La macchia d'argento è la distribuzione calcolata per la velocità del fascio, con i quanti o con la fisica classica.
+- **Urti molecolari**: cella di vetro, scie lunghe quanto è veloce la molecola, lampo dove avviene la reazione. I conti sono quelli di prima.
+
+### 🖥️ Slide
+- **Le scene 3D ora si vedono dal vivo anche nella diapositiva** «Guardalo dal vivo»: prima comparivano solo i grafici piatti, al posto delle altre c'era un avviso.
+
+### ✨ Spectra
+- **Diventa anche le scene nuove**: zuccheri, enzimi, Gargantua e Hawking ora si compongono di particelle con la loro forma vera. Prima alcune restavano vuote o mostravano un solido senza senso.
+
+### 🧬 Molecole intere al posto delle palline
+- **Isoprene, pentosi, β-ossidazione, coloranti, NOE**: ogni atomo e ogni doppio legame al suo posto. Catena poliprenilica, sei zuccheri fosfato (codici R/S verificati) e stricnina (InChIKey verificato) calcolati con
+  RDKit ETKDGv3 + MMFF94 (`tools/genera-scene-molecole.py` → `models/scene-molecole.json`); cianine e catene grasse con distanze e angoli ideali. Catene tenute distese e zuccheri in forma aperta: in acqua non stanno così.
+- **Meselson e Stahl**: doppie eliche con le posizioni atomiche misurate (1BNA) su asse diritto, un colore per isotopo.
+- **Interstellar** (sezione Tempo): al posto di un disco di puntini, il buco nero di Kerr calcolato raggio per raggio. L'immagine si ferma ad a = 0,9995; il pianeta è un segno rotondo ingrandito.
+- **Hawking** (sezione Tempo): stelle piegate attorno al buco nero con lo stesso motore; mentre evapora si accende il disco dell'ombra (raggio √27 GM/c²). Colori, puntini e lampo disegnati.
+- **Macchina del tempo di Thorne**: dentro ogni bocca il cielo dell'altra parte, deviato con la formula esatta della metrica di Ellis, φ = 2β K(β) (confrontata con l'integrale numerico). Cieli, colori e tubo disegnati.
+
+### ✨ Astrochimica 3D PRO: una sola versione per argomento
+- **Quarantasette dei 48 corpi di «Cosmo 3D» aprono la scena vera della loro sezione** (`bsi-ponte-astro.js`): buco nero di Kerr al posto di Gargantua, quasar, wormhole, Sistema solare alla data, Io fra i mondi
+  dal vero, Plutone, esopianeti, quattro galassie, tipi di Hubble, collisione, lente, rete cosmica, Pilastri, supernova, pulsar, kilonova, Cefeide, nane brune e bianche, distruzione mareale, palmo.
+  I testi del modulo restano; «Mappa Universo» resta com'era perché è un catalogo da toccare. Se il modulo è aperto da solo, fuori dall'app, usa le sue scene di sempre.
+- **Ventiquattro corpi nuovi calcolati raggio per raggio** (`bsi-corpi-motore.js`, `-stelle`, `-nubi`, `-mondi`), ognuno con comandi, conti, teoria, voce, domanda e fonti: magnetar, Wolf-Rayet,
+  binaria a raggi X (potenziale di Roche e traiettoria del gas), SS 433 (getti in precessione), Betelgeuse, RR Lyrae, Thorne–Żytkow, stella di quark, lampo radio, blazar (la luce cambia con l'angolo),
+  nube molecolare, Herbig–Haro, Granchio, HL Tauri (solchi misurati da ALMA), Fomalhaut, bolle di Fermi, cometa, ammasso globulare, buco nero intermedio, Giove caldo, mondo di lava,
+  mondo oceano, pianeta errante, sistemi veri. Stanno anche in Stelle, Nubi, Galassie, Esopianeti e Sistema solare.
+- **I 48 pulsanti sono raccolti in cinque famiglie**, così sul telefono la scena resta visibile. La ricerca guarda in tutte.
+
+### 🫴 Un universo in tasca
+- **Astrochimica 3D PRO, nuova scheda «Universo in tasca»**: tutte le scene vere dell'app in ordine di grandezza, dal nucleo alla rete delle galassie, con la fotografia di ognuna (`img/vere/`, scattate dalle scene stesse).
+- **Ogni corpo porta alla sua scena** (`bsi-ponte-astri.js`): catalogo (873 corpi su 889), galleria dei telescopi, nebulose, esploratore, comete, corpi estremi, fenomeni. Il pulsante dice se è proprio quel corpo
+  o «un corpo di questo tipo». Restano senza scena gli ammassi aperti e pochi altri.
+- **Quattro nebulose nuove** (`bsi-corpi-nebulose.js`): planetaria in cinque forme (Anello, Elica, Clessidra, Farfalla, Occhio di Gatto) con i colori in ordine di ionizzazione, regione di idrogeno ionizzato con il raggio di
+  Strömgren, riflessione, Testa di Cavallo anche all'infrarosso. Forme modellate a mano, filamenti di rumore.
+- **Lab Quantistico, Simulazioni, Chimica Organica e PRO Hub** hanno accanto a ogni argomento le schede delle scene vere (`bsi-ponte-menu.js`, `bsi-ponte-dentro.js`); i vecchi disegni piatti restano ripiegati, con i loro comandi.
+
+### 🎬 La fisica di Interstellar
+- **`bsi-interstellar.js`**, in Buchi neri: Gargantua con i parametri pubblicati da James, von Tunzelmann, Franklin e Thorne (2015) e gli effetti che il film ha tolto; il wormhole del film (raggio 1 km, 2a = 0,01 ρ, W = 0,05 ρ);
+  il pianeta di Miller con un'onda di 1200 m; la scheda dei dati, 23 numeri ciascuno con fonte o conto. Immagini calcolate da noi. Il libro di Thorne non è stato letto per intero.
+
+### 🌀 Attraversare un wormhole
+- **`bsi-corpi-wormhole.js`**: ogni raggio di luce è una geodetica della metrica di Ellis, con gola lunga a piacere; si passa dall'altra parte e, voltandosi, si rivede il proprio cielo nella bocca. La deviazione coincide
+  con la formula esatta 2K(b/h) entro 4·10⁻⁶ rad. I due cieli sono disegnati; il wormhole resta un'ipotesi. In Astrochimica prende il posto del disegno a linee.
+
+### 🧫 La fluorescenza dal vero
+- **`bsi-corpi-luce.js`**, in Fotochimica, Lab Quantistico e Simulazioni: laser in una cuvetta da 1 cm con fluoresceina, rodamina 6G o chinino; assorbimento, filtro interno, spegnimento e l'impulso al rallentatore,
+  dai picosecondi ai nanosecondi. Costanti tipiche arrotondate, luminosità compressa.
+
+### 🌊 L'onda di un elettrone, calcolata mentre la guardi
+- **`bsi-quanti-dal-vero.js`**: equazione di Schrödinger in due dimensioni, passo per passo: effetto tunnel, due fenditure, scatola, oscillatore, recinto di atomi. Il passaggio attraverso la barriera è confrontato con la
+  teoria (scarto sotto il 12%), la probabilità totale resta 1. L'aspetto liquido è disegnato e l'altezza è compressa.
+
+### 🔄 Conformazioni dal vero
+- **Etano, butano, cicloesano, metilcicloesano** (`bsi-conformazioni.js`, `tools/genera-conformazioni.py`): il movimento segue il cammino di minima energia MMFF94, con la curva dell'energia accanto e il confronto con le misure.
+
+### 🩹 Errori corretti nel PRO Hub
+- Energia della particella nella scatola dieci volte troppo piccola; funzione di partizione (rotazione, simmetria, acqua, entropia); parabola e funzioni dell'oscillatore non in scala; asse di Arrhenius; temperatura di
+  inversione mostrata anche quando non esiste; curve invisibili per colori non validi. Ora un banco confronta le entropie con le tabelle.
+
 ## [bsi-v366] — 2026-12-31
 
 ### 🛠️ Trovati dalla batteria
