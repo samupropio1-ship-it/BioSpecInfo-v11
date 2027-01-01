@@ -17,6 +17,9 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ### 🖥️ Slide
 - **Le scene 3D ora si vedono dal vivo anche nella diapositiva** «Guardalo dal vivo»: prima comparivano solo i grafici piatti, al posto delle altre c'era un avviso.
 
+### ✨ Spectra
+- **Diventa anche le scene nuove**: zuccheri, enzimi, Gargantua e Hawking ora si compongono di particelle con la loro forma vera. Prima alcune restavano vuote o mostravano un solido senza senso.
+
 ### 🧬 Molecole intere al posto delle palline
 - **Isoprene, pentosi, β-ossidazione, coloranti, NOE**: ogni atomo e ogni doppio legame al suo posto. Catena poliprenilica, sei zuccheri fosfato (codici R/S verificati) e stricnina (InChIKey verificato) calcolati con
   RDKit ETKDGv3 + MMFF94 (`tools/genera-scene-molecole.py` → `models/scene-molecole.json`); cianine e catene grasse con distanze e angoli ideali. Catene tenute distese e zuccheri in forma aperta: in acqua non stanno così.
