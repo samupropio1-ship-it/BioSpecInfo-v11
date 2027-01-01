@@ -218,15 +218,16 @@
     var self = this; this.attiva = true;
     var prec = 0, guarda = 0;
     (function giro(ora) {
-      if (!self.box.isConnected || self.box.offsetParent === null || self.visibile === false || self._film) { self.attiva = false; return; }
+      if (!self.box.isConnected || self.box.offsetParent === null || self.visibile === false && !self._specchio || self._film) { self.attiva = false; return; }
       /* sotto una finestra a tutto schermo la scena dorme e lascia la potenza a ciò che si guarda (v360) */
-      if (ora && ora > guarda) { guarda = ora + 400; if (globale.BSIFisica && globale.BSIFisica.coperta && globale.BSIFisica.coperta(self.box)) { guarda = prec = 0; globale.setTimeout(function () { globale.requestAnimationFrame(giro); }, 350); return; } }
+      if (ora && ora > guarda && !self._specchio) { guarda = ora + 400; if (globale.BSIFisica && globale.BSIFisica.coperta && globale.BSIFisica.coperta(self.box)) { guarda = prec = 0; globale.setTimeout(function () { globale.requestAnimationFrame(giro); }, 350); return; } }
       var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora;
       if (self.gira) { self.vista.th += dt * 0.5; self.sporca = true; }
       var vivi = 0;
       /* un errore non congela la scena (v350): si riprova, e chi sbaglia quattro volte di fila si mette da parte; il resto continua */
       self.fotogrammi.slice().forEach(function (f) { try { if (f(dt) !== false) { self.sporca = true; vivi++; } f._errori = 0; } catch (e) { if (globale.console) console.error(e); f._errori = (f._errori || 0) + 1; if (f._errori < 4) vivi++; else { self.fotogrammi = self.fotogrammi.filter(function (x) { return x !== f; }); self.didascalia.textContent = t('Una parte dell’animazione si è fermata per un errore: riapri la scheda per ripartire.', 'Part of the animation stopped because of an error: reopen the tab to restart.'); } } });
-      try { if (self.sporca) self.disegna(); } catch (e) { self.sporca = false; self.attiva = false; if (globale.console) console.error(e); return; }
+      /* chi copia la scena altrove (le slide) legge la tela adesso: un istante dopo sarebbe già vuota */
+      try { if (self.sporca) { self.disegna(); if (self._specchio) self._specchio(); } } catch (e) { self.sporca = false; self.attiva = false; if (globale.console) console.error(e); return; }
       /* niente da muovere: il ciclo si ferma e ripartira' al primo gesto */
       if (!self.gira && !vivi) { self.attiva = false; return; }
       globale.requestAnimationFrame(giro);

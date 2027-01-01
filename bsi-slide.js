@@ -83,7 +83,14 @@
       (function giro(ora) { if (n > 1 && !v.isConnected) return; n++; if (!ora || ora - ult > 40) { ult = ora || 0; if (v.width !== c.width || v.height !== c.height) { v.width = c.width; v.height = c.height; } try { z.clearRect(0, 0, v.width, v.height); z.drawImage(c, 0, 0); } catch (e) { return; } } g.requestAnimationFrame(giro); })();
       return true;
     });
-    return n > 0;
+    return n > 0 || specchio3D(L, div);
+  }
+  /* una scena 3D dorme quando è coperta, e la sua tela si legge solo appena disegnata: la si tiene sveglia finché la diapositiva è aperta, e si copia a ogni suo fotogramma */
+  function specchio3D(L, div) {
+    var c = null, S = null; L.some(function (x) { for (var e = x; e; e = e.parentElement) if (e._scena && e._scena.ren && e._scena.ren.domElement === x) { c = x; S = e._scena; return true; } return false; }); if (!S) return false;
+    var v = el('canvas', { 'class': 'specchio', role: 'img', 'aria-label': c.getAttribute('aria-label') || t('animazione della sezione', 'section animation') }), z = v.getContext('2d'); div.appendChild(v); v.width = c.width; v.height = c.height;
+    S._specchio = function () { if (!v.isConnected) { S._specchio = null; return; } if (v.width !== c.width || v.height !== c.height) { v.width = c.width; v.height = c.height; } z.drawImage(c, 0, 0); };
+    setTimeout(function () { S.sporca = true; if (S._quadro) S._quadro.cambia(); S.avvia(); }, 0); return true;
   }
 
   /* ═══ 3. IL VISORE ═══ */
@@ -157,7 +164,7 @@
     if (s.sotto) d.appendChild(el('div', { 'class': 'sotto', testo: s.sotto })); var h = el('h2', { testo: s.titolo }); d.appendChild(h); V.dire.push([h, s.titolo.replace(/^\P{L}+/u, '').replace(/ \(\d+\/\d+\)$/, '')]);
     if (s.righe && s.righe.length) { var u = el('ul', { 'class': 'rg' }); s.righe.forEach(function (r) { var l = el('li', null, [bella(r, true)]); u.appendChild(l); if (s.tipo !== 'fonti') V.dire.push([l, r]); }); d.appendChild(u); }
     if (s.formule) s.formule.forEach(function (f) { var x = el('div', { 'class': 'fo' }, [el('b', null, [bella(f[0])]), el('span', null, [bella(f[1])])]); d.appendChild(x); V.dire.push([x, f[1]]); });
-    if (s.tipo === 'vivo') { if (!specchi(s.sezione, d)) d.appendChild(el('p', { 'class': 'nt', testo: t('Qui compare il disegno della sezione quando è un grafico già aperto; le scene 3D si guardano nella sezione.', 'The section drawing appears here when it is an open chart; 3D scenes are viewed in the section.') })); bott(d, t('Apri i comandi della sezione', 'Open the section controls'), null, function () { chiudi(); if (g.BSITeoria) g.BSITeoria.chiudi(true); }); }
+    if (s.tipo === 'vivo') { if (!specchi(s.sezione, d)) d.appendChild(el('p', { 'class': 'nt', testo: t('Qui compare il disegno della sezione quando la sezione è già aperta.', 'The section drawing appears here once the section is open.') })); bott(d, t('Apri i comandi della sezione', 'Open the section controls'), null, function () { chiudi(); if (g.BSITeoria) g.BSITeoria.chiudi(true); }); }
     if (s.scopri) g.BSIScopri.monta(s.scopri, d);
     if (s.tipo === 'curva') { g.BSICorsi.vivo(s.scheda, d); }
     if (s.soluzione) { var q = el('div', { hidden: '' }); q.appendChild(el('ul', { 'class': 'rg' }, frasi(s.soluzione.soluzione || s.soluzione.svolgimento || '').concat(s.soluzione.risultato ? ['→ ' + s.soluzione.risultato] : []).map(function (r) { return el('li', { testo: r }); }))); var b = bott(d, t('Mostra la soluzione', 'Show the solution'), null, function () { q.hidden = !q.hidden; b.textContent = q.hidden ? t('Mostra la soluzione', 'Show the solution') : t('Nascondi la soluzione', 'Hide the solution'); }); b.style.margin = '14px 0'; d.appendChild(q); }
