@@ -13,6 +13,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Nuovo `bsi-scala.js`, prima scheda di «L'universo vivo»: trenta corpi in una sola fila, da Deimos all'universo osservabile, ciascuno col suo raggio misurato e la sua fonte. Si scorre col dito, si lancia, si ferma da sola sul corpo più vicino; rotellina o due dita cambiano scala; c'è anche un viaggio automatico.
 - Due corpi qualsiasi a confronto, con quante volte uno è più largo e più voluminoso dell'altro.
 - La Via Lattea della fila è disegnata da capo: barra, quattro bracci, corsie di polvere.
+- Stelle più vere ovunque: macchie solari piccole e a gruppi; giganti con poche celle enormi al posto dei granuli; nane bianche e stelle di neutroni lisce e senza protuberanze.
 - In tutte le scene 3D dell'app la vista prosegue quando si lascia il dito in corsa e si ferma dolcemente. Chi ha chiesto al telefono meno movimento non vede lo slancio.
 - Nuovo banco `test_scala` (22 controlli).
 
