@@ -68,41 +68,20 @@
   var CITTA = [['Polo Nord', 90], ['Londra', 51.51], ['Parigi, Panthéon (Foucault, 1851)', 48.846], ['Ginevra (CERN)', 46.23], ['Milano', 45.46], ['Roma', 41.90], ['Napoli', 40.85], ['New York', 40.71], ['Palermo', 38.12], ['Tokyo', 35.68], ['Singapore', 1.35], ['Equatore', 0], ['Sydney', -33.87], ['Polo Sud', -90]];
 
   /* ═══ 2. IL DISEGNO DEL PAVIMENTO ══════════════════════════════════════ */
-  function telaQuadrata(dx) {
-    var c = F.el('canvas', { role: 'img', 'aria-label': t('Il pavimento visto dall’alto con la traccia del pendolo', 'The floor seen from above with the pendulum trace'), style: 'width:100%;display:block;border-radius:12px;background:#06111d' });
-    dx.appendChild(c); return c;
-  }
-  function pavimento(c, pts, lat) {
-    var W = Math.max(200, Math.min(c.parentNode.clientWidth || 300, 520)), dpr = (globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1));
-    c.style.height = W + 'px'; c.style.maxWidth = W + 'px'; if (globale.BSIRisoluzione) globale.BSIRisoluzione.misura(c, W * dpr, W * dpr); else { c.width = Math.round(W * dpr); c.height = Math.round(W * dpr); }
-    var q = c.getContext('2d'); q.setTransform(dpr, 0, 0, dpr, 0, 0); q.clearRect(0, 0, W, W);
-    var R = W * 0.42, cx = W / 2, cy = W / 2;
-    q.strokeStyle = '#1f3a55'; q.lineWidth = 1; q.beginPath(); q.arc(cx, cy, R * 1.04, 0, 6.2832); q.stroke();
-    for (var a = 0; a < 360; a += 15) { var r1 = a % 90 === 0 ? R * 0.94 : R * 0.99; q.beginPath(); q.moveTo(cx + Math.cos(rad(a)) * r1, cy - Math.sin(rad(a)) * r1); q.lineTo(cx + Math.cos(rad(a)) * R * 1.04, cy - Math.sin(rad(a)) * R * 1.04); q.stroke(); }
-    q.fillStyle = '#7fa6c9'; q.font = '600 12px system-ui,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle';
-    q.fillText('N', cx, cy - R * 1.13); q.fillText('S', cx, cy + R * 1.13); q.fillText('E', cx + R * 1.13, cy); q.fillText(t('O', 'W'), cx - R * 1.13, cy);
-    var n = pts.length;
-    for (var i = 1; i < n; i++) {
-      var f = i / n; q.strokeStyle = 'hsla(' + (170 + 40 * f) + ',90%,' + (35 + 30 * f) + '%,' + (0.15 + 0.85 * f) + ')'; q.lineWidth = 1 + f;
-      q.beginPath(); q.moveTo(cx + pts[i - 1].x * R, cy - pts[i - 1].y * R); q.lineTo(cx + pts[i].x * R, cy - pts[i].y * R); q.stroke();      /* x verso est (a destra), y verso nord (in alto) */
-    }
-    var u = pts[n - 1]; q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(cx + u.x * R, cy - u.y * R, 6, 0, 6.2832); q.fill();
-    q.fillStyle = '#9fb3c8'; q.font = '11px system-ui,sans-serif'; q.textAlign = 'left'; q.fillText(t('latitudine ', 'latitude ') + lat.toFixed(1) + '°', 10, W - 12);
-  }
 
   /* ═══ 3. LE SCHEDE ═════════════════════════════════════════════════════ */
   function schedaPendolo(div) {
-    var g = griglia(div), lat = 48.846, L = 67, acc = 150, oscill = 40, timer = 0;
+    var g = griglia(div), lat = 48.846, L = 67, acc = 150, oscill = 40, timer = 0, vivo = {}, pts = [];
     F.scelta(g.pan, ['Dove', 'Where'], CITTA.map(function (x) { return [String(x[1]), x[0]]; }), String(lat), function (v) { lat = +v; latC.value = lat; latC.dispatchEvent(new Event('input')); });
     var latC = F.cursore(g.pan, ['Latitudine (°)', 'Latitude (°)'], -90, 90, 0.1, lat, function (v) { lat = v; programma(); }, function (v) { return v.toFixed(1) + '°'; });
     F.cursore(g.pan, ['Lunghezza del filo (m)', 'Wire length (m)'], 1, 100, 1, L, function (v) { L = v; programma(); });
     F.cursore(g.pan, ['Accelerazione della Terra (×)', 'Earth speed-up (×)'], 1, 5000, 1, acc, function (v) { acc = v; programma(); });
     F.cursore(g.pan, ['Oscillazioni da tracciare', 'Swings to draw'], 4, 120, 1, oscill, function (v) { oscill = v; programma(); });
-    var info = nota(g.pan), c = telaQuadrata(g.dx);
+    var info = nota(g.pan); nota(g.pan).innerHTML = '<i>' + t('Una sfera d’ottone con la punta sfiora la sabbia e ne lascia il solco, calcolato. Il moto è accelerato, l’ampiezza del solco è sempre la stessa qualunque sia il filo. In alto il nord, a destra l’est.', 'A brass ball with a tip brushes the sand and leaves the computed groove. The motion is sped up, and the groove is always drawn the same size whatever the wire. North is up, east is right.') + '</i>';
     function programma() { clearTimeout(timer); timer = setTimeout(disegna, 40); }
     function disegna() {
       var T0 = 2 * Math.PI * Math.sqrt(L / G), r = integra({ L: L, lat: lat, accelera: acc, durata: oscill * T0, A: 1, ogni: 3 });
-      pavimento(c, r.punti, lat);
+      pts = r.punti; if (vivo.nuovo) vivo.nuovo();
       var Tp = periodoPrecessione(lat), go = gradiOra(lat), ruotato = -r.Oz * r.tempo * 180 / Math.PI;
       info.innerHTML = '<div class="bsiFX-eq">T = 23,934 h / sin φ</div>' +
         t('Un’oscillazione dura ', 'One swing lasts ') + '<b class="bsiFX-num">' + T0.toFixed(2) + ' s</b> (2π√(L/g)).<br>' +
@@ -111,7 +90,20 @@
         '<small>' + t('Nel disegno la Terra gira ' + acc + ' volte più in fretta: in ' + oscill + ' oscillazioni (' + (oscill * T0).toFixed(0) + ' s) il piano ruota di ' + Math.abs(ruotato).toFixed(1) + '°; davvero ci vorrebbero ' + (oscill * T0 * acc / 3600).toFixed(1) + ' ore.',
           'In the drawing the Earth turns ' + acc + ' times faster: in ' + oscill + ' swings (' + (oscill * T0).toFixed(0) + ' s) the plane turns by ' + Math.abs(ruotato).toFixed(1) + '°; really it would take ' + (oscill * T0 * acc / 3600).toFixed(1) + ' hours.') + '</small>';
     }
-    disegna(); F.alRidimensiona(disegna);
+    disegna();
+    if (globale.BSICinema) globale.BSICinema.sopra(g.dx, div, 0.8, function (S, T) {
+      var cv = document.createElement('canvas'), q = cv.getContext('2d'), tx, k = 0, fatto = 0, M = 1024; cv.width = cv.height = M; tx = new T.CanvasTexture(cv); tx.generateMipmaps = false; tx.minFilter = T.LinearFilter;
+      var P = globale.BSICinema.banco(S, T, 'sabbia', function (dt) { if (S.fermo) return false; k += Math.min(0.05, dt || 0) * 40; if (k >= pts.length + 160) { pulisci(); } posa(); return true; }, { uSo: { value: tx }, uVe: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      function X(p) { return [(0.5 + p.x * 2.45 / 5.6) * M, (0.5 - p.y * 2.45 / 5.6) * M]; }
+      function pulisci() { q.fillStyle = '#000'; q.fillRect(0, 0, M, M); k = 0; fatto = 0; tx.needsUpdate = true; }
+      function posa() {
+        var n = Math.min(pts.length - 1, Math.floor(k)), f = n < pts.length - 1 ? k - n : 0, a = pts[n], b = pts[Math.min(pts.length - 1, n + 1)]; P.U.uVe.value.set((a.x + (b.x - a.x) * f) * 2.45, (a.y + (b.y - a.y) * f) * 2.45, 0, 0);
+        if (n > fatto) { q.strokeStyle = 'rgba(255,255,255,.85)'; q.lineWidth = 5; q.lineCap = 'round'; q.lineJoin = 'round'; q.beginPath(); var z = X(pts[fatto]); q.moveTo(z[0], z[1]); for (var i = fatto + 1; i <= n; i++) { z = X(pts[i]); q.lineTo(z[0], z[1]); } q.stroke(); fatto = n; tx.needsUpdate = true; }
+        S.didascalia.textContent = t('latitudine ', 'latitude ') + lat.toFixed(1) + '° · ' + t('tempo ', 'time ') + a.t.toFixed(0) + ' s';
+      }
+      vivo.nuovo = function () { pulisci(); if (S.fermo) k = pts.length - 1; posa(); P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 0.35); S.inquadra(8.6, -1.5708, 0.72);
+    });
   }
   function schedaCitta(div) {
     var g = griglia(div), info = nota(g.pan);

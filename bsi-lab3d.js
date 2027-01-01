@@ -85,20 +85,25 @@
     tasto('⛶', t('Schermo intero', 'Full screen'), function () { var fs = D.fullscreenElement || D.webkitFullscreenElement; try { if (fs) (D.exitFullscreen || D.webkitExitFullscreen).call(D); else (box.requestFullscreen || box.webkitRequestFullscreen).call(box); } catch (e) { } setTimeout(function () { self.adatta(); }, 250); });
     box.appendChild(barra);
     this.didascalia = F.el('div', { 'class': 'bsi3d-dida' }); box.appendChild(this.didascalia);
-    /* rotazione e zoom: mouse, rotellina, un dito, due dita */
-    var punti = {}, el = ren.domElement;
+    /* rotazione e zoom: mouse, rotellina, un dito, due dita. (v373) Lasciando il dito in corsa la vista prosegue e si ferma dolcemente; chi ha S.gesto(tipo, a, b) decide da sé */
+    var punti = {}, el = ren.domElement, corsa = { x: 0, y: 0, t: 0 }, quieto = !!(globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches);
     el.addEventListener('bsi-risveglio', function () { self.sporca = true; self.avvia(); });
-    el.addEventListener('pointerdown', function (e) { punti[e.pointerId] = { x: e.clientX, y: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (er) { } self.avvia(); });
+    el.addEventListener('pointerdown', function (e) { punti[e.pointerId] = { x: e.clientX, y: e.clientY }; self.slancio = null; corsa.x = corsa.y = 0; corsa.t = e.timeStamp; if (self.gesto) self.gesto('giu'); try { el.setPointerCapture(e.pointerId); } catch (er) { } self.avvia(); });
     el.addEventListener('pointermove', function (e) {
       var p = punti[e.pointerId]; if (!p) return;
       var ids = Object.keys(punti);
-      if (ids.length === 1) { self.vista.th -= (e.clientX - p.x) * 0.008; self.vista.ph = Math.max(0.05, Math.min(Math.PI - 0.05, self.vista.ph - (e.clientY - p.y) * 0.008)); }
-      else if (ids.length === 2) { var o = punti[ids[0] == e.pointerId ? ids[1] : ids[0]], d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (d0 > 0 && d1 > 0) self.vista.r = Math.max(0.5, Math.min(500, self.vista.r * d0 / d1)); }
+      if (ids.length === 1) { var ms = Math.max(4, e.timeStamp - corsa.t), q = Math.min(1, ms / 40); corsa.x += ((e.clientX - p.x) / ms * 1000 - corsa.x) * q; corsa.y += ((e.clientY - p.y) / ms * 1000 - corsa.y) * q; corsa.t = e.timeStamp; }
+      if (ids.length === 1 && self.gesto) self.gesto('muovi', e.clientX - p.x, e.clientY - p.y);
+      else if (ids.length === 1) { self.vista.th -= (e.clientX - p.x) * 0.008; self.vista.ph = Math.max(0.05, Math.min(Math.PI - 0.05, self.vista.ph - (e.clientY - p.y) * 0.008)); }
+      else if (ids.length === 2) { var o = punti[ids[0] == e.pointerId ? ids[1] : ids[0]], d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); corsa.x = corsa.y = 0; if (d0 > 0 && d1 > 0) if (self.gesto) self.gesto('zoom', d0 / d1); else self.vista.r = Math.max(0.5, Math.min(500, self.vista.r * d0 / d1)); }
       p.x = e.clientX; p.y = e.clientY; self.sporca = true; self.avvia();
     });
-    function fine(e) { delete punti[e.pointerId]; }
+    function fine(e) {
+      if (!punti[e.pointerId]) return; delete punti[e.pointerId]; if (Object.keys(punti).length) { corsa.x = corsa.y = 0; return; } if (e.type !== 'pointerup' || e.timeStamp - corsa.t > 70 || Math.hypot(corsa.x, corsa.y) < 60) { if (self.gesto) self.gesto('lancia', 0, 0); return; }
+      if (self.gesto) self.gesto('lancia', corsa.x, corsa.y); else if (!quieto) self.slancio = { x: Math.max(-1600, Math.min(1600, corsa.x)), y: Math.max(-900, Math.min(900, corsa.y)) }; self.avvia();
+    }
     el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine);
-    el.addEventListener('wheel', function (e) { e.preventDefault(); self.vista.r = Math.max(0.5, Math.min(500, self.vista.r * Math.exp(e.deltaY * 0.0012))); self.sporca = true; self.avvia(); }, { passive: false });
+    el.addEventListener('wheel', function (e) { e.preventDefault(); if (self.gesto) { self.gesto('zoom', Math.exp(e.deltaY * 0.0012)); self.avvia(); return; } self.vista.r = Math.max(0.5, Math.min(500, self.vista.r * Math.exp(e.deltaY * 0.0012))); self.sporca = true; self.avvia(); }, { passive: false });
     this.adatta();
     F.alRidimensiona(function () { self.adatta(); });
     if (globale.IntersectionObserver) { new IntersectionObserver(function (v) { self.visibile = v[v.length - 1].isIntersecting;   /* (v362) l'ultimo avviso, non il primo: se la scena viene spostata ne arrivano due insieme */
@@ -224,6 +229,7 @@
       var dt = prec ? Math.min(0.05, Math.max(0, ora - prec) / 1000) : 0.016; prec = ora;
       if (self.gira) { self.vista.th += dt * 0.5; self.sporca = true; }
       var vivi = 0;
+      if (self.slancio) { var z = self.slancio, fr = Math.exp(-dt * 4.2); self.vista.th -= z.x * dt * 0.008; self.vista.ph = Math.max(0.05, Math.min(Math.PI - 0.05, self.vista.ph - z.y * dt * 0.008)); z.x *= fr; z.y *= fr; self.sporca = true; vivi++; if (Math.hypot(z.x, z.y) < 6) self.slancio = null; }
       /* un errore non congela la scena (v350): si riprova, e chi sbaglia quattro volte di fila si mette da parte; il resto continua */
       self.fotogrammi.slice().forEach(function (f) { try { if (f(dt) !== false) { self.sporca = true; vivi++; } f._errori = 0; } catch (e) { if (globale.console) console.error(e); f._errori = (f._errori || 0) + 1; if (f._errori < 4) vivi++; else { self.fotogrammi = self.fotogrammi.filter(function (x) { return x !== f; }); self.didascalia.textContent = t('Una parte dell’animazione si è fermata per un errore: riapri la scheda per ripartire.', 'Part of the animation stopped because of an error: reopen the tab to restart.'); } } });
       /* chi copia la scena altrove (le slide) legge la tela adesso: un istante dopo sarebbe già vuota */

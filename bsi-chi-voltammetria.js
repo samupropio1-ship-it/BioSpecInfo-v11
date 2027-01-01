@@ -60,7 +60,7 @@
 
   /* ═══ 1. simulatore ═════════════════════════════════════════════════════ */
   function schedaCV(div) {
-    var G = griglia(div), st = { v: 0.1, lk0: 0, alfa: 0.5, n: 1 }, info = nota(G.pan), S, P0, k = 0;
+    var G = griglia(div), st = { v: 0.1, lk0: 0, alfa: 0.5, n: 1 }, info = nota(G.pan), S, P0, k = 0, vivo = {};
     F.cursore(G.pan, ['velocità di scansione v (V/s)', 'scan rate v (V/s)'], -2, 1, 0.05, -1, function (v) { st.v = Math.pow(10, v); calcola(); }, function (v) { return fmt(Math.pow(10, v)); });
     F.cursore(G.pan, ['log₁₀ k⁰ (cm/s)', 'log₁₀ k⁰ (cm/s)'], -5, 1, 0.1, st.lk0, function (v) { st.lk0 = v; calcola(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['coefficiente di trasferimento α', 'transfer coefficient α'], 0.3, 0.7, 0.05, st.alfa, function (v) { st.alfa = v; calcola(); }, function (v) { return v.toFixed(2); });
@@ -72,6 +72,12 @@
       var ir = randles(st.n, 1, 1e-6, st.v, 1e-5), Lam = Math.pow(10, st.lk0) / Math.sqrt(1e-5 * st.n * Fa * st.v / (R * T));
       info.innerHTML = t('Picco catodico ', 'Cathodic peak ') + 'i_pc = <b class="bsiFX-num">' + fmt(P0.ipc * 1000) + ' mA</b> a ' + fmt(P0.Epc * 1000) + ' mV · ' + t('anodico ', 'anodic ') + fmt(P0.ipa * 1000) + ' mA a ' + fmt(P0.Epa * 1000) + ' mV<br>ΔE_p ' + (Math.max(Math.abs(P0.Epc), Math.abs(P0.Epa)) > 0.399 ? t('(picco fuori dalla finestra di ±400 mV: valore minimo) ≥', '(peak beyond the ±400 mV window: lower bound) ≥') : '=') + ' <b class="bsiFX-num">' + fmt(P0.dEp * 1000) + ' mV</b> (' + t('reversibile: ≈ ', 'reversible: ≈ ') + fmt(59 / st.n) + ' mV) · E½ = ' + fmt(P0.E12 * 1000) + ' mV (E⁰ = 0)<br>Randles-Ševčík (' + t('reversibile', 'reversible') + '): i_p = ' + fmt(ir * 1000) + ' mA · |i_pc|/i_p = <b>' + fmt(-P0.ipc / ir) + '</b><br>' + t('Parametro di Matsuda-Ayabe ', 'Matsuda-Ayabe parameter ') + 'Λ = k⁰/√(DnFv/RT) = ' + fmt(Lam) + ' → ' + (Lam > 15 ? t('reversibile', 'reversible') : Lam > 1e-3 ? t('quasi reversibile', 'quasi-reversible') : t('irreversibile', 'irreversible')) + '<br>' + t('1 mM, D = 10⁻⁵ cm²/s, A = 1 cm², 25 °C. Abbassando k⁰ o alzando v il trasferimento di elettroni non tiene il passo: i picchi si allontanano e restano più bassi di quelli di Randles-Ševčík (ma alzando v la corrente in valore assoluto cresce).', '1 mM, D = 10⁻⁵ cm²/s, A = 1 cm², 25 °C. Lowering k⁰ or raising v, electron transfer cannot keep up: peaks move apart and stay below the Randles-Ševčík ones (but on raising v the absolute current grows).');
     }
+    nota(G.pan).innerHTML = '<i>' + t('Cella a tre elettrodi: al centro quello di lavoro, a sinistra il riferimento, a destra il controelettrodo a spirale. La nuvola rossa è la forma ridotta che si accumula all’elettrodo: la sua intensità è calcolata, lo spessore vero è di pochi centesimi di millimetro e qui è ingrandito.', 'Three-electrode cell: the working electrode in the middle, the reference on the left, the coiled counter electrode on the right. The red cloud is the reduced form building up at the electrode: its intensity is computed, its true thickness is a few hundredths of a millimetre and is magnified here.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S3, T3) {
+      var mosso = true, P = globale.BSICinema.banco(S3, T3, 'cella3', function () { var m = mosso; mosso = false; return m; });
+      vivo.posa = function (pr, j) { var r0 = pr.r[0], tot = (pr.r[0] + pr.o[0]) || 1, sp = 0, i, mx = Math.max.apply(null, S.I.map(Math.abs)) || 1; for (i = 0; i < pr.r.length; i++) sp += pr.r[i] * pr.dx; P.U.uA.value = Math.max(0, Math.min(1, r0 / tot + Math.min(0.5, sp / (tot * 0.02)))); P.U.uB.value = 0.16 + Math.min(0.45, sp / tot / 0.01 * 0.45); P.U.uC.value = S.I[j] / mx; S3.didascalia.textContent = 'E − E⁰ = ' + (S.E[j] * 1000).toFixed(0) + ' mV · i = ' + fmt(S.I[j] * 1000) + ' mA'; mosso = true; P.Q.cambia(); };
+      vivo.posa(S.profili[0], 0); S3.vista.bersaglio.set(1.1, 0, 2.0); S3.inquadra(10.2, -1.35, 1.25);
+    });
     var ctl = null;
     calcola();
     ctl = F.anima(cv, function (dt) {
@@ -82,6 +88,7 @@
       /* profili di concentrazione all'istante corrente */
       var pr = S.profili.filter(function (p) { return p.k <= m - 1; }).pop() || S.profili[0], xx = pr.o.map(function (_, i) { return i * pr.dx * 1e4; });
       F.grafico(cp, { serie: [{ x: xx, y: pr.o.map(function (c) { return c * 1e6; }), col: '#6bcfff', larg: 2, etich: '[O]' }, { x: xx, y: pr.r.map(function (c) { return c * 1e6; }), col: '#ff8a80', larg: 2, etich: '[R]' }], ymin: 0, ymax: 1.05, xl: ['distanza dall’elettrodo (μm)', 'distance from the electrode (μm)'], yl: ['C (mM)', 'C (mM)'], legenda: [{ col: '#6bcfff', etich: 'O' }, { col: '#ff8a80', etich: 'R' }], descr: ['profili di concentrazione', 'concentration profiles'] });
+      if (vivo.posa) vivo.posa(pr, m - 1);
       if (k >= S.E.length) return false;
     }, { ricomincia: function () { k = 0; } });
   }

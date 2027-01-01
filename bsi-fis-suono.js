@@ -105,51 +105,56 @@
 
   /* ═══ 3. battimenti e Doppler ═══════════════════════════════════════════ */
   function schedaDoppler(div) {
-    var G = griglia(div), st = { f1: 440, f2: 444, vs: 0.6 }, info = nota(G.pan), info2 = F.el('div', { 'class': 'bsiFX-nota' }), fronti = [], xs = 0, tt = 0, tEm = 0;
+    var G = griglia(div), st = { f1: 440, f2: 444, vs: 0.6 }, info = nota(G.pan), info2 = F.el('div', { 'class': 'bsiFX-nota' }), fronti = [], xs = 0, tt = 0, tEm = 0, vivo = {};
     G.pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>' + t('Battimenti', 'Beats') + '</b>' }));
     F.cursore(G.pan, ['f₁ (Hz)', 'f₁ (Hz)'], 400, 480, 0.5, st.f1, function (v) { st.f1 = v; testo(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['f₂ (Hz)', 'f₂ (Hz)'], 400, 480, 0.5, st.f2, function (v) { st.f2 = v; testo(); }, function (v) { return v.toFixed(1); });
     bottoneAscolta(G.pan, function () { return suona([[st.f1, 1], [st.f2, 1]], 3); });
     G.pan.appendChild(info);
     G.pan.appendChild(F.el('div', { 'class': 'bsiFX-nota', html: '<b>Doppler</b>' }));
-    F.cursore(G.pan, ['velocità della sorgente / velocità del suono', 'source speed / speed of sound'], 0, 1.8, 0.05, st.vs, function (v) { st.vs = v; fronti = []; xs = 0; testo(); }, function (v) { return v.toFixed(2); });
+    F.cursore(G.pan, ['velocità della sorgente / velocità del suono', 'source speed / speed of sound'], 0, 1.8, 0.05, st.vs, function (v) { st.vs = v; fronti = []; xs = 0; if (vivo.nuovo) vivo.nuovo(); testo(); }, function (v) { return v.toFixed(2); });
     G.pan.appendChild(info2);
-    var cv = F.tela(G.dx, 0.6);
     function testo() {
       info.innerHTML = t('Si sentono ', 'You hear ') + '<b>' + fmt(Math.abs(st.f1 - st.f2)) + t(' battimenti al secondo', ' beats per second') + '</b> ' + t('su una nota di ', 'on a note of ') + fmt((st.f1 + st.f2) / 2) + ' Hz.';
       var v = 343, M = st.vs;
       info2.innerHTML = M < 1 ? t('Davanti alla sorgente: ', 'In front of the source: ') + '<b>' + fmt(doppler(440, v, M * v)) + ' Hz</b>, ' + t('dietro: ', 'behind: ') + '<b>' + fmt(doppler(440, v, -M * v)) + ' Hz</b> ' + t('(emessa 440 Hz). I fronti si addensano davanti e si diradano dietro.', '(emitted 440 Hz). Fronts crowd in front and spread behind.') : M === 1 ? t('Alla velocità del suono i fronti si accumulano in un muro: il «muro del suono».', 'At the speed of sound the fronts pile up into a wall: the «sound barrier».') : t('Supersonico (Mach ', 'Supersonic (Mach ') + fmt(M) + t('): i fronti formano un cono di semiapertura θ con sin θ = 1/M = ', '): the fronts form a cone of half-angle θ with sin θ = 1/M = ') + fmt(1 / M) + ' → θ = <b>' + fmt(Math.asin(1 / M) * 180 / Math.PI) + '°</b>' + t('; il cono è il bang sonico.', '; the cone is the sonic boom.');
     }
     testo();
-    F.anima(cv, function (dt) {
-      tt += dt; var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, c = W * 0.18; /* velocita' del suono in px/s */
-      xs += st.vs * c * dt; if (xs > W * 0.75) { xs = 0; fronti = []; }
-      if (tt - tEm > 0.25) { tEm = tt; fronti.push({ x: W * 0.15 + xs, t0: tt }); }
-      q.lineWidth = 1.5;
-      fronti.forEach(function (f) { var r = (tt - f.t0) * c; if (r > W * 1.2) return; q.strokeStyle = 'rgba(94,234,212,' + Math.max(0.15, 1 - r / (W * 0.9)) + ')'; q.beginPath(); q.arc(f.x, H / 2, r, 0, Math.PI * 2); q.stroke(); });
-      q.lineWidth = 1;
-      var sx = W * 0.15 + xs; q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(sx, H / 2, 7, 0, Math.PI * 2); q.fill();
-      /* la direzione del moto e l'osservatore, visibili anche nel primo fotogramma */
-      q.strokeStyle = '#34465f'; q.beginPath(); q.moveTo(10, H / 2); q.lineTo(W - 10, H / 2); q.stroke();
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.fillText(t('sorgente →', 'source →'), sx - 30, H / 2 - 14); q.fillText('👂 ' + t('davanti', 'in front'), W - 90, H / 2 - 8); q.fillText('👂 ' + t('dietro', 'behind'), 12, H / 2 - 8);
-      if (st.vs > 1) { var th = Math.asin(1 / st.vs), L = W; q.strokeStyle = '#ff8a80'; q.lineWidth = 2; q.beginPath(); q.moveTo(sx - L * Math.cos(th), H / 2 - L * Math.sin(th)); q.lineTo(sx, H / 2); q.lineTo(sx - L * Math.cos(th), H / 2 + L * Math.sin(th)); q.stroke(); q.lineWidth = 1; }
-      cv.setAttribute('aria-label', t('fronti d’onda di una sorgente in moto', 'wavefronts of a moving source'));
+    nota(G.pan).innerHTML = '<i>' + t('Le onde d’acqua fanno da modello al suono: stessi fronti circolari, ma in una vasca e molto più lente. La pallina rossa è la sorgente, i due microfoni neri gli ascoltatori davanti e dietro. Oltre la velocità dell’onda compare il cono di Mach.', 'Water waves stand in for sound: the same circular fronts, but in a tank and much slower. The red ball is the source, the two black microphones the listeners ahead and behind. Beyond the wave speed the Mach cone appears.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.62, function (S, T) {
+      var An = [], i, c = 1.5; for (i = 0; i < 28; i++) An.push(new T.Vector3()); var P = globale.BSICinema.banco(S, T, 'vasca', function (dt) { if (S.fermo) return false; passo(Math.min(0.05, dt || 0)); return true; }, { uAn: { value: An } }); globale.BSICinema.pausa(S);
+      function passo(dt) {
+        tt += dt; xs += st.vs * c * dt; if (xs > 5.6) { xs = 0; fronti = []; }
+        if (tt - tEm > 0.24) { tEm = tt; fronti.push({ x: -2.8 + xs, t0: tt }); } while (fronti.length > 28) fronti.shift();
+        for (i = 0; i < 28; i++) { var f = fronti[i]; if (!f) { An[i].set(0, 0, 0); continue; } var r = (tt - f.t0) * c; An[i].set(f.x, r, Math.min(1, r * 3) * 0.85 / Math.sqrt(1 + 0.9 * r)); }
+        P.U.uT.value = tt; P.U.uA.value = -2.8 + xs; P.U.uB.value = Math.sin(2 * Math.PI * tt / 0.24);
+        S.didascalia.textContent = t('sorgente a ', 'source at ') + st.vs.toFixed(2) + t(' volte la velocità dell’onda', ' times the wave speed') + (st.vs > 1 ? ' · ' + t('angolo di Mach ', 'Mach angle ') + (Math.asin(1 / st.vs) * 180 / Math.PI).toFixed(0) + '°' : '');
+      }
+      vivo.nuovo = function () { tEm = tt; if (S.fermo) { for (var k = 0; k < 140; k++) passo(0.015); } else passo(0); P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 0.4); S.inquadra(9.4, -1.5708, 0.85);
     });
   }
 
   /* ═══ 4. decibel ════════════════════════════════════════════════════════ */
   function schedaDecibel(div) {
-    var G = griglia(div), st = { L1: 80, n: 2, r: 1 }, info = nota(G.pan);
+    var G = griglia(div), st = { L1: 80, n: 2, r: 1 }, vivo = {}, info;
     F.cursore(G.pan, ['livello di una sorgente a 1 m (dB)', 'level of one source at 1 m (dB)'], 20, 120, 1, st.L1, function (v) { st.L1 = v; disegna(); });
     F.cursore(G.pan, ['sorgenti uguali', 'equal sources'], 1, 10, 1, st.n, function (v) { st.n = v; disegna(); });
-    G.pan.appendChild(info);
+    F.cursore(G.pan, ['distanza del fonometro (m)', 'sound-meter distance (m)'], 0.5, 32, 0.5, st.r, function (v) { st.r = v; disegna(); }, function (v) { return v.toFixed(1); });
+    info = nota(G.pan); nota(G.pan).innerHTML = '<i>' + t('Ogni tacca del righello raddoppia la distanza (0,5 · 1 · 2 · 4 · 8 · 16 · 32 m): a ogni tacca il fonometro perde 6 dB. La stanza in scena è solo un ambiente: il conto vale in campo libero, senza riflessioni, con sorgenti indipendenti messe alla stessa distanza. Il moto delle membrane è ingrandito.', 'Each mark on the ruler doubles the distance (0.5 · 1 · 2 · 4 · 8 · 16 · 32 m): at each mark the meter loses 6 dB. The room is only a setting: the calculation holds in a free field, with no reflections and independent sources at the same distance. The motion of the cones is exaggerated.') + '</i>';
     var cv = F.tela(G.dx, 0.5);
     function disegna() {
+      if (vivo.nuovo) vivo.nuovo();
       var xs = [], ys = [], ys1 = [];
       for (var i = 0; i <= 200; i++) { var r = 0.5 + 31.5 * i / 200, L = st.L1 - 20 * Math.log10(r); xs.push(r); ys1.push(L); ys.push(sommaDB(new Array(st.n).fill(L))); }
       F.grafico(cv, { serie: [{ x: xs, y: ys1, col: '#8494a8', tratt: true, etich: ['una sorgente', 'one source'] }, { x: xs, y: ys, col: '#5eead4', larg: 2, etich: ['tutte insieme', 'all together'] }], linee: [{ y: 85, col: '#ff8a80', etich: t('85 dB: rischio per l’udito su 8 h', '85 dB: hearing risk over 8 h') }], xl: ['distanza (m)', 'distance (m)'], yl: ['L (dB)', 'L (dB)'] });
       info.innerHTML = 'L = 10 log₁₀(I/I₀), I₀ = 10⁻¹² W/m²<br>' + st.n + t(' sorgenti uguali: ', ' equal sources: ') + '<b class="bsiFX-num">+' + fmt(10 * Math.log10(st.n)) + ' dB</b> (' + t('non ', 'not ') + st.n + t(' volte i dB', ' times the dB') + ')<br>' + t('A distanza doppia ', 'At double distance ') + '−20 log 2 = <b>−6,02 dB</b> (' + t('inverso del quadrato: l’intensità diventa 1/4', 'inverse square: intensity becomes 1/4') + ')<br>' + t('La scala logaritmica segue l’orecchio: +10 dB sembra «il doppio del volume», ma è dieci volte l’intensità.', 'The logarithmic scale follows the ear: +10 dB sounds «twice as loud», but it is ten times the intensity.');
     }
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.60, function (S, T) {
+      var tp = 0, P = globale.BSICinema.banco(S, T, 'fonometro', function (dt) { if (S.fermo) return false; tp += Math.min(0.05, dt || 0); P.U.uC.value = Math.sin(tp * 19) * Math.min(1, Math.pow(10, (st.L1 - 100) / 40)); return true; }, { uCi: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      vivo.nuovo = function () { var L = st.L1 - 20 * Math.log10(st.r) + 10 * Math.log10(st.n), c = globale.BSICinema.cifre(L, 1); P.U.uCi.value.set(c[0], c[1], c[2], c[3]); P.U.uA.value = -2.65 + Math.log2(st.r / 0.5); P.U.uB.value = st.n; P.U.uVe.value.x = (st.n - 1) / 2; S.didascalia.textContent = t('a ', 'at ') + fmt(st.r) + ' m: L = ' + L.toFixed(1).replace('.', t(',', '.')) + ' dB'; P.Q.cambia(); };
+      vivo.nuovo(); S.vista.bersaglio.set(-.3, -.2, 1.0); S.inquadra(8.0, -1.28, 1.10);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

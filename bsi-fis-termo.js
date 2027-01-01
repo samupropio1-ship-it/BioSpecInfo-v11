@@ -137,7 +137,7 @@
 
   /* ═══ 1. cicli ══════════════════════════════════════════════════════════ */
   function schedaCicli(div) {
-    var G = griglia(div), st = { tipo: 'carnot', Tc: 1500, Tf: 300, r: 8, rc: 2, gamma: 1.4 }, info, tab, fr = 0, C;
+    var G = griglia(div), st = { tipo: 'carnot', Tc: 1500, Tf: 300, r: 8, rc: 2, gamma: 1.4 }, info, tab, fr = 0, C, vivo = {};
     F.scelta(G.pan, ['Ciclo', 'Cycle'], [['carnot', 'Carnot'], ['otto', t('Otto (benzina)', 'Otto (petrol)')], ['diesel', 'Diesel'], ['stirling', 'Stirling']], st.tipo, function (v) { st.tipo = v; calcola(); });
     F.scelta(G.pan, ['Gas', 'Gas'], [['1.4', t('biatomico (γ = 1,4)', 'diatomic (γ = 1.4)')], ['1.667', t('monoatomico (γ = 5/3)', 'monatomic (γ = 5/3)')]], '1.4', function (v) { st.gamma = +v; calcola(); });
     F.cursore(G.pan, ['T calda (K)', 'T hot (K)'], 400, 2500, 50, st.Tc, function (v) { st.Tc = v; calcola(); });
@@ -156,10 +156,23 @@
       fr = 0;
     }
     calcola();
+    nota(G.pan).innerHTML = '<i>' + t('L’altezza del gas è proporzionale al volume, il colore alla temperatura del ciclo. Sotto il cilindro: brace quando il gas riceve calore, ghiaccio quando lo cede, sughero quando è isolato.', 'The gas height is proportional to the volume, its colour to the temperature in the cycle. Under the cylinder: embers when the gas takes in heat, ice when it gives it away, cork when it is insulated.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, T) {
+      var Nm = 70, mosso = true, m4 = new T.Matrix4(), mol = [], i, P = globale.BSICinema.banco(S, T, 'pistone', function () { var m = mosso; mosso = false; return m; }), sf = new T.InstancedMesh(new T.SphereGeometry(0.032, 10, 8), new T.MeshBasicMaterial({ color: 0xfff1d8 }), Nm); S.aggiungi(sf);
+      for (i = 0; i < Nm; i++) { var a = 2 * Math.PI * ((i * 0.618034) % 1), r = 0.82 * Math.sqrt((i * 0.754878) % 1), b = 2 * Math.PI * ((i * 0.381966) % 1), w = 2 * ((i * 0.56984) % 1) - 1, s = Math.sqrt(1 - w * w); mol.push([r * Math.cos(a), r * Math.sin(a), (i * 0.41421) % 1, s * Math.cos(b), s * Math.sin(b), w]); }
+      vivo.posa = function (p, k) {
+        var n = 0, x = C[0], tutti = [].concat.apply([], C.map(function (y) { return y.punti; })), Vm = 0, Ta = 1e9, Tb = 0; tutti.forEach(function (q) { Vm = Math.max(Vm, q[0]); Ta = Math.min(Ta, q[2]); Tb = Math.max(Tb, q[2]); }); for (var j = 0; j < C.length; j++) { if (k < n + C[j].punti.length) { x = C[j]; break; } n += C[j].punti.length; }
+        var h = Math.max(0.07, 2.0 * p[0] / Vm), v = 0.016 * Math.sqrt(p[2] / 300); P.U.uA.value = h; P.U.uB.value = (p[2] - Ta) / Math.max(1, Tb - Ta); P.U.uC.value = Math.abs(x.Q) < 1e-6 ? 0 : x.Q > 0 ? 1 : -1;
+        mol.forEach(function (q, i) { q[0] += q[3] * v; q[1] += q[4] * v; q[2] += q[5] * v / h; var l = Math.hypot(q[0], q[1]); if (l > 0.84) { var nx = q[0] / l, ny = q[1] / l, d = q[3] * nx + q[4] * ny; if (d > 0) { q[3] -= 2 * d * nx; q[4] -= 2 * d * ny; } q[0] = nx * 0.84; q[1] = ny * 0.84; } if (q[2] < 0.02) { q[2] = 0.02; q[5] = Math.abs(q[5]); } if (q[2] > 0.98) { q[2] = 0.98; q[5] = -Math.abs(q[5]); } m4.makeTranslation(q[0], q[1], 0.95 + q[2] * h); sf.setMatrixAt(i, m4); }); sf.instanceMatrix.needsUpdate = true;
+        S.didascalia.textContent = x.nome + ' · T = ' + p[2].toFixed(0) + ' K · V = ' + fmt(p[0] * 1000) + ' L · p = ' + fmt(p[1] / 1e5) + ' bar'; mosso = true; P.Q.cambia();
+      };
+      vivo.posa(C[0].punti[0], 0); S.vista.bersaglio.set(0, 0, 2.2); S.inquadra(9.2, -1.2, 1.28);
+    });
     anima(cpv, function (dt) {
       if (!dt) dt = 0;
       fr = (fr + dt * 0.25) % 1;
       var tutti = [].concat.apply([], C.map(function (x) { return x.punti; })), k = Math.floor(fr * tutti.length), p = tutti[k];
+      if (vivo.posa) vivo.posa(p, k);
       var o = F.grafico(cpv, { serie: C.map(function (x, i) { return { x: x.punti.map(function (p) { return p[0] * 1000; }), y: x.punti.map(function (p) { return p[1] / 1e5; }), col: ['#ff8a80', '#ffd24a', '#6bcfff', '#5eead4'][i], larg: 2.2, nascondiMirino: true }; }), xl: ['V (L)', 'V (L)'], yl: ['p (bar)', 'p (bar)'], ymin: 0 });
       o.q.fillStyle = '#fff'; o.q.beginPath(); o.q.arc(o.X(p[0] * 1000), o.Y(p[1] / 1e5), 5, 0, Math.PI * 2); o.q.fill();
       var o2 = F.grafico(cts, { serie: C.map(function (x, i) { return { x: x.punti.map(function (p) { return p[3]; }), y: x.punti.map(function (p) { return p[2]; }), col: ['#ff8a80', '#ffd24a', '#6bcfff', '#5eead4'][i], larg: 2.2, nascondiMirino: true }; }), xl: ['S − S₀ (J/K)', 'S − S₀ (J/K)'], yl: ['T (K)', 'T (K)'] });
@@ -204,13 +217,20 @@
   }
 
   /* ═══ 3. moto browniano ═════════════════════════════════════════════════ */
+  /* quattro immagini della stessa sferetta, da a fuoco a sfocata */
+  function sferette() {
+    return [0, 1, 2, 3].map(function (k) { var N = 64, c = globale.document.createElement('canvas'), x, y; c.width = c.height = N; var q = c.getContext('2d'), I = q.createImageData(N, N), D = I.data;
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) { var r = Math.hypot(x - 31.5, y - 31.5) / 32, w = 0.10 + 0.05 * k, b = 0.40, bordo = Math.exp(-Math.pow((r - b) / w, 2)), luce = (1 - 0.18 * k) * Math.exp(-Math.pow(r / 0.17, 2)), alone = 0.5 * Math.exp(-Math.pow((r - b - 0.26) / (w * 0.9), 2)), scuro = Math.min(1, (bordo * 0.85 + (r < b ? 0.34 : 0)) * (1 - 0.17 * k)), v = luce + alone > scuro * 0.8 ? 255 : 34, a = Math.max(scuro * (1 - luce), (luce + alone) * 0.75) * Math.max(0, Math.min(1, (1 - r) * 6)), o = (y * N + x) * 4; D[o] = v; D[o + 1] = v * 0.97; D[o + 2] = v * 0.9; D[o + 3] = 255 * Math.min(1, a); }
+      q.putImageData(I, 0, 0); return c; });
+  }
   function schedaBrowniano(div) {
     var G = griglia(div), st = { N: 200, passo: 1 }, info, cam, tt;
     F.cursore(G.pan, ['camminatori', 'walkers'], 20, 1000, 20, st.N, function (v) { st.N = v; nuovo(); });
     F.cursore(G.pan, ['lunghezza del passo', 'step length'], 0.5, 3, 0.1, st.passo, function (v) { st.passo = v; nuovo(); }, function (v) { return v.toFixed(1); });
     info = nota(G.pan);
     var cw = F.tela(G.dx, 0.55), cg = F.tela(G.dx, 0.38), storia;
-    var ultimo = -1;
+    var ultimo = -1, sfere = null;
+    nota(G.pan).innerHTML = '<i>' + t('Il campo è quello di un microscopio, ricostruito: sferette calcolate, non riprese. L’ingrandimento diminuisce mentre la nuvola si allarga; le tracce colorate e il cerchio tratteggiato (√⟨r²⟩) sono aggiunti.', 'The field is that of a microscope, reconstructed: the beads are computed, not filmed. The magnification decreases as the cloud spreads; the coloured tracks and the dashed circle (√⟨r²⟩) are added.') + '</i>';
     function nuovo() { cam = []; for (var i = 0; i < st.N; i++) cam.push({ x: 0, y: 0, tr: [[0, 0]] }); tt = 0; storia = [[0, 0]]; ultimo = -1; if (ctlB) ctlB.sveglia(); }
     var ctlB = null;
     nuovo();
@@ -220,9 +240,11 @@
       var np = Math.max(0, Math.round(dt * 60 * 2));
       for (var k = 0; k < np; k++) { tt++; cam.forEach(function (c, i) { var a = rnd() * 2 * Math.PI; c.x += st.passo * Math.cos(a); c.y += st.passo * Math.sin(a); if (i < 6) c.tr.push([c.x, c.y]); }); var r2 = 0; cam.forEach(function (c) { r2 += c.x * c.x + c.y * c.y; }); storia.push([tt, r2 / cam.length]); }
       var P = pennello(cw), q = P.q, W = P.W, H = P.H, sc = Math.min(W, H) / (8 * st.passo * Math.sqrt(Math.max(30, tt))), cx = W / 2, cy = H / 2;
-      q.fillStyle = 'rgba(94,234,212,.55)'; cam.forEach(function (c) { q.fillRect(cx + c.x * sc - 1, cy + c.y * sc - 1, 2.2, 2.2); });
-      ['#ffd24a', '#ff8a80', '#6bcfff', '#c49bff', '#a8e07a', '#ffffff'].forEach(function (col, i) { var c = cam[i]; if (!c) return; q.strokeStyle = col; q.lineWidth = 1; q.beginPath(); c.tr.forEach(function (p, j) { if (j) q.lineTo(cx + p[0] * sc, cy + p[1] * sc); else q.moveTo(cx + p[0] * sc, cy + p[1] * sc); }); q.stroke(); });
-      var rr = Math.sqrt(storia[storia.length - 1][1]); q.strokeStyle = 'rgba(255,210,74,.6)'; q.setLineDash([4, 4]); q.beginPath(); q.arc(cx, cy, rr * sc, 0, Math.PI * 2); q.stroke(); q.setLineDash([]);
+      /* come al microscopio in campo chiaro: luce calda non uniforme, sferette con il centro chiaro e l'anello di diffrazione, più sfocate quando sono fuori dal piano di messa a fuoco */
+      if (!sfere) sfere = sferette(); var lu = q.createRadialGradient(cx * 0.92, cy * 0.9, 0, cx, cy, Math.max(W, H) * 0.62); lu.addColorStop(0, '#e9e4d2'); lu.addColorStop(0.6, '#cfc8b0'); lu.addColorStop(1, '#6f6a5a'); q.fillStyle = lu; q.fillRect(0, 0, W, H);
+      var gs = Math.max(3.2, Math.min(9, 90 / Math.sqrt(st.N))) * Math.min(1, W / 420 + 0.3); cam.forEach(function (c, i) { var f = Math.abs(Math.sin(i * 2.399 + tt * 0.004 * (1 + (i % 5) * 0.2))), k = Math.min(3, Math.floor(f * 4)), d = gs * (1 + 0.35 * k) * 2.6; q.drawImage(sfere[k], cx + c.x * sc - d / 2, cy + c.y * sc - d / 2, d, d); });
+      ['#a3271c', '#1b4f9c', '#1c7a3e', '#7a2a96', '#a86400', '#222222'].forEach(function (col, i) { var c = cam[i]; if (!c) return; q.strokeStyle = col; q.lineWidth = 1; q.beginPath(); c.tr.forEach(function (p, j) { if (j) q.lineTo(cx + p[0] * sc, cy + p[1] * sc); else q.moveTo(cx + p[0] * sc, cy + p[1] * sc); }); q.stroke(); });
+      var rr = Math.sqrt(storia[storia.length - 1][1]); q.strokeStyle = 'rgba(150,40,20,.75)'; q.lineWidth = 1.5; q.setLineDash([5, 5]); q.beginPath(); q.arc(cx, cy, rr * sc, 0, Math.PI * 2); q.stroke(); q.setLineDash([]);
       cw.setAttribute('aria-label', t('cammini casuali', 'random walks'));
       if (Math.floor(tt / 10) === ultimo && tt < 600) return; ultimo = Math.floor(tt / 10);
       var D = st.passo * st.passo / 4;

@@ -230,33 +230,22 @@
   var COLORI = ['#5eead4', '#ffd24a', '#ff8a80', '#c9a0ff', '#6bcfff', '#a8e07a', '#ffb86b', '#f78fb3'];
   function f4(v) { return (+v).toFixed(4); }
   /* il grafo: nodi su un cerchio, archi curvi (i → j e j → i separati), anelli sui nodi */
-  function posizioni(n, W, H, R) { var o = []; for (var i = 0; i < n; i++) { var a = -PI / 2 + 2 * PI * i / n; o.push([W / 2 + R * Math.cos(a), H / 2 + R * Math.sin(a)]); } return o; }
-  function puntoArco(A, B, u, curva) {
-    var mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, cx = mx - dy / L * L * curva, cy = my + dx / L * L * curva;
-    return [(1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * cx + u * u * B[0], (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * cy + u * u * B[1], cx, cy];
-  }
-  function puntoAnello(A, centro, u, r) { var a = Math.atan2(A[1] - centro[1], A[0] - centro[0]), c = [A[0] + Math.cos(a) * r * 1.6, A[1] + Math.sin(a) * r * 1.6], th = a + PI + 2 * PI * u; return [c[0] + r * Math.cos(th) * 1.0, c[1] + r * Math.sin(th) * 1.0, c]; }
-  function disegnaGrafo(q, P, pos, rNodo, centro, etich, intens, colArco) {
-    var n = P.length, i, j;
-    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
-      if (!(P[i][j] > 1e-9)) continue;
-      q.strokeStyle = colArco || 'rgba(159,177,198,.55)'; q.lineWidth = 1 + 3 * P[i][j]; q.fillStyle = q.strokeStyle;
-      if (i === j) { var an = puntoAnello(pos[i], centro, 0, rNodo * 0.8); q.beginPath(); q.arc(an[2][0], an[2][1], rNodo * 0.8, 0, 7); q.stroke(); q.fillStyle = '#cfe3f7'; q.font = '11px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(P[i][j].toFixed(2), an[2][0] + (an[2][0] - pos[i][0]) * 0.9, an[2][1] + (an[2][1] - pos[i][1]) * 0.9 + 4); continue; }
-      var A = pos[i], B = pos[j]; q.beginPath(); for (var k = 0; k <= 24; k++) { var p = puntoArco(A, B, k / 24, 0.18); if (k) q.lineTo(p[0], p[1]); else q.moveTo(p[0], p[1]); } q.stroke();
-      /* la punta, appena prima del nodo d'arrivo */
-      var u1 = 1 - rNodo / (Math.hypot(B[0] - A[0], B[1] - A[1]) || 1) * 1.05, p1 = puntoArco(A, B, u1, 0.18), p0 = puntoArco(A, B, u1 - 0.05, 0.18), ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
-      q.beginPath(); q.moveTo(p1[0], p1[1]); q.lineTo(p1[0] - 9 * Math.cos(ang - 0.4), p1[1] - 9 * Math.sin(ang - 0.4)); q.lineTo(p1[0] - 9 * Math.cos(ang + 0.4), p1[1] - 9 * Math.sin(ang + 0.4)); q.closePath(); q.fill();
-      var pm = puntoArco(A, B, 0.5, 0.18); q.fillStyle = '#cfe3f7'; q.font = '11px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(P[i][j].toFixed(2), pm[0], pm[1] - 3);
-    }
-    for (i = 0; i < n; i++) {
-      var g = intens ? intens[i] : 0.5;
-      q.fillStyle = 'rgba(94,234,212,' + (0.15 + 0.75 * g).toFixed(3) + ')'; q.strokeStyle = COLORI[i % COLORI.length]; q.lineWidth = 2.5;
-      q.beginPath(); q.arc(pos[i][0], pos[i][1], rNodo, 0, 7); q.fill(); q.stroke();
-      q.fillStyle = '#ffffff'; q.font = 'bold 14px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(etich ? etich[i] : String(i), pos[i][0], pos[i][1] + 5);
-    }
-  }
 
   /* ═══ 1. la catena ══════════════════════════════════════════════════════ */
+  /* la bacheca di sughero con la pallina d'oro che cammina sul grafo: c.grafo() {n, E}, c.da/a/u la mossa in corso */
+  function lavagna(dx, div, c, cb) {
+    if (!globale.BSICinema) return;
+    globale.BSICinema.sopra(dx, div, 0.68, function (S, T) {
+      var g, B = globale.BSICinema.bacheca(S, T, function (dt) { if (S.fermo) return false; c.passo(Math.min(0.05, dt || 0)); posa(); return true; }), pa = new T.Mesh(new T.SphereGeometry(0.15, 32, 20), new T.MeshPhongMaterial({ color: 0xe09a1c, specular: 0xffe9b0, shininess: 90, emissive: 0x5a3800 })), so = new T.DirectionalLight(0xffffff, 1); so.position.set(-4.2, -5.6, 7.1); S.sc.add(so); S.aggiungi(pa); globale.BSICinema.pausa(S);
+      function posto(i) { return [(g.V[i][0] - 0.5) * 7, (0.5 - g.V[i][1]) * 4.9]; }
+      function posa() {
+        if (c.da() >= g.V.length || c.a() >= g.V.length) return; B.posa(c.filo, c.spillo, g.V.map(function (_, i) { return c.foglio(i); })); var a = posto(c.da()), b = posto(c.a()), u = c.u(), su = c.salta && c.salta() ? 1.1 : 0.16; u = u * u * (3 - 2 * u);
+        if (c.da() === c.a()) pa.position.set(a[0], a[1], 0.92 + 0.45 * Math.sin(Math.PI * u)); else pa.position.set(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 0.92 - 0.30 * Math.min(1, 6 * u * (1 - u)) + su * 4 * u * (1 - u)); S.didascalia.textContent = c.testo(); S.sporca = true;
+      }
+      cb.posa = posa; cb.nuovo = function () { var q = c.grafo(), i; g = { V: [], E: q.E }; for (i = 0; i < q.n; i++) { var an = -Math.PI / 2 + 2 * Math.PI * i / q.n + (q.n === 2 ? Math.PI / 2 : 0); g.V.push([0.5 + 0.36 * Math.cos(an), 0.46 + 0.335 * Math.sin(an)]); } B.nuovo(g); posa(); };
+      cb.nuovo(); S.vista.bersaglio.set(0, -0.1, 0.1); S.inquadra(9.0, -1.5708, 0.5);
+    });
+  }
   function schedaCatena(div) {
     var G = grigliaUI(div), pan = G.pan, st = { preset: 'meteo', P: copia(PRESET.meteo.P), stati: PRESET.meteo.stati };
     var selP = F.scelta(pan, ['Esempio', 'Example'], Object.keys(PRESET).map(function (k) { return [k, PRESET[k].nome]; }), st.preset, function (v) { st.preset = v; st.P = PRESET[v].P ? copia(PRESET[v].P) : matriceCasuale(6, 11); st.stati = PRESET[v].stati || null; tabella(); ricomincia(); });
@@ -266,7 +255,7 @@
     var info = nota(pan);
     nota(pan, t('Ogni riga i della matrice P dà le probabilità di andare da i agli altri stati (le righe si normalizzano da sole: scrivi pesi qualsiasi). La distribuzione al passo k è π_k = π₀P^k; se la catena è irriducibile e aperiodica converge all’unica π con πP = π, qualunque sia lo stato iniziale, e la velocità è data dal secondo autovalore |λ₂| (l’errore si riduce di |λ₂| a ogni passo). Il teorema ergodico garantisce che le frequenze di visita lungo una sola traiettoria tendono a π anche se la catena è periodica, mentre π_k allora oscilla e il metodo delle potenze non converge. Il tempo medio di ritorno in i è 1/π_i (Kac).',
       'Each row i of the matrix P gives the probabilities of going from i to the other states (rows are normalised automatically: type any weights). The distribution at step k is π_k = π₀P^k; if the chain is irreducible and aperiodic it converges to the unique π with πP = π, whatever the initial state, and the speed is set by the second eigenvalue |λ₂| (the error shrinks by |λ₂| each step). The ergodic theorem guarantees that visit frequencies along a single trajectory tend to π even if the chain is periodic, while π_k then oscillates and the power method does not converge. The mean return time to i is 1/π_i (Kac).'));
-    var cg = F.tela(G.dx, 0.62), cb = F.tela(G.dx, 0.42), cc = F.tela(G.dx, 0.4);
+    var cb3 = {}, ultimoB = -1, cb = F.tela(G.dx, 0.42), cc = F.tela(G.dx, 0.4);
     var rnd, conta, passi, stato, prossimo, fase, pis, pil, pot, lam;
     function tabella() {
       tabBox.innerHTML = ''; var n = st.P.length, tb = F.el('table', { 'class': 'bsiFX-tab', style: 'width:100%;table-layout:fixed;min-width:' + (2 + 3.8 * n) + 'em' }), tr = F.el('tr');
@@ -284,7 +273,7 @@
       tabBox.appendChild(tb);
     }
     function ricomincia() {
-      var n = st.P.length; rnd = mulberry32(2024); conta = []; for (var i = 0; i < n; i++) conta.push(0); passi = 0; stato = 0; conta[0] = 1; passi = 1; prossimo = scegli(st.P[0], rnd()); fase = 0;
+      var n = st.P.length; rnd = mulberry32(2024); conta = []; for (var i = 0; i < n; i++) conta.push(0); passi = 0; stato = 0; conta[0] = 1; passi = 1; prossimo = scegli(st.P[0], rnd()); fase = 0; ultimoB = -1; if (cb3.nuovo) cb3.nuovo();
       pot = stazionariaPotenze(st.P, 0, 1e-13, 4000); pil = stazionariaLineare(st.P); pis = pil || pot.pi;
       lam = autovalori(st.P);
       var irr = irriducibile(st.P), per = periodo(st.P), lam2 = lam.length > 1 ? Math.hypot(lam[1][0], lam[1][1]) : 0;
@@ -299,23 +288,24 @@
       for (var k = 0; k <= 40; k++) { K.push(k); E.push(Math.log10(Math.max(1e-16, scarto1(v, pis)))); Lk.push(Math.log10(Math.max(1e-16, Math.pow(lam2, k)))); v = vettMat(v, st.P); }
       F.grafico(cc, { serie: [{ x: K, y: E, col: '#5eead4', etich: ['|π_k − π|₁', '|π_k − π|₁'] }, { x: K, y: Lk, col: '#ffd24a', tratt: true, etich: ['|λ₂|^k', '|λ₂|^k'] }], ymin: -16, xl: ['passo k', 'step k'], yl: ['log₁₀', 'log₁₀'], legenda: [{ col: '#5eead4', etich: ['|π_k − π|₁ (da π₀ = stato 0)', '|π_k − π|₁ (from π₀ = state 0)'] }, { col: '#ffd24a', etich: ['|λ₂|^k', '|λ₂|^k'] }], descr: ['Convergenza alla distribuzione stazionaria', 'Convergence to the stationary distribution'] });
     }
-    function salta(m) { for (var k = 0; k < m; k++) { stato = prossimo; conta[stato]++; passi++; prossimo = scegli(st.P[stato], rnd()); } fase = 0; }
-    tabella(); ricomincia();
-    F.anima(cg, function (dt) {
-      fase += dt * 2.2; while (fase >= 1) { fase -= 1; stato = prossimo; conta[stato]++; passi++; prossimo = scegli(st.P[stato], rnd()); }
-      var Pp = F.pennello(cg), q = Pp.q, W = Pp.W, H = Pp.H, n = st.P.length, R = Math.min(W, H) * 0.32, rN = Math.max(16, Math.min(26, R * 0.22)), pos = posizioni(n, W, H, R), centro = [W / 2, H / 2];
-      var fr = conta.map(function (c) { return c / passi; }), mx = Math.max.apply(null, fr);
-      disegnaGrafo(q, st.P, pos, rN, centro, st.stati, fr.map(function (v) { return v / (mx || 1); }));
-      var w; if (stato === prossimo) { var an = puntoAnello(pos[stato], centro, fase, rN * 0.8); w = [an[0], an[1]]; } else w = puntoArco(pos[stato], pos[prossimo], fase, 0.18);
-      var gr = q.createRadialGradient(w[0], w[1], 0, w[0], w[1], 14); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,210,74,.9)'); gr.addColorStop(1, 'rgba(255,210,74,0)');
-      q.fillStyle = gr; q.beginPath(); q.arc(w[0], w[1], 14, 0, 7); q.fill();
-      q.fillStyle = '#cfe3f7'; q.font = '12px system-ui,sans-serif'; q.textAlign = 'left'; q.fillText(t('passi: ', 'steps: ') + passi, 8, 16);
-      cg.setAttribute('aria-label', t('Grafo della catena di Markov con il camminatore', 'Markov chain graph with the walker'));
-      if (passi % 3 === 0 || dt === 0 || !cb._bsiG) {
-        var barre = [], pts = []; fr.forEach(function (v, i) { barre.push({ x: i - 0.12, y: v, col: COLORI[i % COLORI.length], larg: 12 }); pts.push({ x: i + 0.14, y: pis[i], col: '#ffffff', r: 5 }); });
-        F.grafico(cb, { barre: barre, punti: pts, xmin: -0.6, xmax: n - 0.4, ymin: 0, ymax: Math.min(1, Math.max.apply(null, fr.concat(pis)) * 1.25), xl: ['stato', 'state'], yl: ['frequenza', 'frequency'], legenda: [{ col: '#5eead4', etich: ['frequenze empiriche', 'empirical frequencies'] }, { col: '#ffffff', etich: ['π stazionaria', 'stationary π'] }], descr: ['Frequenze di visita e distribuzione stazionaria', 'Visit frequencies and stationary distribution'] });
-      }
-    }, { ricomincia: function () { ricomincia(); } });
+    function salta(m) { for (var k = 0; k < m; k++) { stato = prossimo; conta[stato]++; passi++; prossimo = scegli(st.P[stato], rnd()); } fase = 0; barre(); if (cb3.posa) cb3.posa(); }
+    tabella(); ricomincia(); F.bottone(pan, ['Ricomincia', 'Restart'], function () { ricomincia(); barre(); });
+    nota(pan).innerHTML = '<i>' + t('Ogni spillo è uno stato, ogni filo un passaggio possibile: il numero vicino a uno spillo è la probabilità di partire da lì lungo quel filo. Il foglietto giallo dice quanto spesso la pallina è stata lì. La pallina d’oro va davvero secondo la matrice, un passo ogni mezzo secondo circa. Le probabilità di restare fermi non hanno un filo: sono sul foglietto giallo, dopo ↻.', 'Each pin is a state, each thread a possible passage: the number near a pin is the probability of leaving it along that thread. The yellow note says how often the ball has been there. The golden ball really follows the matrix, about one step every half second. The probabilities of staying put have no thread: they are on the yellow note, after ↻.') + '</i>';
+    var DETTO = [t('sole', 'sun'), t('nuvole', 'clouds'), t('pioggia', 'rain')]; function nome(i) { return st.stati ? (st.preset === 'meteo' ? DETTO[i] : st.stati[i]) : String(i); }
+    lavagna(G.dx, div, {
+      grafo: function () { var n = st.P.length, E = [], i, j; for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) if (st.P[i][j] > 1e-9 || st.P[j][i] > 1e-9) E.push([i, j, [st.P[i][j] > 1e-9 ? f2(st.P[i][j]) : '', st.P[j][i] > 1e-9 ? f2(st.P[j][i]) : '']]); return { n: n, E: E }; },
+      passo: function (dt) { fase += dt * 2.2; while (fase >= 1) { fase -= 1; stato = prossimo; conta[stato]++; passi++; prossimo = scegli(st.P[stato], rnd()); } barre(); },
+      da: function () { return stato; }, a: function () { return prossimo; }, u: function () { return fase; },
+      filo: function (e) { return e[0] === stato && e[1] === prossimo || e[1] === stato && e[0] === prossimo ? 2 : 0; }, spillo: function (i) { return i === stato ? 2 : 1; },
+      foglio: function (i) { return nome(i) + ' ' + Math.round(100 * conta[i] / passi) + '%' + (st.P[i][i] > 1e-9 ? ' ↻' + f2(st.P[i][i]) : ''); },
+      testo: function () { return t('passi: ', 'steps: ') + passi; }
+    }, cb3);
+    function f2(v) { return v.toFixed(2).replace('0.', t('0,', '0.')); }
+    function barre() {
+      if (ultimoB === passi) return; ultimoB = passi; var n = st.P.length, fr = conta.map(function (c) { return c / passi; }), barre = [], pts = []; fr.forEach(function (v, i) { barre.push({ x: i - 0.12, y: v, col: COLORI[i % COLORI.length], larg: 12 }); pts.push({ x: i + 0.14, y: pis[i], col: '#ffffff', r: 5 }); });
+      F.grafico(cb, { barre: barre, punti: pts, xmin: -0.6, xmax: n - 0.4, ymin: 0, ymax: Math.min(1, Math.max.apply(null, fr.concat(pis)) * 1.25), xl: ['stato', 'state'], yl: ['frequenza', 'frequency'], legenda: [{ col: '#5eead4', etich: ['frequenze empiriche', 'empirical frequencies'] }, { col: '#ffffff', etich: ['π stazionaria', 'stationary π'] }], descr: ['Frequenze di visita e distribuzione stazionaria', 'Visit frequencies and stationary distribution'] });
+    }
+    barre(); F.alRidimensiona(function () { ultimoB = -1; barre(); });
   }
 
   /* ═══ 2. PageRank ═══════════════════════════════════════════════════════ */
@@ -326,31 +316,26 @@
     var info = nota(pan);
     nota(pan, t('Il navigatore casuale, da una pagina, segue uno dei suoi link a caso con probabilità d e con probabilità 1 − d salta a una pagina qualsiasi; da una pagina senza link salta sempre a caso. È una catena di Markov con matrice di Google G = dS + (1 − d)/n·J, irriducibile e aperiodica per d < 1: il PageRank è la sua distribuzione stazionaria, l’autovettore sinistro di G per l’autovalore 1. Il metodo delle potenze converge come d^k (il secondo autovalore di G ha modulo ≤ d), per questo Google usava d = 0,85: abbastanza rapido e abbastanza fedele ai link. Con d = 0 tutte le pagine valgono 1/n.',
       'The random surfer, from a page, follows one of its links at random with probability d and with probability 1 − d jumps to any page; from a page with no links it always jumps at random. It is a Markov chain with Google matrix G = dS + (1 − d)/n·J, irreducible and aperiodic for d < 1: PageRank is its stationary distribution, the left eigenvector of G for eigenvalue 1. The power method converges like d^k (the second eigenvalue of G has modulus ≤ d), which is why Google used d = 0.85: fast enough and faithful enough to the links. With d = 0 all pages are worth 1/n.'));
-    var cg = F.tela(G.dx, 0.62), cc = F.tela(G.dx, 0.42);
+    var cb3 = {}, cc = F.tela(G.dx, 0.42);
     var rp, rl, sim, R0;
     function calcola() {
-      R0 = RETI[st.rete]; rp = pagerankPotenze(R0.n, R0.archi, st.d); rl = pagerankLineare(R0.n, R0.archi, st.d); sim = navigatore(R0.n, R0.archi, st.d, 200000, 77);
+      R0 = RETI[st.rete]; rp = pagerankPotenze(R0.n, R0.archi, st.d); rl = pagerankLineare(R0.n, R0.archi, st.d); sim = navigatore(R0.n, R0.archi, st.d, 200000, 77); if (surfer >= R0.n) surfer = 0; if (prossimo >= R0.n) prossimo = 0; if (cb3.nuovo) cb3.nuovo();
       var ord = rp.r.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
       info.innerHTML = t('Potenze: ', 'Powers: ') + rp.iter + t(' iterazioni (tolleranza 10⁻¹³)', ' iterations (tolerance 10⁻¹³)') + '<br>' + t('Scarto potenze − sistema lineare: ', 'Power − linear system gap: ') + '<b>' + scarto1(rp.r, rl).toExponential(1) + '</b><br>' +
         t('Classifica: ', 'Ranking: ') + ord.map(function (o) { return o[1] + ' (' + f4(o[0]) + ')'; }).join(', ') + '<br>' + t('Navigatore simulato (200 000 clic) contro PageRank: scarto ', 'Simulated surfer (200,000 clicks) against PageRank: gap ') + scarto1(sim, rp.r).toExponential(1);
       var K = rp.storia.map(function (_, k) { return k + 1; });
       F.grafico(cc, { serie: [{ x: K, y: rp.storia.map(function (v) { return Math.log10(Math.max(v, 1e-17)); }), col: '#5eead4', etich: ['|r_{k+1} − r_k|₁', '|r_{k+1} − r_k|₁'] }, { x: K, y: K.map(function (k) { return Math.log10(Math.max(1e-17, Math.pow(st.d, k))); }), col: '#ffd24a', tratt: true, etich: ['d^k', 'd^k'] }], ymin: -16, xl: ['iterazione', 'iteration'], yl: ['log₁₀', 'log₁₀'], legenda: [{ col: '#5eead4', etich: ['passo del metodo delle potenze', 'power-method step'] }, { col: '#ffd24a', etich: ['d^k', 'd^k'] }], descr: ['Convergenza del PageRank', 'PageRank convergence'] });
     }
-    calcola();
-    var surfer = 0, prossimo = 1, fase = 0, rnd = mulberry32(5);
-    F.anima(cg, function (dt) {
-      var n = R0.n; if (surfer >= n) surfer = 0; if (prossimo >= n) prossimo = 0;
-      fase += dt * 1.6; if (fase >= 1) { fase = 0; surfer = prossimo; var Gm = matriceGoogle(n, R0.archi, st.d); prossimo = scegli(Gm[surfer], rnd()); }
-      var Pp = F.pennello(cg), q = Pp.q, W = Pp.W, H = Pp.H, R = Math.min(W, H) * 0.34, pos = posizioni(n, W, H, R), mx = Math.max.apply(null, rp.r);
-      var A = []; for (var i = 0; i < n; i++) { A.push([]); for (var j = 0; j < n; j++) A[i].push(0); } R0.archi.forEach(function (a) { A[a[0]][a[1]] = 1; });
-      q.strokeStyle = 'rgba(159,177,198,.5)'; q.fillStyle = 'rgba(159,177,198,.7)'; q.lineWidth = 1.4;
-      R0.archi.forEach(function (a) { var P0 = pos[a[0]], P1 = pos[a[1]], rr = 10 + 22 * rp.r[a[1]] / mx; q.beginPath(); for (var k = 0; k <= 20; k++) { var p = puntoArco(P0, P1, k / 20, 0.12); if (k) q.lineTo(p[0], p[1]); else q.moveTo(p[0], p[1]); } q.stroke(); var u1 = 1 - rr / Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 1.05, p1 = puntoArco(P0, P1, u1, 0.12), p0 = puntoArco(P0, P1, u1 - 0.05, 0.12), an = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]); q.beginPath(); q.moveTo(p1[0], p1[1]); q.lineTo(p1[0] - 8 * Math.cos(an - 0.4), p1[1] - 8 * Math.sin(an - 0.4)); q.lineTo(p1[0] - 8 * Math.cos(an + 0.4), p1[1] - 8 * Math.sin(an + 0.4)); q.closePath(); q.fill(); });
-      for (i = 0; i < n; i++) { var rr2 = 10 + 22 * rp.r[i] / mx; q.fillStyle = 'rgba(94,234,212,' + (0.2 + 0.7 * rp.r[i] / mx).toFixed(3) + ')'; q.strokeStyle = '#5eead4'; q.lineWidth = 2; q.beginPath(); q.arc(pos[i][0], pos[i][1], rr2, 0, 7); q.fill(); q.stroke(); q.fillStyle = '#ffffff'; q.font = 'bold 12px system-ui,sans-serif'; q.textAlign = 'center'; q.fillText(String(i), pos[i][0], pos[i][1] + 4); q.font = '10px system-ui,sans-serif'; q.fillStyle = '#cfe3f7'; q.fillText(f4(rp.r[i]), pos[i][0], pos[i][1] + rr2 + 12); }
-      var w = surfer === prossimo ? pos[surfer] : A[surfer][prossimo] ? puntoArco(pos[surfer], pos[prossimo], fase, 0.12) : [pos[surfer][0] + (pos[prossimo][0] - pos[surfer][0]) * fase, pos[surfer][1] + (pos[prossimo][1] - pos[surfer][1]) * fase - 40 * Math.sin(PI * fase)];
-      q.fillStyle = A[surfer][prossimo] || surfer === prossimo ? '#ffd24a' : '#ff8a80'; q.beginPath(); q.arc(w[0], w[1], 7, 0, 7); q.fill();
-      q.fillStyle = '#cfe3f7'; q.font = '12px system-ui,sans-serif'; q.textAlign = 'left'; q.fillText(t('giallo: segue un link · rosso: salto casuale', 'yellow: follows a link · red: random jump'), 8, H - 8);
-      cg.setAttribute('aria-label', t('Rete di pagine con il PageRank e il navigatore casuale', 'Web graph with PageRank and the random surfer'));
-    });
+    var surfer = 0, prossimo = 1, fase = 0, rnd = mulberry32(5); calcola();
+    nota(pan).innerHTML = '<i>' + t('Ogni spillo è una pagina, il rosso è quella con il PageRank più alto; sul foglietto giallo il suo valore. La freccia sul filo dice il verso del link (⇄ se vale nei due sensi). La pallina segue i link lungo i fili e, quando si annoia, salta in alto verso una pagina qualsiasi.', 'Each pin is a page, the red one has the highest PageRank; the yellow note shows its value. The arrow on the thread gives the link’s direction (⇄ if it holds both ways). The ball follows links along the threads and, when bored, jumps high to any page.') + '</i>';
+    function lega(a, b) { return R0.archi.some(function (x) { return x[0] === a && x[1] === b; }); }
+    lavagna(G.dx, div, {
+      grafo: function () { var E = [], n = R0.n, i, j; for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) { var a = lega(i, j), b = lega(j, i); if (a || b) E.push([i, j, a && b ? i + ' ⇄ ' + j : a ? i + ' → ' + j : j + ' → ' + i]); } return { n: n, E: E }; },
+      passo: function (dt) { fase += dt * 1.6; if (fase >= 1) { fase = 0; surfer = prossimo; prossimo = scegli(matriceGoogle(R0.n, R0.archi, st.d)[surfer], rnd()); } },
+      da: function () { return surfer; }, a: function () { return prossimo; }, u: function () { return fase; }, salta: function () { return surfer !== prossimo && !lega(surfer, prossimo); },
+      filo: function (e) { return e[0] === surfer && e[1] === prossimo && lega(surfer, prossimo) || e[1] === surfer && e[0] === prossimo && lega(surfer, prossimo) ? 2 : 0; }, spillo: function (i) { return rp.r[i] >= Math.max.apply(null, rp.r) - 1e-9 ? 3 : 1; },
+      foglio: function (i) { return i + ': ' + rp.r[i].toFixed(3).replace('.', t(',', '.')); }, testo: function () { return surfer === prossimo ? t('resta sulla pagina ', 'stays on page ') + surfer : lega(surfer, prossimo) ? t('segue il link ', 'follows link ') + surfer + ' → ' + prossimo : t('salto casuale ', 'random jump ') + surfer + ' ⇝ ' + prossimo; }
+    }, cb3);
   }
 
   /* ═══ 3. la rovina del giocatore ════════════════════════════════════════ */
@@ -380,6 +365,20 @@
       var k = 1; (function lotto() { if (mio !== lavoro) return; if (cc.offsetParent === null) { setTimeout(lotto, 400); return; } var fine = Math.min(N - 1, k + 3); for (; k <= fine; k++) simPunti.push([k, simulaRovina(st.p, k, N, 1500, 100 + k).pVittoria]); grafico(); if (k < N) setTimeout(lotto, 0); })();
       percorsi = [];
     }
+    nota(pan).innerHTML = '<i>' + t('Sul tavolo si gioca una partita vera mano per mano, con la stessa p: gettoni blu del giocatore, rossi del banco. Il grafico sotto ne mostra dodici tutte insieme.', 'On the table one real game is played hand by hand, with the same p: blue chips are the gambler’s, red ones the house’s. The plot below shows twelve games at once.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.6, function (S, T) {
+      var x = 0, u = 0, su = true, fine = 0, chiave = '', r3 = mulberry32(77), P = globale.BSICinema.banco(S, T, 'gettoni', function (dt) {
+        if (S.fermo) return false; dt = Math.min(0.05, dt || 0); if (chiave !== st.i + '/' + st.N) via(); if (fine > 0) { fine -= dt; if (fine <= 0) via(); } else { u += dt * 2.2; if (u >= 1) { u = 0; x += su ? 1 : -1; su = r3() < st.p; if (x <= 0 || x >= st.N) fine = 3; } } posa(); return true;
+      }, { uVe: { value: new T.Vector4(0, 0, 0, 0) } }); globale.BSICinema.pausa(S);
+      function via() { chiave = st.i + '/' + st.N; x = Math.min(st.i, st.N - 1); u = 0; fine = 0; su = r3() < st.p; }
+      function cima(n, s) { return [s * 1.9, n < 20 ? 0.75 : -0.75, ((n < 20 ? n : n - 20) + 0.5) * 0.11]; }
+      function posa() {
+        var vola = fine <= 0 && !S.fermo, b = st.N - x, da = su ? cima(b - 1, 1) : cima(x - 1, -1), a = su ? cima(x, -1) : cima(b, 1), w = u * u * (3 - 2 * u);
+        P.U.uA.value = x - (vola && !su ? 1 : 0); P.U.uB.value = b - (vola && su ? 1 : 0); P.U.uVe.value.set(da[0] + (a[0] - da[0]) * w, da[1] + (a[1] - da[1]) * w, da[2] + (a[2] - da[2]) * w + 1.3 * 4 * u * (1 - u), vola ? 1 : 0);
+        S.didascalia.textContent = t('giocatore ', 'gambler ') + x + ' · ' + t('banco ', 'house ') + b + (fine > 0 ? (x <= 0 ? t(' · rovina', ' · ruin') : t(' · obiettivo raggiunto', ' · target reached')) : '');
+      }
+      via(); posa(); S.vista.bersaglio.set(0, 0, 0.7); S.inquadra(8.4, -1.45, 1.05);
+    });
     calcola();
     F.anima(ca, function (dt) {
       var N = st.N, i0 = Math.min(st.i, N - 1);

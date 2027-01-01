@@ -50,15 +50,32 @@
   F.calcolo.circuiti = { rlcGradino: rlcGradino, rcGradino: rcGradino, rlGradino: rlGradino, impedenza: impedenza, filtro: filtro };
 
   /* ═══ 1. transitori ═════════════════════════════════════════════════════ */
+  /* le tre cifre del codice colori di una resistenza (due cifre significative e il moltiplicatore) */
+  function cifre(R) { var e = Math.floor(Math.log10(R) + 1e-9), m = Math.round(R / Math.pow(10, e - 1)); if (m > 99) { m = 10; e++; } return [Math.floor(m / 10), m % 10, e - 1]; }
+  F.calcolo.cifreResistenza = cifre;
+  /** il circuito con l'oscilloscopio sopra i grafici. cb.dati = {M:[bobina, condensatore, diodi, alternata], R, a(u), b(u), i(u), fisso, testo(u)}, u da 0 a 1 */
+  F.oscilloscopio = function (dx, div, cb) {
+    if (!globale.BSICinema || !globale.BSICinema.sopra) return;
+    globale.BSICinema.sopra(dx, div, 0.56, function (S, T) {
+      var tr = globale.BSICinema.tracce(T), tt = 0, q = 0, P = globale.BSICinema.banco(S, T, 'circuito', function (dt) {
+        if (S.fermo) return false; dt = Math.min(0.05, dt || 0); var d = cb.dati; tt += dt; if (!d.fisso && tt > 5.2) { tt = 0; q = 0; }
+        var u = d.fisso ? (tt * 0.25) % 1 : Math.min(1, tt / 4); q += d.i(u) * dt * 1.6; P.U.uA.value = d.fisso ? 1 : u; P.U.uB.value = q; if (d.fisso) tr.metti(function (x) { return d.a(x + u); }, function (x) { return d.b(x + u); }); S.didascalia.textContent = d.testo(u); return true;
+      }, { uM: { value: new T.Vector4(0, 0, 0, 0) }, uBa: { value: new T.Vector3() }, uBb: { value: new T.Vector3() }, uTr: { value: tr.tex } });
+      globale.BSICinema.pausa(S);
+      cb.nuovo = function () { var d = cb.dati, c = cifre(d.R); P.U.uM.value.set(d.M[0], d.M[1], d.M[2], d.M[3]); P.U.uBa.value.set(c[0], c[1], c[2]); if (d.R2) { c = cifre(d.R2); P.U.uBb.value.set(c[0], c[1], c[2]); } if (!d.fisso) { tt = S.fermo ? 4 : 0; q = 0; } tr.metti(d.a, d.b); P.U.uA.value = d.fisso || S.fermo ? 1 : 0; S.didascalia.textContent = d.testo(d.fisso ? 0 : 1); P.Q.cambia(); };
+      cb.nuovo(); S.vista.bersaglio.set(0.2, 0.2, 1.0); S.inquadra(8.5, -1.68, 1.12);
+    });
+  };
+
   function schedaTransitori(div) {
-    var G = griglia(div), st = { tipo: 'rlc', R: 20, L: 10, C: 10, E: 10 }, info;
+    var G = griglia(div), st = { tipo: 'rlc', R: 20, L: 10, C: 10, E: 10 }, info, cb = {};
     /* unita': R in Ω, L in mH, C in μF */
     F.scelta(G.pan, ['Circuito', 'Circuit'], [['rc', 'RC'], ['rl', 'RL'], ['rlc', t('RLC serie', 'series RLC')]], st.tipo, function (v) { st.tipo = v; disegna(); });
     F.cursore(G.pan, ['R (Ω)', 'R (Ω)'], 1, 500, 1, st.R, function (v) { st.R = v; disegna(); });
     F.cursore(G.pan, ['L (mH)', 'L (mH)'], 1, 100, 1, st.L, function (v) { st.L = v; disegna(); });
     F.cursore(G.pan, ['C (μF)', 'C (μF)'], 1, 100, 1, st.C, function (v) { st.C = v; disegna(); });
     F.cursore(G.pan, ['E (V)', 'E (V)'], 1, 24, 1, st.E, function (v) { st.E = v; disegna(); });
-    info = nota(G.pan);
+    info = nota(G.pan); nota(G.pan).innerHTML = '<i>' + t('Le tracce sullo schermo sono quelle calcolate, rallentate. I punti gialli mostrano il verso e l’intensità della corrente, non elettroni veri. Le fasce della resistenza seguono il codice dei colori, arrotondato a due cifre.', 'The traces on the screen are the computed ones, slowed down. Yellow dots show the direction and strength of the current, not real electrons. The resistor bands follow the colour code, rounded to two digits.') + '</i>';
     var c = F.tela(G.dx, 0.58);
     function disegna() {
       var R = st.R, L = st.L * 1e-3, C = st.C * 1e-6, E = st.E, xs = [], a = [], b = [], Tm, et, testo;
@@ -71,18 +88,23 @@
       }
       F.grafico(c, { serie: [{ x: xs, y: a, col: '#5eead4', larg: 2.2, etich: et[0] }, { x: xs, y: b, col: '#ff8a80', etich: et[1] }], linee: [{ y: E, col: '#34465f', etich: 'E' }], xl: ['t (ms)', 't (ms)'], yl: ['V', 'V'], legenda: [{ col: '#5eead4', etich: et[0] }, { col: '#ff8a80', etich: et[1] }] });
       info.innerHTML = testo;
+      var lo = Math.min(0, Math.min.apply(null, a), Math.min.apply(null, b)), hi = Math.max(E, Math.max.apply(null, a), Math.max.apply(null, b)), cor = st.tipo === 'rl' ? a : b, cm = Math.max.apply(null, cor.map(Math.abs)) || 1;
+      function in01(v) { return function (u) { var k = u * (v.length - 1), j = Math.min(v.length - 2, Math.floor(k)), y = v[j] + (v[j + 1] - v[j]) * (k - j); return 0.08 + 0.84 * (y - lo) / (hi - lo); }; }
+      function val(v, u) { return v[Math.round(u * (v.length - 1))]; }
+      cb.dati = { M: [st.tipo === 'rc' ? 0 : 1, st.tipo === 'rl' ? 0 : 1, 0, 0], R: R, a: in01(a), b: in01(b), i: function (u) { return val(cor, u) / cm; }, testo: function (u) { return 't = ' + (val(xs, u)).toFixed(2) + ' ms · ' + F.tt(et[0]).replace(' (V)', '') + ' = ' + val(a, u).toFixed(2) + ' V · i = ' + (val(cor, u) / R * 1000).toFixed(0) + ' mA'; } };
+      if (cb.nuovo) cb.nuovo();
     }
-    disegna(); F.alRidimensiona(disegna);
+    disegna(); F.alRidimensiona(disegna); F.oscilloscopio(G.dx, div, cb);
   }
 
   /* ═══ 2. corrente alternata ═════════════════════════════════════════════ */
   function schedaAlternata(div) {
-    var G = griglia(div), st = { R: 50, L: 100, C: 10, f: 159, V: 10 }, info, tt = 0;
+    var G = griglia(div), st = { R: 50, L: 100, C: 10, f: 159, V: 10 }, info, tt = 0, cb = {};
     F.cursore(G.pan, ['R (Ω)', 'R (Ω)'], 5, 500, 5, st.R, function (v) { st.R = v; aggiorna(); });
     F.cursore(G.pan, ['L (mH)', 'L (mH)'], 10, 500, 10, st.L, function (v) { st.L = v; aggiorna(); });
     F.cursore(G.pan, ['C (μF)', 'C (μF)'], 1, 100, 1, st.C, function (v) { st.C = v; aggiorna(); });
     F.cursore(G.pan, ['f (Hz)', 'f (Hz)'], 10, 1000, 1, st.f, function (v) { st.f = v; aggiorna(); });
-    info = nota(G.pan);
+    info = nota(G.pan); nota(G.pan).innerHTML = '<i>' + t('Le tracce sullo schermo sono quelle calcolate, rallentate. I punti gialli mostrano il verso e l’intensità della corrente, non elettroni veri. Le fasce della resistenza seguono il codice dei colori, arrotondato a due cifre.', 'The traces on the screen are the computed ones, slowed down. Yellow dots show the direction and strength of the current, not real electrons. The resistor bands follow the colour code, rounded to two digits.') + '</i>';
     var cf = F.tela(G.dx, 0.42), cr = F.tela(G.dx, 0.42);
     function aggiorna() {
       var R = st.R, L = st.L * 1e-3, C = st.C * 1e-6, Z = impedenza(R, L, C, st.f), f0 = 1 / (2 * Math.PI * Math.sqrt(L * C)), Q = 2 * Math.PI * f0 * L / R, I = st.V / Z.mod;
@@ -91,8 +113,11 @@
       /* curva di risonanza */
       var xs = [], ys = [], fm = Math.max(st.f, f0) * 3; for (var i = 1; i <= 600; i++) { var f = fm * i / 600; xs.push(f); ys.push(st.V / impedenza(R, L, C, f).mod * 1000); }
       F.grafico(cr, { serie: [{ x: xs, y: ys, col: '#5eead4', larg: 2, etich: 'I' }], punti: [{ x: st.f, y: I * 1000, col: '#ffd24a', r: 5 }], xl: ['f (Hz)', 'f (Hz)'], yl: ['I (mA)', 'I (mA)'], ymin: 0 });
+      var vr = I * R, mx = Math.max(st.V, vr), on = function (v, fa) { return function (u) { return 0.5 + 0.42 * v / mx * Math.sin(2 * Math.PI * 2 * u + fa); }; };
+      cb.dati = { M: [1, 1, 0, 1], R: R, fisso: true, a: on(st.V, 0), b: on(vr, -Z.fase), i: function (u) { return Math.sin(4 * Math.PI * u - Z.fase) * vr / st.V; }, testo: function () { return t('verde V, rosso V_R', 'green V, red V_R') + ' · φ = ' + fmt(Z.fase * 180 / Math.PI) + '°'; } };
+      if (cb.nuovo) cb.nuovo();
     }
-    aggiorna();
+    aggiorna(); F.oscilloscopio(G.dx, div, cb);
     anima(cf, function (dt) {
       tt += dt;
       var R = st.R, L = st.L * 1e-3, C = st.C * 1e-6, Z = impedenza(R, L, C, st.f), I = st.V / Z.mod, w = 2 * Math.PI * 0.5; /* i fasori ruotano lentamente: 0,5 giri al secondo, solo per vederli */
@@ -113,23 +138,27 @@
 
   /* ═══ 3. filtri ═════════════════════════════════════════════════════════ */
   function schedaFiltri(div) {
-    var G = griglia(div), st = { tipo: 'pb', R: 1000, C: 0.1, L: 10 }, info;
+    var G = griglia(div), st = { tipo: 'pb', R: 1000, C: 0.1, L: 10, x: 0 }, info, cb = {};
     F.scelta(G.pan, ['Filtro', 'Filter'], [['pb', t('Passa-basso RC (uscita su C)', 'RC low-pass (output on C)')], ['pa', t('Passa-alto RC (uscita su R)', 'RC high-pass (output on R)')], ['bp', t('Passa-banda RLC (uscita su R)', 'RLC band-pass (output on R)')]], st.tipo, function (v) { st.tipo = v; disegna(); });
     F.cursore(G.pan, ['R (Ω)', 'R (Ω)'], 10, 10000, 10, st.R, function (v) { st.R = v; disegna(); });
     F.cursore(G.pan, ['C (μF)', 'C (μF)'], 0.01, 10, 0.01, st.C, function (v) { st.C = v; disegna(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['L (mH, solo passa-banda)', 'L (mH, band-pass only)'], 1, 1000, 1, st.L, function (v) { st.L = v; disegna(); });
+    F.cursore(G.pan, ['frequenza del generatore: log₁₀(f/f_c)', 'generator frequency: log₁₀(f/f_c)'], -2, 2, 0.05, st.x, function (v) { st.x = v; disegna(); }, function (v) { return v.toFixed(2); });
     info = nota(G.pan);
     var cm = F.tela(G.dx, 0.42), cp = F.tela(G.dx, 0.32);
     function disegna() {
       var R = st.R, C = st.C * 1e-6, L = st.L * 1e-3, fc = st.tipo === 'bp' ? 1 / (2 * Math.PI * Math.sqrt(L * C)) : 1 / (2 * Math.PI * R * C), xs = [], db = [], ph = [];
       for (var i = 0; i <= 600; i++) { var lf = Math.log10(fc) - 3 + 6 * i / 600, r = filtro(st.tipo, R, L, C, Math.pow(10, lf)); xs.push(lf); db.push(Math.max(-80, r.dB)); ph.push(r.fase); }
-      F.grafico(cm, { serie: [{ x: xs, y: db, col: '#5eead4', larg: 2, etich: '|H|' }], linee: [{ y: -3, col: '#ffd24a', etich: '−3 dB' }], xl: ['log₁₀ f (Hz)', 'log₁₀ f (Hz)'], yl: ['|H| (dB)', '|H| (dB)'], ymax: 3, ymin: -80 });
+      F.grafico(cm, { serie: [{ x: xs, y: db, col: '#5eead4', larg: 2, etich: '|H|' }], linee: [{ y: -3, col: '#ffd24a', etich: '−3 dB' }], punti: [{ x: Math.log10(fc) + st.x, y: Math.max(-80, filtro(st.tipo, R, L, C, fc * Math.pow(10, st.x)).dB), col: '#ff8a80', r: 5 }], xl: ['log₁₀ f (Hz)', 'log₁₀ f (Hz)'], yl: ['|H| (dB)', '|H| (dB)'], ymax: 3, ymin: -80 });
       F.grafico(cp, { serie: [{ x: xs, y: ph, col: '#ff8a80', larg: 2, etich: 'φ' }], xl: ['log₁₀ f (Hz)', 'log₁₀ f (Hz)'], yl: ['φ (°)', 'φ (°)'], ymin: -95, ymax: 95 });
+      var f1 = fc * Math.pow(10, st.x), r1 = filtro(st.tipo, R, L, C, f1), H = Math.pow(10, r1.dB / 20), fi = r1.fase * Math.PI / 180;
+      cb.dati = { fisso: true, M: [st.tipo === 'bp' ? 1 : 0, 1, 0, 1], R: R, a: function (x) { return 0.5 + 0.40 * Math.sin(4 * Math.PI * x); }, b: function (x) { return 0.5 + 0.40 * H * Math.sin(4 * Math.PI * x + fi); }, i: function (u) { return 0.5 * Math.cos(2 * Math.PI * u * 2); }, testo: function () { return 'f = ' + fmt(f1) + ' Hz · ' + t('uscita/ingresso ', 'output/input ') + fmt(H) + ' (' + r1.dB.toFixed(1) + ' dB) · φ = ' + r1.fase.toFixed(0) + '°'; } }; if (cb.nuovo) cb.nuovo();
       var r3 = filtro(st.tipo, R, L, C, fc);
       if (st.tipo === 'bp') { var Q = 2 * Math.PI * fc * L / R; info.innerHTML = t('Centro banda ', 'Centre frequency ') + 'f₀ = 1/(2π√(LC)) = <b class="bsiFX-num">' + fmt(fc) + ' Hz</b> · Q = ω₀L/R = <b>' + fmt(Q) + '</b> · ' + t('banda a −3 dB ', '−3 dB bandwidth ') + 'Δf = f₀/Q = ' + fmt(fc / Q) + ' Hz<br>' + t('A f₀ le reattanze si annullano e il guadagno è 1 (0 dB); lontano dalla banda scende di 20 dB per decade da ciascun lato.', 'At f₀ the reactances cancel and the gain is 1 (0 dB); far from the band it falls by 20 dB per decade on each side.'); }
       else info.innerHTML = t('Frequenza di taglio ', 'Cut-off frequency ') + 'f_c = 1/(2πRC) = <b class="bsiFX-num">' + fmt(fc) + ' Hz</b><br>' + t('A f_c: ', 'At f_c: ') + '|H| = 1/√2 = <b>' + fmt(r3.dB) + ' dB</b>, φ = <b>' + fmt(r3.fase) + '°</b><br>' + (st.tipo === 'pb' ? t('Sopra f_c il guadagno cade di 20 dB per decade: un segnale 10 volte più veloce esce 10 volte più piccolo. Si usa per togliere il rumore ad alta frequenza da un segnale strumentale.', 'Above f_c the gain falls 20 dB per decade: a signal 10 times faster comes out 10 times smaller. It is used to remove high-frequency noise from an instrument signal.') : t('Sotto f_c il guadagno cade di 20 dB per decade: si toglie la componente continua e le derive lente.', 'Below f_c the gain falls 20 dB per decade: it removes the DC component and slow drifts.'));
     }
-    disegna(); F.alRidimensiona(disegna);
+    disegna(); F.alRidimensiona(disegna); F.oscilloscopio(G.dx, div, cb);
+    nota(G.pan).innerHTML = '<i>' + t('Sullo schermo: in verde il segnale del generatore, in rosso l’uscita del filtro, sempre due periodi interi. Cambia la frequenza e guarda l’uscita rimpicciolirsi e slittare. Le fasce della resistenza sono arrotondate a due cifre; i punti gialli mostrano il verso della corrente, non elettroni.', 'On the screen: the generator signal in green, the filter output in red, always two full periods. Change the frequency and watch the output shrink and shift. The resistor bands are rounded to two figures; the yellow dots show the direction of the current, not electrons.') + '</i>';
   }
 
   F.sezione('sfiscirc', {

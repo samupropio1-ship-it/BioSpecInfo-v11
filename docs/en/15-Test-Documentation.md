@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**177 benches**, grouped by what they demonstrate.
+**178 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -371,6 +371,8 @@ existed before v238.
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
 **`test_corpo` — 14 checks (v366).** Anatomy in its own category, pathways lighting visible parts, 24 recognition questions, every disease in Drugs with its organ. The human body archives: 274 bones and teeth, 441 muscles, 102 organs and vessels, 98 brain parts, all with an Italian name; liver and spleen volume; twelve views that draw.
+
+**`test_scala` — 22 checks (v373).** Radii and horizons of the thirty bodies against known values, no overlaps in the row, each body centred and drawn on its turn, Jupiter/Earth ratio on screen, finger drag and fling, glide and stop of any 3D scene.
 
 **`test_palmo` — 18 checks (v366).** The van Wijk and Nuij zoom path at its ends, distances of the Sun, Jupiter, Moon and Proxima, radius of Sagittarius A*, lengths in words; the scene is never empty from 10⁻¹⁵ to 10²⁷ m; eleven flights that arrive.
 

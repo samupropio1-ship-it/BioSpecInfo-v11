@@ -237,7 +237,7 @@
 
   /* ─── 1. Raddrizzatori ─────────────────────────────────────────────────── */
   function schedaRaddrizzatore(div) {
-    var G = griglia(div), pan = G.pan, st = { ponte: true, Vp: 17, f: 50, C: 1000, R: 100, Vd: 0.7 };
+    var G = griglia(div), pan = G.pan, st = { ponte: true, Vp: 17, f: 50, C: 1000, R: 100, Vd: 0.7 }, cb = {};
     eq(pan, 'ΔV ≈ I/(f C)  (semionda),  I/(2 f C)  (ponte)');
     F.scelta(pan, ['Circuito', 'Circuit'], [['ponte', t('ponte di Graetz (doppia semionda)', 'bridge (full wave)')], ['semi', t('una semionda', 'half wave')]], 'ponte', function (v) { st.ponte = v === 'ponte'; calcola(); });
     F.cursore(pan, ['Tensione di picco V_p (V)', 'Peak voltage V_p (V)'], 3, 40, 0.5, st.Vp, function (v) { st.Vp = v; calcola(); });
@@ -256,14 +256,18 @@
       var k0 = Math.floor(R.t.length * 5 / 8), xs = R.t.slice(k0).map(function (x) { return x * 1000; });
       F.grafico(tela, { serie: [{ x: xs, y: R.vs.slice(k0), col: '#34465f', etich: 'v_s' }, { x: xs, y: R.vs.slice(k0).map(function (v) { return st.ponte ? Math.abs(v) : v; }), col: '#6bcfff', tratt: true, etich: st.ponte ? '|v_s|' : 'v_s' }, { x: xs, y: R.vc.slice(k0), col: '#5eead4', larg: 2.5, etich: 'v_C' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#6bcfff', etich: ['sorgente', 'source'] }, { col: '#5eead4', etich: ['uscita sul condensatore', 'capacitor output'] }], descr: ['Tensione raddrizzata e livellata', 'Rectified and smoothed voltage'] });
       F.grafico(tela2, { serie: [{ x: xs, y: R.id.slice(k0), col: '#ff8a80', etich: 'i_D' }], linee: [{ y: I, col: '#ffd24a', etich: t('corrente del carico', 'load current') }], ymin: 0, xl: ['tempo (ms)', 'time (ms)'], yl: ['corrente nei diodi (A)', 'diode current (A)'], descr: ['Corrente impulsiva nei diodi', 'Pulsed diode current'] });
+      var A = R.vs.slice(k0).map(function (v) { return st.ponte ? Math.abs(v) : v; }), B = R.vc.slice(k0), lo = Math.min(0, Math.min.apply(null, A)), hi = Math.max.apply(null, A);
+      function in01(v) { return function (u) { var k = Math.min(v.length - 1, Math.round(u * (v.length - 1))); return 0.08 + 0.84 * (v[k] - lo) / (hi - lo); }; }
+      cb.dati = { M: [0, 1, st.ponte ? 2 : 1, 1], R: st.R, a: in01(B), b: in01(A), i: function () { return 0.5; }, testo: function () { return t('verde: sul carico · rosso: prima del condensatore', 'green: on the load · red: before the capacitor') + ' · ΔV = ' + fmt(R.ripple) + ' V'; } };
+      if (cb.nuovo) cb.nuovo();
     }
-    calcola(); F.alRidimensiona(calcola);
+    calcola(); F.alRidimensiona(calcola); if (F.oscilloscopio) F.oscilloscopio(G.dx, div, cb);
   }
 
   /* ─── 2. Diodi e Zener ─────────────────────────────────────────────────── */
   var DIODI = { si: ['1N4148 (Si)', 2.52e-9, 1.752], led: [t('LED rosso', 'red LED'), 1e-18, 2.0], sch: ['Schottky', 1e-6, 1.05] };
   function schedaDiodi(div) {
-    var G = griglia(div), pan = G.pan, st = { modo: 'diodo', d: 'si', Vin: 5, R: 1000, Vz: 5.1, Rs: 220, RL: 1000, Vinz: 12 };
+    var G = griglia(div), pan = G.pan, st = { modo: 'diodo', d: 'si', Vin: 5, R: 1000, Vz: 5.1, Rs: 220, RL: 1000, Vinz: 12 }, vivo = {};
     eq(pan, 'I = I_S (e^(V/nV_T) − 1),  (V_in − V)/R = I');
     var cont = F.el('div');
     F.scelta(pan, ['Circuito', 'Circuit'], [['diodo', t('diodo + resistenza (retta di carico)', 'diode + resistor (load line)')], ['zener', t('stabilizzatore Zener', 'Zener regulator')]], st.modo, function (v) { st.modo = v; comandi(); calcola(); });
@@ -286,6 +290,7 @@
     }
     comandi();
     function calcola() {
+      if (vivo.nuovo) vivo.nuovo();
       var xs = [], ys = [], yl = [], i;
       if (st.modo === 'diodo') {
         var d = DIODI[st.d], r = diodoNewton(st.Vin, st.R, d[1], d[2]), L = diodoLambert(st.Vin, st.R, d[1], d[2]), Vmax = Math.min(st.Vin, d[2] * 0.6 + 0.4) + 0.3;
@@ -306,6 +311,17 @@
           'r<sub>z</sub> = ' + fmt(z.rz) + ' Ω · ' + t('regolazione di linea ΔV_out/ΔV_in = ', 'line regulation ΔV_out/ΔV_in = ') + fmt(dV) + ' (≈ r_z/(R_s + r_z) = ' + fmt(z.rz / (st.Rs + z.rz)) + ')<br>' + t('Potenza nello Zener: ', 'Zener power: ') + fmt(z.V * z.Iz * 1000) + ' mW · ' + t('residuo KCL ', 'KCL residual ') + z.residuo.toExponential(1) + ' A' + (z.Iz < 1e-4 ? '<br>' + t('Zener spento: la corrente non basta, V_out segue il partitore.', 'Zener off: not enough current, V_out follows the divider.') : '');
       }
     }
+    nota(pan).innerHTML = '<i>' + t('L’alimentatore mostra V_in; il primo tester la tensione ai capi del componente, il secondo la corrente in milliampere. Le letture sono quelle calcolate, arrotondate al display. Le fasce della resistenza sono arrotondate a due cifre. I cavi dei tester non sono disegnati.', 'The power supply shows V_in; the first meter the voltage across the component, the second the current in milliamperes. The readings are the computed ones, rounded to the display. The resistor bands are rounded to two figures. The meter leads are not drawn.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.60, function (S, T) {
+      var V4 = function () { return { value: new T.Vector4(0, 0, 0, 0) }; }, P = globale.BSICinema.banco(S, T, 'tester', null, { uM: V4(), uC1: V4(), uC2: V4(), uC3: V4(), uBa: { value: new T.Vector3() } });
+      vivo.nuovo = function () {
+        var zt = st.modo === 'zener', d = DIODI[st.d], r = zt ? zener(st.Vinz, st.Rs, st.RL, st.Vz, 5e-3, 1.5) : diodoNewton(st.Vin, st.R, d[1], d[2]), I = (zt ? r.Iz : r.I) * 1000, c = F.calcolo.cifreResistenza ? F.calcolo.cifreResistenza(zt ? st.Rs : st.R) : [1, 0, 2];
+        function metti(k, v, n) { P.U[k].value.fromArray(globale.BSICinema.cifre(v, n)); } metti('uC1', zt ? st.Vinz : st.Vin, 1); metti('uC2', r.V, 3); metti('uC3', I, I < 10 ? 3 : 2);
+        P.U.uM.value.x = zt ? 3 : st.d === 'led' ? 1 : st.d === 'sch' ? 2 : 0; P.U.uA.value = !zt && st.d === 'led' ? Math.min(1, Math.pow(Math.max(0, I) / 20, 0.45)) : 0; P.U.uBa.value.set(c[0], c[1], c[2]);
+        S.didascalia.textContent = (zt ? 'Zener' : d[0]) + ': V = ' + r.V.toFixed(3) + ' V · I = ' + fmt(I) + ' mA' + (!zt && I > 100 && st.d !== 'sch' ? t(' · oltre il limite di un componente vero: brucerebbe', ' · beyond a real component’s limit: it would burn out') : ''); P.Q.cambia();
+      };
+      vivo.nuovo(); S.vista.bersaglio.set(-.25, 0.2, 0.75); S.inquadra(7.9, -1.62, 0.95);
+    });
     calcola(); F.alRidimensiona(calcola);
   }
 
@@ -385,7 +401,7 @@
 
   /* ─── 4. Operazionali ──────────────────────────────────────────────────── */
   function schedaOpamp(div) {
-    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 100 };
+    var G = griglia(div), pan = G.pan, st = { tipo: 'inv', Rf: 100, Rin: 10, amp: 0.5, f: 1000, R1: 10, R2: 100 }, cb = {};
     eq(pan, 'invertente −R_f/R_in · non invertente 1 + R_f/R₁ · integratore −1/(RC)∫v dt');
     F.scelta(pan, ['Configurazione', 'Configuration'], [['inv', t('invertente', 'inverting')], ['noninv', t('non invertente', 'non-inverting')], ['integ', t('integratore (onda quadra in ingresso)', 'integrator (square-wave input)')], ['schmitt', t('trigger di Schmitt (onda triangolare)', 'Schmitt trigger (triangle input)')]], st.tipo, function (v) { st.tipo = v; calcola(); });
     F.cursore(pan, ['R_f (kΩ) · nel trigger R₂', 'R_f (kΩ) · in the trigger R₂'], 1, 200, 1, st.Rf, function (v) { st.Rf = v; st.R2 = v; calcola(); });
@@ -403,6 +419,10 @@
       else if (st.tipo === 'schmitt') vin = function (tt) { var u = (tt / T + 0.25) % 1; return st.amp * 2 * (u < 0.5 ? 4 * u - 1 : 3 - 4 * u) / 2; };
       else vin = function (tt) { return st.amp * Math.sin(2 * PI * tt / T); };
       var R = opamp(st.tipo, p, vin, durata, dt), xs = R.t.map(function (x) { return x * 1000; });
+      /* sullo schermo: due periodi presi dall'ultimo terzo della simulazione, quando il regime è raggiunto */
+      var nn = R.t.length, mv = Math.max.apply(null, R.vin.map(Math.abs)) || 1;
+      var onda = function (v, sc) { return function (x) { var k = Math.floor((2 + (2 * x) % 1) / 3 * (nn - 1)); return 0.5 + 0.40 * v[k] / sc; }; };
+      cb.dati = { fisso: true, M: [0, st.tipo === 'integ' ? 2 : 0, 3, 1], R: p.Rin, R2: p.Rf, a: onda(R.vin, mv), b: onda(R.vo, 14), i: function (u) { return 0.5 * Math.cos(4 * Math.PI * u); }, testo: function () { return t('verde: ingresso, fondo scala ±', 'green: input, full scale ±') + fmt(mv * 1.25) + ' V · ' + t('rosso: uscita, fondo scala ±17,5 V', 'red: output, full scale ±17.5 V'); } }; if (cb.nuovo) cb.nuovo();
       F.grafico(tela, { serie: [{ x: xs, y: R.vin, col: '#6bcfff', etich: 'v_in' }, { x: xs, y: R.vo, col: '#5eead4', larg: 2.5, etich: 'v_out' }], ymin: -14, ymax: 14, linee: [{ y: 13, col: '#ff8a80', etich: '+V_sat' }, { y: -13, col: '#ff8a80', etich: '−V_sat' }], xl: ['tempo (ms)', 'time (ms)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#6bcfff', etich: ['ingresso', 'input'] }, { col: '#5eead4', etich: ['uscita', 'output'] }], descr: ['Ingresso e uscita dell’operazionale', 'Op-amp input and output'] });
       var testo;
       if (st.tipo === 'schmitt') {
@@ -411,7 +431,13 @@
         testo = t('Soglie: ', 'Thresholds: ') + '<b>±' + fmt(s[1]) + ' V</b> = ±V<sub>sat</sub> R₁/(R₁ + R₂) · ' + t('isteresi ', 'hysteresis ') + fmt(2 * s[1]) + ' V' + (st.amp < s[1] ? '<br>' + t('L’ingresso non raggiunge le soglie: l’uscita non commuta.', 'The input does not reach the thresholds: the output never switches.') : '');
       } else if (st.tipo === 'integ') {
         var slope = st.amp / (p.R * p.C);
-        F.grafico(tela2, { serie: [{ x: [0, 1], y: [0, 0], col: '#34465f' }], xmin: 0, xmax: 1, ymin: -1, ymax: 1, xl: ['—', '—'], yl: ['—', '—'], descr: ['Nessun grafico secondario per l’integratore', 'No secondary chart for the integrator'] });
+        /* V₋ = (V_in + jωRC·V_o)/(1 + jωRC), V_o = −A·V₋  ⇒  G = −A/(1 + jωRC(1 + A)), A = A₀/(1 + jf/f_p) */
+        var lfi = [], reale = [], ideale = [], fp = p.GBW / p.A0;
+        for (var q = 0; q <= 220; q++) {
+          var lq = -4 + 11 * q / 220, fq = Math.pow(10, lq), wrc = 2 * PI * fq * p.R * p.C, dq = 1 + (fq / fp) * (fq / fp), ar = p.A0 / dq, ai = -p.A0 * (fq / fp) / dq;
+          lfi.push(lq); reale.push(20 * Math.log10(Math.hypot(ar, ai) / Math.hypot(1 - wrc * ai, wrc * (1 + ar)))); ideale.push(-20 * Math.log10(wrc));
+        }
+        F.grafico(tela2, { serie: [{ x: lfi, y: ideale, col: '#6bcfff' }, { x: lfi, y: reale, col: '#ffd24a', larg: 2.5 }], ymin: -120, ymax: 160, linee: [{ y: 0, col: '#34465f', etich: '0 dB' }], xl: ['log₁₀ f (Hz)', 'log₁₀ f (Hz)'], yl: ['|G| (dB)', '|G| (dB)'], legenda: [{ col: '#6bcfff', etich: ['ideale 1/(2πfRC)', 'ideal 1/(2πfRC)'] }, { col: '#ffd24a', etich: ['con A₀ = 10⁵ e un polo', 'with A₀ = 10⁵ and one pole'] }], descr: ['Risposta in frequenza dell’integratore, ideale e reale', 'Integrator frequency response, ideal and real'] });
         testo = 'RC = ' + fmt(p.R * p.C * 1e6) + ' μs · ' + t('pendenza della rampa ', 'ramp slope ') + '<b>∓' + fmt(slope / 1000) + ' V/ms</b> (V<sub>in</sub>/RC)<br>' + t('Escursione per semiperiodo: ', 'Swing per half period: ') + fmt(slope * T / 2) + ' V' + (slope * T / 2 > 26 ? t(' (oltre la saturazione)', ' (beyond saturation)') : '') + '<br>' + t('Senza una resistenza in parallelo a C un integratore reale deriva fino alla saturazione per ogni piccolo offset.', 'Without a resistor across C a real integrator drifts into saturation from any small offset.');
       } else {
         var Gi = guadagnoIdeale(st.tipo, p), Gr = guadagnoReale(st.tipo, p), fT = 1e6 / Math.abs(st.tipo === 'inv' ? 1 - Gi : Gi), freq = [], mod = [];
@@ -422,12 +448,13 @@
       }
       info.innerHTML = testo;
     }
-    simula(); F.alRidimensiona(simula);
+    simula(); F.alRidimensiona(simula); if (F.oscilloscopio) F.oscilloscopio(G.dx, div, cb);
+    nota(pan).innerHTML = '<i>' + t('Sulla scheda: l’integrato a otto piedini, la resistenza d’ingresso in alto e quella di retroazione a destra (un condensatore da 10 nF nell’integratore). I due canali dell’oscilloscopio hanno scale diverse, scritte sotto. Le piste sono semplificate e l’alimentazione a ±15 V non è disegnata.', 'On the board: the eight-pin chip, the input resistor at the top and the feedback one on the right (a 10 nF capacitor in the integrator). The two oscilloscope channels have different scales, written below. The tracks are simplified and the ±15 V supply is not drawn.') + '</i>';
   }
 
   /* ─── 5. ADC, DAC, contatore ───────────────────────────────────────────── */
   function schedaDigitale(div) {
-    var G = griglia(div), pan = G.pan, st = { Vin: 3.3, N: 8, Vref: 5, sincrono: false, tp: 0.08 };
+    var G = griglia(div), pan = G.pan, st = { Vin: 3.3, N: 8, Vref: 5, sincrono: false, tp: 0.08 }, vivo = {};
     eq(pan, 'codice = ⌊V_in 2ᴺ/V_ref⌋,  V_DAC = V_ref·codice/2ᴺ');
     F.cursore(pan, ['V_in (V)', 'V_in (V)'], 0, 5, 0.01, st.Vin, function (v) { st.Vin = v; disegna(); });
     F.cursore(pan, ['Bit N', 'Bits N'], 3, 12, 1, st.N, function (v) { st.N = v; disegna(); });
@@ -438,7 +465,7 @@
       'The SAR tries bits from the most significant: it sets the bit, compares the DAC voltage with the input, keeps it if V_DAC ≤ V_in. N comparisons suffice for N bits (binary search). The R-2R ladder DAC uses only two resistor values: each node sees 2R to its right, so each bit weighs half the previous one. The asynchronous counter propagates the change from one flip-flop to the next: during propagation it passes through wrong states (in red, e.g. 7 → 6 → 4 → 0 → 8), which downstream logic might read; the synchronous one switches all bits together.'));
     var tela = F.tela(G.dx, 0.45), tela2 = F.tela(G.dx, 0.5);
     function disegna() {
-      var r = sar(st.Vin, st.Vref, st.N), xs = [], ys = [], i, lsb = st.Vref / Math.pow(2, st.N);
+      var r = sar(st.Vin, st.Vref, st.N), xs = [], ys = [], i, lsb = st.Vref / Math.pow(2, st.N); if (vivo.nuovo) vivo.nuovo(r);
       r.passi.forEach(function (p, k) { xs.push(k, k + 1); ys.push(p.Vdac, p.Vdac); });
       var punti = r.passi.map(function (p, k) { return { x: k + 0.5, y: p.Vdac, col: p.tiene ? '#5eead4' : '#ff8a80', r: 5 }; });
       F.grafico(tela, { serie: [{ x: xs, y: ys, col: '#ffd24a', etich: 'V_DAC' }, { x: [0, st.N], y: [st.Vin, st.Vin], col: '#6bcfff', tratt: true, etich: 'V_in' }], punti: punti, xmin: 0, xmax: st.N, ymin: 0, ymax: st.Vref, xl: ['passo della conversione (dal MSB)', 'conversion step (from MSB)'], yl: ['tensione (V)', 'voltage (V)'], legenda: [{ col: '#ffd24a', etich: ['tentativo del DAC', 'DAC trial'] }, { col: '#6bcfff', etich: ['ingresso', 'input'] }], descr: ['Approssimazioni successive bit per bit', 'Successive approximation bit by bit'] });
@@ -465,6 +492,20 @@
       q.fillStyle = '#9fb1c6'; q.textAlign = 'left'; q.fillText(t('valore', 'value'), 4, yv + 14);
       tela2.setAttribute('aria-label', t('Diagramma temporale del contatore a 4 bit', '4-bit counter timing diagram'));
     }
+    nota(pan).innerHTML = '<i>' + t('La conversione come si fa una pesata: la pepita è V_in, i pesi valgono V_ref/2, V_ref/4, V_ref/8… Si prova dal più grande; se il piatto scende troppo il peso torna sul tavolo (bit 0), altrimenti resta (bit 1). Le grandezze dei pesi sono nelle proporzioni vere; l’inclinazione è esagerata e non misura la differenza.', 'The conversion as a weighing: the nugget is V_in, the weights are worth V_ref/2, V_ref/4, V_ref/8… Try from the largest; if the pan drops too far the weight goes back to the table (bit 0), otherwise it stays (bit 1). Weight sizes have true proportions; the tilt is exaggerated and does not measure the difference.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var R = sar(st.Vin, st.Vref, st.N), tt = 0, W = [], POS = [[-0.42, 0.18], [0.38, 0.42], [0.32, -0.30], [-0.18, -0.52], [0.74, 0.02], [-0.62, -0.52], [0.62, -0.62], [0.16, -0.80], [0, 0.80], [-0.86, -0.20], [0.90, -0.25], [0.08, 0.12]], i; for (i = 0; i < 12; i++) W.push(new T.Vector4(0, 0, 0, 0));
+      var P = globale.BSICinema.banco(S, T, 'bilancia', function (dt) { if (S.fermo) return false; tt += Math.min(0.05, dt || 0); if (tt > st.N * 2.2 + 5) tt = 0; posa(Math.min(0.05, dt || 0)); return true; }, { uPe: { value: W } }); globale.BSICinema.pausa(S);
+      function gra(k) { return 0.42 * Math.cbrt(Math.pow(2, -k)); }
+      function posa(dt) {
+        var n = st.N, k = Math.min(n, Math.floor(tt / 2.2)), f = tt / 2.2 - k, V = 0, x = -2.7, bits = '', i, r, pos, su, u, al = P.U.uA.value, tot = 0; for (i = 0; i < n; i++) tot += 2 * gra(i); var gap = Math.min(0.24, (5.6 - tot) / n);
+        for (i = 0; i < n; i++) { su = i < k ? (R.passi[i].tiene ? 1 : 0) : i > k ? 0 : f < 0.25 ? f / 0.25 : f < 0.8 || R.passi[i].tiene ? 1 : 1 - (f - 0.8) / 0.2; if (su > 0.97) V += st.Vref * Math.pow(2, -i - 1); R.passi[i].su = su; if (i < k) bits += R.passi[i].tiene ? '1' : '0'; else bits += i === k && k < n ? '?' : '·'; }
+        var d = V - st.Vin, me = Math.abs(d) < 1e-9 ? 0 : 0.16 * d / (Math.abs(d) + 0.01 * st.Vref); al += (me - al) * (dt ? 1 - Math.exp(-5 * dt) : 1); P.U.uA.value = al; P.U.uB.value = 0.42 * Math.cbrt(st.Vin / st.Vref * 2);
+        for (i = 0; i < 12; i++) { if (i >= n) { W[i].set(0, 0, 0, 0); continue; } r = gra(i); x += r; su = R.passi[i].su; u = su * su * (3 - 2 * su); var px = 1.9 * Math.cos(al) + POS[i][0], py = 0.35 + POS[i][1], pz = 1.03 - 1.9 * Math.sin(al); W[i].set(x + (px - x) * u, -1.75 + (py + 1.75) * u, pz * u + 1.1 * Math.sin(Math.PI * u) * (1 - u * 0.5), r); x += r + gap; }
+        S.didascalia.textContent = bits + '₂ · ' + t('sul piatto ', 'on the pan ') + V.toFixed(3).replace('.', t(',', '.')) + ' V ' + (k < n ? (d > 0 ? t('> V_in: troppo', '> V_in: too much') : '≤ V_in') : t('→ codice ', '→ code ') + R.codice); P.Q.cambia();
+      }
+      vivo.nuovo = function (r2) { R = r2; tt = S.fermo ? 1e9 : 0; posa(0); }; vivo.nuovo(R); S.passo = function (q) { tt = q; posa(0); }; S.vista.bersaglio.set(0, -0.2, 1.55); S.inquadra(8.8, -1.45, 1.20);
+    });
     disegna(); F.alRidimensiona(disegna);
   }
 

@@ -9,7 +9,11 @@
   'use strict';
   var C = g.BSICinema; if (!C) return;
   var COM = [
-    'const vec3 KL = vec3(-.420, -.560, .714);',
+    'const vec3 KL = vec3(-.420, -.560, .714); uniform sampler2D uLuce, uLegno, uRil; uniform float uFoto, uBuio; uniform vec3 uSole;',
+    /* la luce fotografata: quattro fasce, dalla foto nitida alla luce del tutto diffusa */
+    'vec3 fascia(vec2 u, float k){ vec3 c = pow(texture2D(uLuce, vec2(u.x, 1. - (k + clamp(u.y, .003, .997))*.25)).rgb, vec3(2.2)); return c/max(1. - c, .012); }',
+    'vec3 luce(vec3 d, float ru){ vec2 u = vec2(.5 - atan(d.y, d.x)*.1591549, acos(clamp(d.z, -1., 1.))*.3183099); float k = ru < .25 ? ru*4. : ru < .55 ? 1. + (ru - .25)/.3 : min(3., 2. + (ru - .55)/.45), f = floor(k); return mix(fascia(u, f), fascia(u, min(3., f + 1.)), k - f); }',
+    'vec4 foto(sampler2D q, vec2 u, float l){ \n#if __VERSION__ >= 300\n return textureLod(q, u, l);\n#else\n return texture2D(q, u);\n#endif\n }',
     'float sca(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }',
     'float cilY(vec3 p, float r, float h){ vec2 q = vec2(length(p.xz) - r, abs(p.y) - h); return min(max(q.x, q.y), 0.) + length(max(q, 0.)); }',
     'float cilZ(vec3 p, float r, float h){ vec2 q = vec2(length(p.xy) - r, abs(p.z) - h); return min(max(q.x, q.y), 0.) + length(max(q, 0.)); }',
@@ -17,8 +21,9 @@
     /* molla a elica lungo x da a a b */
     'float molla(vec3 p, float a, float b, float n, float R, float w){ float f = atan(p.z, p.y)/6.28318, s = (p.x - a)/(b - a)*n, k = floor(s - f + .5), x = a + clamp((k + f)/n, 0., 1.)*(b - a); return length(vec2(length(p.yz) - R, (p.x - x)*.96)) - w; }',
     /* lo studio fotografico che si specchia nel metallo */
-    'vec3 studio(vec3 d, float ru){ vec3 c = mix(vec3(.020, .018, .018), vec3(.11, .14, .19), smoothstep(-.4, .9, d.z)); float w = mix(.03, .35, ru), k = mix(1., .30, ru); c += vec3(4.4, 4.1, 3.6)*k*smoothstep(.86 - w, .96, dot(d, KL)); vec3 q = normalize(vec3(.85, -.30, .30)); c += vec3(.8, 1.4, 2.4)*k*(1. - smoothstep(.06, .14 + w, abs(dot(d, normalize(cross(q, vec3(0., 0., 1.)))))))*smoothstep(.55, .85, dot(d, q)); return c; }',
-    'vec3 legno(vec3 p){ float u = p.y*1.1 + .25*fbm2(vec3(p.x*.35, p.y*1.3, 1.)), a = floor(p.y/1.15), v = fbm3(vec3(p.x*.45 + a*7.3, p.y*7., 2.)), f = no3(vec3(p.x*2.2, p.y*60., 3.)), an = .5 + .5*sin((u*9. + v*5. + a*2.)*2.); vec3 c = mix(vec3(.10, .048, .022), vec3(.235, .125, .060), .35*an + .65*v); c *= .82 + .30*f; return c*mix(.35, 1., smoothstep(.0, .018, abs(fract(p.y/1.15) - .5)*-1. + .5)); }'
+    'vec3 studio(vec3 d, float ru){ if (uFoto > .5) return luce(d, ru)*uBuio; vec3 c = mix(vec3(.020, .018, .018), vec3(.11, .14, .19), smoothstep(-.4, .9, d.z)); float w = mix(.03, .35, ru), k = mix(1., .30, ru); c += vec3(4.4, 4.1, 3.6)*k*smoothstep(.86 - w, .96, dot(d, KL)); vec3 q = normalize(vec3(.85, -.30, .30)); c += vec3(.8, 1.4, 2.4)*k*(1. - smoothstep(.06, .14 + w, abs(dot(d, normalize(cross(q, vec3(0., 0., 1.)))))))*smoothstep(.55, .85, dot(d, q)); return c; }',
+    'vec2 assi(vec3 p, out float l, out float b){ float a = floor(p.y/1.15), h = length(p - uPos); l = log2(max(1., 300.*h*.0011/max(.18, abs(uPos.z - p.z)/h))); b = a; return vec2(p.x/3.4 + fract(a*.618)*3.7, (p.y - a*1.15)/3.4 + fract(a*.381 + .1)*.66); }',
+    'vec3 legno(vec3 p){ if (uFoto > .5) { float l, b; vec2 u = assi(p, l, b); vec3 c = pow(foto(uLegno, u, l).rgb, vec3(2.2)); c = mix(vec3(dot(c, vec3(.3, .6, .1))), c, .62)*vec3(1., .96, .90); c *= 3.6*(.80 + .40*fract(b*.731 + .2)); float j = (.5 - abs(fract(p.y/1.15) - .5))*1.15; return c*mix(.30, 1., smoothstep(.002, .012, j)); } float u = p.y*1.1 + .25*fbm2(vec3(p.x*.35, p.y*1.3, 1.)), a = floor(p.y/1.15), v = fbm3(vec3(p.x*.45 + a*7.3, p.y*7., 2.)), f = no3(vec3(p.x*2.2, p.y*60., 3.)), an = .5 + .5*sin((u*9. + v*5. + a*2.)*2.); vec3 c = mix(vec3(.10, .048, .022), vec3(.235, .125, .060), .35*an + .65*v); c *= .82 + .30*f; return c*mix(.35, 1., smoothstep(.0, .018, abs(fract(p.y/1.15) - .5)*-1. + .5)); }'
   ].join('\n');
   /* mappa(p) → (distanza, materiale); mat(p, n, id, a, me, ru, em) → colore, metallo, ruvidità, luce propria */
   var TIPI = {
@@ -47,11 +52,11 @@
   };
   var FINE = [
     'vec3 norma(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy*mappa(p + e.xyy).x + e.yyx*mappa(p + e.yyx).x + e.yxy*mappa(p + e.yxy).x + e.xxx*mappa(p + e.xxx).x); }',
-    'float ombra(vec3 p){ float s = .03, k = 1.; for (int i = 0; i < 26; i++) { float h = mappa(p + KL*s).x; k = min(k, 14.*h/s); s += clamp(h, .03, .35); if (k < .01 || s > 7.) break; } k = clamp(k, 0., 1.); return k*k*(3. - 2.*k); }',
+    'uniform float uLen; float ombra(vec3 p){ float s = .03, k = 1.; for (int i = 0; i < 26; i++) { float h = mappa(p + uSole*s).x; k = min(k, uLen*h/s); s += clamp(h, .03, .35); if (k < .01 || s > 7.) break; } k = clamp(k, 0., 1.); return k*k*(3. - 2.*k); }',
     'float chiuso(vec3 p, vec3 n){ float a = 0., w = 1.; for (int i = 1; i <= 4; i++) { float h = .07*float(i); a += w*max(0., h - mappa(p + n*h).x); w *= .7; } return clamp(1. - 2.0*a, 0., 1.); }',
-    'vec3 accendi(vec3 p, vec3 d, vec3 n, float id, vec3 ri){ float me, ru, em; vec3 a = mat(p, n, id, me, ru, em); if (em > .5) return a*(.55 + .6*max(0., -dot(n, d))); float di = max(0., dot(n, KL)), om = di > 0. ? ombra(p + n*.01) : 0., ao = chiuso(p, n), nv = max(0., -dot(n, d)); vec3 f0 = mix(vec3(.04), a, me), F = f0 + (1. - f0)*pow(1. - nv, 5.)*(1. - ru*.7); vec3 h = normalize(KL - d); float sp = pow(max(0., dot(n, h)), mix(400., 24., ru))*mix(3.5, .5, ru)*om; return a*(1. - .85*me)*(vec3(2.1, 1.95, 1.75)*di*om + vec3(.26, .32, .42)*ao*(.6 + .4*n.z)) + F*(ri*mix(.25, 1., ao) + sp*vec3(2., 1.9, 1.7)); }',
+    'vec3 accendi(vec3 p, vec3 d, vec3 n, float id, vec3 ri){ float me, ru, em; vec3 a = mat(p, n, id, me, ru, em); if (em > .5) return a*(.55 + .6*max(0., -dot(n, d))); if (uFoto > .5) { if (id < .5) { float l, b; vec2 u = assi(p, l, b); vec3 q = foto(uRil, u, l).rgb; n = normalize(n + vec3((q.xy - .5)*.55, 0.)); ru = clamp(.16 + q.z*.42, .1, .8); vec3 r = reflect(d, n); ri = mix(luce(r, ru)*uBuio, ri, .45); } else if (me > .5) ru = clamp(ru*(.72 + .56*fbm2(p*3.1)), .03, 1.); } float di = max(0., dot(n, uSole)), om = di > 0. ? ombra(p + n*.01) : 0., ao = chiuso(p, n), nv = max(0., -dot(n, d)); vec3 f0 = mix(vec3(.04), a, me), F = f0 + (1. - f0)*pow(1. - nv, 5.)*(1. - ru*.7); vec3 h = normalize(uSole - d); float sp = pow(max(0., dot(n, h)), mix(400., 24., ru))*mix(3.5, .5, ru)*om; return a*(1. - .85*me)*(vec3(2.1, 1.95, 1.75)*di*om*mix(1., uBuio*.68, uFoto) + (uFoto > .5 ? luce(n, 1.)*uBuio*ao : vec3(.26, .32, .42)*ao*(.6 + .4*n.z))) + F*(ri*mix(.25, 1., ao) + sp*vec3(2., 1.9, 1.7)*mix(1., uBuio*.6, uFoto)) + a*em*8.; }',
     'float cerca(vec3 o, vec3 d, float s, int mx, out float id){ id = -1.; for (int i = 0; i < PASSI; i++) { if (i >= mx) break; vec2 h = mappa(o + d*s); if (h.x < .0009*(1. + s*.5)) { id = h.y; return s; } s += h.x; if (s > 34.) break; } return LONT; }',
-    'vec3 vedi(vec3 o, vec3 d, int mx, out float s){ vec3 fo = mix(vec3(.030, .032, .038), vec3(.010, .013, .020), smoothstep(-.05, .5, d.z)); float id; s = cerca(o, d, .02, mx, id); if (id < 0.) return fo; vec3 p = o + d*s, n = norma(p), r = reflect(d, n), ri = studio(r, .15); if (id < .5) ri = studio(r, .5)*.6;',
+    'vec3 vedi(vec3 o, vec3 d, int mx, out float s){ vec3 fo = mix(vec3(.030, .032, .038), vec3(.010, .013, .020), smoothstep(-.05, .5, d.z)); if (uFoto > .5) fo = luce(d, .235)*uBuio*1.1; float id; s = cerca(o, d, .02, mx, id); if (id < 0.) return fo; vec3 p = o + d*s, n = norma(p), r = reflect(d, n), ri = studio(r, .15); if (id < .5) ri = studio(r, .5)*.6; else if (uFoto > .5) { float e, f, h; mat(p, n, id, e, f, h); ri = studio(r, f); }',
     '    #ifdef SPEC\n    float j, e = cerca(p + n*.015, r, .02, 40, j); if (j >= 0. && e < 9.) { float me, ru, em; vec3 q = p + r*e, m = norma(q), a = mat(q, m, j, me, ru, em); ri = em > .5 ? a : a*(.25 + 1.3*max(0., dot(m, KL))) + a*me*studio(reflect(r, m), .4); if (id < .5) ri *= .55; }\n    #endif',
     '    return mix(accendi(p, d, n, id, ri), fo, smoothstep(8., 26., length(p.xy))); }'].join('\n');
   /* «dopo» (facoltativo): vetri, fasci di luce e gas, messi sopra a quello che si vede fino alla distanza s */
@@ -63,17 +68,30 @@
     '  else { float s = -o.z/d.z; vec3 p = o + d*s; vec2 m = vec2((p.x - uC)/uA, p.y/uA); float fa = s*.0016, n = fbm3(vec3(p.xy*1.7, 4.)), f = no3(vec3(p.xy*38., 1.)), f2 = no3(vec3(p.xy*vec2(90., 30.), 7.)); float st = smoothstep(-.06, .06, sin(p.x*3.14159/1.2)); c = mix(vec3(.030, .105, .020), vec3(.060, .185, .034), st*.65 + .35*n); c *= mix(.72 + .36*f + .22*f2, 1., smoothstep(6., 30., s)); c *= 1.45;',
     '    float w = .035 + fa, e = abs(fract(m.x/uB + .5) - .5)*uB*uA, r1 = smoothstep(w, w*.4, e)*step(-.05, p.x - uC + .05)*smoothstep(4.6, 4.5, abs(p.y)), r2 = smoothstep(w, w*.4, abs(abs(p.y) - 4.55))*step(-.05, p.x - uC + .05); c = mix(c, vec3(.95)*(.75 + .4*f), max(r1, r2)*.7); c = mix(c, vec3(.42, .56, .70), smoothstep(18., 160., s)*.60); }',
     '  gl_FragColor = vec4(min(c, 40.), 1.); }'].join('\n');
+  /* le tre immagini servono a tutte le schede: si caricano una volta. Se mancano (pagina aperta da file) resta lo studio disegnato */
+  var FOTO = null;
+  function immagini(T) {
+    if (FOTO) return FOTO; FOTO = {}; function x(n, mip) { var q = new T.Texture(); q.wrapS = T.RepeatWrapping; q.wrapT = mip ? T.RepeatWrapping : T.ClampToEdgeWrapping; q.generateMipmaps = !!mip; q.minFilter = mip ? T.LinearMipmapLinearFilter : T.LinearFilter; q.magFilter = T.LinearFilter; FOTO.attese = (FOTO.attese || 0) + 1; var i = new Image(); i.onload = function () { q.image = i; q.needsUpdate = true; if (!--FOTO.attese) { FOTO.ok = true; FOTO.avvisa.splice(0).forEach(function (f) { f(); }); } }; i.src = './textures/' + n + '.jpg'; return q; }
+    FOTO.avvisa = []; if (g.location && g.location.protocol === 'file:') { FOTO.luce = FOTO.legno = FOTO.ril = new T.Texture(); return FOTO; } FOTO.luce = x('luce-laboratorio'); FOTO.legno = x('legno', true); FOTO.ril = x('legno-rilievo', true); return FOTO;
+  }
+  /* quanta luce resta accesa nella stanza: 1 giorno pieno, meno dove conta la luce della scena */
   /** mette il banco nella scena. tipo: urti, pendolo, molle, campo. P.U = uniform da muovere; P.Q.cambia(true) dopo averle mosse */
   C.banco = function (S, T, tipo, passo, piu) {
-    var U = { uVe: { value: new T.Vector4(0, 0, 0, 0) } }; ['uT', 'uA', 'uB', 'uC', 'uD', 'uV'].forEach(function (k) { U[k] = { value: 0 }; }); Object.keys(piu || {}).forEach(function (k) { U[k] = piu[k]; }); S.nelVuoto = true; var X = C.banco.dopo[tipo], ca = tipo === 'campo', f = ca ? CAMPO : COM + '\n' + TIPI[tipo].join('\n') + '\n' + FINE + '\n' + (X || '') + '\n' + MAIN;
+    var U = { uVe: { value: new T.Vector4(0, 0, 0, 0) } }; ['uT', 'uA', 'uB', 'uC', 'uD', 'uV'].forEach(function (k) { U[k] = { value: 0 }; }); var I = immagini(T); U.uLuce = { value: I.luce }; U.uLegno = { value: I.legno }; U.uRil = { value: I.ril }; U.uFoto = { value: I.ok ? 1 : 0 }; U.uBuio = { value: C.banco.buio[tipo] || 1 }; U.uSole = { value: new T.Vector3(-0.420, -0.560, 0.714) }; U.uLen = { value: 14 }; Object.keys(piu || {}).forEach(function (k) { U[k] = piu[k]; }); S.nelVuoto = true; var X = C.banco.dopo[tipo], ca = tipo === 'campo', f = ca ? CAMPO : COM + '\n' + TIPI[tipo].join('\n') + '\n' + FINE + '\n' + (X || '') + '\n' + MAIN;
     var Q = new C.Quadro(S, T, { frag: g.BSICorpi.COMUNE + '\n' + f, uni: U, defines: X ? { PASSI: 90, DOPO: 1 } : { PASSI: 90 }, glow: ca ? 0.08 : 0.16, lim: ca ? [5, 30] : [4, C.banco.lim[tipo] || 16], passo: passo, vista: function (v) { v.ph = Math.max(0.25, Math.min(ca ? 1.50 : 1.50, v.ph)); } });
-    if (!ca) { if (Q.lento) Q.mat.defines.PASSI = 56; else if (!Q.tel) Q.mat.defines.SPEC = 1; } if (ca) { Q.espo = 0.9; } return { U: U, Q: Q };
+    if (!ca) { Q.lente = 0.045; if (!I.ok) I.avvisa.push(function () { U.uFoto.value = 1; Q.cambia(); }); if (Q.lento) Q.mat.defines.PASSI = 56; else if (!Q.tel) Q.mat.defines.SPEC = 1; } if (ca) { Q.espo = 0.9; } return { U: U, Q: Q };
   };
+  C.banco.buio = { laser: 0.30, mz: 0.30, ferro: 0.35, ottica: 0.45, fenditure: 0.30, neve: 0.35 }; C.immagini = immagini;
   C.banco.tipi = TIPI; C.banco.dopo = {}; C.banco.lim = {};
   /** una scena sopra i grafici di una scheda che c'è già: dx è la colonna di destra, tre(S, THREE) la costruisce */
   C.sopra = function (dx, div, rapporto, tre) {
     var L3 = g.BSILab3D; if (!L3) return; C.stileDx(); dx.classList.add('bsiCI-dx'); L3.stile();
     L3.caricaThree().then(function () { var S = new L3.Scena(dx, rapporto); dx.insertBefore(S.box, dx.firstChild); div._scena = S; setTimeout(function () { tre(S, g.THREE); }, 0); }).catch(function (e) { if (g.console) console.error(e); });
+  };
+  /** due tracce (valori 0…1) in una tessitura da 512 punti: per gli schermi e per i profili di temperatura */
+  C.tracce = function (T) {
+    var N = 512, d = new Uint8Array(N * 4), x = new T.DataTexture(d, N, 1, T.RGBAFormat); x.minFilter = x.magFilter = T.LinearFilter;
+    return { tex: x, metti: function (f, h) { for (var i = 0; i < N; i++) { var u = i / (N - 1); d[4 * i] = Math.round(255 * Math.max(0, Math.min(1, f(u)))); d[4 * i + 1] = h ? Math.round(255 * Math.max(0, Math.min(1, h(u)))) : 0; } x.needsUpdate = true; } };
   };
   /** ❚❚ / ▶ nella barra della vista: chi preferisce meno movimento parte fermo (WCAG 2.2.2) */
   C.pausa = function (S) {
