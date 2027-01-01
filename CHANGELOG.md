@@ -7,7 +7,15 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v367] — in lavorazione
+## [bsi-v368] — in lavorazione
+
+### ✍️ Lettore di grafia
+- **Trova il foglio nella foto**: lo ritaglia e lo mostra di fronte. Prima il disegno di una tovaglia poteva stortare la pagina di 3–8°, sbagliare il conto delle righe e occupare metà dell'immagine mandata al modello.
+- Il bordo di un'ombra netta non lascia più una fascia grigia. **↩ Foto intera** annulla il ritaglio e tiene il testo già scritto.
+- Provato su tre pagine vere a quadretti e su scene con angoli noti (errore entro lo 0,6% del lato). Se il contrasto manca o il foglio è tagliato dalla foto, resta la foto intera.
+
+---
+## [bsi-v367] — 2027-01-01
 
 ### 💎 Dentro la materia
 - **Dentro un cristallo** (`bsi-corpi-cristallo.js`): volo senza fine fra gli atomi di rame, ferro, sale e diamante. Celle misurate; densità, spazio occupato e vibrazione termica (Debye, punto zero compreso) calcolati.
