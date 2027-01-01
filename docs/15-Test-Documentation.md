@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**177 banchi**, raggruppati per ciò che dimostrano.
+**178 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -385,6 +385,8 @@ controlli già presenti prima della v238.
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
 **`test_corpo` — 14 controlli (v366).** Anatomia con la sua categoria, percorsi che accendono parti visibili, 24 domande di riconoscimento, ogni malattia di Farmaci con il suo organo. Gli archivi del corpo umano: 274 ossa e denti, 441 muscoli, 102 organi e vasi, 98 parti del cervello, tutte con il nome italiano; volume del fegato e della milza; dodici viste che disegnano.
+
+**`test_scala` — 22 controlli (v373).** Raggi e orizzonti dei trenta corpi contro valori noti, nessuna sovrapposizione nella fila, ogni corpo al centro e disegnato quando tocca a lui, rapporto Giove/Terra sullo schermo, trascinamento e lancio col dito, slancio e arresto di una scena 3D qualsiasi.
 
 **`test_palmo` — 18 controlli (v366).** Il percorso di zoom di van Wijk e Nuij agli estremi, distanze di Sole, Giove, Luna e Proxima, raggio di Sagittarius A*, misure in parole; la scena non è mai vuota da 10⁻¹⁵ a 10²⁷ m; undici voli che arrivano.
 

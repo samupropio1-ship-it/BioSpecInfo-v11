@@ -9,6 +9,13 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v373] — in lavorazione
 
+### 📏 Tutto a grandezza vera
+- Nuovo `bsi-scala.js`, prima scheda di «L'universo vivo»: trenta corpi in una sola fila, da Deimos all'universo osservabile, ciascuno col suo raggio misurato e la sua fonte. Si scorre col dito, si lancia, si ferma da sola sul corpo più vicino; rotellina o due dita cambiano scala; c'è anche un viaggio automatico.
+- Due corpi qualsiasi a confronto, con quante volte uno è più largo e più voluminoso dell'altro.
+- La Via Lattea della fila è disegnata da capo: barra, quattro bracci, corsie di polvere.
+- In tutte le scene 3D dell'app la vista prosegue quando si lascia il dito in corsa e si ferma dolcemente. Chi ha chiesto al telefono meno movimento non vede lo slancio.
+- Nuovo banco `test_scala` (22 controlli).
+
 ### ⚡ Circuiti, laser, calore e clima dal vero
 - Nuovo `bsi-cinema-elettro.js`. Transitori, corrente alternata e raddrizzatori: un circuito stampato con i componenti veri (la resistenza ha le fasce giuste) e un oscilloscopio che mostra le tracce calcolate.
 - Laser: la barretta che si accende con l'inversione e il fascio che segue i fotoni; il Mach–Zehnder su un tavolo ottico.
