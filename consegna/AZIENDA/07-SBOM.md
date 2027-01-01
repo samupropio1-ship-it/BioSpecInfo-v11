@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Versione applicazione | `bsi-v368` |
-| Commit | `3e28e801170a4a104fb3ee628f7b5261ec4790fc` |
-| Generato (UTC) | `2027-01-01T08:20:21.612Z` |
+| Versione applicazione | `bsi-v369` |
+| Commit | `ceebe57dabee46f16e560a56655d17e43a57057d` |
+| Generato (UTC) | `2027-01-01T10:53:28.999Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -92,7 +92,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | Dimensione | Ruolo |
 |---|---:|---|
-| `index.html` | 4795 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
+| `index.html` | 4796 kB | Applicazione principale: interfaccia, sezioni didattiche, dati chimici. |
 | `models/vere/lipidi-lievi.bin` | 31 kB | Lipidi della membrana, versione leggera. |
 | `models/vere/lipidi.bin` | 109 kB | Lipidi della membrana costruiti al calcolatore. |
 | `models/vere/mitocondrio.bin` | 1550 kB | Mitocondrio costruito al calcolatore (modello, non misura). |
@@ -245,7 +245,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-realismo.js` | 19 kB | Luce vera nelle scene 3D del laboratorio: studio che si riflette nei materiali, ombre portate, e da ferma la media di 96 pose come una fotografia. |
 | `bsi-strutture3d.js` | 24 kB | Strutture biologiche in 3D (DNA, RNA, α-elica, foglietto β, membrana, ribosoma, mitocondrio, poro nucleare) costruite da parametri geometrici, e VSEPR in 3D. |
 | `bsi-ultra3d-vero.js` | 54 kB | Ultra-3D con 48 scene tridimensionali vere: chimica, fisica e matematica calcolate e in luce da studio; il disegno precedente resta come riserva. |
-| `bsi-unici.js` | 7 kB | Registro delle schede uniche: ogni argomento ha una casa sola, con i rimandi dalle altre sezioni. |
+| `bsi-unici.js` | 8 kB | Registro delle schede uniche: ogni argomento ha una casa sola, con i rimandi dalle altre sezioni. |
 | `bsi-oltre-testi.js` | 25 kB | Oltre il visibile: previsioni, spiegazioni a tre livelli, limiti e fonti. |
 | `bsi-oltre.js` | 29 kB | Oltre il visibile: mappa, pagina degli esperimenti, confronto fra prove, esportazione. |
 | `bsi-film.js` | 50 kB | Film MP4 di ogni animazione, girato fotogramma per fotogramma sul dispositivo, e bagliore delle scene 2D. Offline. |
@@ -291,6 +291,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corpi-cristallo.js` | 14 kB | Volo dentro un cristallo senza bordi: rame, ferro, sale, diamante, vibrazione termica di Debye. |
 | `bsi-corpi-spin.js` | 16 kB | Esperimento di Stern e Gerlach: apparecchio, fascio e macchia sulla lastra calcolata, quanti contro fisica classica. |
 | `bsi-corpi-condensato.js` | 17 kB | Condensato di Bose–Einstein: nuvola termica, condensato di Thomas–Fermi, espansione di Castin–Dum, ombra e rilievo. |
+| `bsi-corpi-roche.js` | 20 kB | Coppie di stelle strette: superfici di Roche, punti di Lagrange, oscuramento gravitazionale, filo di gas da L1 (VFTS 352, Algol). |
+| `bsi-corpi-fermi.js` | 19 kB | Superfici di Fermi di rame, argento, oro e sodio, con le orbite nel campo magnetico e le frequenze di de Haas–van Alphen. |
+| `bsi-corpi-tamburo.js` | 16 kB | Tamburo rotante: la distribuzione di Maxwell–Boltzmann misurata dalla striscia di atomi sul vetro. |
 | `bsi-corpi-luce.js` | 16 kB | La fluorescenza dal vero: cuvetta, laser, assorbimento, resa e vita media. |
 | `bsi-corpi-mondi.js` | 33 kB | Giove caldo, mondo di lava, mondo oceano, pianeta errante, sistemi planetari veri. |
 | `bsi-ponte-astro.js` | 9 kB | Ponte fra il modulo Astrochimica 3D PRO e le scene delle sezioni: una sola versione per argomento. |
@@ -302,7 +305,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-palmo.js` | 68 kB | Universo nel palmo: un solo zoom in scala dal protone all'orizzonte. |
 | `bsi-vive-maestri3d-f.js` | 18 kB | Einstein, Thorne, Hawking, Fermi e Feynman in 3D. Offline. |
 | `bsi-fonti.js` | 8 kB | Fonti: accanto a ogni DOI la scheda bibliografica dell’archivio, e il registro cercabile. Offline. |
-| `bsi-fonti-dati.js` | 142 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
+| `bsi-fonti-dati.js` | 144 kB | Schede bibliografiche restituite da Crossref (metadati liberi), generate da tools/riscontra-fonti.js. Offline. |
 | `bsi-vive.js` | 14 kB | Tasto «Animazione» nelle sezioni e catalogo di tutte le scene. Offline. |
 | `bsi-scoperte-e.js` | 91 kB | Scoperte simulate: biochimica e matematica. Offline. |
 | `bsi-ricerca-fonti.js` | 54 kB | Ricerca con fonti: rassegne di frasi citate alla lettera da Europe PMC e Crossref. |
@@ -404,7 +407,7 @@ la dipendenza dalla disponibilità di terzi.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `c0963ab859cd5cc1220fb7b55fabceca768f99cd42b9e46917c665e41a2a82b8` |
+| `index.html` | `18993b0956f6abe15ea2d443a98ef6bc797e51f99c5560d3b73392c78b005697` |
 | `models/vere/lipidi-lievi.bin` | `2c5f5b64d4b1e2bfe73191fb69f3602dbea5b858b46f219c45ef04ae25d3dc5d` |
 | `models/vere/lipidi.bin` | `a3b4671601707c0b0f613c293390c51aef343395f81c1de85b61b0275593a43c` |
 | `models/vere/mitocondrio.bin` | `911948feaf14a4a2cbcacf09bb36367c1288171cafda91f674d866d09302a6bd` |
@@ -557,7 +560,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-realismo.js` | `b4ff175274ea7f782e4784e57bb811c5017105e353d87896aec870839a81f224` |
 | `bsi-strutture3d.js` | `a0b8adb60f2953e3826ce50188d3239903273d1885dcbe6b0c8f08e8bb587801` |
 | `bsi-ultra3d-vero.js` | `0ccdca026d6d72709cd8598b5f7f27184db6b55936066b62af6f38fc832b98e5` |
-| `bsi-unici.js` | `d193ca84403b6a86b0edf0ca4c894e8f02663da61e2702a20c228a65ec3e812c` |
+| `bsi-unici.js` | `059c250c60201c638222613769dcb389a7ae860e750025e6bd3f533b4b806e6a` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `7cd5b50708307edc2b23cc5a9f46d07302445786ddc704f3cf1a08146a578b1f` |
 | `bsi-film.js` | `7dd6ae64d70e8974de60580285ab6bdba6fce2e93ebd020ea26bcb1cd3b2ff04` |
@@ -602,10 +605,13 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-interstellar.js` | `1dc7d9fb1e6f054f344fb752a5df40670c3b018598bd5d0a9a4c919881039417` |
 | `bsi-corpi-cristallo.js` | `64e01f0ddb9743bde5b0ad03cb788f5fcb2c39c80b612bc4d986c5c27127fdb0` |
 | `bsi-corpi-spin.js` | `9152d3e00d9bd221283bd37189894b02365080cfc3ca80cacf3fd4a1e9c96f64` |
-| `bsi-corpi-condensato.js` | `642318abef31ab946f49bd872155385767f730eb1f2a0b7c34a2e703995a4c2c` |
+| `bsi-corpi-condensato.js` | `45320fbbfccfb6027340b553f685e6888d43aac0d0bba9ce065a2ec01246c315` |
+| `bsi-corpi-roche.js` | `b5b709573847a72d09b03bff3f5122a4d452bc91ca1c9d7d80fcfae22721e24a` |
+| `bsi-corpi-fermi.js` | `2804abd34ae3e76f7d5985ce804f75441412060f2a81de755fdcf6d7470ab311` |
+| `bsi-corpi-tamburo.js` | `6b844ddbe21a8833904d30f6677d7585776e8e8f2b82bb8bc265716fbfdc4e3c` |
 | `bsi-corpi-luce.js` | `13a0603a811836433227ad42b46d0a9ed30c0bbca36d48e0c42900496f245f9a` |
 | `bsi-corpi-mondi.js` | `27e570b0d3cff82b4a72de01ea512291f5a664ec9961d61bed9baca74007bc4f` |
-| `bsi-ponte-astro.js` | `e6ba8cb7a8b624910d01c20223081dd19615812e486538afe9afbd3d64b7f934` |
+| `bsi-ponte-astro.js` | `115e4da080f03556f5e01c5f7d784ad5067858ce301307bdf39ae8f27730eb0d` |
 | `bsi-quanti-dal-vero.js` | `4509129bc4a1d381a026e4777dfa0af03a9844d06c749ff6b042ed49f0d5f4cc` |
 | `bsi-ponte-astri.js` | `dcb86a6d8ba14d98b8f7a25e906725d95652720e6b341072905fa8123e6775f2` |
 | `bsi-ponte-dentro.js` | `b249c8dc1b4f6cd97c2479138c1ffdfdaaf481291510850c93ef475af799a8dc` |
@@ -614,12 +620,12 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-palmo.js` | `4e8270eedd62b10bf09e81d4655fe4815582717da9dd484d1e96446e2b03b33d` |
 | `bsi-vive-maestri3d-f.js` | `ec52ecdf10c7ed1ae2ae3af45c44e666bfd3e3f9b3c3ff18bdfecfd26e7c3176` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
-| `bsi-fonti-dati.js` | `3e3f9e240d5d7cbae0f9cc27ecbe5bcea43112d1ed711ac9da00dc685aeb05d9` |
+| `bsi-fonti-dati.js` | `31cbe7d8e87178118552d3fd1bdcc4358418ce5910ff5ff574115d2d5643b28e` |
 | `bsi-vive.js` | `e9ef10918622b071f6d28298524bead16536eca7331636d9cc0797bd073cf1d6` |
 | `bsi-scoperte-e.js` | `c65364b4224f4abcbee8d14999e787cbcfdcab30ad2e47a401d55651e435179f` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
 | `bsi-scoperte.js` | `d09d2f9638436ad0516d633a9e15a88683a2e1cdc34ac1e725e02fd5ce9c4de0` |
-| `bsi-margine.js` | `36300492070f54bd1f4d891adbc617191e02b5142164ffdeae52afe6b9b0d4c1` |
+| `bsi-margine.js` | `3088be44aac987652ea389e73bf6000fe7e8171ed4f3707e2de3e9f6490d86f8` |
 | `bsi-tempo-maestri.js` | `a8deba347993ebdb7bd18fd8fb823a1cf8e644e175a9ccb05934cc7973b845a5` |
 | `bsi-pptx.js` | `17a3ccbd968e1f1d1bf5c4f26bd64cfdc7082b9ad17a82480ec609103db9be47` |
 | `bsi-pptx-grafici.js` | `07cbc5d80b123a6e1f5a36d834c0d54d7223c4e43c118541d420950b53cca56f` |
@@ -706,7 +712,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `d30f9651a331c597d3b81ed2ae703f183b0725ea7ffe742e9501c45041631299` |
+| `sw.js` | `408e3eabfceb58e654b81e80ccc8af8b34053a08b16a05eedb346c6e19b3cc6c` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -766,4 +772,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2027-01-01T08:20:21.612Z._
+_Generato il 2027-01-01T10:53:28.999Z._

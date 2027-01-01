@@ -7,7 +7,21 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v368] — in lavorazione
+## [bsi-v369] — in lavorazione
+
+### 🔬 Tre scene dal vero
+- **Due stelle che si toccano** (`bsi-corpi-roche.js`, Gravitazione): VFTS 352, Algol e una coppia da regolare. Forma dalle superfici di Roche, temperatura dalla gravità locale, filo di gas integrato da L1. I raggi di VFTS 352 escono 7,24 e 7,27 Soli contro 7,22 e 7,25 pubblicati.
+- **Il mare di elettroni di un metallo** (`bsi-corpi-fermi.js`, Meccanica statistica): superfici di Fermi di rame, argento, oro e sodio, intere o tagliate, una cella o la rete. Passano per i raggi e i colli misurati; fra un punto e l'altro sono un'interpolazione.
+- **Misurare la velocità degli atomi** (`bsi-corpi-tamburo.js`, Meccanica statistica): il tamburo rotante, con il soffio che si apre in volo e la striscia di Maxwell–Boltzmann sul vetro. L'apparecchio è disegnato.
+
+### 📱 Telefono
+- **Il tasto verde ✨ non resta più mezzo tagliato** sul bordo destro: scorrendo esce del tutto, risalendo torna (`bsi-margine.js`).
+
+### 🧹 Senza doppioni
+- I punti di Lagrange stanno in una scheda sola, con il pozzo in 3D e la mappa dall'alto. Le popolazioni di rotazioni e vibrazioni stanno con i livelli di Boltzmann.
+
+---
+## [bsi-v368] — 2027-01-01
 
 ### ✍️ Lettore di grafia
 - **Trova il foglio nella foto**: lo ritaglia e lo mostra di fronte. Prima il disegno di una tovaglia poteva stortare la pagina di 3–8°, sbagliare il conto delle righe e occupare metà dell'immagine mandata al modello.
