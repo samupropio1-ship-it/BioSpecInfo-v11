@@ -356,6 +356,16 @@ function carica() {
     const r = await pg.evaluate(async (SEZ) => {
       const g = document.getElementById('bsi-guide'); if (g) g.remove();
       const out = {};
+      /* una tela 3D non ha il contesto 2D: si fa disegnare la scena e, nello stesso istante, se ne copia l'immagine */
+      const punti = (sec, c) => {
+        let x = c.getContext('2d'), t = c;
+        if (!x) {
+          let n = c; while (n && n !== sec && !n._scena) n = n.parentElement;
+          if (n && n._scena) n._scena.disegna();
+          t = document.createElement('canvas'); t.width = c.width; t.height = c.height; x = t.getContext('2d'); x.drawImage(c, 0, 0);
+        }
+        return x.getImageData(0, 0, t.width, t.height).data;
+      };
       for (const [grp, s] of SEZ) {
         document.querySelector('.nav-group-tab[data-group="' + grp + '"]').click();
         const b = document.querySelector('#navGroup' + grp + ' .nav-btn[data-s="' + s + '"]');
@@ -368,7 +378,7 @@ function carica() {
           const p = [...sec.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent);
           if (p && p.textContent.length > 100) piene++;
           if (p && /⚠/.test(p.textContent)) avvisi++;
-          sec.querySelectorAll('canvas').forEach(c => { if (!c.offsetParent) return; tele++; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4 * 97) if (d[k] + d[k + 1] + d[k + 2] > 120) n++; if (n > 5) disegnate++; });
+          sec.querySelectorAll('canvas').forEach(c => { if (!c.offsetParent) return; tele++; const d = punti(sec, c); let n = 0; for (let k = 0; k < d.length; k += 4 * 97) if (d[k] + d[k + 1] + d[k + 2] > 120) n++; if (n > 5) disegnate++; });
         }
         out[s] = { schede: sch.length, piene, avvisi, tele, disegnate, sborda: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       }
