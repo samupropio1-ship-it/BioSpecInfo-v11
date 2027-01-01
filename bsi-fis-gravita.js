@@ -136,29 +136,6 @@
   }
 
   /* ═══ 3. fionda gravitazionale ══════════════════════════════════════════ */
-  function schedaFionda(div) {
-    var G = griglia(div), st = { U: 1, b: 0.8, v: 1 }, info = nota(G.pan), R, k = 0;
-    F.cursore(G.pan, ['velocità del pianeta U', 'planet speed U'], 0, 2, 0.05, st.U, function (v) { st.U = v; calcola(); }, function (v) { return v.toFixed(2); });
-    F.cursore(G.pan, ['parametro d’impatto b', 'impact parameter b'], 0.2, 3, 0.05, st.b, function (v) { st.b = v; calcola(); }, function (v) { return v.toFixed(2); });
-    G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.7), ctl;
-    function calcola() {
-      R = fionda(1, st.U, st.b, [0, st.v]); k = 0; if (ctl) ctl.sveglia();
-      var relIn = R.vinfIn, relOut = R.vinfOut;
-      info.innerHTML = t('Velocità asintotica della sonda nel sistema del Sole: ', 'Asymptotic probe speed in the Sun’s frame: ') + fmt(R.vin) + ' → <b class="bsiFX-num">' + fmt(R.vfin) + '</b> (' + (R.vfin > R.vin ? '+' : '') + fmt((R.vfin / R.vin - 1) * 100) + ' %)<br>' + t('Nel sistema del pianeta: ', 'In the planet’s frame: ') + fmt(relIn) + ' → ' + fmt(relOut) + t(' (uguali: lì l’urto è elastico)', ' (equal: there the encounter is elastic)') + '<br>' + t('La sonda che passa DIETRO al pianeta in moto viene trascinata in avanti e guadagna velocità; il pianeta ne perde una quantità impercettibile. Così Voyager e Cassini sono arrivati ai pianeti esterni.', 'A probe passing BEHIND the moving planet is dragged forward and gains speed; the planet loses an imperceptible amount. That is how Voyager and Cassini reached the outer planets.');
-    }
-    calcola();
-    ctl = F.anima(cv, function (dt) {
-      k = Math.min(R.cam.length - 1, k + dt * 120);
-      var P = F.pennello(cv), q = P.q, W = P.W, H = P.H, sc = Math.min(W, H) / 16, X = function (x) { return W / 2 + x * sc; }, Y = function (y) { return H / 2 - y * sc; }, p = R.cam[Math.floor(k)];
-      q.strokeStyle = 'rgba(94,234,212,.8)'; q.lineWidth = 2; q.beginPath(); R.cam.slice(0, Math.floor(k) + 1).forEach(function (c, i) { if (i) q.lineTo(X(c[0] - p[2]), Y(c[1])); else q.moveTo(X(c[0] - p[2]), Y(c[1])); }); q.stroke(); q.lineWidth = 1;
-      q.fillStyle = '#e0b98a'; q.beginPath(); q.arc(X(0), Y(0), 10, 0, Math.PI * 2); q.fill();
-      q.fillStyle = '#ffd24a'; q.beginPath(); q.arc(X(p[0] - p[2]), Y(p[1]), 4, 0, Math.PI * 2); q.fill();
-      q.fillStyle = '#c9d3df'; q.font = '12px system-ui'; q.fillText(t('vista dal pianeta (che va verso destra a U) · |v| = ', 'seen from the planet (moving right at U) · |v| = ') + p[3].toFixed(2), 10, 16);
-      cv.setAttribute('aria-label', t('fionda gravitazionale', 'gravity assist'));
-      if (k >= R.cam.length - 1) return false;
-    }, { ricomincia: function () { k = 0; } });
-  }
 
   /* ═══ la scheda 3D (v238) ═══════════════════════════════════════════════
      Il pannello compare subito; la scena quando three.js e' pronto, costruita in un
@@ -312,11 +289,10 @@
 
   F.sezione('sfisgrav', {
     titolo: ['🪐 Gravitazione', '🪐 Gravitation'],
-    sotto: ['Il problema degli N corpi con Verlet (figura a otto, stella doppia, problema pitagorico, sistema planetario), i punti di Lagrange nel potenziale efficace, la fionda gravitazionale.', 'The N-body problem with Verlet (figure-eight, binary star, Pythagorean problem, planetary system), Lagrange points in the effective potential, the gravity assist.'],
+    sotto: ['Il problema degli N corpi con Verlet (stella doppia, sistema planetario), i punti di Lagrange nel potenziale efficace e, dal vero, tre soli che danzano e la fionda di Giove.', 'The N-body problem with Verlet (binary star, planetary system), Lagrange points in the effective potential and, true to life, three dancing suns and Jupiter’s slingshot.'],
     schede: [
       { nome: ['🌌 N corpi', '🌌 N bodies'], costruisci: schedaNCorpi },
       { nome: ['⚖️ Punti di Lagrange', '⚖️ Lagrange points'], costruisci: schedaLagrange },
-      { nome: ['🚀 Fionda gravitazionale', '🚀 Gravity assist'], costruisci: schedaFionda },
       { nome: ['🕳️ Pozzo di potenziale 3D', '🕳️ 3D potential well'], costruisci: scheda3D(schedaPozzo) }
     ]
   });
