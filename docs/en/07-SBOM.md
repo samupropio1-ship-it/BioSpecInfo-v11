@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v367` |
-| Commit | `a243960e45371dcde22640533aee2959dc9f6197` |
-| Generated (UTC) | `2027-01-01T00:32:13.384Z` |
+| Commit | `17e2764b221272c5a7cbb4e9d2c10e481ab93a39` |
+| Generated (UTC) | `2027-01-01T02:30:35.341Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -764,4 +764,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2027-01-01T00:32:13.384Z._
+_Generated on 2027-01-01T02:30:35.341Z._
