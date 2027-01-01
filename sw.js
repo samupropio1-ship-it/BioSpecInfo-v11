@@ -375,6 +375,9 @@ var PRECACHE = [
   './RDKit_minimal.wasm',
   './lib/sql-wasm.wasm',
   // texture dei corpi celesti (Terra fotorealistica + Luna)
+  './textures/luce-laboratorio.jpg',
+  './textures/legno.jpg',
+  './textures/legno-rilievo.jpg',
   './textures/earth_day.jpg',
   './textures/earth_clouds.png',
   './textures/earth_lights.png',

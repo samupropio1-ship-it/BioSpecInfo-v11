@@ -21,6 +21,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Diffrazione sul banco ottico, con la figura calcolata sullo schermo; la catena di maglie d'acciaio che si posa sulla catenaria.
 - Quando un moto si ferma l'immagine non lascia più la scia dell'ultima posizione.
 
+### 📷 Luce, legno e obiettivo fotografici
+- Le scene del banco sono illuminate dalla fotografia a luce vera (HDR) di un laboratorio, Poly Haven, CC0: finestre e banconi si riflettono in metalli e vetri, e il laboratorio si vede sfocato dietro l'apparecchio. Il tavolo è il legno fotografato Wood027 di ambientCG, CC0, con rilievo e ruvidità.
+- A scena ferma ogni fotogramma guarda da un punto diverso della lente e prende luce da un punto diverso della finestra: sommati danno la profondità di campo e le penombre di una fotografia.
+- La stessa stanza si specchia anche nelle scene 3D del laboratorio. I cieli stellati non cambiano.
+- Le immagini si preparano con `tools/genera-luce.py`. Se mancano, resta lo studio disegnato di prima.
+
 ### 🧪 Vasca d'onde, pistone, cella elettrochimica
 - Nuovo `bsi-cinema-laboratorio.js`. L'effetto Doppler in una vasca d'acqua, fino al cono di Mach; i cicli termodinamici con il cilindro, lo stantuffo e la sorgente calda o fredda; la voltammetria con la cella a tre elettrodi.
 

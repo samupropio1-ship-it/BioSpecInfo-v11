@@ -21,10 +21,14 @@
   function acceso() { try { if (g.localStorage.getItem('bsi-realismo') === '0') return false; } catch (e) { } return !(g.BSIRisoluzione && g.BSIRisoluzione.modo() === 'risparmio'); }
   function halton(i, b) { var f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }
   /* lo studio: una stanza scura con tre pannelli e un pavimento chiaro; i riflessi vengono da qui */
-  function studio(T, ren) {
-    if (ren.__studio) return ren.__studio; var s = new T.Scene(), M = function (c, k) { return new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }); };
+  function foto(T) { var C = g.BSICinema, I = C && C.immagini ? C.immagini(T) : null; return I && I.avvisa ? I : null; }
+  function studio(T, ren, poi) {
+    var I = foto(T), ok = !!(I && I.ok); if (poi && I && !ok) I.avvisa.push(poi); if (ren.__studio && ren.__studioFoto === ok) return ren.__studio; ren.__studioFoto = ok; var s = new T.Scene(), M = function (c, k) { return new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }); };
     var ma = !!g.BSIMateria && ren.capabilities.isWebGL2, st = new T.Mesh(new T.SphereGeometry(20, 24, 16), M(ma ? 0x1c222b : 0x33404f, 1)); s.add(st);
+    /* (v373) la stanza è la fotografia a luce vera di un laboratorio (Poly Haven, CC0), la stessa del banco: nei metalli e nei vetri si specchiano finestre e banconi */
+    if (ok) { st.material.dispose(); st.geometry.dispose(); st.geometry = new T.SphereGeometry(20, 64, 40); st.material = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { q: { value: I.luce } }, vertexShader: 'varying vec3 w; void main(){ w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D q; varying vec3 w; void main(){ vec3 d = normalize(w); vec2 u = vec2(.5 - (atan(d.y, d.x) + 3.15)*.1591549, clamp(acos(clamp(d.z, -1., 1.))*.3183099, .003, .997)); vec3 c = pow(texture2D(q, vec2(u.x, 1. - u.y*.25)).rgb, vec3(2.2)); gl_FragColor = vec4(c/max(1. - c, .012)*1.25, 1.);\n#include <encodings_fragment>\n }' }); }
     function pan(x, y, z, w, h, c, k) { var p = new T.Mesh(new T.PlaneGeometry(w, h), M(c, k)); p.position.set(x, y, z); p.lookAt(0, 0, 0); s.add(p); }
+    if (ok) { pan(7, 8, 10, 8, 7, 0xfff1dd, 7); pan(-12, 2, 5, 1.6, 13, 0xcfe2ff, 4); pan(11, -9, 3, 1.2, 12, 0xffe2c4, 3); } else
     if (ma) {   /* (v363) come in uno studio vero: una finestra grande, due strisce strette, il resto quasi buio. È il contrasto dei riflessi a dire di che materia è un corpo */
       pan(7, 8, 10, 8, 7, 0xfff1dd, 9); pan(-12, 2, 5, 1.6, 13, 0xcfe2ff, 7); pan(11, -9, 3, 1.2, 12, 0xffe2c4, 5); pan(0, 0, 15, 9, 9, 0xf2f6ff, 2.4); pan(1, -13, 6, 12, 4, 0xe8f0ff, 1.1); pan(0, 0, -12, 26, 26, 0x2b2f36, 1);
     } else {
@@ -69,7 +73,7 @@
   }
   Realismo.prototype.accendi = function () {
     var S = this.S, T = S.T, l = S.luci; this.stato = { em: l.em.intensity, d1: l.d1.intensity, d2: l.d2.intensity };
-    S.sc.environment = studio(T, S.ren); S.ren.shadowMap.enabled = true; S.ren.shadowMap.type = T.PCFSoftShadowMap;
+    S.sc.environment = studio(T, S.ren, function () { if (S._real && S._real.stato) { S.sc.environment = studio(T, S.ren); S.sporca = true; S.avvia(); } }); S.ren.shadowMap.enabled = true; S.ren.shadowMap.type = T.PCFSoftShadowMap;
     var s = l.d1.shadow; var fine = S.ren.capabilities.maxTextureSize >= 8192 && !(g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 1), lato = fine ? 2048 : 1024; s.mapSize.set(lato, lato); s.bias = fine ? -0.0004 : -0.0006; s.radius = fine ? 4 : 3; l.d1.castShadow = true; S.sc.add(l.d1.target);
     var c = this.cielo = new T.DirectionalLight(0xcfe0ff, 0); c.__real = true; c.shadow.mapSize.set(fine ? 1024 : 512, fine ? 1024 : 512); c.shadow.bias = -0.0015; S.sc.add(c); S.sc.add(c.target);
     this.piano = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ color: 0x000000, opacity: 0.6, depthWrite: false })); this.piano.receiveShadow = true; this.piano.renderOrder = -5; S.sc.add(this.piano);
@@ -124,6 +128,6 @@
   };
   var D = g.document;
   /** per le scene costruite fuori dalla Scena comune: riflessi da studio e, se si vuole, le ombre della luce indicata */
-  function vesti(T, ren, scena, luce, raggio) { if (!acceso()) return false; try { scena.environment = studio(T, ren); if (luce) { ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; luce.castShadow = true; var s = luce.shadow, c = s.camera; s.mapSize.set(1024, 1024); s.bias = -0.0008; s.radius = 3; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = 0.1; c.far = raggio * 8; c.updateProjectionMatrix(); } return true; } catch (e) { return false; } }
+  function vesti(T, ren, scena, luce, raggio) { if (!acceso()) return false; try { scena.environment = studio(T, ren, function () { if (scena.environment) scena.environment = studio(T, ren); }); if (luce) { ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; luce.castShadow = true; var s = luce.shadow, c = s.camera; s.mapSize.set(1024, 1024); s.bias = -0.0008; s.radius = 3; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = 0.1; c.far = raggio * 8; c.updateProjectionMatrix(); } return true; } catch (e) { return false; } }
   g.BSIRealismo = { vesti: vesti, monta: function (S) { return (S._real = new Realismo(S)); }, acceso: acceso, POSE: POSE };
 })(typeof window !== 'undefined' ? window : globalThis);
