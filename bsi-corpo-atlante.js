@@ -31,7 +31,7 @@
 
   /** luce da sala di anatomia: una principale calda dall'alto a sinistra, un controluce freddo, l'ambiente dello studio. Seguono la camera */
   function luci(S, T, rag) {
-    var R = S.ren; R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 0.78; R.setClearColor(0x0a0e14, 1);
+    var R = S.ren; R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 0.78; R.setClearColor(0x121213, 1); if (g.BSIMolVere) try { S.sc.add(g.BSIMolVere.sfondo(T, 0x303031, 0x0c0c0d)); } catch (e) { }   /* v376: fondale da studio */
     var p = new T.DirectionalLight(0xfff1e2, 1.55), c = new T.DirectionalLight(0xa9c8ff, 1.1), b = new T.DirectionalLight(0xffd9c8, 0.25), G = new T.Group(); S.luci.em.intensity = 0.1; S.luci.d1.intensity = S.luci.d2.intensity = 0; [p, c, b].forEach(function (l) { l.userData.bsi = 1; G.add(l); G.add(l.target); }); S.sc.add(G);
     if (g.BSIRealismo) g.BSIRealismo.vesti(T, R, S.sc, null, rag || 30);
     return S._luciCorpo = function () { var v = S.cam, e = v.matrixWorld.elements, q = S.vista.bersaglio; function m(l, x, y, z) { l.position.set(q.x + 60 * (e[0] * x + e[4] * y + e[8] * z), q.y + 60 * (e[1] * x + e[5] * y + e[9] * z), q.z + 60 * (e[2] * x + e[6] * y + e[10] * z)); l.target.position.copy(q); l.target.updateMatrixWorld(); } m(p, -0.75, 0.95, 0.75); m(c, 0.95, 0.35, -0.75); m(b, 0.8, -0.35, 0.8); };

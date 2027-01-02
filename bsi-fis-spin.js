@@ -307,7 +307,7 @@
           /* v376: ferro verniciato, che si vede anche dove non c'è un ambiente da riflettere, e una luce di taglio */
           function vernice(c) { return new T.MeshPhysicalMaterial({ color: c, metalness: 0.05, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }); }
           var MatN = vernice(0xc23a3a), MatS = vernice(0x2f6bc4), MatG = new T.MeshStandardMaterial({ color: 0x97a1ad, metalness: 0.35, roughness: 0.5 });
-          var lu = new T.DirectionalLight(0xfff1de, 0.5); lu.position.set(6, -4, 7); gruppo.add(lu);
+          var lu = new T.DirectionalLight(0xfff1de, 0.5); lu.__real = true; lu.position.set(6, -4, 7); gruppo.add(lu);
           var percorsi = [];
           for (var k = 0; k < nm; k++) {
             var m = st.mag[k], a = m.th * PI / 180, n = [Math.sin(a), Math.cos(a)];

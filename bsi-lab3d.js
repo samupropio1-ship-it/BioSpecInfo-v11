@@ -57,7 +57,7 @@
     var box = F.el('div', { 'class': 'bsi3d-box' }); padre.appendChild(box); this.box = box;
     var ren = new T.WebGLRenderer({ antialias: true, alpha: false });
     ren.setPixelRatio((globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)));
-    ren.setClearColor(0x081522, 1);
+    ren.setClearColor(0x17181a, 1); /* v376: grigio neutro da studio, non più blu notte: il fondo non tinge i colori */
     box.appendChild(ren.domElement);
     ren.domElement.className = 'bsi3d-tela';
     ren.domElement.setAttribute('role', 'img');
