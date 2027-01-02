@@ -260,7 +260,7 @@
     ren.domElement.style.cssText = 'width:100%;height:100%;display:block'; ren.domElement.setAttribute('aria-hidden', 'true');
     padre.appendChild(ren.domElement); }
     this.ren = ren;
-    var sc = this.esterno ? opz.scena : new T.Scene(); this.sc = sc; if (!this.esterno) sc.environment = ambiente(T, ren);
+    var sc = this.esterno ? opz.scena : new T.Scene(); this.sc = sc; if (!this.esterno) { sc.environment = ambiente(T, ren); if (globale.BSIRisoluzione && globale.BSIRisoluzione.rinasce) globale.BSIRisoluzione.rinasce(ren, function () { sc.environment = ambiente(T, ren); }); }
     if (!this.esterno) {
     /* luci da ritratto, neutre (v238): prima i controluce erano blu saturi e tingevano il
        metallo di azzurro («colori strani»). Ora una luce principale calda, un riempimento

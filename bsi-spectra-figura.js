@@ -387,7 +387,7 @@
     else { sc.fog = new T.FogExp2(0x050a16, 0.12);
     var amb = new T.Scene(); amb.add(new T.Mesh(new T.BoxGeometry(20, 10, 20), new T.MeshBasicMaterial({ color: 0x070b16, side: T.BackSide })));
     [[0, 4.8, 0, 10, .2, 4, 0xffffff, 2.2], [-9.5, 1.5, 0, .2, 3, 8, 0x2f6bff, 2.4], [9.5, 1.5, 0, .2, 3, 8, 0x00c9b7, 1.2], [0, 1, -9.5, 8, 2, .2, 0x6bcfff, 1.2]].forEach(function (p) { var m = new T.Mesh(new T.BoxGeometry(p[3], p[4], p[5]), new T.MeshBasicMaterial({ color: new T.Color(p[6]).multiplyScalar(p[7]) })); m.position.set(p[0], p[1], p[2]); amb.add(m); });
-    var pm = new T.PMREMGenerator(ren); sc.environment = pm.fromScene(amb, 0.04).texture; pm.dispose();
+    var pm = new T.PMREMGenerator(ren); sc.environment = pm.fromScene(amb, 0.04).texture; pm.dispose(); if (globale.BSIRisoluzione && globale.BSIRisoluzione.rinasce) globale.BSIRisoluzione.rinasce(ren, function () { var p2 = new T.PMREMGenerator(ren); sc.environment = p2.fromScene(amb, 0.04).texture; p2.dispose(); });
     sc.add(new T.HemisphereLight(0xb8c8e8, 0x05070c, 0.5));
     var key = new T.DirectionalLight(0xfff1e2, 1.25); key.position.set(-1.5, 4, 3); sc.add(key);
     var rimB = new T.PointLight(0x2f6bff, 3, 6); rimB.position.set(-1.6, 2.2, -1.4); sc.add(rimB);

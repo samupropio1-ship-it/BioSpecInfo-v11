@@ -35,6 +35,8 @@
     pan(6, 7, 11, 9, 6, 0xfff4e4, 4.2); pan(-12, 3, 4, 5, 11, 0xa9ccff, 1.6); pan(2, -13, 5, 14, 6, 0xe8f0ff, 0.95); pan(0, 0, 14, 7, 7, 0xffffff, 2.2); pan(0, 0, -12, 26, 26, 0x2a3442, 1); }
     var P = new T.PMREMGenerator(ren), rt = P.fromScene(s, 0.03); P.dispose(); s.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); ren.__studio = rt.texture; return rt.texture;
   }
+  /* al risveglio della grafica lo studio si ricostruisce, una volta per renderer, e lo riprende chi lo usava */
+  function rinasce(T, ren, scena) { var R = g.BSIRisoluzione; if (!R || !R.rinasce) return; if (!ren.__studioRin) { ren.__studioRin = []; R.rinasce(ren, function () { var v = ren.__studio; ren.__studio = null; ren.__studioRin.forEach(function (s) { if (s.environment && s.environment === v) s.environment = studio(T, ren); }); }); } if (ren.__studioRin.indexOf(scena) < 0) ren.__studioRin.push(scena); }
   var VP = 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
   var VQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
@@ -73,7 +75,7 @@
   }
   Realismo.prototype.accendi = function () {
     var S = this.S, T = S.T, l = S.luci; this.stato = { em: l.em.intensity, d1: l.d1.intensity, d2: l.d2.intensity };
-    S.sc.environment = studio(T, S.ren, function () { if (S._real && S._real.stato) { S.sc.environment = studio(T, S.ren); S.sporca = true; S.avvia(); } }); S.ren.shadowMap.enabled = true; S.ren.shadowMap.type = T.PCFSoftShadowMap;
+    S.sc.environment = studio(T, S.ren, function () { if (S._real && S._real.stato) { S.sc.environment = studio(T, S.ren); S.sporca = true; S.avvia(); } }); S.ren.shadowMap.enabled = true; S.ren.shadowMap.type = T.PCFSoftShadowMap; rinasce(T, S.ren, S.sc);
     var s = l.d1.shadow; var fine = S.ren.capabilities.maxTextureSize >= 8192 && !(g.BSIRisoluzione && g.BSIRisoluzione.fattore && g.BSIRisoluzione.fattore() < 1), lato = fine ? 2048 : 1024; s.mapSize.set(lato, lato); s.bias = fine ? -0.0004 : -0.0006; s.radius = fine ? 4 : 3; l.d1.castShadow = true; S.sc.add(l.d1.target);
     var c = this.cielo = new T.DirectionalLight(0xcfe0ff, 0); c.__real = true; c.shadow.mapSize.set(fine ? 1024 : 512, fine ? 1024 : 512); c.shadow.bias = -0.0015; S.sc.add(c); S.sc.add(c.target);
     this.piano = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ color: 0x000000, opacity: 0.6, depthWrite: false })); this.piano.receiveShadow = true; this.piano.renderOrder = -5; S.sc.add(this.piano);
@@ -128,6 +130,6 @@
   };
   var D = g.document;
   /** per le scene costruite fuori dalla Scena comune: riflessi da studio e, se si vuole, le ombre della luce indicata */
-  function vesti(T, ren, scena, luce, raggio) { if (!acceso()) return false; try { scena.environment = studio(T, ren, function () { if (scena.environment) scena.environment = studio(T, ren); }); if (luce) { ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; luce.castShadow = true; var s = luce.shadow, c = s.camera; s.mapSize.set(1024, 1024); s.bias = -0.0008; s.radius = 3; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = 0.1; c.far = raggio * 8; c.updateProjectionMatrix(); } return true; } catch (e) { return false; } }
+  function vesti(T, ren, scena, luce, raggio) { if (!acceso()) return false; try { scena.environment = studio(T, ren, function () { if (scena.environment) scena.environment = studio(T, ren); }); rinasce(T, ren, scena); if (luce) { ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; luce.castShadow = true; var s = luce.shadow, c = s.camera; s.mapSize.set(1024, 1024); s.bias = -0.0008; s.radius = 3; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = 0.1; c.far = raggio * 8; c.updateProjectionMatrix(); } return true; } catch (e) { return false; } }
   g.BSIRealismo = { vesti: vesti, monta: function (S) { return (S._real = new Realismo(S)); }, acceso: acceso, POSE: POSE };
 })(typeof window !== 'undefined' ? window : globalThis);

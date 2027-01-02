@@ -95,7 +95,7 @@
   function aggancia() {
     var T = g.THREE; if (!T || !T.WebGLRenderer || T.WebGLRenderer.__bsiRis) return !!(T && T.WebGLRenderer && T.WebGLRenderer.__bsiRis);
     var Orig = T.WebGLRenderer;
-    function R(p) { var r = new Orig(p); annota(r); veglia(r); trasparenti(r, T); renderer.push(r); censimento(); if (renderer.length > 80) renderer = renderer.filter(function (x) { return !x.__dorme || x.domElement && x.domElement.isConnected; }); return r; }
+    function R(p) { var r = new Orig(p); annota(r); veglia(r, T); trasparenti(r, T); renderer.push(r); censimento(); if (renderer.length > 80) renderer = renderer.filter(function (x) { return !x.__dorme || x.domElement && x.domElement.isConnected; }); return r; }
     R.prototype = Orig.prototype; R.__bsiRis = true; Object.keys(Orig).forEach(function (k) { R[k] = Orig[k]; });
     try { T.WebGLRenderer = R; } catch (e) { return false; }
     try { if (T.Texture && (T.Texture.DEFAULT_ANISOTROPY || 1) < 16) T.Texture.DEFAULT_ANISOTROPY = 16; } catch (e) { }
@@ -108,9 +108,12 @@
   /* ── le scene 3D: al massimo 8 sveglie ── */
   var SVEGLIE = 8;
   function siVede(c) { return !!(c && c.isConnected && c.getClientRects().length); }
-  function veglia(r) {
+  /** rinasce(r, f): quando la grafica torna dopo essere stata tolta, ciò che era stato disegnato dentro la scheda grafica (riflessi dello
+      studio, ritratti di galassie…) non c'è più. f lo rifà, prima che la scena si ridisegni (v376) */
+  function rinasce(r, f) { (r.__dopo = r.__dopo || []).push(f); }
+  function veglia(r, T) {
     /* appena nata una scena non è ancora nella pagina: conta come usata adesso, e non può dormire finché non si è vista almeno una volta */
-    var dis = r.render, chiudi = r.dispose, c = r.domElement, ultima = null; r.__uso = ora();
+    var dis = r.render, chiudi = r.dispose, c = r.domElement, ultima = null; r.__uso = ora(); try { r.extensions.get('WEBGL_lose_context'); /* chiesta adesso: a grafica persa non la si ottiene più, e non si può riaccendere */ } catch (e) { }
     r.render = function () {
       if (r.__dorme) { if (!siVede(c)) return; sveglia(r); return; } if (r.__perso) return;
       /* il browser può togliere la grafica prima di avvisare: compilare in quel momento darebbe errore */
@@ -118,7 +121,7 @@
       if (siVede(c)) { vivo(); r.__visto = true; } r.__uso = ora(); if (!r.getRenderTarget()) ultima = [arguments[0], arguments[1]]; return dis.apply(r, arguments);
     };
     if (chiudi) r.dispose = function () { renderer = renderer.filter(function (x) { return x !== r; }); return chiudi.apply(r, arguments); };
-    if (c && c.addEventListener) { c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { }
+    if (c && c.addEventListener) { var sfondo = null; c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); r.__perso = true; /* three.js al ritorno dimentica il colore di fondo: le scene risvegliate diventavano nere */ try { sfondo = [r.getClearColor(new T.Color()).clone(), r.getClearAlpha()]; } catch (x) { } if (!r.__dorme) setTimeout(function () { if (r.__perso && siVede(c)) try { r.forceContextRestore(); } catch (x) { } }, 1200); }); c.addEventListener('webglcontextrestored', function () { r.__perso = r.__dorme = false; try { if (sfondo) r.setClearColor(sfondo[0], sfondo[1]); } catch (x) { } (r.__dopo || []).slice().forEach(function (f) { try { f(); } catch (x) { if (g.console) console.error('risveglio', x); } }); try { r.setSize(c.clientWidth || c.width, c.clientHeight || c.height, false); } catch (x) { }
       /* una scena ferma non si ridisegna da sola: la si ridisegna qui, e si avvisa chi ha un suo modo di farlo */
       try { if (ultima) r.render(ultima[0], ultima[1]); } catch (x) { } try { c.dispatchEvent(new CustomEvent('bsi-risveglio')); } catch (x) { } }); }
   }
@@ -154,5 +157,5 @@
     r.setPixelRatio(k); r.setSize(w, h, false); disegna(r); var url = c.toDataURL('image/png');
     r.setPixelRatio(pr); r.setSize(w, h, false); disegna(r); return url;
   }
-  g.BSIRisoluzione = { forza: function (d) { FORZA = d > 0 ? d : 0; }, fotogramma: fotogramma, vivo: vivo, misura: misura, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
+  g.BSIRisoluzione = { rinasce: rinasce, forza: function (d) { FORZA = d > 0 ? d : 0; }, fotogramma: fotogramma, vivo: vivo, misura: misura, fattore: function () { return FATT; }, azzera: azzera, scene: function () { return { tutte: renderer.length, sveglie: renderer.filter(function (r) { return !r.__dorme && !r.__perso; }).length }; }, censimento: censimento, aggancia: aggancia, dpr: dpr, modo: modo, imposta: imposta, prossimo: prossimo, nome: nome, nativa: nativa, applica: applica, fotoAlta: fotoAlta, foto4K: fotoAlta, foto8K: fotoAlta, latoMax: latoMax, MODI: MODI, maxTex: function () { return MAXTEX; }, renderer: function () { return renderer.slice(); } };
 })(typeof window !== 'undefined' ? window : globalThis);

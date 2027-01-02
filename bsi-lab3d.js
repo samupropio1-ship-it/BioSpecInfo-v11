@@ -78,7 +78,7 @@
     var bg = tasto('⟳', t('Rotazione automatica', 'Auto-rotate'), function (b) { self.gira = !self.gira; b.setAttribute('aria-pressed', String(self.gira)); self.avvia(); });
     bg.setAttribute('aria-pressed', 'false');
     tasto('⌖', t('Vista iniziale', 'Reset view'), function () { if (self.vistaIniziale) { var v = self.vistaIniziale; self.vista.r = v.r; self.vista.th = v.th; self.vista.ph = v.ph; } self.sporca = true; self.avvia(); });
-    tasto('📷', t('Salva immagine PNG ad altissima risoluzione', 'Save PNG image at ultra-high resolution'), function () { var url; if (globale.BSIRisoluzione) url = globale.BSIRisoluzione.fotoAlta(ren, function () { self.disegna(); }); else { self.disegna(); url = ren.domElement.toDataURL('image/png'); } var a = D.createElement('a'); a.href = url; a.download = 'laboratorio-3d-8k.png'; D.body.appendChild(a); a.click(); a.remove(); });
+    tasto('📷', t('Salva una foto PNG, fino a 16K', 'Save a PNG photo, up to 16K'), function () { var url; if (globale.BSIFoto16K) { globale.BSIFoto16K.apri(self); return; } if (globale.BSIRisoluzione) url = globale.BSIRisoluzione.fotoAlta(ren, function () { self.disegna(); }); else { self.disegna(); url = ren.domElement.toDataURL('image/png'); } var a = D.createElement('a'); a.href = url; a.download = 'laboratorio-3d-8k.png'; D.body.appendChild(a); a.click(); a.remove(); });
     /* v264: la qualità di tutte le animazioni: 4K (supercampionata) → nativa → risparmio */
     if (globale.BSIRisoluzione) { var bq = tasto(globale.BSIRisoluzione.nome(), t('Qualità delle animazioni: 4K, nativa o risparmio', 'Animation quality: 4K, native or saver'), function (b) { globale.BSIRisoluzione.prossimo(); }); bq.className = 'bsi3d-qualita'; bq.style.minWidth = '40px'; bq.style.font = '800 11px system-ui,sans-serif'; var segnaQ = function () { bq.textContent = globale.BSIRisoluzione.nome(); bq.setAttribute('aria-label', t('Qualità delle animazioni: ', 'Animation quality: ') + globale.BSIRisoluzione.nome()); }; globale.addEventListener('bsi-risoluzione', function () { segnaQ(); self.adatta(); }); }
     if (globale.BSIFilm) tasto('🎬', t('Gira un film di questa scena (MP4, fino a 4K)', 'Shoot a film of this scene (MP4, up to 4K)'), function () { globale.BSIFilm.apri(self); });
@@ -87,7 +87,10 @@
     this.didascalia = F.el('div', { 'class': 'bsi3d-dida' }); box.appendChild(this.didascalia);
     /* rotazione e zoom: mouse, rotellina, un dito, due dita. (v373) Lasciando il dito in corsa la vista prosegue e si ferma dolcemente; chi ha S.gesto(tipo, a, b) decide da sé */
     var punti = {}, el = ren.domElement, corsa = { x: 0, y: 0, t: 0 }, quieto = !!(globale.matchMedia && globale.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    el.addEventListener('bsi-risveglio', function () { self.sporca = true; self.avvia(); });
+    /* (v376) se il dispositivo toglie la grafica si dice, e si offre un tasto per riprovare invece di un riquadro nero */
+    var avviso = null, attesa = 0; function riprova() { var p = box; while (p && !p._rifai) p = p.parentNode; if (p) { self.visibile = false; try { ren.dispose(); } catch (e) { } p._rifai(); } else try { ren.forceContextRestore(); } catch (e) { } }
+    el.addEventListener('webglcontextlost', function () { clearTimeout(attesa); attesa = setTimeout(function () { if (!ren.__perso || ren.__dorme || avviso) return; avviso = F.el('button', { type: 'button', testo: t('La grafica 3D si è fermata. Tocca per riaprire la scena.', '3D graphics stopped. Tap to reopen the scene.'), style: 'position:absolute;inset:0;z-index:4;border:0;background:rgba(6,14,24,.92);color:#dbe6f2;font:700 15px/1.4 system-ui,sans-serif;padding:20px', onclick: function () { riprova(); } }); box.appendChild(avviso); }, 2500); });
+    el.addEventListener('bsi-risveglio', function () { clearTimeout(attesa); if (avviso) { avviso.remove(); avviso = null; } self.sporca = true; self.avvia(); });
     el.addEventListener('pointerdown', function (e) { punti[e.pointerId] = { x: e.clientX, y: e.clientY }; self.slancio = null; corsa.x = corsa.y = 0; corsa.t = e.timeStamp; if (self.gesto) self.gesto('giu'); try { el.setPointerCapture(e.pointerId); } catch (er) { } self.avvia(); });
     el.addEventListener('pointermove', function (e) {
       var p = punti[e.pointerId]; if (!p) return;
@@ -162,11 +165,11 @@
     ' for (int i = 0; i < 12; i++) { float k = (float(i) + .5)/12., f = g + float(i)*2.3999632; vec3 v = P(c0 + R*k*vec2(cos(f), sin(f))) - p; float q = dot(v, v), w = max(0., ra*ra - q); s += w*w*w*max(0., dot(v, n) - .012*ra)/(q + .0001*ra*ra); }' +
     ' float o = max(0., 1. - sc*s*5./(12.*pow(ra, 5.))); gl_FragColor = vec4(o, o, o, 1.); }';
   var F_AOS = 'uniform sampler2D t, dp; uniform vec2 px; uniform float vi, lo; varying vec2 vUv; float z(vec2 u){ float d = texture2D(dp, u).x; return vi*lo/(lo - d*(lo - vi)); } void main(){ float q = z(vUv), s = 0., w = 0.; for (int i = -2; i < 2; i++) for (int j = -2; j < 2; j++) { vec2 u = vUv + (vec2(float(i), float(j)) + .5)*px; float k = exp(-abs(z(u) - q)/(.02*q)); s += texture2D(t, u).r*k; w += k; } gl_FragColor = vec4(vec3(w > .001 ? s/w : 1.), 1.); }';
-  var F_FINE = 'uniform sampler2D ao; uniform float aok; uniform sampler2D t; uniform sampler2D b; uniform float forza, esposizione, vignetta, grana, tempo; varying vec2 vUv;' +
+  var F_FINE = 'uniform vec4 rit; uniform sampler2D ao; uniform float aok; uniform sampler2D t; uniform sampler2D b; uniform float forza, esposizione, vignetta, grana, tempo; varying vec2 vUv;' +
     'vec3 aces(vec3 x){ return clamp((x*(2.51*x + 0.03))/(x*(2.43*x + 0.59) + 0.14), 0.0, 1.0); }' +
     'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + tempo) * 43758.5453); }' +
-    'void main(){ vec3 c = texture2D(t, vUv).rgb; c = pow(c, vec3(2.2)); if (aok > 0.) { float lu = dot(c, vec3(.2126, .7152, .0722)); c *= mix(1., texture2D(ao, vUv).r, aok*(1. - smoothstep(.55, .95, lu))); } vec3 g = pow(texture2D(b, vUv).rgb, vec3(2.2)); c = (c + g * forza) * esposizione; c = aces(c); c = pow(c, vec3(1.0/2.2));' +
-    ' vec2 d = vUv - 0.5; c *= 1.0 - vignetta * smoothstep(0.35, 0.85, length(d) * 1.25); c += (h(vUv * 991.0) - 0.5) * grana; gl_FragColor = vec4(c, 1.0); }';
+    'void main(){ vec2 vT = rit.xy + vUv*rit.zw; vec3 c = texture2D(t, vUv).rgb; c = pow(c, vec3(2.2)); if (aok > 0.) { float lu = dot(c, vec3(.2126, .7152, .0722)); c *= mix(1., texture2D(ao, vT).r, aok*(1. - smoothstep(.55, .95, lu))); } vec3 g = pow(texture2D(b, vT).rgb, vec3(2.2)); c = (c + g * forza) * esposizione; c = aces(c); c = pow(c, vec3(1.0/2.2));' +
+    ' vec2 d = vT - 0.5; c *= 1.0 - vignetta * smoothstep(0.35, 0.85, length(d) * 1.25); c += (h(vT * 991.0) - 0.5) * grana; gl_FragColor = vec4(c, 1.0); }';
   function Cinema(S, opz) {
     var T = S.T; opz = opz || {};
     this.S = S; this.forza = opz.forza == null ? 0.85 : opz.forza; this.soglia = opz.soglia == null ? 0.55 : opz.soglia; this.esposizione = opz.esposizione || 1.05; this.vignetta = opz.vignetta == null ? 0.32 : opz.vignetta;
@@ -184,7 +187,7 @@
     this.mLuce = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_LUCE, uniforms: { t: { value: null }, soglia: { value: this.soglia } }, depthTest: false });
     this.mSfoca = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_SFOCA, uniforms: { t: { value: null }, dir: { value: new T.Vector2() } }, depthTest: false });
     this.mFine = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_FINE, uniforms: { t: { value: null }, b: { value: null }, forza: { value: this.forza }, esposizione: { value: this.esposizione }, vignetta: { value: this.vignetta }, grana: { value: this.grana }, tempo: { value: 0 } }, depthTest: false });
-    this.mFine.uniforms.ao = { value: null }; this.mFine.uniforms.aok = { value: 0 }; this.ao = 0;
+    this.mFine.uniforms.rit = { value: new T.Vector4(0, 0, 1, 1) }; /* il tassello della foto 16K */ this.mFine.uniforms.ao = { value: null }; this.mFine.uniforms.aok = { value: 0 }; this.ao = 0;
     if (opz.ao && caps.isWebGL2) {
       this.rt.depthTexture = new T.DepthTexture(4, 4, T.UnsignedIntType); this.o1 = new T.WebGLRenderTarget(2, 2, p); this.o2 = new T.WebGLRenderTarget(2, 2, p); this.ao = opz.ao;
       this.mAO = new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: F_AO, uniforms: { dp: { value: null }, px: { value: new T.Vector2() }, tg: { value: new T.Vector2() }, vi: { value: 0 }, lo: { value: 1 }, ra: { value: 1 }, sc: { value: 1 } }, depthTest: false });

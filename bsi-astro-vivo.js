@@ -39,6 +39,7 @@
       sc.remove(o); o.geometry.dispose(); o.material.dispose(); k++; return true;
     }
     S._atlGal.giro = function () { if (k < 16 && S.ren) { uno(); S.sporca = true; return true; } if (!pulito) { pulito = 1; S.sporca = true; } return false; };
+    if (g.BSIRisoluzione && g.BSIRisoluzione.rinasce) g.BSIRisoluzione.rinasce(S.ren, function () { k = pulito = 0; if (S.fotogrammi.indexOf(S._atlGal.giro) < 0) S.fotogrammi.push(S._atlGal.giro); });
     return S._atlGal;
   }
   /* lista di {d: diametro in unità di scena, tipo: 0–15 (facoltativo), c: [r, g, b], l: luce}; le posizioni si scrivono in .p (x, y, z) e poi .pronta() */
@@ -51,7 +52,7 @@
     var m = new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: 'attribute vec4 a; attribute vec3 k; uniform float uPx, uS, uMin; varying vec4 vA; varying vec3 vK; void main(){ vec4 m = modelViewMatrix*vec4(position, 1.); gl_Position = projectionMatrix*m; float s = a.z*uS*uPx/max(.01, -m.z); gl_PointSize = clamp(s, uMin, 900.); vA = vec4(a.x, cos(a.y), sin(a.y), a.w*clamp(s/uMin, .25, 1.)); vK = k; }',
       fragmentShader: 'uniform sampler2D uA; varying vec4 vA; varying vec3 vK; void main(){ vec2 q = gl_PointCoord - .5; q = vec2(q.x*vA.y - q.y*vA.z, q.x*vA.z + q.y*vA.y); float f = smoothstep(.5, .42, length(q)); vec2 t = vec2(mod(vA.x, 4.), floor(vA.x/4.)); vec4 c = texture2D(uA, (t + clamp(q + .5, .004, .996))/4.); gl_FragColor = vec4(c.rgb*vK, c.a)*f*vA.w; }' }); m.toneMapped = false;
-    var M = new T.Points(ge, m), mis = new T.Vector2(); M.frustumCulled = false; M.userData.ombra = false; M.onBeforeRender = function (R, s, cam) { var rt = R.getRenderTarget(), h = rt ? rt.height : R.getDrawingBufferSize(mis).y; U.uPx.value = h / (2 * Math.tan(cam.fov * Math.PI / 360)); };
+    var M = new T.Points(ge, m), mis = new T.Vector2(); M.frustumCulled = false; M.userData.ombra = false; M.onBeforeRender = function (R, s, cam) { var rt = R.getRenderTarget(), h = rt && !R.__pieno ? rt.height : R.getDrawingBufferSize(mis).y; U.uPx.value = h / (2 * Math.tan(cam.fov * Math.PI / 360)); };
     M.p = P; M.dati = A; M.scala = function (x) { U.uS.value = x; }; M.pronta = function () { ge.attributes.position.needsUpdate = true; }; M.luce = function () { ge.attributes.a.needsUpdate = true; }; return M;
   }
   /* un fondo di galassie lontanissime, sparse su una sfera di raggio R */
@@ -164,7 +165,7 @@
       vertexShader: 'attribute vec3 dopo; attribute vec2 q; uniform vec2 uR; uniform float uW; varying vec2 vQ; void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(position, 1.), b = projectionMatrix*modelViewMatrix*vec4(dopo, 1.); vec2 d = (b.xy/max(b.w, 1e-3) - a.xy/max(a.w, 1e-3))*uR; d = length(d) > 1e-5 ? normalize(d) : vec2(1., 0.); a.xy += vec2(-d.y, d.x)*q.x*uW*3./uR*a.w; vQ = q; gl_Position = a; }',
       fragmentShader: 'varying vec2 vQ; uniform vec3 uK; uniform float uO, uC; void main(){ float x = abs(vQ.x), c = exp(-x*x*34.), h = exp(-x*x*5.)*.26, f = mix(1., vQ.y*vQ.y, uC); gl_FragColor = vec4((mix(uK, vec3(1.), .22)*c + uK*h)*uO*f*smoothstep(1., .8, x), 1.); }' });
     var M = new T.Mesh(ge, m); M.frustumCulled = false; M.userData.ombra = false;
-    M.onBeforeRender = function (R) { var t = R.getRenderTarget(), c = R.domElement; if (t) mis.set(t.width, t.height); else R.getDrawingBufferSize(mis); var k = mis.y / Math.max(1, c.clientHeight || mis.y); U.uR.value.set(mis.x / k, mis.y / k); };
+    M.onBeforeRender = function (R) { var t = R.getRenderTarget(), c = R.domElement; if (t && !R.__pieno) mis.set(t.width, t.height); else R.getDrawingBufferSize(mis); var k = mis.y / Math.max(1, c.clientHeight || mis.y); U.uR.value.set(mis.x / k, mis.y / k); };
     M.metti = function (p, n) {
       n = Math.min(n == null ? p.length / 3 : n, max); for (var i = 0; i < n; i++) { var j = Math.min(i, n - 2), a = 3 * i, b = 3 * j, c; for (c = 0; c < 3; c++) { P[6 * i + c] = P[6 * i + 3 + c] = p[a + c]; D[6 * i + c] = D[6 * i + 3 + c] = p[a + c] + (p[b + 3 + c] - p[b + c]); } Q[4 * i + 1] = Q[4 * i + 3] = i / Math.max(1, n - 1); }
       ge.attributes.position.needsUpdate = ge.attributes.dopo.needsUpdate = ge.attributes.q.needsUpdate = true; ge.setDrawRange(0, 6 * Math.max(0, n - 1)); return M; };

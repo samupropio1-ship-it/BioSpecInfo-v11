@@ -209,6 +209,7 @@ var PRECACHE = [
   './bsi-ponte-astro.js',
   './bsi-quanti-dal-vero.js',
   './bsi-mate-vere.js',
+  './bsi-foto16k.js',
   './bsi-conformazioni.js',
   './bsi-ponte-menu.js',
   './bsi-ponte-dentro.js',

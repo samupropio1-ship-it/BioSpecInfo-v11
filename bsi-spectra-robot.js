@@ -79,7 +79,7 @@
     padre.appendChild(ren.domElement);
     this.ren = ren;
     var sc = new T.Scene(); this.sc = sc;
-    sc.environment = ambiente(T, ren);
+    sc.environment = ambiente(T, ren); if (globale.BSIRisoluzione && globale.BSIRisoluzione.rinasce) globale.BSIRisoluzione.rinasce(ren, function () { sc.environment = ambiente(T, ren); });
     var cam = new T.PerspectiveCamera(30, 1, 0.1, 50); cam.position.set(0, 0.05, 4.7); cam.lookAt(0, -0.08, 0); this.cam = cam;
     sc.add(new T.HemisphereLight(0xcfe8ff, 0x0a1018, 0.35));
     var key = new T.DirectionalLight(0xfff4e8, 1.25); key.position.set(-3, 3, 5); sc.add(key);

@@ -362,6 +362,8 @@
       Object.keys(costruite).forEach(function (j) { costruite[j].style.display = +j === k ? '' : 'none'; });
       if (!costruite[k]) {
         var div = el('div', { role: 'tabpanel', 'aria-label': tt(d.schede[k].nome).replace(/^[^\wÀ-ÿ]+/, '') }); corpo.appendChild(div); costruite[k] = div;
+        /* rifà la scheda da capo: serve quando il dispositivo ha tolto la grafica e non la ridà (v376) */
+        div._rifai = function () { div.remove(); delete costruite[k]; mostra(k); };
         div.dataset.bsiNome = tt(d.schede[k].nome).replace(/^[^\wÀ-ÿ]+/, '') + ' — ' + tt(d.titolo).replace(/^[^\wÀ-ÿ]+/, '');
         try { d.schede[k].costruisci(div, function (f) { d.ridisegna.push(f); }); }
         catch (e) { div.textContent = '⚠ ' + (e && e.message || e); if (globale.console) console.error(e); }

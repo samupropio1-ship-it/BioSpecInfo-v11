@@ -96,11 +96,12 @@
   /* ══════════ 2. materiali e pezzi comuni ══════════ */
     /* un piccolo studio fotografico dipinto: serve ai riflessi del vetro e del metallo */
   function studioLuci(S, T) {
-    var env = S.ren.__mate; if (!env) {
+    function luce() {
       var c = g.document.createElement('canvas'), q, gr; c.width = 512; c.height = 256; q = c.getContext('2d'); gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#31435e'); gr.addColorStop(0.5, '#131c2b'); gr.addColorStop(1, '#05080e'); q.fillStyle = gr; q.fillRect(0, 0, 512, 256);
       q.filter = 'blur(5px)'; q.fillStyle = '#fffaf0'; q.fillRect(70, 30, 90, 46); q.fillStyle = '#9cc4ff'; q.fillRect(330, 50, 26, 110); q.fillStyle = '#ffc890'; q.fillRect(440, 90, 30, 30);
-      var x = new T.CanvasTexture(c); x.mapping = T.EquirectangularReflectionMapping; x.encoding = T.sRGBEncoding; var pm = new T.PMREMGenerator(S.ren); env = S.ren.__mate = pm.fromEquirectangular(x).texture; x.dispose(); pm.dispose();
+      var x = new T.CanvasTexture(c); x.mapping = T.EquirectangularReflectionMapping; x.encoding = T.sRGBEncoding; var pm = new T.PMREMGenerator(S.ren); S.ren.__mate = pm.fromEquirectangular(x).texture; x.dispose(); pm.dispose();
     }
+    var env = S.ren.__mate; if (!env) { luce(); env = S.ren.__mate; if (g.BSIRisoluzione && g.BSIRisoluzione.rinasce) g.BSIRisoluzione.rinasce(S.ren, function () { luce(); S.sc.environment = S.ren.__mate; }); }
     S.sc.environment = env; S.ren.setClearColor(0x04070d, 1); S.ren.localClippingEnabled = true;
     /* la stanza: una sfumatura profonda con una luce bassa, perché gli oggetti non galleggino nel nero */
     var M = new T.Mesh(new T.SphereGeometry(60, 32, 20), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec3 d; void main(){ vec3 n = normalize(d); float u = n.z; vec3 c = mix(vec3(.020,.032,.058), vec3(.010,.014,.026), smoothstep(-.1, .9, u)); c += vec3(.030,.060,.105)*exp(-pow((u + .18)*3.2, 2.)) + vec3(.05,.03,.015)*pow(max(0., dot(n, normalize(vec3(-.5,.7,-.1)))), 6.); float g = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); gl_FragColor = vec4(c + (g - .5)/255., 1.); }' })); M.userData.ombra = false; M.renderOrder = -20; M.frustumCulled = false; S.aggiungi(M); S.cinema({ forza: 0.3 });
