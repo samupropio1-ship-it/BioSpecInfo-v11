@@ -40,7 +40,7 @@
     '#ifdef TRATTI\n if (mod(vT, tr + sp) > tr) discard;\n#endif',
     ' vec3 b = vB - vA; float h = clamp(dot(vQ - vA, b)/max(dot(b, b), 1e-18), 0., 1.); vec3 o = (vQ - vA - b*h)/vR; if (dot(o, o) > 1.) discard; o -= b*(dot(o, b)/max(dot(b, b), 1e-18)); float d2 = dot(o, o); /* sulle punte vale la normale del cilindro: nei tratti fitti di una curva non si vedono i giunti */',
     ' vec3 v = normalize(-vQ), n = normalize(o + v*sqrt(1. - d2)), c = tinta*vC; float a = opaco;',
-    ' if (brilla > .5) { a *= pow(1. - d2, 1.5); } else { float f = max(0., dot(n, luce)), s = pow(max(0., dot(n, normalize(luce + v))), 48.); c = c*(.5 + .75*f) + vec3(.34)*s*(.3 + .7*opaco); }',
+    ' if (brilla > .5) { a *= pow(1. - d2, 1.5); } else if (brilla > -.5) { float f = max(0., dot(n, luce)), s = pow(max(0., dot(n, normalize(luce + v))), 48.); c = c*(.5 + .75*f) + vec3(.34)*s*(.3 + .7*opaco); }',
     ' gl_FragColor = vec4(c, a);',
     ' #include <tonemapping_fragment>\n #include <encodings_fragment>',
     '}'].join('\n');
@@ -92,13 +92,14 @@
   }
   var LUCE = null;
   /** prima di ogni disegno di una scena in luce vera */
-  function passo(S) {
+  /* foto: nella foto gigante anche le linee semplici (spazio, griglie) diventano fili, larghi quanto sullo schermo e senza ombreggiatura */
+  function passo(S, foto) {
     var T = S.T, R = S.radice, W = S._fili; if (!W) { W = S._fili = { g: new T.Group(), giro: 0 }; W.g.matrixAutoUpdate = false; W.vivi = []; S.sc.add(W.g); }
     var ref = (S.vistaIniziale || S.vista).r; if (S._filoRef !== ref) { S._filoRef = ref; S._filoR = ref; }
     W.giro++; W.g.visible = true; R.updateMatrixWorld(true); S.punta && S.cam.updateMatrixWorld(); LUCE = LUCE || new T.Vector3(); var alt = S._dim ? S._dim[1] : S.ren.domElement.clientHeight || 500;
     R.traverseVisible(function (o) {
-      if (o.line && o.cone && o.cone.material && o.line.isLine) freccia(T, o);
-      if (o.isPoints) { if (o.userData.filo !== 0) punti(T, o.material); return; }
+      if (!foto && o.line && o.cone && o.cone.material && o.line.isLine) freccia(T, o);
+      if (o.isPoints) { if (!foto && o.userData.filo !== 0) punti(T, o.material); return; }
       if (!o.isLine || o.userData.filo === 0) return; var m = o.material; if (!m || !(m.isLineBasicMaterial || m.isLineDashedMaterial) || m.visible === false) return;
       var H = geometria(T, o); if (!H) return; var f = o.__filo, som = m.blending === T.AdditiveBlending, tratti = !!(m.isLineDashedMaterial && H.bl), chiave = (H.c && m.vertexColors ? 1 : 0) + (tratti ? 2 : 0);
       if (f && f.__k !== chiave) { W.g.remove(f); f.material.dispose(); f = null; }
@@ -108,7 +109,7 @@
         f.__k = chiave; f.frustumCulled = false; f.matrixAutoUpdate = false; f.raycast = function () { }; f.userData.ombra = false; W.vivi.push(f); f.__o = o;
       }
       if (f.parent !== W.g) W.g.add(f); f.geometry = H.G; f.matrixWorld.copy(o.matrixWorld); f.matrix.copy(o.matrixWorld); f.renderOrder = o.renderOrder; f.visible = H.G.instanceCount > 0; f.__giro = W.giro;
-      var M = f.material, u = M.uniforms, op = m.transparent ? m.opacity : 1; u.tinta.value = m.color; u.opaco.value = op; u.brilla.value = som ? 1 : 0; u.raggio.value = spessore(S, o, m) * (som ? 1.5 : 1); u.altezza.value = alt; if (tratti) { u.tr.value = m.dashSize; u.sp.value = m.gapSize; }
+      var M = f.material, u = M.uniforms, op = m.transparent ? m.opacity : 1; u.tinta.value = m.color; u.opaco.value = op; u.brilla.value = foto ? -1 : som ? 1 : 0; u.raggio.value = foto ? 0 : spessore(S, o, m) * (som ? 1.5 : 1); u.minimo.value = foto || 0.75; u.altezza.value = alt; if (tratti) { u.tr.value = m.dashSize; u.sp.value = m.gapSize; }
       if (M.transparent !== (som || op < 1)) { M.transparent = som || op < 1; } M.blending = m.blending; M.depthTest = m.depthTest; M.depthWrite = !som && m.depthWrite; M.toneMapped = m.toneMapped;
       o.layers.disable(0);
     });

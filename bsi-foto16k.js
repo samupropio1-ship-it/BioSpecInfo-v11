@@ -55,6 +55,17 @@
     function credi(v) { ['width', 'height'].forEach(function (n) { Object.defineProperty(c, n, { configurable: true, get: function () { return 1; }, set: function () { } }); }); try { ren.setPixelRatio(v); } finally { delete c.width; delete c.height; } }
     /* gli sfondi che coprono tutta l'immagine devono sapere quale tassello si sta disegnando */
     var fondi = []; S.sc.traverse(function (o) { var m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(function (q) { if (q.uniforms && q.uniforms.uRit && q.uniforms.uRit.value && fondi.indexOf(q.uniforms.uRit.value) < 0) fondi.push(q.uniforms.uRit.value); }); });
+    /* ogni tassello guarda un angolo della scena: la sfera d'ingombro di punti, linee e copie (calcolata quando erano altrove) li farebbe sparire */
+    var scarta = [], filoMio = false, punti = [], ing = k / (pr || 1); S.sc.traverse(function (o) { if ((o.isMesh || o.isPoints || o.isLine) && o.frustumCulled) { scarta.push(o); o.frustumCulled = false; } });
+    /* lo spessore minimo di una linea è in punti dello schermo: nella foto cresce con lei */
+    if (g.BSIFili && !(S._fili && S._fili.g.visible)) try { filoMio = g.BSIFili.passo(S, 0.55) > 0; } catch (e) { }
+    /* i punti (stelle, asteroidi) e le righe dei reticoli misurano in pixel: nella foto crescono con lei. Chi guarda già ren.__pieno ha un onBeforeRender suo */
+    S.sc.traverse(function (o) {
+      var m = o.material; if (!m || !m.isShaderMaterial) return; if (m.uniforms.uFo) m.uniforms.uFo.value = ing;
+      if (!o.isPoints || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || punti.some(function (z) { return z.m === m; }) || !/gl_PointSize\s*=/.test(m.vertexShader)) return;
+      punti.push({ m: m, v: m.vertexShader }); m.vertexShader = m.vertexShader.replace(/gl_PointSize\s*=\s*([^;]+);/g, 'gl_PointSize = ($1)*' + ing.toFixed(4) + ';'); m.needsUpdate = true;
+    });
+    if (S._fili) S._fili.vivi.forEach(function (f) { f.material.uniforms.altezza.value = h * TH / H; });
     function tassello(x, y) {
       var rx = x / W, ry = 1 - (y + TH) / H, rz = TW / W, rw = TH / H; fondi.forEach(function (v) { v.set(rx, ry, rz, rw); }); cam.setViewOffset(W, H, x, y, TW, TH);
       if (Q) {
@@ -69,6 +80,7 @@
       ren.readRenderTargetPixels(out, 0, 0, TW, TH, B);
     }
     function rimetti() {
+      scarta.forEach(function (o) { o.frustumCulled = true; }); if (filoMio) g.BSIFili.togli(S); punti.forEach(function (z) { z.m.vertexShader = z.v; z.m.needsUpdate = true; }); S.sc.traverse(function (o) { if (o.material && o.material.uniforms && o.material.uniforms.uFo) o.material.uniforms.uFo.value = 1; });
       fondi.forEach(function (v) { v.set(0, 0, 0, 0); }); cam.clearViewOffset(); cam.aspect = asp; cam.updateProjectionMatrix(); delete ren.__pieno; if (Q) { Q.U.uRit.value.set(0, 0, 0, 0); Q.mFine.uniforms.rit.value.set(0, 0, 1, 1); Q.pose = 0; Q.banda = 0; } if (P) P.mFine.uniforms.rit.value.set(0, 0, 1, 1);
       ren.toneMapping = tm; ren.shadowMap.autoUpdate = sh; ren.autoClear = ac; ren.setRenderTarget(null); rts.forEach(function (x) { x.dispose(); }); copia.geometry.dispose(); copia.material.dispose(); ren.setPixelRatio(pr); ren.setSize(dimm.x, dimm.y, false); S._film = false; S.sporca = true; try { S.disegna(); } catch (e) { } S.avvia();
     }

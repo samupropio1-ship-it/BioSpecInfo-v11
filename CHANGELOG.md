@@ -16,6 +16,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Cristallo di silicio tre volte più leggero** (2,2 milioni → 0,7 milioni di triangoli): una sfera condivisa passava a tutte le copie la versione più fitta, e la scena perdeva luce e ombre.
 - **Punti tondi ovunque**: stelle e particelle senza figura propria non sono più quadratini.
 - **Sezioni di matematica** su fondo neutro.
+- **Foto giganti, due difetti corretti**: la rete cosmica usciva quasi vuota (la nuvola di punti veniva scartata tassello per tassello) e linee, stelle, asteroidi e reticoli restavano larghi un punto, quindi invisibili. Ora la foto contiene tutto ciò che si vede.
 - **Foto 32K** accanto alla 16K: 30 720 punti sul lato lungo, per stampe grandi e ingrandimenti. I pezzi già compressi si consegnano al browser man mano; se la 32K non riesce si prova la 16K, poi la 8K. Molte app di foto non aprono file così grandi.
 - **Hodgkin–Huxley** (Quantum Studio): il grafico parte già pieno con i primi 60 ms calcolati, anche sui dispositivi lenti.
 

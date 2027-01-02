@@ -38,6 +38,12 @@ function leggi(b) {
   { const r = await p.evaluate(async () => { const S = window.__S, P = ms => new Promise(r => setTimeout(r, ms)); [...S.box.querySelectorAll('.bsi3d-barra button')].find(b => b.textContent === '📷').click(); await P(100); const f = S.box.querySelector('.bsiFO'), B = [...f.querySelectorAll('button')]; const o = { n: B.length, alti: B.every(x => x.getBoundingClientRect().height >= 44), lato: BSIFoto16K.LATO }; let n = 0, fer = ''; try { await BSIFoto16K.scatta(S, { lato: 4096, ferma: () => ++n > 1 }); } catch (e) { fer = e.message; } o.fer = fer; o.film = S._film; B[B.length - 1].click(); await P(50); o.chiusa = !S.box.querySelector('.bsiFO'); return o; });
     vero('il tasto 📷 offre 8K, 16K (15 360 punti) e 32K, con tasti da 44 px, e si chiude', r.n === 4 && r.alti && r.lato === 15360 && r.chiusa, r); vero('la foto si può annullare a metà e la scena riparte', r.fer === 'fermata' && r.film === false, r); }
 
+  /* nuvole di punti, fili e reticoli: misurano in pixel e si muovono, due modi per sparire da una foto a tasselli */
+  for (const [s, che] of [['sastrooscura', 'rete cosmica, 262 144 punti'], ['sastrowh', 'reticolo del wormhole e stelle'], ['sastrobh', 'raggi di luce curvati']]) {
+    const r = await p.evaluate(async ([s]) => { const S = await __apri(s, { sastrooscura: 0, sastrowh: 2, sastrobh: 4 }[s]); S.fotogrammi = []; S.gira = false; await new Promise(r => setTimeout(r, 1500)); const pr = () => { let n = 0; S.sc.traverse(o => { if (o.frustumCulled) n++; }); return n; }, a = pr(), f = await BSIFoto16K.scatta(S, { lato: 2048, pose: 1 }); return { scarto: f.scarto, prima: a, dopo: pr(), fili: !!(S._fili && S._fili.g.visible && !(S._real && S._real.stato)) }; }, [s]);
+    vero(che + ' (' + s + '): nella foto c’è tutto (scarto medio ' + r.scarto.toFixed(1) + ' su 255)', r.scarto < 6, r.scarto); vero('   la scena torna com’era', r.prima === r.dopo && !r.fili, r);
+  }
+
   console.log('── La grafica tolta e ridata ──');
   for (const [s, i, che] of [['schiequil', 2, 'laboratorio'], ['smatgiochi', -1, 'cinema con riflessi'], ['smatmarkov', 0, 'quadro a pose']]) {
     const r = await p.evaluate(async ([s, i]) => { if (i < 0) i = BSIFisica.schede(s).findIndex(x => /^💎/.test(x.nome[0])); const P = ms => new Promise(r => setTimeout(r, ms)), S = await __apri(s, i), c = S.ren.domElement, G = 24; S.fotogrammi = S._quadro ? S.fotogrammi : []; await P(2500);

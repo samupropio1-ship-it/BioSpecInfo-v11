@@ -41,7 +41,7 @@
   var VQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
   /* i fondi di serie delle scene da laboratorio: lì va il fondale grigio. Chi sta al buio per una ragione (orbitali, spazio) tiene il suo */
-  var STUDIO = [0x17181a, 0x04070d, 0x03060d, 0x05070f, 0x05080f, 0x05090f, 0x04070f, 0x03060c, 0x020509];
+  var STUDIO = [0x17181a, 0x04070d, 0x03060d, 0x05070f, 0x05080f, 0x05090f, 0x04070f, 0x03060c, 0x020509, 0x03050b];
   var tc = null; function inStudio(S) { return !S.nelVuoto && STUDIO.indexOf(S.ren.getClearColor(tc || (tc = new S.T.Color())).getHex()) >= 0; }
   function Realismo(S) { this.S = S; this.n = 0; this.giro = 0; this.stato = null; this.eta = -1e9; }
   /* si applica solo se le luci sono le tre di serie */
@@ -98,7 +98,7 @@
   Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); this.piano.visible = this.luce.visible = !this.S.nelVuoto; this.fondo.visible = inStudio(this.S); /* chi ha scelto un fondo suo lo tiene */ };
   /** prima di ogni disegno: true se la scena è in luce vera */
   Realismo.prototype.prima = function () {
-    this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now();
+    this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now(); if (this.S.nelVuoto && !this.vuoto) { this.vuoto = true; if (this.S.ren.getClearColor(tc || (tc = new this.S.T.Color())).getHex() === 0x17181a) this.S.ren.setClearColor(0x020305, 1); /* nel vuoto il fondo è nero */ }
     /* si riguarda ogni secondo, e subito se è stato aggiunto o tolto qualcosa (una scena ferma non avrebbe un'altra occasione) */
     var q = quanti(this.S.radice); if (ok && (ora - this.eta > 900 || q !== this.quanti) && this.eta < 1e12) { this.eta = ora; this.quanti = q; ok = this.adatto() && this.esamina(); this.va = ok; } else ok = ok && this.va;
     if (!ok) { if (g.BSIFili) g.BSIFili.togli(this.S); this.spegni(); if (g.BSIMateria) g.BSIMateria.stato(this.S, false); return false; }
