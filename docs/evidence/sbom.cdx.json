@@ -3,7 +3,7 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-02T15:00:01.686Z",
+    "timestamp": "2027-01-02T19:06:21.309Z",
     "component": {
       "type": "application",
       "name": "BioSpecInfo",
@@ -20,7 +20,7 @@
     "properties": [
       {
         "name": "git.commit",
-        "value": "a955402e77e0b469aab414a4eb92497527066c0e"
+        "value": "4a1ec2f635959d3ed9f3e9429d7a7b1625257fd0"
       }
     ]
   },

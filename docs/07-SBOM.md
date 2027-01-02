@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v376` |
-| Commit | `a955402e77e0b469aab414a4eb92497527066c0e` |
-| Generato (UTC) | `2027-01-02T15:00:01.686Z` |
+| Commit | `4a1ec2f635959d3ed9f3e9429d7a7b1625257fd0` |
+| Generato (UTC) | `2027-01-02T19:06:21.309Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -240,7 +240,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corsi.js` | 30 kB | Riquadro Approfondimenti nelle sezioni, con voce, passi, quiz mescolati e 20 grafici vivi calcolati. Offline. |
 | `bsi-maestri-dati.js` | 597 kB | Lavori originali di fisici, chimici, matematici e astronomi: citazione verificata, commento originale it/en, formula e domanda numerica. |
 | `bsi-maestri.js` | 13 kB | Riquadro «I maestri» nelle sezioni e indice con ricerca. Offline; i collegamenti DOI aprono l'editore. |
-| `bsi-scoperte-a.js` | 75 kB | Scoperte simulate: motore comune e 22 esperimenti di fisica e astronomia, calcolati dal vivo. Offline. |
+| `bsi-scoperte-a.js` | 77 kB | Scoperte simulate: motore comune e 22 esperimenti di fisica e astronomia, calcolati dal vivo. Offline. |
 | `bsi-scoperte-b.js` | 67 kB | Scoperte simulate: 23 esperimenti di chimica, biochimica e matematica. Offline. |
 | `bsi-scoperte-testi.js` | 86 kB | Schede dei maestri: scoperta, teoria, formule, calcolo svolto; collegamenti alle simulazioni esistenti. |
 | `bsi-oltre-scene.js` | 48 kB | Oltre il visibile: gli otto esperimenti calcolati (n-cubo, n-palla, T-dualità, dimensione arrotolata, Born, Zenone, fiume di spazio, orizzonte di previsione). |
@@ -281,7 +281,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-teoria.js` | 63 kB | Sezioni in movimento: teoria, formule e calcolo svolto passo per passo, confrontato con il modello. Offline. |
 | `bsi-vive-3d.js` | 56 kB | Sezioni in movimento: le stesse simulazioni viste in 3D con luci da studio. Offline. |
 | `bsi-vive-maestri3d.js` | 28 kB | Sezioni in movimento: le scoperte dei maestri viste in 3D con luci da studio. Offline. |
-| `bsi-vive-maestri3d-b.js` | 26 kB | Scoperte dei maestri in 3D: fisica classica e dei quanti. Offline. |
+| `bsi-vive-maestri3d-b.js` | 27 kB | Scoperte dei maestri in 3D: fisica classica e dei quanti. Offline. |
 | `bsi-vive-maestri3d-c.js` | 29 kB | Scoperte dei maestri in 3D: chimica, materia e numeri. Offline. |
 | `bsi-vive-maestri3d-d.js` | 44 kB | Scoperte dei maestri in 3D: campi, nuclei e cielo. Offline. |
 | `bsi-vive-maestri3d-e.js` | 60 kB | Scoperte dei maestri in 3D: chimica fisica, vita e matematica. Offline. |
@@ -575,8 +575,8 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corsi.js` | `59618b267d923a9485e6c4a265864f0155e630fb7352e5989cafa1aa0f76e460` |
 | `bsi-maestri-dati.js` | `c5fd0e6e1be869c6e1cce6d5c3170e9bacfddc1170fca523af03c81814b71fef` |
 | `bsi-maestri.js` | `86b1e6bd545c87b02d096d528413162e17fd0833dcc5c9b26a65cbeb63635295` |
-| `bsi-scoperte-a.js` | `19ec13d147fb81081a5acb258e467bef8174822cf12f68a54726be10f164bf24` |
-| `bsi-scoperte-b.js` | `a5b04e7a3dd2287bb37dce0c13a572aa10f3cd9610865a5b119b87076e843284` |
+| `bsi-scoperte-a.js` | `e7fb1a6d0763eb74ea855621cb63d201fb82e061689b537df7ec747c2d506876` |
+| `bsi-scoperte-b.js` | `fcb2d5607aaf9f018f8bf06aee7cd9d2ff6d2ea067abc7a8e7411fc2ef7d3c07` |
 | `bsi-scoperte-testi.js` | `018a12d35490965a1a336ef8ca62ad853b1fc8de5d39629450ca946db57727f9` |
 | `bsi-oltre-scene.js` | `71b63773049f03fb51181dac8fe0d08a42c01d83f3953d6019e993b9df264b3b` |
 | `bsi-oltre-scene2.js` | `aa9619a4472f4e21c19aaf970f58993620ed545c88f0221a355c3acc2045c267` |
@@ -615,9 +615,9 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-b.js` | `4d176fa41d79bf4949920602e5b29a66bf400742396e3a9ef44445f6d7a429d4` |
 | `bsi-vive-teoria.js` | `3e140d75b2cd500e244b6c620e68a57e183fe243fb38c0851f36fe5927bd4f26` |
 | `bsi-vive-3d.js` | `61f4f80dfc3dc7450fedd5f9a032a8aa3ffbc737a7a2a79c5214c8f16c575b4b` |
-| `bsi-vive-maestri3d.js` | `72877a4dab728606611e694b338b3eee57b30bafc466f50dc54c196f6d350d91` |
-| `bsi-vive-maestri3d-b.js` | `7e4c25e23b48ff9e473e3a3bc0651cf577a05e2e643d0973e6a58e5d5d0a535d` |
-| `bsi-vive-maestri3d-c.js` | `7e0a47992221aa12ccc69a347b4d5b43e5007133c77a0e67e87118e87546f26f` |
+| `bsi-vive-maestri3d.js` | `cafc8992065553e547869fb4f7ab65738c52768dac7e1817b1fe46e75454a5a3` |
+| `bsi-vive-maestri3d-b.js` | `d3b777014d9fa5a9ed0aa90dafaadc9426234a15d437b8daa5d5ce6e39b94587` |
+| `bsi-vive-maestri3d-c.js` | `265c75ae0552f7b1769baff2fe3691d8eec3cfa3cc9ada6e35fe40ba80f8ac4d` |
 | `bsi-vive-maestri3d-d.js` | `ff654027fb9d7cd452ed92096562415b4354b6e5d7d6fe4b5d5b4607811d6186` |
 | `bsi-vive-maestri3d-e.js` | `fbfe8e8ff09fecfc6b27301b02cf417da20b86d9dfb23eadc662d9ac4d7af128` |
 | `bsi-regia.js` | `1ece93eff64d981987e17b13355c06059d260f7cac18789bbdb69a4febe85363` |
@@ -666,7 +666,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
 | `bsi-fonti-dati.js` | `d7d28206c8a52da6bd16e9b2a052b1ba1d9a567fc73ad4cc2b17e313486e4684` |
 | `bsi-vive.js` | `e9ef10918622b071f6d28298524bead16536eca7331636d9cc0797bd073cf1d6` |
-| `bsi-scoperte-e.js` | `2fe6e35803867376799c403aa7085d2ff2f23ca3bb67823b69f44fc4bede4397` |
+| `bsi-scoperte-e.js` | `14208ef10ffa7c23c838dcb364a008dbe35d1529e3fda0d152b9c962bf20665a` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
 | `bsi-scoperte.js` | `d09d2f9638436ad0516d633a9e15a88683a2e1cdc34ac1e725e02fd5ce9c4de0` |
 | `bsi-margine.js` | `26ade314bfcd1aadec30cc7940c37a20aa7bb5103419294d09b93ad5c44089ba` |
@@ -758,7 +758,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `2a5a87257343e7cc5009d18f9ef68483df982d07e46692c9c5a64c3202231aa9` |
+| `sw.js` | `822f7b75a69b4fe1952e06689a4b71a215ac69eda442e20c2e1cd12e72089dc5` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -818,4 +818,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2027-01-02T15:00:01.686Z._
+_Generato il 2027-01-02T19:06:21.309Z._
