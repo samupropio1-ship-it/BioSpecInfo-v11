@@ -7,7 +7,7 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v375] — in lavorazione
+## [bsi-v375] — 2027-01-02
 
 ### ⚡ Meno scatti sul telefono
 - Le scene si regolano da sole: mentre le muovi disegnano meno pixel, appena ti fermi tornano alla piena nitidezza. Sul telefono non si disegnano più pixel di quelli che lo schermo ha.

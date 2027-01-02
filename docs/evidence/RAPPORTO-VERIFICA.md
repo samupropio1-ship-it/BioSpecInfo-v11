@@ -29,7 +29,7 @@
 | Esecuzione | 167 banchi in 2 corsie parallele; i banchi sensibili ai tempi eseguiti da soli; ripetuti da soli dopo un fallimento in parallelo: nessuno |
 | Ramo | `claude/app-layout-synthesis-features-97UCN` |
 | Albero di lavoro pulito | sì (nessuna modifica non registrata) |
-| Versione applicazione | `bsi-v374` |
+| Versione applicazione | `bsi-v375` |
 | Node.js | `v22.24.0` |
 | Piattaforma | `linux x64` |
 | Chromium | `Google Chrome for Testing 159.0.8154.112` |
