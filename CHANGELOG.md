@@ -12,6 +12,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ### 🎨 Colori naturali, foto 32K
 - **Pigmenti**: una sola regola, nel punto comune da cui passano i materiali illuminati di three.js, nella pellicola finale delle scene a raggi e nelle molecole: i colori troppo accesi tornano alla saturazione e alla riflettanza delle cose vere. Le tinte convenzionali (poli dei magneti, segni degli orbitali, elementi) restano distinguibili. Muscoli e arterie più bruni, nubi elettroniche meno fluorescenti.
 - **Fondale da studio**: le scene da laboratorio non stanno più su un blu notte piatto ma davanti a un fondale grigio neutro con luce e ombra, che non tinge i colori. Spazio e orbitali al buio tengono il nero.
+- **Luce da studio anche alle scene di sole linee e frecce** (vettori, assi, campi) e a quelle la cui forma cambia nel tempo: prima restavano piatte.
 - **Foto 32K** accanto alla 16K: 30 720 punti sul lato lungo, per stampe grandi e ingrandimenti. I pezzi già compressi si consegnano al browser man mano; se la 32K non riesce si prova la 16K, poi la 8K. Molte app di foto non aprono file così grandi.
 - **Hodgkin–Huxley** (Quantum Studio): il grafico parte già pieno con i primi 60 ms calcolati, anche sui dispositivi lenti.
 

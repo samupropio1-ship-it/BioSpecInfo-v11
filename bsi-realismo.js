@@ -42,6 +42,7 @@
 
   /* i fondi di serie delle scene da laboratorio: lì va il fondale grigio. Chi sta al buio per una ragione (orbitali, spazio) tiene il suo */
   var STUDIO = [0x17181a, 0x04070d, 0x03060d, 0x05070f, 0x05080f, 0x05090f, 0x04070f, 0x03060c, 0x020509];
+  var tc = null; function inStudio(S) { return !S.nelVuoto && STUDIO.indexOf(S.ren.getClearColor(tc || (tc = new S.T.Color())).getHex()) >= 0; }
   function Realismo(S) { this.S = S; this.n = 0; this.giro = 0; this.stato = null; this.eta = -1e9; }
   /* si applica solo se le luci sono le tre di serie */
   Realismo.prototype.adatto = function () {
@@ -52,14 +53,16 @@
   };
   /* chi fa ombra: superfici piene; la scatola che le contiene */
   Realismo.prototype.esamina = function () {
-    var S = this.S, T = S.T, B = new T.Box3(), b = new T.Box3(), c = new T.Vector3(), M = new T.Matrix4(), solidi = 0, illuminati = 0; speso = 0; S.radice.updateMatrixWorld(true);
+    var S = this.S, T = S.T, B = new T.Box3(), b = new T.Box3(), c = new T.Vector3(), M = new T.Matrix4(), solidi = 0, illuminati = 0, Bl = new T.Box3(), fili = 0, punte = 0; speso = 0; S.radice.updateMatrixWorld(true);
     S.radice.traverseVisible(function (o) {
+      /* v376: anche una scena di sole linee e frecce (vettori, assi, campi) merita lo studio: bsi-fili.js le fa solide */
+      if (o.isLine && o.geometry && o.geometry.attributes.position) { var ql = o.geometry, vl = ql.attributes.position.version; if (!ql.boundingBox || ql.__bbv !== vl) { ql.computeBoundingBox(); ql.__bbv = vl; } b.copy(ql.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) { Bl.union(b); fili++; } return; }
       if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m) return;
       var lit = m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial, pieno = lit && m.depthWrite && m.blending === T.NormalBlending && !m.wireframe && (!m.transparent || m.opacity > 0.8);
-      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && !m.isMeshLambertMaterial && (pieno || m.opacity > 0.5); /* i materiali Lambert applicherebbero l'ombra anche alle luci che non la fanno: resterebbero neri */ if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : g.BSIMateria ? 0.3 : 0.5; if (pieno && o.geometry.type === 'SphereGeometry' && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!lit) return; if (g.BSIMateria) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (x) { g.BSIMateria.vesti(S, o, x); }); illuminati++; if (pieno) solidi++;
-      var q = o.geometry = liscia(T, o); if (!q.boundingBox) q.computeBoundingBox(); if (o.isInstancedMesh) { for (var i = 0; i < o.count; i += Math.max(1, o.count >> 7)) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); b.copy(q.boundingBox).applyMatrix4(M); if (isFinite(b.min.x + b.max.x)) B.union(b); } } else { b.copy(q.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) B.union(b); }
+      if (o.userData.ombra === false) pieno = false; o.castShadow = pieno; o.receiveShadow = lit && !m.isMeshLambertMaterial && (pieno || m.opacity > 0.5); /* i materiali Lambert applicherebbero l'ombra anche alle luci che non la fanno: resterebbero neri */ if (m.isMeshStandardMaterial && m.__env == null) { m.__env = 1; if (m.envMapIntensity === 1) m.envMapIntensity = m.metalness > 0.5 ? 1.35 : g.BSIMateria ? 0.3 : 0.5; if (pieno && o.geometry.type === 'SphereGeometry' && m.roughness > 0.24 && m.roughness < 0.6 && !m.map) m.roughness = 0.24; } if (!lit) return; if (g.BSIMateria) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (x) { g.BSIMateria.vesti(S, o, x); }); illuminati++; if (pieno) solidi++; if (o.parent && o.parent.__sol) { punte++; o.castShadow = false; } /* la punta di una freccia: l'asta non fa ombra, da sola la punta lascerebbe una macchia */
+      var q = o.geometry = liscia(T, o), ve = q.attributes.position.version; if (!q.boundingBox || q.__bbv !== ve) { q.computeBoundingBox(); q.__bbv = ve; } /* una forma che si muove cambia anche la sua scatola */ if (o.isInstancedMesh) { for (var i = 0; i < o.count; i += Math.max(1, o.count >> 7)) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); b.copy(q.boundingBox).applyMatrix4(M); if (isFinite(b.min.x + b.max.x)) B.union(b); } } else { b.copy(q.boundingBox).applyMatrix4(o.matrixWorld); if (isFinite(b.min.x + b.max.x)) B.union(b); }
     });
-    if (!illuminati || B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
+    if (illuminati === punte && fili && inStudio(S)) B = Bl; else if (!illuminati) return false; if (B.isEmpty()) return false; B.getCenter(c); var r = B.getSize(new T.Vector3()).length() / 2; if (!(r > 1e-6) || r > 1e4) return false; this.c = c; this.r = r; this.z = B.min.z; return true;
   };
   /* sfere con pochi spicchi: da vicino si vedono gli angoli. Si rifanno più fitte, finché il conto dei triangoli lo permette */
   var speso = 0;
@@ -92,7 +95,7 @@
   Realismo.prototype.libera = function () { var a = this; ['p', 'a', 'b'].forEach(function (k) { if (a[k]) { a[k].dispose(); a[k] = null; } }); };
   function punta(l, c, r, x, y, z, k) { var m = Math.hypot(x, y, z), d = r * 3; l.position.set(c.x + x / m * d, c.y + y / m * d, c.z + z / m * d); l.target.position.copy(c); l.target.updateMatrixWorld(); var o = l.shadow.camera, R = r * k; if (o.right !== R) { o.left = o.bottom = -R; o.right = o.top = R; o.near = r * 0.5; o.far = r * 7; o.updateProjectionMatrix(); } }
   function quanti(o) { var n = 1, C = o.children; for (var i = 0; i < C.length; i++) n += C[i].children.length ? quanti(C[i]) : 1; return n; }
-  Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); this.piano.visible = this.luce.visible = !this.S.nelVuoto; this.fondo.visible = !this.S.nelVuoto && STUDIO.indexOf(this.S.ren.getClearColor(this.tc || (this.tc = new this.S.T.Color())).getHex()) >= 0; /* chi ha scelto un fondo suo lo tiene */ };
+  Realismo.prototype.studioLuci = function () { var l = this.S.luci; punta(l.d1, this.c, this.r, 4, 6, 8, 1.25); this.piano.position.set(this.c.x, this.c.y, this.z - this.r * 0.02); this.piano.scale.set(this.r * 7, this.r * 7, 1); this.luce.position.copy(this.piano.position); this.luce.position.z -= this.r * 0.004; this.luce.scale.copy(this.piano.scale); this.piano.visible = this.luce.visible = !this.S.nelVuoto; this.fondo.visible = inStudio(this.S); /* chi ha scelto un fondo suo lo tiene */ };
   /** prima di ogni disegno: true se la scena è in luce vera */
   Realismo.prototype.prima = function () {
     this.n = 0; this.giro++; var ok = acceso(), ora = g.performance.now();
