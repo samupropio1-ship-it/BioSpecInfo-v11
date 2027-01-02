@@ -123,7 +123,7 @@
   }
 
   /* ═══ 2. LA LENTE ══════════════════════════════════════════════════════ */
-  var VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+  var VERT = 'varying vec2 vUv; uniform vec4 uRit; void main(){ vUv = uRit.z > 0. ? uRit.xy + uv*uRit.zw : uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   var FRAG = [
     'precision highp float; varying vec2 vUv;',
     'uniform int tipo; uniform float te, q, ang, ks, rs, gam, phig, fov, tempo, kappaOn, luceOn, rSorg, ellS; uniform vec2 sorg;',
@@ -224,7 +224,7 @@
       ren.domElement.setAttribute('role', 'img'); ren.domElement.setAttribute('aria-label', t('Lente gravitazionale calcolata pixel per pixel', 'Gravitational lens computed pixel by pixel'));
       box.appendChild(ren.domElement); box.appendChild(sovra);
       sc = new T.Scene(); cam = new T.Camera();
-      mat = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { tipo: { value: 2 }, te: { value: 1 }, q: { value: 1 }, ang: { value: 0 }, ks: { value: 0.6 }, rs: { value: 1.5 }, gam: { value: 0 }, phig: { value: 0 }, fov: { value: FOV }, tempo: { value: 0 }, kappaOn: { value: 0 }, luceOn: { value: 1 }, rSorg: { value: 0.28 }, ellS: { value: 0.7 }, sorg: { value: new T.Vector2(0, 0) } } });
+      mat = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { uRit: { value: new T.Vector4(0, 0, 0, 0) }, tipo: { value: 2 }, te: { value: 1 }, q: { value: 1 }, ang: { value: 0 }, ks: { value: 0.6 }, rs: { value: 1.5 }, gam: { value: 0 }, phig: { value: 0 }, fov: { value: FOV }, tempo: { value: 0 }, kappaOn: { value: 0 }, luceOn: { value: 1 }, rSorg: { value: 0.28 }, ellS: { value: 0.7 }, sorg: { value: new T.Vector2(0, 0) } } });
       sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
       ridisegna(); F.alRidimensiona(ridisegna); if (corre) globale.requestAnimationFrame(giro);
     }).catch(function (e) { box.appendChild(F.el('div', { 'class': 'bsiFX-nota', testo: '⚠ ' + e.message })); ridisegna(); });

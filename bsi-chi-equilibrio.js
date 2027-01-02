@@ -202,14 +202,14 @@
   }
   var MAXP = 1400;
   function schedaScatola3D(pan) {
-    var st = { r: 'isomero', pausa: MENO_MOTO }, Rx, T, K, G, Om0, k, ultimo = 0, cb = {}, part = null, info, bott = F.el('div', { style: 'display:flex;flex-wrap:wrap;gap:4px' }), seme = 1;
+    var st = { r: 'n2o4', pausa: MENO_MOTO }, Rx, T, K, G, Om0, k, ultimo = 0, cb = {}, part = null, info, bott = F.el('div', { style: 'display:flex;flex-wrap:wrap;gap:4px' }), seme = 1;
     var tutte = { isomero: ISOMERO }; Object.keys(REAZIONI).forEach(function (q) { tutte[q] = REAZIONI[q]; });
     F.scelta(pan, ['Reazione', 'Reaction'], Object.keys(tutte).map(function (q) { return [q, tutte[q].nome]; }), st.r, function (v) { st.r = v; nuova(); });
     pan.appendChild(bott);
     var bp = F.bottone(pan, st.pausa ? ['▶ Avvia', '▶ Play'] : ['⏸ Pausa', '⏸ Pause'], function () { st.pausa = !st.pausa; bp.textContent = F.tt(st.pausa ? ['▶ Avvia', '▶ Play'] : ['⏸ Pausa', '⏸ Pause']); if (cb.sveglia) cb.sveglia(); });
     info = nota(pan); var spiega = nota(pan);
-    spiega.innerHTML = t('Ogni sfera è una molecola (i colori come nel grafico della prima scheda). Le reazioni avvengono una alla volta con l’algoritmo di Gillespie: in ogni istante la probabilità di una reazione diretta o inversa è proporzionale ai prodotti dei numeri di molecole (legge di azione di massa), e il rapporto fra le due costanti di velocità è la K teorica alla temperatura scelta. All’equilibrio le reazioni non si fermano: in avanti e all’indietro succedono con la stessa frequenza, e i numeri oscillano attorno al valore medio. La K misurata viene dalle concentrazioni medie nel tempo; le fluttuazioni relative calano come 1/√N. Disturba il sistema e guarda come si riassesta (Le Chatelier).',
-      'Each sphere is a molecule (colours as in the first tab’s chart). Reactions happen one at a time with the Gillespie algorithm: at every instant the probability of a forward or reverse reaction is proportional to the products of molecule numbers (mass action), and the ratio of the two rate constants is the theoretical K at the chosen temperature. At equilibrium reactions do not stop: forward and backward happen equally often, and the numbers fluctuate around the mean. The measured K comes from time-averaged concentrations; relative fluctuations shrink as 1/√N. Disturb the system and watch it settle again (Le Chatelier).');
+    spiega.innerHTML = t('Ogni corpo è una molecola con la sua forma vera: idrogeno bianco, carbonio scuro, azoto blu, ossigeno rosso, iodio viola (per A ⇌ B, che è un esempio astratto, restano due sfere). Sono ingrandite rispetto alle distanze. A pari temperatura le leggere corrono di più, come 1/√M, e la cella si colora come il gas: bruna con NO₂, viola con I₂ (tinta indicativa). Le reazioni avvengono una alla volta con l’algoritmo di Gillespie: in ogni istante la probabilità di una reazione diretta o inversa è proporzionale ai prodotti dei numeri di molecole (legge di azione di massa), e il rapporto fra le due costanti di velocità è la K teorica alla temperatura scelta. All’equilibrio le reazioni non si fermano: in avanti e all’indietro succedono con la stessa frequenza, e i numeri oscillano attorno al valore medio. La K misurata viene dalle concentrazioni medie nel tempo; le fluttuazioni relative calano come 1/√N. Disturba il sistema e guarda come si riassesta (Le Chatelier).',
+      'Each body is a molecule with its true shape: hydrogen white, carbon dark, nitrogen blue, oxygen red, iodine purple (A ⇌ B is an abstract example, so two spheres remain). They are enlarged relative to the distances. At the same temperature light molecules run faster, as 1/√M, and the cell takes the gas colour: brown with NO₂, violet with I₂ (indicative tint). Reactions happen one at a time with the Gillespie algorithm: at every instant the probability of a forward or reverse reaction is proportional to the products of molecule numbers (mass action), and the ratio of the two rate constants is the theoretical K at the chosen temperature. At equilibrium reactions do not stop: forward and backward happen equally often, and the numbers fluctuate around the mean. The measured K comes from time-averaged concentrations; relative fluctuations shrink as 1/√N. Disturb the system and watch it settle again (Le Chatelier).');
     function disturbo() { G.somme = null; ultimo = G.t; testo(); }
     function nuova() {
       Rx = tutte[st.r]; T = Rx.T; K = costante(Rx, T).K;
@@ -239,19 +239,27 @@
       nome: ['Equilibrio molecola per molecola in una scatola 3D', 'Equilibrium molecule by molecule in a 3D box'],
       tre: function (S, T3, L3) {
         var TH = T3, mesh = null, M4 = new TH.Matrix4(), col = new TH.Color(), x = new Float32Array(3 * MAXP), v = new Float32Array(3 * MAXP), sp = new Int8Array(MAXP), n = 0, Lw = 6.4, scatola = null;
+        /* (v376) le molecole vere, una forma per specie, ciascuna con il suo verso e il suo giro; A e B restano sfere */
+        var GV = globale.BSIGasVero, forme = null, or = new Float32Array(4 * MAXP), w = new Float32Array(3 * MAXP), Q1 = new TH.Quaternion(), Q2 = new TH.Quaternion(), V1 = new TH.Vector3(), UNO = new TH.Vector3(1, 1, 1), nS = [];
+        function gauss() { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.2831853 * rnd()); }
         var q = 99 >>> 0, rnd = function () { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; };
         var CC = COLORI.map(function (h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; });
-        function nasce(s, p) { if (n >= MAXP) return; for (var c = 0; c < 3; c++) { x[3 * n + c] = p ? p[c] + (rnd() - 0.5) * 0.3 : (rnd() - 0.5) * Lw; v[3 * n + c] = (rnd() - 0.5) * 2.4; } sp[n] = s; n++; }
-        function muore(s) { var cand = []; for (var i = 0; i < n; i++) if (sp[i] === s) cand.push(i); if (!cand.length) return null; var i2 = cand[Math.floor(rnd() * cand.length)], p = [x[3 * i2], x[3 * i2 + 1], x[3 * i2 + 2]]; n--; for (var c = 0; c < 3; c++) { x[3 * i2 + c] = x[3 * n + c]; v[3 * i2 + c] = v[3 * n + c]; } sp[i2] = sp[n]; return p; }
+        function nasce(s, p) { if (n >= MAXP) return; for (var c = 0; c < 3; c++) { x[3 * n + c] = p ? p[c] + (rnd() - 0.5) * 0.3 : (rnd() - 0.5) * Lw; v[3 * n + c] = (rnd() - 0.5) * 2.4; }
+          if (forme) { /* Maxwell: a pari temperatura chi pesa meno corre di più, come 1/√M */ var M = GV.massa(Rx.sp[s]), vt = 0.20 * Math.sqrt(T / M), m = 0; for (c = 0; c < 3; c++) { v[3 * n + c] = vt * gauss(); w[3 * n + c] = vt * 2.2 * gauss(); } for (c = 0; c < 4; c++) { or[4 * n + c] = gauss(); m += or[4 * n + c] * or[4 * n + c]; } m = Math.sqrt(m) || 1; for (c = 0; c < 4; c++) or[4 * n + c] /= m; }
+          sp[n] = s; n++; }
+        function muore(s) { var cand = []; for (var i = 0; i < n; i++) if (sp[i] === s) cand.push(i); if (!cand.length) return null; var i2 = cand[Math.floor(rnd() * cand.length)], p = [x[3 * i2], x[3 * i2 + 1], x[3 * i2 + 2]]; n--; for (var c = 0; c < 3; c++) { x[3 * i2 + c] = x[3 * n + c]; v[3 * i2 + c] = v[3 * n + c]; w[3 * i2 + c] = w[3 * n + c]; } for (c = 0; c < 4; c++) or[4 * i2 + c] = or[4 * n + c]; sp[i2] = sp[n]; return p; }
         cb.sveglia = function () { S.avvia(); };
         cb.nuova = function () {
-          n = 0; Lw = 6.4; G.N.forEach(function (N, s) { for (var i = 0; i < N; i++) nasce(s); }); cb.volume(); G.eventi = [];
-          if (!mesh) { mesh = new TH.InstancedMesh(new TH.SphereGeometry(0.13, 12, 8), new TH.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 }), MAXP); mesh.instanceMatrix.setUsage(TH.DynamicDrawUsage); for (var i = 0; i < MAXP; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1)); /* il colore per istanza prima del primo disegno */ S.aggiungi(mesh); }
+          if (forme) { forme.forEach(function (m) { S.radice.remove(m); m.geometry.dispose(); m.material.dispose(); }); forme = null; }
+          if (GV && Rx.sp.every(function (s) { return GV.MOL[s]; })) { forme = Rx.sp.map(function (s) { var m = new TH.InstancedMesh(GV.geometria(TH, s, 0.105), GV.materia(TH), MAXP); m.instanceMatrix.setUsage(TH.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; S.aggiungi(m); return m; }); }
+          S.didascalia.textContent = Rx.nome; n = 0; Lw = 6.4; G.N.forEach(function (N, s) { for (var i = 0; i < N; i++) nasce(s); }); cb.volume(); G.eventi = [];
+          if (!mesh) { mesh = new TH.InstancedMesh(new TH.SphereGeometry(0.15, 28, 18), new TH.MeshPhysicalMaterial({ roughness: 0.3, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.14 }), MAXP); mesh.instanceMatrix.setUsage(TH.DynamicDrawUsage); for (var i = 0; i < MAXP; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1)); /* il colore per istanza prima del primo disegno */ S.aggiungi(mesh); }
           disegna();
         };
         cb.aggiungi = function (s, m) { for (var i = 0; i < m; i++) nasce(s); };
         cb.volume = function () {
           var Ln = 6.4 * Math.pow(G.Om / Om0, 1 / 3), f = Ln / Lw; for (var i = 0; i < 3 * n; i++) x[i] *= f; Lw = Ln;
+          if (GV) { if (!scatola) { scatola = GV.cella(TH); S.aggiungi(scatola); } scatola.scale.setScalar(Lw); return; }
           if (scatola) { S.radice.remove(scatola); scatola.geometry.dispose(); scatola.material.dispose(); }
           scatola = new TH.LineSegments(new TH.EdgesGeometry(new TH.BoxGeometry(Lw, Lw, Lw)), new TH.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.5 })); S.aggiungi(scatola);
         };
@@ -264,6 +272,13 @@
           nuovi.forEach(function (s) { nasce(s, cen); });
         }
         function disegna() {
+          if (scatola && scatola.gas) { var tinto = -1; if (forme) Rx.sp.forEach(function (s, j) { if (GV.GAS[s]) tinto = j; }); scatola.gas(tinto < 0 ? 0 : GV.GAS[Rx.sp[tinto]], tinto < 0 ? 0 : 0.30 * G.N[tinto] / 240 * Math.pow(6.4 / Lw, 3)); }
+          if (mesh) mesh.visible = !forme;
+          if (forme) {
+            for (var j = 0; j < forme.length; j++) nS[j] = 0;
+            for (i = 0; i < n; i++) { Q1.set(or[4 * i], or[4 * i + 1], or[4 * i + 2], or[4 * i + 3]); M4.compose(V1.set(x[3 * i], x[3 * i + 1], x[3 * i + 2]), Q1, UNO); forme[sp[i]].setMatrixAt(nS[sp[i]]++, M4); }
+            forme.forEach(function (m, j) { m.count = nS[j]; m.visible = nS[j] > 0; m.instanceMatrix.needsUpdate = true; }); return;
+          }
           for (var i = 0; i < n; i++) { M4.makeTranslation(x[3 * i], x[3 * i + 1], x[3 * i + 2]); mesh.setMatrixAt(i, M4); var c = CC[sp[i]]; mesh.setColorAt(i, col.setRGB(c[0], c[1], c[2])); }
           mesh.count = n; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
         }
@@ -274,14 +289,15 @@
           avanzaSSA(G, dt);
           if (!G.somme && G.t - ultimo > 4) iniziaMedia(G);
           while (G.eventi.length) reagisci(G.eventi.shift());
-          var h = Lw / 2 - 0.13;
+          var h = Lw / 2 - (forme ? 0.3 : 0.15);
           for (var i = 0; i < 3 * n; i++) { x[i] += v[i] * dt; if (x[i] > h) { x[i] = 2 * h - x[i]; v[i] = -v[i]; } else if (x[i] < -h) { x[i] = -2 * h - x[i]; v[i] = -v[i]; } }
+          if (forme) for (i = 0; i < n; i++) { /* rotazione libera, a velocità angolare costante */ var wx = w[3 * i], wy = w[3 * i + 1], wz = w[3 * i + 2], wl = Math.hypot(wx, wy, wz); if (wl < 1e-6) continue; Q2.setFromAxisAngle(V1.set(wx / wl, wy / wl, wz / wl), wl * dt); Q1.set(or[4 * i], or[4 * i + 1], or[4 * i + 2], or[4 * i + 3]).premultiply(Q2).normalize(); or[4 * i] = Q1.x; or[4 * i + 1] = Q1.y; or[4 * i + 2] = Q1.z; or[4 * i + 3] = Q1.w; }
           disegna();
           tt += dt; if (tt > 0.25) { tt = 0; testo(); }
           S.didascalia.textContent = Rx.nome + ' · ' + Rx.sp.map(function (s, j) { return s + ' ' + G.N[j]; }).join(' · ');
           return true;
         });
-        S.inquadra(14, 0.6, 1.15);
+        S.inquadra(16, 0.6, 1.2);
       }
     };
   }

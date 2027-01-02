@@ -319,7 +319,7 @@
   function telo(destra, rapp) { var cv = F.tela(destra, rapp || 0.5); cv.style.marginTop = '10px'; return cv; }
 
   /* ═══ 1. Il buco nero visto da vicino (tracciamento dei raggi) ═════════════ */
-  var VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+  var VERT = 'varying vec2 vUv; uniform vec4 uRit; void main(){ vUv = uRit.z > 0. ? uRit.xy + uv*uRit.zw : uv; gl_Position = vec4(position.xy, 0., 1.); }';
   var FRAG = [
     'uniform vec3 uPos; uniform vec3 uAvanti; uniform vec3 uDestra; uniform vec3 uSu;',
     'uniform float uTan; uniform float uAsp; uniform float uTempo; uniform float uRin; uniform float uRout;',
@@ -454,7 +454,7 @@
         S.ren.debug.checkShaderErrors = false;
         var mat = new T.ShaderMaterial({
           vertexShader: VERT, fragmentShader: FRAG, defines: { PASSI: QUALITA[st.q].passi }, depthTest: false, depthWrite: false,
-          uniforms: { uPos: { value: new T.Vector3() }, uAvanti: { value: new T.Vector3() }, uDestra: { value: new T.Vector3() }, uSu: { value: new T.Vector3() },
+          uniforms: { uRit: { value: new T.Vector4(0, 0, 0, 0) }, uPos: { value: new T.Vector3() }, uAvanti: { value: new T.Vector3() }, uDestra: { value: new T.Vector3() }, uSu: { value: new T.Vector3() },
             uTan: { value: Math.tan(21 * Math.PI / 180) }, uAsp: { value: 1.5 }, uTempo: { value: 0 }, uRin: { value: 6 }, uRout: { value: st.rout },
             uDoppler: { value: 1 }, uRosso: { value: 1 }, uDisco: { value: 1 }, uGriglia: { value: 0 }, uTnorm: { value: TNORM }, uTdisco: { value: st.Td } }
         });

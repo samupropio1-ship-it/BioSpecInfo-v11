@@ -32,7 +32,7 @@
   /* ── quali scene si possono fare a tasselli: non quelle che disegnano su tutta la tela con un conto proprio ── */
   function adatta(S) {
     if (!g.CompressionStream || S.cam.view && S.cam.view.enabled || S._film || S.ren.__perso || S.ren.__dorme) return false; if (S._quadro) return !S._quadro.o.punti;
-    var ok = true; S.sc.traverseVisible(function (o) { var m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(function (x) { if (x.isShaderMaterial && /gl_Position\s*=\s*vec4\(\s*(position|uv)/.test(x.vertexShader)) ok = false; }); }); return ok;
+    var ok = true; S.sc.traverseVisible(function (o) { var m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(function (x) { if (x.isShaderMaterial && /gl_Position\s*=\s*vec4\(\s*(position|uv)/.test(x.vertexShader) && !(x.uniforms.uRit && /uRit/.test(x.vertexShader))) ok = false; }); }); return ok;
   }
   function riposo() { return new Promise(function (r) { setTimeout(r, 0); }); }
 
@@ -51,8 +51,10 @@
     var tm = ren.toneMapping, sh = ren.shadowMap.autoUpdate, ac = ren.autoClear, B = new Uint8Array(TW * TH * 4);
     /* il renderer deve credere di disegnare l'immagine intera (da lì prende la misura dei punti), senza però allargare la tela */
     function credi(v) { ['width', 'height'].forEach(function (n) { Object.defineProperty(c, n, { configurable: true, get: function () { return 1; }, set: function () { } }); }); try { ren.setPixelRatio(v); } finally { delete c.width; delete c.height; } }
+    /* gli sfondi che coprono tutta l'immagine devono sapere quale tassello si sta disegnando */
+    var fondi = []; S.sc.traverse(function (o) { var m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(function (q) { if (q.uniforms && q.uniforms.uRit && q.uniforms.uRit.value && fondi.indexOf(q.uniforms.uRit.value) < 0) fondi.push(q.uniforms.uRit.value); }); });
     function tassello(x, y) {
-      var rx = x / W, ry = 1 - (y + TH) / H, rz = TW / W, rw = TH / H; cam.setViewOffset(W, H, x, y, TW, TH);
+      var rx = x / W, ry = 1 - (y + TH) / H, rz = TW / W, rw = TH / H; fondi.forEach(function (v) { v.set(rx, ry, rz, rw); }); cam.setViewOffset(W, H, x, y, TW, TH);
       if (Q) {
         var U = Q.U, M = Q.mSomma.uniforms, E = Q.mFine.uniforms, n; ren.toneMapping = T.NoToneMapping; U.uRit.value.set(rx, ry, rz, rw);
         for (n = 1; n <= pose; n++) { U.uSeme.value = (n * 0.61803) % 1; U.uJit.value.set(((n * 0.7548777) % 1 - 0.5) / W, ((n * 0.5698403) % 1 - 0.5) / H); Q.passa(Q.mat, sc[0]); M.a.value = sc[1].texture; M.b.value = sc[0].texture; M.k.value = 1 / n; Q.passa(Q.mSomma, sc[2]); var z = sc[1]; sc[1] = sc[2]; sc[2] = z; }
@@ -65,7 +67,7 @@
       ren.readRenderTargetPixels(out, 0, 0, TW, TH, B);
     }
     function rimetti() {
-      cam.clearViewOffset(); cam.aspect = asp; cam.updateProjectionMatrix(); delete ren.__pieno; if (Q) { Q.U.uRit.value.set(0, 0, 0, 0); Q.mFine.uniforms.rit.value.set(0, 0, 1, 1); Q.pose = 0; Q.banda = 0; } if (P) P.mFine.uniforms.rit.value.set(0, 0, 1, 1);
+      fondi.forEach(function (v) { v.set(0, 0, 0, 0); }); cam.clearViewOffset(); cam.aspect = asp; cam.updateProjectionMatrix(); delete ren.__pieno; if (Q) { Q.U.uRit.value.set(0, 0, 0, 0); Q.mFine.uniforms.rit.value.set(0, 0, 1, 1); Q.pose = 0; Q.banda = 0; } if (P) P.mFine.uniforms.rit.value.set(0, 0, 1, 1);
       ren.toneMapping = tm; ren.shadowMap.autoUpdate = sh; ren.autoClear = ac; ren.setRenderTarget(null); rts.forEach(function (x) { x.dispose(); }); copia.geometry.dispose(); copia.material.dispose(); ren.setPixelRatio(pr); ren.setSize(dimm.x, dimm.y, false); S._film = false; S.sporca = true; try { S.disegna(); } catch (e) { } S.avvia();
     }
     var y = 0, riga = new Uint8Array((W * 3 + 1) * TH), L = W * 3 + 1;
