@@ -98,7 +98,7 @@
 
   /* ═══ 1. cariche nel piano ══════════════════════════════════════════════ */
   function schedaCariche(div) {
-    var G = griglia(div), Q = [{ q: 1, x: -1.2, y: 0 }, { q: -1, x: 1.2, y: 0 }], info = nota(G.pan), prova = { x: -0.5, y: 1.2, vx: 0, vy: 0 }, sfondo = null;
+    var G = griglia(div), Q = [{ q: 1, x: -1.2, y: 0 }, { q: -1, x: 1.2, y: 0 }], info = nota(G.pan), prova = { x: -0.5, y: 1.2, vx: 0, vy: 0 }, sfondo = null, vivo = {};
     F.scelta(G.pan, ['Configurazione', 'Configuration'], [['dip', t('dipolo', 'dipole')], ['ug', t('due cariche uguali', 'two equal charges')], ['tre', t('tre cariche', 'three charges')], ['quad', t('quadrupolo', 'quadrupole')]], 'dip', function (v) {
       Q = v === 'dip' ? [{ q: 1, x: -1.2, y: 0 }, { q: -1, x: 1.2, y: 0 }] : v === 'ug' ? [{ q: 1, x: -1.2, y: 0 }, { q: 1, x: 1.2, y: 0 }] : v === 'tre' ? [{ q: 2, x: 0, y: 0.8 }, { q: -1, x: -1.2, y: -0.6 }, { q: -1, x: 1.2, y: -0.6 }] : [{ q: 1, x: -1, y: -1 }, { q: -1, x: 1, y: -1 }, { q: 1, x: 1, y: 1 }, { q: -1, x: -1, y: 1 }];
       sfondo = null; prova = { x: -0.5, y: 1.2, vx: 0, vy: 0 }; ctl.sveglia();
@@ -106,6 +106,17 @@
     F.bottone(G.pan, ['Rilascia la carica di prova', 'Release the test charge'], function () { prova = { x: -0.5, y: 1.2, vx: 0, vy: 0 }; ctl.sveglia(); });
     G.pan.appendChild(info);
     info.innerHTML = t('Trascina le cariche con il dito o il mouse. Colori: potenziale (rosso positivo, azzurro negativo); linee chiare: equipotenziali; linee gialle: campo, sempre perpendicolari alle equipotenziali. La carica di prova (bianca, positiva) viene spinta dal campo e lascia la sua traiettoria.', 'Drag the charges with a finger or the mouse. Colours: potential (red positive, blue negative); light lines: equipotentials; yellow lines: field, always perpendicular to the equipotentials. The (white, positive) test charge is pushed by the field and leaves its trajectory.');
+    nota(G.pan).innerHTML = '<i>' + t('In alto lo stesso potenziale come paesaggio: le cariche positive sono cime, le negative pozzi, e la carica di prova scivola in discesa. La quota è l’arcotangente di V, perché vicino a una carica puntiforme V cresce senza limite: le pendenze sono quindi compresse, e la pallina si muove secondo il campo vero, non secondo la gravità su questa superficie. Le righe chiare sono le stesse equipotenziali del piano qui sotto; le cariche si trascinano lì.', 'Above, the same potential as a landscape: positive charges are peaks, negative ones are pits, and the test charge slides downhill. Height is the arctangent of V, because close to a point charge V grows without limit: slopes are therefore compressed, and the ball moves according to the true field, not to gravity on this surface. The light lines are the same equipotentials as in the plane below; drag the charges there.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.62, function (S, T) {
+      var CH = [0, 1, 2, 3].map(function () { return new T.Vector4(0, 0, 0, 0); }), prec = '', K = 1.25, P = globale.BSICinema.banco(S, T, 'paesaggio', function () { var m = prec !== chiave(); if (m) posa(); return m; }, { uCh: { value: CH } });
+      function inPiano() { return Math.abs(prova.x) < 2.95 && Math.abs(prova.y) < 2.1; }
+      function chiave() { return Q.map(function (c) { return c.q + ',' + c.x + ',' + c.y; }).join() + (inPiano() ? prova.x + ',' + prova.y : 'fuori'); }
+      function posa() {
+        prec = chiave(); CH.forEach(function (v, i) { var c = Q[i]; if (c) v.set(Math.max(-3, Math.min(3, c.x)) * K, Math.max(-2.16, Math.min(2.16, c.y)) * K, c.q, 0); else v.set(0, 0, 0, 0); });
+        var V = potenziale(Q, prova.x, prova.y), dentro = inPiano(); P.U.uVe.value.set(prova.x * K, prova.y * K, 1.75 + 1.30 * 0.63662 * Math.atan(1.1 * V) + 0.13, dentro ? 1 : 0); S.didascalia.textContent = dentro ? t('potenziale dove sta la carica di prova: V = ', 'potential where the test charge is: V = ') + V.toFixed(2).replace('-', '−').replace('.', t(',', '.')) : t('la carica di prova è uscita dal piano', 'the test charge has left the plane');
+      }
+      vivo.nuovo = function () { posa(); S.avvia(); }; posa(); S.vista.bersaglio.set(0, 0, 1.35); S.inquadra(9.4, -1.25, 1.02);
+    });
     var cv = F.tela(G.dx, 0.72), scia = [], L = 3, presa = null;
     function mondo(e) { var r = cv.getBoundingClientRect(), Ly = L * r.height / r.width; return [(e.clientX - r.left) / r.width * 2 * L - L, Ly - (e.clientY - r.top) / r.height * 2 * Ly]; }
     cv.addEventListener('pointerdown', function (e) { var p = mondo(e); presa = Q.filter(function (q) { return Math.hypot(q.x - p[0], q.y - p[1]) < 0.35; })[0] || null; if (presa) { try { cv.setPointerCapture(e.pointerId); } catch (er) { } ctl.sveglia(); } });
@@ -139,6 +150,7 @@
       for (var sub = 0; sub < 4; sub++) { var h = dt / 4, E1 = campo(Q, prova.x, prova.y), mx = prova.x + prova.vx * h / 2, my = prova.y + prova.vy * h / 2, vx = prova.vx + 0.5 * E1[0] * h / 2, vy = prova.vy + 0.5 * E1[1] * h / 2, E2 = campo(Q, mx, my); prova.vx += 0.5 * E2[0] * h; prova.vy += 0.5 * E2[1] * h; prova.x += vx * h; prova.y += vy * h; }
       var vicina = Q.some(function (o) { return Math.hypot(o.x - prova.x, o.y - prova.y) < 0.12; });
       if (Math.abs(prova.x) < L * 1.2 && Math.abs(prova.y) < Ly * 1.2 && !vicina) scia.push([prova.x, prova.y]); if (scia.length > 600) scia.shift();
+      if (vivo.nuovo) vivo.nuovo();
       q.strokeStyle = 'rgba(255,255,255,.7)'; q.beginPath(); scia.forEach(function (p, i) { if (i) q.lineTo(X(p[0]), Y(p[1])); else q.moveTo(X(p[0]), Y(p[1])); }); q.stroke();
       if (!vicina) { q.fillStyle = '#fff'; q.beginPath(); q.arc(X(prova.x), Y(prova.y), 4, 0, Math.PI * 2); q.fill(); }
       Q.forEach(function (c) { q.fillStyle = c.q > 0 ? '#ff6b6b' : '#6bcfff'; q.beginPath(); q.arc(X(c.x), Y(c.y), 11, 0, Math.PI * 2); q.fill(); q.fillStyle = '#081522'; q.font = 'bold 13px system-ui'; q.textAlign = 'center'; q.fillText(c.q > 0 ? '+' : '−', X(c.x), Y(c.y) + 4); q.textAlign = 'left'; });

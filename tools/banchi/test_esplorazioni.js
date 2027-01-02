@@ -186,10 +186,10 @@ function carica() {
       /* le cariche si trascinano */
       document.querySelector('.nav-group-tab[data-group="7"]').click(); document.querySelector('.nav-btn[data-s="sfisem"]').click(); await pausa(400);
       const se = document.getElementById('sfisem'); se.querySelectorAll('.bsiFX-schede button')[0].click(); await pausa(800);
-      const pe = [...se.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), ce = pe.querySelector('canvas'), re = ce.getBoundingClientRect(), prima = ce.toDataURL();
+      const pe = [...se.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), ce = [...pe.querySelectorAll('canvas')].find(c => !c.closest('.bsi3d-box')), ved = (ce.scrollIntoView({ block: 'center' }), await pausa(700)), re = ce.getBoundingClientRect(), prima = ce.toDataURL();
       const xq = re.left + (-1.2 + 3) / 6 * re.width, yq = re.top + re.height / 2;
       ce.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 4, clientX: xq, clientY: yq, bubbles: true })); ce.dispatchEvent(new PointerEvent('pointermove', { pointerId: 4, clientX: xq, clientY: yq - 60, bubbles: true })); ce.dispatchEvent(new PointerEvent('pointerup', { pointerId: 4, bubbles: true }));
-      await pausa(400); out.trascina = ce.toDataURL() !== prima;
+      await pausa(900); { const q = ce.getContext('2d'), rosso = y => { const d = q.getImageData(Math.round(0.3 * ce.width) - 8, Math.round((yq + y - re.top) / re.height * ce.height), 1, 1).data; return d[0] > 240 && d[1] < 130; }; out.trascina = ce.toDataURL() !== prima && rosso(-60) && !rosso(0); }
       out.ascolta = !!document.querySelector('#sfissuono') && [...document.querySelectorAll('#sfissuono .bsiFX-bott')].some(b => /Ascolta|Listen/.test(b.textContent));
       out.sborda = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       return out;

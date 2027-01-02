@@ -51,33 +51,39 @@
 
   /* ═══ 1. Minkowski ══════════════════════════════════════════════════════ */
   function schedaMinkowski(div) {
-    var G = griglia(div), st = { b: 0.5, A: [1, 2], B: [3, 2] }, info = nota(G.pan);
+    var G = griglia(div), st = { b: 0.5, A: [1, 2], B: [3, 2] }, info = nota(G.pan), vivo = {};
     F.cursore(G.pan, ['velocità dell’osservatore β = v/c', 'observer speed β = v/c'], -0.95, 0.95, 0.01, st.b, function (v) { st.b = v; disegna(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['evento B: x', 'event B: x'], -4, 4, 0.1, st.B[0], function (v) { st.B[0] = v; disegna(); }, function (v) { return v.toFixed(1); });
     F.cursore(G.pan, ['evento B: ct', 'event B: ct'], 0, 5, 0.1, st.B[1], function (v) { st.B[1] = v; disegna(); }, function (v) { return v.toFixed(1); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.85);
+    nota(G.pan).innerHTML = '<i>' + t('Sulla carta c’è il diagramma di chi sta fermo: x in orizzontale, ct in verticale, la luce a 45° (tratteggio giallo). I due regoli d’ottone sono gli assi x′ e ct′ dell’osservatore in moto: si chiudono a forbice verso la luce, e la distanza fra le tacche lunghe è la sua unità, che sulla carta risulta allungata di √((1 + β²)/(1 − β²)). La riga rossa unisce tutto ciò che per lui accade nello stesso istante e sale col suo tempo: lo spillo che tocca per primo è l’evento che per lui accade prima.', 'On the paper is the diagram of whoever stands still: x horizontal, ct vertical, light at 45° (yellow dashes). The two brass rulers are the axes x′ and ct′ of the moving observer: they close like scissors towards the light, and the distance between long marks is their unit, which on paper is stretched by √((1 + β²)/(1 − β²)). The red line joins everything that happens at the same instant for them and rises with their time: the pin it touches first is the event that happens first for them.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var KU = 0.62, W = 1810, H = 1015, ca = document.createElement('canvas'), q, tx, u = 0, fase = 0, P; ca.width = W; ca.height = H; q = ca.getContext('2d'); tx = new T.CanvasTexture(ca); tx.minFilter = T.LinearFilter; tx.generateMipmaps = false;
+      function X(x) { return (x * KU / 7.24 + 0.5) * W; } function Y(c) { return H - ((c * KU - 1.67) / 4.06 + 0.5) * H; }
+      function riga(a, b, c, d) { q.beginPath(); q.moveTo(X(a), Y(b)); q.lineTo(X(c), Y(d)); q.stroke(); }
+      function carta() {
+        q.setLineDash([]); q.fillStyle = '#efe7d2'; q.fillRect(0, 0, W, H); q.fillStyle = 'rgba(245,190,40,.42)'; q.beginPath(); q.moveTo(X(0), Y(0)); q.lineTo(X(-5), Y(5)); q.lineTo(X(5), Y(5)); q.closePath(); q.fill();
+        for (var i = -5; i <= 5; i++) { q.strokeStyle = 'rgba(30,60,110,.55)'; q.lineWidth = 3; riga(i, 0, i, 5); if (i >= 0) riga(-5, i, 5, i); }
+        q.strokeStyle = '#b07a00'; q.lineWidth = 9; q.setLineDash([26, 14]); riga(0, 0, 5, 5); riga(0, 0, -5, 5); q.setLineDash([]); q.strokeStyle = '#0c0e12'; q.lineWidth = 8; riga(-5.2, 0, 5.2, 0); riga(0, 0, 0, 5.2);
+        q.fillStyle = '#0c0e12'; q.font = '700 42px system-ui,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'top'; for (i = -5; i <= 5; i++) if (i) q.fillText(String(i), X(i), Y(0) + 12); q.textAlign = 'right'; q.textBaseline = 'middle'; for (i = 1; i <= 5; i++) q.fillText(String(i), X(0) - 12, Y(i) + 22);
+        q.font = 'italic 700 60px Georgia,serif'; q.textAlign = 'left'; q.fillText('ct', X(0) + 16, Y(5) - 12); q.textAlign = 'center'; q.fillText('x', X(5.45), Y(0) - 26); [['A', st.A, '#0a6b52'], ['B', st.B, '#1b4fa8']].forEach(function (e) { q.fillStyle = e[2]; q.beginPath(); q.arc(X(e[1][0]), Y(e[1][1]), 13, 0, 7); q.fill(); q.fillText(e[0], X(e[1][0]) + (e[0] === 'A' ? -46 : 46), Y(e[1][1]) + 6); });
+        var g = gamma(st.b), L = 4.9; q.fillStyle = '#9c2a12'; if (Math.abs(st.b) > 0.06) { q.fillText('ct′', X(Math.max(-5, Math.min(5, st.b * L / Math.max(1, 1)))) + (st.b > 0 ? 62 : -62), Y(L)); q.fillText('x′', X(st.b > 0 ? 5.35 : -5.35), Y(Math.abs(st.b) * L) - 34); } tx.needsUpdate = true;
+      }
+      function posa() {
+        var g = gamma(st.b), A1 = lorentz(st.A[0], st.A[1], st.b)[1], B1 = lorentz(st.B[0], st.B[1], st.b)[1], lo = Math.min(0, A1, B1) - 0.4, hi = Math.max(A1, B1) + 0.9, tau = lo + (hi - lo) * Math.min(1, fase), fa = tau >= A1, fb = tau >= B1;
+        P.U.uC.value = KU * tau / g; P.U.uD.value = (fa ? 1 : 0) + (fb ? 2 : 0); S.didascalia.textContent = 'ct′ = ' + tau.toFixed(1).replace('-', '−').replace('.', t(',', '.')) + ' · ' + (Math.abs(A1 - B1) < 1e-6 ? t('A e B insieme per questo osservatore', 'A and B together for this observer') : !fa && !fb ? t('non è ancora successo niente', 'nothing has happened yet') : fa && fb ? (A1 < B1 ? t('per lui prima A, poi B', 'for them first A, then B') : t('per lui prima B, poi A', 'for them first B, then A')) : fa ? t('per lui A è già accaduto, B no', 'for them A has happened, B has not') : t('per lui B è già accaduto, A no', 'for them B has happened, A has not'));
+      }
+      P = globale.BSICinema.banco(S, T, 'regoli', function (dt) { if (S.fermo) return false; fase += Math.min(0.05, dt || 0) / 7; if (fase > 1.18) fase = 0; posa(); return true; }, { uCa: { value: tx } }); globale.BSICinema.pausa(S);
+      vivo.nuovo = function () { var b = st.b; carta(); P.U.uA.value = b; P.U.uB.value = KU * Math.sqrt((1 + b * b) / (1 - b * b)); P.U.uVe.value.set(st.A[0] * KU, st.A[1] * KU - 1.55, st.B[0] * KU, st.B[1] * KU - 1.55); posa(); P.Q.cambia(); };
+      if (S.fermo) fase = 1; vivo.nuovo(); S.passo = function (f) { fase = f; posa(); P.Q.cambia(); }; S.vista.bersaglio.set(0, 0.02, 0.1); S.inquadra(7.9, -1.5708, 0.62);
+    });
     function disegna() {
-      var b = st.b, L = 5;
-      var o = F.grafico(cv, { serie: [{ x: [-L, L], y: [L, L], col: 'rgba(0,0,0,0)', nascondiMirino: true }], xmin: -L, xmax: L, ymin: -0.5, ymax: L, xl: ['x', 'x'], yl: ['ct', 'ct'], descr: ['diagramma di Minkowski', 'Minkowski diagram'] }), q = o.q;
-      /* cono di luce */
-      q.fillStyle = 'rgba(255,210,74,.07)'; q.beginPath(); q.moveTo(o.X(0), o.Y(0)); q.lineTo(o.X(-L), o.Y(L)); q.lineTo(o.X(L), o.Y(L)); q.closePath(); q.fill();
-      q.strokeStyle = '#ffd24a'; q.setLineDash([5, 4]); [1, -1].forEach(function (s) { q.beginPath(); q.moveTo(o.X(0), o.Y(0)); q.lineTo(o.X(s * L), o.Y(L)); q.stroke(); }); q.setLineDash([]);
-      /* assi dell'osservatore in moto: ct' (x = β ct) e x' (ct = β x); griglia dei suoi tempi */
-      q.strokeStyle = '#ff8a80'; q.lineWidth = 2; q.beginPath(); q.moveTo(o.X(0), o.Y(0)); q.lineTo(o.X(b * L), o.Y(L)); q.stroke(); q.beginPath(); q.moveTo(o.X(-L), o.Y(-b * L)); q.lineTo(o.X(L), o.Y(b * L)); q.stroke(); q.lineWidth = 1;
-      q.strokeStyle = 'rgba(255,138,128,.22)';
-      var g = gamma(b);
-      for (var k = 1; k <= 6; k++) { /* linee di simultaneita' ct' = k: ct = βx + k/γ */ q.beginPath(); q.moveTo(o.X(-L), o.Y(-b * L + k / g)); q.lineTo(o.X(L), o.Y(b * L + k / g)); q.stroke(); }
-      q.fillStyle = '#ff8a80'; q.font = '12px system-ui'; q.fillText("ct′", o.X(b * L) + 4, o.Y(L) + 14); q.fillText("x′", o.X(L) - 16, o.Y(b * L) - 6);
-      /* eventi */
-      [[st.A, '#5eead4', 'A'], [st.B, '#6bcfff', 'B']].forEach(function (E) { q.fillStyle = E[1]; q.beginPath(); q.arc(o.X(E[0][0]), o.Y(E[0][1]), 6, 0, Math.PI * 2); q.fill(); q.fillText(E[2], o.X(E[0][0]) + 8, o.Y(E[0][1]) - 6); });
+      if (vivo.nuovo) vivo.nuovo(); var b = st.b, g = gamma(b);
       var Ap = lorentz(st.A[0], st.A[1], b), Bp = lorentz(st.B[0], st.B[1], b), s2 = intervallo(st.B[0] - st.A[0], st.B[1] - st.A[1]), s2p = intervallo(Bp[0] - Ap[0], Bp[1] - Ap[1]);
-      /* linea di simultaneita' di A nel sistema in moto */
-      q.strokeStyle = 'rgba(94,234,212,.6)'; q.setLineDash([2, 3]); q.beginPath(); q.moveTo(o.X(-L), o.Y(st.A[1] + b * (-L - st.A[0]))); q.lineTo(o.X(L), o.Y(st.A[1] + b * (L - st.A[0]))); q.stroke(); q.setLineDash([]);
       var tipo = s2 > 1e-9 ? (st.B[1] > st.A[1] ? t('di tipo tempo: A può influenzare B, l’ordine temporale è lo stesso per tutti', 'timelike: A can influence B, the time order is the same for everyone') : t('di tipo tempo: B può influenzare A, l’ordine temporale è lo stesso per tutti', 'timelike: B can influence A, the time order is the same for everyone')) : s2 < -1e-9 ? t('di tipo spazio: nessun segnale li collega; l’ordine temporale dipende dall’osservatore', 'spacelike: no signal connects them; the time order depends on the observer') : t('di tipo luce: un raggio di luce li collega', 'lightlike: a light ray connects them');
       info.innerHTML = 'γ = 1/√(1 − β²) = <b class="bsiFX-num">' + fmt(g) + '</b><br>' + t('Nel sistema in moto: ', 'In the moving frame: ') + "A′ = (" + fmt(Ap[0]) + ', ' + fmt(Ap[1]) + "), B′ = (" + fmt(Bp[0]) + ', ' + fmt(Bp[1]) + ')<br>Δct = ' + fmt(st.B[1] - st.A[1]) + " → Δct′ = <b>" + fmt(Bp[1] - Ap[1]) + '</b>' + (Math.abs(st.B[1] - st.A[1]) < 1e-9 && Math.abs(b) > 0.005 ? t(' — simultanei per chi sta fermo, non per chi si muove', ' — simultaneous at rest, not for the moving observer') : '') + '<br>' + t('Intervallo ', 'Interval ') + 's² = (cΔt)² − Δx² = <b>' + fmt(s2) + '</b> = ' + fmt(s2p) + t(' (invariante): ', ' (invariant): ') + tipo;
     }
-    disegna(); F.alRidimensiona(disegna);
+    disegna();
   }
 
   /* ═══ 2. gemelli ════════════════════════════════════════════════════════ */

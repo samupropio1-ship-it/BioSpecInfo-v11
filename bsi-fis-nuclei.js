@@ -317,7 +317,7 @@
 
   /* ─── 3. Barriera, tunnel, Geiger–Nuttall, picco di Gamow ──────────────── */
   function schedaTunnel(div) {
-    var G = griglia(div), pan = G.pan, st = { k: 1, T: 15.7, fus: 'pp' };
+    var G = griglia(div), pan = G.pan, st = { k: 1, T: 15.7, fus: 'pp' }, vivo = {};
     eq(pan, 'G = (2/ħ)√(2μQ)·b·[arccos√x − √(x(1−x))], x = R/b');
     F.scelta(pan, ['Emettitore α', 'α emitter'], ALFA.map(function (a, i) { return [String(i), a[0] + ' (Q = ' + a[3] + ' MeV)']; }), '1', function (v) { st.k = +v; disegna(); });
     F.scelta(pan, ['Fusione nelle stelle', 'Stellar fusion'], [['pp', 'p + p'], ['dd', 'D + D'], ['dt', 'D + T'], ['cc', '¹²C + ¹²C']], st.fus, function (v) { st.fus = v; disegna(); });
@@ -325,12 +325,24 @@
     var info = nota(pan);
     nota(pan, t('Una particella α con 4–9 MeV non potrebbe superare una barriera di 25–30 MeV: passa per effetto tunnel (Gamow, Gurney e Condon, 1928). La probabilità per urto è e^(−G) e G dipende da Q come Z/√Q: per questo un piccolo cambiamento di Q sposta l’emivita di molti ordini di grandezza (Geiger–Nuttall). Nelle stelle la stessa barriera fa sì che la fusione avvenga in una finestra stretta di energie, il picco di Gamow, dove la coda di Maxwell–Boltzmann incontra la probabilità di tunnel.',
       'An α particle with 4–9 MeV could not climb a 25–30 MeV barrier: it tunnels through (Gamow, Gurney and Condon, 1928). The probability per hit is e^(−G) and G depends on Q as Z/√Q: so a small change of Q moves the half-life by many orders of magnitude (Geiger–Nuttall). In stars the same barrier makes fusion happen in a narrow energy window, the Gamow peak, where the Maxwell–Boltzmann tail meets the tunnelling probability.'));
-    var tela = F.tela(G.dx, 0.42), tela2 = F.tela(G.dx, 0.42), tela3 = F.tela(G.dx, 0.36);
+    nota(pan).innerHTML = '<i>' + t('La scena è un grafico scolpito: la quota è l’energia, la distanza dal centro è r, e il taglio mostra V(r) calcolato (righe ogni 10 MeV sul taglio, ogni 5 sul pendio). Il pozzo è la buca nucleare, profonda 35 MeV. La riga dorata è l’energia Q: dentro la barriera si affievolisce, ma molto meno del vero, altrimenti non si vedrebbe. La particella α (due protoni rossi, due neutroni azzurri) è disegnata al livello Q; i tentativi veri prima di uscire sono scritti sotto, qui ne bastano pochi.', 'The scene is a sculpted chart: height is energy, distance from the centre is r, and the cut shows the computed V(r) (lines every 10 MeV on the cut, every 5 on the slope). The shaft is the nuclear well, 35 MeV deep. The golden line is the energy Q: it fades inside the barrier, but far less than in reality, or it could not be seen. The α particle (two red protons, two blue neutrons) is drawn at the level Q; the real number of attempts before it gets out is written below, here a few are enough.') + '</i>';
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.66, function (S, T) {
+      var KF = 16.3, KE = 0.075, tt = 0, g, a, xf = 0, P = globale.BSICinema.banco(S, T, 'vulcano', function (dt) { if (S.fermo) return false; avanza(Math.min(0.05, dt || 0)); return true; }); globale.BSICinema.pausa(S);
+      function avanza(dt) {
+        tt += dt; var U = P.U, R = U.uA.value, b = U.uD.value, z = U.uC.value, v0 = 1.5;
+        if (tt < 5.2) { var L = R - 0.20, s = (tt * v0 / (2 * L)) % 2; U.uVe.value.set((s < 1 ? 2 * s - 1 : 3 - 2 * s) * L, 0, z, 0); U.uT.value = 0; xf = b; }
+        else if (tt < 6.6) { U.uVe.value.set(0, 0, -9, 1); U.uT.value = Math.min(0.999, (tt - 5.2) / 1.4); xf = b; }
+        else { xf += dt * (0.15 + 1.5 * Math.sqrt(Math.max(0, 1 - b / xf))); U.uVe.value.set(xf, 0, z, 0); if (xf > 4.6) { tt = 0; } }
+        S.didascalia.textContent = a[0] + ' · ' + (tt < 5.2 ? t('l’α urta la parete: esce in media una volta ogni 10', 'the α hits the wall: on average it gets out once every 10') + esp(g.G / Math.LN10) + t(' urti', ' hits') : tt < 6.6 ? t('dentro la barriera: V(r) > Q, zona proibita a una pallina classica', 'inside the barrier: V(r) > Q, forbidden to a classical ball') : t('fuori a r = ', 'outside at r = ') + (xf * KF).toFixed(0) + ' fm · ' + t('energia cinetica ', 'kinetic energy ') + (a[3] * (1 - b / xf)).toFixed(1).replace('.', t(',', '.')) + ' MeV');
+      }
+      function esp(x) { return String(Math.round(x)).split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }).join(''); }
+      vivo.nuovo = function () { a = ALFA[st.k]; g = gamowAlfa(a[3], a[1] - 2, a[2] - 4); P.U.uA.value = g.R / KF; P.U.uB.value = 2 * (a[1] - 2) * E2 * KE / KF; P.U.uC.value = 2.75 + KE * a[3]; P.U.uD.value = g.b / KF; tt = 0; avanza(0); P.Q.cambia(); };
+      vivo.nuovo(); S.passo = function (u) { tt = u; if (u > 6.6) { xf = P.U.uD.value + 0.6; } avanza(0); P.Q.cambia(); }; S.vista.bersaglio.set(0.2, 0, 2.35); S.inquadra(10.6, -1.30, 1.22);
+    });
+    var tela2 = F.tela(G.dx, 0.42), tela3 = F.tela(G.dx, 0.36);
     var FUS = { pp: [1, 1, 1.00727646688, 1.00727646688], dd: [1, 1, 2.01355321, 2.01355321], dt: [1, 1, 2.01355321, 3.01550071], cc: [6, 6, 12, 12] };
     function disegna() {
-      var a = ALFA[st.k], Zd = a[1] - 2, Ad = a[2] - 4, g = gamowAlfa(a[3], Zd, Ad), xs = [], ys = [], yq = [];
-      for (var i = 0; i <= 300; i++) { var r = 0.5 + 99.5 * i / 300; xs.push(r); ys.push(r < g.R ? -35 : 2 * Zd * E2 / r); yq.push(a[3]); }
-      F.grafico(tela, { serie: [{ x: xs, y: ys, col: '#5eead4', etich: 'V(r)' }, { x: xs, y: yq, col: '#ffd24a', tratt: true, etich: 'Q' }], xmin: 0, xmax: 100, ymin: -40, ymax: 40, xl: ['r (fm)', 'r (fm)'], yl: ['energia (MeV)', 'energy (MeV)'], legenda: [{ col: '#5eead4', etich: ['buca nucleare + Coulomb', 'nuclear well + Coulomb'] }, { col: '#ffd24a', etich: ['energia Q dell’α', 'α energy Q'] }], descr: ['Barriera di Coulomb per il decadimento α', 'Coulomb barrier for α decay'] });
+      var a = ALFA[st.k], Zd = a[1] - 2, Ad = a[2] - 4, g = gamowAlfa(a[3], Zd, Ad), i; if (vivo.nuovo && vivo.k !== st.k) vivo.nuovo(); vivo.k = st.k;
       var p1 = [], p2 = [], xm = [], ym = [];
       ALFA.forEach(function (b) { var x = b[1] - 2; p1.push({ x: x / Math.sqrt(b[3]), y: Math.log10(b[4]), col: b === a ? '#ff8a80' : '#ffffff', r: b === a ? 6 : 4 }); });
       for (i = 0; i <= 60; i++) { var Q = 4 + 5 * i / 60; xm.push(82 / Math.sqrt(Q)); ym.push(Math.log10(emivitaAlfa(Q, 82, 208))); }

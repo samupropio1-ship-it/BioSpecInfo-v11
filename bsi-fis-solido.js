@@ -156,33 +156,30 @@
 
   /* ═══ 3. giunzione p-n e LED ════════════════════════════════════════════ */
   function schedaGiunzione(div) {
-    var G = griglia(div), st = { V: 0.65, led: 3, Na: 16, Nd: 16 }, info = nota(G.pan), parti = [];
+    var G = griglia(div), st = { V: 0.65, led: 3, Na: 16, Nd: 16 }, info = nota(G.pan), vivo = {};
     F.cursore(G.pan, ['tensione applicata V (V)', 'applied voltage V (V)'], -1, 0.8, 0.01, st.V, function (v) { st.V = v; testo(); }, function (v) { return v.toFixed(2); });
     F.cursore(G.pan, ['log₁₀ N_a = log₁₀ N_d (cm⁻³)', 'log₁₀ N_a = log₁₀ N_d (cm⁻³)'], 14, 18, 0.1, st.Na, function (v) { st.Na = st.Nd = v; testo(); }, function (v) { return v.toFixed(1); });
     F.scelta(G.pan, ['LED', 'LED'], LED.map(function (l, i) { return [String(i), F.tt([l[0], l[1]])]; }), String(st.led), function (v) { st.led = +v; testo(); });
     G.pan.appendChild(info);
-    var cv = F.tela(G.dx, 0.5), ci = F.tela(G.dx, 0.4);
+    nota(G.pan).innerHTML = '<i>' + t('Un LED da 5 mm visto da vicino: la resina piega i raggi come una lente (indice 1,5) e ingrandisce il chip nella coppetta. Lo percorre la corrente calcolata qui per il diodo di silicio, fermata a 20 mA; un LED vero si accende a una tensione più alta, vicina a E_g/q. La luminosità è compressa. Infrarosso e ultravioletto non si vedono: il chip è mostrato con un viola debole, come lo riprende la fotocamera di un telefono. Che cosa succede dentro la giunzione è nella scheda «spaccato».', 'A 5 mm LED seen up close: the resin bends the rays like a lens (index 1.5) and magnifies the chip in its cup. It carries the current computed here for the silicon diode, limited to 20 mA; a real LED turns on at a higher voltage, close to E_g/q. Brightness is compressed. Infrared and ultraviolet are invisible: the chip is shown in a faint violet, as a phone camera records it. What happens inside the junction is in the «cutaway» card.') + '</i>';
+    var ci = F.tela(G.dx, 0.4);
     function testo() {
+      if (vivo.nuovo) vivo.nuovo();
       var m = MATERIALI.Si, J = giunzione(m, 300, Math.pow(10, st.Na), Math.pow(10, st.Nd)), I0 = 1e-12, I = shockley(st.V, I0, J.VT), xs = [], ys = [];
       for (var i = 0; i <= 200; i++) { var v = -0.4 + 1.2 * i / 200; xs.push(v); ys.push(Math.max(-1e-9, shockley(v, I0, J.VT)) * 1000); }
       F.grafico(ci, { serie: [{ x: xs, y: ys, col: '#5eead4', larg: 2, etich: 'I(V)' }], punti: [{ x: st.V, y: Math.max(-1e-9, I) * 1000, col: '#ffd24a', r: 5 }], xl: ['V (V)', 'V (V)'], yl: ['I (mA)', 'I (mA)'], ymin: -1, ymax: 25 });
       var l = LED[st.led], lam = 1239.84 / l[2];
       info.innerHTML = t('Silicio: ', 'Silicon: ') + 'V_bi = (kT/q) ln(N_aN_d/n_i²) = <b class="bsiFX-num">' + fmt(J.Vbi) + ' V</b> · ' + t('zona di svuotamento ', 'depletion width ') + 'W = <b>' + fmt(J.W * 1e4) + ' μm</b><br>Shockley: I = I₀(e^(V/V_T) − 1), V_T = kT/q = ' + fmt(J.VT * 1000) + ' mV · I = ' + (Math.abs(I) < 1e-6 ? I.toExponential(2) + ' A' : fmt(I * 1000) + ' mA') + '<br>' + t('In diretta la corrente cresce di un fattore 10 ogni ', 'In forward bias current grows by a factor 10 every ') + fmt(J.VT * Math.LN10 * 1000) + ' mV; ' + t('in inversa resta −I₀: il diodo raddrizza.', 'in reverse it stays at −I₀: the diode rectifies.') + '<br>LED ' + F.tt([l[0], l[1]]) + ': E_g ≈ ' + l[2] + ' eV → λ = hc/E_g = <b>' + fmt(lam) + ' nm</b>';
     }
-    testo();
-    F.anima(cv, function (dt) {
-      var P = F.pennello(cv), qq = P.q, W = P.W, H = P.H, mid = W / 2, l = LED[st.led], lam = 1239.84 / l[2], col = F.calcolo.onde ? F.calcolo.onde.coloreLambda(Math.min(750, Math.max(380, lam))) : [1, 1, 1], cs = 'rgb(' + col.map(function (v) { return Math.round(v * 255); }).join(',') + ')';
-      qq.fillStyle = 'rgba(255,138,128,.12)'; qq.fillRect(10, 20, mid - 10, H - 40); qq.fillStyle = 'rgba(107,207,255,.12)'; qq.fillRect(mid, 20, mid - 10, H - 40);
-      var Wd = Math.max(8, 60 * Math.sqrt(Math.max(0.05, 0.75 - st.V) / 0.75)); qq.fillStyle = 'rgba(201,211,223,.08)'; qq.fillRect(mid - Wd / 2, 20, Wd, H - 40);
-      qq.fillStyle = '#9fb1c6'; qq.font = '12px system-ui'; qq.fillText('p', 20, 16); qq.fillText('n', W - 26, 16);
-      /* in diretta elettroni (n → sinistra) e lacune (p → destra) attraversano e si ricombinano al centro emettendo luce */
-      var flusso = st.V > 0 ? Math.min(6, Math.exp((st.V - 0.55) / 0.04)) : 0;
-      for (var k2 = 0; k2 < Math.round(flusso * dt * 60) && parti.length < 160; k2++) { parti.push({ x: W - 20, y: 30 + Math.random() * (H - 60), e: true, v: -60 - 40 * Math.random() }); parti.push({ x: 20, y: 30 + Math.random() * (H - 60), e: false, v: 60 + 40 * Math.random() }); }
-      parti = parti.filter(function (p) { p.x += p.v * dt; if (p.lampo) { p.lampo -= dt; return p.lampo > 0; } if (Math.abs(p.x - mid) < Wd / 2 && Math.random() < 0.08) { p.lampo = 0.35; return true; } return p.x > 0 && p.x < W; });
-      parti.forEach(function (p) { if (p.lampo) { qq.fillStyle = cs; qq.globalAlpha = Math.min(1, p.lampo * 3); qq.beginPath(); qq.arc(p.x, p.y, 8 * (1 - p.lampo), 0, Math.PI * 2); qq.fill(); qq.globalAlpha = 1; return; } if (p.e) { qq.fillStyle = '#6bcfff'; qq.beginPath(); qq.arc(p.x, p.y, 3, 0, Math.PI * 2); qq.fill(); } else { qq.strokeStyle = '#ff8a80'; qq.beginPath(); qq.arc(p.x, p.y, 3, 0, Math.PI * 2); qq.stroke(); } });
-      qq.fillStyle = '#c9d3df'; qq.fillText(st.V > 0.5 ? t('polarizzazione diretta: ricombinazione e luce', 'forward bias: recombination and light') : st.V < 0 ? t('inversa: la zona di svuotamento si allarga, niente corrente', 'reverse: the depletion zone widens, no current') : t('sotto la soglia: quasi nessuna corrente', 'below threshold: almost no current'), 20, H - 6);
-      cv.setAttribute('aria-label', t('giunzione p-n con portatori che si ricombinano', 'p-n junction with recombining carriers'));
+    if (globale.BSICinema) globale.BSICinema.sopra(G.dx, div, 0.72, function (S, T) {
+      var P = globale.BSICinema.banco(S, T, 'led', null);
+      vivo.nuovo = function () {
+        var l = LED[st.led], lam = 1239.84 / l[2], vede = lam > 380 && lam < 750, c = vede && F.calcolo.onde ? F.calcolo.onde.coloreLambda(lam).map(function (v) { return Math.pow(v, 2.2); }) : [0.30, 0.06, 0.55], I = Math.min(0.02, Math.max(0, shockley(st.V, 1e-12, k * 300))), u = I < 1e-7 ? 0 : Math.pow(I / 0.02, 0.35), mx = Math.max(c[0], c[1], c[2], 0.01);
+        P.U.uVe.value.set(1.5 * c[0] / mx + 0.02, 1.5 * c[1] / mx + 0.02, 1.5 * c[2] / mx + 0.02, 0); P.U.uA.value = u * (vede ? 1 : 0.22); S.didascalia.textContent = F.tt([l[0], l[1]]) + ' · λ = ' + lam.toFixed(0) + ' nm · ' + (I < 1e-7 ? t('spento', 'off') : 'I = ' + (I * 1000).toPrecision(2).replace('.', t(',', '.')) + ' mA' + (I >= 0.02 ? t(' (limite)', ' (limit)') : '')) + (vede ? '' : t(' · invisibile all’occhio', ' · invisible to the eye')); P.Q.cambia();
+      };
+      vivo.nuovo(); S.vista.bersaglio.set(0, 0, 1.95); S.inquadra(6.6, -1.25, 1.22);
     });
+    testo(); F.alRidimensiona(testo);
   }
 
   /* ═══ la scheda 3D (v238) ═══════════════════════════════════════════════

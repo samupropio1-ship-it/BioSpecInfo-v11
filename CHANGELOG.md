@@ -9,6 +9,15 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v374] — in lavorazione
 
+### 💡 Sei scene nuove dal vero
+- Nuovo `bsi-cinema-moderna.js`, con il banco `test_moderna` (43 controlli).
+- **LED** (Stato solido): un LED da vicino, con la resina che piega i raggi e ingrandisce il chip. Colore dalla lunghezza d'onda, luce dalla corrente.
+- **Contatore** (Elettronica), ora in una scheda sua: quattro flip-flop su un circuito stampato, spie e display, con gli stati di passaggio al rallentatore.
+- **Barriera e tunnel** (Nuclei): la barriera di Coulomb scolpita e tagliata a metà, con la particella α che tenta di uscire.
+- **Minkowski** (Relatività ristretta): due regoli d'ottone che si chiudono a forbice sulla carta millimetrata, e la riga di simultaneità che tocca gli eventi nell'ordine in cui accadono per chi si muove.
+- **Cariche nel piano** (Elettromagnetismo): il potenziale come paesaggio di cime e pozzi, che si rimodella mentre si trascinano le cariche.
+- **McCabe–Thiele** (Distillazione): una colonna di vetro con tanti piatti quanti ne dà la costruzione, ognuno col colore della sua composizione.
+
 ### 🎻 L'aspirina vibra
 - Nello spettro infrarosso vivo entra l'aspirina: 57 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), coi due carbonili a 1745 e 1798 cm⁻¹. Le molecole sono ora 15, come previsto dall'inizio.
 
