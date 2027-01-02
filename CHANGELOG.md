@@ -7,7 +7,7 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v374] — in lavorazione
+## [bsi-v374] — 2027-01-02
 
 ### 💡 Sei scene nuove dal vero
 - Nuovo `bsi-cinema-moderna.js`, con il banco `test_moderna` (43 controlli).
