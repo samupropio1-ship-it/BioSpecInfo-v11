@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Application version | `bsi-v373` |
-| Commit | `5f26d9f973d906b3556891e8a8922ab7cbb99d67` |
-| Generated (UTC) | `2027-01-02T01:46:09.097Z` |
+| Application version | `bsi-v374` |
+| Commit | `e6b5f74312e7a75378044f68d0246f213095cb7b` |
+| Generated (UTC) | `2027-01-02T05:43:19.439Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -134,10 +134,10 @@ availability.
 | `bsi-percorsi.js` | 9 kB | Study paths from high school to PhD for chemistry, physics and mathematics. |
 | `bsi-mat-probabilita.js` | 36 kB | Probability in motion: Galton, central limit, Monte Carlo, Bayes. |
 | `bsi-mat-visiva.js` | 24 kB | Visual mathematics: linear maps, Fourier epicycles, fractals, logistic map. |
-| `bsi-fis-em.js` | 46 kB | Electromagnetism in motion: charges, induction, generator, EM waves. |
+| `bsi-fis-em.js` | 49 kB | Electromagnetism in motion: charges, induction, generator, EM waves. |
 | `bsi-fis-suono.js` | 20 kB | Sound and acoustics with Web Audio: harmonics, timbre, Doppler, decibels. |
 | `bsi-fis-solido.js` | 40 kB | Semiconductors: Fermi-Dirac, doping, p-n junction, LEDs. |
-| `bsi-chi-distillazione.js` | 19 kB | Distillation: Antoine, van Laar, McCabe-Thiele, Rayleigh. |
+| `bsi-chi-distillazione.js` | 22 kB | Distillation: Antoine, van Laar, McCabe-Thiele, Rayleigh. |
 | `bsi-chi-voltammetria.js` | 14 kB | Simulated cyclic voltammetry: diffusion and Butler-Volmer. |
 | `bsi-mat-numeri.js` | 17 kB | Numbers and cryptography: sieve, Euclid, modular arithmetic, RSA, prime distribution. |
 | `bsi-mat-grafi.js` | 24 kB | Graphs and optimisation: Dijkstra, Kruskal, gradient descent, linear programming. |
@@ -162,7 +162,7 @@ availability.
 | `bsi-articoli-premi-matematica.js` | 123 kB | Topic explanations of the Abel Prize and Fields Medal (no data). |
 | `bsi-materie.js` | 15 kB | Subject switch buttons: chemistry, physics, mathematics. |
 | `bsi-fis-astro.js` | 42 kB | Astrophysics: H-R diagram, black body, solar system, exoplanets, cosmology. |
-| `bsi-fis-relativita.js` | 35 kB | Special relativity: Minkowski, twins, dynamics. |
+| `bsi-fis-relativita.js` | 38 kB | Special relativity: Minkowski, twins, dynamics. |
 | `bsi-materie-app.js` | 15 kB | Three apps in one: the chosen subject adapts the ✨ menu, Spectra, Study and Utility. |
 | `bsi-attrezzi.js` | 23 kB | Quick tools of the ✨ menu for physics and mathematics: calculator, derivative, graph, constant, units, formula, glossary, quiz. |
 | `bsi-studio.js` | 66 kB | Study-kit engine: summaries, quizzes, Leitner flashcards, formula sheet, glossary. |
@@ -271,6 +271,7 @@ availability.
 | `bsi-cinema-fluidi.js` | 21 kB | Venturi tube, capillaries, coil and magnet, generator, brachistochrone tracks, plate on a burner, Foucault pendulum on sand. Offline. |
 | `bsi-cinema-prove.js` | 22 kB | Capillary pipe, sound meter, multimeters and gas laser, realistic. Offline after first use. |
 | `bsi-cinema-laboratorio.js` | 9 kB | Ripple tank for the Doppler effect, cylinder with piston for thermodynamic cycles, three-electrode cell for voltammetry. Offline. |
+| `bsi-cinema-moderna.js` | 23 kB | LED with a refracting lens, flip-flop counter on a board, nuclear barrier in section, Minkowski rulers, plate column. Offline. |
 | `bsi-cinema-quasar.js` | 21 kB | Birth of a quasar in ten stages, from the galaxy to the horizon. Offline. |
 | `bsi-cinema-galassie.js` | 25 kB | Encounter of four galaxies with gas and new stars. Offline. |
 | `bsi-scoperte-c.js` | 73 kB | Simulated discoveries: fourteen in physics. Offline. |
@@ -361,9 +362,9 @@ availability.
 | `bsi-chem-mappe.js` | 56 kB | Chemical space map (exact t-SNE on Tanimoto distances) and peak deconvolution (Levenberg–Marquardt). |
 | `bsi-fis-spin.js` | 56 kB | Spin, qubits and entanglement: Stern-Gerlach, Bloch sphere, CHSH, BB84. |
 | `bsi-fis-statistica.js` | 48 kB | Statistical mechanics: Schottky, Maxwell-Boltzmann, Fermi and Bose, Einstein and Debye. |
-| `bsi-fis-nuclei.js` | 54 kB | Nuclei and reactions: valley of stability, Q values, tunnelling, 3D nucleus, reactor. |
+| `bsi-fis-nuclei.js` | 56 kB | Nuclei and reactions: valley of stability, Q values, tunnelling, 3D nucleus, reactor. |
 | `bsi-fis-materiali.js` | 48 kB | Elasticity and materials: tension, beams, Euler, sound in solids. |
-| `bsi-fis-elettronica.js` | 56 kB | Electronics: rectifiers, diodes and Zener, common emitter, op-amps, ADC and DAC. |
+| `bsi-fis-elettronica.js` | 60 kB | Electronics: rectifiers, diodes and Zener, common emitter, op-amps, ADC and DAC. |
 | `bsi-mat-edp.js` | 75 kB | Partial differential equations: string, membrane, heat, Laplace, Burgers. |
 | `bsi-mat-analisicomplessa.js` | 71 kB | Complex analysis: domain colouring, conformal maps, Joukowski, residues. |
 | `bsi-mat-markov.js` | 66 kB | Markov chains and stochastic processes: PageRank, gambler's ruin, walks, queues. |
@@ -426,7 +427,7 @@ availability.
 
 | File | SHA-256 |
 |---|---|
-| `index.html` | `21a1028a0ac066f7f27fbb86c434a79baa133a95a6ad15bd02dca1beb22677d6` |
+| `index.html` | `f49450b43a61214de0602b77320956888ae26b55e12b9b84906373c6d6175e26` |
 | `models/vere/lipidi-lievi.bin` | `2c5f5b64d4b1e2bfe73191fb69f3602dbea5b858b46f219c45ef04ae25d3dc5d` |
 | `models/vere/lipidi.bin` | `a3b4671601707c0b0f613c293390c51aef343395f81c1de85b61b0275593a43c` |
 | `models/vere/mitocondrio.bin` | `911948feaf14a4a2cbcacf09bb36367c1288171cafda91f674d866d09302a6bd` |
@@ -462,10 +463,10 @@ availability.
 | `bsi-percorsi.js` | `43b0493bb60c7584a9c679d12317ca4f72eb9041485fead7ffe37d7b86e94b72` |
 | `bsi-mat-probabilita.js` | `cb42f6b9d8b2b6f0dcdc5c07e7dbdf59b06d184dffe3732cd01eec578684314d` |
 | `bsi-mat-visiva.js` | `eee7418c1522e1cb6a8243b6f8521e15d02c7265d868845fd7d5c6f3ca6841fa` |
-| `bsi-fis-em.js` | `e656d19d20984fc60c43411d8746869c282ab538814bce3c8b7de200f87bc2ce` |
+| `bsi-fis-em.js` | `a874264f1a931724cc97b585a85416af1f60723f86725f1f006597a947a06946` |
 | `bsi-fis-suono.js` | `f2cd31d49d8401d857433c75e1ee81d6e058b982731abfb9ebd41b7e66716bf9` |
-| `bsi-fis-solido.js` | `3c8fc6dda5aa4bb3726d4f9919a80e434b1896577779975853fda9d13dc1c040` |
-| `bsi-chi-distillazione.js` | `26d58e9392b22add12e2a63fd5c644ce16e16561dd89d1147c0585e540e35658` |
+| `bsi-fis-solido.js` | `4bd47268915b8a5cb43efa69fae52746fc1666bffee1c8d8b73bb30e4193f2f9` |
+| `bsi-chi-distillazione.js` | `93be31beb3ae1117b6d12a0c8f6de604f3d8948624ae5038ea694b4499536c57` |
 | `bsi-chi-voltammetria.js` | `550bb84289a15f223a8fbde26590032246f1c43789fb1c69bc2c8fc3909ab2b1` |
 | `bsi-mat-numeri.js` | `31d0c1466b77ea368a51e10bcdc05cb9ff6ba7e20c6952fc9858b4fa84fc07ac` |
 | `bsi-mat-grafi.js` | `fc4271ca87f1badac728633a812864ad750c48fa383f43ac83188554bdff2c2b` |
@@ -490,7 +491,7 @@ availability.
 | `bsi-articoli-premi-matematica.js` | `d62f01d66783d7fb558684959abd1cda2f81ee6885c8cdc0879559f2b64cbf43` |
 | `bsi-materie.js` | `d2c88e5b423fb3331b5e38e74f08bdaa8ee0538e8ff2a28a1dcfa9ea0e521307` |
 | `bsi-fis-astro.js` | `98f6d07f7b2532812742619ea3ef5d77bdd9ca79511046e246c56b9857aa9d03` |
-| `bsi-fis-relativita.js` | `3c44f9bdd96925f50a5753bfd6d232c289e372b26b38001dd8da9dfe10a2594c` |
+| `bsi-fis-relativita.js` | `bc1a746e183d870dd6db6836cad2c03e2bd82c55e97b12c9754fe8c311dc16ba` |
 | `bsi-materie-app.js` | `a9d57912a69bf7c599a6c4d16be815be4e654ab424daeca0e12f02c00904911f` |
 | `bsi-attrezzi.js` | `dedf9939e96c9544239f5769b68f0547604aff78e3ee3f47906afddcf1e20a38` |
 | `bsi-studio.js` | `aa1c97df67465affd4f7d0c96240b0d0ae6dd9d8c8dd6bf3c93abe9cef49e377` |
@@ -599,6 +600,7 @@ availability.
 | `bsi-cinema-fluidi.js` | `e03881461680c33c4302166b80a1bff5d7b20fe55b3a770e6b0c20401600db28` |
 | `bsi-cinema-prove.js` | `786792e77002510a8db0aaca12acda71f36f144da3ae7cd0d6f9bf8ba0e06da3` |
 | `bsi-cinema-laboratorio.js` | `0e4d7bc8283f7d850000ad8517827dca3a68cc7418bca1706890125f0c37aac2` |
+| `bsi-cinema-moderna.js` | `472a04dd8b0424634129c9efb838880b8a74f930ff4d32d54652ee866cc1eaab` |
 | `bsi-cinema-quasar.js` | `f43f5c79905d1b005df79a41df25946c9de341dcba104c395988c5ccbb0bb85b` |
 | `bsi-cinema-galassie.js` | `091f8fff659ee23c7dfa8316a0628adec7ae419a574eba0c5f24911495722a40` |
 | `bsi-scoperte-c.js` | `b5c3d1b1c4f4ff8d62d4881372c3d79d6066e447d1720f9c28a35f6c8a41e4d9` |
@@ -618,7 +620,7 @@ availability.
 | `bsi-mondi-scheda.js` | `261d0da5a7f37d01787f1dfe716b1ca76c07b448565c69cbd6043c9df2290566` |
 | `bsi-nube-volume.js` | `57d1c44632c5c1b7829093098f5cd4f816123932983cc24edcdd2a9f5d7ce325` |
 | `bsi-molecole-vere.js` | `f4944cc78c6254ecf0abedaf6c8a145eaec18be606778062226161f3100bb155` |
-| `bsi-ftir-vivo.js` | `e23e022edbc619226f23654e7a59ca84e374bd1fc84d93213527079bf80b99cd` |
+| `bsi-ftir-vivo.js` | `338e0c0eaa560cd6b853c6ab537462b1052f8cef9bdd6f47733ea113cdc54072` |
 | `bsi-galassie-vere.js` | `00223ed9a5237bb3b19a5b415ed83b24729dc0fd5a56770efc58823ea75e71f9` |
 | `bsi-esomondi.js` | `aaaf407565c4ddde9d3463eee1476a4020b2a94da34f3a268aebfe0debb1f6ea` |
 | `bsi-scala.js` | `991e614a2900ac522959b624b3ce67c5cc93712d170f159becde19be8dd85251` |
@@ -689,9 +691,9 @@ availability.
 | `bsi-chem-mappe.js` | `0e71ba74ab7f9f176d5ae9bc6d35bb9ec39454228a1b12e5ac139fcf41a712cd` |
 | `bsi-fis-spin.js` | `ef1ed2007cc8da33bfb5b1e954d10cf8a11af4401f543c430363826e665b46f7` |
 | `bsi-fis-statistica.js` | `5dd3223d228cdeea930a7ef0c4ee8f9831869e1a5ef0e2db5bd49280f9af92de` |
-| `bsi-fis-nuclei.js` | `62336dbf9867367d3170450901ef22fefe42a3884ca636c8534bf9ae55c5eaaa` |
+| `bsi-fis-nuclei.js` | `0fc1c5fb8ad87d3e72582424d1847b8b05db5a0025113eb986d5015778d6f528` |
 | `bsi-fis-materiali.js` | `97c419ea95bb0fa865a64e1a0dae9a096592b505908174e921c4bff043624eff` |
-| `bsi-fis-elettronica.js` | `30b8c6125d55ea4fb2a791f27bfdb17654a5e6afb88e64b8e4ea76197a1529d7` |
+| `bsi-fis-elettronica.js` | `29d9a0723e8c533331968035023712bb3ddc2cdbe98f00efe6257f2ab140b800` |
 | `bsi-mat-edp.js` | `8e401e0509409efe6a8b904798c0c858b4e16aabb64f63994bf079871ad18c04` |
 | `bsi-mat-analisicomplessa.js` | `be1816cca522c61c3c7640d95330ac612e822a29165da5fd3ddb49836998b98d` |
 | `bsi-mat-markov.js` | `d97993987616f2fcbf3bcaa31a1d665185275bc845eb1262d14804232e22f39d` |
@@ -744,7 +746,7 @@ availability.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `2f37e12962eb4edb538e64822f8507b09cd5f7bcc8cd238bf27cc16c9ce1f5cb` |
+| `sw.js` | `556dd03b961b6e7e682c28f151ddf5ff21ce879d3edcf04bc0dbc1f05d81c43f` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -804,4 +806,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2027-01-02T01:46:09.097Z._
+_Generated on 2027-01-02T05:43:19.439Z._

@@ -3,11 +3,11 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-02T01:46:09.097Z",
+    "timestamp": "2027-01-02T05:43:19.439Z",
     "component": {
       "type": "application",
       "name": "BioSpecInfo",
-      "version": "bsi-v373",
+      "version": "bsi-v374",
       "description": "Piattaforma di chemioinformatica interattiva client-side",
       "licenses": [
         {
@@ -20,7 +20,7 @@
     "properties": [
       {
         "name": "git.commit",
-        "value": "5f26d9f973d906b3556891e8a8922ab7cbb99d67"
+        "value": "e6b5f74312e7a75378044f68d0246f213095cb7b"
       }
     ]
   },
