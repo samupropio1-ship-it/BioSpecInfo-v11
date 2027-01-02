@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Application version | `bsi-v373` |
-| Commit | `6c5ec14d7482e4437cf8deb334dc848d7eb7629c` |
-| Generated (UTC) | `2027-01-01T23:24:49.342Z` |
+| Commit | `5f26d9f973d906b3556891e8a8922ab7cbb99d67` |
+| Generated (UTC) | `2027-01-02T01:46:09.097Z` |
 | Machine-readable format | [`../evidence/sbom.cdx.json`](../evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > The SHA-256 digests refer to the files actually distributed in this
@@ -478,7 +478,7 @@ availability.
 | `bsi-mat-inferenza.js` | `b9110735f97e203f672640b1529751b203b75844da81a49124205c7982dc7b91` |
 | `bsi-mat-noneuclidea.js` | `15c94dd9f176e9ebf1692bcbcbaf90a5aed8008509d91bc397d073c6a63cd0a0` |
 | `bsi-fis-gravita.js` | `5c366b0766f18667ecdd9224e2747a26c1ee3ad3d26b000fe71d6f6d600601dc` |
-| `bsi-fis-calore.js` | `1cafc4778cded993d8916c913995d4bbee996bb191c11bfa8b2b68f957f55b73` |
+| `bsi-fis-calore.js` | `f0372b5130b1b8d84d085acf48b1b441232e88e2e42e617d33f96e06d184f828` |
 | `bsi-fis-ising.js` | `1b86bde3a67ce910be00c7e2a4f58c9adc0ac86a86249f628fabd9b4f03cc47f` |
 | `bsi-fis-particelle.js` | `94f56f4405ad17bda8eb05ee1565efdc727c238b0c0fee60e6fef38a4b7ae61c` |
 | `bsi-fis-analitica.js` | `22da8f17c59823e33cdc68acaa6054dc741d09d12db8aa86a4e9f2e7274a61ca` |
@@ -618,7 +618,7 @@ availability.
 | `bsi-mondi-scheda.js` | `261d0da5a7f37d01787f1dfe716b1ca76c07b448565c69cbd6043c9df2290566` |
 | `bsi-nube-volume.js` | `57d1c44632c5c1b7829093098f5cd4f816123932983cc24edcdd2a9f5d7ce325` |
 | `bsi-molecole-vere.js` | `f4944cc78c6254ecf0abedaf6c8a145eaec18be606778062226161f3100bb155` |
-| `bsi-ftir-vivo.js` | `d2decbd594d026dd144dc0fd7738dc6e543ab5cbf89e84e4d233557389d4c3c1` |
+| `bsi-ftir-vivo.js` | `e23e022edbc619226f23654e7a59ca84e374bd1fc84d93213527079bf80b99cd` |
 | `bsi-galassie-vere.js` | `00223ed9a5237bb3b19a5b415ed83b24729dc0fd5a56770efc58823ea75e71f9` |
 | `bsi-esomondi.js` | `aaaf407565c4ddde9d3463eee1476a4020b2a94da34f3a268aebfe0debb1f6ea` |
 | `bsi-scala.js` | `991e614a2900ac522959b624b3ce67c5cc93712d170f159becde19be8dd85251` |
@@ -804,4 +804,4 @@ the upstream projects are reproduced in `THIRD_PARTY_NOTICES.md`.
 > permissive licences listed above cover **only** the bundled third-party
 > libraries, and do not extend to the application.
 
-_Generated on 2027-01-01T23:24:49.342Z._
+_Generated on 2027-01-02T01:46:09.097Z._
