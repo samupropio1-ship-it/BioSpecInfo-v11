@@ -240,9 +240,9 @@
       '#bsiRD .scorciatoie{width:min(640px,100%);font:400 .92rem/1.5 system-ui,sans-serif;color:#cfefff;background:#041a27;border:1px solid #13506e;border-radius:10px;padding:10px 14px;margin-top:12px}' +
       '.scorciatoie h3{margin:12px 0 4px;font:700 .95rem system-ui,sans-serif;color:#7fe7ff}.scorciatoie h3:first-child{margin-top:2px}.scorciatoie ol{margin:0;padding-left:20px}.scorciatoie li{margin:2px 0}.scorciatoie .nota{font-size:.84rem;color:#9fc3e0;margin:6px 0}' +
       '.scorciatoie code{overflow-wrap:anywhere;color:#7fe7ff}.scorciatoie .interruttori{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.scorciatoie .esito{min-height:1.3em;margin-top:6px;color:#9fe8c4;font-size:.86rem}' +
-      '#bsiRV-chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:100055;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:#03141f;color:#bff3ff;border:1px solid #2a8fbf;border-radius:999px;padding:4px 6px 4px 14px;font:600 .82rem system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
+      '#bsiRV-chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:100055;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:#03141f;color:#bff3ff;border:1px solid #2a8fbf;border-radius:999px;padding:4px 6px 4px 14px;font:600 .82rem system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
       '#bsiRV-chip.on{border-color:#1fb58f}#bsiRV-chip button{min-height:36px;min-width:36px;border-radius:999px;border:1px solid #2a8fbf;background:#082b40;color:#e8fbff;font:inherit;cursor:pointer;padding:4px 10px}#bsiRV-chip.fermo{padding-left:6px;border-color:#ffb86b}' +
-      '#bsiRV-novita{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100058;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:#04182a;color:#e8fbff;border:1px solid #2fa8e0;border-radius:14px;padding:12px 44px 12px 14px;font:400 .9rem/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
+      '#bsiRV-novita{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:100058;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:#04182a;color:#e8fbff;border:1px solid #2fa8e0;border-radius:14px;padding:12px 44px 12px 14px;font:400 .9rem/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
       '#bsiRV-novita b{color:#7fe7ff}#bsiRV-novita p{margin:4px 0 8px}#bsiRV-novita .tasti{display:flex;flex-wrap:wrap;gap:6px}#bsiRV-novita button{min-height:40px;border-radius:9px;border:1px solid #2a8fbf;background:#082b40;color:#e8fbff;font:600 .85rem system-ui,sans-serif;padding:4px 10px;cursor:pointer}' +
       '#bsiRV-novita .chiudi{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;padding:0}' +
       '@media (prefers-reduced-motion:reduce){#bsiRV .reattore:before,#bsiRV .reattore:after,#bsiRV .nucleo{animation:none}}';
@@ -620,7 +620,7 @@
   function invito(cosa) {
     stile(); if (D.getElementById('bsiRV-invito')) return null;
     var b = el('button', { type: 'button', id: 'bsiRV-invito', class: 'riprendi' }, '🌅 Sveglia Spectra');
-    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:100050;min-height:44px;border-radius:22px;border:1px solid #00c9b7;background:rgba(5,10,22,.92);color:#d7f7f3;font:600 14px system-ui,sans-serif;padding:8px 16px;cursor:pointer';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:100050;min-height:44px;border-radius:22px;border:1px solid #00c9b7;background:rgba(5,10,22,.92);color:#d7f7f3;font:600 14px system-ui,sans-serif;padding:8px 16px;cursor:pointer';
     b.onclick = function () { if (b.parentNode) b.parentNode.removeChild(b); risveglio({ tocca: true }); };
     D.body.appendChild(b); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 20000); return b;
   }

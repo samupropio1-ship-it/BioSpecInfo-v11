@@ -24,6 +24,9 @@ const { execSync } = require('child_process');
 
 const RADICE = path.resolve(__dirname, '..');
 
+/* (v376) le impronte dentro sw.js vanno rifatte prima di calcolare quella di sw.js */
+execSync('node ' + JSON.stringify(path.join(__dirname, 'genera-impronte.js')), { cwd: RADICE, stdio: 'inherit' });
+
 /* Ogni componente e' dichiarato con la licenza e il ruolo. Le licenze sono
    quelle dei progetti a monte: vanno aggiornate se si cambia versione. */
 const COMPONENTI = [
@@ -589,6 +592,8 @@ const PROPRI = [
     ruoloEn: 'Spectra Studio lessons (predict → test → prove → reveal): the fall, the shape of water, the Basel problem, with verified computations.' },
   { file: 'bsi-spectra-creatore.js', ruolo: 'Spectra riconosce il suo creatore: prova con la frase segreta confrontata come impronta SHA-256 (deterrente, non controllo d\'accesso).',
     ruoloEn: 'Spectra recognises its creator: a secret-phrase check compared as a SHA-256 fingerprint (a deterrent, not access control).' },
+  { file: 'bsi-barra.js', ruolo: 'La barra in basso (materie, Spectra, Cerca, Strumenti) e «Cerca e vai»: sezioni, schede e teoria, anche con un refuso; preferite e ultime aperte.',
+    ruoloEn: 'The bottom bar (subjects, Spectra, Search, Tools) and «Search and go»: sections, tabs and theory, typo-tolerant; favourites and recently opened.' },
   { file: 'bsi-aggiorna.js', ruolo: '«Controlla aggiornamenti»: versione in uso dal service worker, versione pubblicata da sw.js.',
     ruoloEn: '«Check for updates»: version in use from the service worker, published version from sw.js.' },
   { file: 'bsi-fis-fluidi.js', ruolo: 'Fluidi: Venturi e Bernoulli, viscosità e Stokes, capillarità.',

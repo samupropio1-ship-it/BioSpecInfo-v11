@@ -278,13 +278,13 @@ function carica() {
       fab: [...document.querySelectorAll('.bsi-mat-fab')].filter(b => b.offsetParent).map(b => b.dataset.materia).join(','),
       icone: [...document.querySelectorAll('.bsi-mat-fab .ico3d')].length,          /* v252: icone in 3D (atomo, Σ, beuta) */
       nomi: [...document.querySelectorAll('.bsi-mat-fab')].every(b => (b.getAttribute('aria-label') || '').length > 5),
-      sopraSpectra: (() => { const b = document.getElementById('bsi-materie'), sp = document.getElementById('bsi-spectra-fab'); if (!b || !sp) return false; return b.getBoundingClientRect().bottom <= sp.getBoundingClientRect().top + 1; })()
+      nellaBarra: (() => { const b = document.getElementById('bsi-materie'), B = document.getElementById('bsi-barra'), v = document.getElementById('bsiJV-fab'); if (!b || !B || !v) return false; const r = b.getBoundingClientRect(), R = B.getBoundingClientRect(); return r.top >= R.top - 1 && r.bottom <= R.bottom + 1 && r.right <= v.getBoundingClientRect().left + 1; })()
     }));
     await pg.evaluate(() => { const g = document.getElementById('bsi-guide'); if (g) g.remove(); try { localStorage.removeItem('bsi-materia'); } catch (e) {} });
     const s0 = await stato();
     att('all’avvio: chimica, con i gruppi di chimica più Studio e Utility', '0,1,10,2,3,4,5,6', s0.tabs);
     att('  · e due pulsanti: fisica e matematica, con due icone diverse', 'fisica,matematica|2', s0.fab + '|' + s0.icone);
-    vero('  · con un nome accessibile, e sopra Spectra', s0.nomi && s0.sopraSpectra);
+    vero('  · con un nome accessibile, dentro la barra, a sinistra di Spectra', s0.nomi && s0.nellaBarra);
     await pg.click('.bsi-mat-fab[data-materia="fisica"]'); await pg.waitForTimeout(1000);
     const s1 = await stato(), area1 = await pg.evaluate(() => !!document.getElementById('sareafis').offsetParent);
     /* v237: la fisica ha due gruppi, ⚛️ Fisica (7) e 🔭 Astrofisica (9) */

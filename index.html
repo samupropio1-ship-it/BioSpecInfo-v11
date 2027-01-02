@@ -841,6 +841,36 @@ input::placeholder, textarea::placeholder { color: #888888; }
 </style>
 </head>
 <body>
+<!-- (v376) LA BARRA. E' scritta qui, prima di ogni altra cosa, perche' si veda al primo istante: il resto dell'app arriva dopo.
+     Un tocco dato in anticipo si ricorda e parte appena la parte che serve e' pronta (bsi-barra.js). -->
+<style id="bsiBR-stile">
+#bsi-barra{--bw:min(100%,560px);position:fixed;z-index:99989;left:calc(50% - var(--bw)/2);width:var(--bw);bottom:0;height:calc(62px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:0 0 env(safe-area-inset-bottom,0px);display:flex;background:linear-gradient(180deg,#0d1d30,#060e1a);border-top:1px solid #24507a;box-shadow:0 -6px 24px rgba(0,0,0,.45);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (min-width:620px){#bsi-barra{border:1px solid #24507a;border-bottom:0;border-radius:18px 18px 0 0}}
+#bsi-barra button{flex:1 1 0;min-width:0;border:0;background:none;color:#d5e2f0;font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.1;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#bsi-barra button:focus-visible{outline:2px solid #5eead4;outline-offset:-4px;border-radius:12px}
+#bsi-barra i{font-style:normal;font-size:23px;line-height:28px;height:28px}
+#bsi-barra .sp i{width:54px;height:54px;margin-top:-26px;border-radius:50%;border:2px solid #8fb0ff;background:radial-gradient(circle at 50% 42%,#17407e,#050b1e 72%);display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+#bsi-barra button.attesa i{animation:bsiBRatt .8s ease-in-out infinite alternate}@keyframes bsiBRatt{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#bsi-barra button.attesa i{animation:none;opacity:.5}}
+#bsi105-fab,#hdr-actions{display:none!important} /* la barra di prima: non deve lampeggiare all'avvio */
+/* i pulsanti veri, quando nascono, prendono posto qui dentro */
+html body #bsi-materie{left:calc(50% - min(100%,560px)/2)!important;right:auto!important;width:calc(min(100%,560px)*.4);bottom:env(safe-area-inset-bottom,0px)!important;height:61px;flex-direction:row;gap:0;align-items:stretch}
+html body .bsi-mat-fab{flex:1 1 0;min-width:0;width:auto;height:61px;border:0;border-radius:12px;background:none;box-shadow:none;flex-direction:column;justify-content:space-between;padding:6px 0 7px}
+html body .bsi-mat-fab:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.05)}
+html body .bsi-mat-fab .nome{position:static;transform:none;opacity:1;background:none;border:0;padding:0;font:600 11.5px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#d5e2f0}
+html body #bsiJV-fab{left:calc(50% - 29px)!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)!important;z-index:99991!important}
+html body #bsi14-fab{left:calc(50% + min(100%,560px)*.3)!important;right:auto!important;width:calc(min(100%,560px)*.2);height:61px;bottom:env(safe-area-inset-bottom,0px)!important;z-index:99991!important;border-radius:12px;background:none;box-shadow:none;font-size:23px;line-height:28px;padding:0 0 21px;box-sizing:border-box}
+html body #bsi14-fab:hover{background:rgba(255,255,255,.05)}#bsi14-fab:focus-visible{outline:2px solid #5eead4;outline-offset:-4px}
+html body #bsi-spectra-fab{visibility:hidden!important;pointer-events:none!important}
+@media print{#bsi-barra{display:none!important}}
+</style>
+<nav id="bsi-barra" aria-label="Barra principale"><button type="button" data-v="fisica"><i aria-hidden="true"></i><span></span></button><button type="button" data-v="matematica"><i aria-hidden="true"></i><span></span></button><button type="button" data-v="spectra" class="sp"><i aria-hidden="true">⚛️</i><span>Spectra</span></button><button type="button" data-v="cerca"><i aria-hidden="true">🔍</i><span>Cerca</span></button><button type="button" data-v="strumenti"><i aria-hidden="true">✨</i><span>Strumenti</span></button></nav>
+<script>
+(function(){ var B=document.getElementById('bsi-barra'),b=B.querySelectorAll('button'),M={chimica:['⚗️','Chimica','Chemistry'],fisica:['⚛️','Fisica','Physics'],matematica:['📐','Matematica','Maths']},o=['chimica','fisica','matematica'],c='chimica',en=0;
+ try{ c=localStorage.getItem('bsi-materia'); en=localStorage.getItem('bsi-lingua')==='en'; }catch(e){} if(!M[c]) c='chimica'; o=o.filter(function(x){return x!==c;});
+ for(var i=0;i<2;i++){ b[i].setAttribute('data-v',o[i]); b[i].firstChild.textContent=M[o[i]][0]; b[i].lastChild.textContent=M[o[i]][en?2:1]; } if(en){ b[3].lastChild.textContent='Search'; b[4].lastChild.textContent='Tools'; B.setAttribute('aria-label','Main bar'); }
+ window.BSIBarraCoda=null; B.addEventListener('click',function(e){ var t=e.target.closest('button'); if(!t||(window.BSIBarra&&window.BSIBarra.fai(t.getAttribute('data-v')))) return; [].forEach.call(b,function(x){x.classList.toggle('attesa',x===t);}); window.BSIBarraCoda=t.getAttribute('data-v'); }); })();
+</script>
 <script>window.BSI_EDITION='pro';
 /* Questa stringa era ferma a "v140-2026-06" mentre il service worker era
    arrivato alla v161: chi voleva sapere se l'app si fosse aggiornata
@@ -15126,7 +15156,7 @@ function createPomodoroWidget(){
   if(document.getElementById('pomoWidget')) return;
   var w = document.createElement('div');
   w.id = 'pomoWidget';
-  w.style.cssText = 'position:fixed;bottom:20px;right:20px;background:var(--c-primary,#00c896);color:#06141f;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px rgba(0,0,0,.35);z-index:9000;min-width:180px;user-select:none;transition:all .3s';
+  w.style.cssText = 'position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));right:20px;background:var(--c-primary,#00c896);color:#06141f;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px rgba(0,0,0,.35);z-index:9000;min-width:180px;user-select:none;transition:all .3s';
   w.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'
     +'<span style="font-size:13px;font-weight:700;opacity:.85" id="pomoPhase">\uD83C\uDF45 Studio</span>'
     +'<div style="display:flex;gap:6px">'
@@ -16592,7 +16622,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if(shareBtn){
     var searchBtn = document.createElement('button');
     searchBtn.id = 'globalSearchBtn';
-    searchBtn.onclick = openGlobalSearch;
+    searchBtn.onclick = function(){ openGlobalSearch(); };
     searchBtn.title = 'Ricerca globale (Ctrl+K)';
     searchBtn.style.cssText = 'background:var(--c-primary,#00c896);color:#06141f;border:none;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;margin-right:8px;display:flex;align-items:center;gap:6px';
     searchBtn.innerHTML = '🔍 Cerca <span style="opacity:.7;font-size:11px">Ctrl+K</span>';
@@ -31436,7 +31466,7 @@ window.exportPDF=function(){
     var bar = document.createElement('div');
     bar.id = 'bsi-agg-bar';
     bar.setAttribute('role','status');
-    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));'+
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));'+
       'z-index:100000;background:#0d2a3a;color:#e9eef6;border:1px solid #00c9b7;border-radius:12px;'+
       'padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;'+
       'box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:13px;max-width:640px;margin:0 auto';
@@ -31494,7 +31524,7 @@ window.exportPDF=function(){
       if(window.matchMedia('(display-mode:standalone)').matches) return;
       var bar = document.createElement('div');
       bar.id = 'pwa-bar';
-      bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#0d1522;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(0,0,0,.4);font-family:system-ui';
+      bar.style.cssText = 'position:fixed;bottom:calc(62px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:9999;background:#0d1522;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(0,0,0,.4);font-family:system-ui';
       var left = document.createElement('div');
       left.style.cssText='display:flex;align-items:center;gap:10px';
       left.innerHTML = '<span style="font-size:1.8rem">📲</span><div><div style="font-weight:800;font-size:1rem">Installa BioSpecInfo</div><div style="font-size:.8rem;opacity:.85">App gratuita offline</div></div>';
@@ -32366,6 +32396,7 @@ window.addEventListener('load', init);
 <script src="./bsi-ponte-menu.js" defer></script>
 <!-- i pulsanti per cambiare materia, sopra Spectra e ✨ -->
 <script src="./bsi-materie.js" defer></script>
+<script src="./bsi-barra.js" defer></script>
 <script src="./bsi-attrezzi.js" defer></script>
 <script src="./bsi-materie-app.js" defer></script>
 <!-- (v259) Spectra è il nucleo olografico: il volto androide non si carica più. <script src="./bsi-spectra-volto.js" defer></script> -->
@@ -38237,9 +38268,6 @@ _s.textContent = [
   // FAB: bottom=88px batte qualsiasi navbar Android (3-tasti ~56px, gesture ~32px)
   // z-index=2147483647 = massimo CSS, batte ogni overlay dell'app
   '#bsi14-fab{',
-  'bottom:88px!important;',
-  'right:20px!important;',
-  'z-index:2147483647!important;',
   'display:flex!important;',
   'visibility:visible!important;',
   'opacity:1!important;',
@@ -38299,7 +38327,7 @@ window._bsiOverlayOpen = function(){
 };
 window._bsiSyncFabs = function(){
   var vuole = window._bsiOverlayOpen() ? 'none' : 'flex';
-  ['bsi14-fab','bsi-spectra-fab'].forEach(function(id){
+  ['bsi14-fab','bsi-spectra-fab','bsi-barra'].forEach(function(id){
     var e = document.getElementById(id);
     if(!e) return;
     // Si scrive SOLO se cambia: l'osservatore qui sotto guarda anche gli
@@ -38326,9 +38354,6 @@ var _fabTimer = setInterval(function(){
     f.style.setProperty('display','flex','important');
     f.style.setProperty('visibility','visible','important');
     f.style.setProperty('opacity','1','important');
-    f.style.setProperty('bottom','88px','important');
-    f.style.setProperty('right','20px','important');
-    f.style.setProperty('z-index','2147483647','important');
   }
 }, 2000);
 // Ferma dopo 30s (non serve tenere attivo in eterno)
@@ -38347,7 +38372,6 @@ var _s = document.createElement('style');
 _s.textContent = [
 
   /* ── FAB: leggermente più alto (sopra navbar + respiro) ── */
-  '#bsi14-fab{bottom:108px!important;}',
 
   /* ── Guida (openBSIGuide): padding-bottom aumentato così "Avanti →" non viene tagliato */
   '#bsi-guide{padding-bottom:72px!important;}',
@@ -38356,13 +38380,13 @@ _s.textContent = [
   '#bsi14-panel{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important;}',
 
   /* ── Scroll-to-top: segue il FAB ── */
-  '#bsi-scroll-top{bottom:108px!important;}',
+  '#bsi-scroll-top{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)!important;}',
 
   /* ── Ogni sezione del main: scrollabile, con spazio sotto per FAB ── */
   '#main{',
   '  overflow-y:auto!important;',
   '  -webkit-overflow-scrolling:touch!important;',
-  '  padding-bottom:190px!important;',
+  '  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px)!important;',
   '}',
 
   /* ── Contenitori interni delle sezioni: non bloccare lo scroll ── */
@@ -38378,7 +38402,7 @@ document.head.appendChild(_s);
 var _w2 = setInterval(function(){
   var f = document.getElementById('bsi14-fab');
   // non tocco il FAB mentre un overlay a tutto schermo e' aperto (vedi _bsiSyncFabs)
-  if(f && !(window._bsiOverlayOpen && window._bsiOverlayOpen())) f.style.setProperty('bottom','108px','important');
+  /* (v376) la posizione la decide la barra (bsi-barra.js) */
 }, 2000);
 setTimeout(function(){ clearInterval(_w2); }, 30000);
 
