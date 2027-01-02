@@ -255,6 +255,7 @@
       return 1 - Math.pow(2, -9 * x) * Math.cos(x * Math.PI * 2.6);
     }
 
+    function fuoco() { return globale.BSIMolVere ? globale.BSIMolVere.focale(W, H) : Math.max(350, 1.5 * Math.max(W, H)); }
     function proj(x, y, z) {
       var x0 = x - cx, y0 = y - cy, z0 = z - cz;
       var x1 = x0 * Math.cos(rotY) - z0 * Math.sin(rotY);
@@ -262,7 +263,7 @@
       var y2 = y0 * Math.cos(rotX) - z1 * Math.sin(rotX);
       var z2 = y0 * Math.sin(rotX) + z1 * Math.cos(rotX);
       /* z verso chi guarda: più vicino, più grande (v364: prima la prospettiva era rovesciata) */
-      var f = 350, dz = Math.max(60, f - z2 * scalaBase * scala);
+      var f = fuoco(), dz = Math.max(60, f - z2 * scalaBase * scala);
       return { sx: W/2 + x1 * scalaBase * scala * (f/dz),
                sy: H/2 - y2 * scalaBase * scala * (f/dz), z: z2, depth: dz, v: [x1, y2, z2] };
     }
@@ -558,13 +559,13 @@ if (!(vera && vera.fondo && vera.fondo(ctx, W, H))) {
 
       /* atomi */
       pts.slice().sort(function (x, y) { return x.p.z - y.p.z; }).forEach(function (pt) {
-        var r = Math.max(5, Math.min(14, 10 * (350/Math.max(200, pt.p.depth)))) *
+        var r = Math.max(5, Math.min(14, 10 * (fuoco()/Math.max(200, pt.p.depth)))) *
                 (0.2 + 0.8 * Math.min(1, pt.q * 1.15));
         var spento = qualcosaInEvidenza && !evidenti[pt.i];
         var scelto = scelti.indexOf(pt.i) >= 0;
         var col = rgb(colore(pt.a));
         var chiaro = spento ? 0.3 : 1;
-        if (reso) r = Math.max(5, (globale.BSIMolVere.RAGGI[pt.a.el] || 0.46) * scalaBase * scala * 350 / pt.p.depth) * (0.2 + 0.8 * Math.min(1, pt.q * 1.15));
+        if (reso) r = Math.max(5, (globale.BSIMolVere.RAGGI[pt.a.el] || 0.46) * scalaBase * scala * fuoco() / pt.p.depth) * (0.2 + 0.8 * Math.min(1, pt.q * 1.15));
         else {
         var g = ctx.createRadialGradient(pt.p.sx - r*0.3, pt.p.sy - r*0.3, 1, pt.p.sx, pt.p.sy, r);
         g.addColorStop(0, 'rgba(' + Math.min(255,col[0]+80) + ',' + Math.min(255,col[1]+80) +

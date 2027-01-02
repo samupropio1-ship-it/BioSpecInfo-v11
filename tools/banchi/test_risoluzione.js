@@ -12,7 +12,7 @@
    · i conti: 4K = 1,5× i pixel fisici (fino a 4×), nativa = i pixel fisici,
      risparmio = 1×; mai oltre 3840 px sul lato lungo né oltre 3840×2160
      pixel per tela;
-   · sul telefono a 3× una scena 3D disegna davvero a 4× (non più a 2×), la
+   · sul telefono a 3× una scena 3D disegna a 3×, i pixel veri (v375), la
      resa cinema usa un bersaglio multicampionato e niente grana;
    · cambiare modo aggiorna subito le scene già aperte; la foto 📷 esce a
      3840 px; nessun errore.
@@ -41,7 +41,7 @@ function vero(d, c) { att(d, true, !!c); }
   const mem = {}, ctx = { Math, Object, Array, String, Number, setInterval: () => 0, clearInterval() {}, localStorage: { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = v; } }, devicePixelRatio: 3, Event: function () {}, CustomEvent: function () {}, dispatchEvent() {} };
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(RADICE, 'bsi-risoluzione.js'), 'utf8'), ctx);
   const R = ctx.BSIRisoluzione;
-  att('telefono a 3×, modo 8K (predefinito): 6× (prima 2×)', 6, R.dpr(412, 500));
+  att('schermo a 3× con mouse, modo 8K (predefinito): 6× (prima 2×)', 6, R.dpr(412, 500));
   R.imposta('nativa'); att('modo nativa: 3×', 3, R.dpr(412, 500));
   R.imposta('risparmio'); att('modo risparmio: 1×', 1, R.dpr(412, 500));
   R.imposta('ultra'); ctx.devicePixelRatio = 1; att('modo 4K a 1×: 1,5× (supercampionamento)', 1.5, R.dpr(800, 450));
@@ -75,11 +75,11 @@ function vero(d, c) { att(d, true, !!c); }
     return o;
   });
   att('modo predefinito: 8K', 'max8k', r.modo);
-  vero('una scena 3D (Meccanismi 3D) disegna a 6× i pixel CSS in 8K (prima 2×): ' + r.rapporto + '×', r.rapporto >= 5.5);
+  vero('una scena 3D (Meccanismi 3D) sul telefono disegna ai pixel veri dello schermo, 3×, e non di più (v375): ' + r.rapporto + '×', Math.abs(r.rapporto - 3) < .05);
   vero('resa cinema con bersaglio multicampionato (MSAA ' + r.msaa + '×) e senza grana', r.msaa >= 2 && r.grana === 0);
   vero('il renderer è registrato, il pulsante della qualità c\'è («' + r.bottone + '» → «' + r.bottone2 + '»)', r.agganciato && r.bottone === '8K' && /Risparmio|Saver/.test(r.bottone2));
-  att('cambiando modo la scena aperta si aggiorna subito (risparmio 1×, poi di nuovo 4K 4×)', '1 4', r.risparmio + ' ' + r.ritorno);
-  vero('la foto 📷 esce fino a 8K (' + r.foto + ' px, ≤ 7680) e poi la scena torna come prima (' + r.dopoFoto + '×)', r.foto > 3840 && r.foto <= 7680 && r.dopoFoto >= 5.5);
+  att('cambiando modo la scena aperta si aggiorna subito (risparmio 1×, poi di nuovo 4K, sul telefono 3×)', '1 3', r.risparmio + ' ' + r.ritorno);
+  vero('la foto 📷 esce fino a 8K (' + r.foto + ' px, ≤ 7680) e poi la scena torna come prima (' + r.dopoFoto + '×)', r.foto > 3840 && r.foto <= 7680 && Math.abs(r.dopoFoto - 3) < .05);
   vero('anche le tele 2D disegnano oltre 2× (' + r.tela2d + '×)', r.tela2d > 2);
   att('nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
   await b.close();

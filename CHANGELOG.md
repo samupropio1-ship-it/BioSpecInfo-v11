@@ -21,6 +21,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Stelle**: evoluzione con superficie viva, nebulosa planetaria e supernova in volume; politropo aperto a spicchio con gli archi che racchiudono il 50 % e il 90 % della massa; plasma attorno alle reazioni nucleari.
 - **Esopianeti, sistema solare, orbite, eliosfera, onde gravitazionali, paraboloide di Flamm**: cielo vero e materiali nuovi al posto dei fondi piatti.
 - **Corretto**: la mappa della Via Lattea a contorni perdeva il cielo australe. Ora la fascia è calcolata da un modello del disco visto dal Sole; nubi e zone scure hanno posizione vera e forma semplificata.
+- **Fluidità**: nelle scene di astronomia in volume vale lo stesso regolatore; mentre le muovi calano i pixel, da ferme tornano tutti.
+
+### ⚗ Molecole
+- Le sfere ai bordi non escono più ovali: la telecamera arretra sulle tele grandi. Carbonio grafite invece che nero. La nube di elettroni è più chiara dove gli elettroni sono più fitti.
+
+### 🧪 Banchi
 - Due banchi nuovi: `test_tocca` e `test_astrovivo`, 20 controlli ciascuno.
 
 ---

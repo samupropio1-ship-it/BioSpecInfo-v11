@@ -141,7 +141,7 @@
   if (g.setInterval && g.document && g.document.addEventListener) setInterval(function () { if (renderer.length > SVEGLIE) censimento(); }, 4000);
   function applica() {
     renderer.forEach(function (r) {
-      try { annota(r); if (!r.domElement || !r.domElement.isConnected || r.__bsiFisso) return; var c = r.domElement, w = c.clientWidth, h = c.clientHeight; if (w && h) { r.setPixelRatio(dpr(w, h)); r.setSize(w, h, false); } } catch (e) { }
+      try { annota(r); if (!r.domElement || !r.domElement.isConnected || r.__bsiFisso) return; var c = r.domElement, w = c.clientWidth, h = c.clientHeight; if (w && h) { r.setPixelRatio(dpr(w, h) * (r.__volume || 1)); r.setSize(w, h, false); } } catch (e) { }
     });
     try { g.dispatchEvent(new Event('resize')); g.dispatchEvent(new CustomEvent('bsi-risoluzione', { detail: { modo: modo(), dpr: dpr() } })); } catch (e) { }
   }

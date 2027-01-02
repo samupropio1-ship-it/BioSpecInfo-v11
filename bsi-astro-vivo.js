@@ -26,7 +26,7 @@
   /* ── 1. atlante di galassie ── sedici ritratti 256×256, uno per fotogramma */
   var RITRATTI = [['SBb', 0.35], ['Sb', 0.75], ['Sc', 0.2], ['Sb', 1.28], ['SBc', 0.6], ['Sa', 1.0], ['E1', 0], ['Sc', 1.1], ['Sb', 0.1], ['S0', 1.2], ['SBb', 0.95], ['E4', 0.4], ['Irr', 0.3], ['Sc', 0.7], ['Sb', 1.5], ['Irr', 0.9]];
   function ritratti(S, T) {
-    if (S._atlGal) return S._atlGal;
+    fluido(S); if (S._atlGal) return S._atlGal;
     var L = 256, rt = new T.WebGLRenderTarget(4 * L, 4 * L, { minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true, depthBuffer: false, stencilBuffer: false }), k = 0, sc = new T.Scene(), cam = new T.PerspectiveCamera(20, 1, 1, 400), tipi = g.BSIAstroGalassie && g.BSIAstroGalassie.TIPI || g.BSIAstroGalassie && g.BSIAstroGalassie.tipi || {}, pulito = 0;
     cam.up.set(0, 0, 1); S._atlGal = { tex: rt.texture, rt: rt, fatti: function () { return k; } };
     function parametri(n) { return tipi[n] || (n.charAt(0) === 'E' ? { ell: +n.charAt(1) / 10 } : n === 'Irr' ? { irr: true } : n === 'S0' ? { fb: 0.42, m: 0, pitch: 0, giovani: 0, polv: 0, barra: 0, eps: 0 } : { fb: n === 'Sa' ? 0.3 : n.slice(-1) === 'b' ? 0.16 : 0.07, m: 2, pitch: n === 'Sa' ? 8 : n.slice(-1) === 'b' ? 13 : 20, giovani: n === 'Sa' ? 0.07 : n.slice(-1) === 'b' ? 0.14 : 0.23, polv: 0.09, barra: n.slice(0, 2) === 'SB' ? 1.05 : 0, eps: 0.34 }); }
@@ -161,5 +161,20 @@
   /* il cielo vero di Hipparcos al posto dei puntini a caso; se manca il modulo torna null */
   function cielo(T, R, o) { return g.BSIMondi && g.BSIMondi.cielo ? g.BSIMondi.cielo(T, R, o || { forza: 0.55 }) : null; }
 
-  g.BSIAstroVivo = { pronto: pronto, galassie: galassie, profondo: profondo, ritratti: ritratti, gas: gas, politropo: politropo, volta: volta, suolo: suolo, velo: velo, plasma: plasma, telo: telo, bolla: bolla, terreno: terreno, cielo: cielo };
+  /* ── fluidità ── le scene in volume costano per ogni pixel: in moto se ne disegnano quanti la scheda grafica regge (mediana di 6 fotogrammi attorno a 17–24 ms),
+     appena la scena si ferma torna alla misura piena. L'ultimo valore buono resta nella memoria del dispositivo */
+  function fluido(S) {
+    if (S._fluido || S._quadro || !S.ren) return S; S._fluido = 1; var f = 0.6, L = [], prima = 0, blocco = 0, fermo = 0, R = S.ren;
+    try { f = +g.localStorage.getItem('bsi-volume-f') || (g.innerWidth < 800 ? 0.5 : 0.75); } catch (e) { }
+    function metti(x) { if (S._film) x = 1; if (Math.abs((R.__volume || 1) - x) < 0.02) return; R.__volume = x; var c = R.domElement, w = c.clientWidth, h = c.clientHeight; if (w && h && g.BSIRisoluzione) { R.setPixelRatio(g.BSIRisoluzione.dpr(w, h) * x); R.setSize(w, h, false); S.sporca = true; } }
+    function giro() {
+      if (S._film) { metti(1); return false; } var ora = g.performance.now(), d = ora - prima; prima = ora; if ((R.__volume || 1) !== f) metti(f);
+      clearTimeout(fermo); fermo = setTimeout(function () { if (!S.attiva && S.box.isConnected && R.__volume !== 1) { metti(1); S.sporca = true; try { S.disegna(); } catch (e) { } } }, 260);
+      if (S._atlGal && S._atlGal.fatti() < 16) { L = []; return false; } if (d > 4 && d < 2500) L.push(d); if (L.length >= 6) { var m = L.slice().sort(function (a, b) { return a - b; })[3], n = f; L = []; if (m > 24) { n = f * Math.max(0.55, Math.sqrt(18 / m)); blocco = ora + 12000; } else if (m < 17.6 && ora > blocco) { n = f * 1.12; blocco = ora + 1500; } var minimo = 0.62 / Math.max(1, g.devicePixelRatio || 1); n = Math.max(minimo, Math.min(1, n)); if (Math.abs(n - f) > 0.02) { f = n; try { g.localStorage.setItem('bsi-volume-f', f.toFixed(3)); } catch (e) { } } }
+      return false;
+    }
+    S._giroFluido = giro; S.fotogrammi.push(giro); var p = S.pulisci; S.pulisci = function () { p.apply(S, arguments); S.fotogrammi.push(giro); }; return S;
+  }
+
+  g.BSIAstroVivo = { fluido: fluido,  pronto: pronto, galassie: galassie, profondo: profondo, ritratti: ritratti, gas: gas, politropo: politropo, volta: volta, suolo: suolo, velo: velo, plasma: plasma, telo: telo, bolla: bolla, terreno: terreno, cielo: cielo };
 })(typeof window !== 'undefined' ? window : globalThis);

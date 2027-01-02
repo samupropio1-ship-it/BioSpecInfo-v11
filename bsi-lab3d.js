@@ -121,7 +121,7 @@
        secondi con molte scene. Si adatta quando torna visibile (IntersectionObserver). */
     if (!fs && !this.box.clientWidth) { this.sporca = true; return; }
     var w = Math.max(260, this.box.clientWidth || 600), h = fs ? (globale.innerHeight || 700) : Math.round(Math.min(w * this.rapporto, (globale.innerHeight || 900) * 0.7));
-    if (globale.BSIRisoluzione) this.ren.setPixelRatio(globale.BSIRisoluzione.dpr(w, h));
+    if (globale.BSIRisoluzione) this.ren.setPixelRatio(globale.BSIRisoluzione.dpr(w, h) * (this.ren.__volume || 1));
     this.ren.setSize(w, h, true); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.sporca = true; this.avvia();
   };
   Scena.prototype.inquadra = function (r, th, ph) { this.vista.r = r; if (th != null) this.vista.th = th; if (ph != null) this.vista.ph = ph; this.vistaIniziale = { r: this.vista.r, th: this.vista.th, ph: this.vista.ph }; this.sporca = true; this.avvia(); };

@@ -372,7 +372,7 @@
         var L5 = soluzione(st.n), xm = isFinite(L5.xi1) ? L5.xi1 : 12, cu = [0], xv = [0];
         for (var h = 1; h < L5.xi.length && L5.xi[h] <= xm; h++) { var p0 = L5.xi[h - 1], p1 = L5.xi[h]; cu.push(cu[h - 1] + 0.5 * (Math.pow(Math.max(0, L5.theta[h - 1]), st.n) * p0 * p0 + Math.pow(Math.max(0, L5.theta[h]), st.n) * p1 * p1) * (p1 - p0)); xv.push(p1); }
         var quota = function (f) { for (var q = 1; q < cu.length; q++) if (cu[q] >= f * cu[cu.length - 1]) return xv[q] / xm; return 1; }, pas = L5.xi.length > 1 ? L5.xi[1] - L5.xi[0] : 1e-3;
-        if (!corpo) { corpo = W.politropo(T, 3); S.aggiungi(corpo); S.ogniFotogramma(function (dt) { corpo.passo(dt); return true; }); }
+        if (!corpo) { corpo = W.politropo(T, 3); W.fluido(S); S.aggiungi(corpo); S.ogniFotogramma(function (dt) { corpo.passo(dt); return true; }); }
         var m5 = quota(0.5), m9 = quota(0.9);
         corpo.profilo(function (x) { var X = x * xm, a = 0, b = L5.xi.length - 1; while (b - a > 1) { var m = (a + b) >> 1; if (L5.xi[m] < X) a = m; else b = m; } return Math.max(0, L5.theta[a]); }, m5, m9, st.n);
         S.didascalia.textContent = t('Politropo n = ', 'Polytrope n = ') + st.n + t(' aperto: il colore è la temperatura θ(ξ). Arco verde: metà della massa entro ', ' cut open: colour is the temperature θ(ξ). Green arc: half the mass within ') + m5.toFixed(2) + ' R; ' + t('arco arancio: 90 % entro ', 'orange arc: 90% within ') + m9.toFixed(2) + ' R';
@@ -486,7 +486,7 @@
         S.aggiungi(cieloStellato(T, 2200, 70, 14));
         stella = new T.Group(); sup = new T.Mesh(new T.SphereGeometry(1, 72, 48), materialeSuperficie(T)); stella.add(sup); S.aggiungi(stella);
         if (globale.BSIMondi && globale.BSIMondi.stella) { vera = globale.BSIMondi.stella(T, 1, { K: 5772 }); sup.visible = false; stella.add(vera); }
-        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { gasV = globale.BSIAstroVivo.gas(T, {}); gasV.visible = false; S.aggiungi(gasV); lampo = bagliore(T, 0xfff4e0, 1); lampo.visible = false; S.aggiungi(lampo); }
+        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { globale.BSIAstroVivo.fluido(S); gasV = globale.BSIAstroVivo.gas(T, {}); gasV.visible = false; S.aggiungi(gasV); lampo = bagliore(T, 0xfff4e0, 1); lampo.visible = false; S.aggiungi(lampo); }
         alone = new T.Sprite(new T.SpriteMaterial({ map: bagliore(T, 0xffffff, 1).material.map, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.55 })); S.aggiungi(alone);
         var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(NG * 3), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(NG * 3), 3)); vGuscio = new Float32Array(NG * 3);
         guscio = new T.Points(g, new T.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: T.AdditiveBlending })); guscio.visible = false; guscio.frustumCulled = false; S.aggiungi(guscio);
@@ -616,7 +616,7 @@
     return {
       tre: function (S0, T0, L30) {
         S = S0; T = T0; L3 = L30;
-        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { var pz = globale.BSIAstroVivo.plasma(T, 55, { luce: 0.34, a: 0x3a0a02, b: 0xff6a1a }); S.aggiungi(pz); pz.userData.cieloVero = 1; S.ogniFotogramma(function (dt) { pz.passo(dt); return true; }); }
+        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { var pz = globale.BSIAstroVivo.fluido(S) && globale.BSIAstroVivo.plasma(T, 55, { luce: 0.34, a: 0x3a0a02, b: 0xff6a1a }); S.aggiungi(pz); pz.userData.cieloVero = 1; S.ogniFotogramma(function (dt) { pz.passo(dt); return true; }); }
         geoN = new T.SphereGeometry(0.11, 32, 22); matP = new T.MeshStandardMaterial({ color: 0xff6b6b, roughness: 0.4, emissive: 0x330808 }); matN = new T.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.45 });
         S.aggiungi(cieloStellato(T, 1500, 60, 23));
         var tempo = 0;
