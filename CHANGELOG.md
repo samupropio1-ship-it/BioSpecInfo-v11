@@ -7,6 +7,11 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v374] — in lavorazione
+
+### 🎻 L'aspirina vibra
+- Nello spettro infrarosso vivo entra l'aspirina: 57 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), coi due carbonili a 1745 e 1798 cm⁻¹. Le molecole sono ora 15, come previsto dall'inizio.
+
 ## [bsi-v373] — 2027-01-01
 
 ### 📏 Tutto a grandezza vera
