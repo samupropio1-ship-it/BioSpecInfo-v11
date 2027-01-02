@@ -469,6 +469,7 @@
         for (i = 0; i < rad.length - 1; i++) for (j = 0; j < nS; j++) { var a = i * (nS + 1) + j, b = a + nS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
         var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
         var m = new T.Mesh(g, new T.MeshStandardMaterial({ color: col, transparent: true, opacity: opac, side: T.DoubleSide, depthWrite: false, roughness: 0.6, emissive: col, emissiveIntensity: 0.25 }));
+        var AV = globale.BSIAstroVivo; if (AV && AV.pronto()) m.material = AV.bolla(T, col, opac > 0.15 ? 1.15 : 0.55);
         S.aggiungi(m);
         /* qualche meridiano e parallelo, invece del reticolo completo */
         for (var jj = 0; jj < nS; jj += 6) { var mer = []; for (var ii = 0; ii < rad.length; ii += 2) { var ff = 2 * Math.PI * jj / nS; mer.push([rad[ii] * Math.cos(ff), rad[ii] * Math.sin(ff), tt[ii]]); } S.aggiungi(L3().linea(T, mer, col, 0.25)); }
@@ -497,6 +498,13 @@
       var eb = L3().testo3d(T, 'Big Bang', '#ffd24a', 0.7); eb.position.set(0, 0, -0.7); S.aggiungi(eb);
       var eh = L3().testo3d(T, t('sfera di Hubble c/H', 'Hubble sphere c/H'), '#b28dff', 0.6); eh.position.set(rh[np] * 0.7, 0, th[np]); S.aggiungi(eh);
       var el = L3().testo3d(T, t('cono di luce passato', 'past light cone'), '#ffd24a', 0.6); var im = rc.indexOf(Math.max.apply(null, rc)); el.position.set(rc[im] + 1.5, 0, tc[im]); S.aggiungi(el);
+      /* (v376) galassie vere: sul cono, quelle che vediamo (più indietro = più piccole, rosse, irregolari); sul piano di oggi, dove sono adesso le galassie (distanza propria) */
+      var AVg = globale.BSIAstroVivo; if (AVg && AVg.pronto()) {
+        var rg = mulberry32(23), LG = [], kk;
+        for (kk = 0; kk < 420; kk++) { var iu = Math.floor(np * (0.16 + 0.82 * rg())), fg = 6.2832 * rg(), ag = interp(tab.t, tab.a, tc[iu] / KT); LG.push({ p: [rc[iu] * Math.cos(fg), rc[iu] * Math.sin(fg), tc[iu]], d: 0.16 + 0.42 * ag, l: 0.35 + 0.65 * ag, tipo: ag < 0.3 ? 12 + Math.floor(4 * rg()) : undefined, c: [1, 0.55 + 0.4 * ag, 0.35 + 0.6 * ag] }); }
+        for (kk = 0; kk < 260; kk++) { var rg2 = 14 * KX * Math.sqrt(rg()), f3 = 6.2832 * rg(); LG.push({ p: [rg2 * Math.cos(f3), rg2 * Math.sin(f3), t0 * KT], d: 0.35 + 0.5 * rg(), l: 0.75 }); }
+        S.aggiungi(AVg.galassie(S, T, LG, 29));
+      }
       mk = sprite(T, 0xff6b6b, 1.4); S.aggiungi(mk);
       st.tab = tab; st.t0 = t0; st.eta0 = eta0;
       marcatore();
@@ -668,7 +676,7 @@
       return Math.log10(interp(tabT, tabA, tt / 3.15576e16));
     }
     var tab = tabellaA(p, 15), tabT = tab.t, tabA = tab.a;
-    function raggio(lt) { return 0.3 + 0.075 * (log10a(lt) + 52); }
+    function raggio(lt) { return 0.4 + 0.1 * (log10a(lt) + 52); }
     function TdiLog(lt) { return T_CMB / Math.pow(10, log10a(lt)); }
     var nX = 220, nS = 64, pos = [], col = [], idx = [];
     for (var i = 0; i <= nX; i++) {
@@ -681,12 +689,14 @@
     for (i = 0; i < nX; i++) for (j = 0; j < nS; j++) { var A = i * (nS + 1) + j, B = A + nS + 1; idx.push(A, B, A + 1, B, B + 1, A + 1); }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
     S.aggiungi(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })));
+    var AVs = globale.BSIAstroVivo, vivoS = AVs && AVs.pronto(); if (vivoS) S.radice.children[S.radice.children.length - 1].material = AVs.involucro(T, 1.0, 0.9);
     /* stelle e galassie dentro l'imbuto dopo le prime stelle */
     var rnd = mulberry32(17), gp = [], gc = [];
-    for (i = 0; i < 2200; i++) { var lt2 = 15.75 + 1.89 * Math.pow(rnd(), 0.6), r2 = raggio(lt2) * Math.sqrt(rnd()) * 0.95, a2 = 2 * Math.PI * rnd(), cc = [0.8 + 0.2 * rnd(), 0.8 + 0.2 * rnd(), 1]; gp.push((lt2 - x0) * KX - 19, r2 * Math.cos(a2), r2 * Math.sin(a2)); gc.push(cc[0], cc[1], cc[2]); }
-    for (i = 0; i < 2500; i++) { var lt3 = -32 + 45 * rnd(), r3 = raggio(lt3) * Math.sqrt(rnd()) * 0.9, a3 = 2 * Math.PI * rnd(), c3 = coloreT(Math.min(30000, TdiLog(lt3))); gp.push((lt3 - x0) * KX - 19, r3 * Math.cos(a3), r3 * Math.sin(a3)); gc.push(c3[0] * 0.7, c3[1] * 0.7, c3[2] * 0.7); }
+    for (i = 0; i < 2200; i++) { var lt2 = 15.75 + 1.89 * Math.pow(rnd(), 0.6), r2 = raggio(lt2) * Math.sqrt(rnd()) * 0.95, a2 = 2 * Math.PI * rnd(), cc = [0.8 + 0.2 * rnd(), 0.8 + 0.2 * rnd(), 1]; gp.push((lt2 - x0) * KX - 19, r2 * Math.cos(a2), r2 * Math.sin(a2)); var kg = vivoS ? 0.35 : 1; gc.push(cc[0] * kg, cc[1] * kg, cc[2] * kg); }
+    for (i = 0; i < 2500; i++) { var lt3 = -32 + 45 * rnd(), r3 = raggio(lt3) * Math.sqrt(rnd()) * 0.9, a3 = 2 * Math.PI * rnd(), c3 = coloreT(Math.min(30000, TdiLog(lt3))); gp.push((lt3 - x0) * KX - 19, r3 * Math.cos(a3), r3 * Math.sin(a3)); var kq = vivoS ? 0.16 : 0.7; gc.push(c3[0] * kq, c3[1] * kq, c3[2] * kq); }
     var pg = new T.BufferGeometry(); pg.setAttribute('position', new T.Float32BufferAttribute(gp, 3)); pg.setAttribute('color', new T.Float32BufferAttribute(gc, 3));
     var stelle = new T.Points(pg, new T.PointsMaterial({ size: 0.28, map: texBagliore(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); S.aggiungi(stelle);
+    if (vivoS) { var LS = []; for (i = 0; i < 520; i++) { var l4 = 16.1 + 1.52 * Math.pow(rnd(), 0.5), r4 = raggio(l4) * Math.sqrt(rnd()) * 0.9, a4 = 2 * Math.PI * rnd(); LS.push({ p: [(l4 - x0) * KX - 19, r4 * Math.cos(a4), r4 * Math.sin(a4)], d: 0.2 + 0.5 * rnd(), l: 0.9 }); } S.aggiungi(AVs.galassie(S, T, LS, 31)); }
     /* anelli ed etichette delle epoche */
     EPOCHE.forEach(function (e, k) {
       var X = (e[0] - x0) * KX - 19, r = raggio(e[0]) + 0.05, pts = [];
@@ -714,7 +724,7 @@
     F.alRidimensiona(grafico);
     S.didascalia.textContent = t('La storia termica dell’universo: dall’inflazione a oggi (tempo in scala logaritmica)', 'The thermal history of the universe: from inflation to today (logarithmic time)');
     S.ogniFotogramma(function (dt) { stelle.rotation.x += dt * 0.05; return true; });
-    S.vista.bersaglio.set(1.5, 0, 0); S.inquadra(46, -1.57, 1.15);
+    S.vista.bersaglio.set(6, 0, 0); S.inquadra(34, -0.95, 1.2);
   }
 
   F.sezione('sastrocosmo', {

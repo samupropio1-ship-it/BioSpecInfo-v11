@@ -518,7 +518,7 @@
     nota(pan, t('<b>Mercurio.</b> Nel campo debole un’orbita ellittica ruota di Δφ = 6πGM/(c²a(1 − e²)) a ogni giro: per Mercurio (a = 0,3871 UA, e = 0,2056, P = 87,97 giorni) sono ', '<b>Mercury.</b> In the weak field an elliptic orbit turns by Δφ = 6πGM/(c²a(1 − e²)) per revolution: for Mercury (a = 0.3871 AU, e = 0.2056, P = 87.97 days) that is ') +
       '<b class="bsiFX-num">' + (m.perOrbita * ARCSEC).toFixed(4) + '″</b>' + t(' per orbita × ', ' per orbit × ') + m.orbite.toFixed(1) + t(' orbite al secolo = ', ' orbits per century = ') + '<b class="bsiFX-num">' + m.arcsecSecolo.toFixed(2) + '″/' + t('secolo', 'century') + '</b>' +
       t(': esattamente lo scarto che la meccanica di Newton (con le perturbazioni degli altri pianeti, 532″) non spiegava. Fu la prima conferma della relatività generale (Einstein, 1915).', ': exactly the residual that Newtonian mechanics (with the perturbations of the other planets, 532″) could not explain. It was the first confirmation of general relativity (Einstein, 1915).'));
-    var cv = null, S = null, T = null, sc = 0.1, scia = null, NS = 6000, nS = 0, pallina = null, piano = null, y = null, attesa = 0, cl = null, cont = 0;
+    var cv = null, S = null, T = null, sc = 0.1, scia = null, NS = 6000, nS = 0, pallina = null, piano = null, nas = null, y = null, attesa = 0, cl = null, cont = 0;
     function grafico() {
       if (!cv) return;
       var xs = [], ys = [], E2 = st.E * st.E;
@@ -579,10 +579,11 @@
         var pos = new Float32Array(NS * 3), col = new Float32Array(NS * 3), g = new T.BufferGeometry();
         g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setDrawRange(0, 0);
         scia = new T.Line(g, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false })); scia.frustumCulled = false; piano.add(scia);
+        var AV = globale.BSIAstroVivo; if (AV && AV.pronto()) { nas = AV.nastro(T, NS, 0x59d8ff, { larg: 2.6, coda: true }); piano.add(nas); scia.visible = false; piano.add(AV.velo(T, 6 * sc, 24 * sc, 0xff8a3c, 0.5)); }
         pallina = new T.Mesh(new T.SphereGeometry(0.07, 20, 14), new T.MeshBasicMaterial({ color: 0xffe08a })); piano.add(pallina);
         var bag = new T.Mesh(new T.SphereGeometry(0.16, 20, 14), new T.MeshBasicMaterial({ color: 0xffb86b, transparent: true, opacity: 0.25, blending: T.AdditiveBlending, depthWrite: false })); pallina.add(bag);
-        S.didascalia.textContent = t('Orbite di una particella attorno a un buco nero di Schwarzschild, con ISCO (6M), orbita marginale (4M) e sfera dei fotoni (3M)', 'Particle orbits around a Schwarzschild black hole, with ISCO (6M), marginal orbit (4M) and photon sphere (3M)');
-        S.inquadra(7.2, -0.8, 1.0);
+        S.didascalia.textContent = t('Orbite di una particella attorno a un buco nero di Schwarzschild, con ISCO (6M), orbita marginale (4M) e sfera dei fotoni (3M). Il disco di gas è solo d’ambiente: non agisce sulla particella', 'Particle orbits around a Schwarzschild black hole, with ISCO (6M), marginal orbit (4M) and photon sphere (3M). The gas disc is only scenery: it does not act on the particle');
+        S.inquadra(5.6, -0.8, 1.16);
         var sL, sE;
         F.scelta(ctl, ['Esempio', 'Example'], [['rosetta', t('rosetta (p = 10M, a = 30M)', 'rosette (p = 10M, a = 30M)')], ['whirl', 'zoom-whirl'], ['isco', t('quasi circolare vicino all’ISCO (6M)', 'nearly circular close to the ISCO (6M)')], ['marginale', t('E = 1, L = 4M: gira attorno a 4M', 'E = 1, L = 4M: whirls at 4M')], ['tuffo', t('tuffo (L = 3,6M)', 'plunge (L = 3.6M)')], ['diffusione', t('diffusione (E > 1)', 'scattering (E > 1)')]], 'rosetta', function (v) {
           var p = PRESET[v](); st.L = p[0]; st.E = p[1]; sL.value = st.L; sE.value = st.E; sL.dispatchEvent(new Event('input')); sE.dispatchEvent(new Event('input'));
@@ -601,7 +602,7 @@
           avanza(st.vel * dt * 60);
           var C = scia.geometry.attributes.color;
           for (var i = 0; i < nS; i++) { var f = Math.pow(i / Math.max(1, nS - 1), 1.4), cc = y[0] < 6 ? [1, 0.55, 0.3] : [0.35, 0.9, 1]; C.array[3 * i] = cc[0] * (0.1 + 0.9 * f); C.array[3 * i + 1] = cc[1] * (0.1 + 0.9 * f); C.array[3 * i + 2] = cc[2] * (0.1 + 0.9 * f); }
-          scia.geometry.attributes.position.needsUpdate = true; C.needsUpdate = true; scia.geometry.setDrawRange(0, nS);
+          scia.geometry.attributes.position.needsUpdate = true; C.needsUpdate = true; scia.geometry.setDrawRange(0, nS); if (nas) { nas.metti(scia.geometry.attributes.position.array, nS); nas.colore(y[0] < 6 ? 0xff8a4a : 0x59d8ff); }
           var rr = Math.max(2, y[0]) * sc; pallina.position.set(rr * Math.cos(y[2]), rr * Math.sin(y[2]), 0);
           if (++cont % 6 === 0) grafico();
           return true;

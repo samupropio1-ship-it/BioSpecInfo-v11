@@ -771,6 +771,7 @@
         pts.forEach(function (p) { var q = sc(p); pos.push(q[0], q[1], q[2]); var f = p[2] >= 0 ? 0.95 : 0.32; col.push(co.r * f, co.g * f, co.b * f); });
         var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
         var l = new T.Line(g, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: NOMI_NANI.indexOf(c[0]) >= 0 ? 0.45 : 0.8 })); l.userData.nome = c[0]; gOrb.add(l);
+        var V = globale.BSIAstroVivo; if (V && V.pronto() && NOMI_NANI.indexOf(c[0]) < 0) gOrb.add(V.nastro(T, pos.length / 3, c[8], { larg: 3, opac: 0.55 }).metti(pos));
       });
       ricostruisciEclittica();
       var v = st.log ? scalaLog(60) : 34 * K; vern.position.set(v, 0, 0);
@@ -1087,7 +1088,7 @@
         var mondi = MEDICEI.map(function (m) {
           var mesh = new T.Mesh(geoSfera(T, 32), materiale(T, m[0], 0xcccccc)); mesh.scale.setScalar(m[5] / 69911 * 4); S.aggiungi(mesh);
           var a = m[4] / 69911, pts = []; for (var i = 0; i <= 160; i++) { var x = 2 * Math.PI * i / 160; pts.push([a * Math.cos(x), a * Math.sin(x), 0]); }
-          S.aggiungi(L3().linea(T, pts, 0x5eead4, 0.25));
+          S.aggiungi(globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo.linea(T, pts, 0x5eead4, { larg: 2.6, opac: 0.4 }) : L3().linea(T, pts, 0x5eead4, 0.25));
           var et = etichetta(T, F.tt(m[1]), '#cfe3f7'); S.aggiungi(et);
           var raggio = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.35 })); S.aggiungi(raggio);
           return { mesh: mesh, a: a, et: et, raggio: raggio };
@@ -1097,7 +1098,7 @@
         var nSeg = 90, pos = new Float32Array(nSeg * 3), col = new Float32Array(nSeg * 3), g = new T.BufferGeometry();
         g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setDrawRange(0, 0);
         stato.cong = new T.Points(g, new T.PointsMaterial({ size: 6, sizeAttenuation: false, vertexColors: true })); S.aggiungi(stato.cong); stato.nCong = 0; stato.prec = null;
-        S.inquadra(44, -1.2, 1.05);
+        S.inquadra(31, -1.2, 1.3);
       } else {
         /* anelli: migliaia di particelle (InstancedMesh) in orbite circolari kepleriane */
         var NP = 16000, rnd = mulberry32(31), geo = new T.IcosahedronGeometry(1, 0), mat = new T.MeshLambertMaterial({ color: 0xffffff });

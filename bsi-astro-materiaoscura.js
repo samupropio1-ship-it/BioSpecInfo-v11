@@ -85,8 +85,11 @@
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
       var pm = new T.Points(geo, new T.PointsMaterial({ size: (o.livello === 2 ? 1.25 : 1.6) * L / 200, map: luce(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
       pm.position.set(-L / 2, -L / 2, -L / 2); gr.add(pm);
+      /* (v376) le stesse particelle una seconda volta, larghe e tenui: il gas fra i filamenti; e galassie nei nodi più densi */
+      var nebbia = new T.Points(geo, new T.PointsMaterial({ size: 7 * L / 200, map: luce(T), vertexColors: true, transparent: true, opacity: 0.16 * (64 / N) * (o.livello === 2 ? 0.5 : 1), depthWrite: false, blending: T.AdditiveBlending })); nebbia.position.copy(pm.position); gr.add(nebbia);
+      var AV = globale.BSIAstroVivo, gal = null; if (AV && AV.pronto()) { var LG = []; for (var ig = 0; ig < 220; ig++) LG.push({ d: 1.6 + 2.6 * MO().mulberry(ig + 5)(), l: 0 }); gal = AV.galassie(S, T, LG, 37); gal.position.copy(pm.position); gr.add(gal); }
       var bx = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(L, L, L)), new T.LineBasicMaterial({ color: 0x3a2a66, transparent: true, opacity: 0.5 })); gr.add(bx);
-      dati = { N: N, L: L, R: R, tutte: tutte, dens: dens, pos: pos, col: col, geo: geo, passo: passo, ms: performance.now() - t0 };
+      dati = { N: N, L: L, R: R, tutte: tutte, dens: dens, pos: pos, col: col, geo: geo, passo: passo, gal: gal, ms: performance.now() - t0 };
       S.inquadra(L * 1.9, 0.7, 1.15); S.gira = !ferma();
       aggiorna();
     }
@@ -101,6 +104,12 @@
           var k = 0.04 + 0.96 * Math.pow(f, 1.35);   /* i vuoti quasi spenti, filamenti e nodi accesi */ dati.col[j * 3] = r * k; dati.col[j * 3 + 1] = gg * k; dati.col[j * 3 + 2] = b * k;
         }
         dati.geo.attributes.position.needsUpdate = true; dati.geo.attributes.color.needsUpdate = true;
+        if (dati.gal) {
+          if (!dati.nodi) { var p0 = new Float32Array(dati.tutte.length), d0 = new Float32Array(dati.dens.length), ord = []; MO().evolvi(dati.R, MO().crescita(1), p0, d0); for (i = 0; i < d0.length; i++) if (d0[i] > 12) ord.push(i); ord.sort(function (a, b) { return d0[b] - d0[a]; }); dati.nodi = ord.slice(0, 1600).filter(function (_, k) { return k % 7 === 0; }); }
+          var nasce = Math.max(0, Math.min(1, (8 - o.z) / 6)), n = dati.gal.p.length / 3;
+          for (i = 0; i < n; i++) { var id = dati.nodi[i]; dati.gal.dati[4 * i + 3] = id == null ? 0 : nasce; if (id != null) for (j = 0; j < 3; j++) dati.gal.p[3 * i + j] = dati.tutte[3 * id + j]; }
+          dati.gal.pronta(); dati.gal.luce();
+        }
         S.didascalia.textContent = t('Rete cosmica', 'Cosmic web') + ' · z = ' + num(o.z, 1) + ' · ' + dati.N + '³ ' + t('particelle', 'particles') + ' · 200 Mpc/h · Zel\'dovich';
         S.sporca = true; S.avvia();
       }
@@ -376,7 +385,7 @@
       var nAl = 6000, dest = new Float32Array(M * 3), inAlone = new Uint8Array(M), rnd = MO().mulberry(3), cN = 8, r200 = 18, m = function (x) { return Math.log(1 + x) - x / (1 + x); };
       for (var q = 0; q < nAl; q++) { var id = dist[q][1], u = rnd() * m(cN), lo = 0, hi = cN; for (var it = 0; it < 40; it++) { var md = (lo + hi) / 2; if (m(md) < u) lo = md; else hi = md; } var rr = lo * r200 / cN, uu = 2 * rnd() - 1, ph = 2 * PI * rnd(), sq = Math.sqrt(1 - uu * uu); dest[id * 3] = rr * sq * Math.cos(ph); dest[id * 3 + 1] = rr * sq * Math.sin(ph); dest[id * 3 + 2] = rr * uu * 0.85; inAlone[id] = 1; }
       var pos = new Float32Array(M * 3), col = new Float32Array(M * 3), geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
-      var pts = new T.Points(geo, new T.PointsMaterial({ size: 1.5, map: luce(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); gr.add(pts);
+      var pts = new T.Points(geo, new T.PointsMaterial({ size: 1.5, map: luce(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); gr.add(pts); var neb = new T.Points(geo, new T.PointsMaterial({ size: 8, map: luce(T), vertexColors: true, transparent: true, opacity: 0.16, depthWrite: false, blending: T.AdditiveBlending })); gr.add(neb);
       /* le lenti: lo stesso shader della scheda 2, su piani dietro gli aloni */
       function lente(x, y, z, scala, te, q, ang) {
         var mat = new T.ShaderMaterial({ vertexShader: VERT3D, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { tipo: { value: 2 }, te: { value: te }, q: { value: q }, ang: { value: ang }, ks: { value: 0.6 }, rs: { value: 1.5 }, gam: { value: 0 }, phig: { value: 0 }, fov: { value: 6 }, tempo: { value: 0 }, kappaOn: { value: 0 }, luceOn: { value: 1 }, rSorg: { value: 0.28 }, ellS: { value: 0.7 }, sorg: { value: new T.Vector2(1.5, 0) } } });

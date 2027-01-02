@@ -255,7 +255,7 @@
     c.addEventListener('change', function () { cambia(c.checked); }); return c;
   }
   function v3(T, p) { return new T.Vector3(p[0], p[1], p[2]); }
-  function linea(T, pts, col, opac) { return L3().linea(T, pts, col, opac); }
+  function linea(T, pts, col, opac) { var V = globale.BSIAstroVivo; return V && V.pronto() && pts.length > 1 ? V.linea(T, pts.map(function (p) { return p.isVector3 ? [p.x, p.y, p.z] : p; }), col, { larg: 2.4, opac: opac }) : L3().linea(T, pts, col, opac); }
   function freccia(T, da, a, col, testa) { return L3().freccia(T, da, a, col, testa); }
   function etichetta(T, s, col, h) { var e = L3().testo3d(T, s, col || '#cfe3f7', h || 0.35); return e; }
   function stelle(T, n) { if (A3()) return A3().stelle(T, 2500, n); var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([], 3)); return new T.Points(g); }
@@ -367,7 +367,7 @@
       S.sporca = true; S.avvia();
     }
     aggiorna();
-    S.inquadra(17, -0.9, 1.05);
+    S.inquadra(12.5, -0.9, 1.12);
     var acc = 0;
     S.ogniFotogramma(function (dt) {
       dinamici.children.forEach(function (o) { if (o.isSprite && o.userData.asp) scalaEt(o, S.cam, 0.03); });

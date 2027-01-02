@@ -171,12 +171,39 @@
     blocco(sotto, 'teoria', t('Einstein–Rosen non si attraversa', 'Einstein–Rosen cannot be crossed'), t('La soluzione di Schwarzschild completa contiene già un «ponte» (Einstein e Rosen, 1935), ma è dinamico: la gola si apre e si richiude più in fretta di quanto la luce possa passare (Fuller e Wheeler, 1962). E ha un orizzonte: chi entra non esce.', 'The complete Schwarzschild solution already contains a «bridge» (Einstein and Rosen, 1935), but it is dynamic: the throat opens and pinches off faster than light can cross it (Fuller and Wheeler, 1962). And it has a horizon: whoever enters does not come out.'));
     blocco(sotto, 'ipotesi', t('Il wormhole attraversabile', 'The traversable wormhole'), t('Morris e Thorne (1988) hanno chiesto il contrario: quale geometria permetterebbe di passare? La risposta è la metrica di questa scheda, senza orizzonte, con forze di marea sopportabili. Il prezzo: alla gola la somma di densità d\'energia e pressione radiale deve essere negativa. Nessuna materia ordinaria lo fa.', 'Morris and Thorne (1988) asked the opposite: what geometry would let you through? The answer is this tab\'s metric, with no horizon and bearable tides. The price: at the throat the sum of energy density and radial pressure must be negative. No ordinary matter does that.'));
     trascinabile(c, vista, function () { disegna(true); });
+    /* (v376) la stessa superficie in 3D vero; il disegno a linee resta per chi non ha il 3D */
+    var S = null, T = null, pezzi = null, viandante = null, corsa = 0, AV = globale.BSIAstroVivo, lab = globale.BSILab3D;
+    function profilo3D() { var N = 90, P = []; if (confronto) { for (var i = 0; i <= N; i++) { var r = 1 + 5 * Math.pow(i / N, 2); P.push([r, flamm(1, r)]); } } else immersione(1, n, 6, N).forEach(function (p) { P.push([p.r, p.z]); }); return P; }
+    function modella() {
+      if (!S) return; if (pezzi) { S.radice.remove(pezzi); pezzi.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+      pezzi = new T.Group(); S.aggiungi(pezzi); var P = profilo3D(), G = [], I = [], A = 128, tutto = P.slice(1).reverse().map(function (p) { return [p[0], -p[1]]; }).concat(P);
+      tutto.forEach(function (p) { for (var j = 0; j <= A; j++) { var f = 2 * Math.PI * j / A; G.push(p[0] * Math.cos(f), p[0] * Math.sin(f), p[1]); } });
+      for (var i = 0; i < tutto.length - 1; i++) for (var j = 0; j < A; j++) { var a = i * (A + 1) + j, b = a + A + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+      var g3 = new T.BufferGeometry(); g3.setAttribute('position', new T.Float32BufferAttribute(G, 3)); g3.setIndex(I); g3.computeVertexNormals();
+      var M = new T.Mesh(g3, AV.telo(T, { colore: confronto ? 0x6a4fe0 : 0x1f8fb8, passo: 0.5, raggi: 36, raggio: 6.1, luce: 1.15 })); M.userData.ombra = false; pezzi.add(M);
+      var gola = []; for (i = 0; i <= 128; i++) gola.push([1.004 * Math.cos(i * Math.PI / 64), 1.004 * Math.sin(i * Math.PI / 64), 0]); pezzi.add(AV.linea(T, gola, confronto ? 0xff5a4a : 0xffc24a, { larg: 4 }));
+      viandante = { P: tutto, scia: AV.nastro(T, 70, confronto ? 0xff8a7a : 0xbff6ff, { larg: 4, coda: true }), pos: [] }; pezzi.add(viandante.scia);
+      S.didascalia.textContent = confronto ? t('Ponte di Einstein–Rosen: anello rosso = orizzonte (r = r_s); la luce non passa', 'Einstein–Rosen bridge: red ring = horizon (r = r_s); light does not cross') : t('Diagramma di immersione in unità di b₀; anello giallo = gola; la scia è chi attraversa', 'Embedding diagram in units of b₀; yellow ring = throat; the trail is a traveller');
+      S.sporca = true; S.avvia();
+    }
+    function passoViandante(dt) {
+      var V = viandante; if (!V) return; corsa = (corsa + dt * 0.11) % 1; if (corsa < dt * 0.12) V.pos = [];
+      /* attraversabile: da un capo all'altro. Einstein–Rosen: fino all'orizzonte e basta */
+      var u = confronto ? 1 - 0.5 * Math.min(1, corsa * 1.25) : corsa, x = u * (V.P.length - 1), i = Math.min(V.P.length - 2, Math.floor(x)), f = x - i, r = V.P[i][0] * (1 - f) + V.P[i + 1][0] * f, z = V.P[i][1] * (1 - f) + V.P[i + 1][1] * f, an = 0.6 + 0.9 * (1 - 2 * u);
+      r *= 1.01; V.pos.push(r * Math.cos(an), r * Math.sin(an), z); if (V.pos.length > 210) V.pos.splice(0, 3); if (V.pos.length > 3) V.scia.metti(V.pos);
+    }
+    if (lab && AV && AV.pronto()) { lab.stile(); lab.caricaThree().then(function () {
+      S = new lab.Scena(g.dx, 0.8); g.dx.insertBefore(S.box, g.dx.firstChild); c.style.display = 'none'; div._scena = S; T = globale.THREE;
+      var ci = AV.cielo(T, 900, { forza: 0.8 }); if (ci) S.aggiungi(ci); AV.profondo(S, T, 300, 160, 5); S.inquadra(15.5, 0.6, 1.22); modella();
+      S.ogniFotogramma(function (dt) { passoViandante(dt); return true; });
+    }).catch(function () {}); }
     var ultimo = null;
     function disegna(solo) {
       var b0 = Math.pow(10, lb0), rMax = 6 * b0;
       if (confronto) superficie(c, Array.from({ length: 160 }, function (_, i) { var r = b0 + (rMax - b0) * Math.pow(i / 159, 2); return { r: r, z: flamm(b0, r) }; }), vista, '#9d8cff', t('Paraboloide di Flamm, r_s = b₀', 'Flamm paraboloid, r_s = b₀'));
       else superficie(c, (ultimo = immersione(b0, n, rMax, 160)), vista, '#5eead4', 'b(r) = b₀(b₀/r)^' + n.toFixed(1).replace('.', ','));
       if (solo) return;
+      modella();
       if (confronto) { info.innerHTML = '<div class="bsiFX-eq">ds² = −(1 − r_s/r)c²dt² + dr²/(1 − r_s/r) + r²dΩ²</div>' + t('Il ponte di Einstein–Rosen è una soluzione nel vuoto: densità e pressioni sono nulle, non serve materia esotica. In cambio c\'è un orizzonte (r = r_s) e non si attraversa.', 'The Einstein–Rosen bridge is a vacuum solution: density and pressures are zero, no exotic matter is needed. In exchange there is a horizon (r = r_s) and it cannot be crossed.'); return; }
       var m = materia(b0, n, b0), mm = massaEsotica(b0, n, 1000 * b0);
       info.innerHTML = '<div class="bsiFX-eq">ds² = −c²dt² + dr²/(1 − b(r)/r) + r²dΩ²</div>' +

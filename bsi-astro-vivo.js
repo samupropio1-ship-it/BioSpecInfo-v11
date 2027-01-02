@@ -153,6 +153,29 @@
     return new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending, extensions: { derivatives: true }, vertexShader: 'varying vec3 p, v; void main(){ p = position; vec4 m = modelViewMatrix*vec4(position, 1.); v = m.xyz; gl_Position = projectionMatrix*m; }',
       fragmentShader: 'varying vec3 p, v; uniform vec3 uK; uniform float uL, uT;\n' + rumore() + 'void main(){ vec3 n = normalize(cross(dFdx(v), dFdy(v))), V = normalize(-v); float f = 1. - abs(dot(n, V)), a = fbm3(p*.55 + uT*.05), b = 1. - abs(2.*fbm3(p*1.3 + a*2. - uT*.08)/.9375 - 1.); gl_FragColor = vec4(uK*uL*(pow(f, 3.2)*(.55 + .9*a) + .05 + .20*pow(b, 5.)*(.3 + f)), 1.); }' });
   }
+  /* ── 10. nastro ── una linea di luce larga (in punti dello schermo) al posto delle linee da un pixel: orbite, scie, raggi.
+     M.metti(punti, n) la riscrive (punti = x,y,z di seguito); coda = true la fa svanire verso l'inizio */
+  function nastro(T, max, colore, o) {
+    o = o || {}; var P = new Float32Array(6 * max), D = new Float32Array(6 * max), Q = new Float32Array(4 * max), I = new Uint32Array(6 * Math.max(0, max - 1)), i, mis = new T.Vector2();
+    for (i = 0; i < max; i++) { Q[4 * i] = 1; Q[4 * i + 2] = -1; if (i < max - 1) I.set([2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2], 6 * i); }
+    var ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(P, 3)); ge.setAttribute('dopo', new T.BufferAttribute(D, 3)); ge.setAttribute('q', new T.BufferAttribute(Q, 2)); ge.setIndex(new T.BufferAttribute(I, 1)); ge.setDrawRange(0, 0);
+    var U = { uK: { value: new T.Color(colore) }, uW: { value: o.larg || 3 }, uR: { value: new T.Vector2(400, 300) }, uO: { value: o.opac == null ? 1 : o.opac }, uC: { value: o.coda ? 1 : 0 } };
+    var m = new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
+      vertexShader: 'attribute vec3 dopo; attribute vec2 q; uniform vec2 uR; uniform float uW; varying vec2 vQ; void main(){ vec4 a = projectionMatrix*modelViewMatrix*vec4(position, 1.), b = projectionMatrix*modelViewMatrix*vec4(dopo, 1.); vec2 d = (b.xy/max(b.w, 1e-3) - a.xy/max(a.w, 1e-3))*uR; d = length(d) > 1e-5 ? normalize(d) : vec2(1., 0.); a.xy += vec2(-d.y, d.x)*q.x*uW*3./uR*a.w; vQ = q; gl_Position = a; }',
+      fragmentShader: 'varying vec2 vQ; uniform vec3 uK; uniform float uO, uC; void main(){ float x = abs(vQ.x), c = exp(-x*x*34.), h = exp(-x*x*5.)*.26, f = mix(1., vQ.y*vQ.y, uC); gl_FragColor = vec4((mix(uK, vec3(1.), .22)*c + uK*h)*uO*f*smoothstep(1., .8, x), 1.); }' });
+    var M = new T.Mesh(ge, m); M.frustumCulled = false; M.userData.ombra = false;
+    M.onBeforeRender = function (R) { var t = R.getRenderTarget(), c = R.domElement; if (t) mis.set(t.width, t.height); else R.getDrawingBufferSize(mis); var k = mis.y / Math.max(1, c.clientHeight || mis.y); U.uR.value.set(mis.x / k, mis.y / k); };
+    M.metti = function (p, n) {
+      n = Math.min(n == null ? p.length / 3 : n, max); for (var i = 0; i < n; i++) { var j = Math.min(i, n - 2), a = 3 * i, b = 3 * j, c; for (c = 0; c < 3; c++) { P[6 * i + c] = P[6 * i + 3 + c] = p[a + c]; D[6 * i + c] = D[6 * i + 3 + c] = p[a + c] + (p[b + 3 + c] - p[b + c]); } Q[4 * i + 1] = Q[4 * i + 3] = i / Math.max(1, n - 1); }
+      ge.attributes.position.needsUpdate = ge.attributes.dopo.needsUpdate = ge.attributes.q.needsUpdate = true; ge.setDrawRange(0, 6 * Math.max(0, n - 1)); return M; };
+    M.colore = function (c) { U.uK.value.set(c); }; return M;
+  }
+  function linea(T, pts, colore, o) { var p = []; pts.forEach(function (x) { p.push(x[0], x[1], x[2]); }); return nastro(T, pts.length, colore, o).metti(p); }
+  /* ── 11. involucro ── una parete di gas col colore dei vertici: luminosa di taglio, granulosa, trasparente di faccia */
+  function involucro(T, forza, grana) {
+    return new T.ShaderMaterial({ uniforms: { uNo: { value: tavola(T) }, uL: { value: forza || 1 }, uG: { value: grana || 1 } }, vertexColors: true, side: T.DoubleSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec3 p, v, n, k; void main(){ p = position; k = color; n = normalMatrix*normal; vec4 m = modelViewMatrix*vec4(position, 1.); v = m.xyz; gl_Position = projectionMatrix*m; }',
+      fragmentShader: 'varying vec3 p, v, n, k; uniform float uL, uG;\n' + rumore() + 'void main(){ float f = 1. - abs(dot(normalize(n), normalize(v))), a = fbm3(p*uG), b = 1. - abs(2.*fbm3(p*uG*2.6 + a*2.)/.9375 - 1.); gl_FragColor = vec4(k*uL*(pow(f, 2.4)*(.5 + a) + .10*a + .45*pow(b, 6.)*(.3 + f)), 1.); }' });
+  }
   /* ── 9. terreno ── una piana desertica per gli strumenti */
   function terreno(T, L) {
     var m = new T.ShaderMaterial({ uniforms: { uNo: { value: tavola(T) }, uL: { value: L } }, transparent: true, side: T.DoubleSide, vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 p; uniform float uL;\n' + rumore() + 'float al(vec2 q){ return fbm3(vec3(q*1.7, 1.)) + .35*no3(vec3(q*9., 4.)) + .12*no3(vec3(q*31., 7.)); } void main(){ float e = .02, h = al(p), dx = al(p + vec2(e, 0.)) - h, dy = al(p + vec2(0., e)) - h; vec3 n = normalize(vec3(-dx, -dy, e*3.2)); float lu = max(0., dot(n, normalize(vec3(-.6, .35, .62)))); float ce = smoothstep(.62, .78, no3(vec3(p*6., 12.)))*smoothstep(.4, .8, no3(vec3(p*23., 3.))); vec3 c = mix(vec3(.17, .115, .075), vec3(.27, .20, .13), h)*(.16 + 1.15*lu); c = mix(c, vec3(.05, .065, .035)*(.4 + lu), ce*.8); gl_FragColor = vec4(pow(c, vec3(.62)), smoothstep(uL, uL*.62, length(p))); }' });
@@ -176,5 +199,5 @@
     S._giroFluido = giro; S.fotogrammi.push(giro); var p = S.pulisci; S.pulisci = function () { p.apply(S, arguments); S.fotogrammi.push(giro); }; return S;
   }
 
-  g.BSIAstroVivo = { fluido: fluido,  pronto: pronto, galassie: galassie, profondo: profondo, ritratti: ritratti, gas: gas, politropo: politropo, volta: volta, suolo: suolo, velo: velo, plasma: plasma, telo: telo, bolla: bolla, terreno: terreno, cielo: cielo };
+  g.BSIAstroVivo = { nastro: nastro, linea: linea, involucro: involucro, fluido: fluido,  pronto: pronto, galassie: galassie, profondo: profondo, ritratti: ritratti, gas: gas, politropo: politropo, volta: volta, suolo: suolo, velo: velo, plasma: plasma, telo: telo, bolla: bolla, terreno: terreno, cielo: cielo };
 })(typeof window !== 'undefined' ? window : globalThis);
