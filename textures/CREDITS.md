@@ -43,7 +43,7 @@ Ogni mappa è stata ridotta, orientata allo stesso modo, in alcuni casi ritoccat
 | `caronte` (pacchetto) | mosaico New Horizons | dominio pubblico · NASA/JHUAPL/SwRI/USGS |
 | `cerere`, `vesta` (pacchetto) | mosaici Dawn | NASA/JPL-Caltech/UCLA/MPS/DLR/IDA |
 | `fobos`, `deimos` (pacchetto) | mosaici Viking (Fobos anche Mars Express) | dominio pubblico · USGS Astrogeology |
-| `vialattea`, `stelle.bin` | dati di [d3-celestial](https://github.com/ofrohn/d3-celestial) (Olaf Frohn): contorni della Via Lattea e stelle fino alla magnitudine 7,5 dal catalogo Hipparcos (ESA) | BSD-3-Clause · Olaf Frohn |
+| `stelle.bin` | dati di [d3-celestial](https://github.com/ofrohn/d3-celestial) (Olaf Frohn): stelle fino alla magnitudine 7,5 dal catalogo Hipparcos (ESA) | BSD-3-Clause · Olaf Frohn |
 
 Non vengono da mappe: il Sole (calcolato), Urano e Nettuno (sfumature disegnate con i colori corretti di Irwin e colleghi), le nubi di Venere e la foschia di Titano.
 

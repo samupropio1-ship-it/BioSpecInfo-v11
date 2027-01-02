@@ -363,8 +363,21 @@
         descr: ['Relazione massa-raggio delle nane bianche e limite di Chandrasekhar', 'White dwarf mass-radius relation and the Chandrasekhar limit'] });
       var q = P.q, xx = P.X(Mch); q.save(); q.strokeStyle = '#ff8a80'; q.setLineDash([4, 4]); q.beginPath(); q.moveTo(xx, 14); q.lineTo(xx, P.H - 40); q.stroke(); q.fillStyle = '#ff8a80'; q.font = '11px system-ui,sans-serif'; q.textAlign = 'right'; q.fillText('M_Ch = ' + Mch.toFixed(2) + ' M☉', xx - 4, P.H - 56); q.restore();
     }
+    var corpo = null;
     function nuvola3D() {
       if (!S) return;
+      var W = globale.BSIAstroVivo;
+      if (W && W.pronto()) {
+        /* v375: la stella aperta a spicchio. In ogni punto del taglio la temperatura è θ(ξ) calcolata; i due archi racchiudono il 50 % e il 90 % della massa */
+        var L5 = soluzione(st.n), xm = isFinite(L5.xi1) ? L5.xi1 : 12, cu = [0], xv = [0];
+        for (var h = 1; h < L5.xi.length && L5.xi[h] <= xm; h++) { var p0 = L5.xi[h - 1], p1 = L5.xi[h]; cu.push(cu[h - 1] + 0.5 * (Math.pow(Math.max(0, L5.theta[h - 1]), st.n) * p0 * p0 + Math.pow(Math.max(0, L5.theta[h]), st.n) * p1 * p1) * (p1 - p0)); xv.push(p1); }
+        var quota = function (f) { for (var q = 1; q < cu.length; q++) if (cu[q] >= f * cu[cu.length - 1]) return xv[q] / xm; return 1; }, pas = L5.xi.length > 1 ? L5.xi[1] - L5.xi[0] : 1e-3;
+        if (!corpo) { corpo = W.politropo(T, 3); S.aggiungi(corpo); S.ogniFotogramma(function (dt) { corpo.passo(dt); return true; }); }
+        var m5 = quota(0.5), m9 = quota(0.9);
+        corpo.profilo(function (x) { var X = x * xm, a = 0, b = L5.xi.length - 1; while (b - a > 1) { var m = (a + b) >> 1; if (L5.xi[m] < X) a = m; else b = m; } return Math.max(0, L5.theta[a]); }, m5, m9, st.n);
+        S.didascalia.textContent = t('Politropo n = ', 'Polytrope n = ') + st.n + t(' aperto: il colore è la temperatura θ(ξ). Arco verde: metà della massa entro ', ' cut open: colour is the temperature θ(ξ). Green arc: half the mass within ') + m5.toFixed(2) + ' R; ' + t('arco arancio: 90 % entro ', 'orange arc: 90% within ') + m9.toFixed(2) + ' R';
+        S.sporca = true; S.avvia(); return;
+      }
       if (nuvola) { S.radice.remove(nuvola); nuvola.geometry.dispose(); nuvola.material.dispose(); }
       /* punti distribuiti come la massa: r estratto dalla cumulativa di ξ²θⁿ */
       var L = soluzione(st.n), xmax = isFinite(L.xi1) ? L.xi1 : 12, cum = [0], xs = [0];
@@ -391,8 +404,8 @@
       tre: function (S0, T0, L3) {
         S = S0; T = T0;
         S.aggiungi(cieloStellato(T, 1500, 60, 31));
-        S.aggiungi(L3.assi(T, 3.4, ['x', 'y', 'z'], 0.25));
-        S.inquadra(9, 2.2, 1.1);
+        var vivo = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto(); if (!vivo) S.aggiungi(L3.assi(T, 3.4, ['x', 'y', 'z'], 0.25));
+        if (vivo) S.inquadra(9.6, -0.95, 1.2); else S.inquadra(9, 2.2, 1.1);
         cv1 = telo(destra, 0.45); cv2 = telo(destra, 0.4);
         /* i grafici subito con le soluzioni gia' pronte; il lotto li ridisegna quando ha finito */
         grafici();
@@ -411,7 +424,7 @@
       'The tracks are <b>schematic</b> (the shape of evolutionary models, not a calculation): a star spends almost all its life on the main sequence, then the helium core contracts and the envelope swells (red giant, hundreds of R☉). Below ~8 M☉ the carbon–oxygen core does not ignite: the envelope is ejected as a planetary nebula and a white dwarf remains, of ~0.6 M☉ and Earth’s size. Above, the star burns up to iron, the core exceeds the Chandrasekhar mass and collapses: supernova, leaving a neutron star (or a black hole). Animation time is not proportional to age: short phases are slowed down.'));
     var ctl = F.el('div'); pan.appendChild(ctl);
     var info = nota(pan);
-    var cv = null, S = null, T = null, stella = null, alone = null, guscio = null, vGuscio = null, resto = null, fasci = null, sup = null, NG = 4000, tGuscio = -1, faseVista = '';
+    var cv = null, S = null, T = null, stella = null, alone = null, guscio = null, vGuscio = null, resto = null, fasci = null, sup = null, vera = null, gasV = null, lampo = null, NG = 4000, tGuscio = -1, faseVista = '';
     function traccia() { return TRACCE[st.M]; }
     /* posizione lungo la traccia per s ∈ [0, 1]: ogni segmento ha lo stesso tempo di animazione */
     function punto(s) {
@@ -438,18 +451,22 @@
       info.innerHTML = t('Fase: ', 'Phase: ') + '<b>' + F.tt(NOMI_FASE[p.fase]) + '</b>' + '<br>' + t('età ≈ ', 'age ≈ ') + '<b class="bsiFX-num">' + (p.eta >= 1e9 ? (p.eta / 1e9).toFixed(2) + t(' miliardi di anni', ' billion years') : (p.eta / 1e6).toFixed(1) + t(' milioni di anni', ' million years')) + '</b>' +
         (finito ? '' : '<br>T_eff = ' + Math.round(Tk) + ' K · L = ' + fmt(L) + ' L☉ · R = <b class="bsiFX-num">' + fmt(R) + ' R☉</b>') + '<br>' + t('sequenza principale: ', 'main sequence: ') + fmt(1e10 * Math.pow(st.M, -2.5) / 1e9) + t(' miliardi di anni', ' billion years');
       if (!S) return;
+      if (vera) {   /* v375: fotosfera viva; oltre 20 R☉ poche celle enormi al posto dei granuli, sotto 0,1 R☉ superficie liscia */
+        var us = vera.userData.sfera.material.uniforms, ti = globale.BSIMondi.tinta(Tk); us.uC.value.fromArray(ti); us.uG.value = R > 20 ? 1 : R < 0.1 ? -1 : 0; us.uM.value = Tk < 7000 && R > 0.1 ? 1 : 0; us.uL.value = R < 0.1 ? 0 : 1;
+      }
       /* raggio visivo su scala logaritmica (da 0,01 a 1000 R☉) */
       var rv = Math.max(0.06, 0.35 + 0.55 * Math.log10(Math.max(R, 0.005)) + 0.2);
       var visibile = p.fase !== 'sn' && p.fase !== 'ns';
       stella.visible = visibile; stella.scale.setScalar(rv); sup.material.uniforms.uCol.value.setRGB(col[0], col[1], col[2]); sup.material.uniforms.uScala.value = R > 20 ? 3.5 : 8;
-      alone.visible = visibile; alone.scale.set(rv * 3.6, rv * 3.6, 1); alone.material.color.setRGB(col[0], col[1], col[2]);
+      alone.visible = visibile && !vera; alone.scale.set(rv * 3.6, rv * 3.6, 1); alone.material.color.setRGB(col[0], col[1], col[2]);
       if ((p.fase === 'pn' || p.fase === 'sn') && faseVista !== p.fase) { lanciaGuscio(p.fase === 'sn'); }
-      if (p.fase === 'ms' && st.s < 0.02) { tGuscio = -1; guscio.visible = false; }
+      if (p.fase === 'ms' && st.s < 0.02) { tGuscio = -1; guscio.visible = false; if (gasV) gasV.visible = false; }
       resto.visible = p.fase === 'ns'; fasci.visible = p.fase === 'ns';
       faseVista = p.fase;
       S.didascalia.textContent = t('Stella di ', 'Star of ') + st.M + ' M☉: ' + F.tt(NOMI_FASE[p.fase]);
     }
     function lanciaGuscio(sn) {
+      if (gasV) { tGuscio = 0; gasV.visible = true; gasV.u.uTi.value = sn ? 1 : 0; gasV.sn = sn; return; }
       var P = guscio.geometry.attributes.position.array, C = guscio.geometry.attributes.color.array, rnd = mulberry32(sn ? 99 : 7);
       for (var i = 0; i < NG; i++) {
         var z = 2 * rnd() - 1, a = 2 * Math.PI * rnd(), s = Math.sqrt(1 - z * z), v = sn ? 2 + 4 * rnd() : 0.6 + 0.25 * rnd() * (1 + 0.6 * Math.abs(z));
@@ -468,6 +485,8 @@
         S = S0; T = T0;
         S.aggiungi(cieloStellato(T, 2200, 70, 14));
         stella = new T.Group(); sup = new T.Mesh(new T.SphereGeometry(1, 72, 48), materialeSuperficie(T)); stella.add(sup); S.aggiungi(stella);
+        if (globale.BSIMondi && globale.BSIMondi.stella) { vera = globale.BSIMondi.stella(T, 1, { K: 5772 }); sup.visible = false; stella.add(vera); }
+        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { gasV = globale.BSIAstroVivo.gas(T, {}); gasV.visible = false; S.aggiungi(gasV); lampo = bagliore(T, 0xfff4e0, 1); lampo.visible = false; S.aggiungi(lampo); }
         alone = new T.Sprite(new T.SpriteMaterial({ map: bagliore(T, 0xffffff, 1).material.map, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.55 })); S.aggiungi(alone);
         var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(NG * 3), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(NG * 3), 3)); vGuscio = new Float32Array(NG * 3);
         guscio = new T.Points(g, new T.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: T.AdditiveBlending })); guscio.visible = false; guscio.frustumCulled = false; S.aggiungi(guscio);
@@ -476,8 +495,12 @@
         var tempo = 0, nf = 0;
         S.ogniFotogramma(function (dt) {
           tempo += dt; sup.material.uniforms.uTempo.value = tempo;
-          if (st.gira) { st.s += dt * st.vel * 0.006 * (st.M === 15 ? 1.6 : 1); if (st.s > 1) { st.s = 0; faseVista = ''; guscio.visible = false; } sS.value = st.s; if (++nf % 6 === 0) sS.dispatchEvent(new Event('input')); else aggiornaStella(); }
-          if (tGuscio >= 0) {
+          if (st.gira) { st.s += dt * st.vel * 0.006 * (st.M === 15 ? 1.6 : 1); if (st.s > 1) { st.s = 0; faseVista = ''; guscio.visible = false; if (gasV) gasV.visible = false; } sS.value = st.s; if (++nf % 6 === 0) sS.dispatchEvent(new Event('input')); else aggiornaStella(); }
+          if (gasV && tGuscio >= 0) {
+            tGuscio += dt; var eta = Math.min(1, tGuscio / 26), cre = 1 - Math.exp(-tGuscio * (gasV.sn ? 0.28 : 0.16)); gasV.u.uE.value = eta; gasV.passo(dt); gasV.scale.setScalar(0.15 + (gasV.sn ? 4.6 : 3.1) * cre); gasV.u.uF.value = Math.min(1, tGuscio * 1.5) * (eta > 0.7 ? (1 - eta) / 0.3 : 1);
+            lampo.visible = gasV.sn && tGuscio < 3; if (lampo.visible) lampo.scale.setScalar(16 * Math.exp(-tGuscio * 1.1) * Math.min(1, tGuscio * 9));
+            if (eta >= 1) { tGuscio = -1; gasV.visible = false; }
+          } else if (tGuscio >= 0) {
             tGuscio += dt; var P = guscio.geometry.attributes.position.array;
             for (var i = 0; i < NG * 3; i++) P[i] += vGuscio[i] * dt * 0.5;
             guscio.geometry.attributes.position.needsUpdate = true; guscio.material.opacity = Math.max(0, 0.95 - tGuscio * 0.08);
@@ -593,7 +616,8 @@
     return {
       tre: function (S0, T0, L30) {
         S = S0; T = T0; L3 = L30;
-        geoN = new T.SphereGeometry(0.11, 18, 12); matP = new T.MeshStandardMaterial({ color: 0xff6b6b, roughness: 0.4, emissive: 0x330808 }); matN = new T.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.45 });
+        if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) { var pz = globale.BSIAstroVivo.plasma(T, 55, { luce: 0.34, a: 0x3a0a02, b: 0xff6a1a }); S.aggiungi(pz); pz.userData.cieloVero = 1; S.ogniFotogramma(function (dt) { pz.passo(dt); return true; }); }
+        geoN = new T.SphereGeometry(0.11, 32, 22); matP = new T.MeshStandardMaterial({ color: 0xff6b6b, roughness: 0.4, emissive: 0x330808 }); matN = new T.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.45 });
         S.aggiungi(cieloStellato(T, 1500, 60, 23));
         var tempo = 0;
         S.ogniFotogramma(function (dt) { tempo += dt; anima(tempo); return true; });

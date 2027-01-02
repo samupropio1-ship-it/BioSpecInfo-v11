@@ -182,7 +182,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ═══ IL CIELO VERO ═══ stelle del catalogo Hipparcos fino alla magnitudine 7,5 (posizione, luminosità e colore misurati)
-   e la Via Lattea dai suoi contorni osservati; la trama fine della polvere è aggiunta. Coordinate: equatoriali J2000, +z = polo nord celeste.
+   e la Via Lattea calcolata da un modello del disco (v375); la trama fine della polvere è aggiunta. Coordinate: equatoriali J2000, +z = polo nord celeste.
    BSIMondi.cielo(T, R, {forza, eclittica}) → gruppo */
 (function (g) {
   'use strict'; var M = g.BSIMondi, dati = null; if (!M) return;
@@ -190,6 +190,25 @@
   /* temperatura dal colore B−V (Ballesteros 2012) */
   function daBV(b) { return 4600 * (1 / (0.92 * b + 1.7) + 1 / (0.92 * b + 0.62)); }
   M.daBV = daBV;
+  /* la Via Lattea com'è vista da qui (v375): luce del disco esponenziale (scala 2,6 kpc, spessore 0,3) e del rigonfiamento barrato sommata lungo ogni direzione, con il Sole a 8,2 kpc,
+     attenuata dallo strato sottile di polvere; sopra, le nubi chiare e scure più note messe alla loro longitudine e latitudine galattica, con forme semplificate. Mappa in coordinate galattiche:
+     r = radice della luce, g = quanto è calda, b = polvere vicina. Prende il posto della mappa a contorni, che perdeva il cielo australe */
+  var vlT = null, CHIARE = [[1, -3.5, 6, 3, 0.5], [13, -1.5, 2.5, 1.4, 0.35], [27, -2.5, 5, 2.5, 0.45], [75, 1.5, 9, 3.5, 0.45], [287, -1, 6, 2, 0.5], [305, -3, 9, 3, 0.25], [330, -2, 8, 3, 0.35], [280.5, -32.9, 3.6, 2.9, 0.62], [302.8, -44.3, 1.7, 1.2, 0.40], [121.2, -21.6, 1.1, 0.5, 0.35]],
+    SCURE = [[30, 3.5, 13, 3.6, 0.9], [52, 1.5, 12, 2.2, 0.8], [78, 0.3, 9, 1.6, 0.7], [8, 4, 9, 2.6, 0.8], [353, 15, 6, 4, 0.55], [0, 5.5, 5, 1.6, 0.7], [303, -0.8, 3.2, 2.6, 0.95], [340, 1.5, 12, 2, 0.6], [318, 0.5, 9, 1.5, 0.55], [115, 1, 14, 2, 0.45], [170, -13, 11, 5, 0.4], [265, 1, 10, 2, 0.35]];
+  function vialattea(T) {
+    if (!vlT) { var W = 512, H = 256, L = new Float32Array(W * H), D = new Uint8Array(4 * W * H), x, y, k, mx = 0, q = Math.PI / 180;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        var l = ((x + 0.5) / W - 0.5) * 2 * Math.PI, b = ((y + 0.5) / H - 0.5) * Math.PI, cb = Math.cos(b), sb = Math.sin(b), dx = cb * Math.cos(l), dy = cb * Math.sin(l), I = 0, Ib = 0, tau = 0, r = 0.02;
+        for (k = 0; k < 44; k++) { var ds = r * 0.14, X = 8.2 - r * dx, Y = -r * dy, Z = r * sb + 0.02, Rg = Math.hypot(X, Y), u = X * 0.89 + Y * 0.45, v = -X * 0.45 + Y * 0.89, di = Math.exp(-(Rg - 8.2) / 2.6 - Math.abs(Z) / 0.3), ba = 26 * Math.exp(-Math.pow(Math.pow(u / 1.7, 2) + Math.pow(v / 0.75, 2) + Math.pow(Z / 0.55, 2), 0.75)); tau += 0.62 * Math.exp(-(Rg - 8.2) / 4 - Math.abs(Z) / 0.09) * (Rg < 3 ? 0.35 : 1) * ds; var e = Math.exp(-tau) * ds; I += (di + ba) * e; Ib += (ba + di * Math.max(0, 1 - Rg / 5)) * e; r += ds; }
+        var p = y * W + x, po = 0, gl = ((l / q) + 360) % 360, gb = b / q;
+        function macchia(c) { var dl = ((gl - c[0] + 540) % 360) - 180; return c[4] * Math.exp(-Math.pow(dl * cb / c[2], 2) - Math.pow((gb - c[1]) / c[3], 2)); }
+        CHIARE.forEach(function (c) { I += macchia(c) * 3.2; }); SCURE.forEach(function (c) { po += macchia(c); }); po += 0.35 * Math.exp(-Math.pow(gb / 2.2, 2));
+        L[p] = I; mx = Math.max(mx, I); D[4 * p + 1] = Math.round(255 * Math.min(1, 1.3 * Ib / I)); D[4 * p + 2] = Math.round(255 * Math.min(1, po)); D[4 * p + 3] = 255;
+      }
+      for (k = 0; k < W * H; k++) D[4 * k] = Math.round(255 * Math.sqrt(Math.max(0, Math.min(1, (L[k] - 0.42) / (mx * 0.8))))); vlT = { D: D, W: W, H: H }; }
+    var t = new T.DataTexture(vlT.D, vlT.W, vlT.H, T.RGBAFormat); t.wrapS = T.RepeatWrapping; t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true; return t;
+  }
+  M.vialattea = vialattea;
   M.cielo = function (T, R, o) {
     o = o || {}; var G = new T.Group(), U = { uF: { value: o.forza == null ? 1 : o.forza }, uPx: { value: (g.BSIRisoluzione ? g.BSIRisoluzione.dpr() : 1) } }; G.userData.cieloVero = 1; if (o.eclittica) G.rotation.x = -23.4393 * Math.PI / 180;
     stelle().then(function (b) {
@@ -199,11 +218,10 @@
       var ge = new T.BufferGeometry(); ge.setAttribute('position', new T.BufferAttribute(P, 3)); ge.setAttribute('color', new T.BufferAttribute(C, 3)); ge.setAttribute('lu', new T.BufferAttribute(S, 1));
       var p = new T.Points(ge, new T.ShaderMaterial({ uniforms: U, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute float lu; varying vec3 c; varying float k; uniform float uF, uPx; void main(){ float d = 1.7 + 6.5*lu; gl_PointSize = d*uPx; k = clamp(.16 + 3.2*lu, 0., 1.)*uF; c = color; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec3 c; varying float k; void main(){ vec2 q = gl_PointCoord*2. - 1.; float r = length(q); float a = exp(-r*r*7.) + .16*max(0., 1. - r); gl_FragColor = vec4((c + vec3(.5)*exp(-r*r*16.))*a*k, 1.); }' })); p.renderOrder = -8; p.frustumCulled = false; p.userData.ombra = false; G.add(p); G.userData.stelle = n; if (o.poi) o.poi(G);
     }).catch(function () { });
-    var im = new g.Image(); im.onload = function () {
-      var t = new T.Texture(im); t.wrapS = T.RepeatWrapping; t.needsUpdate = true; U.map = { value: t };
-      var s = new T.Mesh(new T.SphereGeometry(R * 1.02, 64, 40).rotateX(Math.PI / 2), new T.ShaderMaterial({ uniforms: U, side: T.BackSide, depthWrite: false, transparent: true, blending: T.AdditiveBlending, vertexShader: 'varying vec3 o; varying vec2 v; void main(){ o = normal; v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
-        fragmentShader: 'varying vec3 o; varying vec2 v; uniform sampler2D map; uniform float uF;\n' + M.RUM + '\nvoid main(){ vec3 p = normalize(o); float b = texture2D(map, v).r; if (b < .004) discard; vec3 cg = vec3(-.0549, -.8734, -.4838), pg = vec3(-.8677, -.1981, .4560); float bl = abs(dot(p, pg)), ce = max(0., dot(p, cg)); float f1 = fb(p*9. + 3.), f2 = fb(p*23. + f1*2.), pol = smoothstep(.5, .68, fb(p*7.5 + 11. + f2*.7))*exp(-bl*bl*160.); float l = b*b*(.45 + 1.1*f2)*(.35 + .65*b); vec3 c = mix(vec3(.50, .58, .78), vec3(1., .78, .55), smoothstep(.2, 1., ce)*.8); c = c*l*(1. - .82*pol)*(.55 + .75*ce*ce); c += vec3(.5, .12, .16)*smoothstep(.72, .84, f2)*b*exp(-bl*bl*300.)*.35; gl_FragColor = vec4(c*uF*.62, 1.); }' })); s.renderOrder = -9; s.frustumCulled = false; s.userData.ombra = false; G.add(s); if (o.poi) o.poi(G);
-    }; im.src = './textures/mondi/vialattea.webp'; return G;
+    U.map = { value: vialattea(T) };
+    var s = new T.Mesh(new T.SphereGeometry(R * 1.02, 64, 40).rotateX(Math.PI / 2), new T.ShaderMaterial({ uniforms: U, side: T.BackSide, depthWrite: false, transparent: true, blending: T.AdditiveBlending, vertexShader: 'varying vec3 o; void main(){ o = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+      fragmentShader: 'varying vec3 o; uniform sampler2D map; uniform float uF;\n' + M.RUM + '\nvoid main(){ vec3 p = normalize(o); vec3 cg = vec3(-.0549, -.8734, -.4838), pg = vec3(-.8677, -.1981, .4560), dg = vec3(.4941, -.4448, .7470); float sb = dot(p, pg); vec4 t = texture2D(map, vec2(atan(dot(p, dg), dot(p, cg))/6.28319 + .5, asin(clamp(sb, -1., 1.))/3.14159 + .5)); float f1 = fb(p*9. + 3.), f2 = fb(p*23. + f1*2.), f3 = fb(p*58. + f2*2.), fi = 1. - abs(2.*fb(p*15. + f1*3.) - 1.); float pol = t.b*smoothstep(.30, .66, f1*.45 + f2*.35 + f3*.2 + .16*t.b)*(.55 + .5*fi*fi)*.95; float l = t.r*t.r*(.50 + .75*f2 + .45*f3); vec3 c = mix(vec3(.56, .64, .84), vec3(1., .78, .54), t.g)*l*mix(vec3(1.), vec3(.24, .16, .11), clamp(pol, 0., 1.)); c += vec3(.62, .10, .16)*smoothstep(.70, .84, f2)*t.r*t.r*exp(-sb*sb*260.)*.4; gl_FragColor = vec4(c*uF*1.05, 1.); }' })); s.renderOrder = -9; s.frustumCulled = false; s.userData.ombra = false; G.add(s);
+    return G;
   };
   /* le scene di astronomia che avevano un fondo di tinta unita ricevono il cielo vero, la prima volta che si disegnano */
   var DOVE = '#sastroelio,#sastrogw,#sastrobh,#sastrostelle,#sastrospaccato,#sastroorbite', L3 = g.BSILab3D, Pr = L3 && L3.Scena && L3.Scena.prototype;

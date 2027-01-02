@@ -580,7 +580,8 @@
     nota(pan, t('Le velocità di rotazione si sommano in quadratura: v² = v²_bulge + v²_disco + v²_alone. Disco di Freeman: v²(R) = 4πGΣ₀R_d y²[I₀(y)K₀(y) − I₁(y)K₁(y)], y = R/(2R_d), picco a R ≈ 2,15 R_d con v_max ≈ 0,62 √(GM_d/R_d). Bulge di Hernquist: v² = GM_b r/(r+a)². Alone NFW (Navarro, Frenk & White 1996): M(r) = 4πρ_s r_s³[ln(1+x) − x/(1+x)]. Lontano da tutta la massa visibile v ∝ r^(−½) (Kepler); le curve osservate (Rubin & Ford, 1970; HI a 21 cm) restano invece piatte: serve materia che non si vede, con M(r) ∝ r. I «raggi» di stelle allineate mostrano la rotazione differenziale: dopo un giro si sono già avvolti a spirale — se i bracci fossero fatti sempre delle stesse stelle si avvolgerebbero in pochi giri (problema dell’avvolgimento).',
       'Rotation speeds add in quadrature: v² = v²_bulge + v²_disc + v²_halo. Freeman disc: v²(R) = 4πGΣ₀R_d y²[I₀(y)K₀(y) − I₁(y)K₁(y)], y = R/(2R_d), peaking at R ≈ 2.15 R_d with v_max ≈ 0.62 √(GM_d/R_d). Hernquist bulge: v² = GM_b r/(r+a)². NFW halo (Navarro, Frenk & White 1996): M(r) = 4πρ_s r_s³[ln(1+x) − x/(1+x)]. Far from all the visible mass v ∝ r^(−½) (Kepler); observed curves (Rubin & Ford, 1970; 21 cm HI) stay flat instead: invisible matter is needed, with M(r) ∝ r. The «spokes» of aligned stars show differential rotation: after one turn they have already wound into a spiral — if arms were always made of the same stars they would wind up in a few turns (the winding problem).'));
     var cv = F.tela(destra, 0.55);
-    S.sc.add(fondoStelle(T, 2000, 900, 11));
+    var W = globale.BSIAstroVivo, VV = W && W.pronto() ? globale.BSIGalVere.oggetto(T, parametriTipo('Sb'), { passi: 34, curva: 1, luce: 1.1 }) : null;
+    if (VV) { S.ren.setClearColor(0x010207, 1); S.aggiungi(VV); var prof = W.profondo(S, T, 900, 240); S.sc.add(prof); } else S.sc.add(fondoStelle(T, 2000, 900, 11));
     /* «osservazioni» illustrative: il modello di riferimento con rumore riproducibile */
     var rnd = mulberry32(31), oss = [];
     for (var R = 1.5; R <= 32; R += 1.5) oss.push({ x: R, y: curva(R, MODELLO).vt + 6 * gauss(rnd), e: 6 + R * 0.3 });
@@ -601,14 +602,14 @@
       rifasa(gal.stelle, omG, st.t); rifasa(gal.polvere, omP, st.t); rifasa(pkR, omR, st.t); st.t = 0;
       omG = omegaStelle(gal.stelle, fv); omP = omegaStelle(gal.polvere, fv); omR = omegaStelle(pkR, fv);
       if (!gal3) {
-        gal3 = galassia3D(T, gal, fv); S.aggiungi(gal3);
+        gal3 = galassia3D(T, gal, fv); gal3.visible = !VV; S.aggiungi(gal3);
         raggi = puntiGalassia(T, pkR, gal.par, omR, false); S.aggiungi(raggi);
       }
       var gs = gal3.userData.stelle.geometry, gp = gal3.userData.polvere && gal3.userData.polvere.geometry, gr = raggi.geometry;
       gs.setAttribute('aOm', new T.BufferAttribute(omG, 1)); gs.attributes.position.needsUpdate = true;
       if (gp) { gp.setAttribute('aOm', new T.BufferAttribute(omP, 1)); gp.attributes.position.needsUpdate = true; }
       gr.setAttribute('aOm', new T.BufferAttribute(omR, 1)); gr.attributes.position.needsUpdate = true;
-      gal3.uniformi('uT', 0); raggi.material.uniforms.uT.value = 0;
+      gal3.uniformi('uT', 0); raggi.material.uniforms.uT.value = 0; if (VV) VV.curva(fv);
       S.sporca = true; S.avvia();
     }
     function riallinea() {
@@ -640,6 +641,7 @@
       if (gal3) { gal3.uniformi('uPx', pxScala(S)); raggi.material.uniforms.uPx.value = pxScala(S); }
       if (st.pausa) return false;
       st.t += dt * 20 * st.vel;
+      if (VV) { VV.passo(dt * 20 * st.vel); VV.u.uFa.value += dt * 20 * st.vel * 25 * OM_MYR; }
       gal3.uniformi('uT', st.t); raggi.material.uniforms.uT.value = st.t;
       ctl.tempo('t = ' + Math.round(st.t) + ' Myr');
       return true;
@@ -669,9 +671,12 @@
     var sim = null, punti = null, nuclei = [], scie = [], storia = { t: [], d: [], dE: [] }, tGraf = 0, tAtt = null;
     /* v364: luce e polvere ordinate per profondità. Il moto resta quello calcolato, cambia solo il pennello:
        un quarto delle particelle fa da polvere, alcune da nodi di stelle appena nate (scelte a caso) */
-    var V = globale.BSIGalVere, C = globale.BSICinema, vN = null, QC = V && C ? new C.Quadro(S, T, { frag: 'void main(){ gl_FragColor = vec4(0.); }', punti: true, glow: 0.6, lim: [6, 160] }) : null; if (QC) { QC.k = QC.lento ? 0.6 : 1; S.sc.children.forEach(function (o) { if (o.isPoints) o.visible = false; }); S.sc.add(V.fondo(T, 400)); }
+    var V = globale.BSIGalVere, C = globale.BSICinema, vN = null, QC = V && C ? new C.Quadro(S, T, { frag: 'void main(){ gl_FragColor = vec4(0.); }', punti: true, glow: 0.6, lim: [6, 160] }) : null; if (QC) { QC.k = QC.lento ? 0.6 : 1; S.sc.children.forEach(function (o) { if (o.isPoints) o.visible = false; }); S.sc.add(V.fondo(T, 400)); if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) S.sc.add(globale.BSIAstroVivo.profondo(S, T, 700, 260, 0.7)); }
     function vesti(n) {
-      vN = V.nuvola(T, n + 2); var r = mulberry32(77), L = vN.luce, K = vN.come, f = 7000 / n, fs = Math.pow(f, 0.33); for (var i = 0; i < n; i++) { var x = sim.rag[i], u = r(), c, s, a = 0, k = 0, w = 1; if (u < 0.24) { a = 0.30 * Math.pow(f, 0.4); s = 0.75 + 0.5 * r(); c = [0.010, 0.005, 0.003]; k = 1; } else if (u < 0.44 && x > 0.18) { w = f * (0.3 + r()); c = u < 0.27 ? [1.5 * w, 0.14 * w, 0.36 * w] : [0.10 * w, 0.21 * w, 0.52 * w]; s = u < 0.27 ? 0.5 : 0.8; k = u < 0.32 ? 3 : 0; } else { /* le particelle di prova non pesano: la luce di ognuna segue il disco esponenziale */ w = f * (0.075 + 0.62 * Math.exp(-4.2 * x)); c = [w, w * (0.66 + 0.08 * x), w * (0.34 + 0.45 * x)]; s = 0.72 + 0.35 * x; } L.set(c, 3 * i); K.set([s * fs, a, k, r()], 4 * i); }
+      vN = V.nuvola(T, n + 2); var r = mulberry32(77), L = vN.luce, K = vN.come, f = 7000 / n, fs = Math.pow(f, 0.33); var assi = [null, null]; for (var i = 0; i < n; i++) { var x = sim.rag[i], u = r(), c, s, a = 0, k = 0, w = 1;
+        /* due bracci logaritmici (avvolgimento ~18°) nella luce di partenza: l'angolo di ogni particella nel piano del suo disco; poi la marea li deforma */
+        var ga = sim.gal[i], v3 = function (A, j, o) { return [A[3 * j] - sim.cm[o], A[3 * j + 1] - sim.cm[o + 1], A[3 * j + 2] - sim.cm[o + 2]]; }, pp = v3(sim.pos, i, 3 * ga), vv = v3(sim.vel, i, 6 + 3 * ga); if (!assi[ga]) { var l1 = Math.hypot(pp[0], pp[1], pp[2]) || 1, l2 = Math.hypot(vv[0], vv[1], vv[2]) || 1; assi[ga] = [pp.map(function (z) { return z / l1; }), vv.map(function (z) { return z / l2; })]; }
+        var E = assi[ga], fi = Math.atan2(pp[0] * E[1][0] + pp[1] * E[1][1] + pp[2] * E[1][2], pp[0] * E[0][0] + pp[1] * E[0][1] + pp[2] * E[0][2]), br = Math.pow(0.5 + 0.5 * Math.cos(2 * (fi + 3.1 * Math.log(Math.max(x, 0.12)))), 2.2), bordo = x > 0.8 ? Math.max(0.12, (1 - x) * 5) : 1; if (u < 0.24) { a = 0.30 * Math.pow(f, 0.4); s = 0.75 + 0.5 * r(); c = [0.010, 0.005, 0.003]; k = 1; } else if (u < 0.44 && x > 0.18) { w = f * (0.3 + r()) * (0.10 + 1.9 * br) * bordo; c = u < 0.27 ? [1.5 * w, 0.14 * w, 0.36 * w] : [0.10 * w, 0.21 * w, 0.52 * w]; s = u < 0.27 ? 0.5 : 0.8; k = u < 0.32 ? 3 : 0; } else { /* le particelle di prova non pesano: la luce di ognuna segue il disco esponenziale */ w = f * (0.030 + 0.66 * Math.exp(-4.4 * x)) * (0.7 + 0.6 * br) * bordo; c = [w, w * (0.66 + 0.08 * x), w * (0.34 + 0.45 * x)]; s = 0.72 + 0.35 * x; } L.set(c, 3 * i); K.set([s * fs, a, k, r()], 4 * i); }
       for (i = 0; i < 2; i++) { var m = i ? par.rapp : 1; L.set([2.3 * Math.sqrt(m), 1.45 * Math.sqrt(m), 0.70 * Math.sqrt(m)], 3 * (n + i)); K.set([6 * Math.cbrt(m), 0, 2, 0], 4 * (n + i)); } vN.pronta(); S.aggiungi(vN);
     }
     function ricominciaPoi() { clearTimeout(tAtt); tAtt = setTimeout(ricomincia, 120); }
@@ -743,7 +748,10 @@
     var tab = F.el('div', { style: 'max-height:260px;overflow:auto' }); pan.appendChild(tab);
     nota(pan, t('Il Sole sta a R₀ ≈ 8,2 kpc dal centro galattico (misura diretta dalle orbite delle stelle attorno a Sgr A*, GRAVITY 2019), circa 20 pc sopra il piano, e gira a v₀ ≈ 230 km/s: un giro in 2πR₀/v₀ ≈ 220 milioni di anni (un «anno galattico»), mentre oscilla su e giù attraverso il disco ogni ~70–90 Myr. La Via Lattea è una spirale barrata (SBbc) di ~10¹¹ stelle; con l’alone la massa entro 200 kpc è ~10¹² M☉. Andromeda, a ~765 kpc, si avvicina a ~110 km/s: un incontro ravvicinato è possibile fra ~4–5 miliardi di anni, ma la fusione non è certa (simulazioni del 2025 le danno circa il 50% di probabilità entro 10 miliardi di anni). Le coordinate galattiche: l è la longitudine misurata dal centro (l = 0°) nel verso della rotazione (l = 90°), b la latitudine.',
       'The Sun lies R₀ ≈ 8.2 kpc from the Galactic centre (directly measured from stellar orbits around Sgr A*, GRAVITY 2019), about 20 pc above the plane, and moves at v₀ ≈ 230 km/s: one turn in 2πR₀/v₀ ≈ 220 million years (a «galactic year»), while it bobs up and down through the disc every ~70–90 Myr. The Milky Way is a barred spiral (SBbc) of ~10¹¹ stars; with the halo the mass within 200 kpc is ~10¹² M☉. Andromeda, at ~765 kpc, approaches at ~110 km/s: a close encounter is possible in ~4–5 billion years, but a merger is not certain (2025 simulations give about a 50% chance within 10 billion years). Galactic coordinates: l is the longitude from the centre (l = 0°) towards the rotation (l = 90°), b the latitude.'));
-    S.sc.add(fondoStelle(T, 3000, 5000, 3));
+    var W = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo : null, nane = null;
+    if (W) { S.ren.setClearColor(0x010207, 1); S.sc.add(W.profondo(S, T, 5000, 320, 0.6)); } else S.sc.add(fondoStelle(T, 3000, 5000, 3));
+    /* una galassia in volume con la stessa interfaccia di quella a punti */
+    function volume(tipo, passi) { var o = globale.BSIGalVere.oggetto(T, parametriTipo(tipo), { passi: passi, luce: 2.1 }), G = new T.Group(); G.add(o); G.uniformi = function (k, v) { if (k === 'uT') o.u.uTe.value = v; }; return G; }
     var vl = null, sole = null, orbitaSole = null, oggetti = [], fv = function (R) { return curva(R).vt; };
     function scala(p) {
       var r = Math.hypot(p[0], p[1], p[2]); if (!st.log || r <= 25) return p;
@@ -751,14 +759,14 @@
     }
     function costruisci() {
       S.pulisci(); oggetti = [];
-      vl = galassia3D(T, generaGalassia('SBb', 30000, 1977, { Rd: 2.6 }), fv); vl.scale.y = -1; S.aggiungi(vl);
+      vl = W ? volume('SBb', 34) : galassia3D(T, generaGalassia('SBb', 30000, 1977, { Rd: 2.6 }), fv); vl.scale.y = -1; S.aggiungi(vl);
       vl.uniformi('uPx', pxScala(S)); vl.uniformi('uT', st.t); vl.uniformi('uOmP', 30 * OM_MYR);
       /* l'orbita del Sole e il Sole */
       var pts = []; for (var i = 0; i <= 128; i++) { var a = 2 * Math.PI * i / 128; pts.push([SOLE.R0 * Math.cos(a), SOLE.R0 * Math.sin(a), 0]); }
       orbitaSole = L3().linea(T, pts, 0xffd24a, 0.6); S.aggiungi(orbitaSole);
       sole = sprite(T, 0xffe27a, 2.2); S.aggiungi(sole);
       if (st.etich) { var es = L3().testo3d(T, t('Sole', 'Sun'), '#ffd24a', 1.1); es.name = 'etSole'; S.aggiungi(es); }
-      var cG = sprite(T, 0xfff0d0, 2.5); S.aggiungi(cG);
+      if (!W) { var cG = sprite(T, 0xfff0d0, 2.5); S.aggiungi(cG); }
       if (st.etich) { var ec = L3().testo3d(T, 'Sgr A*', '#ffe9c4', 0.9); ec.position.set(0, 0, 1.5); S.aggiungi(ec); }
       /* cerchi di distanza nel piano */
       [50, 100, 250, 500, 1000].forEach(function (d) {
@@ -766,21 +774,23 @@
         S.aggiungi(L3().linea(T, p, 0x2a4a6e, 0.55));
         if (st.etich) { var e = L3().testo3d(T, d + ' kpc', '#6f88a6', st.log ? 2.2 : 18); e.position.set.apply(e.position, scala([d * 0.71, -d * 0.71, 0])); S.aggiungi(e); }
       });
-      var righe = [];
+      var righe = [], piccole = [];
       GRUPPO.forEach(function (g, k) {
         var p = galattocentriche(g[2], g[3], g[4]), q = scala(p), dGC = Math.hypot(p[0], p[1], p[2]);
         righe.push([F.tt(g[1]), g[4], dGC, g[5]]);
         var col = g[5] === 'dSph' ? 0xc9d3df : g[5].charAt(0) === 'E' || g[5] === 'dE' ? 0xffc690 : 0x9fd7ff;
         if (g[6] === 'grande') {
-          var tipo = g[5] === 'Irr' ? 'Irr' : g[5], gx = generaGalassia(tipo, g[0] === 'M31' ? 9000 : 4000, 50 + k, {}), gg = galassia3D(T, gx, function (R) { return (g[0] === 'M31' ? 250 : g[5] === 'Irr' ? 80 : 120) * (1 - Math.exp(-R / 2)); });
-          var dim = st.log ? (g[0] === 'M31' ? 0.45 : g[0] === 'M33' ? 0.3 : 0.38) : (g[0] === 'M31' ? 1.4 : g[0] === 'M33' ? 0.6 : g[0] === 'LMC' ? 0.45 : 0.3);
+          var tipo = g[5] === 'Irr' ? 'Irr' : g[5], gg = W ? volume(tipo, 20) : galassia3D(T, generaGalassia(tipo, g[0] === 'M31' ? 9000 : 4000, 50 + k, {}), function (R) { return (g[0] === 'M31' ? 250 : g[5] === 'Irr' ? 80 : 120) * (1 - Math.exp(-R / 2)); });
+          var dim = st.log ? ((W ? 1.45 : 1) * (g[0] === 'M31' ? 0.45 : g[0] === 'M33' ? 0.3 : 0.38)) : (g[0] === 'M31' ? 1.4 : g[0] === 'M33' ? 0.6 : g[0] === 'LMC' ? 0.45 : 0.3);
           gg.scale.set(dim, dim, dim); gg.position.set(q[0], q[1], q[2]); gg.rotation.set(0.9 + k, 0.4 * k, 0.7 * k);
           gg.uniformi('uPx', pxScala(S) * dim); gg.uniformi('uOmP', 20 * OM_MYR);
           S.aggiungi(gg); oggetti.push(gg);
-        } else { var sp = sprite(T, col, st.log ? 2.6 : 14, 0.9); sp.position.set(q[0], q[1], q[2]); S.aggiungi(sp); }
+        } else if (W) piccole.push({ p: q, d: st.log ? 7 : 40, tipo: g[5] === 'Irr' || g[5].charAt(0) === 'I' ? (k % 2 ? 12 : 15) : k % 2 ? 6 : 11, l: 0.9, c: g[5] === 'dSph' ? [0.95, 0.9, 0.85] : [1, 0.9, 0.8] });
+        else { var sp = sprite(T, col, st.log ? 2.6 : 14, 0.9); sp.position.set(q[0], q[1], q[2]); S.aggiungi(sp); }
         if (st.linee) S.aggiungi(L3().linea(T, [[0, 0, 0], q], 0x34465f, 0.35));
         if (st.etich && (g[6] === 'grande' || g[4] < 300 || g[0] === 'NGC 6822' || g[0] === 'WLM' || g[0] === 'IC 1613')) { var et = L3().testo3d(T, g[0], '#cfe3f7', st.log ? 1.8 : 14); et.position.set(q[0], q[1], q[2] + (st.log ? 2.6 : 22)); S.aggiungi(et); }
       });
+      if (piccole.length) S.aggiungi(W.galassie(S, T, piccole, 41));
       righe.sort(function (a, b) { return a[1] - b[1]; });
       tab.innerHTML = '<table class="bsiFX-tab"><tr><th>' + t('Galassia', 'Galaxy') + '</th><th>d☉ (kpc)</th><th>d_GC</th><th>' + t('tipo', 'type') + '</th></tr>' + righe.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + Math.round(r[2]) + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>';
       var T0 = periodoOrbitaSole(SOLE.R0, SOLE.v0);

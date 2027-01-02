@@ -344,7 +344,10 @@
     gal.forEach(function (g, n) { var c = n === (3 * N + 3) * N + 3 ? [0.4, 1, 0.85] : [0.95, 0.85 + 0.15 * rnd(), 0.7 + 0.3 * rnd()]; col[3 * n] = c[0]; col[3 * n + 1] = c[1]; col[3 * n + 2] = c[2]; });
     var gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(pos, 3)); gg.setAttribute('color', new T.BufferAttribute(col, 3));
     punti = new T.Points(gg, new T.PointsMaterial({ size: 1.7, map: texBagliore(T), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-    punti.frustumCulled = false; S.aggiungi(punti);
+    punti.frustumCulled = false;
+    /* v375: ogni punto è una galassia in volume, ritratta una volta e posata nel reticolo; le galassie non si dilatano con lo spazio */
+    var W = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo : null, GV = null;
+    if (W) { S.ren.setClearColor(0x010207, 1); GV = W.galassie(S, T, gal.map(function (g, n) { var r = rnd(); return { d: n === (3 * N + 3) * N + 3 ? 2.6 : 1.0 + 1.5 * r * r, tipo: n === (3 * N + 3) * N + 3 ? 0 : null }; }), 19); pos = GV.p; S.aggiungi(GV); } else S.aggiungi(punti);
     var noi = sprite(T, 0x5eead4, 2.2); S.aggiungi(noi);
     var etNoi = L3().testo3d(T, t('noi', 'us'), '#5eead4', 0.9); etNoi.position.set(0, 0, 1.2); S.aggiungi(etNoi);
     /* reticolo comovente: segmenti tra vicini sui piani principali */
@@ -393,7 +396,7 @@
     function posiziona() {
       var a = aDi(st.t);
       gal.forEach(function (g, n) { pos[3 * n] = g[0] * a * K; pos[3 * n + 1] = g[1] * a * K; pos[3 * n + 2] = g[2] * a * K; });
-      gg.attributes.position.needsUpdate = true;
+      if (GV) GV.pronta(); else gg.attributes.position.needsUpdate = true;
       for (var i = 0; i < rp.length; i++) rp[i] = rp0[i] * a * K;
       rg.attributes.position.needsUpdate = true;
       aggiornaFotoni();
@@ -439,7 +442,7 @@
       ctl.tempo('t = ' + st.t.toFixed(1) + ' Gyr');
       return true;
     });
-    S.inquadra(36, -0.7, 1.1);
+    S.inquadra(GV ? 30 : 36, -0.7, 1.1);
   }
 
   /* ─── scheda 2: distanze e cono di luce ───────────────────────────────── */

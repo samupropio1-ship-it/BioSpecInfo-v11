@@ -651,7 +651,7 @@
       for (var i = 0; i <= NR; i++) { var r = 2 + (rmax - 2) * Math.pow(i / NR, 1.6); for (var j = 0; j <= NF; j++) { var a = 2 * Math.PI * j / NF; pos.push(r * sc * Math.cos(a), r * sc * Math.sin(a), zf(r)); var d = dilatazione(Math.max(2.0001, r)); col.push(0.04 + 0.22 * d * d, 0.08 + 0.42 * d * d, 0.22 + 0.4 * d); } }
       for (i = 0; i < NR; i++) for (j = 0; j < NF; j++) { var A = i * (NF + 1) + j, B = A + NF + 1; idx.push(A, B, B + 1, A, B + 1, A + 1); }
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
-      gruppo.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.75, metalness: 0.05, transparent: true, opacity: 0.92 })));
+      gruppo.add(new T.Mesh(g, globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo.telo(T, { colore: 0x2f8fe0, passo: 2 * sc, raggi: 36, raggio: 26 * sc * 1.02 }) : new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.75, metalness: 0.05, transparent: true, opacity: 0.92 })));
       /* reticolo: cerchi e raggi */
       var seg = [];
       [2.2, 3, 4, 6, 8, 10, 13, 16, 20, 26].forEach(function (r) { for (var j = 0; j < 120; j++) { var a = 2 * Math.PI * j / 120, b = 2 * Math.PI * (j + 1) / 120; seg.push(r * sc * Math.cos(a), r * sc * Math.sin(a), zf(r) + 0.004, r * sc * Math.cos(b), r * sc * Math.sin(b), zf(r) + 0.004); } });

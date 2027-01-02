@@ -180,6 +180,7 @@ var PRECACHE = [
   './bsi-nube-volume.js',
   './bsi-ftir-vivo.js',
   './bsi-galassie-vere.js',
+  './bsi-astro-vivo.js',
   './bsi-universo-volo.js',
   './bsi-scala.js',
   './bsi-corpo-nomi.js',

@@ -156,8 +156,8 @@
         for (var i = 0; i <= NA; i++) { var al = amax * i / NA; for (var j = 0; j <= NB; j++) { var d = dirAlfa(al, 2 * PI * j / NB), p = punto(d, fr(al, d)); pos.push(p[0], p[1], p[2]); } }
         for (var a = 0; a < NA; a++) for (var b = 0; b < NB; b++) { var p0 = a * (NB + 1) + b, p1 = p0 + NB + 1; idx.push(p0, p1, p0 + 1, p0 + 1, p1, p1 + 1); }
         var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-        var m = new T.Mesh(geo, new T.MeshPhongMaterial({ color: col, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false, shininess: 40 })); m.name = nome; gr.add(m);
-        var bordi = []; for (var a2 = 0; a2 <= NA; a2 += 10) { var anello = []; for (var b2 = 0; b2 <= NB; b2++) { var k2 = (a2 * (NB + 1) + b2) * 3; anello.push([pos[k2], pos[k2 + 1], pos[k2 + 2]]); } gr.add(L3.linea(T, anello, col, Math.min(0.5, op * 2.2))); }
+        var bv = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo.bolla(T, col, nome === 'eliopausa' ? 0.6 : 0.42) : null, m = new T.Mesh(geo, bv || new T.MeshPhongMaterial({ color: col, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false, shininess: 40 })); m.name = nome; gr.add(m); if (bv) S.ogniFotogramma(function (dt) { bv.uniforms.uT.value += dt; return true; });
+        var bordi = []; for (var a2 = 0; a2 <= NA; a2 += 10) { var anello = []; for (var b2 = 0; b2 <= NB; b2++) { var k2 = (a2 * (NB + 1) + b2) * 3; anello.push([pos[k2], pos[k2 + 1], pos[k2 + 2]]); } if (!bv) gr.add(L3.linea(T, anello, col, Math.min(0.5, op * 2.2))); }
       }
       superficie(function (al, d) { return o.forma === 'asim' ? shockDir(d) : formaShock(al, o.RTS); }, 180, 0xff9a3c, 0.16, 'shock di terminazione');
       superficie(function (al, d) { return o.forma === 'asim' ? eliopausaDir(d) : eliopausa(al, o.R0); }, 150, 0x4aa8ff, 0.13, 'eliopausa');
@@ -173,7 +173,7 @@
       for (var b = 0; b < 2; b++) {
         var pts = [], f0 = b * PI;
         for (var r = 0.02; ; r *= 1.004) { var f = f0 - w * r, d = [Math.cos(f), Math.sin(f), 0], al = angolo(n, d); if (r > formaShock(al, o.RTS)) break; pts.push(punto(d, r)); if (pts.length > 4000) break; }
-        gr.add(L3.linea(T, pts, 0xffe08a, 0.42));
+        gr.add(L3.linea(T, pts, 0xffe08a, 0.26));
       }
       /* le sonde */
       var oggi = oggiAnno();

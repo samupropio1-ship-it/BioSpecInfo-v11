@@ -188,8 +188,8 @@
         for (var i = 0; i <= NR; i++) for (var j = 0; j < NF; j++) { var k = i * NF + j, r = 0.15 + (RM - 0.15) * Math.pow(i / NR, 1.25), a = 2 * Math.PI * j / NF; rr[k] = r; ff[k] = a; pos[3 * k] = r * Math.cos(a); pos[3 * k + 1] = r * Math.sin(a); }
         for (i = 0; i < NR; i++) for (j = 0; j < NF; j++) { var A = i * NF + j, B = i * NF + (j + 1) % NF, C2 = (i + 1) * NF + j, D2 = (i + 1) * NF + (j + 1) % NF; idx.push(A, C2, D2, A, D2, B); }
         var gT = new T.BufferGeometry(); gT.setAttribute('position', new T.BufferAttribute(pos, 3)); gT.setAttribute('color', new T.BufferAttribute(col, 3)); gT.setIndex(idx);
-        var telo3 = new T.Mesh(gT, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, opacity: 0.85 })); S.aggiungi(telo3);
-        var rete = new T.Mesh(gT, new T.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.1, depthWrite: false })); S.aggiungi(rete);
+        var vivoT = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto(), telo3 = new T.Mesh(gT, vivoT ? globale.BSIAstroVivo.telo(T, { colore: 0x1e5fb0, passo: 0.5, raggi: 48, raggio: RM * 1.02, colori: true }) : new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, opacity: 0.85 })); S.aggiungi(telo3);
+        var rete = new T.Mesh(gT, new T.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.1, depthWrite: false })); rete.visible = !vivoT; S.aggiungi(rete);
         /* le due masse */
         var corpi = [0, 1].map(function (q) { var g = new T.Group(); g.add(new T.Mesh(new T.SphereGeometry(1, 32, 20), new T.MeshBasicMaterial({ color: 0x000000 }))); g.add(bagliore(T, q ? 0x9fd8ff : 0xffc27a, 1.5)); S.aggiungi(g); return g; });
         /* il guscio del fronte d'onda */
@@ -405,7 +405,7 @@
         /* l'anello di masse di prova, sopra il divisore */
         var NA = 48, anello = new T.InstancedMesh(new T.SphereGeometry(0.05, 10, 8), new T.MeshStandardMaterial({ color: 0xffd24a, emissive: 0x443300 }), NA), mtx = new T.Matrix4(); gRiv.add(anello);
         var et1 = L3.testo3d(T, 'x', '#ff6b6b', 0.25), et2 = L3.testo3d(T, 'y', '#5eead4', 0.25); gRiv.add(et1); gRiv.add(et2);
-        var piatto = new T.Mesh(new T.PlaneGeometry(Lb * 1.6, Lb * 1.6), new T.MeshStandardMaterial({ color: 0x14243a, roughness: 0.95 })); piatto.position.set(Lb * 0.45, Lb * 0.45, -0.25); gRiv.add(piatto);
+        var piatto = new T.Mesh(new T.PlaneGeometry(Lb * 1.6, Lb * 1.6), new T.MeshStandardMaterial({ color: 0x14243a, roughness: 0.95 })); if (globale.BSIAstroVivo && globale.BSIAstroVivo.pronto()) piatto = globale.BSIAstroVivo.terreno(T, Lb * 1.55); piatto.position.set(Lb * 0.45, Lb * 0.45, -0.25); gRiv.add(piatto);
         /* superficie della risposta direzionale r(θ, φ) = F₊² + F×² */
         var NT = 60, NP = 96, posA = [], colA = [], idA = [];
         for (var i = 0; i <= NT; i++) for (var j = 0; j <= NP; j++) {

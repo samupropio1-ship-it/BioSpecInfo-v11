@@ -553,7 +553,7 @@
       lab.caricaThree().then(function () {
         attesa.remove();
         var S = new lab.Scena(destra, 0.7);
-        S.cam.far = 6000; S.cam.updateProjectionMatrix();
+        S.cam.far = 6000; S.cam.updateProjectionMatrix(); if (MV() && MV().cielo) S.ren.setClearColor(0x01030a, 1);
         /* luci del Laboratorio attenuate: qui la luce viene dal Sole */
         S.sc.children.forEach(function (o) { if (o.isHemisphereLight) o.intensity = 0.16; else if (o.isDirectionalLight) o.intensity = 0.06; });
         div._scena = S;
@@ -630,6 +630,7 @@
   /* campo stellare con la Via Lattea: stelle concentrate verso il piano galattico */
   var EQ_GAL = [[-0.0548755604, -0.8734370902, -0.4838350155], [0.4941094279, -0.4448296300, 0.7469822445], [-0.8676661490, -0.1980763734, 0.4559837762]];
   function stelle(T, R, n) {
+    if (MV() && MV().cielo) return MV().cielo(T, R, { forza: 0.6, eclittica: true });
     var rnd = mulberry32(99), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     for (var i = 0; i < n; i++) {
       var l = rnd() * 2 * Math.PI, b, z;

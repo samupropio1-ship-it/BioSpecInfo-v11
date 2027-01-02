@@ -385,7 +385,7 @@
     casella(pan, ['Nomi', 'Names'], st.nomi, function (v) { st.nomi = v; nomi.visible = v; S.sporca = true; S.avvia(); });
     casella(pan, ['Griglia altazimutale', 'Alt-azimuth grid'], st.griglia, function (v) { st.griglia = v; grigliaOr.visible = v; S.sporca = true; S.avvia(); });
     casella(pan, ['Griglia equatoriale ed eclittica', 'Equatorial grid and ecliptic'], st.eqGriglia, function (v) { st.eqGriglia = v; grigliaEq.visible = v; S.sporca = true; S.avvia(); });
-    casella(pan, ['Via Lattea', 'Milky Way'], st.vl, function (v) { st.vl = v; vlat.visible = v; S.sporca = true; S.avvia(); });
+    casella(pan, ['Via Lattea', 'Milky Way'], st.vl, function (v) { st.vl = v; vlat.visible = v; aggiorna(); S.sporca = true; S.avvia(); });
     if (modo === 'coord') nota(pan, t('<b>Fai clic su una stella</b> (o su un pianeta, il Sole, la Luna) per le sue coordinate. Sistema equatoriale: ascensione retta α (ore, lungo l’equatore celeste dal punto vernale) e declinazione δ; sistema orizzontale: altezza h e azimut A (da nord verso est). Legame: sin h = sin φ sin δ + cos φ cos δ cos H, con l’angolo orario H = TSL − α e il tempo siderale locale TSL = GMST + λ. Una stella culmina quando H = 0, all’altezza 90° − |φ − δ|; sorge e tramonta quando h = h₀ = −0,567° (la rifrazione solleva l’orizzonte di ~34′): cos H₀ = (sin h₀ − sin φ sin δ)/(cos φ cos δ). Se il secondo membro è < −1 la stella è circumpolare (a Bari δ > +48,3°), se è > 1 non sorge mai (δ < −49,4°). Le stelle anticipano di 3 min 56 s al giorno: il giorno siderale dura 23 h 56 min 4 s.', '<b>Click a star</b> (or a planet, the Sun, the Moon) for its coordinates. Equatorial system: right ascension α (hours, along the celestial equator from the vernal point) and declination δ; horizontal system: altitude h and azimuth A (from north through east). Link: sin h = sin φ sin δ + cos φ cos δ cos H, with hour angle H = LST − α and local sidereal time LST = GMST + λ. A star culminates at H = 0, at altitude 90° − |φ − δ|; it rises and sets when h = h₀ = −0.567° (refraction lifts the horizon by ~34′): cos H₀ = (sin h₀ − sin φ sin δ)/(cos φ cos δ). If the right side is < −1 the star is circumpolar (at Bari δ > +48.3°), if > 1 it never rises (δ < −49.4°). Stars gain 3 min 56 s per day: a sidereal day lasts 23 h 56 min 4 s.'));
     else nota(pan, t('Sei al centro della sfera celeste: trascina per guardarti intorno, la rotellina o due dita stringono il campo visivo. Le stelle sono fissate in coordinate equatoriali (α, δ); la Terra che ruota le fa girare attorno al polo celeste, che sta a un’altezza pari alla latitudine (vicino c’è la Polare). La trasformazione in altezza e azimut è una sola rotazione: prima di −TSL attorno all’asse del polo (il tempo siderale locale), poi di 90° − φ attorno all’asse est-ovest. I pianeti sono calcolati dagli elementi kepleriani del JPL risolvendo l’equazione di Keplero M = E − e sin E; Sole e Luna con le serie a bassa precisione dell’Astronomical Almanac (≈ 0,01° e 0,3°, posizioni geocentriche: per un osservatore sulla superficie la parallasse sposta la Luna fino a ~1°). La fase della Luna è la frazione illuminata k = (1 − cos ψ)/2, ψ l’elongazione dal Sole. Le magnitudini m danno il flusso 10^(−0,4 m); il colore viene da B − V.', 'You are at the centre of the celestial sphere: drag to look around, the wheel or two fingers narrow the field of view. Stars are fixed in equatorial coordinates (α, δ); the rotating Earth turns them around the celestial pole, which stands at an altitude equal to the latitude (Polaris is close by). The transformation to altitude and azimuth is one rotation: first by −LST about the pole axis (local sidereal time), then by 90° − φ about the east-west axis. Planets are computed from JPL Keplerian elements by solving Kepler’s equation M = E − e sin E; Sun and Moon from the low-precision series of the Astronomical Almanac (≈ 0.01° and 0.3°, geocentric positions: for an observer on the surface parallax shifts the Moon by up to ~1°). The Moon’s phase is the illuminated fraction k = (1 − cos ψ)/2, ψ the elongation from the Sun. Magnitudes m give the flux 10^(−0.4 m); colour comes from B − V.'));
     /* oggetti */
@@ -393,7 +393,9 @@
     var anni = 0; /* precessione J2000 → data: si aggiorna con la data */
     var lista = STELLE.map(function (s) { return { nome: F.tt([s[0], s[1]]), ra: s[2] * 15, dec: s[3], mag: s[4], bv: s[5], ra0: s[2] * 15, dec0: s[3] }; });
     var stelle = puntiStelle(T, lista); cielo.add(stelle);
-    var vlat = viaLattea(T, 0); cielo.add(vlat);
+    /* v375: il cielo di Hipparcos e la Via Lattea, portati dall'equinozio J2000 a quello della data con la stessa precessione delle stelle brillanti */
+    var W = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo : null, vero = W && W.cielo(T, RCIELO * 0.99, { forza: 1 }), volta = null, suoloV = null, lunaV = null, solL = [0, 0, 0];
+    var vlat = vero ? new T.Group() : viaLattea(T, 0); cielo.add(vero || vlat); if (vero) vero.matrixAutoUpdate = false;
     var costellazioni = new T.Group(), nomi = new T.Group(), grigliaEq = new T.Group(), grigliaOr = new T.Group();
     cielo.add(costellazioni); cielo.add(nomi); cielo.add(grigliaEq); S.aggiungi(grigliaOr);
     grigliaOr.visible = st.griglia; grigliaEq.visible = st.eqGriglia;
@@ -426,12 +428,14 @@
     for (var aa = 0; aa < 360; aa += 30) { var pv = []; for (var h2 = 0; h2 <= 88; h2 += 4) pv.push(vettoreOr(h2, aa, RCIELO * 0.985)); grigliaOr.add(lineaSfera(pv, 0x6b5a2a, 0.3)); }
     /* orizzonte: il suolo e i punti cardinali */
     var suolo = new T.Mesh(new T.SphereGeometry(RCIELO * 0.9, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new T.MeshBasicMaterial({ color: 0x0b1410, side: T.BackSide, transparent: true, opacity: 0.93, depthWrite: false }));
-    suolo.rotation.x = Math.PI / 2; suolo.renderOrder = 20; S.aggiungi(suolo);
+    suolo.rotation.x = Math.PI / 2; suolo.renderOrder = 20; if (W) { suoloV = W.suolo(T, RCIELO * 0.9); suoloV.renderOrder = 20; S.aggiungi(suoloV); volta = W.volta(T, RCIELO); S.aggiungi(volta); } else S.aggiungi(suolo);
     var orz = []; for (var k = 0; k <= 360; k += 2) orz.push(vettoreOr(0, k, RCIELO * 0.89)); var lOr = L3().linea(T, orz, 0x5eead4, 0.8); lOr.renderOrder = 21; lOr.material.depthTest = false; S.aggiungi(lOr);
     [['N', 0], ['E', 90], ['S', 180], [t('O', 'W'), 270], ['NE', 45], ['SE', 135], [t('SO', 'SW'), 225], [t('NO', 'NW'), 315]].forEach(function (c) { var v = vettoreOr(2, c[1], RCIELO * 0.85), e = etichetta(T, c[0], c[0].length === 1 ? '#5eead4' : '#3e8f86', c[0].length === 1 ? 5 : 3.4); e.position.set(v[0], v[1], v[2]); e.renderOrder = 22; S.aggiungi(e); });
     /* Sole, Luna, pianeti */
     var spSole = new T.Sprite(new T.SpriteMaterial({ map: texBagliore(T), color: 0xfff3c0, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending })); spSole.scale.set(14, 14, 1); spSole.renderOrder = 5; S.aggiungi(spSole);
     var texL = new T.CanvasTexture(teleLuna(0.5, true)), spLuna = new T.Sprite(new T.SpriteMaterial({ map: texL, transparent: true, depthWrite: false, depthTest: false })); spLuna.scale.set(6.5, 6.5, 1); spLuna.renderOrder = 6; S.aggiungi(spLuna);
+    /* la Luna vera: il globo con i suoi mari, illuminato dalla direzione del Sole; ingrandita circa sette volte per leggerne la fase */
+    if (W && globale.BSIMondi.vesti) { lunaV = new T.Mesh(new T.SphereGeometry(0.1, 4, 3), new T.MeshBasicMaterial()); var gl = globale.BSIMondi.vesti(T, lunaV, 'luna', 3.0, { sole: solL }); if (gl) { gl.material.transparent = true; gl.material.blending = T.AdditiveBlending; gl.material.depthTest = false; gl.renderOrder = 6; S.aggiungi(lunaV); spLuna.visible = false; } else lunaV = null; }
     var etSole = etichetta(T, t('Sole', 'Sun'), '#ffe27a', 3.2), etLuna = etichetta(T, t('Luna', 'Moon'), '#f2efe4', 3.0); S.aggiungi(etSole); S.aggiungi(etLuna);
     var spPian = PIANETI.map(function (p) { var s = new T.Sprite(new T.SpriteMaterial({ map: texBagliore(T), color: p[2], transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending })); s.scale.set(4.5, 4.5, 1); s.renderOrder = 5; S.aggiungi(s); var e = etichetta(T, F.tt([p[0], p[1]]), '#' + p[2].toString(16), 3.0); S.aggiungi(e); return { s: s, e: e, nome: p[0], nomeT: F.tt([p[0], p[1]]) }; });
     var mira = new T.Mesh(new T.RingGeometry(2.2, 2.6, 40), new T.MeshBasicMaterial({ color: 0xff6b6b, side: T.DoubleSide, transparent: true, depthTest: false })); mira.renderOrder = 11; mira.visible = false; S.aggiungi(mira);
@@ -446,9 +450,12 @@
         costruisciLinee(); costruisciNomi();
         dataIn.value = dataISO(st.ms);
       }
+      if (vero && (salta || !vero._anni || Math.abs(vero._anni - anni) > 0.4)) { vero._anni = anni || 1e-6; var bx = precedi(0, 0, anni), by = precedi(90, 0, anni), bz = precedi(0, 90, anni), ax = vettoreEq(bx.ra, bx.dec, 1), ay = vettoreEq(by.ra, by.dec, 1), az3 = vettoreEq(bz.ra, bz.dec, 1); vero.matrix.set(ax[0], ay[0], az3[0], 0, ax[1], ay[1], az3[1], 0, ax[2], ay[2], az3[2], 0, 0, 0, 0, 1); vero.matrixWorldNeedsUpdate = true; }
       cielo.matrix.copy(matriceOr(T, st.lat, L)); cielo.matrixWorldNeedsUpdate = true;
       /* Sole e Luna (della data), pianeti (J2000 → data) */
       var So = sole(jd), Lu = luna(jd), ps = posOr(So.ra, So.dec, L), pl = posOr(Lu.ra, Lu.dec, L);
+      if (W) { volta.sole(ps.v); suoloV.sole(ps.v); }
+      if (lunaV) { var d0 = new T.Vector3(-pl.v[0], -pl.v[1], -pl.v[2]).normalize(), nc = vettoreOr(st.lat, 0, 1), dz = new T.Vector3(nc[0], nc[1], nc[2]), dy = dz.clone().cross(d0).normalize(); dz = d0.clone().cross(dy); lunaV.position.set(pl.v[0], pl.v[1], pl.v[2]); lunaV.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(d0, dy, dz)); for (var q3 = 0; q3 < 3; q3++) solL[q3] = pl.v[q3] + ps.v[q3] * 300; }
       spSole.position.set(ps.v[0], ps.v[1], ps.v[2]); etSole.position.set(ps.v[0], ps.v[1], ps.v[2] - 5);
       spLuna.position.set(pl.v[0], pl.v[1], pl.v[2]); etLuna.position.set(pl.v[0], pl.v[1], pl.v[2] - 3.6);
       if (Math.abs(Lu.fase - ultimaFaseLuna) > 0.01 || lunaSud !== (st.lat < 0)) { ultimaFaseLuna = Lu.fase; lunaSud = st.lat < 0; texL.image = teleLuna(Lu.fase, lunaSud ? !Lu.crescente : Lu.crescente); texL.needsUpdate = true; }
@@ -458,7 +465,8 @@
       var hs = ps.o.alt, f = Math.max(0, Math.min(1, (hs + 12) / 18));
       var cielo1 = [0.008 + 0.12 * f * f, 0.02 + 0.30 * f * f, 0.043 + 0.55 * f * f];
       S.ren.setClearColor(new T.Color(cielo1[0], cielo1[1], cielo1[2]), 1);
-      stelle.material.uniforms.uLum.value = 1 - 0.85 * f; vlat.visible = st.vl && f < 0.3;
+      stelle.material.uniforms.uLum.value = (1 - 0.85 * f) * (vero ? 0.55 : 1); vlat.visible = st.vl && f < 0.3;
+      if (vero) vero.children.forEach(function (o) { var luceC = Math.pow(1 - f, 3); if (o.material.uniforms.uF) o.material.uniforms.uF.value = luceC; o.visible = o.isPoints ? f < 0.9 : st.vl && f < 0.6; });
       testo(jd, L, So, Lu);
       if (st.scelta) mostraScelta();
       S.sporca = true;
@@ -534,7 +542,7 @@
     /* la vista: guardiamo il polo dell'eclittica dall'interno della sfera (coordinate equatoriali J2000) */
     var gr = new T.Group(); S.aggiungi(gr);
     var lista = STELLE.map(function (s) { return { nome: F.tt([s[0], s[1]]), ra: s[2] * 15, dec: s[3], mag: s[4], bv: s[5] }; });
-    gr.add(puntiStelle(T, lista)); gr.add(viaLattea(T, 0));
+    gr.add(puntiStelle(T, lista)); gr.add(globale.BSIAstroVivo && globale.BSIAstroVivo.cielo(T, RCIELO * 0.99, { forza: 0.9 }) || viaLattea(T, 0));
     var fili = new T.Group(); gr.add(fili);
     COSTELLAZIONI.forEach(function (c) { c[1].forEach(function (sp) { var pts = []; sp.forEach(function (k) { var s = lista[IDX[k]]; pts.push(vettoreEq(s.ra, s.dec, RCIELO * 0.97)); }); var L = L3().linea(T, pts, 0x5f8fbf, 0.45); L.material.depthTest = false; fili.add(L); }); });
     ['Polare', 'Vega', 'Thuban', 'Deneb', 'Alderamin', 'Kochab', 'Eltanin', 'Dubhe', 'Capella', 'Arturo', 'Schedar'].forEach(function (k) { var s = lista[IDX[k]]; if (!s) return; var v = vettoreEq(s.ra, s.dec, RCIELO * 0.95), e = etichetta(T, s.nome, '#cfe3f7', 2.4); e.position.set(v[0], v[1], v[2] - 2.5); gr.add(e); });
@@ -590,14 +598,14 @@
     var bp = F.bottone(pan, ['❚❚ Pausa del Sole che scorre', '❚❚ Pause the moving Sun'], function () { st.pausa = !st.pausa; bp.textContent = st.pausa ? t('▶ Fai scorrere il Sole', '▶ Move the Sun') : t('❚❚ Pausa del Sole che scorre', '❚❚ Pause the moving Sun'); S.avvia(); });
     nota(pan, t('Se si fotografa il Sole ogni giorno alla <b>stessa ora media</b>, non torna nello stesso punto: disegna un otto, l’analemma. In verticale si sposta con la declinazione (±23,44°, dalle stagioni); in orizzontale con l’<b>equazione del tempo</b> E = tempo solare vero − tempo medio, che nasce da due effetti: l’orbita ellittica (la Terra va più veloce al perielio, a inizio gennaio: termine di periodo annuale, ampiezza ~7,7 min) e l’inclinazione dell’eclittica (la proiezione del moto del Sole sull’equatore non è uniforme: termine semestrale, ~9,9 min). La somma ha i due estremi E ≈ +16,4 min a inizio novembre ed E ≈ −14,2 min a metà febbraio, e passa per zero quattro volte (metà aprile, metà giugno, inizio settembre, fine dicembre). Calcolo: E = 4·(L − α) minuti, con L la longitudine media del Sole e α la sua ascensione retta (formule dell’Astronomical Almanac).', 'If you photograph the Sun every day at the <b>same mean time</b>, it does not come back to the same place: it traces a figure eight, the analemma. Vertically it moves with the declination (±23.44°, the seasons); horizontally with the <b>equation of time</b> E = apparent solar time − mean time, which comes from two effects: the elliptical orbit (Earth moves faster at perihelion, early January: an annual term of ~7.7 min amplitude) and the tilt of the ecliptic (the projection of the Sun’s motion onto the equator is not uniform: a semi-annual term, ~9.9 min). Their sum has the two extremes E ≈ +16.4 min in early November and E ≈ −14.2 min in mid February, and crosses zero four times (mid April, mid June, early September, late December). Computed as E = 4·(L − α) minutes, with L the Sun’s mean longitude and α its right ascension (Astronomical Almanac formulae).'));
     var cv = F.tela(destra, 0.45);
-    var gr = new T.Group(); S.aggiungi(gr);
+    var gr = new T.Group(), W = globale.BSIAstroVivo && globale.BSIAstroVivo.pronto() ? globale.BSIAstroVivo : null, voltaA = W && W.volta(T, RCIELO), suoloA = W && W.suolo(T, RCIELO * 0.9); if (W) { suoloA.renderOrder = -1; S.aggiungi(voltaA); S.aggiungi(suoloA); } S.aggiungi(gr);
     var MESI = [[0xff6b6b, 'gen', 'Jan'], [0xff9f6b, 'feb', 'Feb'], [0xffd24a, 'mar', 'Mar'], [0xd4f06b, 'apr', 'Apr'], [0x8fe36b, 'mag', 'May'], [0x5eead4, 'giu', 'Jun'], [0x6bcfff, 'lug', 'Jul'], [0x6b9fff, 'ago', 'Aug'], [0x9f8fff, 'set', 'Sep'], [0xc98fff, 'ott', 'Oct'], [0xff8fdc, 'nov', 'Nov'], [0xffa0a0, 'dic', 'Dec']];
     var spSole = new T.Sprite(new T.SpriteMaterial({ map: texBagliore(T), color: 0xfff3c0, transparent: true, depthTest: false, blending: T.AdditiveBlending })); spSole.scale.set(9, 9, 1); spSole.renderOrder = 9; S.aggiungi(spSole);
     var dati = [];
     function disegna() {
       while (gr.children.length) { var o = gr.children.pop(); if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== texBagliore(T)) o.material.map.dispose(); o.material.dispose(); } }
       /* suolo, orizzonte, cardinali, griglia */
-      var suolo = new T.Mesh(new T.SphereGeometry(RCIELO * 0.9, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new T.MeshBasicMaterial({ color: 0x0b1410, side: T.BackSide, transparent: true, opacity: 0.93, depthWrite: false })); suolo.rotation.x = Math.PI / 2; gr.add(suolo);
+      var suolo = new T.Mesh(new T.SphereGeometry(RCIELO * 0.9, 48, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new T.MeshBasicMaterial({ color: 0x0b1410, side: T.BackSide, transparent: true, opacity: 0.93, depthWrite: false })); suolo.rotation.x = Math.PI / 2; if (!voltaA) gr.add(suolo);
       var orz = []; for (var k = 0; k <= 360; k += 2) orz.push(vettoreOr(0, k, RCIELO * 0.89)); gr.add(L3().linea(T, orz, 0x5eead4, 0.8));
       [['N', 0], ['E', 90], ['S', 180], [t('O', 'W'), 270]].forEach(function (c) { var v = vettoreOr(2, c[1], RCIELO * 0.85), e = etichetta(T, c[0], '#5eead4', 4); e.position.set(v[0], v[1], v[2]); gr.add(e); });
       for (var hh = 15; hh <= 75; hh += 15) { var pc = []; for (var az = 0; az <= 360; az += 5) pc.push(vettoreOr(hh, az, RCIELO * 0.985)); var Lh = L3().linea(T, pc, 0x6b5a2a, 0.35); gr.add(Lh); }
@@ -609,7 +617,7 @@
         pos.push(v[0], v[1], v[2]); col.push(c.r, c.g, c.b); dati.push({ g: g, jd: jd, eot: S0.eot, dec: S0.dec, alt: o.alt, az: o.az, v: v });
       }
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-      var pts = new T.Points(geo, new T.PointsMaterial({ size: 2.4, map: texBagliore(T), vertexColors: true, transparent: true, depthTest: false, blending: T.AdditiveBlending })); pts.renderOrder = 5; gr.add(pts);
+      var pts = new T.Points(geo, new T.PointsMaterial({ size: 2.4, map: texBagliore(T), vertexColors: true, transparent: true, depthTest: false, blending: voltaA ? T.NormalBlending : T.AdditiveBlending })); pts.renderOrder = 5; gr.add(pts);
       [0, 59, 120, 181, 243, 304].forEach(function (g) { var d = dati[g], m = new Date(msDaGiuliano(d.jd)).getUTCMonth(), e = etichetta(T, F.tt([MESI[m][1], MESI[m][2]]), '#' + MESI[m][0].toString(16), 2.2); e.position.set(d.v[0] * 0.97 + 3, d.v[1] * 0.97, d.v[2] * 0.97); gr.add(e); });
       /* il meridiano */
       var mer = []; for (var h2 = 0; h2 <= 90; h2 += 2) mer.push(vettoreOr(h2, st.lat >= 0 ? 180 : 0, RCIELO * 0.985)); gr.add(L3().linea(T, mer, 0xffd24a, 0.4));
@@ -631,7 +639,7 @@
       if (Math.abs(S.vista.r - 0.5) > 1e-6) { S.cam.fov = Math.max(20, Math.min(120, S.cam.fov * S.vista.r / 0.5)); S.vista.r = 0.5; S.cam.updateProjectionMatrix(); }
       if (st.pausa || !dati.length) return false;
       st.giorno = (st.giorno + dt * 20) % 365;
-      var d = dati[Math.floor(st.giorno)]; spSole.position.set(d.v[0], d.v[1], d.v[2]);
+      var d = dati[Math.floor(st.giorno)]; spSole.position.set(d.v[0], d.v[1], d.v[2]); if (voltaA) { voltaA.sole(d.v); suoloA.sole(d.v); }
       acc += dt; if (acc > 0.5) { acc = 0; grafico(); }
       return true;
     });
