@@ -67,7 +67,7 @@
   /* sfere con pochi spicchi: da vicino si vedono gli angoli. Si rifanno più fitte, finché il conto dei triangoli lo permette */
   var speso = 0;
   function liscia(T, o) {
-    var q = o.geometry, p = q.parameters, tanti = o.isInstancedMesh ? o.count : 1, tipo = q.type, f, tri; if (!p || q.__fine === q) return q; if (q.__fine) return q.__fine;
+    var q = o.geometry, p = q.parameters, tanti = o.isInstancedMesh ? Math.max(o.count, o.instanceMatrix ? o.instanceMatrix.count : 1) : 1 /* quante ce ne potranno stare: contarle mentre la scena è ancora vuota dava a ognuna i triangoli di una sola */, tipo = q.type, k = tanti === 1 ? '__fine1' : '__fine' /* la stessa sfera può servire a un atomo solo e a cento copie: due finezze diverse */, f, tri; if (!p || q[k] === q) return q; if (q[k]) return q[k];
     if (tipo === 'SphereGeometry') {
       if ((p.phiLength != null && p.phiLength < 6.28) || (p.thetaLength != null && p.thetaLength < 3.14)) return q; var a = tanti === 1 ? 96 : 36, b = tanti === 1 ? 64 : 24; if (p.widthSegments >= (tanti === 1 ? 90 : 30)) return q; tri = 2 * a * (b - 1); if (speso + tanti * tri > 520000) return q;
       if (o.userData.fissa) return q; f = new T.SphereGeometry(p.radius, a, b);
@@ -76,7 +76,7 @@
     } else return q;
     /* una geometria girata o spostata dopo la nascita non è più quella dei suoi parametri: non si tocca */
     if (!q.boundingBox) q.computeBoundingBox(); f.computeBoundingBox(); var u = q.boundingBox, v = f.boundingBox, l = v.getSize(new T.Vector3()).length() * 0.08; if (u.min.distanceTo(v.min) > l || u.max.distanceTo(v.max) > l || q.groups.length !== f.groups.length || q.attributes.color) return q;
-    f.__fine = f; q.__fine = f; speso += tanti * tri; return f;
+    f.__fine = f.__fine1 = f; q[k] = f; speso += tanti * tri; return f;
   }
   Realismo.prototype.accendi = function () {
     var S = this.S, T = S.T, l = S.luci; this.stato = { em: l.em.intensity, d1: l.d1.intensity, d2: l.d2.intensity };

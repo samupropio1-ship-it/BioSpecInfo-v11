@@ -58,6 +58,7 @@
     var ren = new T.WebGLRenderer({ antialias: true, alpha: false });
     ren.setPixelRatio((globale.BSIRisoluzione ? globale.BSIRisoluzione.dpr() : Math.min(2, globale.devicePixelRatio || 1)));
     ren.setClearColor(0x17181a, 1); /* v376: grigio neutro da studio, non più blu notte: il fondo non tinge i colori */
+    if (box.closest && box.closest('[id^=sastro],[id=scosmo],[id=suniverso],[id=snubeism]')) ren.setClearColor(0x020305, 1); /* fra le stelle il fondo è nero */
     box.appendChild(ren.domElement);
     ren.domElement.className = 'bsi3d-tela';
     ren.domElement.setAttribute('role', 'img');

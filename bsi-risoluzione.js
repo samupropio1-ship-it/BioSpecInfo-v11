@@ -98,6 +98,8 @@
   function pigmenti(T) {
     var C = T.ShaderChunk; if (!C || !C.color_fragment || C.__pigmenti) return; C.__pigmenti = true;
     C.color_fragment += '\n#if defined( STANDARD ) || defined( PHONG )\n{ vec3 pc = clamp(diffuseColor.rgb, 0., 1.); float pa = max(pc.r, max(pc.g, pc.b)), pb = min(pc.r, min(pc.g, pc.b)), ps = pa > 0. ? 1. - pb/pa : 0.; pc = mix(vec3(dot(pc, vec3(.299, .587, .114))), pc, mix(1., .62, smoothstep(.42, .95, ps)*smoothstep(.12, .5, pa))); diffuseColor.rgb = .03 + pc*.89; }\n#endif\n';
+    /* i punti di WebGL nascono quadrati: una stella o una particella è tonda */
+    if (C.map_particle_fragment) C.map_particle_fragment += '\n#if !defined( USE_MAP ) && !defined( USE_ALPHAMAP )\n{ vec2 pq = gl_PointCoord - .5; if (dot(pq, pq) > .25) discard; }\n#endif\n';
   }
   function aggancia() {
     var T = g.THREE; if (!T || !T.WebGLRenderer || T.WebGLRenderer.__bsiRis) return !!(T && T.WebGLRenderer && T.WebGLRenderer.__bsiRis);
