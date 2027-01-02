@@ -69,7 +69,7 @@
       var a = MAT[st.mat][1], L = 0.1, dx = L / (n - 1), r = 0.4, dts = r * dx * dx / a, tau = L * L / (Math.PI * Math.PI * a), passi = Math.max(1, Math.round(dt * tau / 6 / dts));
       for (var k = 0; k < Math.min(passi, 4000); k++) T = passo1D(T, r, st.bordo, st.Ts, st.Td); tt += Math.min(passi, 4000) * dts;
       if (vivo.posa) vivo.posa();
-      var xs = [], ys = []; for (i = 0; i < n; i++) { xs.push(i / (n - 1) * 10); ys.push(T[i]); }
+      var xs = [], ys = [], i; for (i = 0; i < n; i++) { xs.push(i / (n - 1) * 10); ys.push(T[i]); }
       F.grafico(cp, { serie: [{ x: xs, y: ys, col: '#ff8a80', larg: 2.5, etich: 'T(x)' }], xmin: 0, xmax: 10, ymin: 0, ymax: 200, xl: ['x (cm)', 'x (cm)'], yl: ['T (°C)', 'T (°C)'], descr: ['profilo di temperatura', 'temperature profile'] });
       var o = cp.getContext('2d'); o.fillStyle = '#c9d3df'; o.font = '12px system-ui'; o.fillText('t = ' + (tt > 120 ? (tt / 60).toFixed(1) + ' min' : tt.toFixed(1) + ' s'), 60, 20);
     }, { ricomincia: azzera });

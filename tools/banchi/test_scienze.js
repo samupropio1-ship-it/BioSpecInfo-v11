@@ -154,14 +154,16 @@ function carica() {
         document.querySelector('.nav-group-tab[data-group="' + g + '"]').click();
         const b = document.querySelector('#navGroup' + g + ' .nav-btn[data-s="' + s + '"]'); if (!b) { out[s] = { manca: true }; continue; }
         b.click(); await pausa(700);
-        const sec = document.getElementById(s), sch = sec.querySelectorAll('.bsiFX-schede button'); let piene = 0, tele = 0, disegnate = 0, avvisi = 0, barre = 0, barreOk = 0;
+        const sec = document.getElementById(s), sch = sec.querySelectorAll('.bsiFX-schede button'); let piene = 0, tele = 0, disegnate = 0, avvisi = 0, barre = 0, barreOk = 0, pause = 0, pauseOk = 0;
         for (let i = 0; i < sch.length; i++) {
           sch[i].click(); await pausa(2200);
           const pan = [...sec.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent); if (pan.textContent.length > 100) piene++; if (/⚠/.test(pan.textContent)) avvisi++;
           pan.querySelectorAll('canvas').forEach(c => { if (!c.offsetParent) return; tele++; const q = c.getContext('2d'); if (!q) { { const S = (()=>{for(let e=c;e&&e!==pan.parentNode;e=e.parentNode)if(e._scena)return e._scena;return null;})(); if (S && S.campiona && S.campiona() > 0) disegnate++; } return; } /* v238: le tele WebGL delle schede 3D */ const d = q.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4 * 31) if (d[k] + d[k + 1] + d[k + 2] > 120) n++; if (n > 5) disegnate++; });
           pan.querySelectorAll('.bsiFX-anim').forEach(bar => { barre++; const bt = [...bar.querySelectorAll('button')]; if (bt.length >= 6 && bt.every(x => (x.getAttribute('aria-label') || '').length > 2)) barreOk++; });
+          /* v373: le scene 3D hanno il loro tasto di pausa: si prova che fermi e faccia ripartire davvero */
+          pan.querySelectorAll('.bsi3d-barra button[aria-pressed]').forEach(bt => { if (!/il moto$/.test(bt.getAttribute('aria-label') || '')) return; pause++; let S = null; for (let e = bt; e && e !== pan.parentNode; e = e.parentNode) if (e._scena) S = e._scena; if (!S) return; const f0 = S.fermo; bt.click(); const f1 = S.fermo; bt.click(); if (f1 === !f0 && S.fermo === f0) pauseOk++; });
         }
-        out[s] = { schede: sch.length, piene, tele, disegnate, avvisi, barre, barreOk };
+        out[s] = { schede: sch.length, piene, tele, disegnate, avvisi, barre, barreOk, pause, pauseOk };
       }
       /* il motore: pausa, velocita', fuori schermo — sul sistema solare */
       document.querySelector('.nav-group-tab[data-group="9"]').click(); BSIFisica.vai('sfisastro', 'Sistema solare'); await pausa(3500);   /* v351: unita a «Manovre» */
@@ -185,7 +187,7 @@ function carica() {
     if (!ridotto) for (const [, s, n] of SEZ) {
       const x = r[s];
       vero(s + ': ' + n + ' schede piene, nessun avviso, le tele disegnano', x && !x.manca && x.schede === n && x.piene === n && x.avvisi === 0 && x.disegnate === x.tele && x.tele > 0);
-      if (nome === 'schermo grande' && s !== 'sfisastro' && s !== 'sfisrel' /* v351: le sue animazioni ora stanno in Meccanica orbitale, Esopianeti e Cosmologia */) vero(s + ': ogni animazione ha la barra completa con i nomi (' + x.barreOk + '/' + x.barre + ')', x.barre > 0 && x.barre === x.barreOk);
+      if (nome === 'schermo grande' && s !== 'sfisastro' && s !== 'sfisrel' /* v351: le sue animazioni ora stanno in Meccanica orbitale, Esopianeti e Cosmologia */) vero(s + ': ogni animazione ha i suoi comandi con i nomi (barre ' + x.barreOk + '/' + x.barre + ', scene 3D ' + x.pauseOk + '/' + x.pause + ')', x.barre + x.pause > 0 && x.barre === x.barreOk && x.pause === x.pauseOk);
     }
     if (nome === 'schermo grande') {
       vero('il tempo avanza', r.motore.avanza); vero('in pausa il tempo si ferma', r.motore.pausa);

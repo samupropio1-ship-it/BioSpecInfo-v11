@@ -240,10 +240,16 @@ function carica() {
       /* la piastra si scalda dove si tocca */
       document.querySelector('.nav-group-tab[data-group="7"]').click(); document.querySelector('.nav-btn[data-s="sfiscalore"]').click(); await pausa(400);
       const sc = document.getElementById('sfiscalore'); sc.querySelectorAll('.bsiFX-schede button')[1].click(); await pausa(600);
-      const pc = [...sc.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent), cv = pc.querySelector('canvas'), rc = cv.getBoundingClientRect();
-      cv.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 5, clientX: rc.left + rc.width * 0.2, clientY: rc.top + rc.height * 0.2, bubbles: true })); await pausa(2500);
-      const q = cv.getContext('2d'), w = cv.width, h = cv.height, lum = (x, y) => { const d = q.getImageData(Math.round(x * w), Math.round(y * h), 1, 1).data; return d[0] + d[1]; };
-      out.piastra = lum(0.2, 0.22) > lum(0.8, 0.8) + 60;
+      /* v373: la piastra è una scena 3D. Si tocca un punto preciso del metallo (proiettato con la camera vera) e si legge la mappa di temperatura */
+      const pc = [...sc.querySelectorAll('[role=tabpanel]')].find(x => x.offsetParent); let Sp = null;
+      for (let i = 0; i < 100 && !(Sp && Sp._quadro && Sp._quadro.mat.uniforms.uMa); i++) { await pausa(100); const d = [pc, ...pc.querySelectorAll('div')].find(x => x._scena); if (d) Sp = d._scena; }
+      const cv = Sp.ren.domElement, Um = Sp._quadro.mat.uniforms; cv.scrollIntoView({ block: 'center' }); await pausa(300);
+      const colmo = () => { const d = Um.uMa.value.image.data, n = Um.uMa.value.image.width; let m = 0; for (let k = 0; k < n * n; k++) if (d[4 * k] > d[4 * m]) m = k; return [(m % n) / (n - 1), Math.floor(m / n) / (n - 1)]; };
+      const tocca = async (fx, fy) => {   /* fx, fy fra 0 e 1 sulla piastra, larga 4,9 */
+        const q = new THREE.Vector3((fx - 0.5) * 4.9, (fy - 0.5) * 4.9, 1.6).project(Sp.cam), r = cv.getBoundingClientRect(), o = { pointerId: 5, bubbles: true, clientX: r.left + (q.x + 1) / 2 * r.width, clientY: r.top + (1 - q.y) / 2 * r.height };
+        cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); for (let i = 0; i < 400; i++) Sp.fotogrammi.forEach(f => f(0.05)); return colmo(); };
+      const c1 = await tocca(0.25, 0.3), c2 = await tocca(0.75, 0.65); out.piastraDove = [c1, c2];
+      out.piastra = Math.hypot(c1[0] - 0.25, c1[1] - 0.3) < 0.06 && Math.hypot(c2[0] - 0.75, c2[1] - 0.65) < 0.06;
       /* il Monte Carlo di Ising gira: il reticolo cambia */
       document.querySelector('.nav-btn[data-s="sfisising"]').click(); await pausa(400);
       const si = document.getElementById('sfisising'); si.querySelectorAll('.bsiFX-schede button')[0].click(); await pausa(500);
@@ -253,7 +259,7 @@ function carica() {
     }, SEZ);
     console.log('── ' + nome + ' ──');
     for (const [, s, n] of SEZ) { const x = r2[s]; vero(s + ': ' + n + ' schede piene, nessun avviso, le tele disegnano e hanno un nome', x && !x.manca && x.schede === n && x.piene === n && x.avvisi === 0 && x.disegnate === x.tele && x.tele > 0 && x.etichette); }
-    if (nome === 'schermo grande') { vero('RSA: la chiave privata d = 2753 è mostrata', r2.rsa); vero('la piastra si scalda dove si tocca', r2.piastra); vero('il reticolo di Ising evolve', r2.ising); }
+    if (nome === 'schermo grande') { vero('RSA: la chiave privata d = 2753 è mostrata', r2.rsa); vero('la piastra si scalda dove si tocca ' + JSON.stringify(r2.piastraDove), r2.piastra); vero('il reticolo di Ising evolve', r2.ising); }
     else att('a 390 px niente sborda', 0, r2.sborda);
     att('nessun errore JavaScript', 0, errs.length);
     errs.slice(0, 3).forEach(e => console.log('      ! ' + e.slice(0, 160)));

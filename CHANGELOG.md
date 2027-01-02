@@ -41,8 +41,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ### 🧵 Matematica sul tavolo
 - Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
 
-### 🎻 La caffeina vibra
-- Nello spettro infrarosso vivo entra la caffeina: 66 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), con i due stiramenti dei carbonili a 1689 e 1725 cm⁻¹. Le molecole sono ora 13.
+### 🎻 Caffeina e paracetamolo vibrano
+- Nello spettro infrarosso vivo entra la caffeina: 66 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), con i due stiramenti dei carbonili a 1689 e 1725 cm⁻¹, e il paracetamolo (54 modi), col carbonile dell'ammide a 1719 cm⁻¹. Le molecole sono ora 14.
+
+### 🔧 Corretto
+- Calore, «Barra»: il grafico della temperatura lungo la barra non si disegnava più, per una variabile persa nel passaggio al 3D. Trovato dalla batteria prima della pubblicazione.
+- I banchi `test_scienze` e `test_approfondimenti` provano ora i comandi e il tocco delle scene 3D, non più i vecchi disegni.
 
 ## [bsi-v372] — 2027-01-01
 
