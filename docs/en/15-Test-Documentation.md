@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**179 benches**, grouped by what they demonstrate.
+**181 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -371,6 +371,10 @@ existed before v238.
 **`test_maestri` — 78 checks (v344).** 312 original papers: complete entries, no duplicates, a source for each, at least one paper in every one of the 178 sections with theory; 41 numeric answers recomputed from scratch; the six new time cards against published values (ISCO, “one hour = 7 years”, muon, tau).
 
 **`test_corpo` — 14 checks (v366).** Anatomy in its own category, pathways lighting visible parts, 24 recognition questions, every disease in Drugs with its organ. The human body archives: 274 bones and teeth, 441 muscles, 102 organs and vessels, 98 brain parts, all with an Italian name; liver and spleen volume; twelve views that draw.
+
+**`test_tocca` — 20 checks (v375).** A real finger (touch events) on three kinds of viewer: atom, bond, lone pairs, angles, lengths only when the model is to scale; then smoothness, with fewer pixels during the gesture and all of them at rest.
+
+**`test_astrovivo` — 20 checks (v375).** The matter of the astronomy scenes read from pixels: Milky Way continuous at every Galactic longitude, blue sky with the Sun high, red at sunset and dark at night, sixteen galaxies in the atlas, planetary nebula, fading supernova, cut-open star hotter at the centre; six tabs opened in the real sections.
 
 **`test_moderna` — 43 checks (v374).** LED, counter, nuclear barrier, Minkowski rulers and plate column against calculations redone in the bench: LED colour and light, transient states of the counter, V(b) = Q and the Gamow factor integrated again, the simultaneity line on the events, trays and compositions of the column, height of the test charge on the potential; drawing, pause and width at 390 px.
 

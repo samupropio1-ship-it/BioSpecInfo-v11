@@ -7,6 +7,23 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v375] — in lavorazione
+
+### ⚡ Meno scatti sul telefono
+- Le scene si regolano da sole: mentre le muovi disegnano meno pixel, appena ti fermi tornano alla piena nitidezza. Sul telefono non si disegnano più pixel di quelli che lo schermo ha.
+
+### 👆 Tocca un atomo o un legame
+- Nuovo `bsi-tocca-atomi.js`: in tutte le molecole 3D un tocco dice che atomo è (nome, numero atomico, massa, elettronegatività, a chi è legato, con quali angoli) o che legame è (ordine, lunghezza, polarità). Il pezzo toccato si accende. La lunghezza appare solo se il modello è in scala.
+
+### 🌌 Astronomia rifatta
+- Nuovo `bsi-astro-vivo.js`. **Galassie**: curva di rotazione e Gruppo Locale con galassie in volume; la collisione parte da dischi con bracci. **Espansione**: ogni punto è una galassia.
+- **Cielo**: giorno e tramonto calcolati dalla diffusione della luce, colline all'orizzonte, Luna con i suoi mari, stelle di Hipparcos e Via Lattea anche nella precessione.
+- **Stelle**: evoluzione con superficie viva, nebulosa planetaria e supernova in volume; politropo aperto a spicchio con gli archi che racchiudono il 50 % e il 90 % della massa; plasma attorno alle reazioni nucleari.
+- **Esopianeti, sistema solare, orbite, eliosfera, onde gravitazionali, paraboloide di Flamm**: cielo vero e materiali nuovi al posto dei fondi piatti.
+- **Corretto**: la mappa della Via Lattea a contorni perdeva il cielo australe. Ora la fascia è calcolata da un modello del disco visto dal Sole; nubi e zone scure hanno posizione vera e forma semplificata.
+- Due banchi nuovi: `test_tocca` e `test_astrovivo`, 20 controlli ciascuno.
+
+---
 ## [bsi-v374] — 2027-01-02
 
 ### 💡 Sei scene nuove dal vero

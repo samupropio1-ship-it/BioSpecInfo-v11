@@ -1,6 +1,6 @@
 /* bsi-fonti-dati.js — schede bibliografiche restituite da Crossref (metadati liberi) per ogni DOI citato nell'app.
    GENERATO da tools/riscontra-fonti.js --rete: non si scrive a mano. */
-(function (g) { g.BSIFontiDati = {"data":"2027-01-01","s":{
+(function (g) { g.BSIFontiDati = {"data":"2027-01-02","s":{
 "10.1002/(sici)1096-987x(199604)17:5/6<490::aid-jcc1>3.0.co;2-p":{"a":["Halgren"],"n":1,"y":1996,"t":"Merck molecular force field. I. Basis, form, scope, parameterization, and performance of MMFF94","r":"Journal of Computational Chemistry","v":"17","p":"490-519"},
 "10.1002/(sici)1096-987x(199604)17:5/6<587::aid-jcc4>3.0.co;2-q":{"a":["Halgren","Nachbar"],"n":2,"y":1996,"t":"Merck molecular force field. IV. conformational energies and geometries for MMFF94","r":"Journal of Computational Chemistry","v":"17","p":"587-615"},
 "10.1002/(sici)1096-9888(199805)33:5<436::aid-jms649>3.0.co;2-k":{"a":["Schaaff","Qu","Farrell"],"n":4,"y":1998,"t":"Investigation of thetrans effect in the fragmentation of dinuclear platinum complexes by electrospray ionization surface-induced dissociation tandem mass spectrometry","r":"Journal of Mass Spectrometry","v":"33","p":"436-443"},
@@ -283,6 +283,7 @@
 "10.1038/sj.npp.1301368":{"a":["Sanders","Hussain","Hen"],"n":4,"y":2007,"t":"Chronic Blockade or Constitutive Deletion of the Serotonin Transporter Reduces Operant Responding for Food Reward","r":"Neuropsychopharmacology","v":"32","p":"2321-2329"},
 "10.1038/srep35297":{"a":["Horita","Nomura","Sato"],"n":6,"y":2016,"t":"High-resolution crystal structure of the therapeutic antibody pembrolizumab bound to the human PD-1","r":"Scientific Reports","v":"6","p":""},
 "10.1039/b208078h":{"a":["Blakemore"],"n":1,"y":2002,"t":"The modified Julia olefination: alkene synthesis via the condensation of metallated heteroarylalkylsulfones with carbonyl compounds","r":"Journal of the Chemical Society, Perkin Transactions 1","v":"","p":"2563-2585"},
+"10.1039/b801115j":{"a":["Cordero","Gómez","Platero-Prats"],"n":8,"y":2008,"t":"Covalent radii revisited","r":"Dalton Transactions","v":"","p":"2832"},
 "10.1039/c19680001445":{"a":["Knowles","Sabacky"],"n":2,"y":1968,"t":"Catalytic asymmetric hydrogenation employing a soluble, optically active, rhodium complex","r":"Chemical Communications (London)","v":"","p":"1445"},
 "10.1039/c39760000278":{"a":["Booth","Everett"],"n":2,"y":1976,"t":"Conformational free energy difference (–ΔG° value) of the methyl group in methylcyclohexane: an accurate determination by the direct, low-temperature nuclear magnetic resonance method","r":"J. Chem. Soc., Chem. Commun.","v":"","p":"278-279"},
 "10.1039/c3cs60105f":{"a":["Byrne","Gilheany"],"n":2,"y":2013,"t":"The modern interpretation of the Wittig reaction mechanism","r":"Chemical Society Reviews","v":"42","p":"6670"},

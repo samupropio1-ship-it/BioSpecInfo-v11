@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**179 banchi**, raggruppati per ciò che dimostrano.
+**181 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -385,6 +385,10 @@ controlli già presenti prima della v238.
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
 **`test_corpo` — 14 controlli (v366).** Anatomia con la sua categoria, percorsi che accendono parti visibili, 24 domande di riconoscimento, ogni malattia di Farmaci con il suo organo. Gli archivi del corpo umano: 274 ossa e denti, 441 muscoli, 102 organi e vasi, 98 parti del cervello, tutte con il nome italiano; volume del fegato e della milza; dodici viste che disegnano.
+
+**`test_tocca` — 20 controlli (v375).** Un dito vero (eventi touch) su tre tipi di visore: atomo, legame, coppie solitarie, angoli, lunghezze solo quando il modello è in scala; poi la fluidità, con meno pixel durante il gesto e tutti da ferma.
+
+**`test_astrovivo` — 20 controlli (v375).** La materia delle scene di astronomia letta sui pixel: Via Lattea continua a tutte le longitudini galattiche, cielo blu a Sole alto, rosso al tramonto e buio di notte, sedici galassie nell'atlante, nebulosa planetaria, supernova che si spegne, stella aperta più calda al centro; sei schede aperte nelle sezioni vere.
 
 **`test_moderna` — 43 controlli (v374).** LED, contatore, barriera del nucleo, regoli di Minkowski e colonna a piatti contro conti rifatti nel banco: colore e luce del LED, stati di passaggio del contatore, V(b) = Q e fattore di Gamow integrato di nuovo, riga di simultaneità sugli eventi, piatti e composizioni della colonna, quota della carica di prova sul potenziale; disegno, pausa e larghezza a 390 px.
 
