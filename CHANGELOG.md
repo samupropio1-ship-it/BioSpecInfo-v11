@@ -53,6 +53,10 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Cono di luce** e **storia termica**: galassie vere dentro il diagramma, gas al posto delle superfici lisce.
 - **Rete cosmica**: gas fra i filamenti e galassie nei nodi più densi.
 
+### 🎓 Scene dei Maestri che si fermavano
+- Otto scene (Schrödinger, Newton, Cantor, Ramanujan, Pauli, Curie, Fleming, Cas9) restavano immobili dopo la prima passata: ora continuano. Nell'idrogeno, trovato un livello, l'onda oscilla con frequenza |E|/h dentro un contorno fisso.
+- **Errore corretto (idrogeno)**: sui livelli l'app poteva contare un nodo in più e far risalire la coda dell'onda, perché usava l'energia arrotondata del cursore. Ora usa il livello esatto: i nodi sono n−l−1.
+
 ### 🧪 Banchi
 - Nuovi `test_barra` (26 controlli), `test_matevere` (32) e `test_foto16k` (25). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
 
