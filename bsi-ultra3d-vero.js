@@ -115,7 +115,7 @@
     var bP = D.createElement('button'); bP.type = 'button'; bP.className = 'u3d-posa'; bP.onclick = function () { fermo = !fermo; nome(); if (S) { S.gira = !fermo; S.avvia(); } }; com.appendChild(bP); function nome() { bP.textContent = fermo ? t('▶ Muovi', '▶ Play') : t('📸 Ferma in posa', '📸 Hold the pose'); } nome();
     function monta(m) {
       var d = M[m]; ora = m; if (!S) return; if (!d) { host.style.display = 'none'; com.style.display = 'none'; cv.style.display = ''; g.dispatchEvent(new Event('resize')); return; }
-      cv.style.display = 'none'; host.style.display = ''; com.style.display = ''; S.pulisci(); passo = null; tm = 0; U._ph = U._pc = null; S.ren.setClearColor(d.nero ? 0x02040a : 0x081522, 1);
+      cv.style.display = 'none'; host.style.display = ''; com.style.display = ''; S.pulisci(); passo = null; tm = 0; U._ph = U._pc = null; S.ren.setClearColor(d.nero ? 0x02040a : 0x17181a, 1);
       try { if (d.struttura) { var st = { ap: 0, nas: 1 }; F.calcolo.strutture.STR.filter(function (x) { return x.id === d.struttura; })[0].fai(U, S, T, st); } else passo = d.f(U, S, T, eng) || null; if (passo) passo(0.001, 0.001); } catch (e) { if (g.console) console.error('Ultra-3D', m, e); host.style.display = 'none'; com.style.display = 'none'; cv.style.display = ''; return; }
       S.didascalia.textContent = tt(d.d); S.inquadra(d.v[0], d.v[1], d.v[2]); S.gira = !fermo; S.ogniFotogramma(function (dt) { if (fermo || !passo) return false; var k = eng.parla && eng.parla() ? 1.35 : 1; tm += dt * k; passo(tm, dt * k); return true; }); S.sporca = true; S.avvia(); wrap._modo3d = m;
     }

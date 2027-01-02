@@ -211,7 +211,7 @@
       } else {
         /* la nuvola: punti campionati dalla densità di Slater di ogni sottoguscio */
         /* v365: la densità come volume di luce, con uno spicchio tolto per vedere i gusci; la luminosità segue P(r), gli elettroni a ogni distanza */
-        var TINN = [0, [1, 0.80, 0.50], [0.30, 0.62, 1], [0.22, 0.95, 0.72], [1, 0.46, 0.30], [0.72, 0.48, 1], [1, 0.86, 0.32], [1, 0.42, 0.68]], Rv = gs.length ? mappa(gs[gs.length - 1].rMedio * 2.4) : 3, inv = function (x) { return o.radice ? x * x / 4.84 : x / scala; };
+        var TINN = [0, [1, 0.84, 0.62], [0.46, 0.64, 0.90], [0.48, 0.78, 0.66], [0.90, 0.56, 0.42], [0.68, 0.56, 0.86], [0.92, 0.80, 0.48], [0.88, 0.54, 0.66]], Rv = gs.length ? mappa(gs[gs.length - 1].rMedio * 2.4) : 3, inv = function (x) { return o.radice ? x * x / 4.84 : x / scala; };
         var NV = globale.BSINubeVolume, vol = NV && NV.atomo(T, { R: Rv, nucleo: rN + 0.03, taglio: o.taglio !== false, forza: 0.8, profilo: function (x) { var r = Math.max(1e-6, inv(x)), tot = 0, c = [0, 0, 0]; gs.forEach(function (g2) { var a = 2 * g2.nstar + 1, b = 2 * g2.zeta, d = g2.e * Math.exp(a * Math.log(b) + (a - 1) * Math.log(r) - b * r - lgamma(a)) * (o.radice ? x / 2.42 : 1 / scala), k = TINN[+g2.nome[0]]; tot += d; for (var z = 0; z < 3; z++) c[z] += d * k[z]; }); return [tot, c[0] / (tot || 1), c[1] / (tot || 1), c[2] / (tot || 1)]; } });
         if (vol) gr.add(vol);
         var tutti = vol ? 1600 : (globale.innerWidth || 1000) < 700 ? 14000 : 36000, pesoTot = gs.reduce(function (s, g) { return s + g.e; }, 0) || 1, pos = [], cc = [];
