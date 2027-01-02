@@ -292,7 +292,7 @@
           if (mesh) { S.radice.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
           if (scatola) { S.radice.remove(scatola); scatola.geometry.dispose(); scatola.material.dispose(); }
           k = 6.4 / Sx.L;
-          mesh = new T.InstancedMesh(new T.SphereGeometry(0.42 * k, 12, 8), new T.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 }), Sx.N);
+          mesh = new T.InstancedMesh(new T.SphereGeometry(0.42 * k, 28, 18), new T.MeshPhysicalMaterial({ roughness: 0.3, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.14 }), Sx.N);
           mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
           for (var i = 0; i < Sx.N; i++) mesh.setColorAt(i, col.setRGB(1, 1, 1));
           S.aggiungi(mesh);

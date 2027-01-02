@@ -318,7 +318,7 @@
       /* la normale è il gradiente della densità: la superficie è liscia, senza faccette */
       var nor = new Float32Array(pos.length), e = 0.02; for (var w = 0; w < pos.length; w += 3) { var X = pos[w], Y = pos[w + 1], Z = pos[w + 2], gx = campo(X - e, Y, Z) - campo(X + e, Y, Z), gy = campo(X, Y - e, Z) - campo(X, Y + e, Z), gz = campo(X, Y, Z - e) - campo(X, Y, Z + e), gn = Math.hypot(gx, gy, gz) || 1; nor[w] = gx / gn; nor[w + 1] = gy / gn; nor[w + 2] = gz / gn; }
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
-      S.aggiungi(new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: 0.62, roughness: 0.18, metalness: 0.05, side: T.FrontSide, depthWrite: false })));
+      var velo = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: 0.62, roughness: 0.18, metalness: 0.05, side: T.FrontSide, depthWrite: false })); velo.userData.ombra = false; /* una nube non fa ombra su sé stessa: usciva bucherellata */ S.aggiungi(velo);
       }
       [R / 2, -R / 2].forEach(function (z) { var nu = new T.Mesh(new T.SphereGeometry(vol ? 0.06 : 0.12, 24, 16), new T.MeshBasicMaterial({ color: 0xfff1d8, transparent: true })); nu.renderOrder = 5; nu.position.set(0, 0, z); S.aggiungi(nu); });
       S.inquadra(Lb * 3, 0.5, 1.2); S.didascalia.textContent = 'H₂⁺ · ' + (legante ? 'σg' : 'σu*') + ' · R = ' + R.toFixed(2).replace('.', ',') + ' a₀ · ' + t('isosuperficie al 90 %', '90 % isosurface');
