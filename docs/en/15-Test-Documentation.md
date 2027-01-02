@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Version described** | `bsi-v375` |
+| **Version described** | `bsi-v376` |
 | **Purpose** | Describe how the tests are organised, how to run them, what they cover and where they leave gaps. |
 
 ---
@@ -378,7 +378,7 @@ existed before v238.
 
 **`test_barra` — 25 checks (v376).** The bottom bar is visible before the modules arrive, with its names; an early tap is remembered and runs by itself; five places each receiving its own tap; 44 px targets; «Search and go» with typos, tabs, theory, favourites and recent items; keyboard and English on a large screen.
 
-**`test_foto16k` — 19 checks (v376).** The tiled photo's PNG read back by an independent reader (size, CRC, every row); the photo matching the screen with no seams between tiles; cancelling halfway; a scene whose graphics are taken away coming back identical; the button that rebuilds the tab when graphics do not return.
+**`test_foto16k` — 25 checks (v376).** Point clouds, lines and grids must all be in the photo. The tiled photo's PNG read back by an independent reader (size, CRC, every row); the photo matching the screen with no seams between tiles; cancelling halfway; a scene whose graphics are taken away coming back identical; the button that rebuilds the tab when graphics do not return.
 
 **`test_matevere` — 32 checks (v376).** The numbers of the seven 3D mathematics scenes recomputed another way: 200,000 random points against the simplex, Euler's relation on the solids, eigenvalue against measured speed, 4,000 random games, series inside and outside the circle, 576 products of the cube group, all 256 logic functions, 400,000 simulated messages. Then the scenes opened on the simulated phone.
 
@@ -1147,7 +1147,7 @@ two different things and must not be confused.
 |---|---|---|
 | **Code coverage** | Measured: **49.89 %** of statements over the widest path. What stays outside is whole-battery coverage and **branch** coverage: an `if` entered from one side only counts as covered | Extend collection to every bench, and move from statement coverage to branch coverage |
 | **Accessibility** | Automated over 13 pages and all 194 sections: WCAG contrast, accessible names, labels, alternative text, heading hierarchy. Text inside SVGs and over gradients stay outside, and are **counted** on every run | Add `axe-core` alongside, for the rules this bench does not implement (ARIA roles, tab order, focus management) |
-| **Security** | `verifica-sicurezza` runs 10 checks over 1242 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
+| **Security** | `verifica-sicurezza` runs 10 checks over 1250 tracked files and covers SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 is covered by `verifica_guida`. **SEC-02 remains indirect**: see `docs/09` D-03 | Observe the network traffic during real use, the only direct verification of SEC-02 |
 | **Browsers other than Chromium** | No automatic test on Firefox or WebKit | Extend the main benches to `webkit`, where the differences on IndexedDB and Service Worker are greatest |
 | **Performance** | Manual cross-device testing | Automatic measurement of first-paint time |
 | **Visual regression** | Absent | Screenshot comparison for the charts, which are the heart of the product |
@@ -1167,4 +1167,4 @@ A version is not published if even one of these is unsatisfied.
 
 ---
 
-_Document updated to version `bsi-v375`._
+_Document updated to version `bsi-v376`._

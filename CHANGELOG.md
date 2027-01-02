@@ -7,7 +7,7 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
-## [bsi-v376] — in lavorazione
+## [bsi-v376] — 2027-01-02
 
 ### 🎨 Colori naturali, foto 32K
 - **Pigmenti**: una sola regola, nel punto comune da cui passano i materiali illuminati di three.js, nella pellicola finale delle scene a raggi e nelle molecole: i colori troppo accesi tornano alla saturazione e alla riflettanza delle cose vere. Le tinte convenzionali (poli dei magneti, segni degli orbitali, elementi) restano distinguibili. Muscoli e arterie più bruni, nubi elettroniche meno fluorescenti.
@@ -52,10 +52,12 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Rete cosmica**: gas fra i filamenti e galassie nei nodi più densi.
 
 ### 🧪 Banchi
-- Nuovi `test_barra` (25 controlli), `test_matevere` (32) e `test_foto16k` (19). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
+- Nuovi `test_barra` (25 controlli), `test_matevere` (32) e `test_foto16k` (25). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
 
 ---
 ## [bsi-v375] — 2027-01-02
+
+_Mai pubblicata da sola: le sue novità escono con la v376._
 
 ### ⚡ Meno scatti sul telefono
 - Le scene si regolano da sole: mentre le muovi disegnano meno pixel, appena ti fermi tornano alla piena nitidezza. Sul telefono non si disegnano più pixel di quelli che lo schermo ha.

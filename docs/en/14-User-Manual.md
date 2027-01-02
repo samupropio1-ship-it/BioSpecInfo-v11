@@ -897,4 +897,4 @@ The data go through automatic checks, but no check finds everything.
 
 ---
 
-_Guide updated to version `bsi-v375`._
+_Guide updated to version `bsi-v376`._

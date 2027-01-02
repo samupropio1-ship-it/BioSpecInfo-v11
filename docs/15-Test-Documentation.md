@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v375` |
+| **Versione descritta** | `bsi-v376` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -392,7 +392,7 @@ controlli già presenti prima della v238.
 
 **`test_barra` — 25 controlli (v376).** La barra in basso si vede prima che i moduli siano arrivati, con i nomi; un tocco anticipato si ricorda e parte da solo; cinque posti che ricevono ognuno il suo tocco; tasti da 44 px; «Cerca e vai» con refusi, schede, teoria, preferite e ultime aperte; tastiera e inglese su schermo grande.
 
-**`test_foto16k` — 19 controlli (v376).** Il PNG della foto a tasselli riletto da un lettore indipendente (misure, CRC, ogni riga); la foto che combacia con lo schermo e senza giunture fra i tasselli; l'annullamento a metà; una scena a cui si toglie la grafica che torna uguale a prima; il tasto che ricostruisce la scheda quando la grafica non torna.
+**`test_foto16k` — 25 controlli (v376).** Nuvole di punti, fili e reticoli devono esserci tutti nella foto. Il PNG della foto a tasselli riletto da un lettore indipendente (misure, CRC, ogni riga); la foto che combacia con lo schermo e senza giunture fra i tasselli; l'annullamento a metà; una scena a cui si toglie la grafica che torna uguale a prima; il tasto che ricostruisce la scheda quando la grafica non torna.
 
 **`test_matevere` — 32 controlli (v376).** I numeri delle sette scene 3D di matematica rifatti per un'altra strada: 200 000 punti a caso contro il simplesso, relazione di Eulero sui solidi, autovalore contro velocità misurata, 4000 giochi a caso, serie dentro e fuori dal cerchio, 576 prodotti del gruppo del cubo, le 256 funzioni logiche, 400 000 messaggi simulati. Poi le scene aperte sul telefono simulato.
 
@@ -1173,7 +1173,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1242 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1250 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1193,4 +1193,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v375`._
+_Documento aggiornato alla versione `bsi-v376`._
