@@ -3,11 +3,11 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T21:12:23.801Z",
+    "timestamp": "2027-01-02T01:46:09.097Z",
     "component": {
       "type": "application",
       "name": "BioSpecInfo",
-      "version": "bsi-v372",
+      "version": "bsi-v373",
       "description": "Piattaforma di chemioinformatica interattiva client-side",
       "licenses": [
         {
@@ -20,7 +20,7 @@
     "properties": [
       {
         "name": "git.commit",
-        "value": "360340526d0a8aca30a156ac132d77168ffa8aea"
+        "value": "5f26d9f973d906b3556891e8a8922ab7cbb99d67"
       }
     ]
   },
@@ -297,6 +297,81 @@
         {
           "alg": "SHA-256",
           "content": "438c88f666dc054ce4e9395f80fe9db4218b1a3c379960454880f048a7898aed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Luce ambientale fotografata di un laboratorio",
+      "publisher": "Poly Haven, dal pacchetto npm @pmndrs/assets 1.7.0",
+      "description": "Illumina le scene del banco e si riflette in metalli e vetri. Ridotta e sfocata con tools/genera-luce.py.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://polyhaven.com/hdris"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "371504e4062b18b65125c048ef34c0cb4083e074e2e873b67fb3ee74fdf8ba3f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Wood027, colore",
+      "publisher": "ambientCG",
+      "description": "Il legno del tavolo.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://ambientcg.com/view?id=Wood027"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e1318f1f28b52a42d1fc1a64fd43c0ca0f9ab328b7c45d71621a6e607b50437"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Wood027, rilievo e ruvidità",
+      "publisher": "ambientCG",
+      "description": "Rilievo e ruvidità del legno del tavolo.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://ambientcg.com/view?id=Wood027"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c69dbf9ac6952a3e158421766704b49e6cbeb111a37c6b608b06596cf678373"
         }
       ]
     },

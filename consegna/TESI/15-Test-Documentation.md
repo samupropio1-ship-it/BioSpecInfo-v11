@@ -3,7 +3,7 @@
 | Campo | Valore |
 |-------|--------|
 | **Software** | BioSpecInfo |
-| **Versione descritta** | `bsi-v372` |
+| **Versione descritta** | `bsi-v373` |
 | **Scopo** | Descrivere come sono organizzati i test, come eseguirli, che cosa coprono e dove restano scoperti. |
 
 ---
@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**177 banchi**, raggruppati per ciò che dimostrano.
+**178 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -385,6 +385,8 @@ controlli già presenti prima della v238.
 **`test_maestri` — 78 controlli (v344).** 312 lavori originali: voci complete, nessun doppione, una fonte per ciascuno, almeno un lavoro in ognuna delle 178 sezioni con teoria; 41 risposte numeriche ricalcolate da capo; i numeri delle sei schede nuove del tempo contro valori pubblicati (ISCO, «un'ora = 7 anni», muone, tau).
 
 **`test_corpo` — 14 controlli (v366).** Anatomia con la sua categoria, percorsi che accendono parti visibili, 24 domande di riconoscimento, ogni malattia di Farmaci con il suo organo. Gli archivi del corpo umano: 274 ossa e denti, 441 muscoli, 102 organi e vasi, 98 parti del cervello, tutte con il nome italiano; volume del fegato e della milza; dodici viste che disegnano.
+
+**`test_scala` — 22 controlli (v373).** Raggi e orizzonti dei trenta corpi contro valori noti, nessuna sovrapposizione nella fila, ogni corpo al centro e disegnato quando tocca a lui, rapporto Giove/Terra sullo schermo, trascinamento e lancio col dito, slancio e arresto di una scena 3D qualsiasi.
 
 **`test_palmo` — 18 controlli (v366).** Il percorso di zoom di van Wijk e Nuij agli estremi, distanze di Sole, Giove, Luna e Proxima, raggio di Sagittarius A*, misure in parole; la scena non è mai vuota da 10⁻¹⁵ a 10²⁷ m; undici voli che arrivano.
 
@@ -1159,7 +1161,7 @@ due cose diverse e non vanno confuse.
 |---|---|---|
 | **Copertura di codice** | Misurata: **49,89 %** di istruzioni sul percorso più ampio. Resta fuori la copertura dell'intera batteria e quella di **rami**: un `if` entrato da un solo lato conta come coperto | Estendere la raccolta a ogni banco, e passare dalla copertura di istruzioni a quella di rami |
 | **Accessibilità** | Automatizzata su 13 pagine e tutte le 194 sezioni: contrasto WCAG, nomi accessibili, etichette, testo alternativo, gerarchia dei titoli. Restano fuori il testo negli SVG e quello su gradiente, **contati** a ogni esecuzione | Affiancare `axe-core` per le regole che questo banco non implementa (ruoli ARIA, ordine di tabulazione, gestione del fuoco) |
-| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1229 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
+| **Sicurezza** | `verifica-sicurezza` esegue 10 controlli su 1237 file tracciati e copre SEC-01, SEC-03, SEC-05, SEC-06; SEC-04 è coperto da `verifica_guida`. **SEC-02 resta indiretto**: vedi `docs/09` D-03 | Osservare il traffico di rete durante un uso reale, l'unica verifica diretta di SEC-02 |
 | **Browser diversi da Chromium** | Nessuna prova automatica su Firefox o WebKit | Estendere i banchi principali a `webkit`, dove le differenze su IndexedDB e Service Worker sono maggiori |
 | **Prestazioni** | Prove manuali cross-device | Misura automatica del tempo di primo disegno |
 | **Regressione visiva** | Assente | Confronto di schermate per i grafici, che sono il cuore del prodotto |
@@ -1179,4 +1181,4 @@ Una versione non viene pubblicata se uno solo di questi non è soddisfatto.
 
 ---
 
-_Documento aggiornato alla versione `bsi-v372`._
+_Documento aggiornato alla versione `bsi-v373`._
