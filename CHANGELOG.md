@@ -55,6 +55,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ### 🎓 Scene dei Maestri che si fermavano
 - Otto scene (Schrödinger, Newton, Cantor, Ramanujan, Pauli, Curie, Fleming, Cas9) restavano immobili dopo la prima passata: ora continuano. Nell'idrogeno, trovato un livello, l'onda oscilla con frequenza |E|/h dentro un contorno fisso.
+- **Newton, Keplero, Eratostene ed Eddington** sono nello spazio, fra le stelle: il fondale da studio li metteva su un pavimento, con l'ombra della Terra per terra. Nell'eclissi di Eddington la Terra è quella vera.
 - **Errore corretto (idrogeno)**: sui livelli l'app poteva contare un nodo in più e far risalire la coda dell'onda, perché usava l'energia arrotondata del cursore. Ora usa il livello esatto: i nodi sono n−l−1.
 
 ### 🧪 Banchi
