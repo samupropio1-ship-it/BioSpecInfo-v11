@@ -40,7 +40,7 @@ function leggi(b) {
 
   /* nuvole di punti, fili e reticoli: misurano in pixel e si muovono, due modi per sparire da una foto a tasselli */
   for (const [s, che] of [['sastrooscura', 'rete cosmica, 262 144 punti'], ['sastrowh', 'reticolo del wormhole e stelle'], ['sastrobh', 'raggi di luce curvati']]) {
-    const r = await p.evaluate(async ([s]) => { const S = await __apri(s, { sastrooscura: 0, sastrowh: 2, sastrobh: 4 }[s]); S.fotogrammi = []; S.gira = false; await new Promise(r => setTimeout(r, 1500)); const pr = () => { let n = 0; S.sc.traverse(o => { if (o.frustumCulled) n++; }); return n; }, a = pr(), f = await BSIFoto16K.scatta(S, { lato: 2048, pose: 1 }); return { scarto: f.scarto, prima: a, dopo: pr(), fili: !!(S._fili && S._fili.g.visible && !(S._real && S._real.stato)) }; }, [s]);
+    const r = await p.evaluate(async ([s]) => { const S = await __apri(s, { sastrooscura: 0, sastrowh: 2, sastrobh: 4 }[s]); S.fotogrammi = []; S.gira = false; await new Promise(r => setTimeout(r, 1500)); const pr = () => { let n = 0; S.sc.traverse(o => { if ((o.isMesh || o.isPoints || o.isLine) && o.frustumCulled) n++; }); return n; }, a = pr(), f = await BSIFoto16K.scatta(S, { lato: 2048, pose: 1 }); return { scarto: f.scarto, prima: a, dopo: pr(), fili: !!(S._fili && S._fili.g.visible && !(S._real && S._real.stato)) }; }, [s]);
     vero(che + ' (' + s + '): nella foto c’è tutto (scarto medio ' + r.scarto.toFixed(1) + ' su 255)', r.scarto < 6, r.scarto); vero('   la scena torna com’era', r.prima === r.dopo && !r.fili, r);
   }
 
