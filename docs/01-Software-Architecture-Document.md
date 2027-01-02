@@ -42,7 +42,7 @@ disaccoppiato dalla logica di presentazione.
 | `astro.html` | Astrochimica 3D (three.js). |
 | `pro.html`, `rdkit_lab.html`, `accademia.html`, `simulazioni.html`, `guidaret.html`, `file_manager.html`, `Biochimica_Guida_Definitiva.html`, `sr_completo.html`, `sr_essenziale.html`, `download.html`, `changelog_tesi.html` | Sotto-applicazioni tematiche caricate in iframe con cache-busting `?v=timestamp`. |
 | `manifest.json` | Configurazione PWA (icone, tema, standalone). |
-| `sw.js` | Service Worker: strategia *network-first* con fallback su cache; precache delle librerie e degli asset pesanti; versione cache incrementata a ogni release. |
+| `sw.js` | Service Worker: prima la memoria: i file della versione installata escono dalla cache senza toccare la rete, gli altri danno subito la copia e si aggiornano dietro le quinte; precache delle librerie e degli asset pesanti; versione cache incrementata a ogni release. |
 | `RDKit_minimal.js` / `RDKit_minimal.wasm` | Motore chemioinformatico (RDKit MinimalLib). |
 | `3Dmol-min.js` | Viewer 3D di macromolecole/molecole. |
 | `three.min.js`, `three_bloom.js`, `gltf_loader.js` | Rendering 3D WebGL (anatomia, astrochimica, meccanismi). |
@@ -74,7 +74,7 @@ disaccoppiato dalla logica di presentazione.
 │         │                                                          │
 │         ▼                                                          │
 │  ┌───────────────────────────────────────────────────────────────┐│
-│  │ Service Worker (offline-first, precache, network-first fetch)  ││
+│  │ Service Worker (offline-first, precache, cache-first fetch)    ││
 │  └───────────────────────────────────────────────────────────────┘│
 └───────────────────────────────────────────────────────────────────┘
              │ (solo funzioni online, opzionali)

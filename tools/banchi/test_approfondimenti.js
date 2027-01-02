@@ -210,7 +210,7 @@ function carica() {
   /* ── nel browser ─────────────────────────────────────────────────────── */
   console.log('\n── Nel browser ──');
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
-  const SEZ = [[8, 'smatnumeri', 5], [8, 'smatgrafi', 4], [9, 'sfisgrav', 2], [7, 'sfiscalore', 4], [7, 'sfisising', 4], [4, 'schifasi', 4], [4, 'schipes', 4]];   /* v238: scheda 3D aggiunta (sfisgrav, sfisising, schifasi, schipes); v370: la fionda 2D è confluita nella scena dal vero; v371: N corpi e Lagrange stanno nel pozzo, sfisgrav ne ha 2 */
+  const SEZ = [[8, 'smatnumeri', 5], [8, 'smatgrafi', 5], [9, 'sfisgrav', 2], [7, 'sfiscalore', 4], [7, 'sfisising', 4], [4, 'schifasi', 4], [4, 'schipes', 4]];   /* v238: scheda 3D aggiunta (sfisgrav, sfisising, schifasi, schipes); v370: la fionda 2D è confluita nella scena dal vero; v371: N corpi e Lagrange stanno nel pozzo, sfisgrav ne ha 2 */
   for (const [nome, vp] of [['schermo grande', { width: 1280, height: 900 }], ['telefono', { width: 390, height: 844 }]]) {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: vp });
     const pg = await ctx.newPage(), errs = [];

@@ -243,7 +243,7 @@ repository e va pubblicato insieme all'app: senza di esso la figura e lo
 studio restano su «Spectra non è arrivato: serve la rete la prima volta» con
 «↻ Riprova». Il blocco non è un `.glb`: solo `bsi-spectra-figura.js`
 (funzione `apri`) lo riapre. Come i `models/*.glb` non è nel precarico: il
-service worker (prima la rete) lo mette in cache alla prima richiesta, e da
+service worker (memoria `bsi-media`) lo mette in cache alla prima richiesta, e da
 lì funziona senza rete. Il `.glb` originale (`models/spectra-corpo.glb`)
 resta fuori da git (`.gitignore`); lo studio lo prova solo in sviluppo, se il
 blocco manca. Il ripiego `models/spectra-cyberpunk.glb` non esiste più.
@@ -437,7 +437,7 @@ restano la sola forma di copia di sicurezza.
 
 - [ ] `node tools/genera-evidenza.js` si chiude con **0 falliti**
 - [ ] `CACHE` in `sw.js` e `BSI_APP_VERSION` in `index.html` incrementate e **uguali**
-- [ ] `node tools/genera-sbom.js` rieseguito
+- [ ] `node tools/genera-sbom.js` rieseguito **per ultimo**: riscrive anche le impronte in `sw.js` (`tools/genera-impronte.js`), con cui chi aggiorna scarica solo i file cambiati
 - [ ] `node tools/genera-pdf.js` rieseguito — altrimenti gli allegati descrivono la versione precedente
 - [ ] `node tools/genera-pacchetti.js` rieseguito e chiuso con **0 collegamenti rotti**
 - [ ] Rapporto di evidenza rigenerato sul commit che si pubblica

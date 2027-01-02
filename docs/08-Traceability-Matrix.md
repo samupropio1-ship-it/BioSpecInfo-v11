@@ -179,7 +179,7 @@
 | **STA-02** | L'esaurimento di `localStorage` non deve rendere inutilizzabile l'app | scritture protette; avviso persistente nel File Manager | `audit_quota` (10), `test_filemanager` (15) |
 | **STA-03** | Nessuna promessa rifiutata deve restare non gestita | `.catch()` sistematici | `audit_promesse` — 22 controlli, rete sana e rete morta |
 | **STA-04** | Dati salvati corrotti non devono impedire l'avvio | `loadJSON()` con ripiego | `audit_stabilita` §4 |
-| **STA-05** | Una rete lenta non deve essere trattata come una rete assente | `ATTESA_RETE_MS = 3500` in `sw.js` | `test_sw` §3 e §3-bis — misurato 3 507 ms |
+| **STA-05** | L'avvio non deve dipendere dalla velocità della rete | `sw.js`: i file della versione installata vengono dalla memoria senza interrogare la rete; gli altri danno subito la copia e si rinfrescano dietro | `test_sw` §3, §3-bis, §3-ter |
 | **STA-06** | Un aggiornamento non deve distruggere il lavoro in corso | messaggio `BSI_SW_UPDATED`, decisione lato pagina | `test_sw` §4 |
 | **STA-07** | Sfogliare molecole non deve esaurire i contesti WebGL | riuso del visore 3D nei 5 punti di creazione | `test_visore3d` — da 7 costruzioni a 1 |
 | **STA-08** | L'archivio IndexedDB non disponibile deve essere dichiarato, non fatale | `dbStore()` su promessa; avviso persistente | `test_filemanager` §2 |

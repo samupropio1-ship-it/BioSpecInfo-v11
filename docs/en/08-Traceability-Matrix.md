@@ -179,7 +179,7 @@
 | **STA-02** | Exhausting `localStorage` must not make the app unusable | guarded writes; persistent warning in the File Manager | `audit_quota` (10), `test_filemanager` (15) |
 | **STA-03** | No rejected promise may remain unhandled | systematic `.catch()` | `audit_promesse` — 22 checks, healthy network and dead network |
 | **STA-04** | Corrupted saved data must not prevent startup | `loadJSON()` with fallback | `audit_stabilita` §4 |
-| **STA-05** | A slow network must not be treated as an absent one | `ATTESA_RETE_MS = 3500` in `sw.js` | `test_sw` §3 and §3-bis — measured 3,507 ms |
+| **STA-05** | Start-up must not depend on network speed | `sw.js`: files of the installed version come from memory without asking the network; the others return their copy at once and refresh behind the scenes | `test_sw` §3, §3-bis, §3-ter |
 | **STA-06** | An update must not destroy work in progress | `BSI_SW_UPDATED` message, decision taken page-side | `test_sw` §4 |
 | **STA-07** | Browsing molecules must not exhaust the WebGL contexts | reuse of the 3D viewer at all 5 creation points | `test_visore3d` — from 7 constructions down to 1 |
 | **STA-08** | An unavailable IndexedDB store must be declared, not fatal | `dbStore()` over a promise; persistent warning | `test_filemanager` §2 |

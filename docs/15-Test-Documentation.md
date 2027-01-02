@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**181 banchi**, raggruppati per ciò che dimostrano.
+**183 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -389,6 +389,10 @@ controlli già presenti prima della v238.
 **`test_tocca` — 20 controlli (v375).** Un dito vero (eventi touch) su tre tipi di visore: atomo, legame, coppie solitarie, angoli, lunghezze solo quando il modello è in scala; poi la fluidità, con meno pixel durante il gesto e tutti da ferma.
 
 **`test_astrovivo` — 20 controlli (v375).** La materia delle scene di astronomia letta sui pixel: Via Lattea continua a tutte le longitudini galattiche, cielo blu a Sole alto, rosso al tramonto e buio di notte, sedici galassie nell'atlante, nebulosa planetaria, supernova che si spegne, stella aperta più calda al centro; sei schede aperte nelle sezioni vere.
+
+**`test_barra` — 25 controlli (v376).** La barra in basso si vede prima che i moduli siano arrivati, con i nomi; un tocco anticipato si ricorda e parte da solo; cinque posti che ricevono ognuno il suo tocco; tasti da 44 px; «Cerca e vai» con refusi, schede, teoria, preferite e ultime aperte; tastiera e inglese su schermo grande.
+
+**`test_matevere` — 32 controlli (v376).** I numeri delle sette scene 3D di matematica rifatti per un'altra strada: 200 000 punti a caso contro il simplesso, relazione di Eulero sui solidi, autovalore contro velocità misurata, 4000 giochi a caso, serie dentro e fuori dal cerchio, 576 prodotti del gruppo del cubo, le 256 funzioni logiche, 400 000 messaggi simulati. Poi le scene aperte sul telefono simulato.
 
 **`test_moderna` — 43 controlli (v374).** LED, contatore, barriera del nucleo, regoli di Minkowski e colonna a piatti contro conti rifatti nel banco: colore e luce del LED, stati di passaggio del contatore, V(b) = Q e fattore di Gamow integrato di nuovo, riga di simultaneità sugli eventi, piatti e composizioni della colonna, quota della carica di prova sul potenziale; disegno, pausa e larghezza a 390 px.
 

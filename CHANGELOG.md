@@ -7,6 +7,29 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v376] — in lavorazione
+
+### ⚡ Apertura
+- I file della versione installata vengono dalla memoria del telefono, senza aspettare la rete. Le novità si scaricano dietro le quinte e, dal prossimo aggiornamento, solo i file cambiati (`tools/genera-impronte.js`).
+
+### 🧭 Barra in basso e «Cerca e vai»
+- Nuovo `bsi-barra.js`: al posto dei pulsanti rotondi senza nome, una barra con **Fisica o Chimica, Matematica, Spectra, Cerca, Strumenti** (i primi due secondo la materia aperta). C'è dal primo istante; se la tocchi mentre l'app sta ancora caricando, il tocco viene ricordato.
+- **Cerca e vai** trova sezioni, schede, strumenti e testi della teoria, anche con errori di battitura. Tiene le preferite e le ultime aperte. Da computer: Ctrl+K.
+- La barra si abbassa mentre leggi e mentre scrivi.
+
+### 💎 Matematica in 3D
+- Nuovo `bsi-mate-vere.js`, sette schede con teoria, voce e quiz: il solido del simplesso (con il cubo di Klee–Minty), il tetraedro delle catene di Markov, la sella dell'equilibrio (con i dati veri dei rigori), il muro del cerchio di convergenza, il gruppo del cubo, il cubo dei codici, il cubo della logica.
+
+### 🌌 Astronomia
+- **Wormhole**: il diagramma di immersione è una superficie 3D, con chi la attraversa; nel ponte di Einstein–Rosen ci si ferma all'orizzonte.
+- **Orbite**, **sistema solare**, **orbite relativistiche**: traiettorie di luce al posto delle linee sottili.
+- **Cono di luce** e **storia termica**: galassie vere dentro il diagramma, gas al posto delle superfici lisce.
+- **Rete cosmica**: gas fra i filamenti e galassie nei nodi più densi.
+
+### 🧪 Banchi
+- Nuovi `test_barra` (25 controlli) e `test_matevere` (32). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
+
+---
 ## [bsi-v375] — 2027-01-02
 
 ### ⚡ Meno scatti sul telefono

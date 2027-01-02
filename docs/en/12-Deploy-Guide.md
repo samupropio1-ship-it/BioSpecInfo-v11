@@ -243,7 +243,7 @@ and must be deployed with the app: without it the figure and the studio stay
 on «Spectra non è arrivato: serve la rete la prima volta» with «↻ Riprova».
 The block is not a `.glb`: only `bsi-spectra-figura.js` (function `apri`)
 reopens it. Like the `models/*.glb` files it is not in the precache: the
-service worker (network first) caches it on the first request, and from then
+service worker (the `bsi-media` store) caches it on the first request, and from then
 on it works offline. The original `.glb` (`models/spectra-corpo.glb`) stays
 out of git (`.gitignore`); the studio tries it only in development, if the
 block is missing. The `models/spectra-cyberpunk.glb` fallback no longer
@@ -437,7 +437,7 @@ the only form of backup.
 
 - [ ] `node tools/genera-evidenza.js` closes with **0 failures**
 - [ ] `CACHE` in `sw.js` and `BSI_APP_VERSION` in `index.html` bumped and **equal**
-- [ ] `node tools/genera-sbom.js` re-run
+- [ ] `node tools/genera-sbom.js` re-run **last**: it also rewrites the fingerprints in `sw.js` (`tools/genera-impronte.js`), which let an update download only the changed files
 - [ ] `node tools/genera-pdf.js` re-run — otherwise the attachments describe the previous version
 - [ ] `node tools/genera-pacchetti.js` re-run and closed with **0 broken links**
 - [ ] Evidence report regenerated against the commit being published
