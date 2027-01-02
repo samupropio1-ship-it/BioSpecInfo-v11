@@ -87,11 +87,11 @@ function vicino(d, atteso, avuto, tol) { const e = Math.abs(avuto - atteso) / Ma
       o.stati = [...o.stati].sort().join(',');
       scheda(/^(Il wormhole|The wormhole)$/).click(); await pausa(500);
       o.nec = /condizione di energia nulla violata/.test(el.innerText);
-      const cv = [...el.querySelectorAll('canvas')].filter(c => c.offsetParent !== null)[0], prima = cv.toDataURL(), rc = cv.getBoundingClientRect();
+      const cv = [...el.querySelectorAll('canvas')].filter(c => c.offsetParent !== null)[0], SC = [...el.querySelectorAll('div')].map(d => d._scena).find(z => z && z.ren.domElement === cv), leggi = () => { if (SC) SC.disegna(); return cv.toDataURL(); }, /* una tela WebGL si legge solo appena disegnata */ ferma = SC && (SC.gira = false, SC.fotogrammi = []), vuota = leggi().length < 3000, prima = leggi(), rc = cv.getBoundingClientRect();
       cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: rc.left + 60, clientY: rc.top + 60, pointerId: 1, bubbles: true })); cv.dispatchEvent(new PointerEvent('pointermove', { clientX: rc.left + 160, clientY: rc.top + 90, pointerId: 1, bubbles: true })); cv.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, bubbles: true })); await pausa(150);
-      o.ruota = cv.toDataURL() !== prima;
+      o.fermo = !vuota; const dopo = leggi(); o.ruota = dopo !== prima;
       const vis = () => [...el.querySelectorAll('select')].filter(x => x.offsetParent !== null);
-      const sel = vis()[0]; sel.value = 'f'; sel.dispatchEvent(new Event('change')); await pausa(200); o.flamm = cv.toDataURL() !== prima;
+      const sel = vis()[0]; sel.value = 'f'; sel.dispatchEvent(new Event('change')); await pausa(200); o.flamm = leggi() !== dopo;
       scheda(/^(Curvatura e maree|Curvature and tides)$/).click(); await pausa(300); const s0 = vis()[0]; s0.value = 'sgra'; s0.dispatchEvent(new Event('change')); await pausa(300); o.sgra = /impercettibil|minima|dolc/.test(el.innerText) || /orizzonti più dolci|più dolce/.test(el.innerText);
       return o;
     });
@@ -99,7 +99,7 @@ function vicino(d, atteso, avuto, tol) { const e = Math.abs(avuto - atteso) / Ma
     att(nome + ' · non sborda e non mostra valori mancanti', '0 null', r.sb + ' ' + r.strano);
     att(nome + ' · ogni affermazione dice il suo stato: le quattro etichette ci sono', 'IPOTESI,MISURATO,SPECULAZIONE,TEORIA', r.stati);
     vero(nome + ' · la violazione della condizione di energia nulla è scritta', r.nec);
-    vero(nome + ' · il diagramma ruota con il dito, e si passa a Einstein–Rosen', r.ruota && r.flamm);
+    vero(nome + ' · il diagramma ruota con il dito, e si passa a Einstein–Rosen', r.fermo && r.ruota && r.flamm);
     vero(nome + ' · per Sgr A* dice che l\'orizzonte è dolce', r.sgra);
     att(nome + ' · nessun errore JavaScript', 0, errs.length); errs.slice(0, 3).forEach(e => console.log('      ! ' + e));
     await cx.close();
