@@ -301,10 +301,13 @@
           gruppo = new T.Group(); S.aggiungi(gruppo); etich = [];
           var centri = [], c = [0, 0], nm = st.mag.length;
           /* il forno */
-          var forno = new T.Mesh(new T.CylinderGeometry(0.55, 0.55, 1.2, 32), new T.MeshStandardMaterial({ color: 0x8a6a4a, metalness: 0.6, roughness: 0.4 })); forno.position.set(0, -7.6, 0); gruppo.add(forno);
+          var forno = new T.Mesh(new T.CylinderGeometry(0.55, 0.55, 1.2, 32), new T.MeshStandardMaterial({ color: 0xa88460, metalness: 0.3, roughness: 0.45 })); forno.position.set(0, -7.6, 0); gruppo.add(forno);
           var bocca = bagliore(T, 0xffa040, 1.1); bocca.position.set(0, -6.95, 0); gruppo.add(bocca);
           var tf = L3.testo3d(T, t('forno Ag', 'Ag oven'), '#ffcf99', 0.32); tf.position.set(0, -7.6, 0.95); gruppo.add(tf);
-          var MatN = new T.MeshStandardMaterial({ color: 0xd94a4a, metalness: 0.55, roughness: 0.35 }), MatS = new T.MeshStandardMaterial({ color: 0x3f7fd9, metalness: 0.55, roughness: 0.35 }), MatG = new T.MeshStandardMaterial({ color: 0x55606e, metalness: 0.7, roughness: 0.45 });
+          /* v376: ferro verniciato, che si vede anche dove non c'è un ambiente da riflettere, e una luce di taglio */
+          function vernice(c) { return new T.MeshPhysicalMaterial({ color: c, metalness: 0.05, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }); }
+          var MatN = vernice(0xc23a3a), MatS = vernice(0x2f6bc4), MatG = new T.MeshStandardMaterial({ color: 0x97a1ad, metalness: 0.35, roughness: 0.5 });
+          var lu = new T.DirectionalLight(0xfff1de, 0.5); lu.position.set(6, -4, 7); gruppo.add(lu);
           var percorsi = [];
           for (var k = 0; k < nm; k++) {
             var m = st.mag[k], a = m.th * PI / 180, n = [Math.sin(a), Math.cos(a)];
