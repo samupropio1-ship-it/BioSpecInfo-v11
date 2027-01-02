@@ -7,6 +7,47 @@ La versione dell'applicazione coincide con la versione della cache del Service
 Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 
 ---
+## [bsi-v373] — 2027-01-01
+
+### 📏 Tutto a grandezza vera
+- Nuovo `bsi-scala.js`, prima scheda di «L'universo vivo»: trenta corpi in una sola fila, da Deimos all'universo osservabile, ciascuno col suo raggio misurato e la sua fonte. Si scorre col dito, si lancia, si ferma da sola sul corpo più vicino; rotellina o due dita cambiano scala; c'è anche un viaggio automatico.
+- Due corpi qualsiasi a confronto, con quante volte uno è più largo e più voluminoso dell'altro.
+- La Via Lattea della fila è disegnata da capo: barra, quattro bracci, corsie di polvere.
+- Stelle più vere ovunque: macchie solari piccole e a gruppi; giganti con poche celle enormi al posto dei granuli; nane bianche e stelle di neutroni lisce e senza protuberanze.
+- In tutte le scene 3D dell'app la vista prosegue quando si lascia il dito in corsa e si ferma dolcemente. Chi ha chiesto al telefono meno movimento non vede lo slancio.
+- Nuovo banco `test_scala` (22 controlli).
+
+### ⚡ Circuiti, laser, calore e clima dal vero
+- Nuovo `bsi-cinema-elettro.js`. Transitori, corrente alternata e raddrizzatori: un circuito stampato con i componenti veri (la resistenza ha le fasce giuste) e un oscilloscopio che mostra le tracce calcolate.
+- Laser: la barretta che si accende con l'inversione e il fascio che segue i fotoni; il Mach–Zehnder su un tavolo ottico.
+- Calore: barra vista da una termocamera, sfera di ferro rovente, parete in sezione con mattoni, isolante e neve.
+- Clima: la Terra che si copre di ghiaccio, le due piattaforme di Coriolis.
+- Oscillazioni di Rabi sulla sfera di Bloch di vetro.
+
+### 💧 Acqua, calamite e pendoli
+- Nuovo `bsi-cinema-fluidi.js`. Il tubo di Venturi con i manometri e l'acqua che accelera; quattro capillari fianco a fianco; la calamita nella bobina con due LED; il generatore con anelli, spazzole e lampada; la gara delle biglie della brachistocrona; la piastra sul fornello, con la fiamma che si sposta toccando; il pendolo di Foucault che traccia il solco nella sabbia.
+- Diffrazione sul banco ottico, con la figura calcolata sullo schermo; la catena di maglie d'acciaio che si posa sulla catenaria.
+- Quando un moto si ferma l'immagine non lascia più la scia dell'ultima posizione.
+
+### 📷 Luce, legno e obiettivo fotografici
+- Le scene del banco sono illuminate dalla fotografia a luce vera (HDR) di un laboratorio, Poly Haven, CC0: finestre e banconi si riflettono in metalli e vetri, e il laboratorio si vede sfocato dietro l'apparecchio. Il tavolo è il legno fotografato Wood027 di ambientCG, CC0, con rilievo e ruvidità.
+- A scena ferma ogni fotogramma guarda da un punto diverso della lente e prende luce da un punto diverso della finestra: sommati danno la profondità di campo e le penombre di una fotografia.
+- La stessa stanza si specchia anche nelle scene 3D del laboratorio. I cieli stellati non cambiano.
+- Le immagini si preparano con `tools/genera-luce.py`. Se mancano, resta lo studio disegnato di prima.
+
+### 🧪 Vasca d'onde, pistone, cella elettrochimica
+- Nuovo `bsi-cinema-laboratorio.js`. L'effetto Doppler in una vasca d'acqua, fino al cono di Mach; i cicli termodinamici con il cilindro, lo stantuffo e la sorgente calda o fredda; la voltammetria con la cella a tre elettrodi.
+
+### 🧵 Matematica sul tavolo
+- Nuovo `bsi-cinema-matematica.js`. Dijkstra e Kruskal su una bacheca di sughero con spilli e fili di lana; la discesa del gradiente come biglia su un paesaggio con le curve di livello; la rovina del giocatore con i gettoni, mano per mano.
+
+### 🎻 Caffeina e paracetamolo vibrano
+- Nello spettro infrarosso vivo entra la caffeina: 66 modi normali calcolati (B3LYP/6-31G(d), fattore 0,9614), con i due stiramenti dei carbonili a 1689 e 1725 cm⁻¹, e il paracetamolo (54 modi), col carbonile dell'ammide a 1719 cm⁻¹. Le molecole sono ora 14.
+
+### 🔧 Corretto
+- Calore, «Barra»: il grafico della temperatura lungo la barra non si disegnava più, per una variabile persa nel passaggio al 3D. Trovato dalla batteria prima della pubblicazione.
+- I banchi `test_scienze` e `test_approfondimenti` provano ora i comandi e il tocco delle scene 3D, non più i vecchi disegni.
+
 ## [bsi-v372] — 2027-01-01
 
 ### 🧊 Realismo: fisica statistica e spin
@@ -17,6 +58,21 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Poliedri di vetro con spigoli di ottone, nodi fatti di corda con gli archi colorati, distillazione semplice con la vetreria: i livelli nel pallone e nella raccolta seguono l'equazione di Rayleigh.
 - Gas di sfere in una scatola di vetro e acciaio; sfera di Bloch di vetro con riflessi e griglia incisa.
 - Corretto prima della pubblicazione: una sostituzione di testo aveva tolto da `index.html` la stereochimica degli SMILES (444 «@@»). L'ha trovata `test_correzioni`, che ora le conta.
+
+### 🔬 Capillare, fonometro, tester, laser a gas, filtri
+- Nuovo `bsi-cinema-prove.js`. Viscosità: un tubo di vetro in cui una fettina di colorante si piega a paraboloide, e una provetta che sedimenta alla velocità di Stokes; il vetro pieno d'acqua rifrange davvero ciò che ha dietro.
+- Decibel: una fila di altoparlanti e un fonometro che segna il livello calcolato; nuovo cursore della distanza.
+- Diodi e Zener: basetta, alimentatore e due tester con le letture calcolate; il LED si accende secondo la corrente.
+- Modi della cavità: laser a gas con la scarica accesa, che lasa solo sopra soglia, e l'impulso che va e viene a fasi bloccate.
+- Moto browniano: il campo di un microscopio, con sferette a fuoco e sfocate e i loro anelli.
+- Filtri: il circuito con l'oscilloscopio, e un cursore per la frequenza del generatore.
+- Operazionali: la scheda con l'integrato a otto piedini e le tracce calcolate sull'oscilloscopio; al posto del grafico vuoto dell'integratore c'è la sua risposta in frequenza, ideale e reale.
+- Onde elettromagnetiche: i campi E e B in tre dimensioni, con l'anello che disegna la polarizzazione.
+- Bilancio radiativo: pianeta con la mappa vera e pacchetti di luce e infrarosso che seguono il modello; il rapporto contato tende a quello della formula.
+- Catene di Markov e PageRank: la bacheca di sughero con la pallina che si muove secondo le probabilità.
+- Convertitore ad approssimazioni successive: una bilancia a bracci uguali che pesa la tensione con pesi ogni volta dimezzati.
+- Drogaggio: un pezzetto di cristallo con gli atomi ai loro posti veri, l'elettrone libero o il legame vuoto che si sposta.
+- I gemelli: Terra, nana rossa e nave, con i lampi annuali che viaggiano alla velocità della luce e vengono contati all'arrivo.
 
 ---
 ## [bsi-v371] — 2027-01-01
