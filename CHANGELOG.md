@@ -32,6 +32,8 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - Nuovo `bsi-barra.js`: al posto dei pulsanti rotondi senza nome, una barra con **Fisica o Chimica, Matematica, Spectra, Cerca, Strumenti** (i primi due secondo la materia aperta). C'è dal primo istante; se la tocchi mentre l'app sta ancora caricando, il tocco viene ricordato.
 - **Cerca e vai** trova sezioni, schede, strumenti e testi della teoria, anche con errori di battitura. Tiene le preferite e le ultime aperte. Da computer: Ctrl+K.
 - La barra si abbassa mentre leggi e mentre scrivi.
+- Chi cerca subito, appena aperta l'app in inglese, trova: l'elenco si aggiorna quando arrivano i nomi tradotti, e un Invio già dato vale.
+- Il pulsante 🎬 compare anche sulle scene che un dispositivo lento ridisegna poco più di una volta al secondo.
 
 ### 📷 Foto 16K
 - Nuovo `bsi-foto16k.js`: il pulsante 📷 delle scene 3D salva una foto da **15 360 punti** sul lato lungo. La scena si ridisegna un tassello alla volta, quindi sono pixel calcolati e non ingranditi; alla fine la foto si confronta con lo schermo e, se non combacia, si salva la versione 8K.
@@ -52,7 +54,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Rete cosmica**: gas fra i filamenti e galassie nei nodi più densi.
 
 ### 🧪 Banchi
-- Nuovi `test_barra` (25 controlli), `test_matevere` (32) e `test_foto16k` (25). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
+- Nuovi `test_barra` (26 controlli), `test_matevere` (32) e `test_foto16k` (25). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
 
 ---
 ## [bsi-v375] — 2027-01-02

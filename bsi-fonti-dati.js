@@ -321,6 +321,7 @@
 "10.1063/1.1650229":{"a":["Friedrich","Herschbach"],"n":2,"y":2003,"t":"Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics","r":"Physics Today","v":"56","p":"53-59"},
 "10.1063/1.1666161":{"a":["Ellis"],"n":1,"y":1973,"t":"Ether flow through a drainhole: A particle model in general relativity","r":"Journal of Mathematical Physics","v":"14","p":"104-118","corr":1},
 "10.1063/1.1668849":{"a":["Weiss","Leroi"],"n":2,"y":1968,"t":"Direct Observation of the Infrared Torsional Spectrum of C2H6, CH3CD3, and C2D6","r":"The Journal of Chemical Physics","v":"48","p":"962-967"},
+"10.1063/1.1677901":{"a":["McClelland","Gundersen","Hedberg"],"n":3,"y":1972,"t":"Reinvestigation of the Structure of Dinitrogen Tetroxide, N2O4, by Gaseous Electron Diffraction","r":"The Journal of Chemical Physics","v":"56","p":"4541-4545"},
 "10.1063/1.168415":{"a":["Visscher"],"n":1,"y":1991,"t":"A fast explicit algorithm for the time-dependent Schrödinger equation","r":"Computers in Physics","v":"5","p":"596-598"},
 "10.1063/1.1699114":{"a":["Metropolis","Rosenbluth","Rosenbluth"],"n":5,"y":1953,"t":"Equation of State Calculations by Fast Computing Machines","r":"The Journal of Chemical Physics","v":"21","p":"1087-1092"},
 "10.1063/1.1700523":{"a":["Fukui","Yonezawa","Shingu"],"n":3,"y":1952,"t":"A Molecular Orbital Theory of Reactivity in Aromatic Hydrocarbons","r":"The Journal of Chemical Physics","v":"20","p":"722-725"},

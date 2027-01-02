@@ -376,7 +376,7 @@ existed before v238.
 
 **`test_astrovivo` — 20 checks (v375).** The matter of the astronomy scenes read from pixels: Milky Way continuous at every Galactic longitude, blue sky with the Sun high, red at sunset and dark at night, sixteen galaxies in the atlas, planetary nebula, fading supernova, cut-open star hotter at the centre; six tabs opened in the real sections.
 
-**`test_barra` — 25 checks (v376).** The bottom bar is visible before the modules arrive, with its names; an early tap is remembered and runs by itself; five places each receiving its own tap; 44 px targets; «Search and go» with typos, tabs, theory, favourites and recent items; keyboard and English on a large screen.
+**`test_barra` — 26 checks (v376).** The bottom bar is visible before the modules arrive, with its names; an early tap is remembered and runs by itself; five places each receiving its own tap; 44 px targets; «Search and go» with typos, tabs, theory, favourites and recent items; keyboard and English on a large screen.
 
 **`test_foto16k` — 25 checks (v376).** Point clouds, lines and grids must all be in the photo. The tiled photo's PNG read back by an independent reader (size, CRC, every row); the photo matching the screen with no seams between tiles; cancelling halfway; a scene whose graphics are taken away coming back identical; the button that rebuilds the tab when graphics do not return.
 

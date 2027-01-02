@@ -184,7 +184,7 @@
     p.insertBefore(b, c.nextSibling); posa(c, b);
   }
   function posa(c, b) { b.style.left = (c.offsetLeft + c.offsetWidth - 42) + 'px'; b.style.top = (c.offsetTop + c.offsetHeight - 40) + 'px'; }
-  K.cerca = function () { mossi.forEach(function (c) { var n = c._nd, ora = natO(); c._nd = 0; /* un dispositivo lento ridisegna di rado: valgono anche tre controlli di fila con almeno due disegni */ c._nv = n >= 2 ? (ora - (c._tv || 0) < 2600 ? (c._nv || 0) + 1 : 1) : 0; c._tv = ora; if (!c.isConnected) return; if (c._bFilm && c._bFilm.isConnected) posa(c, c._bFilm); else if (n >= 5 || c._nv >= 3) try { if (adatta3(c)) pulsante(c); } catch (e) { } }); mossi.clear(); };
+  K.cerca = function () { mossi.forEach(function (c) { var n = c._nd, ora = natO(); c._nd = 0; /* un dispositivo lento ridisegna di rado: valgono anche tre controlli di fila con almeno due disegni, o sei con uno solo */ var pn = n >= 2 ? 1 : n ? 0.5 : 0; c._nv = pn && ora - (c._tv || 0) < 2600 ? (c._nv || 0) + pn : pn; c._tv = ora; if (!c.isConnected) return; if (c._bFilm && c._bFilm.isConnected) posa(c, c._bFilm); else if (n >= 5 || c._nv >= 3) try { if (adatta3(c)) pulsante(c); } catch (e) { } }); mossi.clear(); };
   setInterval(function () { if (!D.hidden && !preso) K.cerca(); }, 1200);
 
   /* un fotogramma intero: scena, titolo, valori, firma, dissolvenze */

@@ -390,7 +390,7 @@ controlli già presenti prima della v238.
 
 **`test_astrovivo` — 20 controlli (v375).** La materia delle scene di astronomia letta sui pixel: Via Lattea continua a tutte le longitudini galattiche, cielo blu a Sole alto, rosso al tramonto e buio di notte, sedici galassie nell'atlante, nebulosa planetaria, supernova che si spegne, stella aperta più calda al centro; sei schede aperte nelle sezioni vere.
 
-**`test_barra` — 25 controlli (v376).** La barra in basso si vede prima che i moduli siano arrivati, con i nomi; un tocco anticipato si ricorda e parte da solo; cinque posti che ricevono ognuno il suo tocco; tasti da 44 px; «Cerca e vai» con refusi, schede, teoria, preferite e ultime aperte; tastiera e inglese su schermo grande.
+**`test_barra` — 26 controlli (v376).** La barra in basso si vede prima che i moduli siano arrivati, con i nomi; un tocco anticipato si ricorda e parte da solo; cinque posti che ricevono ognuno il suo tocco; tasti da 44 px; «Cerca e vai» con refusi, schede, teoria, preferite e ultime aperte; tastiera e inglese su schermo grande.
 
 **`test_foto16k` — 25 controlli (v376).** Nuvole di punti, fili e reticoli devono esserci tutti nella foto. Il PNG della foto a tasselli riletto da un lettore indipendente (misure, CRC, ogni riga); la foto che combacia con lo schermo e senza giunture fra i tasselli; l'annullamento a metà; una scena a cui si toglie la grafica che torna uguale a prima; il tasto che ricostruisce la scheda quando la grafica non torna.
 

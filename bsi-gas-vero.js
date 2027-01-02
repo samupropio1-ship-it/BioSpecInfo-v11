@@ -7,7 +7,9 @@
    nei colori convenzionali. Un solo disegno per specie, quindi centinaia di
    molecole restano fluide.
    · Geometrie piccole: valori da manuale, al centesimo di ångström. N₂O₄:
-     McClelland, Gundersen e Hedberg, doi 10.1063/1.1677901 (N–N 1,78 Å,
+     McClelland, Gundersen e Hedberg, Reinvestigation of the Structure of
+     Dinitrogen Tetroxide, N2O4, by Gaseous Electron Diffraction, J. Chem.
+     Phys. 56, 4541 (1972), doi 10.1063/1.1677901 (N–N 1,78 Å,
      N–O 1,19 Å, O–N–O 135,4°). Acido acetico, etanolo e acetato di etile:
      conformero più stabile, calcolato con RDKit (MMFF94).
    · Il vetro prende il colore del gas che contiene: bruno con NO₂, viola con

@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Versione applicazione | `bsi-v376` |
-| Commit | `ef1963f33f6e8e9bbd98283eeff7d7c255e263e5` |
-| Generato (UTC) | `2027-01-02T12:12:35.780Z` |
+| Commit | `a955402e77e0b469aab414a4eb92497527066c0e` |
+| Generato (UTC) | `2027-01-02T15:00:01.686Z` |
 | Formato macchina | [`evidence/sbom.cdx.json`](evidence/sbom.cdx.json) — CycloneDX 1.5 |
 
 > Le impronte SHA-256 si riferiscono ai file effettivamente distribuiti in
@@ -589,7 +589,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-unici.js` | `0ae776c319106ad0d294e17272e615657a6092a184980bda54a25765b3805fd1` |
 | `bsi-oltre-testi.js` | `a67bfda5ef5629abcb313e526d0284d8a6ffddb7ebdae706071dd9ec1850d4f3` |
 | `bsi-oltre.js` | `7cd5b50708307edc2b23cc5a9f46d07302445786ddc704f3cf1a08146a578b1f` |
-| `bsi-film.js` | `7dd6ae64d70e8974de60580285ab6bdba6fce2e93ebd020ea26bcb1cd3b2ff04` |
+| `bsi-film.js` | `ed00aa07c6db46b502f7c4673fb898a0bfaef4d50159978c27c4f15a1b964ddd` |
 | `bsi-film-audio.js` | `7ebf64a033c36a18bf64f4556538b49468a0ba63cdef4ab60b9b1910f784cecb` |
 | `bsi-film-lente.js` | `5eb12db7b57a899900ad272c17eb995e1be1be5f30271637258c24ceaf5b89de` |
 | `bsi-cinema-base.js` | `83c748e70331c04e1093a4384668318e7eee2b71947675e365f1f992d39fe05d` |
@@ -652,7 +652,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-corpi-luce.js` | `13a0603a811836433227ad42b46d0a9ed30c0bbca36d48e0c42900496f245f9a` |
 | `bsi-corpi-mondi.js` | `27e570b0d3cff82b4a72de01ea512291f5a664ec9961d61bed9baca74007bc4f` |
 | `bsi-ponte-astro.js` | `bf5aae85310823412fb007615a7cd893494d845bba69d7f189688adcb9d27329` |
-| `bsi-gas-vero.js` | `8f5db0ee8b807123349042ef5fabc1324a7f21dc9978c36e05714bfd0dc1981b` |
+| `bsi-gas-vero.js` | `dfd820ba56e6076c7dbea7b4a3e222c163a0cf81f581ac015152a35e8bda008e` |
 | `bsi-foto16k.js` | `3f38b6c44b12bb0ddd6b644b1785c1ac11e7a838e03c22afb55545d1641eb14e` |
 | `bsi-mate-vere.js` | `793e018195abc8f7a650bad2b95fd49dc289f6486cdc846d524b018b8fe2d389` |
 | `bsi-quanti-dal-vero.js` | `4509129bc4a1d381a026e4777dfa0af03a9844d06c749ff6b042ed49f0d5f4cc` |
@@ -664,7 +664,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-vive-maestri3d-f.js` | `dee38d22f67420b231321b2282d72f6a5d5c47b156da61dcd91aef6fe98cc9a7` |
 | `bsi-vive-maestri3d-g.js` | `8cc653d36f0e449bc10a3ccb89cc7917a6a975fad4f5a11d19f11b6b2546bafd` |
 | `bsi-fonti.js` | `ab014881cfa9320a2326ec03e0eb05630df16f1e03be8ea941f9cbd99ec27618` |
-| `bsi-fonti-dati.js` | `8b9c0fd70a6417f12cae80e1741b26869e6d66661efbcffbd6ca220e7887c8f7` |
+| `bsi-fonti-dati.js` | `d7d28206c8a52da6bd16e9b2a052b1ba1d9a567fc73ad4cc2b17e313486e4684` |
 | `bsi-vive.js` | `e9ef10918622b071f6d28298524bead16536eca7331636d9cc0797bd073cf1d6` |
 | `bsi-scoperte-e.js` | `2fe6e35803867376799c403aa7085d2ff2f23ca3bb67823b69f44fc4bede4397` |
 | `bsi-ricerca-fonti.js` | `15df781f220fbf610307133b1c44819d7ac067a512e7df18807afe7d04444528` |
@@ -729,7 +729,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-spectra-rig.js` | `fcdd67c468f543a6e98f682d49c45b26173bb987c1aa529cb63d4e3e2a40918b` |
 | `bsi-spectra-studio-lezioni.js` | `0de9008a1bbeca634d20f47a700fb51c393145bcbe65cde835a59f02b4d4d20c` |
 | `bsi-spectra-creatore.js` | `73954030d3fac2a5b12fd26c92f61a1c8bb986813941d33fb6b154e8cf89bee2` |
-| `bsi-barra.js` | `4ff49ac96df6a8ea93405f14d0a230bd44ff1a7f30da0a3f2b462c16c9493c15` |
+| `bsi-barra.js` | `fb8d9e8d701a463fbff1cb4cbc9c8e397450b3635b7eac8906fd3ac5de82268b` |
 | `bsi-aggiorna.js` | `5950d90103a7d603175e4b577e2394bb9a6d006a4ff22e48d4a1cc70661f1b8e` |
 | `bsi-fis-fluidi.js` | `030bcd8b7ba18f751d41189cfdcd6aa0ffc2eb3f0f801b093b2847f3b0ef9482` |
 | `bsi-mat-vettoriale.js` | `dcadcb90ea7d795d04c50e9d19780d0c9635f3a4aaec5ffa52e4010dc412f87b` |
@@ -758,7 +758,7 @@ la dipendenza dalla disponibilità di terzi.
 | `bsi-lingue.js` | `01f8e2ce5cb00249e5a5e128d3512ff6e6890130448cb230a57e86ce742c1428` |
 | `bsi-molingue.js` | `e45fec1ee20e3e7b9a7bea3d6e20aa4e33e74ec43578bfa7bfb94646b7bc53fb` |
 | `bsi-pannelli-lingua.js` | `9437192c6a3995425b3ef305ab86c70685011d40d789c2cc45736880a7369186` |
-| `sw.js` | `e56b3d604f099c6dbccb6874c823b488d62e82ffa68380c853e5d3ba886469cb` |
+| `sw.js` | `2a5a87257343e7cc5009d18f9ef68483df982d07e46692c9c5a64c3202231aa9` |
 | `rdkit_lab.html` | `6235e377c110c2a772d499fcad7f803af61b85ad25185d1957aca6de501159f7` |
 | `astro.html` | `06a35e9839d4d072b2fb12d4786158ad22e43e2df47aa4c9493283c57f349c0d` |
 | `chimorga.html` | `a7014668e2537ee6f82e8dfca94988c60ee05aecdd9fe8d8e747b1f8e6d9912e` |
@@ -818,4 +818,4 @@ dei progetti a monte sono riportate in `THIRD_PARTY_NOTICES.md`.
 > permissive elencate sopra riguardano **soltanto** le librerie di terze parti
 > incluse, e non si estendono all'applicazione.
 
-_Generato il 2027-01-02T12:12:35.780Z._
+_Generato il 2027-01-02T15:00:01.686Z._
