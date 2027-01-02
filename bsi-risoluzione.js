@@ -48,11 +48,13 @@
   var MAXTEX = 8192;   /* aggiornato dai renderer reali */
   function modo() { try { var m = g.localStorage.getItem(CHIAVE); if (m === 'ultra8k') m = 'max8k'; if (DEF[m]) return m; } catch (e) { } return 'max8k'; }
   function nativa() { return Math.max(1, +g.devicePixelRatio || 1); }
+  /* (v375) sul telefono non si disegna più di quanto lo schermo mostra: il doppio dei pixel non si vede e fa scattare tutto. Le foto e i film restano alla misura del modo */
+  function tasca() { try { return !!(g.matchMedia && g.matchMedia('(pointer: coarse)').matches) && Math.min(g.screen ? g.screen.width : 9999, g.screen ? g.screen.height : 9999) < 900; } catch (e) { return false; } }
   /** il rapporto pixel/CSS da usare per una tela di w × h px CSS (le misure sono facoltative); pieno = senza l'adattamento */
   var FORZA = 0;   /* bsi-film.js: durante la ripresa le tele 2D si disegnano alla misura del film */
   function dpr(w, h, pieno) {
     if (FORZA && !(w > 0)) return FORZA;
-    var d = DEF[modo()], n = nativa(), r = d.k === 0 ? 1 : Math.min(d.max, n * d.k);
+    var d = DEF[modo()], n = nativa(), r = d.k === 0 ? 1 : Math.min(d.max, n * d.k); if (tasca()) r = Math.min(r, n);
     if (!pieno) vivo();
     if (!pieno && FATT < 1) r = Math.max(Math.min(r, n, 2), r * FATT);
     if (w > 0 && h > 0) { r = Math.min(r, Math.max(1, Math.min(d.lato / Math.max(w, h), Math.sqrt(d.pixel / (w * h))))); r = Math.min(r, Math.max(1, MAXTEX / Math.max(w, h))); }

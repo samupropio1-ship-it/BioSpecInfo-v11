@@ -68,6 +68,7 @@
       try { if (el && el.querySelector) [].forEach.call(el.querySelectorAll('canvas'), function (c) { c.remove(); }); } catch (e2) { }
       v = originale.call(M, el, cfg); lv = 'media';
     }
+    try { if (globale.BSITocca) globale.BSITocca.visore3Dmol(v); } catch (e) { }
     try { barra(el, v, lv); } catch (e) { }
     visori.push({ el: el, v: v });
     return v;

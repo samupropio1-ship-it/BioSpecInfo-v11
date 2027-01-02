@@ -72,6 +72,7 @@ var PRECACHE = [
   './bsi-chi-esame.js',
   './bsi-percorsi.js',
   './bsi-assistente.js',
+  './bsi-tocca-atomi.js',
   './bsi-vista-molecole.js',
   './bsi-materia.js',
   './bsi-fili.js',

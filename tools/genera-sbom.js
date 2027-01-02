@@ -612,6 +612,7 @@ const PROPRI = [
     ruoloEn: 'Chemical equilibrium and Le Chatelier: kinetic simulator and K(T).' },
   { file: 'bsi-lab3d.js', ruolo: 'Motore comune delle scene 3D (three.js): comandi, resa, pezzi condivisi; calcolo di superfici, orbitali |ψ|², cristalli e campi; schede «Linee di campo» ed «Elica di una carica».',
     ruoloEn: '3D Laboratory: surfaces, |ψ|² orbitals, motion in space, crystal structures and Miller planes, field lines (three.js).' },
+  { file: 'bsi-tocca-atomi.js', ruolo: 'Tocca un atomo o un legame: nome, dati dell’elemento, legami, angoli e lunghezze, in tutte le molecole 3D. Offline.', ruoloEn: 'Tap an atom or a bond: name, element data, bonds, angles and lengths, in every 3D molecule. Offline.' },
   { file: 'bsi-vista-molecole.js', ruolo: 'Qualità e barra dei comandi per tutti i visori molecolari 3Dmol.',
     ruoloEn: 'Quality settings and control bar for every 3Dmol molecular viewer.' },
   { file: 'bsi-assistente.js', ruolo: 'Le tre macro-aree Chimica, Fisica e Matematica: assistente in linguaggio naturale con svolgimento e problema inverso, catalogo degli strumenti, livelli.',

@@ -58,45 +58,67 @@
   ].join('\n');
   var VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
+  /* quanti pixel per fotogramma regge questo dispositivo: si impara e si ritrova alla prossima apertura */
+  var PX = 0, PMIN = 42000, PMAX = 2200000;
+  function ora() { return g.performance ? g.performance.now() : Date.now(); }
+  function leggiPx(tel) { var v = 0; try { v = +g.localStorage.getItem('bsi-cinema-px') || 0; } catch (e) { } return v > 0 ? Math.max(PMIN, Math.min(PMAX, v)) : tel ? 190000 : 620000; }
+  function tieniPx(v) { PX = v; try { g.localStorage.setItem('bsi-cinema-px', Math.round(v)); } catch (e) { } }
+  /** un fotogramma in moto è durato ms: 7 misure, poi si decide. Scende subito e in proporzione, risale piano, e non riprova sopra un tetto già fallito */
+  Quadro.prototype.misura = function (ms) {
+    if (!(ms > 3) || ms > 1500) return; this.camp.push(ms); if (this.camp.length < 7) return; var m = this.camp.sort(function (a, b) { return a - b; })[3], p = this.px, n = ora(); this.camp = [];
+    if (this.fermaFino > n) return;
+    if (this.prova) { var q = this.prova; this.prova = null; if (m > q.m * 0.94 && p < q.p * 0.7) { /* meno pixel e stessa lentezza: il freno è altrove */ this.px = q.p; this.fermaFino = n + 20000; return; } }
+    if (m > 21.5 && p > PMIN) { this.tetto = Math.min(this.tetto, p * 0.97); this.tettoFino = n + 15000; this.prova = { m: m, p: p }; this.px = Math.max(PMIN, p * Math.max(0.4, 16 / m)); tieniPx(this.px); this.calmi = 0; }
+    else if (m < 18.5) { if (n > (this.tettoFino || 0)) this.tetto = Infinity; if (++this.calmi >= 5) { this.calmi = 0; var su = Math.min(PMAX, this.tetto, p * 1.18); if (su > p) { this.px = su; tieniPx(su); } } }
+  };
   /** Quadro(S, T, {frag, uni, defines, glow, lim, animato}) → prende il posto di S.disegna */
   function Quadro(S, T, o) {
     var self = this, ren = S.ren, lento = false, tel = false; this.S = S; this.o = o; S._quadro = this;
     try { var gl = ren.getContext(), ex = gl.getExtension('WEBGL_debug_renderer_info'); lento = !!(ex && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ex.UNMASKED_RENDERER_WEBGL))); } catch (e) { }
     try { tel = (g.innerWidth || 1000) < 700 || !!(g.matchMedia && g.matchMedia('(pointer: coarse)').matches); } catch (e) { }
     this.lento = lento; this.tel = tel; this.k = lento ? 0.22 : tel ? 0.5 : 0.7; this.kMax = lento ? 0.3 : tel ? 0.75 : 1; this.pose = 0; if (g.BSI_CINEMA_K) {  this.k = this.kMax = g.BSI_CINEMA_K; } this.max = g.BSI_CINEMA_MAX || (lento ? 3 : 28); this.glow = o.glow == null ? 0.5 : o.glow; this.espo = 1; this.media = 16;
+    /* fluidità (v375): in moto si disegnano i pixel che la scheda regge a 60 immagini al secondo, misurati sul momento e ricordati; da ferma si torna nitidi, a strisce */
+    this.auto = !lento && !g.BSI_CINEMA_K || !!g.BSI_CINEMA_AUTO; this.px = PX || (PX = leggiPx(tel)); this.tetto = Infinity; this.camp = []; this.mosso = 0; this.banda = 0; this.copie = {};
     var U = { uNo: { value: tavola(T) }, uPos: { value: new T.Vector3() }, uAv: { value: new T.Vector3() }, uDe: { value: new T.Vector3() }, uSu: { value: new T.Vector3() }, uAsp: { value: 1.5 }, uSeme: { value: 0 }, uJit: { value: new T.Vector2() } }; Object.keys(o.uni || {}).forEach(function (k) { U[k] = o.uni[k]; }); this.U = U;
     function mat(fs, u, def) { return new T.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: u, defines: def || {}, depthTest: false, depthWrite: false }); }
     this.mat = mat(RUMORE + '\n' + o.frag, U, o.defines);
     this.mSomma = mat('uniform sampler2D a, b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(a, vUv), texture2D(b, vUv), k); }', { a: { value: null }, b: { value: null }, k: { value: 1 } });
     this.mSfoca = mat('uniform sampler2D a; uniform vec2 d; uniform float so; varying vec2 vUv; void main(){ vec3 c = vec3(0.); for (int i = -9; i <= 9; i++) { float x = float(i); vec3 q = texture2D(a, vUv + d*x).rgb; c += max(q - so, 0.)*exp(-x*x*.045); } gl_FragColor = vec4(c*.12, 1.); }', { a: { value: null }, d: { value: new T.Vector2() }, so: { value: 0 } });
-    this.mFine = mat('uniform sampler2D a, b; uniform float gl, es; varying vec2 vUv; void main(){ vec3 c = texture2D(a, vUv).rgb + gl*texture2D(b, vUv).rgb; c *= es; c = c*(2.51*c + .03)/(c*(2.43*c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); vec2 q = vUv - .5; c *= 1. - .35*dot(q, q); gl_FragColor = vec4(c, 1.); }', { a: { value: null }, b: { value: null }, gl: { value: 0 }, es: { value: 1 } });
+    this.mFine = mat('uniform sampler2D a, b; uniform float gl, es, ni; uniform vec2 px; varying vec2 vUv; void main(){ vec3 c = texture2D(a, vUv).rgb; if (ni > 0.) { /* in moto i pixel sono meno: si ravvivano i bordi, entro un quarto del valore, così non nascono aloni */ vec3 m = (texture2D(a, vUv + vec2(px.x, 0.)).rgb + texture2D(a, vUv - vec2(px.x, 0.)).rgb + texture2D(a, vUv + vec2(0., px.y)).rgb + texture2D(a, vUv - vec2(0., px.y)).rgb)*.25; c += clamp((c - m)*ni, -.25*c, .25*c); } c += gl*texture2D(b, vUv).rgb; c *= es; c = c*(2.51*c + .03)/(c*(2.43*c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); vec2 q = vUv - .5; c *= 1. - .35*dot(q, q); gl_FragColor = vec4(c, 1.); }', { a: { value: null }, b: { value: null }, gl: { value: 0 }, es: { value: 1 }, ni: { value: 0 }, px: { value: new T.Vector2(1, 1) } });
     this.quad = new T.Mesh(new T.PlaneGeometry(2, 2), this.mat); this.quad.frustumCulled = false; this.sq = new T.Scene(); this.sq.add(this.quad); this.co = new T.Camera(); this.T = T; this.rt = null;
     ren.debug.checkShaderErrors = !!g.BSI_PROVA_SHADER; S.disegna = function () { self.disegna(); }; this.vistaPrec = '';
     /* il primo giro parte subito, quando chi ci chiama non ha ancora ricevuto il Quadro: si comincia dal prossimo */
     var pronto = false; setTimeout(function () { pronto = true; S.sporca = true; S.avvia(); }, 0);
-    S.ogniFotogramma(function (dt) { if (!pronto) return true; var viva = o.passo ? o.passo(dt) : false; if (viva) self.cambia(true); else if (self.viva) self.pose = 0; /* il moto si è fermato: si ricomincia a sommare da un fotogramma pulito */ self.viva = viva; if (viva && !lento) { self.media += (dt * 1000 - self.media) * 0.06; if (self.media > 34 && self.k > 0.3) { self.k *= 0.86; self.media = 22; } else if (self.media < 19 && self.k < self.kMax && (self.cr = (self.cr || 0) + 1) > 90) { self.k = Math.min(self.kMax, self.k * 1.1); self.cr = 0; } } return viva || !o.punti && self.pose < self.max; });
+    S.ogniFotogramma(function (dt) { if (!pronto) return true; self.ciclo = true; if (self.auto && !S._film) { var n0 = ora(); if (self.inMoto && self.ult) self.misura(n0 - self.ult); self.ult = n0; } var viva = o.passo ? o.passo(dt) : false; if (viva) self.cambia(true); else if (self.viva) self.pose = 0; /* il moto si è fermato: si ricomincia a sommare da un fotogramma pulito */ self.viva = viva; if (viva && !lento && !self.auto) { self.media += (dt * 1000 - self.media) * 0.06; if (self.media > 34 && self.k > 0.3) { self.k *= 0.86; self.media = 22; } else if (self.media < 19 && self.k < self.kMax && (self.cr = (self.cr || 0) + 1) > 90) { self.k = Math.min(self.kMax, self.k * 1.1); self.cr = 0; } } return viva || !o.punti && (self.pose < self.max || self.inMoto); });
   }
-  Quadro.prototype.cambia = function (mosso) { this.pose = 0; if (!mosso) { this.S.sporca = true; this.S.avvia(); } };
+  Quadro.prototype.cambia = function (mosso) { this.pose = 0; this.banda = 0; if (!mosso) { this.S.sporca = true; this.S.avvia(); } };
   Quadro.prototype.nuovoFrag = function (fr) { this.mat.fragmentShader = RUMORE + '\n' + fr; this.mat.needsUpdate = true; this.cambia(); };
   Quadro.prototype.bersagli = function () {
-    var T = this.T, r = this.S.ren, w = r.domElement.width, h = r.domElement.height, k = Math.min(this.k, 1500 / Math.max(w, h)), W = Math.max(64, Math.round(w * k)), H = Math.max(40, Math.round(h * k));
-    if (this.rt && this.rt[0].width === W && this.rt[0].height === H) return; if (this.rt) this.rt.forEach(function (x) { x.dispose(); });
+    var T = this.T, r = this.S.ren, w = r.domElement.width, h = r.domElement.height, k = Math.min(this.k, 1500 / Math.max(w, h)), A = this.auto && !this.S._film, chi = A && (this.inMoto || this.o.punti) ? 'moto' : 'ferma', W, H;
+    if (A) { k = Math.min(1, (this.tel ? 1250 : 1700) / Math.max(w, h)); if (this.o.punti) k = Math.min(k, 0.8); if (chi === 'moto') { k = Math.min(k, Math.sqrt(this.px / (w * h))); /* a gradini: rifare i fogli a ogni minima correzione costerebbe più di quanto fa guadagnare */ k = Math.pow(1.09, Math.floor(Math.log(k) / Math.log(1.09))); } }
+    W = Math.max(64, Math.round(w * k)); H = Math.max(40, Math.round(h * k));
+    if (this.copie[chi] && this.copie[chi][0].width === W && this.copie[chi][0].height === H) { if (this.rt !== this.copie[chi]) { this.rt = this.copie[chi]; this.pose = 0; this.banda = 0; } return; } if (this.copie[chi]) this.copie[chi].forEach(function (x) { x.dispose(); });
     function n(a, b) { return new T.WebGLRenderTarget(a, b, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false, stencilBuffer: false }); }
-    this.rt = [n(W, H), n(W, H), n(W, H), n(Math.max(8, W >> 2), Math.max(8, H >> 2)), n(Math.max(8, W >> 2), Math.max(8, H >> 2))]; this.pose = 0;
+    this.rt = this.copie[chi] = [n(W, H), n(W, H), n(W, H), n(Math.max(8, W >> 2), Math.max(8, H >> 2)), n(Math.max(8, W >> 2), Math.max(8, H >> 2))]; this.pose = 0; this.banda = 0;
   };
   Quadro.prototype.passa = function (m, dest) { this.quad.material = m; this.S.ren.setRenderTarget(dest); this.S.ren.render(this.sq, this.co); };
   Quadro.prototype.disegna = function () {
     var S = this.S, v = S.vista, c = S.cam, U = this.U, ren = S.ren, o = this.o; if (o.lim) v.r = Math.max(o.lim[0], Math.min(o.lim[1], v.r)); if (o.vista) o.vista(v);
     var b = v.bersaglio, sp = Math.sin(v.ph); U.uPos.value.set(b.x + v.r * sp * Math.cos(v.th), b.y + v.r * sp * Math.sin(v.th), b.z + v.r * Math.cos(v.ph)); c.position.copy(U.uPos.value); c.up.set(0, 0, 1); c.lookAt(b); c.updateMatrixWorld();
     U.uAv.value.copy(b).sub(U.uPos.value).normalize(); U.uDe.value.set(-Math.sin(v.th), Math.cos(v.th), 0); U.uSu.value.crossVectors(U.uDe.value, U.uAv.value); U.uAsp.value = c.aspect;
-    var fi = [v.r, v.th, v.ph, b.x, b.y, b.z].map(function (x) { return x.toPrecision(7); }).join(); if (fi !== this.vistaPrec) { this.vistaPrec = fi; this.pose = 0; } this.bersagli();
-    var R = this.rt, n = ++this.pose, auto = ren.autoClear, tm = ren.toneMapping, sh = ren.shadowMap.autoUpdate; ren.toneMapping = this.T.NoToneMapping;
+    var fi = [v.r, v.th, v.ph, b.x, b.y, b.z].map(function (x) { return x.toPrecision(7); }).join(); var ms = ora(), ciclo = this.ciclo; this.ciclo = false; if (fi !== this.vistaPrec) { if (this.vistaPrec) this.mosso = ms; this.vistaPrec = fi; this.pose = 0; this.banda = 0; } if (this.viva) this.mosso = ms;
+    var era = this.inMoto; this.inMoto = this.auto && ciclo && !S._film && ms - this.mosso < 170; if (this.inMoto !== era) { this.camp = []; } this.bersagli();
+    /* da ferma una posa intera costerebbe più di un fotogramma: si fa a strisce, e finché la prima non è completa resta l'immagine del moto */
+    var strisce = this.auto && ciclo && !this.inMoto && !S._film && !o.punti ? Math.max(1, Math.min(40, Math.ceil(this.rt[0].width * this.rt[0].height / (this.px * 0.7)))) : 1;
+    var R = this.rt, n = this.pose + 1, auto = ren.autoClear, tm = ren.toneMapping, sh = ren.shadowMap.autoUpdate; ren.toneMapping = this.T.NoToneMapping;
     U.uSeme.value = (n * 0.61803) % 1; U.uJit.value.set(((n * 0.7548777) % 1 - 0.5) / R[0].width, ((n * 0.5698403) % 1 - 0.5) / R[0].height);
     /* a scena ferma ogni fotogramma guarda da un punto diverso della lente e prende luce da un punto diverso della finestra: sommati danno la sfocatura e la penombra vere */
     if (U.uSole) { var fe = !this.viva && this.max >= 16, an = n * 2.3999632, ra = Math.sqrt(((n * 0.7548777) % 1)), L = this.lente * ra, cx = Math.cos(an), cy = Math.sin(an), W = U.uSole.value.set(-0.420, -0.560, 0.714); U.uLen.value = fe ? 40 : 11; if (fe) { W.x += 0.10 * ra * cy; W.y -= 0.075 * ra * cy; W.z += 0.10 * ra * cx; W.normalize(); var DX = U.uDe.value, DY = U.uSu.value; U.uPos.value.addScaledVector(DX, L * cx).addScaledVector(DY, L * cy); U.uAv.value.addScaledVector(DX, -L * cx / v.r).addScaledVector(DY, -L * cy / v.r); } }
-    if (o.punti) { ren.setRenderTarget(R[1]); ren.setClearColor(0, 1); ren.clear(); ren.render(S.sc, c); } else { this.passa(this.mat, R[0]); var M = this.mSomma.uniforms; M.a.value = R[1].texture; M.b.value = R[0].texture; M.k.value = this.viva && n === 1 && this.gia ? 0.62 : 1 / n; this.passa(this.mSomma, R[2]); this.gia = true; var x = R[1]; R[1] = R[2]; R[2] = x; }
-    var B = this.mSfoca.uniforms; if (this.glow > 0) { B.a.value = R[1].texture; B.so.value = 0.55; B.d.value.set(1.15 / R[3].width, 0); this.passa(this.mSfoca, R[3]); B.so.value = 0; B.a.value = R[3].texture; B.d.value.set(0, 1.15 / R[3].height); this.passa(this.mSfoca, R[4]); }
-    var E = this.mFine.uniforms; E.a.value = R[1].texture; E.b.value = R[4].texture; E.gl.value = this.glow; E.es.value = this.espo; this.passa(this.mFine, null);
+    if (o.punti) { ren.setRenderTarget(R[1]); ren.setClearColor(0, 1); ren.clear(); ren.render(S.sc, c); } else {
+      if (strisce > 1) { var hh = R[0].height, y0 = Math.floor(hh * this.banda / strisce), y1 = Math.floor(hh * (this.banda + 1) / strisce); R[0].scissorTest = true; R[0].scissor.set(0, y0, R[0].width, Math.max(1, y1 - y0)); this.passa(this.mat, R[0]); R[0].scissorTest = false; R[0].scissor.set(0, 0, R[0].width, hh); if (++this.banda < strisce) { ren.toneMapping = tm; ren.shadowMap.autoUpdate = sh; ren.setRenderTarget(null); S.sporca = false; return; } this.banda = 0; } else { this.banda = 0; this.passa(this.mat, R[0]); }
+      var M = this.mSomma.uniforms; M.a.value = R[1].texture; M.b.value = R[0].texture; M.k.value = this.viva && n === 1 && this.gia ? 0.62 : 1 / n; this.passa(this.mSomma, R[2]); this.gia = true; var x = R[1]; R[1] = R[2]; R[2] = x; }
+    this.pose = n; var B = this.mSfoca.uniforms; if (this.glow > 0) { B.a.value = R[1].texture; B.so.value = 0.55; B.d.value.set(1.15 / R[3].width, 0); this.passa(this.mSfoca, R[3]); B.so.value = 0; B.a.value = R[3].texture; B.d.value.set(0, 1.15 / R[3].height); this.passa(this.mSfoca, R[4]); }
+    var E = this.mFine.uniforms; E.a.value = R[1].texture; E.b.value = R[4].texture; E.gl.value = this.glow; E.es.value = this.espo; E.ni.value = this.inMoto ? 0.5 : 0; E.px.value.set(1 / R[1].width, 1 / R[1].height); this.passa(this.mFine, null);
     if (!o.punti && S.radice.children.length && S.radice.visible) { ren.autoClear = false; ren.clearDepth(); ren.render(S.sc, c); ren.autoClear = auto; } ren.toneMapping = tm; ren.shadowMap.autoUpdate = sh; S.sporca = false; if (o.dopo) o.dopo();
     var e = S.didascalia.textContent || t('Vista 3D interattiva', 'Interactive 3D view'); if (S._et !== e) { S._et = e; ren.domElement.setAttribute('aria-label', e); }
   };
