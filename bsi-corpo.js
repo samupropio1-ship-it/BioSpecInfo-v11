@@ -38,9 +38,9 @@
   function tessuto(s, n) {
     if (s === 'ossa') { for (var i = 0; i < 3; i++) if (REGOLE[i][0].test(n)) return [REGOLE[i][1], REGOLE[i][2]]; return [0, 0xc4b28e]; }
     if (s === 'pelle' || s === 'mano') return [12, 0xd3a088];
-    if (s === 'muscoli') return [3, /tendon|ligament|membrane|tract|linea alba|aponeurosis|retinaculum|arch/.test(n) ? 0xd9ccb4 : 0x8a3328];
+    if (s === 'muscoli') return [3, /tendon|ligament|membrane|tract|linea alba|aponeurosis|retinaculum|arch/.test(n) ? 0xd9ccb4 : 0x80463c];
     if (s === 'cervello') return /ventricle|aqueduct|central canal/.test(n) ? [14, 0x7fb6d8] : /choroid/.test(n) ? [13, 0xb0483e] : /gyrus|gyri|lobule|lobe|insula|cerebellum/.test(n) ? [10, 0xc08a7c] : /thalamus|caudate|putamen|pallidus|amygdala|hippocampus|colliculus$|geniculate|habenula|hypothal|pineal|pituitary|mammillary|tuber/.test(n) ? [13, 0xc79384] : [11, 0xd8cab0];
-    if (/vein|vena cava|sinus/.test(n)) return [5, 0x46476e]; if (/pulmonary artery/.test(n)) return [5, 0x4a5a8c]; if (/artery|aorta|branch/.test(n)) return [4, 0xa3231d];
+    if (/vein|vena cava|sinus/.test(n)) return [5, 0x46476e]; if (/pulmonary artery/.test(n)) return [5, 0x4a5a8c]; if (/artery|aorta|branch/.test(n)) return [4, 0x98352c];
     for (i = 3; i < REGOLE.length; i++) if (REGOLE[i][1] && REGOLE[i][0].test(n)) return [REGOLE[i][1], REGOLE[i][2]]; return [8, 0xc08070];
   }
   var CUORE = /wall of heart|valve|papillary|coronary|cardiac vein|veins of left ventricle/;

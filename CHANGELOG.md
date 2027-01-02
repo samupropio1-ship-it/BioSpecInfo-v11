@@ -9,6 +9,11 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v376] — in lavorazione
 
+### 🎨 Colori naturali, foto 32K
+- **Pigmenti**: una sola regola, nel punto comune da cui passano i materiali illuminati di three.js, nella pellicola finale delle scene a raggi e nelle molecole: i colori troppo accesi tornano alla saturazione e alla riflettanza delle cose vere. Le tinte convenzionali (poli dei magneti, segni degli orbitali, elementi) restano distinguibili. Muscoli e arterie più bruni, nubi elettroniche meno fluorescenti.
+- **Foto 32K** accanto alla 16K: 30 720 punti sul lato lungo, per stampe grandi e ingrandimenti. I pezzi già compressi si consegnano al browser man mano; se la 32K non riesce si prova la 16K, poi la 8K. Molte app di foto non aprono file così grandi.
+- **Hodgkin–Huxley** (Quantum Studio): il grafico parte già pieno con i primi 60 ms calcolati, anche sui dispositivi lenti.
+
 ### 🧪 Gas e nubi elettroniche dal vero
 - **`bsi-gas-vero.js`** (nuovo): nella «🧊 Scatola 3D» degli equilibri i gas sono molecole vere (N₂, H₂, I₂, HI, CO, CO₂, H₂O, NO₂, NH₃, N₂O₄, acido acetico, etanolo, acetato di etile) con la loro geometria, velocità ∝ 1/√M, rotazione libera e cella di vetro che si colora con la concentrazione (Lambert–Beer; la tinta è indicativa, le molecole sono ingrandite).
 - **Sovrapposizione di due stati** (Orbitali) e **Nuvola 3D |ψ|²** (Schrödinger): la densità che oscilla nel tempo è ora un volume di luce calcolato da (ψₐ² + ψ_b² + 2ψₐψ_b·cos ΔE·t/ħ)/2, non più una nuvola di puntini. Senza scheda grafica resta il disegno leggero.

@@ -36,7 +36,7 @@ function leggi(b) {
     vero('   la scena torna com’era', r.uguale, r.uguale);
   }
   { const r = await p.evaluate(async () => { const S = window.__S, P = ms => new Promise(r => setTimeout(r, ms)); [...S.box.querySelectorAll('.bsi3d-barra button')].find(b => b.textContent === '📷').click(); await P(100); const f = S.box.querySelector('.bsiFO'), B = [...f.querySelectorAll('button')]; const o = { n: B.length, alti: B.every(x => x.getBoundingClientRect().height >= 44), lato: BSIFoto16K.LATO }; let n = 0, fer = ''; try { await BSIFoto16K.scatta(S, { lato: 4096, ferma: () => ++n > 1 }); } catch (e) { fer = e.message; } o.fer = fer; o.film = S._film; B[B.length - 1].click(); await P(50); o.chiusa = !S.box.querySelector('.bsiFO'); return o; });
-    vero('il tasto 📷 offre 8K e 16K (15 360 punti), con tasti da 44 px, e si chiude', r.n === 3 && r.alti && r.lato === 15360 && r.chiusa, r); vero('la foto si può annullare a metà e la scena riparte', r.fer === 'fermata' && r.film === false, r); }
+    vero('il tasto 📷 offre 8K, 16K (15 360 punti) e 32K, con tasti da 44 px, e si chiude', r.n === 4 && r.alti && r.lato === 15360 && r.chiusa, r); vero('la foto si può annullare a metà e la scena riparte', r.fer === 'fermata' && r.film === false, r); }
 
   console.log('── La grafica tolta e ridata ──');
   for (const [s, i, che] of [['schiequil', 2, 'laboratorio'], ['smatgiochi', -1, 'cinema con riflessi'], ['smatmarkov', 0, 'quadro a pose']]) {

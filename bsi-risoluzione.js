@@ -92,9 +92,16 @@
   /* i renderer three.js: si ricordano quando chiamano setPixelRatio, così un cambio di modo li aggiorna tutti */
   var renderer = [];
   function annota(r) { try { var m = r.capabilities && r.capabilities.maxTextureSize; if (m && m > 1024) MAXTEX = Math.min(16384, m); } catch (e) { } }
+  /* PIGMENTI (v376). Nessuna vernice, tessuto o plastica riflette un solo colore puro: nei materiali illuminati i colori
+     troppo accesi si riportano verso la saturazione e la riflettanza delle cose vere. Le tinte restano quelle, e restano
+     distinguibili; grigi e legno quasi non cambiano. Non tocca ciò che fa luce da sé né i pianeti, che hanno un disegno proprio. */
+  function pigmenti(T) {
+    var C = T.ShaderChunk; if (!C || !C.color_fragment || C.__pigmenti) return; C.__pigmenti = true;
+    C.color_fragment += '\n#if defined( STANDARD ) || defined( PHONG )\n{ vec3 pc = clamp(diffuseColor.rgb, 0., 1.); float pa = max(pc.r, max(pc.g, pc.b)), pb = min(pc.r, min(pc.g, pc.b)), ps = pa > 0. ? 1. - pb/pa : 0.; pc = mix(vec3(dot(pc, vec3(.299, .587, .114))), pc, mix(1., .62, smoothstep(.42, .95, ps)*smoothstep(.12, .5, pa))); diffuseColor.rgb = .03 + pc*.89; }\n#endif\n';
+  }
   function aggancia() {
     var T = g.THREE; if (!T || !T.WebGLRenderer || T.WebGLRenderer.__bsiRis) return !!(T && T.WebGLRenderer && T.WebGLRenderer.__bsiRis);
-    var Orig = T.WebGLRenderer;
+    pigmenti(T); var Orig = T.WebGLRenderer;
     function R(p) { var r = new Orig(p); annota(r); veglia(r, T); trasparenti(r, T); renderer.push(r); censimento(); if (renderer.length > 80) renderer = renderer.filter(function (x) { return !x.__dorme || x.domElement && x.domElement.isConnected; }); return r; }
     R.prototype = Orig.prototype; R.__bsiRis = true; Object.keys(Orig).forEach(function (k) { R[k] = Orig[k]; });
     try { T.WebGLRenderer = R; } catch (e) { return false; }

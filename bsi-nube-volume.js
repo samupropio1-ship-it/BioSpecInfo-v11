@@ -77,7 +77,7 @@
     return o;
   }
   function telefono() { return Math.min(g.innerWidth || 1000, g.screen ? g.screen.width : 1000) < 700; }
-  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: telefono() ? 36 : 48 }, uPos: { value: new T.Color(0.20, 0.60, 1.0) }, uNeg: { value: new T.Color(1.0, 0.42, 0.10) }, uT: { value: null } }; }
+  function comuni(T, L, opz) { return { uO: { value: new T.Vector3() }, uLu: { value: new T.Vector3(0, 0, 1) }, uL: { value: L }, uFase: { value: -100 }, uTaglio: { value: +(opz.taglio || 0) }, uNuc: { value: opz.nucleo || 0 }, uForza: { value: opz.forza || 1 }, uVelo: { value: opz.velo == null ? 1 : +opz.velo }, uSu: { value: opz.luce || 1.15 }, uN: { value: telefono() ? 36 : 48 }, uPos: { value: new T.Color(0.27, 0.50, 0.74) }, uNeg: { value: new T.Color(0.80, 0.40, 0.20) }, uT: { value: null } }; }
   function si(T) { try { var c = g.document.createElement('canvas').getContext('webgl2'); if (!c) return false; var e = c.getExtension('WEBGL_lose_context'), i = c.getExtension('WEBGL_debug_renderer_info');
       /* senza una scheda grafica vera un solo fotogramma può durare venti secondi: lì resta il disegno leggero di prima */
       if (i && /swiftshader|llvmpipe|software/i.test(c.getParameter(i.UNMASKED_RENDERER_WEBGL))) lentaScheda = true; if (e) e.loseContext(); return !!T.DataTexture3D; } catch (e2) { return false; } }

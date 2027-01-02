@@ -13,19 +13,21 @@
        in memoria resta solo la striscia in corso;
      · alla fine la foto, rimpicciolita, si confronta con lo schermo. Se non
        combaciano si dice e si salva la versione 8K di prima.
+   C'è anche la 32K (30 720 punti): oltre 700 milioni di pixel, per stampe
+   grandi e ingrandimenti. Molte app di foto non aprono file così grandi.
    Niente esce dal dispositivo.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
-  var D = g.document, F = g.BSIFisica; if (!D || !F) return; var t = F.t, LATO = 15360;
+  var D = g.document, F = g.BSIFisica; if (!D || !F) return; var t = F.t, LATO = 15360, LATO32 = 30720;
 
   /* ── il file PNG, scritto a righe ── */
   var TAV = null; function crc(a, c) { if (!TAV) { TAV = new Uint32Array(256); for (var n = 0; n < 256; n++) { var k = n; for (var j = 0; j < 8; j++) k = k & 1 ? 0xEDB88320 ^ k >>> 1 : k >>> 1; TAV[n] = k >>> 0; } } for (var i = 0; i < a.length; i++) c = TAV[(c ^ a[i]) & 255] ^ c >>> 8; return c; }
   function pezzo(tipo, dati) { var o = new Uint8Array(dati.length + 12), v = new DataView(o.buffer); v.setUint32(0, dati.length); for (var i = 0; i < 4; i++) o[4 + i] = tipo.charCodeAt(i); o.set(dati, 8); v.setUint32(dati.length + 8, (crc(o.subarray(4, dati.length + 8), 0xFFFFFFFF) ^ 0xFFFFFFFF) >>> 0); return o; }
   function PNG(W, H) {
     var te = new Uint8Array(13), v = new DataView(te.buffer); v.setUint32(0, W); v.setUint32(4, H); te[8] = 8; te[9] = 2;
-    var parti = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), pezzo('IHDR', te), pezzo('sRGB', new Uint8Array([0]))], cs = new g.CompressionStream('deflate'), w = cs.writable.getWriter(), rd = cs.readable.getReader();
-    var fine = (function leggi() { return rd.read().then(function (x) { if (x.done) return; parti.push(pezzo('IDAT', x.value)); return leggi(); }); })(); fine.catch(function () { });
+    var parti = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), pezzo('IHDR', te), pezzo('sRGB', new Uint8Array([0]))], peso = 0, cs = new g.CompressionStream('deflate'), w = cs.writable.getWriter(), rd = cs.readable.getReader();
+    var fine = (function leggi() { return rd.read().then(function (x) { if (x.done) return; parti.push(pezzo('IDAT', x.value)); peso += x.value.length; if (peso > 3e7) { parti = [new Blob(parti)]; peso = 0; } /* un blob può stare su disco: la memoria resta libera */ return leggi(); }); })(); fine.catch(function () { });
     return { scrivi: function (a) { return w.write(a); }, chiudi: function () { return w.close().then(function () { return fine; }).then(function () { parti.push(pezzo('IEND', new Uint8Array(0))); return new Blob(parti, { type: 'image/png' }); }); }, rompi: function () { try { w.abort().catch(function () { }); } catch (e) { } } };
   }
 
@@ -95,13 +97,22 @@
     var b = F.el('div', { 'class': 'bsiFO', role: 'dialog', 'aria-label': t('Salva una foto', 'Save a photo'), style: 'position:absolute;right:8px;top:52px;z-index:6;width:min(290px,calc(100% - 16px));padding:12px;border-radius:14px;border:1px solid #2a4360;background:rgba(6,14,24,.95);color:#dbe6f2;font:14px/1.45 system-ui,sans-serif;display:grid;gap:8px' });
     b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     function tasto(s, f) { var x = F.el('button', { type: 'button', testo: s, style: 'min-height:44px;border-radius:10px;border:1px solid #2f5b7c;background:#12283c;color:#eaf4ff;font:700 14px system-ui,sans-serif' }); x.addEventListener('click', f); b.appendChild(x); return x; }
-    var riga = F.el('div', { role: 'status', testo: ok ? t('La 16K ha 15 360 punti sul lato lungo. Può servire un minuto, e il file può superare i 50 MB.', 'The 16K photo is 15,360 pixels on the long side. It may take a minute, and the file may exceed 50 MB.') : t('Per questa scena è disponibile la foto 8K.', 'For this scene the 8K photo is available.') }); b.appendChild(riga);
-    var t8 = tasto(t('Foto 8K, subito', '8K photo, now'), function () { foto8(S); b.remove(); }), t16 = ok ? tasto(t('Foto 16K', '16K photo'), function () {
-      b._lavora = true; t8.remove(); t16.remove(); chiudi.textContent = t('Annulla', 'Cancel'); scatta(S, { passo: function (x) { riga.textContent = t('Disegno la foto: ', 'Drawing the photo: ') + Math.round(x * 100) + '%'; }, ferma: function () { return stop || !S.box.isConnected; } }).then(function (r) {
-        b._lavora = false; if (r.scarto > 10) { riga.textContent = t('La versione 16K di questa scena non corrisponde allo schermo: salvo la foto 8K.', 'The 16K version of this scene does not match the screen: saving the 8K photo.'); foto8(S); }
-        else { var u = URL.createObjectURL(r.blob); salva(u, 'biospecinfo-foto-16k.png'); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); riga.textContent = t('Foto pronta: ', 'Photo ready: ') + r.W + ' × ' + r.H + ', ' + Math.round(r.blob.size / 1e6) + ' MB.'; } chiudi.textContent = t('Chiudi', 'Close');
-      }).catch(function (e) { b._lavora = false; if (e && e.message === 'fermata') { b.remove(); return; } riga.textContent = t('La foto 16K non è riuscita su questo dispositivo: salvo la foto 8K.', 'The 16K photo failed on this device: saving the 8K photo.'); chiudi.textContent = t('Chiudi', 'Close'); foto8(S); });
-    }) : null, chiudi = tasto(t('Chiudi', 'Close'), function () { if (b._lavora) stop = true; else b.remove(); }); S.box.appendChild(b); (t16 || t8).focus();
+    var riga = F.el('div', { role: 'status', testo: ok ? t('16K: 15 360 punti sul lato lungo, circa un minuto, anche oltre 50 MB. 32K: 30 720 punti, alcuni minuti, anche 300 MB; molte app di foto non la aprono, serve un computer.', '16K: 15,360 pixels on the long side, about a minute, possibly over 50 MB. 32K: 30,720 pixels, a few minutes, up to 300 MB; many photo apps cannot open it, you need a computer.') : t('Per questa scena è disponibile la foto 8K.', 'For this scene the 8K photo is available.') }); b.appendChild(riga);
+    var scelte = [];
+    function grande(lato, nome) {
+      b._lavora = true; scelte.forEach(function (x) { x.remove(); }); chiudi.textContent = t('Annulla', 'Cancel');
+      return scatta(S, { lato: lato, passo: function (x) { riga.textContent = t('Disegno la foto ', 'Drawing the ') + nome + t(': ', ' photo: ') + Math.round(x * 100) + '%'; }, ferma: function () { return stop || !S.box.isConnected; } }).then(function (r) {
+        b._lavora = false; if (r.scarto > 10) { riga.textContent = t('La versione grande di questa scena non corrisponde allo schermo: salvo la foto 8K.', 'The large version of this scene does not match the screen: saving the 8K photo.'); foto8(S); }
+        else { var u = URL.createObjectURL(r.blob); salva(u, 'biospecinfo-foto-' + nome.toLowerCase() + '.png'); setTimeout(function () { URL.revokeObjectURL(u); }, 120000); riga.textContent = t('Foto pronta: ', 'Photo ready: ') + r.W + ' × ' + r.H + ', ' + Math.round(r.blob.size / 1e6) + ' MB.'; } chiudi.textContent = t('Chiudi', 'Close');
+      }).catch(function (e) {
+        b._lavora = false; if (stop || e && e.message === 'fermata') { b.remove(); return; }
+        if (lato > LATO && !S.ren.__perso && !S.ren.getContext().isContextLost()) return grande(LATO, '16K');   /* la 32K non ci sta: si prova la 16K */
+        riga.textContent = t('La foto grande non è riuscita su questo dispositivo: salvo la foto 8K.', 'The large photo failed on this device: saving the 8K photo.'); chiudi.textContent = t('Chiudi', 'Close'); foto8(S);
+      });
+    }
+    scelte.push(tasto(t('Foto 8K, subito', '8K photo, now'), function () { foto8(S); b.remove(); }));
+    if (ok) { scelte.push(tasto(t('Foto 16K', '16K photo'), function () { grande(LATO, '16K'); })); scelte.push(tasto(t('Foto 32K, per stampe grandi', '32K photo, for large prints'), function () { grande(LATO32, '32K'); })); }
+    var chiudi = tasto(t('Chiudi', 'Close'), function () { if (b._lavora) stop = true; else b.remove(); }); S.box.appendChild(b); (scelte[1] || scelte[0]).focus();
   }
-  g.BSIFoto16K = { apri: apri, scatta: scatta, adatta: adatta, LATO: LATO };
+  g.BSIFoto16K = { apri: apri, scatta: scatta, adatta: adatta, LATO: LATO, LATO32: LATO32 };
 })(typeof window !== 'undefined' ? window : globalThis);

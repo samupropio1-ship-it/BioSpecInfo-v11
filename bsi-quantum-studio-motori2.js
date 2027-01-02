@@ -126,7 +126,7 @@
     var canali = []; for (var k = 0; k < 4; k++) { var x = -2.7 + k * 1.8, tipoNa = k % 2 === 0, g0 = new T.Group(); g0.position.set(x, 0, 0); K.G.add(g0); for (var j = 0; j < 4; j++) { var a = j * PI / 2, c = K.cil(tipoNa ? '#4dabf7' : '#ffd43b', { padre: g0 }); c.scale.set(0.12, 1.1, 0.12); c.position.set(0.3 * Math.cos(a), 0, 0.3 * Math.sin(a)); } canali.push({ g: g0, na: tipoNa, eliche: g0.children }); K.et(tipoNa ? 'Na⁺' : 'K⁺', tipoNa ? '#9fd3ff' : '#ffe9a8', 0.3, [x, 1.1, 0]); }
     var ioni = []; var rnd = K.seme(4); for (var i = 0; i < 40; i++) { var naI = i < 20, m = K.sfera(0.13, naI ? '#4dabf7' : '#ffd43b', null, { ei: 0.4 }); m.userData = { na: naI, x: (rnd() - 0.5) * 7, z: (rnd() - 0.5) * 3, up: rnd() > 0.5, f: rnd() * 9 }; ioni.push(m); }
     var stato = Q().hhNuovo(p.kOut, p.naCond / 100), storia = [], chiave = '';
-    function reset() { var k = p.kOut + '|' + p.naCond; if (k === chiave) return; chiave = k; stato = Q().hhNuovo(p.kOut, p.naCond / 100); storia = []; }
+    function reset() { var k = p.kOut + '|' + p.naCond; if (k === chiave) return; chiave = k; stato = Q().hhNuovo(p.kOut, p.naCond / 100); storia = []; /* v376: il grafico parte pieno, con i primi 60 ms già calcolati */ for (var i = 0; i < 6000; i++) { Q().hhPasso(stato, 0.01, Q().stimolo(stato.t)); if (i % 20 === 0) storia.push([stato.t, stato.V]); } }
     return { vista: [11, -1.5, 1.2, 0],
       passo: function (dt) {
         reset(); var sub = Math.min(0.08, dt) * 20, pm = Math.max(1, Math.ceil(sub / 0.01)); for (var i = 0; i < pm; i++) { Q().hhPasso(stato, sub / pm, Q().stimolo(stato.t)); } storia.push([stato.t, stato.V]); while (storia.length && storia[0][0] < stato.t - 60) storia.shift();

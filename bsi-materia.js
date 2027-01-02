@@ -11,6 +11,8 @@
      (gamma 2,2). Prima di illuminarli si riportano all'energia, si sommano le
      luci, e solo alla fine si torna allo schermo. Le alte luci non si tagliano:
      le comprime la curva da pellicola (ACES, approssimazione di Narkowicz).
+   · PIGMENTI. La regola sui colori troppo accesi sta in bsi-risoluzione.js, e
+     vale anche per le scene che non passano di qui (v376).
    · GRANA. Rumore frattale tridimensionale legato all'oggetto (non scivola
      quando si muove, non ha cuciture): piccole irregolarità della superficie,
      della ruvidità e del colore. La grana più fine di un pixel si spegne da sé.
