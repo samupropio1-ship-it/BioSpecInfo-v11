@@ -90,7 +90,7 @@ repository; the `BSI_BANCHI` variable allows another folder to be pointed at.
 
 ## 3. Composition of the battery
 
-**183 benches**, grouped by what they demonstrate.
+**184 benches**, grouped by what they demonstrate.
 
 ### 3.1 Scientific data
 
@@ -377,6 +377,8 @@ existed before v238.
 **`test_astrovivo` — 20 checks (v375).** The matter of the astronomy scenes read from pixels: Milky Way continuous at every Galactic longitude, blue sky with the Sun high, red at sunset and dark at night, sixteen galaxies in the atlas, planetary nebula, fading supernova, cut-open star hotter at the centre; six tabs opened in the real sections.
 
 **`test_barra` — 25 checks (v376).** The bottom bar is visible before the modules arrive, with its names; an early tap is remembered and runs by itself; five places each receiving its own tap; 44 px targets; «Search and go» with typos, tabs, theory, favourites and recent items; keyboard and English on a large screen.
+
+**`test_foto16k` — 19 checks (v376).** The tiled photo's PNG read back by an independent reader (size, CRC, every row); the photo matching the screen with no seams between tiles; cancelling halfway; a scene whose graphics are taken away coming back identical; the button that rebuilds the tab when graphics do not return.
 
 **`test_matevere` — 32 checks (v376).** The numbers of the seven 3D mathematics scenes recomputed another way: 200,000 random points against the simplex, Euler's relation on the solids, eigenvalue against measured speed, 4,000 random games, series inside and outside the circle, 576 products of the cube group, all 256 logic functions, 400,000 simulated messages. Then the scenes opened on the simulated phone.
 

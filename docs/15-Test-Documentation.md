@@ -89,7 +89,7 @@ repository; la variabile `BSI_BANCHI` permette di indicare un'altra cartella.
 
 ## 3. Composizione della batteria
 
-**183 banchi**, raggruppati per ciò che dimostrano.
+**184 banchi**, raggruppati per ciò che dimostrano.
 
 ### 3.1 Dati scientifici
 
@@ -391,6 +391,8 @@ controlli già presenti prima della v238.
 **`test_astrovivo` — 20 controlli (v375).** La materia delle scene di astronomia letta sui pixel: Via Lattea continua a tutte le longitudini galattiche, cielo blu a Sole alto, rosso al tramonto e buio di notte, sedici galassie nell'atlante, nebulosa planetaria, supernova che si spegne, stella aperta più calda al centro; sei schede aperte nelle sezioni vere.
 
 **`test_barra` — 25 controlli (v376).** La barra in basso si vede prima che i moduli siano arrivati, con i nomi; un tocco anticipato si ricorda e parte da solo; cinque posti che ricevono ognuno il suo tocco; tasti da 44 px; «Cerca e vai» con refusi, schede, teoria, preferite e ultime aperte; tastiera e inglese su schermo grande.
+
+**`test_foto16k` — 19 controlli (v376).** Il PNG della foto a tasselli riletto da un lettore indipendente (misure, CRC, ogni riga); la foto che combacia con lo schermo e senza giunture fra i tasselli; l'annullamento a metà; una scena a cui si toglie la grafica che torna uguale a prima; il tasto che ricostruisce la scheda quando la grafica non torna.
 
 **`test_matevere` — 32 controlli (v376).** I numeri delle sette scene 3D di matematica rifatti per un'altra strada: 200 000 punti a caso contro il simplesso, relazione di Eulero sui solidi, autovalore contro velocità misurata, 4000 giochi a caso, serie dentro e fuori dal cerchio, 576 prodotti del gruppo del cubo, le 256 funzioni logiche, 400 000 messaggi simulati. Poi le scene aperte sul telefono simulato.
 

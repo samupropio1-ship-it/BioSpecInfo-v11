@@ -17,6 +17,15 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Cerca e vai** trova sezioni, schede, strumenti e testi della teoria, anche con errori di battitura. Tiene le preferite e le ultime aperte. Da computer: Ctrl+K.
 - La barra si abbassa mentre leggi e mentre scrivi.
 
+### 📷 Foto 16K
+- Nuovo `bsi-foto16k.js`: il pulsante 📷 delle scene 3D salva una foto da **15 360 punti** sul lato lungo. La scena si ridisegna un tassello alla volta, quindi sono pixel calcolati e non ingranditi; alla fine la foto si confronta con lo schermo e, se non combacia, si salva la versione 8K.
+- Da ferme, le scene a tutto schermo arrivano a 2560 punti (prima 1700).
+
+### 🧱 Scene 3D più stabili
+- Quando il telefono toglie la grafica a una scena, o l'app la addormenta per risparmiare memoria, al ritorno la scena è uguale a prima. Finora poteva perdere lo sfondo, i riflessi dello studio e i ritratti delle galassie.
+- Le molecole disegnate a parte si riaccendono da sole; prima restavano spente fino alla riapertura dell'app.
+- Se la grafica non torna, un tasto ricostruisce la scheda al posto del riquadro nero.
+
 ### 💎 Matematica in 3D
 - Nuovo `bsi-mate-vere.js`, sette schede con teoria, voce e quiz: il solido del simplesso (con il cubo di Klee–Minty), il tetraedro delle catene di Markov, la sella dell'equilibrio (con i dati veri dei rigori), il muro del cerchio di convergenza, il gruppo del cubo, il cubo dei codici, il cubo della logica.
 
@@ -27,7 +36,7 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 - **Rete cosmica**: gas fra i filamenti e galassie nei nodi più densi.
 
 ### 🧪 Banchi
-- Nuovi `test_barra` (25 controlli) e `test_matevere` (32). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
+- Nuovi `test_barra` (25 controlli), `test_matevere` (32) e `test_foto16k` (19). `test_sw` verifica la memoria prima della rete e l'aggiornamento leggero.
 
 ---
 ## [bsi-v375] — 2027-01-02
