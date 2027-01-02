@@ -267,20 +267,20 @@
         (B.dE > 0 ? t('La densità oscilla alla frequenza ', 'The density oscillates at ') + '<b class="bsiFX-num">ν = ΔE/h = ' + (B.nu / 1e15).toFixed(3).replace('.', ',') + '×10¹⁵ Hz</b> (' + t('periodo ', 'period ') + (B.periodo * 1e15).toFixed(3).replace('.', ',') + ' fs), ' + t('la stessa della luce che l\'atomo emetterebbe passando da uno stato all\'altro: ', 'the same as the light the atom would emit going from one state to the other: ') + '<b class="bsiFX-num">λ = ' + B.lambda.toFixed(1).replace('.', ',') + ' nm</b>' + (a.n === 1 && b.n === 2 ? ' (Lyman-α)' : '') + '.<br>'
           : t('Stessa energia: la sovrapposizione è ancora stazionaria, la densità non si muove (è un ibrido, come gli sp).', 'Same energy: the superposition is still stationary, the density does not move (it is a hybrid, like the sp ones).') + '<br>') +
         (B.dE > 0 ? (ok ? t('Transizione di dipolo permessa (Δl = ±1): la carica oscilla da una parte all\'altra del nucleo, un dipolo che irraggia.', 'Dipole-allowed transition (Δl = ±1): the charge sloshes from one side of the nucleus to the other, a radiating dipole.') : t('Transizione di dipolo proibita (Δl ≠ ±1): la densità respira ma il dipolo resta zero, e non irraggia (in approssimazione di dipolo).', 'Dipole-forbidden transition (Δl ≠ ±1): the density breathes but the dipole stays zero, and it does not radiate (in the dipole approximation).')) : '') +
-        '<br><small>' + t('Animazione rallentata di circa 10¹⁶ volte.', 'Animation slowed about 10¹⁶ times.') + '</small>';
+        '<br><small>' + t('Azzurro dove la parte reale di ψ (nella fase del primo stato) è positiva, arancio dove è negativa. Animazione rallentata di circa 10¹⁶ volte.', 'Blue where the real part of ψ (in the phase of the first state) is positive, orange where it is negative. Animation slowed about 10¹⁶ times.') + '</small>';
     }
     function costruisci() {
       testo(); if (!S) return;
-      S.pulisci(); var L = Math.max(rMax(a.n, 1), rMax(b.n, 1)) * 0.85, NP = telefono() ? 12000 : 26000, rnd = mulberry(5);
+      S.pulisci(); var L = Math.max(rMax(a.n, 1), rMax(b.n, 1)) * 0.85, NV = globale.BSINubeVolume, vol = NV && NV.nube(T, { L: L, stati: true, velo: 0.8, psi: function (x, y, z) { return { re: psi(a, x, y, z).re, im: psi(b, x, y, z).re }; } }), NP = vol ? 1600 : telefono() ? 12000 : 26000; if (vol) S.aggiungi(vol);
       var pa = campiona(a, NP / 2, 3), pb = campiona(b, NP / 2, 4), pts = pa.concat(pb), N = pts.length;
       var pos = new Float32Array(N * 3), col = new Float32Array(N * 3), va = [], vb = [], pesi = [];
       pts.forEach(function (p, i) { pos.set(p, i * 3); var A = psi(a, p[0], p[1], p[2]), Bv = psi(b, p[0], p[1], p[2]); va.push(A.re); vb.push(Bv.re); var ra = A.re * A.re, rb = Bv.re * Bv.re; pesi.push(1 / ((ra + rb) / 2 + 1e-12)); });
       var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
-      var nub = new T.Points(geo, new T.PointsMaterial({ size: L * 0.014, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); S.aggiungi(nub);
+      var nub = new T.Points(geo, new T.PointsMaterial({ size: L * (vol ? 0.017 : 0.014), map: vol ? puntino(T) : null, opacity: vol ? 0.5 : 1, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); S.aggiungi(nub);
       var Ea = energia(a.n, 1), Eb = energia(b.n, 1), w = (Eb - Ea);
       dati = { colora: function (tt) {
         /* |ψ(t)|² = (ψa² + ψb² + 2ψaψb·cos(ΔE t/ħ))/2 per funzioni reali; i punti campionati dalle due densità pesano come densità vera / densità di campionamento */
-        var cw = Math.cos(w * tt); for (var i = 0; i < N; i++) { var d = (va[i] * va[i] + vb[i] * vb[i] + 2 * va[i] * vb[i] * cw) / 2 * pesi[i], k = Math.min(1, d * 0.9); col[i * 3] = 0.25 * k; col[i * 3 + 1] = 0.75 * k; col[i * 3 + 2] = 1.0 * k; }
+        var cw = Math.cos(w * tt); if (vol) vol.userData.uni.uCos.value = cw; for (var i = 0; i < N; i++) { var d = (va[i] * va[i] + vb[i] * vb[i] + 2 * va[i] * vb[i] * cw) / 2 * pesi[i], k = Math.min(1, d * 0.9); col[i * 3] = 0.25 * k; col[i * 3 + 1] = 0.75 * k; col[i * 3 + 2] = 1.0 * k; }
         geo.attributes.color.needsUpdate = true;
       } };
       dati.colora(0);

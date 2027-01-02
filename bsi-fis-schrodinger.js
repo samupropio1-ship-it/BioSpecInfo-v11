@@ -442,7 +442,7 @@
     return {
       nome: ['Densità di probabilità |ψ|² in 3D', 'Probability density |ψ|² in 3D'],
       tre: function (S, T, L3) {
-        var punti = null, geo = null, col = null, extra = [], sc = 1;
+        var punti = null, geo = null, col = null, extra = [], sc = 1, nubeV = null;
         cb.sveglia = function () { S.avvia(); };
         cb.nuovo = function () {
           if (punti) { S.radice.remove(punti); geo.dispose(); }
@@ -450,9 +450,13 @@
           var c = ris.c, rr = []; for (var i = 0; i < c.N; i += 7) rr.push(Math.hypot(c.p[3 * i], c.p[3 * i + 1], c.p[3 * i + 2])); rr.sort(function (a, b) { return a - b; });
           var r97 = (st.tipo === 'pozzo' ? st.par.L * 0.87 : rr[Math.floor(rr.length * 0.97)]) || 1; sc = 3.3 / r97;
           var pos = []; ris.idx = [];
-          for (i = 0; i < c.N; i++) { if (st.taglio && c.p[3 * i + 1] > 0) continue; pos.push(c.p[3 * i] * sc, c.p[3 * i + 1] * sc, c.p[3 * i + 2] * sc); ris.idx.push(i); }
+          var NV = globale.BSINubeVolume, RV = 0, A3 = ris.s.assi, LV = st.tipo === 'pozzo' ? st.par.L / 2 * sc : rr[Math.floor(rr.length * 0.997)] * 1.12 * sc;
+          function onda(n, x, y, z) { return valore1D(A3[0], n[0], x) * valore1D(A3[1], n[1], y) * valore1D(A3[2], n[2], z); }
+          nubeV = NV ? NV.nube(T, { L: LV, stati: !!ris.B, velo: 0.8, taglio: st.taglio ? 3 : 0, psi: function (x, y, z) { x /= sc; y /= sc; z /= sc; return ris.B ? { re: onda(st.n, x, y, z), im: onda(ris.B, x, y, z) } : onda(st.n, x, y, z); } }) : null;
+          if (nubeV) { S.aggiungi(nubeV); extra.push(nubeV); }
+          for (i = 0; i < c.N; i += nubeV ? 16 : 1) { if (st.taglio && c.p[3 * i + 1] > 0) continue; pos.push(c.p[3 * i] * sc, c.p[3 * i + 1] * sc, c.p[3 * i + 2] * sc); ris.idx.push(i); }
           geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); col = new Float32Array(pos.length); geo.setAttribute('color', new T.BufferAttribute(col, 3));
-          punti = new T.Points(geo, new T.PointsMaterial({ size: 0.07, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, blending: T.AdditiveBlending }));
+          punti = new T.Points(geo, new T.PointsMaterial({ size: nubeV ? 0.045 : 0.07, vertexColors: true, transparent: true, opacity: nubeV ? 0.6 : 0.85, depthWrite: false, blending: T.AdditiveBlending }));
           S.aggiungi(punti);
           /* il contorno: la scatola, o la sfera del confine classico dell'oscillatore */
           if (st.tipo === 'pozzo') { var h = st.par.L / 2 * sc, b = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2 * h, 2 * h, 2 * h)), new T.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.6 })); S.aggiungi(b); extra.push(b); }
@@ -461,7 +465,7 @@
           ris.t = 0; colora(); S.sporca = true; S.avvia();
         };
         function colora() {
-          var c = ris.c, tt = ris.t, B = !!ris.B, xm = 0, sw = 0;
+          var c = ris.c, tt = ris.t, B = !!ris.B, xm = 0, sw = 0; if (nubeV) nubeV.userData.uni.uCos.value = Math.cos(ris.dE * tt);
           for (var k = 0; k < ris.idx.length; k++) {
             var i = ris.idx[k], w = peso3D(c.a[i], c.b[i], ris.dE, tt, B), re = B ? c.a[i] + c.b[i] * Math.cos(ris.dE * tt) : c.a[i], f = 0.5 * w;
             if (re >= 0) { col[3 * k] = 0.22 * f; col[3 * k + 1] = 0.55 * f; col[3 * k + 2] = 1.0 * f; } else { col[3 * k] = 1.0 * f; col[3 * k + 1] = 0.45 * f; col[3 * k + 2] = 0.18 * f; }

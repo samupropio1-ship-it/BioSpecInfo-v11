@@ -9,6 +9,11 @@ Worker (`bsi-vNNN`) ed è visibile nell'app: menu ✨ → **Aggiornamenti**.
 ---
 ## [bsi-v376] — in lavorazione
 
+### 🧪 Gas e nubi elettroniche dal vero
+- **`bsi-gas-vero.js`** (nuovo): nella «🧊 Scatola 3D» degli equilibri i gas sono molecole vere (N₂, H₂, I₂, HI, CO, CO₂, H₂O, NO₂, NH₃, N₂O₄, acido acetico, etanolo, acetato di etile) con la loro geometria, velocità ∝ 1/√M, rotazione libera e cella di vetro che si colora con la concentrazione (Lambert–Beer; la tinta è indicativa, le molecole sono ingrandite).
+- **Sovrapposizione di due stati** (Orbitali) e **Nuvola 3D |ψ|²** (Schrödinger): la densità che oscilla nel tempo è ora un volume di luce calcolato da (ψₐ² + ψ_b² + 2ψₐψ_b·cos ΔE·t/ħ)/2, non più una nuvola di puntini. Senza scheda grafica resta il disegno leggero.
+- Corretti: la mappa della corrente d'anello che si fermava se aperta mentre la scheda era nascosta; l'orbitale di H₂⁺ che si faceva ombra da solo; la nube elettronica che spariva durante la foto 16K.
+
 ### ⚡ Apertura
 - I file della versione installata vengono dalla memoria del telefono, senza aspettare la rete. Le novità si scaricano dietro le quinte e, dal prossimo aggiornamento, solo i file cambiati (`tools/genera-impronte.js`).
 

@@ -9,6 +9,7 @@
 
    · nube(T, {L, N, psi(x,y,z) → numero o {re, im}, soglia, reale, velo, taglio})
    · nube con due: true → griglia(x, y, z) = {re, im} sono due densità (per esempio protoni e neutroni), ognuna col suo colore
+   · nube con stati: true → psi = {re: a, im: b} sono due stati reali sovrapposti: si vede (a² + b² + 2ab·cos ΔE·t/ħ)/2, e .userData.uni.uCos.value è quel coseno (v376)
    · atomo(T, {R, profilo(r) → [densità, r, g, b], nucleo, taglio})
    Restituiscono una Mesh con .userData.uni (uniformi) e .userData.libera().
 
@@ -23,7 +24,7 @@
     'precision highp float; precision highp sampler3D;',
     'in vec3 vP; out vec4 esce;',
     'uniform vec3 uO, uLu, uPos, uNeg; uniform float uL, uFase, uTaglio, uNuc, uForza, uVelo, uSu; uniform int uN;',
-    '#ifdef ATOMO', 'uniform sampler2D uT;', '#else', 'uniform sampler3D uT; uniform float uRif;', '#endif',
+    '#ifdef ATOMO', 'uniform sampler2D uT;', '#else', 'uniform sampler3D uT; uniform float uRif, uCos;', '#endif',
     'float ha(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); }',
     'vec3 tinta(float h){ vec3 k = clamp(abs(mod(h*6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); return mix(vec3(.62), k, .82); }',
     /* q = densità rispetto alla soglia del 90 % */
@@ -32,10 +33,10 @@
     '  vec4 t = texture(uT, vec2(length(p)/uL, .5)); c = t.rgb; return length(p) > uL ? 0. : t.a*t.a*9.*smoothstep(1., .93, length(p)/uL);',
     '#else',
     '  vec3 u = p/uL*.5 + .5; if (any(lessThan(u, vec3(0.))) || any(greaterThan(u, vec3(1.)))) { c = vec3(0.); return 0.; }',
-    '  vec2 s = texture(uT, u).rg; if (uFase < -150.) { float a = s.x + s.y; c = mix(uNeg, uPos, smoothstep(.25, .75, s.x/max(a, 1e-4))); return a*a*uRif; } float m = dot(s, s); c = uFase < -90. ? mix(uNeg, uPos, smoothstep(-.02, .02, s.x)) : tinta(atan(s.y, s.x)/6.28318 + uFase); return m*m*uRif;',
+    '  vec2 s = texture(uT, u).rg; if (uFase < -250.) { float m2 = dot(s, s); c = mix(uNeg, uPos, smoothstep(-.02, .02, s.x + s.y*uCos)); return max(0., m2*(m2 + 2.*s.x*s.y*uCos))*uRif; } if (uFase < -150.) { float a = s.x + s.y; c = mix(uNeg, uPos, smoothstep(.25, .75, s.x/max(a, 1e-4))); return a*a*uRif; } float m = dot(s, s); c = uFase < -90. ? mix(uNeg, uPos, smoothstep(-.02, .02, s.x)) : tinta(atan(s.y, s.x)/6.28318 + uFase); return m*m*uRif;',
     '#endif',
     '}',
-    'bool via(vec3 p){ return uTaglio > .5 && p.x > 0. && (uTaglio > 1.5 ? p.y < 0. : p.y > 0.); }',
+    'bool via(vec3 p){ return uTaglio > 2.5 ? p.y > 0. : uTaglio > .5 && p.x > 0. && (uTaglio > 1.5 ? p.y < 0. : p.y > 0.); }',
     'float opaco(float q){ return uForza*pow(min(q, 90.), .62)*.62*mix(.42, 1., smoothstep(0., 1., q)); }',
     'void main(){',
     '  vec3 d = normalize(vP - uO); vec3 a = (-uL - uO)/d, b = (uL - uO)/d, mi = min(a, b), ma = max(a, b); float t0 = max(max(mi.x, mi.y), max(mi.z, 0.)), t1 = min(ma.x, min(ma.y, ma.z));',
@@ -61,12 +62,13 @@
 
   function maglia(T, L, uni, atomo) {
     var m = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: (atomo ? '#define ATOMO\n#define DENSO 3.0\n#define CIMA 11.\n' : '#define DENSO 3.0\n#define CIMA 9.\n') + '#define UNO 1.0\n' + FRAG, uniforms: uni, side: T.BackSide, transparent: true, depthWrite: false, depthTest: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor, premultipliedAlpha: true });
-    var o = new T.Mesh(new T.BoxGeometry(2 * L, 2 * L, 2 * L), m), inv = new T.Matrix4(), v = new T.Vector3(), z = new T.Vector3(), lente = 0, prec = 0, tetto = telefono() ? 80 : 120;
+    var o = new T.Mesh(new T.BoxGeometry(2 * L, 2 * L, 2 * L), m), inv = new T.Matrix4(), v = new T.Vector3(), z = new T.Vector3(), lente = 0, prec = 0, salvo = 0, tetto = telefono() ? 80 : 120;
     o.renderOrder = 3; o.userData.uni = uni; o.userData.ombra = false; o.castShadow = o.receiveShadow = false;
     o.onBeforeRender = function (ren, sc, cam) {
       inv.copy(o.matrixWorld).invert(); uni.uO.value.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(inv);
       v.set(-0.55, 0.75, 0.55).applyMatrix4(cam.matrixWorld).applyMatrix4(inv); z.copy(uni.uO.value); uni.uLu.value.copy(v.sub(z).normalize());
       /* si parte con 36 o 48 passi per raggio: si sale fino a 120 se il dispositivo regge, si scende fino a 24 se arranca */
+      if (ren.__pieno) { if (!salvo) salvo = uni.uN.value; uni.uN.value = 120; return; } if (salvo) { uni.uN.value = salvo; salvo = 0; }   /* foto 16K: tutti i tasselli con gli stessi passi */
       var ora = g.performance.now(), dt = ora - prec, n = uni.uN.value; prec = ora; if (g.BSINubeVolume.piena) { uni.uN.value = 120; return; } if (dt < 26) lente = Math.max(-12, lente - 1); else if (dt > 55 && dt < 4000) lente += dt > 250 ? 3 : 1;
       if (lente <= -12 && n < tetto) { lente = 0; uni.uN.value = Math.min(tetto, n + 8); } else if (lente > 8 && n > 24) { lente = 0; tetto = Math.max(24, Math.round(n * 0.75)); uni.uN.value = tetto; }
     };
@@ -89,7 +91,7 @@
   function nube(T, opz) {
     if (!disponibile(T)) return null; var N = opz.lati || opz.N || (telefono() ? 56 : 80), L = opz.L, V = N * N * N, D = new Uint16Array(V * 2), R = new Float32Array(V), I = new Float32Array(V), Q = new Float32Array(V);
     var x = new T.DataTexture3D(D, N, N, N); x.format = T.RGFormat; x.type = T.HalfFloatType; x.internalFormat = 'RG16F'; x.minFilter = x.magFilter = T.LinearFilter; x.unpackAlignment = 1;
-    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: 1 }; u.uFase.value = opz.due ? -200 : opz.reale === false ? 0 : -100;
+    var u = comuni(T, L, opz); u.uT.value = x; u.uRif = { value: 1 }; u.uCos = { value: 1 }; u.uFase.value = opz.stati ? -300 : opz.due ? -200 : opz.reale === false ? 0 : -100;
     function riempi(psi, griglia, soglia) {
       var max = 0, i = 0, a, b, c, p; for (a = 0; a < N; a++) for (b = 0; b < N; b++) for (c = 0; c < N; c++) { p = griglia ? griglia(c, b, a) : psi(((c + 0.5) / N * 2 - 1) * L, ((b + 0.5) / N * 2 - 1) * L, ((a + 0.5) / N * 2 - 1) * L); if (typeof p === 'number') { R[i] = p; I[i] = 0; } else { R[i] = p.re; I[i] = p.im; } Q[i] = opz.due ? R[i] + I[i] : R[i] * R[i] + I[i] * I[i]; if (Q[i] > max) max = Q[i]; i++; }
       if (!(max > 0)) max = 1e-30; if (!(soglia > 0)) soglia = quota(Q, max, 0.9);
